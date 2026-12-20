@@ -1,0 +1,26 @@
+# Public tree is deliberately allow-listed. Never stage disks, saves, music or local reports.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/Avvia.sh
+!/importa.py
+!/pacchetto.py
+!/docs/
+!/gioco/
+/gioco/*
+!/gioco/*.py
+!/gioco/effetti.dat
+!/gioco/alimentazione.dat
+!/gioco/gomme.dat
+!/gioco/rapporti.dat
+!/gioco/trasmissioni.dat
+!/gioco/suoni/
+/gioco/suoni/*
+!/gioco/suoni/FONTI.md
+/docs/*
+!/docs/*.md
+!/docs/img/
+/docs/img/*
+!/docs/img/*.png
