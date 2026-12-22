@@ -1,0 +1,117 @@
+[auto]
+nome = "Valiant V-200"
+marca = "Plymouth"
+allestimento = "berlina, sei cilindri 170, cambio a 3 marce"
+anno = 1961
+indice = 22
+
+[motore]
+sigla = "Slant Six 170"
+cilindrata_cc = 2789
+cilindri = 6
+compressione = 8.5
+potenza_hp = 101
+potenza_giri = 4400
+coppia_lbft = 155
+coppia_giri = 2400
+resa = 0.80
+inerzia_kgm2 = 0.17
+minimo_giri = 550
+massimo_giri = 5000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.95, 1.83, 1.00]
+retromarcia = 3.80
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.60
+frizione_nm = 330
+
+[telaio]
+massa_kg = 1247
+ripartizione_ant = 0.55
+passo_mm = 2705
+carreggiata_ant_mm = 1420
+carreggiata_post_mm = 1412
+baricentro_mm = 540
+lunghezza_mm = 4666
+larghezza_mm = 1788
+altezza_mm = 1354
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17
+compressione_ns_m = 900
+estensione_ns_m = 2100
+corsa_mm = 85
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.3
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19
+compressione_ns_m = 850
+estensione_ns_m = 2000
+corsa_mm = 95
+centro_rollio_mm = 260
+antiaffondamento = 0.35
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.50-13"
+tipo = "tele incrociate"
+raggio_mm = 302
+carico_nominale_n = 4600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 16
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.60
+massa_ant_kg = 5.5
+massa_post_kg = 5
+
+[aerodinamica]
+cx = 0.46
+area_m2 = 1.96
+portanza_ant = 0.12
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 20
+angolo_massimo_gradi = 34
+
+[prove]
+da_0_a_60_s = [13.9, 18.0]
+massima_mph = 98
+
+[fonti]
+motore = "B potenza, coppia e giri: tabella di confronto citata da Curbside Classic e valiant.org"
+"motore.compressione" = "B fonti discordi: 8,2 / 8,5 / 8,6"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta: 0,80 dal valore lordo al volano con gli accessori"
+"motore.inerzia_kgm2" = "C stima"
+trasmissione = "B cambio A903, 2,95 / 1,83 / 1 secondo Curbside Classic; altri danno 2,71 in prima"
+"trasmissione.ponte" = "C 3,55 documentato per gli anni seguenti, non per il 1961"
+telaio = "B passo, lunghezza, larghezza, altezza e massa (2.750 libbre): https://en.wikipedia.org/wiki/Plymouth_Valiant"
+"telaio.ripartizione_ant" = "C stima"
+"telaio.baricentro_mm" = "C stima"
+"telaio.carreggiata_ant_mm" = "C a memoria, da verificare"
+"telaio.carreggiata_post_mm" = "C a memoria, da verificare"
+sospensioni_ant = "C barre di torsione longitudinali, senza barra antirollio; rigidezze stimate"
+sospensioni_post = "C balestre asimmetriche; rigidezze stimate"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 6.50 x 13"
+freni = "C tamburi da 9 pollici a memoria, da verificare; forza stimata"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx stimato"
+sterzo = "B 20:1, Wikipedia; angolo stimato"
+prove = "B 0-60 da 13,9 s (Road & Track, da un riassunto) a 17-18 s (Curbside Classic); massima di circa 98 miglia/h, Motor Sport, novembre 1960"

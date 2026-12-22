@@ -1,0 +1,117 @@
+[auto]
+nome = "V8 Tudor Sedan"
+marca = "Ford"
+allestimento = "Model 18, V8 221, cambio a 3 marce"
+anno = 1932
+indice = 10
+
+[motore]
+sigla = "V8 221 a valvole laterali"
+cilindrata_cc = 3622
+cilindri = 8
+compressione = 5.5
+potenza_hp = 65
+potenza_giri = 3400
+coppia_lbft = 130
+coppia_giri = 1250
+resa = 0.90
+inerzia_kgm2 = 0.30
+minimo_giri = 500
+massimo_giri = 4200
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.82, 1.60, 1.00]
+retromarcia = 3.38
+ponte = 4.11
+rendimento = 0.90
+tempo_cambiata_s = 0.90
+frizione_nm = 270
+
+[telaio]
+massa_kg = 1125
+ripartizione_ant = 0.45
+passo_mm = 2692
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 620
+lunghezza_mm = 4204
+larghezza_mm = 1700
+altezza_mm = 1740
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 19
+compressione_ns_m = 700
+estensione_ns_m = 1500
+corsa_mm = 75
+centro_rollio_mm = 480
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 22
+compressione_ns_m = 750
+estensione_ns_m = 1600
+corsa_mm = 85
+centro_rollio_mm = 500
+antiaffondamento = 0.20
+
+[gomme]
+misura = "5.25-18"
+tipo = "tele incrociate, battistrada stretto"
+raggio_mm = 345
+carico_nominale_n = 4900
+aderenza = 0.7
+quota_laterale = 0.88
+coda = 0.82
+deriva_picco_gradi = 13
+scorrimento_picco = 0.16
+sensibilita_carico = 0.14
+rotolamento = 0.014
+rigidezza_n_mm = 170
+massa_ruota_kg = 22
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.62
+ripartizione_ant = 0.50
+massa_ant_kg = 9
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.6
+area_m2 = 2.07
+portanza_ant = 0.05
+portanza_post = 0.05
+
+[sterzo]
+rapporto = 13
+angolo_massimo_gradi = 30
+
+[prove]
+massima_mph = [76, 80]
+da_0_a_60_s = 16.8
+
+[fonti]
+motore = "B potenza, coppia e giri: https://www.conceptcarz.com/w10206/ford-v-8-model-18.aspx ; alesaggio e corsa dal Ford V8 Instruction Book 1932 (The Henry Ford)"
+"motore.compressione" = "B 5,5:1 secondo Conceptcarz, 6,3:1 secondo Carspector: tenuto il valore più citato"
+"motore.resa" = "C potenza dichiarata senza accessori; quota stimata"
+"motore.inerzia_kgm2" = "C stima, volano pesante"
+trasmissione = "C rapporti del cambio a memoria, da verificare; tempi di innesto stimati per un cambio con la sola seconda e terza sincronizzate"
+"trasmissione.ponte" = "B 4,11: https://carspector.com/car/ford/008577/"
+telaio = "C ripartizione, baricentro, larghezza e altezza stimati"
+"telaio.passo_mm" = "A 106 pollici, Ford V8 Instruction Book 1932: https://ophelia.sdsu.edu:8443/henryford_org/03-25-2015/exhibits/showroom/1932/specs.html"
+"telaio.carreggiata_ant_mm" = "A 56 pollici, Ford V8 Instruction Book 1932"
+"telaio.carreggiata_post_mm" = "A 56 pollici, Ford V8 Instruction Book 1932"
+"telaio.lunghezza_mm" = "B 165,5 pollici, Conceptcarz"
+"telaio.massa_kg" = "C dalla Fordor a quattro porte, 1.170 kg secondo Carspector, meno 45 kg"
+sospensioni_ant = "C balestra trasversale e assale rigido; rigidezze stimate"
+sospensioni_post = "C balestra trasversale, tubo di spinta; rigidezze stimate"
+gomme = "C coefficienti stimati per l'epoca"
+"gomme.misura" = "A 18 x 5,25, Ford V8 Instruction Book 1932"
+freni = "C forza stimata per freni meccanici; superficie frenante 186 pollici quadrati dal libretto Ford"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati; Cx tarato sulla velocità massima"
+sterzo = "A 13:1 dal Ford V8 Instruction Book 1932; angolo dal diametro di volta di 39 piedi"
+prove = "B The Motor, carrozzeria Victoria: 16,8 s e 76 miglia/h, da un riassunto; The Autocar, cabriolet, quasi 80. Una roadster provata da V-8 Times impiegava 23 s da 10 a 60"

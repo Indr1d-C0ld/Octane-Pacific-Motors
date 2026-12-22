@@ -1,0 +1,121 @@
+[auto]
+nome = "Charger Daytona"
+marca = "Dodge"
+allestimento = "440 Magnum, TorqueFlite, ponte 3,23"
+anno = 1969
+indice = 51
+
+[motore]
+sigla = "V8 440 Magnum"
+cilindrata_cc = 7206
+cilindri = 8
+compressione = 9.7
+potenza_hp = 375
+potenza_giri = 4600
+coppia_lbft = 480
+coppia_giri = 3200
+resa = 0.80
+inerzia_kgm2 = 0.33
+minimo_giri = 650
+massimo_giri = 5400
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.23
+rendimento = 0.91
+tempo_cambiata_s = 0.35
+stallo_giri = 2200
+moltiplicazione = 2.1
+
+[telaio]
+massa_kg = 1850
+ripartizione_ant = 0.57
+passo_mm = 2972
+carreggiata_ant_mm = 1511
+carreggiata_post_mm = 1504
+baricentro_mm = 520
+lunghezza_mm = 5753
+larghezza_mm = 1948
+altezza_mm = 1346
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 23
+barra_n_mm = 9
+compressione_ns_m = 1500
+estensione_ns_m = 3400
+corsa_mm = 80
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.16
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 26
+compressione_ns_m = 1300
+estensione_ns_m = 3100
+corsa_mm = 90
+centro_rollio_mm = 280
+antiaffondamento = 0.40
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "F70-14"
+tipo = "tele incrociate cinturate, serie 70"
+raggio_mm = 325
+carico_nominale_n = 6200
+aderenza = 0.95
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 11
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 220
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.95
+ripartizione_ant = 0.64
+massa_ant_kg = 11
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.29
+area_m2 = 2.12
+portanza_ant = -0.10
+portanza_post = -0.20
+
+[sterzo]
+rapporto = 18.8
+angolo_massimo_gradi = 34
+
+[prove]
+da_0_a_60_s = [6.0, 7.2]
+quarto_miglio_s = [13.9, 14.5]
+quarto_miglio_mph = [95, 101.4]
+frenata_60_piedi = 160
+
+[fonti]
+motore = "B potenza, coppia, giri e compressione: https://over-drive-magazine.com/2024/05/31/1969-dodge-mid-size-cars-fact-sheet/"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta: 0,80 dal valore lordo al volano con gli accessori"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore"
+"motore.massimo_giri" = "C stima"
+trasmissione = "B rapporti e ponte di serie con l'automatico: Over-Drive, scheda Dodge 1969; stallo e moltiplicazione stimati"
+telaio = "B passo, larghezza, altezza e carreggiate: Over-Drive, scheda Dodge 1969"
+"telaio.lunghezza_mm" = "B 226,5 pollici con il muso: https://en.wikipedia.org/wiki/Dodge_Charger_Daytona"
+"telaio.massa_kg" = "B 4.079 libbre in ordine di marcia"
+"telaio.ripartizione_ant" = "C stima"
+"telaio.baricentro_mm" = "C stima"
+sospensioni_ant = "C barre di torsione rinforzate; rigidezze stimate"
+sospensioni_post = "C balestre rinforzate; rigidezze stimate"
+gomme = "C coefficienti stimati per gomme cinturate"
+"gomme.misura" = "B F70 x 14; la stessa scheda Over-Drive indica anche F70 x 15"
+freni = "C tamburi rinforzati di serie sulla R/T (Over-Drive); forza stimata"
+aerodinamica = "C portanza stimata; area dalle misure esterne (0,81 per larghezza per altezza)"
+"aerodinamica.cx" = "B 0,28 o 0,29 secondo la fonte (Classic Industries, Fox News)"
+sterzo = "C stima"
+prove = "B quarto di miglio e 60-0 da Road Test 12/69, citata da FastestLaps e musclecarfacts.com; estremi dalla Charger R/T 440 di Motor Trend (6,1 s; 13,9 s a 101,4) e di Car Life (7,2 s)"

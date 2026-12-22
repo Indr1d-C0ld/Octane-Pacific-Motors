@@ -24,3 +24,14 @@
 !/docs/img/
 /docs/img/*
 !/docs/img/*.png
+!/engine/
+/engine/*
+!/engine/CMakeLists.txt
+!/engine/costruisci.sh
+!/engine/nucleo/
+!/engine/strumenti/
+!/engine/test/
+!/engine/terzi/
+!/data/
+/data/*
+!/data/auto/

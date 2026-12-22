@@ -1,0 +1,125 @@
+[auto]
+nome = "Imperial Crown"
+marca = "Chrysler"
+allestimento = "V8 413, TorqueFlite"
+anno = 1961
+indice = 45
+
+[motore]
+sigla = "V8 413 Wedge"
+cilindrata_cc = 6771
+cilindri = 8
+compressione = 10.1
+potenza_hp = 350
+potenza_giri = 4600
+coppia_lbft = 470
+coppia_giri = 2800
+resa = 0.65
+inerzia_kgm2 = 0.32
+minimo_giri = 500
+massimo_giri = 5000
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.23
+rendimento = 0.90
+tempo_cambiata_s = 0.50
+stallo_giri = 1900
+moltiplicazione = 2.2
+cambiate_giri = [4430, 4360]
+
+[telaio]
+massa_kg = 2318
+ripartizione_ant = 0.545
+passo_mm = 3277
+carreggiata_ant_mm = 1570
+carreggiata_post_mm = 1580
+baricentro_mm = 580
+lunghezza_mm = 5773
+larghezza_mm = 2075
+altezza_mm = 1440
+carico_prova_kg = 132
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21
+barra_n_mm = 4
+compressione_ns_m = 1300
+estensione_ns_m = 3200
+corsa_mm = 95
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.18
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 23
+compressione_ns_m = 1200
+estensione_ns_m = 3000
+corsa_mm = 105
+centro_rollio_mm = 290
+antiaffondamento = 0.35
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "8.20-15"
+tipo = "tele incrociate"
+raggio_mm = 365
+carico_nominale_n = 7000
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0115
+rigidezza_n_mm = 210
+massa_ruota_kg = 27
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.60
+massa_ant_kg = 12
+massa_post_kg = 11
+
+[aerodinamica]
+cx = 0.45
+area_m2 = 2.39
+portanza_ant = 0.12
+portanza_post = 0.06
+
+[sterzo]
+rapporto = 15.7
+angolo_massimo_gradi = 36
+
+[prove]
+da_0_a_60_s = 10.0
+quarto_miglio_s = 17.0
+quarto_miglio_mph = 81
+massima_mph = 120
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [4.0, 5.6, 7.5, 10.0, 12.5, 16.6, 22.7, 35.0]
+
+[fonti]
+motore = "A Car Life, luglio 1961, pp. 55-59: https://www.web.imperialclub.info/Articles/61CarLife/index.htm"
+"motore.resa" = "C tarata sulla sola velocità d'uscita del quarto di miglio di Car Life; gli altri tempi restano verifica"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore"
+trasmissione = "A rapporti, ponte, moltiplicazione 2,2 e regimi di cambiata da Car Life, luglio 1961; stallo stimato"
+telaio = "A masse a vuoto e in prova, ripartizione, passo, carreggiate e dimensioni da Car Life, luglio 1961"
+"telaio.baricentro_mm" = "C stima"
+sospensioni_ant = "C barre di torsione; rigidezze stimate"
+sospensioni_post = "C balestre; rigidezze stimate"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 8.20 x 15, Imperial Club"
+freni = "C tamburi con servofreno, guarnizioni 251 pollici quadrati (Car Life); forza e ripartizione stimate"
+aerodinamica = "A area frontale 25,7 piedi quadrati, Car Life, luglio 1961"
+sterzo = "A 15,7 totale, Car Life, luglio 1961; angolo stimato"
+prove = "A Car Life, luglio 1961; la velocità massima è una stima della rivista"
+"gomme.raggio_mm" = "C dalle 26,5 miglia/h ogni 1.000 giri di Car Life"
+"gomme.rotolamento" = "C divide con il Cx le 175 libbre di resistenza totale a 60 miglia/h misurate da Car Life"
+"aerodinamica.cx" = "C dalle 175 libbre di resistenza totale a 60 miglia/h di Car Life"
+"aerodinamica.portanza_ant" = "C stima"
+"aerodinamica.portanza_post" = "C stima"

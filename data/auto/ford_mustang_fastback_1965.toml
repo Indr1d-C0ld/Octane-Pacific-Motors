@@ -1,0 +1,128 @@
+[auto]
+nome = "Mustang Fastback 2+2"
+marca = "Ford"
+allestimento = "289 a quattro corpi, cambio a 4 marce, ponte 3,00"
+anno = 1965
+indice = 29
+
+[motore]
+sigla = "V8 289 Challenger, codice A"
+cilindrata_cc = 4736
+cilindri = 8
+compressione = 10.0
+potenza_hp = 225
+potenza_giri = 4800
+coppia_lbft = 305
+coppia_giri = 3200
+resa = 0.80
+inerzia_kgm2 = 0.21
+minimo_giri = 600
+massimo_giri = 5500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.78, 1.93, 1.36, 1.00]
+retromarcia = 2.78
+ponte = 3.00
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 560
+
+[telaio]
+massa_kg = 1361
+ripartizione_ant = 0.555
+passo_mm = 2743
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 520
+lunghezza_mm = 4613
+larghezza_mm = 1732
+altezza_mm = 1300
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 16
+barra_n_mm = 3.8
+compressione_ns_m = 1000
+estensione_ns_m = 2300
+corsa_mm = 80
+centro_rollio_mm = 51
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 11.4
+compressione_ns_m = 850
+estensione_ns_m = 2000
+corsa_mm = 90
+centro_rollio_mm = 236
+antiaffondamento = 0.35
+sterzata_rollio = 0.05
+barra_n_mm = 4.3
+
+[gomme]
+misura = "6.95-14"
+tipo = "tele incrociate"
+raggio_mm = 312
+carico_nominale_n = 5450
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 190
+massa_ruota_kg = 18
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.60
+massa_ant_kg = 7
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.46
+area_m2 = 1.82
+portanza_ant = 0.20
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 21.7
+angolo_massimo_gradi = 34
+
+[prove]
+da_0_a_60_s = [7.5, 9.0]
+quarto_miglio_s = [15.7, 17.0]
+quarto_miglio_mph = [80, 89]
+massima_mph = 110
+
+[fonti]
+motore = "B potenza, coppia e giri: https://over-drive-magazine.com/2022/10/07/1965-ford-mustang-fact-sheet/"
+"motore.compressione" = "B 10,0:1; la stessa scheda Over-Drive scrive 9,3"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta: 0,80 dal valore lordo al volano con gli accessori"
+"motore.inerzia_kgm2" = "C stima"
+"motore.massimo_giri" = "C stima"
+trasmissione = "B 2,78 / 1,93 / 1,36 / 1 e ponte 3,00: The Henry Ford, 1965 Mustang; Over-Drive riporta altri rapporti per lo stesso cambio"
+"trasmissione.retromarcia" = "C stima"
+"trasmissione.tempo_cambiata_s" = "C stima"
+telaio = "B passo, lunghezza, larghezza, altezza e carreggiate: The Henry Ford, 1965 Mustang"
+"telaio.massa_kg" = "B 3.000 libbre: https://www.supercars.net/blog/1965-ford-mustang-fastback/ ; le 2.606 di The Henry Ford sono della sei cilindri"
+"telaio.ripartizione_ant" = "A meno del 45% dietro, Car Life, numero speciale Mustang 1965: https://www.tunnelram.net/news-blog/2016/9/13/original-road-test-1965-mustang-4-speed"
+"telaio.baricentro_mm" = "C stima"
+sospensioni_ant = "A 308 libbre-piede per grado di rollio, Car Life, numero speciale Mustang 1965; la quota fra molla e barra è stimata"
+sospensioni_post = "A 65 libbre/pollice e 260 libbre-piede per grado di rollio, Car Life 1965; la barra rappresenta la torsione delle balestre"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 6.95 x 14, Over-Drive"
+freni = "C forza stimata; tamburi da 10 pollici, Car Life 1965"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx stimato"
+sterzo = "A 21,7:1, Car Life, numero speciale Mustang 1965; angolo stimato"
+prove = "B 225 CV: 9,0 s; 16,5 s a 80; 110 miglia/h, da theshelbycars.com senza rivista. Altri estremi: 210 CV di Car Life (8,9 s; 17,0 s a 85) e 271 CV di Sports Car Graphic 8/64 (7,5 s; 15,7 s a 89), da musclecarfacts.com"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.sterzata_rollio" = "C stima"

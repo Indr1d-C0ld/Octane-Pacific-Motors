@@ -1,0 +1,129 @@
+[auto]
+nome = "Corvette Sting Ray"
+marca = "Chevrolet"
+allestimento = "327 a iniezione L84, cambio a 4 marce, ponte 3,70"
+anno = 1963
+indice = 36
+
+[motore]
+sigla = "V8 327 L84 a iniezione Rochester"
+cilindrata_cc = 5363
+cilindri = 8
+compressione = 11.25
+potenza_hp = 360
+potenza_giri = 6000
+coppia_lbft = 352
+coppia_giri = 4000
+resa = 0.80
+inerzia_kgm2 = 0.20
+minimo_giri = 850
+massimo_giri = 6700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.64, 1.31, 1.00]
+retromarcia = 2.26
+ponte = 3.70
+rendimento = 0.92
+tempo_cambiata_s = 0.35
+frizione_nm = 720
+autobloccante = true
+
+[telaio]
+massa_kg = 1476
+ripartizione_ant = 0.47
+passo_mm = 2489
+carreggiata_ant_mm = 1429
+carreggiata_post_mm = 1448
+baricentro_mm = 419
+lunghezza_mm = 4451
+larghezza_mm = 1768
+altezza_mm = 1252
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 16.3
+barra_n_mm = 7.8
+compressione_ns_m = 1100
+estensione_ns_m = 2500
+corsa_mm = 85
+centro_rollio_mm = 83
+cedevolezza_gradi_kn = 0.15
+
+[sospensioni_post]
+schema = "indipendente"
+molla_n_mm = 21.9
+barra_n_mm = 1.1
+compressione_ns_m = 1200
+estensione_ns_m = 2700
+corsa_mm = 85
+centro_rollio_mm = 190
+antiaffondamento = 0.30
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate sportive"
+raggio_mm = 332
+carico_nominale_n = 5400
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 11
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.95
+ripartizione_ant = 0.58
+massa_ant_kg = 9.5
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.79
+portanza_ant = 0.25
+portanza_post = 0.05
+
+[sterzo]
+rapporto = 16
+angolo_massimo_gradi = 34
+
+[prove]
+da_0_a_60_s = [5.8, 6.0]
+quarto_miglio_s = [14.0, 14.9]
+quarto_miglio_mph = [95, 98]
+massima_mph = [130, 142]
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.5, 3.5, 4.6, 6.0, 7.9, 9.7, 12.2, 14.3]
+
+[fonti]
+motore = "A Motor Sport, aprile 1964, p. 253: https://www.motorsportmagazine.com/archive/article/april-1964/37/road-test/"
+"motore.coppia_lbft" = "B CorvSport: https://www.corvsport.com/?p=89298"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta: 0,80 dal valore lordo al volano con gli accessori"
+"motore.inerzia_kgm2" = "C stima"
+"motore.massimo_giri" = "C zona rossa da 6.500 giri (A, Motor Sport), sfarfallamento stimato poco sopra"
+trasmissione = "A rapporti e ponte dalle riduzioni totali 8,15 / 6,06 / 4,85 / 3,70 di Motor Sport, aprile 1964"
+"trasmissione.autobloccante" = "C era a richiesta; non risulta se l'auto provata lo avesse"
+"trasmissione.tempo_cambiata_s" = "C stima"
+telaio = "A massa senza occupanti e misure da Motor Sport, aprile 1964"
+"telaio.ripartizione_ant" = "A 47/53: https://www.motorsportmagazine.com/archive/article/april-1964/32/the-evolution-of-the-chevrolet-corvette/"
+"telaio.baricentro_mm" = "A 16,5 pollici, Motor Sport, aprile 1964, p. 32"
+sospensioni_ant = "A 93 libbre/pollice alla ruota e 420 libbre-piede per grado di rollio, Motor Sport, aprile 1964, p. 32"
+"sospensioni_ant.centro_rollio_mm" = "A 3,25 pollici, Motor Sport, aprile 1964, p. 32"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+sospensioni_post = "A 125 libbre/pollice alla ruota e 325 libbre-piede per grado di rollio, Motor Sport, aprile 1964, p. 32"
+"sospensioni_post.centro_rollio_mm" = "A 7,56 pollici, Motor Sport, aprile 1964, p. 32"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+gomme = "C coefficienti stimati per le Firestone Super Sports montate nella prova"
+"gomme.misura" = "A 6.70 x 15, Motor Sport, aprile 1964"
+freni = "C forza stimata; ripartizione dalle superfici dei tamburi, 116 e 84 pollici quadrati (Motor Sport)"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx a memoria, da verificare"
+sterzo = "A 16:1, Motor Sport, aprile 1964; angolo stimato"
+prove = "A Motor Sport, aprile 1964 (6,0 s, 14,0 s a 98 miglia/h); Road & Track, ottobre 1962, citata da Autotrader (5,9 s, 14,9 s a 95 miglia/h, 142 miglia/h)"
