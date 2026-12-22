@@ -39,6 +39,7 @@ baricentro_mm = 520
 lunghezza_mm = 5753
 larghezza_mm = 1948
 altezza_mm = 1346
+sbalzo_ant_mm = 1430
 
 [sospensioni_ant]
 schema = "indipendente"
@@ -119,3 +120,4 @@ aerodinamica = "C portanza stimata; area dalle misure esterne (0,81 per larghezz
 "aerodinamica.cx" = "B 0,28 o 0,29 secondo la fonte (Classic Industries, Fox News)"
 sterzo = "C stima"
 prove = "B quarto di miglio e 60-0 da Road Test 12/69, citata da FastestLaps e musclecarfacts.com; estremi dalla Charger R/T 440 di Motor Trend (6,1 s; 13,9 s a 101,4) e di Car Life (7,2 s)"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"

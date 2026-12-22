@@ -139,6 +139,7 @@ OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. 
 - quattro ruote indipendenti con gomme che cedono al carico e slittano, motore, frizione, convertitore, differenziale, sospensioni e freni che si scaldano;
 - una scheda per auto in [`data/auto/`](data/auto/FORMATO.md), con la fonte di ogni valore e il suo grado: documento d'epoca, fonte secondaria o stima;
 - aiuti alla guida che agiscono su volante, pedali e leva, mai sulla fisica;
+- urti contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira;
 - un collaudo che rifà le prove su strada delle riviste e scrive lo scarto.
 
 Le schede sono sei su sessanta: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).

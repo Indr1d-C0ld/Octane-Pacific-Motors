@@ -18,6 +18,7 @@ Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(
     const double sull_ant = (t.massa * t.ripartizione + carico * 0.5) / massa_;
     b_ = t.passo * sull_ant;
     a_ = t.passo - b_;
+    sagoma_ = Sagoma(t, a_);
     const double non_sospesa = 4.0 * s_.gomme.massa_ruota + (s_.post.rigido ? 70.0 : 35.0) + (s_.ant.rigido ? 45.0 : 25.0);
     massa_cassa_ = massa_ - non_sospesa;
     const double scala = massa_ / t.massa;
@@ -57,7 +58,7 @@ void Veicolo::lancia(double velocita, int marcia) {
     st_.omega_motore = std::max(s_.motore.omega_minimo, velocita / s_.gomme.raggio * std::abs(rapporto(marcia)));
 }
 
-void Veicolo::passo(const Comandi& c, const Fondo& f) {
+void Veicolo::passo(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere) {
     const DatiTrasmissione& t = s_.trasmissione;
     const int marcia = std::clamp(c.marcia, -1, static_cast<int>(t.rapporti.size()));
     if (marcia != st_.marcia) {
@@ -69,7 +70,7 @@ void Veicolo::passo(const Comandi& c, const Fondo& f) {
         st_.acceso = true;
         st_.omega_motore = std::max(st_.omega_motore, s_.motore.omega_minimo);
     }
-    for (int i = 0; i < SOTTOPASSI; ++i) sottopasso(c, f, PASSO / SOTTOPASSI);
+    for (int i = 0; i < SOTTOPASSI; ++i) sottopasso(c, f, barriere, PASSO / SOTTOPASSI);
     st_.tempo += PASSO;
     st_.cambiata = std::max(0.0, st_.cambiata - PASSO);
 }
@@ -119,7 +120,7 @@ double Veicolo::coppia_motrice(const Comandi& c, const std::array<double, 4>& re
     return uscita >= 0.0 ? uscita * t.rendimento : uscita / t.rendimento;
 }
 
-void Veicolo::sottopasso(const Comandi& c, const Fondo& f, double h) {
+void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h) {
     const DatiTelaio& t = s_.telaio;
     const DatiGomme& g = s_.gomme;
     const double cosp = std::cos(f.pendenza);
@@ -182,6 +183,7 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, double h) {
         // Cinematica e gomme dei bracci: rollio e spinta laterale girano un poco le ruote
         d += davanti(i) ? -s_.ant.sterzata_rollio * st_.rollio - s_.ant.cedevolezza * fy_asse[0]
                         : s_.post.sterzata_rollio * st_.rollio + s_.post.cedevolezza * fy_asse[1];
+        if (davanti(i)) d += st_.urto.storta[i];
         const double cd = std::cos(d), sd = std::sin(d);
         const double vx = st_.u - st_.r * py[i], vy = st_.v + st_.r * px[i];
         const double lx = vx * cd + vy * sd, ly = -vx * sd + vy * cd;
@@ -225,6 +227,10 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, double h) {
 
     // Corpo nel piano
     const double fy_gomme = fy;
+    const ForzaUrto botta = avanza_urto(st_.urto, sagoma_, barriere, st_.x, st_.y, st_.imbardata, st_.u, st_.v, st_.r, t.baricentro, massa_, h);
+    fx += botta.fx;
+    fy += botta.fy;
+    mz += botta.mz;
     fx -= q * s_.aero.cx * s_.aero.area + massa_ * GRAVITA * std::sin(f.pendenza);
     fy -= massa_ * GRAVITA * std::sin(f.inclinazione);
     const double vento = 0.5 * f.densita_aria * st_.v * std::abs(st_.v) * t.lunghezza * t.altezza * 0.8;
@@ -250,7 +256,9 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, double h) {
     }
     mx += fy_gomme * (t.baricentro - h_asse) + massa_cassa_ * GRAVITA * (t.baricentro - h_asse) * st_.rollio;
     if (s_.post.rigido) mx += st_.coppia_albero;
+    mx += botta.mx;
     my -= fx_tot * t.baricentro * (1.0 - rigido_long);
+    my += botta.my;
     st_.vz += h * somma / massa_cassa_;
     st_.vrollio += h * mx / jx_;
     st_.vbeccheggio += h * my / jy_;

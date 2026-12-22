@@ -21,7 +21,7 @@ Un file per auto, `data/auto/<id>.toml`, con `id` nella forma `marca_modello_ann
 | `[auto]` | `nome`, `marca`, `allestimento`, `anno`, `indice` (posto nel catalogo dei 60) |
 | `[motore]` | `sigla`, `cilindrata_cc`, `cilindri`, `compressione`, `potenza_hp`, `potenza_giri`, `coppia_lbft`, `coppia_giri` (lordi, come pubblicati), `resa` (dal lordo al volano con gli accessori), `inerzia_kgm2`, `minimo_giri`, `massimo_giri` |
 | `[trasmissione]` | `tipo` (`manuale`, `automatico`), `rapporti`, `retromarcia`, `ponte`, `rendimento`, `tempo_cambiata_s`; manuale: `frizione_nm`; automatico: `stallo_giri`, `moltiplicazione`, `cambiate_giri` (facoltativo, a tutto gas); `autobloccante`, `precarico_nm`, `rampa` (facoltativi) |
-| `[telaio]` | `massa_kg` in ordine di marcia, `carico_prova_kg` (facoltativo, 150), `ripartizione_ant`, `passo_mm`, `carreggiata_ant_mm`, `carreggiata_post_mm`, `baricentro_mm`, `lunghezza_mm`, `larghezza_mm`, `altezza_mm` |
+| `[telaio]` | `massa_kg` in ordine di marcia, `carico_prova_kg` (facoltativo, 150), `ripartizione_ant`, `passo_mm`, `carreggiata_ant_mm`, `carreggiata_post_mm`, `baricentro_mm`, `lunghezza_mm`, `larghezza_mm`, `altezza_mm`, `sbalzo_ant_mm` (facoltativo, dall'asse anteriore alla punta del muso; se manca, il 43% di quanto l'auto sporge dal passo) |
 | `[sospensioni_ant]`, `[sospensioni_post]` | `schema` (`rigido`, `indipendente`), `molla_n_mm` **alla ruota**, `barra_n_mm`, `compressione_ns_m`, `estensione_ns_m`, `corsa_mm`, `centro_rollio_mm`, `antiaffondamento`, `sterzata_rollio`, `cedevolezza_gradi_kn` |
 | `[gomme]` | `misura`, `tipo`, `raggio_mm` sotto carico, `carico_nominale_n`, `aderenza`, `quota_laterale`, `coda`, `deriva_picco_gradi`, `scorrimento_picco`, `sensibilita_carico`, `rotolamento`, `rigidezza_n_mm`, `massa_ruota_kg` |
 | `[freni]` | `ant`, `post` (`tamburo`, `tamburo_servo`, `disco`), `decelerazione_g` a pedale pieno e freni freddi, `ripartizione_ant`, `massa_ant_kg`, `massa_post_kg` |
@@ -42,6 +42,19 @@ La rigidezza a rollio di un asse, in N·m/rad, è `(molla/2 + barra) · carreggi
 | `rotolamento` | 0,014 | 0,0125 |
 | area frontale | 0,70 × larghezza × altezza | 0,81 × larghezza × altezza |
 | `ripartizione_ant` dei freni | 0,50 | 0,60 |
+
+## Urti
+
+Contro guardrail, scarpate e muri la sagoma dell'auto è un rettangolo con gli angoli smussati, ricavato da `lunghezza_mm`, `larghezza_mm` e `sbalzo_ant_mm`. La rigidezza della lamiera non si scrive nella scheda: segue dalla massa, in modo che contro un muro a 30 miglia/h ogni muso si accorci di circa mezzo metro (grado C). Fra un'auto e l'altra cambiano quindi massa, sagoma, inerzia e gomme, non la qualità della scocca.
+
+| Prova, in folle e senza sterzare | Ford 1932, 1125 kg | Mustang, 1361 kg | Imperial, 2318 kg |
+|---|---|---|---|
+| Muro a 48 km/h: ammaccatura | 0,42 m | 0,42 m | 0,42 m |
+| Guardrail a 97 km/h e 25°: piega, velocità dopo un secondo | 0,56 m, 68 km/h | 0,65 m, 66 km/h | 0,88 m, 67 km/h |
+| Guardrail a 80 km/h e 6°: velocità dopo un secondo | 73 km/h | 74 km/h | 74 km/h |
+| Scarpata a 80 km/h e 12°: velocità dopo un secondo | 59 km/h | 59 km/h | 62 km/h |
+
+La rigidezza del guardrail è tarata sulla piega di circa 3 piedi indicata da una nota della FHWA del 18/5/1989 per una berlina di 4.500 libbre a 60 miglia/h: riguarda pali d'acciaio e l'ho letta solo nel riassunto di una ricerca, quindi è da ricontrollare (grado C). Attriti, terra della scarpata e piega oltre cui il guardrail si apre (1,35 m) sono stime (grado C).
 
 ## Controllo
 

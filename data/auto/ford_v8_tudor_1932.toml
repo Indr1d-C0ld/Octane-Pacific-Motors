@@ -38,6 +38,7 @@ baricentro_mm = 620
 lunghezza_mm = 4204
 larghezza_mm = 1700
 altezza_mm = 1740
+sbalzo_ant_mm = 640
 
 [sospensioni_ant]
 schema = "rigido"
@@ -115,3 +116,4 @@ freni = "C forza stimata per freni meccanici; superficie frenante 186 pollici qu
 aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati; Cx tarato sulla velocità massima"
 sterzo = "A 13:1 dal Ford V8 Instruction Book 1932; angolo dal diametro di volta di 39 piedi"
 prove = "B The Motor, carrozzeria Victoria: 16,8 s e 76 miglia/h, da un riassunto; The Autocar, cabriolet, quasi 80. Una roadster provata da V-8 Times impiegava 23 s da 10 a 60"
+"telaio.sbalzo_ant_mm" = "C stima, con il paraurti"

@@ -48,6 +48,7 @@ struct DatiTelaio {
     double passo = 0.0, carreggiata_ant = 0.0, carreggiata_post = 0.0;
     double baricentro = 0.55;       // m da terra
     double lunghezza = 0.0, larghezza = 0.0, altezza = 0.0;
+    double sbalzo_ant = 0.0;        // m dall'asse anteriore alla punta del muso
     double inerzia_imbardata = 0.0, inerzia_beccheggio = 0.0, inerzia_rollio = 0.0;   // kg m²; se mancano si stimano
 };
 

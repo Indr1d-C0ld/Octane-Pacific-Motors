@@ -38,6 +38,7 @@ baricentro_mm = 520
 lunghezza_mm = 4613
 larghezza_mm = 1732
 altezza_mm = 1300
+sbalzo_ant_mm = 801
 
 [sospensioni_ant]
 schema = "indipendente"
@@ -126,3 +127,4 @@ prove = "B 225 CV: 9,0 s; 16,5 s a 80; 110 miglia/h, da theshelbycars.com senza 
 "sospensioni_post.compressione_ns_m" = "C stima"
 "sospensioni_post.estensione_ns_m" = "C stima"
 "sospensioni_post.sterzata_rollio" = "C stima"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"

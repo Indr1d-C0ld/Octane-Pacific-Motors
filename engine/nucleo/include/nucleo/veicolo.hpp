@@ -10,6 +10,7 @@
 #include "nucleo/motore.hpp"
 #include "nucleo/scheda.hpp"
 #include "nucleo/trasmissione.hpp"
+#include "nucleo/urto.hpp"
 
 namespace octane {
 
@@ -65,16 +66,20 @@ struct StatoVeicolo {
     double rapporto_da = 0.0;                           // automatico: rapporto di partenza della cambiata
     double coppia_albero = 0.0;                         // Nm all'uscita del cambio
     double carburante = 0.0;                            // litri consumati
+    StatoUrto urto;
 };
 
 class Veicolo {
 public:
     explicit Veicolo(Scheda scheda, double carico = 75.0);   // carico: persone e bagagli in kg
 
-    void passo(const Comandi& c, const Fondo& f = {});       // avanza di PASSO
+    void passo(const Comandi& c, const Fondo& f = {}, std::span<const Barriera> barriere = {});   // avanza di PASSO
     void lancia(double velocita, int marcia);                // in moto rettilineo, tutto già in rotazione
 
+    void ripara() { st_.urto = {}; }                         // toglie ammaccature e ruote storte
+
     const Scheda& scheda() const { return s_; }
+    const Sagoma& sagoma() const { return sagoma_; }
     const Motore& motore() const { return motore_; }
     const StatoVeicolo& stato() const { return st_; }
     double giri() const;                                     // giri al minuto
@@ -86,12 +91,13 @@ public:
     double braccio_post() const { return b_; }
 
 private:
-    void sottopasso(const Comandi& c, const Fondo& f, double h);
+    void sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h);
     double coppia_motrice(const Comandi& c, const std::array<double, 4>& resistente, double h);
 
     Scheda s_;
     Motore motore_;
     std::optional<Convertitore> convertitore_;
+    Sagoma sagoma_;
     StatoVeicolo st_;
     double massa_ = 0.0, massa_cassa_ = 0.0;
     double a_ = 0.0, b_ = 0.0;

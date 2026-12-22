@@ -210,6 +210,10 @@ Scheda Scheda::carica(const std::string& percorso) {
         d.lunghezza = l.numero("lunghezza_mm", 2500, 6500) / 1000.0;
         d.larghezza = l.numero("larghezza_mm", 1200, 2200) / 1000.0;
         d.altezza = l.numero("altezza_mm", 900, 2000) / 1000.0;
+        const double sporge = d.lunghezza - d.passo;
+        if (sporge <= 0.0) l.errore("lunghezza_mm", "deve superare il passo");
+        d.sbalzo_ant = l.numero("sbalzo_ant_mm", 0, 2000, sporge * 430.0) / 1000.0;
+        if (d.sbalzo_ant >= sporge) l.errore("sbalzo_ant_mm", "non lascia posto alla coda");
         l.chiudi();
     }
     s.ant = leggi_asse(t, file, "sospensioni_ant");
