@@ -1,0 +1,116 @@
+#pragma once
+// La carrozzeria di un'auto. Nasce da poche linee longitudinali (sottoporta, spigolo, cintura, gronda, colmo) lette da data/modelli/<id>.toml:
+// fra una linea e l'altra si stende la lamiera. Porte, vetri, fanali e modanature sono segni in metri sulla lamiera, nitidi a ogni distanza.
+// Formato in data/modelli/FORMATO.md.
+
+#include <array>
+#include <string>
+#include <vector>
+
+#include "grafica/luce.hpp"
+#include "grafica/resa.hpp"
+
+namespace octane {
+
+struct Punto2 { float x = 0, y = 0; };
+
+enum class Materia : std::uint8_t { vernice, vernice2, cromo, vetro, nero, griglia, faro, rosso, ambra, retromarcia, targa, piega, fuga, tela, pelle, legno, stoffa, incarnato };
+
+struct Segno {
+    enum Vista : std::uint8_t { lato, sopra, fronte, retro } vista = lato;
+    enum Forma : std::uint8_t { poligono, linea, cerchio } forma = poligono;
+    Materia materia = Materia::vernice;
+    std::vector<Punto2> punti;
+    float misura = 0.0f;        // spessore della linea o raggio del cerchio, m
+    float bordo = 0.0f;         // cornice cromata, m
+    float tono = 0.0f;          // piega: quanto schiarisce (+) o scurisce (-)
+    float passo = 0.0f;         // griglia: distanza fra le barre, m
+    bool verticale = false;     // griglia: barre verticali
+    std::string testo;          // se c'è, la materia riempie solo le lettere
+    float x0 = 0, y0 = 0, x1 = 0, y1 = 0;   // ingombro
+    float distanza(Punto2 p) const;         // negativa dentro
+};
+
+struct Stile_ruota {
+    float raggio = 0.33f, larghezza = 0.17f, cerchio = 0.18f;
+    float bianco0 = 0.0f, bianco1 = 0.0f;   // fascia bianca, raggi in m
+    int fessure = 0;                        // della coppa
+    float fessura0 = 0.0f, fessura1 = 0.0f, fessura_larga = 0.4f;
+    float coppa = 0.0f;                     // raggio della borchia centrale
+    bool verniciata = false;                // cerchio color carrozzeria fuori dalla borchia
+};
+
+struct AspettoAuto {                        // quello che cambia da un quadro all'altro
+    Posa cassa;                             // origine: a terra sotto l'asse anteriore, x avanti, y a sinistra
+    std::array<Posa, 4> ruote;              // centro ruota: AS AD PS PD
+    std::array<float, 4> giro{};            // rad
+    std::array<float, 4> strisciata{};      // rad percorsi durante il quadro
+    Rampa vernice = VERNICE_A, vernice2 = VERNICE_C;
+    bool freno = false, luci = false;
+    std::string targa = "OCTANE";
+    float ombra_propria = 1.0f;             // 0: l'auto è in ombra
+};
+
+class ModelloAuto {
+public:
+    static ModelloAuto carica(const std::string& percorso);   // lancia std::runtime_error con file e campo
+
+    std::string nome;
+    float passo = 2.7f, lunghezza = 4.6f, larghezza = 1.75f, altezza = 1.35f;
+    std::array<float, 2> carreggiata{1.42f, 1.42f};
+    std::array<Punto2, 2> arco{};           // x = raggio, y = altezza del centro sopra il mozzo
+    Stile_ruota ruota;
+    std::vector<std::pair<std::string, Rgb>> colori;
+    std::string colore;                     // quello di listino con cui si presenta
+    Rgb seconda{26, 26, 30};                // fasce, tetto o parafanghi
+
+    // Pose predefinite: ferma, dritta, all'assetto di progetto
+    AspettoAuto fermo(const Posa& a_terra) const;
+
+    struct Vista {                          // una per auto in scena; si riusa di quadro in quadro
+        AspettoAuto aspetto;
+        MagliaVista scocca, interni;
+        std::array<MagliaVista, 4> ruote;
+        std::vector<std::uint8_t> ombra;    // proiezione al suolo, LATO_OMBRA²
+        Posa inversa_ombra;
+        V3 occhio;                          // la camera nel riferimento della cassa
+        V3 sole, su;
+        bool dall_interno = false;          // dal posto di guida: solo cofano, parafanghi e ruote davanti
+    };
+    static constexpr int LATO_OMBRA = 160;
+    static constexpr float CAMPO_OMBRA = 9.0f;   // m
+
+    void prepara(Vista& v, const AspettoAuto& a, const Camera& c, const Luce& l) const;
+    void disegna(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const;
+    // Quanto è in ombra il punto del suolo p (mondo), 0..1
+    static float ombra_al_suolo(const Vista& v, V3 p);
+
+    // Scocca, paraurti e ruote: da dove a dove, m. A destra non ci sono retrovisori, quindi la larghezza si misura di là
+    struct Ingombro { float lungo, largo; };
+    Ingombro ingombro() const;
+
+    V3 occhio_guida() const { return occhio_; }     // gli occhi di chi guida, nel riferimento della cassa
+
+    std::size_t facce() const { return scocca_.facce.size() + interni_.facce.size() + 4 * ruota_.facce.size(); }
+
+private:
+    struct Linea { std::string nome; bool spigolo = true; std::vector<V3> punti; std::vector<bool> angolo; V3 in(float x) const; };
+    void tessi();
+    void maglia_ruota();
+    void arreda();
+    void tubo(Maglia& m, const std::vector<V3>& asse, float alto, float largo, Materia mat, bool chiuso, bool uovo = false) const;
+    void scatola(Maglia& m, V3 centro, V3 mezzi, float smusso, Materia mat) const;
+    Esito lamiera(const Frammento& f, const Vista& v, const Luce& l) const;
+    Esito gomma(const Frammento& f, const Vista& v, const Luce& l, int i, V3 occhio, V3 sole, V3 su) const;
+    static Esito materiale(Materia m, V3 n, V3 vista, const Vista& v, const Luce& l, float luce_diretta);
+
+    std::vector<Linea> linee_;
+    std::vector<Segno> segni_;
+    float muso_ = 0.04f, coda_ = 0.03f;     // bombatura in pianta di frontale e coda
+    Maglia scocca_, interni_, ruota_;
+    float base_parabrezza_ = 0.8f;          // m dietro l'asse anteriore
+    V3 occhio_{-1.7f, 0.36f, 1.1f};
+    int segni_vista_[5]{};                  // i segni sono ordinati per vista
+};
+
+}  // namespace octane

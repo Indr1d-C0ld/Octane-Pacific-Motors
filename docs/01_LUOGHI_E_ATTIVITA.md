@@ -1,0 +1,54 @@
+# Luoghi e attività
+
+Censimento di OCTANE 0.1.0, letto in `gioco/` e nel [manuale](MANUALE.md) il 22/12/2026. Serve a non perdere niente nel passaggio al simulatore. La colonna «Nel simulatore» è una proposta.
+
+## Strade e piste
+
+| Luogo | Oggi | Nel simulatore |
+|---|---|---|
+| Pacific Dragstrip | 402 m, due corsie, verde e falsa partenza | quarto di miglio vero con zona di rallentamento, gomma a terra, temperatura della pista |
+| Collina | 805 m, dosso a 500 m da passare sotto i 120 km/h | dosso vero: le ruote si scaricano perché la strada scende, non per una regola |
+| Passo | 1.350 m, curve diverse ogni giorno, da 3 a 6 barili, guardrail, contatti | tornanti con pendenza e inclinazione, stesso sorteggio per giorno |
+| Litoranea | 1.200 m, arrivo entro il tempo | strada sull'oceano, guida libera; il tratto a tempo è una parte |
+| Passo Alto | 1.550 m, zero urti e limite di usura delle gomme | l'usura nasce dallo scorrimento |
+| Acquedotto | 1.800 m, controlli a 600 e 1.200 m | invariato, con cartelli veri |
+| Grudge Night | 402 m in notturna, 10 piloti, qualifica e quattro turni, quota $30, premi $150, $100 e $50, verdi sfalsati | fari, tribuna, semaforo ad albero, stessi avversari con la fisica del giocatore |
+
+Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $50 e $75, forature, stazione Pacific Service (sosta sotto i 35 km/h, pompa e ponte).
+
+## Luoghi a piedi o fermi
+
+| Luogo | Che cosa si fa |
+|---|---|
+| Pacific Motors, il garage | officina, diagnosi, montaggi, kit, diario, turni di lavoro da $50 |
+| Rimessa | da 4 a 60 posti, auto di riserva, libretto di ogni esemplare |
+| Banco motori | montaggio, curva di coppia, revisione, trasferimento fra auto, prova sonora |
+| Banco cambio e ponte | rapporti, velocità per marcia, prova sui 402 m |
+| Banco sospensioni | assetto e simulazione di rollio |
+| Gommista | gomme singole, cerchi d'epoca, forature, prova sui rulli |
+| Carrozzeria Kustom | livree, fasce, verniciatura |
+| Sunset e Starlite, i Club drive-in | 44 piloti in due serie da 22, sfide, posta in denaro o libretto, finale contro The King |
+| Ritrovi del Sunset | Molo 7, Via dei Palmeti, Belvedere |
+| Ritrovi dello Starlite | Autocinema, Piazza del Neon, Vecchia Stazione |
+| Scuderie dei rivali | visita, storia e auto di ogni pilota |
+| Usato | annunci, trattativa, permuta, passaporto con la storia vera del mezzo |
+| Recupero | aste, demolizioni, pezzi di recupero |
+
+## Attività e sistemi
+
+- **Stagione**: si parte con la Ford Mustang Fastback 1965 e $950. Due vittorie sul rettilineo e due tra Collina e Passo portano alla finale con Vega, che vale $1.200.
+- **Eventi**: fiera, raduno, saldi, sfida. Un programma dei ritrovi che cambia ogni tre giorni.
+- **Meteo**: sereno, pioggia, brezza.
+- **Persone**: legami con i piloti, inviti durante i viaggi, preparatori con quattro proposte di assetto, giacche e colori del personaggio.
+- **Meccanica**: scarico, camme, pastiglie, frizione, cofano, radiatore, dischi, pressione e mescola delle gomme, benzina Regular o High Octane, dieci interventi di riparazione, usura e danni per zona.
+- **Memoria**: 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
+- **Comandi**: tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
+
+## Le sessanta auto
+
+Quarantotto vengono dai due giochi originali, dodici sono aggiunte nostre. Fra le quarantotto ci sono tre coppie simili da distinguere bene:
+- le Corvette 1963 di serie (5 e 36) e quella di The King (25);
+- le Shelby GT500 1969 di serie (32) e di The King (47);
+- le Oldsmobile 88 del 1949 (18) e del 1952 (19).
+
+L'ordine di lavoro segue la distanza fra le auto, non il catalogo: prima sei molto diverse, poi le famiglie che si assomigliano.

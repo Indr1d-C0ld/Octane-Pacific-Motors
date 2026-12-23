@@ -134,7 +134,11 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella giocabile. La parte nuova è per ora il solo **nucleo di simulazione**, senza grafica:
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione** e una prima **guida libera** sulla Litoranea, senza gare, traffico né suono. Guardrail, scarpata e l'auto rivale si toccano davvero.
+
+![Il posto di guida della Mustang Fastback 1965 sulla Litoranea, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
+
+Il nucleo:
 
 - quattro ruote indipendenti con gomme che cedono al carico e slittano, motore, frizione, convertitore, differenziale, sospensioni e freni che si scaldano;
 - una scheda per auto in [`data/auto/`](data/auto/FORMATO.md), con la fonte di ogni valore e il suo grado: documento d'epoca, fonte secondaria o stima;
@@ -145,7 +149,21 @@ OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. 
 
 Le schede sono sei su sessanta: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
-Servono CMake 3.25, Ninja e un compilatore C++20:
+La grafica è un tributo a Street Rod e Street Rod II, con le regole scritte in [02_STILE.md](docs/02_STILE.md):
+
+- si guida dall'abitacolo, diverso per ogni auto, con lo specchietto che mostra davvero chi sta dietro. Un file per auto in [`data/abitacoli/`](data/abitacoli/FORMATO.md);
+- campiture piatte, contorni neri e scacchiera al posto delle sfumature, dentro una tavolozza di 16 rampe da 16 toni;
+- mondo e auto in tre dimensioni, disegnati dal programma pixel per pixel;
+- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Per ora accompagna e non sa scansarsi: non c'è ancora una gara;
+- carrozzerie descritte da poche linee e da segni in metri, un file per auto in [`data/modelli/`](data/modelli/FORMATO.md). Sono tre: Mustang Fastback 1965, Charger Daytona 1969 e Ford V8 Tudor 1932. Una prova confronta le misure con la scheda tecnica;
+- assetto, ruote, sterzo, luci dei freni e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
+- dopo un urto la riga in basso ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
+
+![Gli abitacoli di Mustang, Charger Daytona e Ford V8 1932, e la vista da dietro](docs/img/simulatore_abitacoli.png)
+
+Progetto e tappe sono in [00_VISIONE.md](docs/00_VISIONE.md), il censimento di luoghi e attività in [01_LUOGHI_E_ATTIVITA.md](docs/01_LUOGHI_E_ATTIVITA.md).
+
+Servono CMake 3.25, Ninja e un compilatore C++20. Per il programma con la finestra serve anche SDL3 3.2; se manca si compila tutto il resto:
 
 ```bash
 engine/costruisci.sh
@@ -154,6 +172,25 @@ engine/costruisci.sh
 ```bash
 engine/build/collaudo
 ```
+
+```bash
+engine/build/app/octane --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
+```
+
+Con `--rivale nessuno` si guida da soli.
+
+| Tasto | Effetto |
+|---|---|
+| Frecce o WASD | gas, freno e sterzo |
+| Q, E | marcia sotto, marcia sopra |
+| Spazio, Maiusc | freno a mano, frizione |
+| V | cambia inquadratura |
+| G | guida automatica |
+| R | rimette l'auto in corsia, riparata e con almeno dieci litri di benzina |
+| F1 | aiuti: Turismo, Sportivo, Esperto |
+| F2, F11, P | strumenti, schermo intero, pausa |
+
+Il disegno usa solo il processore: circa 115 ms di calcolo a quadro dall'abitacolo, divisi fra i core disponibili. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro ha richiesto in media fra 44 e 85 ms secondo il carico, cioè 12–22 quadri al secondo. La fluidità su una macchina scarica è da misurare.
 
 ## Sviluppo e test
 

@@ -1,0 +1,65 @@
+# Posto di guida della Ford V8 Tudor 1932. Misure in pixel della tela, 960 × 540.
+# Parabrezza dritto e basso, plancia in lamiera verniciata, strumenti in un pannello ovale al centro, volante grande a quattro razze sottili.
+# Il contagiri sulla colonna è un'aggiunta da hot rod: di serie non c'era. Disposizione a memoria: grado C.
+sguardo = [440, 188, 600]
+occhio = [-0.10, 0.0, -0.12]
+specchio = [474, 82, 118, 32]
+plancia = "vernice"
+sopra = 346
+sotto = 452
+gruppo = [596, 365, 278, 78]
+gruppo_materia = "alluminio"
+leva = [640, 478]
+dadi = true
+
+[volante]
+x = 366
+y = 496
+r = 200
+spessore = 8
+corona = "nero"
+razze = 4
+razze_giro_gradi = 45
+razze_materia = "nero"
+stemma = "V8"
+
+[[vetro]]   # parabrezza piano
+punti = [[208, 62, 12], [836, 62, 12], [844, 336, 12], [198, 336, 12]]
+cornice = "vernice"
+spessore = 9
+
+[[vetro]]   # porta sinistra
+punti = [[-20, 74], [116, 78, 10], [132, 330, 10], [-20, 372]]
+cornice = "vernice"
+spessore = 7
+
+[[vetro]]   # porta destra
+punti = [[916, 78, 10], [990, 74], [990, 338], [922, 326, 10]]
+cornice = "vernice"
+spessore = 7
+
+[[strumento]]
+tipo = "velocita"
+x = 735
+y = 404
+r = 33
+massimo = 90
+
+[[strumento]]
+tipo = "benzina"
+x = 659
+y = 404
+r = 22
+
+[[strumento]]
+tipo = "ampere"
+x = 811
+y = 404
+r = 22
+
+[[strumento]]
+tipo = "giri"
+x = 366
+y = 362
+r = 38
+massimo = 6000

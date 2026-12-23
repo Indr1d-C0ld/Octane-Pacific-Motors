@@ -1,0 +1,74 @@
+# Posto di guida della Dodge Charger Daytona 1969. Misure in pixel della tela, 960 × 540.
+# Strumentazione «Rallye»: contagiri e tachimetro grandi, quattro strumenti piccoli a destra, legno finto e volante con corona in legno. Grado C.
+sguardo = [440, 198, 620]
+occhio = [0.10, 0.0, 0.07]
+esterno = [62, 292, 20]
+specchio = [676, 52, 204, 50]
+plancia = "nero"
+sopra = 340
+sotto = 472
+gruppo = [218, 370, 366, 92]
+gruppo_materia = "nero"
+cassetto = [716, 382, 230, 76]
+scritta = "CHARGER"
+radio = [598, 384, 104, 52]
+leva = [662, 486]
+
+[volante]
+x = 400
+y = 504
+r = 190
+spessore = 9
+corona = "legno"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 2
+stemma = "440"
+
+[[vetro]]
+punti = [[160, 40, 70], [1010, 36], [1010, 338], [214, 344, 26]]
+spessore = 7
+
+[[vetro]]
+punti = [[14, 40, 14], [92, 86, 30], [138, 322, 30], [14, 410, 10]]
+cornice = "nero"
+spessore = 6
+
+[[strumento]]
+tipo = "giri"
+x = 290
+y = 416
+r = 40
+massimo = 7000
+
+[[strumento]]
+tipo = "velocita"
+x = 400
+y = 416
+r = 42
+massimo = 150
+
+[[strumento]]
+tipo = "ampere"
+x = 485
+y = 395
+r = 18
+
+[[strumento]]
+tipo = "olio"
+x = 485
+y = 438
+r = 18
+
+[[strumento]]
+tipo = "acqua"
+x = 536
+y = 395
+r = 18
+
+[[strumento]]
+tipo = "benzina"
+x = 536
+y = 438
+r = 18

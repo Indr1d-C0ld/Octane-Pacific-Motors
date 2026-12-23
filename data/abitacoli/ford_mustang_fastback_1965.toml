@@ -1,0 +1,79 @@
+# Posto di guida della Ford Mustang Fastback 1965. Misure in pixel della tela, 960 × 540.
+# Cinque strumenti tondi, plancia nera a buccia, contagiri e orologio sulla colonna (il Rally-Pac), volante a tre razze forate. Disposizione a memoria: grado C.
+sguardo = [440, 204, 620]
+occhio = [0.10, 0.0, 0.07]
+esterno = [66, 300, 21]
+specchio = [690, 56, 194, 54]
+plancia = "nero"
+sopra = 348
+sotto = 468
+gruppo = [226, 384, 350, 68]
+gruppo_materia = "alluminio"
+cassetto = [716, 384, 226, 74]
+scritta = "MUSTANG"
+radio = [596, 392, 104, 50]
+leva = [660, 484]
+
+[volante]
+x = 402
+y = 502
+r = 188
+spessore = 10
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+stemma = "289"
+
+[[vetro]]   # parabrezza
+punti = [[172, 46, 54], [1010, 42], [1010, 346], [222, 352, 26]]
+spessore = 7.5
+
+[[vetro]]   # deflettore e finestrino
+punti = [[14, 44, 14], [104, 96, 30], [148, 330, 30], [14, 424, 10]]
+spessore = 6.5
+
+[[strumento]]
+tipo = "velocita"
+x = 402
+y = 418
+r = 47
+massimo = 140
+
+[[strumento]]
+tipo = "olio"
+x = 319
+y = 418
+r = 25
+
+[[strumento]]
+tipo = "benzina"
+x = 260
+y = 418
+r = 25
+
+[[strumento]]
+tipo = "acqua"
+x = 485
+y = 418
+r = 25
+
+[[strumento]]
+tipo = "ampere"
+x = 544
+y = 418
+r = 25
+
+[[strumento]]   # Rally-Pac
+tipo = "giri"
+x = 372
+y = 344
+r = 25
+massimo = 6000
+
+[[strumento]]
+tipo = "orologio"
+x = 434
+y = 344
+r = 25

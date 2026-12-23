@@ -1,0 +1,12 @@
+# Litoranea: la strada sull'oceano, verso sud. L'acqua sta a destra, le colline a sinistra.
+# tratti: lunghezza m, raggio m (0 dritto, + curva a sinistra, - a destra), pendenza %
+nome = "Litoranea"
+quota = 31.0          # m sul mare alla partenza
+corsia = 3.45         # m
+banchina = 1.5        # m
+tratti = [
+  [180,    0,  0.0], [220,  320,  1.5], [120,    0,  1.0], [260, -240,  0.5], [ 90,    0, -1.0],
+  [200,  210, -2.0], [240, -300, -1.5], [300,    0,  0.0], [180,  170,  2.0], [160, -190,  2.5],
+  [220,    0,  1.0], [280,  420, -1.0], [200, -230, -3.0], [150,    0, -1.0], [240,  190,  0.0],
+  [260, -260,  1.5], [400,    0,  0.5], [300, -500, -1.0], [220,  240, -0.5], [500,    0,  0.0],
+]
