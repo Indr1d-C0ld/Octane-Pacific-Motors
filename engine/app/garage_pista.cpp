@@ -109,13 +109,26 @@ void Garage::risultato(const Gara& g) {
     s.vinta = !s.ritirato && g.vinta();
     const double tempo = s.io.valida() ? s.io.tempo() : 0;
     s.mia = auto_();
+    // il taccuino: quello che si conta di una gara, prima che i libretti passino di mano
+    partita_.conta("lanci");
+    if (r) partita_.conta("gare");
+    if (s.io.rossa) partita_.conta("rosse");
+    else if (s.io.partita) partita_.conta("reazione_min", s.io.reazione);
+    if (tempo > 0) partita_.conta("quarto_min", tempo), partita_.conta("trappola_max", s.io.v_quarto);
+    if (tempo > 0 && auto_().modifiche() == 0) partita_.conta("quarto_di_serie_min", tempo);
+    if (r && s.vinta && s.lui.valida()) partita_.conta("scarto_min", s.lui.al_traguardo - s.io.al_traguardo);
+    partita_.annota("gara", (r ? std::string(s.vinta ? "BATTUTO " : "BATTUTO DA ") + r->nome : std::string("CONTRO IL CRONOMETRO")) + (tempo > 0 ? ": " + numero(tempo, 2) + " S A " + numero(s.io.v_quarto) + " KM/H" : s.io.rossa ? ": PARTENZA ROSSA" : ": NON ARRIVATO") + (messi && r ? s.vinta ? ", +$" + std::to_string(messi) : ", -$" + std::to_string(messi) : ""));
     if (r) s.sua = sua(), s.soldi = partita_.corsa(r->id, r->borsa, messi, s.vinta, tempo, s.io.v_quarto);
     else s.soldi.record = partita_.cronometro(tempo, s.io.v_quarto);
     s.numero = partita_.vinte + partita_.perse;
+    if (s.soldi.borsa > 0 && s.vinta) partita_.conta("borsa_max", s.soldi.borsa);
     if (in_palio) {
         s.libretto = true, s.ripresa = !partita_.libretti[r->id].presi.empty();
-        if (const Mezzo* m = g.guida().rivale()) s.sua.segna(*m->veicolo, g.guida().chilometri());   // com'è adesso, botte comprese
+        if (const Mezzo* m = g.guida().rivale()) s.sua.segna(*m->veicolo, m->fatica);   // com'è adesso, botte comprese
+        partita_.conta(!s.vinta ? "libretti_persi" : s.ripresa ? "libretti_ripresi" : "libretti_vinti");
+        partita_.annota("gara", s.vinta ? "IL LIBRETTO DELLA " + grande_scritto(s.sua.tipo->modello.nome) + " È MIO" : "PERSO IL LIBRETTO DELLA " + grande_scritto(s.mia.tipo->modello.nome));
         partita_.passa_libretto(r->id, s.sua, s.vinta), posta_ = 0;
+        partita_.diario.primato("", "auto_max", static_cast<double>(partita_.rimessa.size()));
         prendi_auto();
     }
     scontrino_ = std::move(s);
@@ -260,7 +273,7 @@ void Garage::foglio_rosa(Tela& t, int x, int y, const Esemplare& e, const std::s
     Posa_sprite p;
     p.scala = std::min({1.0f, static_cast<float>(f.w - 10) / static_cast<float>(sagoma.w), static_cast<float>(f.h - 12) / static_cast<float>(sagoma.ay)});
     p.x = static_cast<float>(cx) + (static_cast<float>(sagoma.ax) - static_cast<float>(sagoma.w) / 2) * p.scala, p.y = static_cast<float>(f.y + f.h - 8);
-    incolla(t, *s.foglio, s.vista->ruote, p, tinte, ombra_), incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
+    incolla(t, *s.foglio, s.vista->ruote(e.ruote()), p, tinte, ombra_), incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
     t.cornice(f.x - 1, f.y - 1, f.w + 2, f.h + 2, nero);
     // le righe battute a macchina
     int extra = 0;
@@ -310,7 +323,7 @@ void Garage::disegna_firma(Tela& t) {
     const bool tua = !partita_.libretti[r.id].presi.empty();
     for (int y = SCENA; y < QUADRO; ++y) for (int x = 0; x < W; ++x) t.pixel(x, y, ombra_[t.at(x, y)]);
     foglio_rosa(t, 112, SCENA + 14, io, "TU", tinte_, false, banco_.chiedi(io.chiave(io.montati), io.scheda(io.montati)).t400);
-    foglio_rosa(t, 518, SCENA + 14, lei, r.nome, tinte_auto(palette_, lei.tipo->modello, lei.colore, VERNICE_B), true, banco_.chiedi(lei.chiave(lei.montati), lei.scheda(lei.montati)).t400);
+    foglio_rosa(t, 518, SCENA + 14, lei, r.nome, tinte_auto(palette_, lei.tipo->modello, lei.colore, VERNICE_B, lei.veste(lei.stile)), true, banco_.chiedi(lei.chiave(lei.montati), lei.scheda(lei.montati)).t400);
     doppio_.disegna(t, W / 2, 414, tua ? r.nome + " HA GIÀ FIRMATO. SE VINCI TI RIPRENDI L'AUTO, SE PERDI GLIENE LASCI UN'ALTRA" : r.nome + " HA GIÀ FIRMATO. CHI ARRIVA PRIMO TORNA A CASA CON TUTTE E DUE", tinta::SABBIA, Allinea::centro);
     piccolo_.disegna(t, W / 2, 438, "I PEZZI NELLE SCORTE PASSANO CON L'AUTO. DALLA PRIMA GIALLA IN POI RITIRARSI È PERDERE. UN'AUTO PERSA SI PUÒ RIPRENDERE, CORRENDO", tinta::GRIGIO, Allinea::centro);
     for (const bool si : {false, true}) {
@@ -328,7 +341,7 @@ void Garage::disegna_pista(Tela& t) {
     const Esemplare& e = scontrino_ ? scontrino_->mia : auto_();   // finché c'è lo scontrino, in scena restano le auto che hanno corso
     const Rivale* r = sfidante();
     const Esemplare* lei = !r ? nullptr : scontrino_ ? &scontrino_->sua : &sua();
-    if (scontrino_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A);
+    if (scontrino_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile));
     fascia(t, "PACIFIC DRAGSTRIP");
     // il rettilineo vero, visto dal bordo: le due auto stanno muso contro muso nella corsia di qua
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };
@@ -348,7 +361,7 @@ void Garage::disegna_pista(Tela& t) {
         Posa_sprite p;
         const Vignetta& v = s.vista->scocca;
         p.x = static_cast<float>(bordo == 0 ? W / 2 - v.w / 2 + v.ax : gradi > 0 ? bordo - v.w + v.ax : bordo + v.ax), p.y = TERRA_Y;
-        incolla(t, *s.foglio, s.vista->ruote, p, tinte, ombra_);
+        incolla(t, *s.foglio, s.vista->ruote(chi.ruote()), p, tinte, ombra_);
         p.y += static_cast<float>(std::lround(0.5 * (basso[0] + basso[1]) * static_cast<double>(misura)));
         p.pende = std::clamp(static_cast<float>((basso[0] - basso[1]) / chi.tipo->scheda.telaio.passo) * (gradi > 0 ? 1.0f : -1.0f), -0.08f, 0.08f);
         incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
@@ -356,7 +369,7 @@ void Garage::disegna_pista(Tela& t) {
     std::vector<Luogo::Comparsa> scena;
     scena.push_back({via, [&](Tela&, int) {
         if (r) {
-            posa(*lei, tinte_auto(palette_, lei->tipo->modello, lei->colore, VERNICE_B), 90, W - 12);
+            posa(*lei, tinte_auto(palette_, lei->tipo->modello, lei->colore, VERNICE_B, lei->veste(lei->stile)), 90, W - 12);
         }
         posa(e, tinte_, -90, r ? 12 : 0);
     }});
@@ -375,14 +388,9 @@ void Garage::disegna_pista(Tela& t) {
         std::string umore = scontrino_ ? (scontrino_->vinta ? "storto" : "ride") : "serio";
         if (detti < frase.size()) { if (static_cast<int>(da * 9) % 2) umore = "parla"; }
         else if (umore != "ride" && std::fmod(tempo_, 3.7) < 0.14) umore = "chiusi";
-        t.rettangolo_pieno(q.x, q.y, q.w, q.h, CIELO * 16 + 3);
-        for (int y = q.y + 60; y < q.y + q.h; ++y)
-            for (int x = q.x; x < q.x + q.w; ++x) {
-                const int k = (y - q.y - 60) / 28;
-                t.pixel(x, y, static_cast<std::uint8_t>(CIELO * 16 + 3 + k + ((y - q.y - 60) % 28 > 21 && (x + y) % 2)));
-            }
-        Posa_sprite p;
+        Posa_sprite p;                          // dietro c'è il suo posto: il drive-in, l'officina, la costa
         p.x = static_cast<float>(q.x + q.w / 2), p.y = static_cast<float>(q.y + q.h - 2);
+        volti_.incolla(t, volti_.trova(r->id + "_fondo"), 1, p, tinte_uguali(), ombra_);
         volti_.incolla(t, volti_.trova(r->id + "_" + umore), 1, p, tinte_uguali(), ombra_);
         t.cornice(q.x, q.y, q.w, q.h, tinta::FUMO), t.cornice(q.x + 1, q.y + 1, q.w - 2, q.h - 2, tinta::INCHIOSTRO);
         const Rettangolo b = scontrino_ ? Rettangolo{16, SCENA + 14, 300, 170} : Rettangolo{340, SCENA + 14, W - 16 - 172 - 8 - 340, 170};

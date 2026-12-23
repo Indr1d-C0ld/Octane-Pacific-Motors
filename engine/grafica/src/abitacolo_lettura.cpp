@@ -38,7 +38,7 @@ Rettangolo rett(const toml::node_view<const toml::node>& n) {
 }
 }  // namespace
 
-Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio) {
+Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio, const std::map<std::string, std::string>& arredo) {
     toml::table t;
     try {
         t = toml::parse_file(percorso);
@@ -51,7 +51,8 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     if (T["specchio"]) a.specchio = rett(T["specchio"]);
     a.gruppo_ = rett(T["gruppo"]), a.cassetto_ = rett(T["cassetto"]), a.radio_ = rett(T["radio"]);
     a.plancia_ = T["plancia"].value_or(a.plancia_), a.gruppo_materia_ = T["gruppo_materia"].value_or(a.gruppo_materia_), a.scritta_ = T["scritta"].value_or(std::string{});
-    a.sopra_ = T["sopra"].value_or(a.sopra_), a.sotto_ = T["sotto"].value_or(a.sotto_), a.dadi_ = T["dadi"].value_or(false);
+    a.sopra_ = T["sopra"].value_or(a.sopra_), a.sotto_ = T["sotto"].value_or(a.sotto_), a.dadi_ = T["dadi"].value_or(false) ? "rossi" : "";
+    a.statuina_x_ = T["statuina_x"].value_or(a.statuina_x_);
     if (const auto* o = T["occhio"].as_array(); o && o->size() == 3) a.occhio = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* o = T["esterno"].as_array(); o && o->size() == 3) a.esterno_ = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* l = T["leva"].as_array(); l && l->size() == 2) a.leva_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
@@ -60,6 +61,20 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     a.razze_ = v["razze"].value_or(a.razze_), a.fori_ = v["fori"].value_or(0), a.razze_giro_ = v["razze_giro_gradi"].value_or(0.0f) * 3.14159265f / 180, a.corona_ = v["corona"].value_or(a.corona_);
     a.razze_materia_ = v["razze_materia"].value_or(a.razze_materia_), a.stemma_ = v["stemma"].value_or(a.stemma_), a.clacson_ = v["clacson"].value_or(false);
     a.volante_schiaccia_ = std::clamp(v["schiaccia"].value_or(0.0f), 0.0f, 0.4f);
+    for (const auto& [voce, come] : arredo) {   // chi guida ci ha messo le mani
+        if (!arredo_noto(voce, come)) errore(percorso, "arredo sconosciuto «" + voce + " = " + come + "»");
+        if (voce == "corona") a.corona_ = come;
+        if (voce == "razze_materia") a.razze_materia_ = come;
+        if (voce == "razze") a.razze_ = std::stoi(come), a.razze_giro_ = a.razze_ == 4 ? 0.785f : a.razze_ == 3 ? 0.524f : a.razze_ == 5 ? 0.314f : 0.0f;
+        if (voce == "fori") a.fori_ = std::stoi(come);
+        if (voce == "schiaccia") a.volante_schiaccia_ = come == "0" ? 0.0f : 0.15f;
+        if (voce == "clacson") a.clacson_ = come == "si";
+        if (voce == "plancia") a.plancia_ = come;
+        if (voce == "gruppo") a.gruppo_materia_ = come;
+        if (voce == "pomello") a.pomello_ = come;
+        if (voce == "dadi") a.dadi_ = come;
+        if (voce == "statuina") a.statuina_ = come;
+    }
     if (const auto* e = T["cupola"].as_array())
         for (const auto& n : *e) {
             const auto* p = (*n.as_table())["punti"].as_array();

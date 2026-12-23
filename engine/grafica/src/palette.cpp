@@ -1,10 +1,14 @@
 #include "grafica/palette.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <cstdint>
 #include <fstream>
 #include <iterator>
+#include <map>
 #include <stdexcept>
+#include <vector>
 
 namespace octane {
 
@@ -76,10 +80,52 @@ std::uint8_t vicino(const Palette& p, Lab c) {
 }
 }  // namespace
 
+// I colori fissi sono pochi: se ogni tono cercasse per conto suo il più vicino, una fascia crema diventerebbe pesca, pistacchio e grigio.
+// Qui si sceglie la scala intera: vicina alla tinta voluta, che sale sempre in luce, e che cambia rampa e colore il meno possibile
 void Palette::ritingi(Tinte& t, Rampa da, Rgb colore) const {
+    constexpr int DA = ASFALTO * 16, QUANTI = VERNICE_A * 16 - DA;
+    std::uint64_t chiave = 1469598103934665603ull;
+    const auto impasta = [&](Rgb c) { for (const std::uint8_t b : c) chiave = (chiave ^ b) * 1099511628211ull; };
+    impasta(colore);
+    for (int j = 0; j < QUANTI; ++j) impasta(rgb(DA + j));
+    static thread_local std::map<std::uint64_t, std::array<std::uint8_t, 16>> gia;
+    const auto nota = gia.find(chiave);
+    if (nota != gia.end()) { std::copy(nota->second.begin(), nota->second.end(), t.begin() + da * 16); return; }
+
     Palette p = *this;
     p.vernicia(da, colore);
-    for (int i = 0; i < 16; ++i) t[static_cast<std::size_t>(da * 16 + i)] = vicino(*this, oklab(p.rgb(da * 16 + i)));
+    std::vector<Lab> c(static_cast<std::size_t>(QUANTI));
+    for (int j = 0; j < QUANTI; ++j) c[static_cast<std::size_t>(j)] = oklab(rgb(DA + j));
+    std::array<Lab, 16> v;
+    for (int i = 0; i < 16; ++i) v[static_cast<std::size_t>(i)] = oklab(p.rgb(da * 16 + i));
+    const auto quadro = [](double x) { return x * x; };
+    const auto lontano = [&](Lab x, Lab q) {      // il verde che non c'entra si nota più di ogni altro scarto
+        return 1.3 * quadro(q.l - x.l) + 1.6 * ((x.a > -0.015 && q.a < -0.006 ? 8.0 : 1.0) * quadro(q.a - x.a) + quadro(q.b - x.b));
+    };
+    std::vector<double> costo(c.size()), dopo(c.size());
+    std::array<std::vector<int>, 16> prima;
+    for (std::size_t j = 0; j < c.size(); ++j) costo[j] = lontano(v[0], c[j]);
+    for (std::size_t i = 1; i < 16; ++i) {
+        prima[i].assign(c.size(), 0);
+        for (std::size_t j = 0; j < c.size(); ++j) {
+            double migliore = 1e9;
+            for (std::size_t k = 0; k < c.size(); ++k) {
+                const double q = costo[k] + (j / 16 != k / 16 ? 0.002 : 0.0) + (c[j].l < c[k].l - 0.004 ? 0.02 : 0.0) + 1.5 * (quadro(c[j].a - c[k].a - v[i].a + v[i - 1].a) + quadro(c[j].b - c[k].b - v[i].b + v[i - 1].b));
+                if (q < migliore) migliore = q, prima[i][j] = static_cast<int>(k);
+            }
+            dopo[j] = migliore + lontano(v[i], c[j]);
+        }
+        costo.swap(dopo);
+    }
+    std::array<std::uint8_t, 16> scala{};
+    int j = static_cast<int>(std::min_element(costo.begin(), costo.end()) - costo.begin());
+    for (std::size_t i = 16; i-- > 0;) {
+        scala[i] = static_cast<std::uint8_t>(DA + j);
+        if (i) j = prima[i][static_cast<std::size_t>(j)];
+    }
+    if (gia.size() > 512) gia.clear();
+    gia.emplace(chiave, scala);
+    std::copy(scala.begin(), scala.end(), t.begin() + da * 16);
 }
 
 Tinte Palette::ombra(double quanto) const {

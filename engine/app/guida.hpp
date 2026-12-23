@@ -12,11 +12,12 @@
 #include "grafica/caratteri.hpp"
 #include "grafica/foglio.hpp"
 #include "grafica/luogo.hpp"
-#include "suono.hpp"
 #include "grafica/modello_auto.hpp"
 #include "nucleo/aiuti.hpp"
 #include "nucleo/scontro.hpp"
 #include "nucleo/veicolo.hpp"
+#include "pezzi.hpp"
+#include "suono.hpp"
 
 namespace octane {
 
@@ -32,6 +33,9 @@ struct Allestimento {
     std::array<double, SPIGOLI> ammaccatura{};
     std::array<double, 2> storta{};
     Voce voce;
+    std::vector<Veste> veste;                                  // tetto, cerchi, livrea e il resto, se non sono di fabbrica
+    std::map<std::string, std::string> arredo;                 // volante, pomello, dadi e il resto del posto di guida
+    int cerchi = 0;                                            // il disegno delle ruote, fra quelli dei fogli
     bool danni_restano = false;                                // il soccorso raddrizza le ruote ma la lamiera si paga in officina
     static Allestimento di_serie(const std::string& id, const std::string& colore = "");
 };
@@ -54,11 +58,13 @@ public:
 
     std::string id;
     Voce voce;
+    int cerchi = 0;                                            // il disegno delle ruote nei fogli
     ModelloAuto modello;
     std::array<double, 2> ribasso{0, 0};
     std::unique_ptr<Veicolo> veicolo;
     Pilota pilota{Aiuti::turismo()};
     Comandi ultimi;
+    Fatica fatica;                                             // quello che gomme, freni, frizione e motore hanno lavorato da quando è uscita
     Percorso::Posto posto{0, 0};
     float dir0 = 0, corsia;
     bool spostata = false;                                     // appena collocata a mano: i contatti in corso non valgono più
@@ -70,6 +76,7 @@ public:
 private:
     Fondo fondo() const;
     std::span<const Barriera> barriere();                      // guardrail e scarpata attorno all'auto, nelle coordinate del suo stato
+    void stanca();                                             // un PASSO di fatica
     Comandi alla_linea(const ComandiGiocatore& c) const;
     const Percorso& p_;
     const Luogo& bordi_;
@@ -111,7 +118,8 @@ public:
     float scarto() const { return io_.posto.d; }
     float distacco() const { return rivale_ ? rivale_->posto.s - io_.posto.s : 0.0f; }   // m, + se il rivale è davanti
     int rientri() const { return rientri_; }
-    double chilometri() const { return metri_ * 1e-3; }       // fatti da quando si è partiti
+    double chilometri() const { return io_.fatica.km; }       // fatti da quando si è partiti
+    const Fatica& fatica() const { return io_.fatica; }
     Abitacolo::Lettura lettura() const;                       // quello che segnano gli strumenti dell'abitacolo
     std::string messaggio() const;
     void annuncia(const std::string& s) { annuncio_ = s; }    // una riga del direttore, che viene prima delle altre
@@ -160,7 +168,7 @@ private:
     float da_fumare_ = 0;
     std::uint32_t sbuffi_ = 0;
 
-    double resto_ = 0, tempo_ = 0, metri_ = 0;
+    double resto_ = 0, tempo_ = 0;
     bool danni_restano_ = false;
     std::string annuncio_;
     float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
@@ -173,7 +181,7 @@ private:
 // I fogli di un'auto, letti una volta sola finché qualcuno li tiene
 std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id);
 // Dal colore di listino alle tinte degli sprite: riempie il banco di vernice e ridipinge le seconde tinte. Lancia std::runtime_error se il colore non c'è
-Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco);
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste = {});
 
 // Le due fasce delle viste esterne, come in gioco/: sopra il percorso e il rivale, sotto velocità, giri, livelli e messaggi
 inline constexpr int FASCIA_ALTA = 36, FASCIA_BASSA = 436;

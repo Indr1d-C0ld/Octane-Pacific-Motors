@@ -20,13 +20,13 @@ Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $
 
 | Luogo | Che cosa si fa |
 |---|---|
-| Pacific Motors, il garage | officina, diagnosi, montaggi, kit, diario, turni di lavoro da $50 |
+| Pacific Motors, il garage | **c'è**: officina, montaggi, tarature, ricambi, stile, taccuino, lavoro da $50. Mancano diagnosi e kit |
 | Rimessa | da 4 a 60 posti, auto di riserva, libretto di ogni esemplare |
-| Banco motori | montaggio, curva di coppia, revisione, trasferimento fra auto, prova sonora |
+| Banco motori | **c'è** per montaggio, curva di coppia e registrazioni. Manca il trasferimento fra auto |
 | Banco cambio e ponte | rapporti, velocità per marcia, prova sui 402 m |
 | Banco sospensioni | assetto e simulazione di rollio |
 | Gommista | gomme singole, cerchi d'epoca, forature, prova sui rulli |
-| Carrozzeria Kustom | livree, fasce, verniciatura |
+| Carrozzeria Kustom | **c'è** in officina, fra le voci di stile |
 | Sunset e Starlite, i Club drive-in | 44 piloti in due serie da 22, sfide, posta in denaro o libretto, finale contro The King |
 | Ritrovi del Sunset | Molo 7, Via dei Palmeti, Belvedere |
 | Ritrovi dello Starlite | Autocinema, Piazza del Neon, Vecchia Stazione |
@@ -41,7 +41,7 @@ Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $
 - **Meteo**: sereno, pioggia, brezza.
 - **Persone**: legami con i piloti, inviti durante i viaggi, preparatori con quattro proposte di assetto, giacche e colori del personaggio.
 - **Meccanica**: scarico, camme, pastiglie, frizione, cofano, radiatore, dischi, pressione e mescola delle gomme, benzina Regular o High Octane, dieci interventi di riparazione, usura e danni per zona.
-- **Memoria**: 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
+- **Memoria** (nel simulatore: 314 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
 - **Comandi**: tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
 
 ## Le sessanta auto

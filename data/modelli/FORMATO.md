@@ -14,7 +14,8 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 | `bombatura_muso`, `bombatura_coda` | quanto il centro sporge rispetto ai lati, visto dall'alto |
 | `targa` | testo scritto sulla targa negli sprite: lettere maiuscole, cifre e spazi, al massimo sette caratteri |
 | `seconda_tinta` | fasce, parafanghi, tetto: materia `vernice2` |
-| `[ruota]` | `raggio`, `larghezza`, `cerchio`, `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `verniciata` |
+| `[ruota]` | `raggio`, `larghezza`, `cerchio`, `fascia` (`bianca`, `nera`, `rossa`), `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `dadi`, `dadi_raggio`, `verniciata` |
+| `[[altra_ruota]]` | un altro disegno di cerchio, con i soli campi che cambiano rispetto a `[ruota]`. Al massimo tre. I pezzi del gruppo `ruote` dell'officina li richiamano per numero: 1 è il primo |
 | `[colori]` | nome = [rosso, verde, blu]. I nomi sono quelli dei listini dell'epoca, i valori sono stime a occhio: grado C |
 
 ## Linee
@@ -33,8 +34,17 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 
 - `vista`: `lato` (x, z), `sopra` (x, y), `fronte` e `retro` (y, z). Per le forme che attraversano il centro, `y` parte da un valore negativo.
 - una forma: `poligono = […]`, `linea = […]` con `spessore`, `cerchio = [a, b, raggio]`.
-- `materia`: `vetro`, `cromo`, `nero`, `griglia` (con `passo` e `verticale`), `faro`, `rosso`, `ambra`, `retromarcia`, `targa`, `vernice`, `vernice2`, `tela`, `fuga` (giunto fra lamiere), `piega` (con `tono`: positivo prende luce, negativo resta in ombra).
+- `materia`: `vetro`, `cromo`, `nero`, `griglia` (con `passo` e `verticale`), `faro`, `rosso`, `ambra`, `retromarcia`, `targa`, `vernice`, `vernice2`, `livrea`, `fianchi`, `tela`, `fuga` (giunto fra lamiere), `piega` (con `tono`: positivo prende luce, negativo resta in ombra).
 - `bordo`: cornice cromata. `testo`: la materia riempie solo le lettere.
+
+## Zone da ritingere
+
+L'officina cambia tinta a queste parti senza rifare gli sprite. Finché nessuno le tinge sono come uscite di fabbrica.
+
+- `livrea` e `fianchi`: segni con quella materia. Di fabbrica hanno il colore della carrozzeria e **non si vedono**. Ogni auto ci mette le sue: strisce Le Mans, fiamme, fascia fra le lame, pinne. Una scritta va in positivo, perché ritagliata non si può.
+- **Tetto, vetri, cerchi, borchie, fascia delle gomme, sedili**: li riconosce da solo il programma che fotografa la maquette.
+
+Per vederle: `--prova` accetta in coda una veste, per esempio `"livrea=20,20,24;tetto=240,230,200"`, e il numero del cerchio.
 
 ## Tubi
 

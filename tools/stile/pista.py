@@ -12,68 +12,16 @@ from math import pi, sin
 import numpy as np
 
 import paesaggio as P
+from figure import Chi, metti
 from paesaggio import ALTO, ASFALTO, CIELO, CIPRESSO, CROMO, LARGO, LUCI, MARE, MISURE, NEUTRO, NUVOLE, PAGLIA, SISTEMA, SOLE, TERRA, USCITA, VERDE, VETRO, Foglio, c
 
-PELLE = ((c(LUCI, 11), c(LUCI, 13), c(LUCI, 10)), (c(LUCI, 12), c(LUCI, 14), c(LUCI, 10)), (c(LUCI, 10), c(LUCI, 12), c(LUCI, 6)), (c(LUCI, 6), c(LUCI, 7), c(TERRA, 3)))      # base, luce, ombra
-CAPELLI = ((TERRA, 1), (ASFALTO, 1), (PAGLIA, 7), (TERRA, 4), (PAGLIA, 9), (NEUTRO, 8), (ASFALTO, 3))
-MAGLIE = ((LUCI, 3), (MARE, 8), (NEUTRO, 13), (PAGLIA, 10), (CIPRESSO, 7), (CIELO, 7), (TERRA, 8), (ASFALTO, 7), (NEUTRO, 11), (MARE, 5), (NUVOLE, 9), (VERDE, 8), (CIELO, 10), (SISTEMA, 12))
+GENTE = 61          # quante persone diverse ci sono in giro
 
 
-def persona(f, x, y, seme, k=1.0, su=False, intera=False, maglia=None, berretto=None):
-    """Mezzo busto seduto, o figura intera. x al centro, y ai piedi della parte che si vede; k: quanto è rimpicciolita dalla distanza."""
-    r = np.random.default_rng(seme)
-    base, luce, buio = PELLE[r.integers(len(PELLE))]
-    mr, mt = maglia or MAGLIE[r.integers(len(MAGLIE))]
-    hr, ht = CAPELLI[r.integers(len(CAPELLI))]
-    donna = r.random() < 0.4 and berretto is None
-    fine = f.m * k > 20
-    h = 0.0
-    if intera:       # gambe
-        pr, pt = ((ASFALTO, 5), (MARE, 4), (TERRA, 3), (ASFALTO, 2), (NEUTRO, 7))[r.integers(5)]
-        for l in (-1, 1):
-            f.rett(x + (0.02 if l > 0 else -0.17) * k, y, x + (0.17 if l > 0 else -0.02) * k, y + 0.84 * k, c(pr, pt + (1 if l > 0 else -1)))
-            f.rett(x + (0.02 if l > 0 else -0.20) * k, y, x + (0.20 if l > 0 else -0.02) * k, y + 0.07 * k, c(ASFALTO, 1))
-        h = 0.80
-    spalla, vita, alto = (0.19 if donna else 0.23), (0.14 if donna else 0.17), 0.52
-    yb = y + h * k
-    f.poli([(x - vita * k, yb), (x - spalla * k, yb + (alto - 0.10) * k), (x - 0.10 * k, yb + alto * k), (x + 0.10 * k, yb + alto * k), (x + spalla * k, yb + (alto - 0.10) * k), (x + vita * k, yb)], c(mr, mt))
-    f.poli([(x + 0.05 * k, yb), (x + 0.09 * k, yb + (alto - 0.02) * k), (x + spalla * k, yb + (alto - 0.10) * k), (x + vita * k, yb)], c(mr, mt + 2))
-    f.poli([(x - vita * k, yb), (x - spalla * k, yb + (alto - 0.10) * k), (x - 0.13 * k, yb + (alto - 0.06) * k), (x - 0.09 * k, yb)], c(mr, mt - 2))
-    if fine and r.random() < 0.3:          # righe, cravatta o bottoni
-        for i in range(3):
-            f.rett(x - 0.15 * k, yb + (0.08 + i * 0.13) * k, x + 0.15 * k, yb + (0.12 + i * 0.13) * k, c(NEUTRO, 12 if mr != NEUTRO else 6))
-    # braccia: in alto se esulta, altrimenti lungo il corpo
-    for l in (-1, 1):
-        s = max(1, 0.085 * k * f.m)
-        t = mt + (1 if l > 0 else -3)
-        if su and r.random() < 0.75:
-            gx, gy = x + l * (0.26 + 0.12 * r.random()) * k, yb + (0.72 + 0.10 * r.random()) * k
-            f.linea(x + l * 0.19 * k, yb + 0.42 * k, gx, gy, c(mr, t), s), f.linea(gx, gy, gx - l * 0.04 * k, gy + 0.22 * k, base, s), f.tondo(gx - l * 0.05 * k, gy + 0.25 * k, 0.045 * k, luce)
-        else:
-            f.linea(x + l * 0.20 * k, yb + 0.40 * k, x + l * 0.22 * k, yb + 0.12 * k, c(mr, t), s), f.linea(x + l * 0.22 * k, yb + 0.14 * k, x + l * 0.17 * k, yb + 0.02 * k, base if l > 0 else buio, s)
-    # testa
-    yh = yb + (alto + 0.13) * k
-    f.rett(x - 0.05 * k, yb + (alto - 0.03) * k, x + 0.05 * k, yh, buio)
-    if donna:
-        f.tondo(x - 0.01 * k, yh - 0.02 * k, 0.155 * k, c(hr, ht), 0.185 * k)
-    f.tondo(x, yh, 0.105 * k, base, 0.135 * k)
-    if fine:
-        f.poli([(x + 0.03 * k, yh - 0.11 * k), (x + 0.03 * k, yh + 0.07 * k), (x + 0.10 * k, yh + 0.05 * k), (x + 0.08 * k, yh - 0.07 * k)], luce)
-        occhio = c(ASFALTO, 1)
-        if r.random() < 0.25:
-            f.rett(x - 0.09 * k, yh - 0.005 * k, x + 0.10 * k, yh + 0.045 * k, occhio)                         # occhiali da sole
-        else:
-            f.rett(x - 0.055 * k, yh, x - 0.02 * k, yh + 0.035 * k, occhio), f.rett(x + 0.03 * k, yh, x + 0.065 * k, yh + 0.035 * k, occhio)
-        f.rett(x - 0.03 * k, yh - 0.075 * k, x + 0.045 * k, yh - 0.05 * k, c(LUCI, 1) if not su else c(SISTEMA, 1))
-    # capelli o cappello
-    if berretto is not None or r.random() < 0.18:
-        br, bt = berretto or ((LUCI, 3), (NEUTRO, 13), (PAGLIA, 10), (MARE, 6))[r.integers(4)]
-        f.poli([(x - 0.115 * k, yh + 0.045 * k), (x - 0.10 * k, yh + 0.13 * k), (x, yh + 0.17 * k), (x + 0.10 * k, yh + 0.13 * k), (x + 0.115 * k, yh + 0.045 * k)], c(br, bt))
-        f.rett(x - 0.02 * k, yh + 0.045 * k, x + 0.17 * k, yh + 0.075 * k, c(br, bt - 3))
-    else:
-        f.poli([(x - 0.115 * k, yh - 0.02 * k), (x - 0.12 * k, yh + 0.09 * k), (x - 0.06 * k, yh + 0.16 * k), (x + 0.06 * k, yh + 0.16 * k), (x + 0.115 * k, yh + 0.08 * k), (x + 0.105 * k, yh + 0.03 * k), (x + 0.04 * k, yh + 0.075 * k), (x - 0.07 * k, yh + 0.06 * k)], c(hr, ht))
-        if fine:
-            f.linea(x + 0.02 * k, yh + 0.145 * k, x + 0.10 * k, yh + 0.10 * k, c(hr, ht + 3), 1)
+def persona(f, x, y, seme, k=1.0, su=False, intera=False, chi=""):
+    """Uno del pubblico: mezzo busto seduto, o figura intera. x al centro, y ai piedi della parte che si vede; k: quanto è rimpicciolita dalla distanza."""
+    s = seme % GENTE
+    metti(f, x, y, f.m * k, s, Chi(s).acceso if su else "", intera, chi)
 
 
 def bandierina(f, x, y, fase, rampa, tono, alta=1.9):
@@ -180,7 +128,7 @@ def torre(m, _=0):
     f.rett(-2.7, 6.45, 2.5, 7.9, c(SISTEMA, 6))
     for i, x in enumerate((-2.6, -1.3, 0.0, 1.3)):
         f.rett(x, 6.55, x + 1.12, 7.8, c(PAGLIA, 11 if i else 9)), f.rett(x, 6.55, x + 1.12, 6.8, c(PAGLIA, 8)), f.linea(x + 0.2, 6.9, x + 0.7, 7.7, c(PAGLIA, 14), max(1, 0.05 * m))
-    persona(f, -0.6, 6.55, 3, 0.95), persona(f, 0.75, 6.55, 8, 0.95), persona(f, 1.85, 6.55, 21, 0.95, berretto=(NEUTRO, 13))
+    persona(f, -0.6, 6.55, 3, 0.95, chi="cronometrista"), persona(f, 0.75, 6.55, 8, 0.95), persona(f, 1.85, 6.55, 21, 0.95, chi="cronometrista")
     f.rett(-3.5, 8.4, 3.3, 8.75, c(TERRA, 2)), f.rett(-3.5, 8.62, 3.3, 8.75, c(LUCI, 3)), f.rett(-3.5, 8.70, 3.3, 8.75, c(PAGLIA, 12))
     # l'orologio e la scritta sul tetto
     f.rett(-3.3, 8.95, 3.1, 10.15, c(SISTEMA, 6)), f.rett(-3.2, 9.03, 3.0, 10.07, c(CIPRESSO, 3)), f.scritta("DRAGSTRIP", -0.1, 9.24, 0.62, c(SISTEMA, 12))
@@ -312,11 +260,9 @@ def gente(m, seme):
 
 
 def mossiere(m, su):
-    """Chi dà il via: camicia bianca, berretto rosso, e il braccio che indica l'albero."""
-    f = Foglio(1.8, 2.6, m)
-    persona(f, 0, 0, 5, 1.02, intera=True, maglia=(NEUTRO, 13), berretto=(LUCI, 3))
-    if su:
-        f.linea(0.2, 1.26, 0.52, 1.72, c(NEUTRO, 14), max(1, 0.09 * m)), f.linea(0.52, 1.72, 0.60, 2.12, c(LUCI, 12), max(1, 0.07 * m)), f.linea(0.60, 2.1, 0.62, 2.28, c(LUCI, 13), max(1, 0.05 * m))
+    """Chi dà il via: camicia bianca e cravatta, berretto rosso, cuffia, la tavoletta con le coppie in griglia. Il braccio alzato indica l'albero."""
+    f = Foglio(1.9, 2.7, m)
+    metti(f, 0, 0, m * 1.02, 5, "via" if su else "penzola", True, "mossiere")
     return f
 
 
@@ -407,11 +353,14 @@ def cielo():
 
 def main():
     P.COSE = COSE
+    import os
+    import tempfile
     from concurrent.futures import ProcessPoolExecutor
 
     from fogli import impagina, salva
     elenco = [(n, m) for n, (_, _, misure) in COSE.items() for m in misure]
-    with ProcessPoolExecutor(8) as ex:
+    with tempfile.TemporaryDirectory() as fatte, ProcessPoolExecutor(10) as ex:
+        os.environ["FIGURE_FATTE"] = fatte
         attesa = ex.submit(cielo)
         fatti = dict(ex.map(P.lavoro, elenco, chunksize=2))
         fondale = attesa.result()

@@ -1,0 +1,915 @@
+# Gli obiettivi. Li legge Obiettivi::carica (engine/app/diario.cpp); le icone le disegna tools/stile/traguardi.py, che controlla che ci siano tutte.
+#   [[categoria]]  id, nome: nell'ordine in cui si sfogliano. L'id decide la forma della cornice dell'icona
+#   [[serie]]      quattro gradi, bronzo argento oro platino: quattro nomi, quattro soglie sempre più difficili (calanti con sotto = true), un testo con {n}; uno: il testo se la soglia è 1
+#   [[impresa]]    un obiettivo solo; segreta = true: finché non arriva non si dice che cos'è
+# conta: un contatore del diario; «vinte:*» quante chiavi cominciano così; «modelli:km:20» quanti modelli ne hanno almeno 20; «ford_v8_tudor_1932|km» di un modello solo.
+# Le soglie si scrivono al massimo con un decimale: con due, il testo arrotonda.
+#
+# Da dove vengono i numeri: tempi, velocità, cavalli, giri e temperature dei freni sono stati provati con il nucleo, di serie e con i pezzi migliori, il 23/12/2026.
+# Sulla Litoranea comandano le curve: oltre i 250 all'ora si arriva solo in fondo al Drag.
+
+versione = 1
+
+[[categoria]]
+id = "strada"
+nome = "Strada"
+[[categoria]]
+id = "guida"
+nome = "Guida"
+[[categoria]]
+id = "pista"
+nome = "Pista"
+[[categoria]]
+id = "rivali"
+nome = "Rivali"
+[[categoria]]
+id = "officina"
+nome = "Officina"
+[[categoria]]
+id = "stile"
+nome = "Stile"
+[[categoria]]
+id = "affari"
+nome = "Affari"
+[[categoria]]
+id = "rimessa"
+nome = "Rimessa"
+[[categoria]]
+id = "disastri"
+nome = "Disastri"
+[[categoria]]
+id = "marche"
+nome = "Marche"
+[[categoria]]
+id = "imprese"
+nome = "Imprese"
+
+# ---------------------------------------------------------------- strada
+
+[[serie]]
+id = "chilometri"                       # la Highway 1 è lunga 1.055 km
+categoria = "strada"
+conta = "km"
+nomi = ["Fuori porta", "Gita al faro", "Fino a San Francisco", "Tutta la Highway 1"]
+soglie = [25, 150, 500, 1055]
+testo = "Percorri {n} km, su strada o in pista."
+
+[[serie]]
+id = "velocita"
+categoria = "strada"
+conta = "kmh_max"
+nomi = ["Oltre il limite", "Club delle 100 miglia", "Ago a fondo scala", "Fuori dal quadrante"]
+soglie = [130, 161, 210, 250]
+testo = "Tocca i {n} km/h con un'auto qualsiasi."
+
+[[serie]]
+id = "sorpassi"
+categoria = "strada"
+conta = "sorpassi"
+nomi = ["Freccia a sinistra", "Permesso, grazie", "Corsia di sorpasso", "Davanti a tutti"]
+soglie = [1, 10, 40, 120]
+testo = "Fai {n} sorpassi sulla Litoranea."
+uno = "Sorpassa un'auto sulla Litoranea."
+
+[[serie]]
+id = "abitacolo"
+categoria = "strada"
+conta = "km_abitacolo"
+nomi = ["Mani sul volante", "Gomito al finestrino", "Di casa al posto guida", "Un tutt'uno col sedile"]
+soglie = [10, 60, 250, 600]
+testo = "Guida per {n} km con la vista dall'abitacolo."
+
+[[serie]]
+id = "uscita"
+categoria = "strada"
+conta = "uscita_max"
+nomi = ["Giretto dopo cena", "Ancora una curva", "Non aspettatemi", "La cena è fredda"]
+soglie = [5, 12, 25, 40]
+testo = "Percorri {n} km in una sola uscita, senza rientrare."
+
+[[serie]]
+id = "tramonti"
+categoria = "strada"
+conta = "uscite_strada"
+nomi = ["Luce buona", "Appuntamento col sole", "Cliente fisso del mare", "Custode del tramonto"]
+soglie = [3, 20, 75, 200]
+testo = "Esci {n} volte sulla Litoranea."
+
+# ---------------------------------------------------------------- guida
+
+[[serie]]
+id = "esperto"
+categoria = "guida"
+conta = "km_esperto"
+nomi = ["Via le rotelle", "Cuffia e occhialoni", "Senza rete", "Pilota vero"]
+soglie = [5, 40, 150, 400]
+testo = "Guida per {n} km con gli aiuti su Esperto."
+
+[[serie]]
+id = "derapate"
+categoria = "guida"
+conta = "derapata_m"
+nomi = ["Strada sdrucciolevole", "Coda leggera", "Controsterzo", "Di traverso di mestiere"]
+soglie = [100, 1500, 8000, 30000]
+testo = "Derapa per {n} metri in tutto."
+
+[[serie]]
+id = "testacoda"
+categoria = "guida"
+conta = "testacoda"
+nomi = ["Giro di valzer", "Trottola", "Giostra", "Mal di mare"]
+soglie = [1, 10, 40, 100]
+testo = "Fai {n} testacoda."
+uno = "Fai un testacoda."
+
+[[serie]]
+id = "fumo"
+categoria = "guida"
+conta = "fumo_s"
+nomi = ["Filo di fumo", "Nebbia in riviera", "Cortina fumogena", "Avviso ai naviganti"]
+soglie = [10, 90, 400, 1500]
+testo = "Fai fumare le gomme per {n} secondi in tutto."
+
+[[serie]]
+id = "scatto"
+categoria = "guida"
+conta = "g_scatto_max"
+nomi = ["Schiena al sedile", "Il muso si alza", "Cappello perso", "Ruote al cielo"]
+soglie = [0.4, 0.5, 0.6, 0.7]
+testo = "Accelera con una spinta di {n} g."
+
+[[serie]]
+id = "frenata"
+categoria = "guida"
+conta = "g_frenata_max"
+nomi = ["Piede sul freno", "Cinture, se ci sono", "Muso a terra", "Ancora gettata"]
+soglie = [0.7, 0.8, 0.9, 1]
+testo = "Frena con una decelerazione di {n} g."
+
+[[serie]]
+id = "cambiate"
+categoria = "guida"
+conta = "cambiate"
+nomi = ["Prima, seconda, terza", "Doppietta", "Polso sciolto", "Palla otto"]
+soglie = [50, 500, 2500, 8000]
+testo = "Sali di marcia {n} volte con un cambio manuale."
+
+[[serie]]
+id = "tegamino"
+categoria = "guida"
+conta = "freni_max"
+nomi = ["Tamburi tiepidi", "Uovo al tegamino", "Colazione completa", "Ferri da fabbro"]
+soglie = [150, 230, 310, 390]
+testo = "Scalda un freno fino a {n} gradi."
+
+# ---------------------------------------------------------------- pista
+
+[[serie]]
+id = "vittorie"
+categoria = "pista"
+conta = "vinte"
+nomi = ["La prima coppa", "Mensola piena", "Habitué del podio", "Cento volte primo"]
+soglie = [1, 10, 40, 100]
+testo = "Vinci {n} gare al Drag."
+uno = "Vinci una gara al Drag."
+
+[[serie]]
+id = "quarto"
+categoria = "pista"
+conta = "quarto_min"
+sotto = true
+nomi = ["Sotto i diciotto", "Passo da strada", "Passo da corsa", "Quattrocento in apnea"]
+soglie = [18, 15.5, 13.8, 12.5]
+testo = "Copri i 400 metri in meno di {n} secondi."
+
+[[serie]]
+id = "trappola"
+categoria = "pista"
+conta = "trappola_max"
+nomi = ["Fotocellula sveglia", "Tabellone acceso", "Lampadine fuse", "Numeri da urlo"]
+soglie = [120, 145, 170, 195]
+testo = "Taglia il traguardo del Drag a {n} km/h."
+
+[[serie]]
+id = "reazioni"
+categoria = "pista"
+conta = "reazione_min"
+sotto = true
+nomi = ["Sveglia, è verde", "Occhio alle luci", "Riflessi da gatto", "Prima del pensiero"]
+soglie = [0.6, 0.4, 0.2, 0.1]
+testo = "Al Drag, parti entro {n} secondi dal verde."
+
+[[serie]]
+id = "striscia"
+categoria = "pista"
+conta = "serie_max"
+nomi = ["Due su due", "Mano calda", "Chi lo ferma più?", "Imbattibile"]
+soglie = [2, 4, 7, 12]
+testo = "Vinci {n} gare di fila."
+
+[[serie]]
+id = "scontrini"
+categoria = "pista"
+conta = "lanci"
+nomi = ["Una tirata e via", "Scontrini in tasca", "Collezione di carta", "Cronometrista onorario"]
+soglie = [5, 25, 100, 250]
+testo = "Fai {n} prove al cronometro."
+
+[[serie]]
+id = "facce"
+categoria = "pista"
+conta = "vinte:*"
+nomi = ["Uno in meno", "Tre facce lunghe", "Cinque al tappeto", "Re del Drag"]
+soglie = [1, 3, 5, 7]
+testo = "Batti {n} rivali diversi."
+uno = "Batti un rivale qualsiasi."
+
+# ---------------------------------------------------------------- rivali, uno per uno
+
+[[serie]]
+id = "milo"
+categoria = "rivali"
+conta = "vinte:milo"
+nomi = ["Un frappè per Milo", "Offre ancora Milo", "Conto aperto al bar", "Zia, l'ha rifatto"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Milo {n} volte."
+uno = "Batti Milo, il garzone del drive-in."
+
+[[serie]]
+id = "dora"
+categoria = "rivali"
+conta = "vinte:dora"
+nomi = ["Olio per Dora", "Sconto in officina", "Orecchio contro orecchio", "Ramirez, padre e figlia"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Dora {n} volte."
+uno = "Batti Dora, dell'officina Ramirez & figlia."
+
+[[serie]]
+id = "luna"
+categoria = "rivali"
+conta = "vinte:luna"
+nomi = ["Falce di Luna", "Mezza Luna", "Luna piena", "Eclissi di Luna"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Luna {n} volte."
+uno = "Batti Luna, che corre solo al tramonto."
+
+[[serie]]
+id = "axel"
+categoria = "rivali"
+conta = "vinte:axel"
+nomi = ["Leva l'ancora, Axel", "Franchigia finita", "Mare grosso", "Congedo illimitato"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Axel {n} volte."
+uno = "Batti Axel, in congedo dalla Marina."
+
+[[serie]]
+id = "nina"
+categoria = "rivali"
+conta = "vinte:nina"
+nomi = ["Il gesso passa a te", "Righe sul muro del bar", "Muro da riverniciare", "Bakersfield si inchina"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Nina {n} volte: ogni vittoria è una riga sul muro del bar."
+uno = "Batti Nina e scrivi il tuo tempo sul muro del bar."
+
+[[serie]]
+id = "rex"
+categoria = "rivali"
+conta = "vinte:rex"
+nomi = ["La prima volta dal '66", "Corona storta", "Rischio di estinzione", "Fossile"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Rex {n} volte."
+uno = "Batti Rex, che non perde dal '66."
+
+[[serie]]
+id = "vega"
+categoria = "rivali"
+conta = "vinte:vega"
+nomi = ["Giù gli occhiali", "Stella di giorno", "Stella cadente", "Supernova"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Vega {n} volte."
+uno = "Batti Vega, l'uomo da battere."
+
+# ---------------------------------------------------------------- officina
+
+[[serie]]
+id = "pezzi"
+categoria = "officina"
+conta = "pezzi"
+nomi = ["Il primo pacco", "Cliente del banco", "Catalogo consumato", "Magazzino ricambi"]
+soglie = [5, 25, 75, 150]
+testo = "Compra {n} pezzi speciali."
+
+[[serie]]
+id = "montaggi"
+categoria = "officina"
+conta = "montaggi"
+nomi = ["Mani sporche", "Cassetta degli attrezzi", "Capofficina", "Smonta e rimonta"]
+soglie = [10, 50, 200, 500]
+testo = "Monta {n} pezzi, anche ripresi dallo scaffale."
+
+[[serie]]
+id = "motore"
+categoria = "officina"
+conta = "modifiche_max"
+nomi = ["Non più di serie", "Sotto il cofano ruggisce", "Hot rod", "Tutta un'altra auto"]
+soglie = [4, 8, 12, 16]
+testo = "Porta un'auto ad avere {n} pezzi speciali montati insieme."
+
+[[serie]]
+id = "ponte"
+categoria = "officina"
+conta = "modelli:modifiche_max:8"
+nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
+soglie = [1, 2, 4, 6]
+testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
+uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
+
+[[serie]]
+id = "cavalli"
+categoria = "officina"
+conta = "banco_cv_max"
+nomi = ["Puledro", "Purosangue", "Scuderia al completo", "Cavalleria pesante"]
+soglie = [150, 250, 400, 550]
+testo = "Misura {n} CV al banco prova."
+
+[[serie]]
+id = "banco"
+categoria = "officina"
+conta = "banco"
+nomi = ["Legata ai rulli", "Curva in salita", "Grafico da incorniciare", "Professore dei rulli"]
+soglie = [3, 20, 75, 200]
+testo = "Fai {n} tirate al banco prova."
+
+[[serie]]
+id = "tarature"
+categoria = "officina"
+conta = "tarature"
+nomi = ["Un quarto di giro", "Cacciavite magico", "Orecchio assoluto", "Gran carburatorista"]
+soglie = [20, 100, 400, 1000]
+testo = "Sposta {n} volte una regolazione in officina."
+
+[[serie]]
+id = "candele"
+categoria = "officina"
+conta = "ricambi"
+nomi = ["Candela nuova", "Scintilla pronta", "Tagliando in regola", "Come appena uscita"]
+soglie = [3, 15, 50, 120]
+testo = "Sostituisci {n} ricambi consumati."
+
+[[serie]]
+id = "giri"
+categoria = "officina"
+conta = "giri_max"
+nomi = ["Pistoni svegli", "Su di giri", "Bielle in festa", "Urlo metallico"]
+soglie = [4500, 5500, 6500, 7500]
+testo = "Porta un motore a {n} giri al minuto."
+
+# ---------------------------------------------------------------- stile
+
+[[serie]]
+id = "tinte"
+categoria = "stile"
+conta = "tinta:*"
+nomi = ["Seconda mano di colore", "Mazzetta colori", "Arcobaleno di lamiera", "Tutto il tintometro"]
+soglie = [2, 6, 14, 24]
+testo = "Prova {n} tinte diverse, sommando quelle di ogni modello."
+
+[[serie]]
+id = "verniciature"
+categoria = "stile"
+conta = "verniciature"
+nomi = ["Fresca di vernice", "Mano ferma", "Cabina sempre accesa", "Nuvola colorata"]
+soglie = [1, 10, 30, 75]
+testo = "Fai riverniciare un'auto {n} volte."
+uno = "Fai riverniciare un'auto."
+
+[[serie]]
+id = "dadi"
+categoria = "stile"
+conta = "stile_max"
+nomi = ["Un tocco personale", "Dadi allo specchietto", "Gusto discutibile", "Regina del raduno"]
+soglie = [1, 2, 4, 6]
+testo = "Cambia {n} voci d'aspetto della stessa auto rispetto alla fabbrica."
+uno = "Cambia l'aspetto di fabbrica di un'auto dal carrozziere."
+
+[[serie]]
+id = "cerchi"
+categoria = "stile"
+conta = "spesa_stile"
+nomi = ["Coppe lucidate", "Fascia bianca", "Raggi e cromature", "Salotto su ruote"]
+soglie = [50, 250, 800, 2000]
+testo = "Spendi {n} dollari in vernice e finiture."
+
+[[serie]]
+id = "pennello"
+categoria = "stile"
+conta = "stili"
+nomi = ["Filetto a mano libera", "Pelo di scoiattolo", "Fiamme e riccioli", "Firma d'autore"]
+soglie = [3, 15, 50, 120]
+testo = "Cambia {n} volte una finitura dal carrozziere."
+
+# ---------------------------------------------------------------- affari
+
+[[serie]]
+id = "cassa"
+categoria = "affari"
+conta = "cassa_max"
+nomi = ["Barattolo dei risparmi", "Materasso imbottito", "Bella sommetta", "Prego, si accomodi"]
+soglie = [1500, 3000, 6000, 10000]
+testo = "Metti insieme {n} dollari in cassa."
+
+[[serie]]
+id = "borsa"
+categoria = "affari"
+conta = "borsa_max"
+nomi = ["Busta leggera", "Sacchetto che tintinna", "Bella borsa", "Colpo grosso"]
+soglie = [60, 130, 220, 320]
+testo = "Incassa {n} dollari con una sola gara."
+
+[[serie]]
+id = "lavoro"
+categoria = "affari"
+conta = "giorni_lavoro"
+nomi = ["Cestino del pranzo", "Timbra il cartellino", "Straordinari", "Dipendente del secolo"]
+soglie = [3, 15, 50, 120]
+testo = "Fai {n} giornate di lavoro."
+
+[[serie]]
+id = "benzina"
+categoria = "affari"
+conta = "litri_comprati"
+nomi = ["Il pieno, grazie", "Amico del benzinaio", "Socio del distributore", "Petroliere"]
+soglie = [50, 300, 1200, 3500]
+testo = "Compra {n} litri di benzina."
+
+[[serie]]
+id = "spese"
+categoria = "affari"
+conta = "spesa_pezzi"
+nomi = ["Conto della spesa", "Registratore caldo", "Mutuo per un motore", "Buco nel portafoglio"]
+soglie = [250, 1000, 4000, 10000]
+testo = "Spendi {n} dollari in pezzi speciali."
+
+# ---------------------------------------------------------------- rimessa
+
+[[serie]]
+id = "rimessa"
+categoria = "rimessa"
+conta = "auto_max"
+nomi = ["Serve più posto", "Parcheggio privato", "Rimessa al completo", "Museo dell'automobile"]
+soglie = [3, 4, 6, 8]
+testo = "Tieni {n} auto in rimessa nello stesso momento."
+
+[[serie]]
+id = "libretti"
+categoria = "rimessa"
+conta = "libretti_vinti"
+nomi = ["Libretto rosa", "Firma qui, e qui", "Cassetto pieno", "Ufficio del registro"]
+soglie = [1, 3, 5, 7]
+testo = "Vinci {n} libretti al Drag."
+uno = "Vinci il libretto di un rivale, e la sua auto."
+
+[[serie]]
+id = "chiavi"
+categoria = "rimessa"
+conta = "modelli:km:20"
+nomi = ["Due mazzi di chiavi", "Tre ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
+soglie = [2, 3, 4, 6]
+testo = "Percorri almeno 20 km con {n} modelli diversi."
+
+[[serie]]
+id = "carte"
+categoria = "rimessa"
+conta = "modelli:vinte:3"
+nomi = ["Coppia", "Tris", "Poker", "Scala reale"]
+soglie = [2, 3, 4, 6]
+testo = "Vinci almeno 3 gare con {n} modelli diversi."
+
+[[serie]]
+id = "giubbotto"
+categoria = "rimessa"
+conta = "obiettivi"
+nomi = ["La prima toppa", "Giubbotto da club", "Maniche decorate", "Finito lo spazio"]
+soglie = [10, 50, 120, 220]
+testo = "Raccogli {n} obiettivi."
+
+# ---------------------------------------------------------------- disastri
+
+[[serie]]
+id = "urti"
+categoria = "disastri"
+conta = "urti"
+nomi = ["Paraurti battezzato", "Amico del guardrail", "Autoscontro", "Lamiera accartocciata"]
+soglie = [1, 10, 50, 150]
+testo = "Sbatti {n} volte contro qualcosa."
+uno = "Sbatti contro qualcosa."
+
+[[serie]]
+id = "soccorsi"
+categoria = "disastri"
+conta = "soccorsi"
+nomi = ["Gancio di traino", "Cliente del carro", "Numero a memoria", "Carro attrezzi privato"]
+soglie = [1, 10, 30, 80]
+testo = "Fatti riportare in strada {n} volte."
+uno = "Fatti riportare in strada dal soccorso."
+
+[[serie]]
+id = "a_secco"
+categoria = "disastri"
+conta = "a_secco"
+nomi = ["Ultima goccia", "Spia? Quale spia?", "Tanica in mano", "Autostoppista"]
+soglie = [1, 3, 8, 20]
+testo = "Resta senza benzina {n} volte."
+uno = "Resta senza benzina per strada."
+
+[[serie]]
+id = "bollita"
+categoria = "disastri"
+conta = "bollita"
+nomi = ["Fischia il bollitore", "Bagno turco", "Geyser", "Vulcano in cofano"]
+soglie = [1, 5, 15, 40]
+testo = "Fai bollire il radiatore {n} volte."
+uno = "Fai bollire il radiatore."
+
+[[serie]]
+id = "rosse"
+categoria = "disastri"
+conta = "rosse"
+nomi = ["Un fremito", "Rosso di sera", "Piede nervoso", "Impaziente cronico"]
+soglie = [1, 5, 15, 40]
+testo = "Al Drag, parti prima del verde {n} volte."
+uno = "Al Drag, parti prima del verde."
+
+[[serie]]
+id = "tartaruga"
+categoria = "disastri"
+conta = "perse"
+nomi = ["Chi va piano", "Va sano", "E va lontano", "Ma arriva secondo"]
+soglie = [1, 10, 30, 75]
+testo = "Perdi {n} gare al Drag."
+uno = "Perdi una gara al Drag."
+
+# ---------------------------------------------------------------- marche: Ford V8 del 1932
+
+[[serie]]
+id = "ford_km"
+categoria = "marche"
+conta = "ford_v8_tudor_1932|km"
+nomi = ["Deuce", "Addio parafanghi", "Cofano in fiamme", "Nonna dei missili"]
+soglie = [32, 132, 432, 932]
+testo = "Percorri {n} km con la Ford del '32."
+
+[[serie]]
+id = "ford_sale"
+categoria = "marche"
+conta = "ford_v8_tudor_1932|kmh_max"
+nomi = ["Un pizzico di sale", "Sul lago salato", "Polvere bianca", "Bonneville"]
+soglie = [110, 135, 160, 185]
+testo = "Tocca i {n} km/h con la Ford del '32, come sui laghi salati."
+
+[[impresa]]
+id = "ford_flathead"
+categoria = "marche"
+nome = "Valvole di lato"
+conta = "ford_v8_tudor_1932|banco_cv_max"
+soglia = 150
+testo = "Tira fuori 150 CV al banco dalla Ford del '32: di serie ne aveva 65."
+
+[[impresa]]
+id = "ford_golia"
+categoria = "marche"
+nome = "Davide e Golia"
+conta = "ford_v8_tudor_1932|vinte:vega"
+testo = "Batti la Daytona di Vega con la Ford del '32."
+
+# ---------------------------------------------------------------- Plymouth Valiant del 1961
+
+[[serie]]
+id = "valiant_km"
+categoria = "marche"
+conta = "plymouth_valiant_v200_1961|km"
+nomi = ["Gita di famiglia", "Bagagli sul tetto", "Tavola da surf", "La zia non lo sa"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Valiant."
+
+[[serie]]
+id = "valiant_hyper"
+categoria = "marche"
+conta = "plymouth_valiant_v200_1961|quarto_min"
+sotto = true
+nomi = ["Sei in linea", "Inclinato di 30 gradi", "Collettori lunghissimi", "Hyper Pak"]
+soglie = [19, 17, 15.5, 14.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Valiant."
+
+[[impresa]]
+id = "valiant_sette"
+categoria = "marche"
+nome = "Daytona, gennaio 1960"
+conta = "plymouth_valiant_v200_1961|vinte"
+soglia = 7
+testo = "Vinci 7 gare con la Valiant: a Daytona le Hyper Pak presero i primi sette posti."
+
+[[impresa]]
+id = "valiant_nina"
+categoria = "marche"
+nome = "Sei meglio di otto"
+conta = "plymouth_valiant_v200_1961|vinte:nina"
+testo = "Batti Nina con i sei cilindri della Valiant."
+
+# ---------------------------------------------------------------- Chrysler Imperial del 1961
+
+[[serie]]
+id = "imperial_km"
+categoria = "marche"
+conta = "chrysler_imperial_1961|km"
+nomi = ["Due tonnellate", "Pinne al vento", "Auto di stato", "Transatlantico"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con l'Imperial."
+
+[[serie]]
+id = "imperial_poltrona"
+categoria = "marche"
+conta = "chrysler_imperial_1961|km_abitacolo"
+nomi = ["Poltrona girevole", "Cuscini di broccato", "Salotto viaggiante", "Trono"]
+soglie = [10, 50, 200, 500]
+testo = "Guida l'Imperial dall'abitacolo per {n} km, comodi in poltrona."
+
+[[impresa]]
+id = "imperial_derby"
+categoria = "marche"
+nome = "Bandita dai derby"
+conta = "chrysler_imperial_1961|urti"
+soglia = 25
+testo = "Sbatti 25 volte con l'Imperial: ai demolition derby non la facevano entrare."
+
+[[impresa]]
+id = "imperial_pulsanti"
+categoria = "marche"
+nome = "Basta un dito"
+conta = "chrysler_imperial_1961|quarto_min"
+soglia = 14
+sotto = true
+testo = "Copri i 400 metri in meno di 14 secondi con l'Imperial e il suo cambio a pulsanti."
+
+# ---------------------------------------------------------------- Chevrolet Corvette Sting Ray del 1963
+
+[[serie]]
+id = "corvette_sebring"
+categoria = "marche"
+conta = "chevrolet_corvette_sting_ray_1963|km"
+nomi = ["Un giro di Sebring", "Dieci giri di Sebring", "Notte a Sebring", "Dodici ore"]
+soglie = [8.4, 84, 420, 1000]
+testo = "Percorri {n} km con la Corvette: a Sebring un giro è 8,4 km."
+
+[[serie]]
+id = "corvette_razza"
+categoria = "marche"
+conta = "chevrolet_corvette_sting_ray_1963|giri_max"
+nomi = ["Razza di fondale", "Coda a frusta", "Pungiglione", "Manta gigante"]
+soglie = [5500, 6500, 7000, 7600]
+testo = "Porta la Sting Ray, la razza che punge, a {n} giri al minuto."
+
+[[impresa]]
+id = "corvette_lunotto"
+categoria = "marche"
+nome = "Lunotto diviso"
+conta = "chevrolet_corvette_sting_ray_1963|km_abitacolo"
+soglia = 63
+testo = "Guida la Corvette dall'abitacolo per 63 km: solo nel '63 il lunotto era in due pezzi."
+
+[[impresa]]
+id = "corvette_nassau"
+categoria = "marche"
+nome = "Nassau, dicembre 1963"
+conta = "chevrolet_corvette_sting_ray_1963|vinte:luna"
+soglia = 5
+testo = "Batti 5 volte la Ford di Luna con la Corvette, come le Grand Sport alle Bahamas."
+
+# ---------------------------------------------------------------- Ford Mustang Fastback del 1965
+
+[[serie]]
+id = "mustang_lemans"
+categoria = "marche"
+conta = "ford_mustang_fastback_1965|km"
+nomi = ["Un giro di Le Mans", "Strisce blu", "Fari nella notte", "Ventiquattr'ore"]
+soglie = [13.5, 135, 500, 1350]
+testo = "Percorri {n} km con la Mustang: a Le Mans un giro è 13,5 km."
+
+[[serie]]
+id = "mustang_cobra"
+categoria = "marche"
+conta = "ford_mustang_fastback_1965|modifiche_max"
+nomi = ["Uovo di serpente", "Serpentello", "Cobra", "Morso di Shelby"]
+soglie = [4, 8, 12, 16]
+testo = "Monta {n} pezzi speciali insieme sulla Mustang, come a casa Shelby."
+
+[[impresa]]
+id = "mustang_debutto"
+categoria = "marche"
+nome = "17 aprile 1964"
+conta = "ford_mustang_fastback_1965|uscite_strada"
+soglia = 17
+testo = "Esci 17 volte sulla Litoranea con la Mustang: il 17 aprile fu il giorno del debutto."
+
+[[impresa]]
+id = "mustang_golden_gate"
+categoria = "marche"
+nome = "Come a San Francisco"
+conta = "ford_mustang_fastback_1965|vinte:rex"
+testo = "Batti la Charger di Rex con la Mustang: l'inseguimento lo conoscono tutti."
+
+# ---------------------------------------------------------------- Dodge Charger Daytona del 1969
+
+[[serie]]
+id = "daytona_velocita"
+categoria = "marche"
+conta = "dodge_charger_daytona_1969|kmh_max"
+nomi = ["Muso a punta", "Regina dell'ovale", "Talladega", "Muro d'aria"]
+soglie = [190, 215, 235, 255]
+testo = "Tocca i {n} km/h con la Daytona."
+
+[[serie]]
+id = "daytona_ala"
+categoria = "marche"
+conta = "dodge_charger_daytona_1969|km_oltre_160"
+nomi = ["Aria sotto l'ala", "Stendibiancheria", "Cinquantotto centimetri", "Duecento miglia"]
+soglie = [5, 40, 130, 322]
+testo = "Percorri {n} km oltre i 160 all'ora con la Daytona."
+
+[[impresa]]
+id = "daytona_tunnel"
+categoria = "marche"
+nome = "Galleria del vento"
+conta = "dodge_charger_daytona_1969|trappola_max"
+soglia = 200
+testo = "Taglia il traguardo del Drag a 200 km/h con la Daytona."
+
+[[impresa]]
+id = "daytona_specchio"
+categoria = "marche"
+nome = "Allo specchio"
+conta = "dodge_charger_daytona_1969|vinte:vega"
+soglia = 3
+testo = "Batti 3 volte la Daytona di Vega con un'altra Daytona."
+
+# ---------------------------------------------------------------- imprese
+
+[[impresa]]
+id = "fotofinish"
+nome = "Un soffio"
+conta = "scarto_min"
+soglia = 0.02
+sotto = true
+testo = "Vinci una gara con non più di due centesimi di vantaggio."
+
+[[impresa]]
+id = "fulmine"
+nome = "Nervi d'acciaio"
+conta = "reazione_min"
+soglia = 0.03
+sotto = true
+testo = "Al Drag, parti entro tre centesimi dal verde."
+
+[[impresa]]
+id = "pedale"
+nome = "Piede di piombo"
+conta = "oltre_160_max"
+soglia = 30
+testo = "Resta sopra i 160 km/h per 30 secondi di fila."
+
+[[impresa]]
+id = "sirena"
+nome = "Nessuno ha visto niente"
+conta = "km_oltre_160"
+soglia = 100
+testo = "Percorri 100 km oltre le 100 miglia all'ora, che sono 160 km/h."
+
+[[impresa]]
+id = "colla"
+nome = "Colla rapida"
+conta = "g_curva_max"
+soglia = 0.9
+testo = "Tieni 0,9 g in curva."
+
+[[impresa]]
+id = "granchio"
+nome = "Come un granchio"
+conta = "derapata_max"
+soglia = 120
+testo = "Fai una sola derapata lunga 120 metri."
+
+[[impresa]]
+id = "giardiniere"
+nome = "Pollice verde"
+conta = "sterrato_m"
+soglia = 1500
+testo = "Percorri un chilometro e mezzo con le ruote fuori dall'asfalto."
+
+[[impresa]]
+id = "biella"
+nome = "Biella al vento"
+conta = "giri_max"
+soglia = 8000
+testo = "Porta un motore a 8.000 giri al minuto."
+
+[[impresa]]
+id = "caffe"
+nome = "Dieci ore al volante"
+conta = "secondi"
+soglia = 36000
+testo = "Passa dieci ore in tutto alla guida. Il caffè lo offre il drive-in."
+
+[[impresa]]
+id = "camaleonte"
+nome = "Camaleonte"
+conta = "tinta:chevrolet_corvette_sting_ray_1963:*"
+soglia = 6
+testo = "Fai verniciare la Corvette in tutte e sei le sue tinte."
+
+[[impresa]]
+id = "martello"
+nome = "Colpi di martello"
+conta = "riparazioni"
+soglia = 10
+testo = "Fai raddrizzare la carrozzeria 10 volte."
+
+[[impresa]]
+id = "cassa_da_sei"
+nome = "Confezione da sei"
+conta = "modelli:modifiche_max:12"
+soglia = 6
+testo = "Porta tutti e sei i modelli ad almeno 12 pezzi speciali."
+
+[[impresa]]
+id = "cicogna"
+nome = "Come mamma l'ha fatta"
+conta = "quarto_di_serie_min"
+soglia = 16
+sotto = true
+testo = "Copri i 400 metri in meno di 16 secondi con un'auto tutta di serie."
+
+[[impresa]]
+id = "salvadanaio"
+nome = "Mestiere: corridore"
+conta = "incassi"
+soglia = 5000
+testo = "Incassa 5.000 dollari in gare."
+
+[[impresa]]
+id = "vetrina"
+nome = "Vetrina di platino"
+conta = "obiettivi_platino"
+soglia = 10
+testo = "Raccogli 10 obiettivi di platino."
+
+[[impresa]]
+id = "tela"
+nome = "Fino alla tela"
+conta = "ricambi_finiti"
+soglia = 1
+testo = "Cambia un ricambio consumato fino in fondo."
+
+[[impresa]]
+id = "a_piedi"
+nome = "Si torna a piedi"
+conta = "libretti_persi"
+segreta = true
+testo = "Perdi il libretto della tua auto al Drag."
+
+[[impresa]]
+id = "boomerang"
+nome = "Quella era mia"
+conta = "libretti_ripresi"
+testo = "Riprenditi un'auto persa al Drag."
+
+[[impresa]]
+id = "mulo"
+nome = "Testardo come un mulo"
+conta = "perse:vega"
+soglia = 5
+segreta = true
+testo = "Perdi 5 volte contro Vega."
+
+[[impresa]]
+id = "te_delle_cinque"
+nome = "Tè delle cinque"
+conta = "acqua_max"
+soglia = 100
+segreta = true
+testo = "Porta l'acqua del radiatore a 100 gradi."
+
+[[impresa]]
+id = "motore_dorme"
+nome = "Frizione, chi era?"
+conta = "spento"
+soglia = 10
+segreta = true
+testo = "Fai spegnere il motore 10 volte."
+
+[[impresa]]
+id = "faro_rotto"
+nome = "Che botto"
+conta = "urto_max"
+soglia = 15
+segreta = true
+testo = "Prendi un urto da 15 g."

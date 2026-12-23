@@ -38,6 +38,18 @@ std::vector<Rivale> carica_piloti(const std::string& percorso) {
                     if (s < 0) throw std::runtime_error(percorso + ": «" + r.id + "», pezzo sconosciuto " + pezzo + " = " + nome.value_or(std::string{"?"}));
                     x.montati[static_cast<std::size_t>(i)] = s, x.scorte[static_cast<std::size_t>(i)][static_cast<std::size_t>(s)] = true;
                 }
+            const Catalogo& c = x.tipo->catalogo;
+            for (const Pezzo& p : c.pezzi) {    // un rivale rispetta le stesse regole di chi gioca
+                const Scelta& s = p.scelte[static_cast<std::size_t>(x.montati[static_cast<std::size_t>(c.trova(p.id))])];
+                if (const std::string m = c.manca(s.vuole, x.montati); !m.empty()) throw std::runtime_error(percorso + ": «" + r.id + "», " + s.nome + " vuole " + m);
+            }
+            if (e["a_punto"].value_or(false)) c.a_punto(x.montati);
+            if (const auto* st = e["stile"].as_table())
+                for (const auto& [k, nome] : *st) {
+                    const int i = c.trova_stile(std::string(k.str())), s = i < 0 ? -1 : c.stili[static_cast<std::size_t>(i)].trova(nome.value_or(std::string{}));
+                    if (s < 0) throw std::runtime_error(percorso + ": «" + r.id + "», stile sconosciuto " + std::string(k.str()) + " = " + nome.value_or(std::string{"?"}));
+                    x.stile[static_cast<std::size_t>(i)] = s, x.pagati[static_cast<std::size_t>(i)][static_cast<std::size_t>(s)] = true;
+                }
             return x;
         };
         r.auto_ = esemplare(q, testo("auto"), testo("colore"));

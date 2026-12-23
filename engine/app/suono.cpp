@@ -122,7 +122,9 @@ void Sintesi::suona(float* stereo, int coppie) {
         const std::lock_guard<std::mutex> chiave(serratura_);
         q_ = arrivato_, volume = volume_;
     }
-    if (primo_) urti_ = q_.urti, primo_ = false;
+    if (primo_) urti_ = q_.urti, rintocchi_ = q_.rintocchi, primo_ = false;
+    if (q_.rintocchi > rintocchi_) campana_ = 0;
+    rintocchi_ = q_.rintocchi;
     if (q_.urti > urti_) colpo_ = std::min(1.0f, 0.18f + 0.07f * static_cast<float>(q_.colpo)), botto_ = colpo_, ferro_ = colpo_, tonfo_ = 0;
     urti_ = q_.urti;
     const float v = static_cast<float>(q_.vento);
@@ -148,6 +150,16 @@ void Sintesi::suona(float* stereo, int coppie) {
             const float b = std::sin(static_cast<float>(tonfo_ * DUE_PI)) * botto_ * 0.8f + r1 * ferro_ * ferro_ * 0.9f;
             s += b, d += b;
             botto_ *= 1 - DT / 0.16f, ferro_ *= 1 - DT / 0.07f;
+        }
+        if (campana_ < 1.8) {                   // il campanello del juke-box: quattro note che salgono, con l'armonica della barra di metallo
+            static constexpr float NOTE[] = {783.99f, 987.77f, 1174.66f, 1567.98f};
+            float c = 0;
+            for (int k = 0; k < 4; ++k)
+                if (const float q = static_cast<float>(campana_) - 0.085f * static_cast<float>(k); q > 0) {
+                    const float w = q * NOTE[k] * static_cast<float>(DUE_PI);
+                    c += (std::sin(w) + 0.32f * std::sin(w * 2.756f) * std::exp(-q * 9)) * std::exp(-q * (k == 3 ? 3.2f : 6.0f)) * std::min(1.0f, q * 400);
+                }
+            s += c * 0.075f, d += c * 0.075f, campana_ += static_cast<double>(DT);
         }
         // oltre metà corsa il fonico abbassa piano: due motori aperti restano forti senza squadrarsi. La tangente ferma solo i colpi secchi
         const float g = static_cast<float>(volume) * 1.05f, ora = std::max(std::abs(s), std::abs(d)) * g;

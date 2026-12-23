@@ -6,51 +6,106 @@ targa = "STG 327"
 passo = 2.489
 carreggiata = [1.429, 1.448]
 arco = [[0.385, 0.012], [0.382, 0.005]]
-bombatura_muso = 0.09
-bombatura_coda = 0.07
+bombatura_muso = 0.085
+bombatura_coda = 0.065
+tetto = [[0.930, 0.856], [1.300, 1.320], [2.050, 1.320], [2.700, 1.150], [3.080, 0.910], [2.900, 0.896], [2.140, 0.896], [2.040, 0.853], [1.500, 0.830], [1.000, 0.824]]
 
 [ruota]
 raggio = 0.332
 larghezza = 0.172
 cerchio = 0.205
+fascia = "bianca"
 fascia_bianca = [0.252, 0.266]
 fessure = 20
 fessure_raggi = [0.080, 0.178]
 fessure_larghezza = 0.45
 borchia = 0.050
 
-[colori]
+[[altra_ruota]]   # Kelsey-Hayes in alluminio: alettature fitte e il gallettone al centro
+cerchio = 0.212
+verniciata = true
+fessure = 24
+fessure_raggi = [0.092, 0.182]
+fessure_larghezza = 0.46
+borchia = 0.060
+
+[[altra_ruota]]   # Halibrand in magnesio, a finestre ovali
+cerchio = 0.212
+verniciata = true
+fessure = 6
+fessure_raggi = [0.112, 0.170]
+fessure_larghezza = 0.52
+borchia = 0.032
+dadi = 6
+dadi_raggio = 0.064
+
+[colori]          # i primi sette sono tutto il listino Corvette 1963; i quattro dopo sono delle altre Chevrolet dell'anno, su ordinazione; gli ultimi tre da officina
 blu_daytona = [20, 44, 104]
 rosso_riverside = [186, 22, 26]
 bianco_ermine = [236, 234, 226]
 argento_sebring = [148, 152, 158]
 marrone_saddle = [142, 96, 58]
 nero_tuxedo = [22, 22, 26]
+azzurro_silver = [134, 156, 176]
+verde_laurel = [92, 112, 84]
+verdemare_azure = [62, 136, 142]
+marrone_cordovan = [92, 58, 46]
+rosso_ember = [204, 40, 30]
+grigio_primer = [112, 114, 112]
+nero_opaco = [40, 40, 42]
+metalflake_argento = [186, 192, 200]
 
 [[linea]]
 nome = "fondo"
-punti = [[-0.700, 0.50, 0.250], [0.000, 0.62, 0.190], [0.500, 0.70, 0.165], [2.000, 0.70, 0.165], [2.600, 0.62, 0.200], [3.330, 0.50, 0.340]]
+punti = [[-0.693, 0.50, 0.270], [0.000, 0.62, 0.200], [0.500, 0.70, 0.175], [2.000, 0.70, 0.175], [2.600, 0.62, 0.210], [3.328, 0.50, 0.360]]
 [[linea]]
 nome = "soglia"
 spigolo = false
-punti = [[-0.780, 0.60, 0.370], [0.000, 0.790, 0.330], [0.500, 0.780, 0.270], [2.000, 0.780, 0.270], [2.489, 0.800, 0.330], [3.000, 0.735, 0.400], [3.400, 0.62, 0.450]]
+punti = [[-0.768, 0.630, 0.420], [0.000, 0.790, 0.335], [0.500, 0.785, 0.280], [2.000, 0.785, 0.280], [2.489, 0.800, 0.335], [3.000, 0.755, 0.400], [3.382, 0.650, 0.470]]
 [[linea]]   # la lama che corre attorno a tutta l'auto
 nome = "spigolo"
-punti = [[-0.860, 0.665, 0.585], [-0.550, 0.805, 0.605], [0.000, 0.876, 0.628], [0.600, 0.850, 0.618], [1.250, 0.838, 0.612], [1.900, 0.852, 0.622], [2.489, 0.884, 0.640], [3.000, 0.838, 0.648], [3.480, 0.700, 0.642]]
+punti = [[-0.847, 0.660, 0.598], [-0.534, 0.808, 0.606], [0.000, 0.874, 0.622], [0.600, 0.856, 0.624], [1.250, 0.846, 0.626], [1.900, 0.858, 0.636], [2.489, 0.884, 0.654], [3.000, 0.846, 0.672], [3.455, 0.700, 0.688]]
+[[linea]]   # sopra la lama il fianco resta quasi dritto, poi rotola verso le gobbe
+nome = "spalla"
+spigolo = false
+punti = [[-0.840, 0.632, 0.606], [-0.534, 0.772, 0.690], [0.000, 0.838, 0.740], [0.600, 0.824, 0.730], [1.250, 0.818, 0.720], [1.900, 0.834, 0.742], [2.430, 0.852, 0.800], [3.000, 0.806, 0.780], [3.437, 0.668, 0.706]]
 [[linea]]   # le quattro gobbe dei parafanghi
 nome = "cresta"
 spigolo = false
-punti = [[-0.875, 0.595, 0.632], [-0.500, 0.705, 0.738], [0.000, 0.745, 0.822], [0.500, 0.735, 0.800], [1.200, 0.748, 0.754], [1.800, 0.762, 0.778], [2.430, 0.760, 0.890], [3.000, 0.700, 0.842], [3.500, 0.600, 0.722]]
+punti = [[-0.835, 0.600, 0.616], [-0.627, 0.700, 0.690], [-0.347, 0.742, 0.770], [0.000, 0.752, 0.818], [0.500, 0.742, 0.800], [1.200, 0.750, 0.766], [1.700, 0.764, 0.786], [2.100, 0.770, 0.846], [2.430, 0.766, 0.880], [2.800, 0.736, 0.862], [3.136, 0.690, 0.800], [3.419, 0.625, 0.722]]
 [[linea]]
 nome = "cintura"
 spigolo = false
-punti = [[-0.880, 0.500, 0.642], [-0.500, 0.560, 0.736], [0.000, 0.560, 0.796], [0.500, 0.590, 0.806], [1.000, 0.665, 0.812], [1.500, 0.680, 0.818], [2.050, 0.660, 0.842], [2.500, 0.590, 0.862], [3.000, 0.480, 0.814], [3.510, 0.400, 0.714]]
+punti = [[-0.831, 0.500, 0.622], [-0.487, 0.560, 0.730], [0.000, 0.570, 0.792], [0.500, 0.600, 0.802], [1.000, 0.668, 0.812], [1.500, 0.682, 0.820], [2.050, 0.655, 0.846], [2.450, 0.585, 0.852], [2.800, 0.470, 0.824], [3.136, 0.300, 0.780], [3.410, 0.155, 0.742]]
 [[linea]]
 nome = "gronda"
-punti = [[-0.885, 0.340, 0.650], [-0.400, 0.370, 0.768], [0.300, 0.420, 0.838], [0.960, 0.622, 0.852, 1], [1.460, 0.500, 1.150, 1], [1.750, 0.492, 1.192], [2.100, 0.492, 1.158], [2.600, 0.450, 0.995], [3.000, 0.330, 0.876], [3.515, 0.160, 0.722]]
+punti = [[-0.831, 0.400, 0.628], [-0.394, 0.385, 0.768], [0.300, 0.430, 0.834], [0.960, 0.625, 0.852, 1], [1.460, 0.505, 1.150, 1], [1.750, 0.497, 1.192], [2.100, 0.490, 1.160], [2.600, 0.435, 1.000], [2.900, 0.362, 0.900], [3.182, 0.215, 0.824], [3.405, 0.102, 0.762]]
 [[linea]]
 nome = "colmo"
-punti = [[-0.890, 0.0, 0.656], [-0.400, 0.0, 0.806], [0.300, 0.0, 0.878], [0.860, 0.0, 0.902, 1], [1.390, 0.0, 1.215, 1], [1.750, 0.0, 1.252], [2.100, 0.0, 1.224], [2.600, 0.0, 1.082], [3.000, 0.0, 0.942], [3.520, 0.0, 0.756]]
+punti = [[-0.847, 0.0, 0.634], [-0.394, 0.0, 0.806], [0.300, 0.0, 0.876], [0.860, 0.0, 0.902, 1], [1.390, 0.0, 1.215, 1], [1.750, 0.0, 1.252], [2.100, 0.0, 1.226], [2.600, 0.0, 1.086], [2.950, 0.0, 0.958], [3.228, 0.0, 0.852], [3.410, 0.0, 0.776]]
+
+# ---- zone ritingibili
+[[segno]]   # la striscia centrale larga, alla maniera della Grand Sport
+vista = "sopra"
+materia = "livrea"
+poligono = [[-1.048, -0.30], [-1.048, 0.200], [2.900, 0.200], [3.400, 0.100], [3.910, 0.100], [3.910, -0.30]]
+[[segno]]
+vista = "fronte"
+materia = "livrea"
+poligono = [[-0.30, 0.560], [0.200, 0.560], [0.200, 0.800], [-0.30, 0.800]]
+[[segno]]
+vista = "retro"
+materia = "livrea"
+poligono = [[-0.30, 0.540], [0.100, 0.540], [0.100, 0.900], [-0.30, 0.900]]
+[[segno]]   # le due bande diagonali sul parafango
+materia = "fianchi"
+poligono = [[0.330, 0.630], [0.420, 0.630], [0.270, 0.900], [0.180, 0.900]]
+[[segno]]
+materia = "fianchi"
+poligono = [[0.480, 0.630], [0.570, 0.630], [0.420, 0.900], [0.330, 0.900]]
+[[segno]]   # e la fascia bassa sotto la lama
+materia = "fianchi"
+poligono = [[0.300, 0.548], [2.700, 0.572], [2.700, 0.612], [1.900, 0.596], [1.250, 0.586], [0.600, 0.584], [0.300, 0.582]]
 
 # ---- fiancata
 [[segno]]   # vetro della porta
@@ -63,54 +118,59 @@ linea = [[1.300, 0.866], [1.345, 1.020]]
 spessore = 0.012
 [[segno]]   # sfogo d'aria sul montante
 materia = "nero"
-poligono = [[2.095, 0.960], [2.080, 1.080], [2.110, 1.080], [2.128, 0.960]]
-[[segno]]   # il lunotto gira sul fianco
+poligono = [[2.092, 0.950], [2.078, 1.080], [2.112, 1.080], [2.128, 0.950]]
+[[segno]]   # il lunotto gira sul fianco in un pezzo solo
 materia = "vetro"
-poligono = [[2.215, 0.925], [2.180, 1.105], [2.300, 1.080], [2.560, 0.975], [2.700, 0.905]]
-bordo = 0.010
-[[segno]]   # porta: sale fin dentro il tetto
-linea = [[1.060, 0.855], [1.045, 0.600], [1.080, 0.235], [2.000, 0.235], [2.075, 0.480], [2.060, 0.870], [2.020, 1.160]]
-spessore = 0.007
-[[segno]]   # sotto la lama la fiancata rientra
+poligono = [[2.205, 0.925], [2.182, 1.300], [2.840, 1.300], [2.650, 0.984], [2.560, 0.945], [2.420, 0.925]]
+bordo = 0.011
+[[segno]]   # il filo della lama: corre tutt'intorno
 materia = "piega"
-linea = [[-0.800, 0.572], [0.000, 0.612], [1.250, 0.596], [2.489, 0.624], [3.440, 0.626]]
-spessore = 0.020
-tono = -2.0
+linea = [[-0.847, 0.606], [-0.534, 0.614], [0.000, 0.630], [0.600, 0.632], [1.250, 0.634], [1.900, 0.644], [2.489, 0.662], [3.000, 0.680], [3.455, 0.696]]
+spessore = 0.014
+tono = 4.0
+[[segno]]   # sotto, la fiancata rientra
+materia = "piega"
+linea = [[-0.833, 0.582], [-0.534, 0.590], [0.000, 0.606], [0.600, 0.608], [1.250, 0.610], [1.900, 0.620], [2.489, 0.638], [3.000, 0.656], [3.446, 0.672]]
+spessore = 0.024
+tono = -2.4
+[[segno]]   # porta: sale fin dentro il tetto
+linea = [[1.060, 0.850], [1.045, 0.600], [1.080, 0.245], [2.000, 0.245], [2.070, 0.480], [2.056, 0.870], [2.020, 1.170]]
+spessore = 0.015
 [[segno]]   # le due finte prese dietro la ruota
 materia = "nero"
-poligono = [[0.500, 0.535], [0.880, 0.535], [0.960, 0.505], [0.500, 0.500]]
+poligono = [[0.500, 0.530], [0.880, 0.530], [0.960, 0.500], [0.500, 0.495]]
 [[segno]]
 materia = "nero"
-poligono = [[0.480, 0.435], [0.900, 0.435], [0.980, 0.405], [0.470, 0.400]]
+poligono = [[0.480, 0.430], [0.900, 0.430], [0.980, 0.400], [0.470, 0.395]]
 [[segno]]
 materia = "piega"
-linea = [[0.500, 0.550], [0.900, 0.550], [0.985, 0.505]]
-spessore = 0.012
-tono = 3.0
+linea = [[0.500, 0.542], [0.890, 0.542], [0.985, 0.500]]
+spessore = 0.014
+tono = 4.0
 [[segno]]
 materia = "piega"
-linea = [[0.480, 0.450], [0.920, 0.450], [1.005, 0.405]]
-spessore = 0.012
-tono = 3.0
+linea = [[0.480, 0.444], [0.910, 0.444], [1.005, 0.400]]
+spessore = 0.014
+tono = 4.0
 [[segno]]   # maniglia
-materia = "cromo"
-linea = [[1.840, 0.700], [1.965, 0.704]]
+materia = "retromarcia"
+linea = [[1.840, 0.714], [1.965, 0.718]]
 spessore = 0.022
 [[segno]]   # le bandiere incrociate
-materia = "cromo"
-linea = [[0.560, 0.690], [0.640, 0.692]]
-spessore = 0.026
+materia = "retromarcia"
+linea = [[0.660, 0.672], [0.700, 0.706]]
+spessore = 0.016
 [[segno]]
 materia = "rosso"
-linea = [[0.610, 0.692], [0.632, 0.692]]
+linea = [[0.700, 0.672], [0.660, 0.706]]
 spessore = 0.016
 [[segno]]   # brancardo in alluminio rigato
-materia = "cromo"
-poligono = [[0.430, 0.180], [0.430, 0.240], [2.060, 0.240], [2.060, 0.180]]
+materia = "retromarcia"
+poligono = [[0.430, 0.186], [0.430, 0.244], [2.060, 0.244], [2.060, 0.186]]
 [[segno]]
 materia = "nero"
-linea = [[0.430, 0.210], [2.060, 0.210]]
-spessore = 0.008
+linea = [[0.430, 0.216], [2.060, 0.216]]
+spessore = 0.010
 
 # ---- cofano, tetto, coda
 [[segno]]   # parabrezza
@@ -121,7 +181,7 @@ bordo = 0.014
 [[segno]]   # lunotto diviso: resta la spina di lamiera
 vista = "sopra"
 materia = "vetro"
-poligono = [[2.200, 0.040], [2.190, 0.475], [2.560, 0.455], [2.760, 0.360], [2.840, 0.200], [2.820, 0.040]]
+poligono = [[2.186, 0.032], [2.182, 0.620], [2.640, 0.620], [2.655, 0.430], [2.770, 0.310], [2.835, 0.170], [2.840, 0.032]]
 bordo = 0.012
 [[segno]]   # la spina che scende fino alla coda
 vista = "sopra"
@@ -132,39 +192,57 @@ tono = 1.8
 [[segno]]
 vista = "sopra"
 materia = "piega"
-linea = [[1.400, 0.0], [3.500, 0.0]]
+linea = [[1.400, 0.0], [3.455, 0.0]]
 spessore = 0.030
 tono = 2.2
 [[segno]]   # le finte griglie del cofano, solo nel 1963
 vista = "sopra"
-materia = "griglia"
-poligono = [[-0.080, 0.140], [0.440, 0.140], [0.440, 0.395], [-0.030, 0.365]]
+materia = "nero"
+poligono = [[-0.060, 0.140], [0.420, 0.150], [0.420, 0.375], [-0.020, 0.350]]
 bordo = 0.012
-passo = 0.030
+[[segno]]
+vista = "sopra"
+materia = "retromarcia"
+linea = [[0.070, 0.160], [0.080, 0.345]]
+spessore = 0.022
+[[segno]]
+vista = "sopra"
+materia = "retromarcia"
+linea = [[0.190, 0.162], [0.196, 0.352]]
+spessore = 0.022
+[[segno]]
+vista = "sopra"
+materia = "retromarcia"
+linea = [[0.310, 0.164], [0.312, 0.360]]
+spessore = 0.022
 [[segno]]   # cofano, con il muso che resta fermo
 vista = "sopra"
-linea = [[-0.420, 0.0], [-0.420, 0.360], [0.300, 0.418], [0.800, 0.520], [0.800, 0.0]]
-spessore = 0.007
+linea = [[-0.450, 0.0], [-0.431, 0.330], [-0.394, 0.360], [0.300, 0.412], [0.790, 0.520]]
+spessore = 0.026
+[[segno]]   # la fessura con le bocchette davanti al parabrezza
+vista = "sopra"
+materia = "nero"
+poligono = [[0.796, -0.30], [0.776, 0.530], [0.830, 0.530], [0.880, 0.340], [0.850, 0.0], [0.850, -0.30]]
 [[segno]]   # stemma
 vista = "sopra"
 materia = "cromo"
-cerchio = [-0.640, 0.0, 0.040]
+cerchio = [-0.618, 0.0, 0.040]
 [[segno]]   # tappo della benzina, in fondo alla spina
 vista = "sopra"
 materia = "cromo"
-cerchio = [3.070, 0.0, 0.085]
+cerchio = [3.064, 0.0, 0.085]
 [[segno]]
 vista = "sopra"
 materia = "nero"
-cerchio = [3.070, 0.0, 0.056]
+cerchio = [3.064, 0.0, 0.056]
 [[segno]]
 vista = "sopra"
 materia = "rosso"
-cerchio = [3.070, 0.0, 0.026]
+cerchio = [3.064, 0.0, 0.026]
 [[segno]]   # bordo delle porte nel tetto
 vista = "sopra"
-linea = [[1.470, 0.440], [2.030, 0.430], [2.080, 0.500]]
-spessore = 0.007
+linea = [[1.480, 0.440], [2.030, 0.430], [2.050, 0.560]]
+spessore = 0.012
 
 # ---- frontale
 [[segno]]   # bocca della calandra
@@ -173,41 +251,57 @@ materia = "griglia"
 poligono = [[-0.30, 0.548], [0.500, 0.552], [0.585, 0.520], [0.500, 0.415], [-0.30, 0.405]]
 bordo = 0.008
 passo = 0.032
-[[segno]]   # sportelli dei fari a scomparsa
-vista = "fronte"
-linea = [[0.400, 0.575], [0.400, 0.640]]
-spessore = 0.008
-[[segno]]   # frecce sotto i paraurti
+[[segno]]   # frecce tonde sotto i paraurti
 vista = "fronte"
 materia = "ambra"
-cerchio = [0.500, 0.372, 0.040]
+cerchio = [0.430, 0.372, 0.036]
+[[segno]]   # la lama passa anche sul muso
+vista = "fronte"
+materia = "piega"
+linea = [[0.0, 0.606], [0.660, 0.606]]
+spessore = 0.014
+tono = 4.0
 
 # ---- coda
 [[segno]]   # il pannello concavo sotto la lama
 vista = "retro"
 materia = "piega"
-poligono = [[-0.30, 0.628], [0.690, 0.628], [0.650, 0.500], [-0.30, 0.500]]
+poligono = [[-0.30, 0.680], [0.700, 0.680], [0.660, 0.520], [-0.30, 0.520]]
 tono = -1.6
-[[segno]]   # due luci tonde per lato
+[[segno]]   # e sulla coda chiude il giro
 vista = "retro"
-materia = "rosso"
-cerchio = [0.570, 0.575, 0.052]
+materia = "piega"
+linea = [[0.0, 0.698], [0.700, 0.694]]
+spessore = 0.016
+tono = 4.0
+[[segno]]   # due luci tonde per lato, nel loro anello
+vista = "retro"
+materia = "retromarcia"
+cerchio = [0.572, 0.606, 0.062]
 [[segno]]
 vista = "retro"
 materia = "rosso"
-cerchio = [0.435, 0.575, 0.052]
+cerchio = [0.572, 0.606, 0.050]
 [[segno]]
 vista = "retro"
-materia = "cromo"
-cerchio = [0.570, 0.575, 0.014]
+materia = "retromarcia"
+cerchio = [0.424, 0.606, 0.062]
 [[segno]]
 vista = "retro"
-materia = "cromo"
-cerchio = [0.435, 0.575, 0.014]
+materia = "rosso"
+cerchio = [0.424, 0.606, 0.050]
+[[segno]]
+vista = "retro"
+materia = "retromarcia"
+cerchio = [0.572, 0.606, 0.013]
+[[segno]]
+vista = "retro"
+materia = "retromarcia"
+cerchio = [0.424, 0.606, 0.013]
 [[segno]]   # vano della targa
 vista = "retro"
 materia = "nero"
-poligono = [[-0.21, 0.540], [0.21, 0.540], [0.21, 0.385], [-0.21, 0.385]]
+poligono = [[-0.200, 0.535], [0.200, 0.535], [0.200, 0.385], [-0.200, 0.385]]
 [[segno]]
 vista = "retro"
 materia = "targa"
@@ -216,27 +310,27 @@ bordo = 0.004
 
 # ---- pezzi in rilievo
 [[tubo]]   # paraurti anteriore, uno per lato
-asse = [[-0.500, 0.815, 0.500], [-0.720, 0.745, 0.490], [-0.860, 0.580, 0.482], [-0.920, 0.360, 0.478], [-0.930, 0.235, 0.476]]
+asse = [[-0.487, 0.815, 0.500], [-0.693, 0.745, 0.490], [-0.824, 0.580, 0.482], [-0.880, 0.360, 0.478], [-0.889, 0.235, 0.476]]
 specchio = true
 alto = 0.032
 largo = 0.024
 [[tubo]]   # rostri
-asse = [[-0.935, 0.240, 0.420], [-0.945, 0.240, 0.520]]
+asse = [[-0.894, 0.240, 0.420], [-0.903, 0.240, 0.520]]
 specchio = true
 alto = 0.022
 largo = 0.026
 [[tubo]]   # paraurti posteriore, uno per lato
-asse = [[3.080, 0.825, 0.500], [3.340, 0.765, 0.492], [3.500, 0.600, 0.484], [3.545, 0.400, 0.480], [3.550, 0.250, 0.480]]
+asse = [[3.073, 0.825, 0.500], [3.309, 0.765, 0.492], [3.455, 0.600, 0.484], [3.496, 0.400, 0.480], [3.500, 0.250, 0.480]]
 specchio = true
 alto = 0.032
 largo = 0.024
 [[tubo]]
-asse = [[3.555, 0.255, 0.400], [3.562, 0.255, 0.520]]
+asse = [[3.505, 0.255, 0.400], [3.511, 0.255, 0.520]]
 specchio = true
 alto = 0.020
 largo = 0.026
 [[tubo]]   # scarichi
-asse = [[3.150, 0.480, 0.300], [3.440, 0.480, 0.300]]
+asse = [[3.136, 0.480, 0.300], [3.400, 0.480, 0.300]]
 specchio = true
 alto = 0.030
 largo = 0.030
@@ -248,3 +342,9 @@ largo = 0.020
 asse = [[1.090, 0.805, 0.925], [1.145, 0.810, 0.925]]
 alto = 0.042
 largo = 0.046
+[[tubo]]   # le linee degli sportelli dei fari nascosti
+asse = [[-0.904, 0.330, 0.610], [-0.814, 0.330, 0.638], [-0.730, 0.330, 0.669], [-0.697, 0.344, 0.681], [-0.685, 0.453, 0.678], [-0.676, 0.561, 0.677], [-0.707, 0.575, 0.667], [-0.786, 0.575, 0.638], [-0.856, 0.575, 0.610]]
+specchio = true
+materia = "nero"
+alto = 0.006
+largo = 0.007

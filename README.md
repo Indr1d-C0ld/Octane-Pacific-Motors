@@ -146,15 +146,35 @@ Si parte con una Mustang del 1965, una Ford del 1932 e 950 dollari. Le altre aut
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
-- **Ogni pezzo cambia la scheda tecnica**, e il nucleo simula l'auto che ne esce. Tredici gruppi per auto, da aspirazione a peso, con varianti proprie: [formato e misure](data/officina/FORMATO.md).
+- **Sei officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford. In tutto 435 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
+- **Ogni pezzo cambia la scheda tecnica**, e il nucleo simula l'auto che ne esce.
+- **Si regola con le mani.** Anticipo, getti, candele, valvole, convergenza, pressioni e altro ancora: gratis, quante volte si vuole. Il punto giusto si sposta con i pezzi montati, e al banco si legge quanta potenza si lascia per strada. Chi non ha tempo paga uno specialista.
+- **Si consuma.** Olio, candele, filtro, frizione, gomme, freni e boccole hanno una durata; un pezzo stanco toglie qualcosa ma non lascia mai a piedi.
 - **La lavagna misura prima di comprare.** Il nucleo rifà in sottofondo scatto, quarto di miglio, velocità massima, frenate e curva, con e senza il pezzo. Le combinazioni contano: su una Mustang di serie il ponte corto peggiora i tempi, con camme spinte e gomme morbide li migliora.
 - **Le scorte restano.** Un pezzo pagato si smonta e si rimonta gratis.
 - **Benzina, chilometri e danni passano dalla strada al garage** e viceversa. L'assetto ribassato si vede anche mentre si guida.
-- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413 e il 440 sono sei motori diversi. Aspirazione e scarico sono quelli montati.
+- **Si veste.** Vernici d'epoca, strisce, fiamme, tetto in vinile, cerchi, fianchi delle gomme, vetri, interni, volante, pomello, dadi e statuina: 321 scelte, che si vedono in garage, in pista, su strada e dal posto di guida. Non cambiano di un centesimo il cronometro.
+- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413 e il 440 sono sei motori diversi, e il 426 Hemi è il settimo. Aspirazione e scarico sono quelli montati.
 
-![Il banco prova: il 440 della Daytona con il compressore e le curve di coppia e potenza](docs/img/garage_banco.png)
+![Il banco prova: la Daytona con il 426 Hemi, le curve di coppia e potenza e i registri da girare](docs/img/garage_banco.png)
 
-![Il sei cilindri della Valiant, inclinato di trenta gradi, con il collettore tubolare](docs/img/garage_banco_slant.png)
+![Il sei cilindri della Valiant, inclinato di trenta gradi, con i condotti lunghi della Hyper Pak](docs/img/garage_banco_slant.png)
+
+![Sei interni rifatti in officina: radica, vinile bianco, cuoio, legno e rosso](docs/img/officina_interni.png)
+
+#### Il taccuino
+
+![Il taccuino: statistiche, scheda dell'auto, registro e telemetria](docs/img/taccuino.png)
+
+Tutto quello che si fa resta scritto, dal primo metro:
+
+- **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi.
+- **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
+- **Il registro**: giorno per giorno, gare, lavori e spese.
+- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto. Le tracce sono file `.csv` nella cartella della partita.
+- **314 obiettivi**: settanta serie in bronzo, argento, oro e platino, più trentaquattro imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+
+![Le icone dei traguardi](docs/img/obiettivi.png)
 
 La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di testo leggibile. Per ricominciare basta rinominarlo. Le partite cominciate prima del libretto si leggono ancora e tengono le loro tre auto.
 
@@ -183,13 +203,13 @@ Alla Pacific Dragstrip si sfidano sette rivali sul quarto di miglio, oppure si c
 
 | Rivale | Auto | Quarto di miglio | Borsa |
 |---|---|---|---|
-| Milo | Plymouth Valiant V-200 1961 | 19,3 s a 112 km/h | $50 |
-| Dora | Ford V8 Tudor 1932, preparata | 18,7 s a 115 km/h | $75 |
-| Luna | Mustang Fastback 1965, ponte corto | 16,0 s a 145 km/h | $100 |
-| Axel | Imperial Crown 1961, preparata | 15,5 s a 148 km/h | $130 |
-| Nina | Corvette Sting Ray 1963, scarichi aperti | 13,8 s a 163 km/h | $170 |
-| Rex | Charger Daytona 1969, preparata | 13,3 s a 179 km/h | $220 |
-| Vega | Charger Daytona 1969, con il compressore | 12,8 s a 191 km/h | $320 |
+| Milo | Plymouth Valiant V-200 1961 | 19,6 s a 110 km/h | $50 |
+| Dora | Ford V8 Tudor 1932, preparata | 16,8 s a 134 km/h | $75 |
+| Luna | Mustang Fastback 1965, ponte corto e collettore Cobra | 15,8 s a 147 km/h | $100 |
+| Axel | Imperial Crown 1961, preparata | 15,2 s a 152 km/h | $130 |
+| Nina | Corvette Sting Ray 1963, con il motore del '64 | 13,8 s a 167 km/h | $170 |
+| Rex | Charger Daytona 1969, preparata | 13,6 s a 182 km/h | $220 |
+| Vega | Charger Daytona 1969, con l'Hemi | 13,0 s a 187 km/h | $320 |
 
 Vega accetta solo chi ne ha già battuti tre. Con le auto di serie, guidate dal Turismo:
 
@@ -260,13 +280,13 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 
 - **niente poligoni a schermo**: fondale che scorre, mare a righe, strada a strisce e sprite dal più lontano al più vicino;
 - **1.428 vedute per auto**: 84 angolazioni, più misure e due altezze d'occhio. L'auto gira, si allontana e si inclina cambiando disegno;
-- **vernici e luci dei freni** scambiando gli indici della tavolozza;
+- **vernici, strisce, cerchi, vetri e luci dei freni** scambiando gli indici della tavolozza;
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
 - un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; le gare si fanno in pista;
 - sei auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
-- dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora, e cerchi e motori nuovi non cambiano il disegno dell'auto.
+- dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
 
 ![Le sei auto alla stessa scala: Ford 1932, Valiant, Imperial, Corvette, Mustang, Daytona](docs/img/simulatore_auto.png)
 

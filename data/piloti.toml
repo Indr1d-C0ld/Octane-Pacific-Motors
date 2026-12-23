@@ -1,6 +1,7 @@
 # I rivali della pista. Corrono con la stessa fisica di chi gioca: qui ci sono solo l'auto, i pezzi montati (per nome, dal catalogo della loro auto) e la mano.
 #   stacco_s    dal verde a quando molla la frizione; incerto_s: quanto varia da una gara all'altra
 #   giri        regime di partenza rispetto a quello giusto per quell'auto: sotto 1 si siede, sopra pattina. Gli automatici non lo usano
+#   a_punto     vero se il motore è registrato sui pezzi che monta; stile: come l'auto è vestita, dalle voci di stile del suo catalogo
 #   piede       da 0 a 1: quanto riesce a dosare il gas quando le gomme slittano
 #   borsa       dollari che mette l'organizzazione alla prima vittoria; dalla seconda un quarto
 #   servono     quanti altri rivali vanno battuti prima che accetti
@@ -14,8 +15,10 @@ nome = "MILO"
 detto = "GARZONE DEL DRIVE-IN"
 auto = "plymouth_valiant_v200_1961"
 colore = "turchese_twilight"
-pezzi = { scarico = "TUBO LARGO" }
-riserva = { auto = "ford_v8_tudor_1932", colore = "marrone_emperor", pezzi = {} }
+pezzi = { scarico = "TUBO LARGO", sotto = "NASTRO SULLA CALANDRA" }
+a_punto = false
+stile = { fascia_fianco = "BIANCA", cerchi = "ACCIAIO ROSSO", specchietto = "DADI ROSSI", statuina = "CANE CHE ANNUISCE" }
+riserva = { auto = "ford_v8_tudor_1932", colore = "marrone_emperor", pezzi = { peso = "SENZA PARAURTI E PREDELLINI" }, stile = { parafanghi = "GRIGIO PRIMER" } }
 stacco_s = 0.26
 incerto_s = 0.08
 giri = 0.8
@@ -35,8 +38,10 @@ nome = "DORA"
 detto = "OFFICINA RAMIREZ & FIGLIA"
 auto = "ford_v8_tudor_1932"
 colore = "blu_washington"
-pezzi = { aspirazione = "DOPPIO CARBURATORE", testate = "IN ALLUMINIO", camme = "TRE QUARTI", scarico = "TUBI DA LAGO", peso = "ALLEGGERITA", gomme = "GRANDI DIETRO" }
-riserva = { auto = "plymouth_valiant_v200_1961", colore = "beige_fawn", pezzi = { scarico = "TUBO LARGO" } }
+pezzi = { monoblocco = "239 DEL 1946", aspirazione = "DOPPIO 97", testate = "IN ALLUMINIO", camme = "TRE QUARTI", accensione = "DOPPIO RUTTORE", scarico = "TUBI DA LAGO", radiatore = "POMPE DA AUTOCARRO", cambio = "SCATOLA DEL '39", gomme = "GRANDI DIETRO", freni = "IDRAULICI DEL '39", assetto = "ASSALE RIBASSATO", peso = "SENZA PARAURTI E PREDELLINI" }
+a_punto = true
+stile = { fiamme = "ROSSE", parafanghi = "IN TINTA", cerchi = "ACCIAIO DEL '40", volante = "BANJO", pomello = "TESCHIO" }
+riserva = { auto = "plymouth_valiant_v200_1961", colore = "beige_fawn", pezzi = { scarico = "TUBO LARGO", testate = "ABBASSATA" }, stile = { tetto = "BIANCO" } }
 stacco_s = 0.2
 incerto_s = 0.06
 giri = 0.95
@@ -56,8 +61,10 @@ nome = "LUNA"
 detto = "CORRE SOLO AL TRAMONTO"
 auto = "ford_mustang_fastback_1965"
 colore = "blu_guardsman"
-pezzi = { scarico = "DOPPIO", ponte = "3,50" }
-riserva = { auto = "plymouth_valiant_v200_1961", colore = "grigio_mist", pezzi = { testate = "ABBASSATA" } }
+pezzi = { aspirazione = "COBRA CON HOLLEY 715", scarico = "DOPPIO GT", accensione = "DOPPIO RUTTORE HI-PO", ponte = "3,50", ruote = "KELSEY DA 15", assetto = "GT" }
+a_punto = true
+stile = { le_mans = "BIANCHE", brancardo = "BIANCHE", interni = "BLU", volante = "BLU", specchietto = "ALBERELLO" }
+riserva = { auto = "plymouth_valiant_v200_1961", colore = "grigio_mist", pezzi = { testate = "ABBASSATA", monoblocco = "225 A CORSA LUNGA" }, stile = { strisce = "BIANCHE" } }
 stacco_s = 0.16
 incerto_s = 0.05
 giri = 0.95
@@ -77,8 +84,10 @@ nome = "AXEL"
 detto = "IN CONGEDO DALLA MARINA"
 auto = "chrysler_imperial_1961"
 colore = "nero_formal"
-pezzi = { scarico = "COLLETTORI TUBOLARI", aspirazione = "COLLETTORI LUNGHI", testate = "LUCIDATE", ponte = "3,91", cambio = "PASSAGGI SECCHI", peso = "ALLEGGERITA" }
-riserva = { auto = "ford_v8_tudor_1932", colore = "blu_washington", pezzi = { testate = "ABBASSATE" } }
+pezzi = { monoblocco = "413 DELLA 300-G", aspirazione = "COLLETTORI INCROCIATI", testate = "LUCIDATE", scarico = "GHISA A CORNA DI MONTONE", cambio = "MOLLE DA POLIZIA", ponte = "3,55", servizi = "SOLO IL MOTORE", peso = "ALLEGGERITA" }
+a_punto = true
+stile = { pinne = "BIANCHE", cerchi = "COPPE NERE DELLA 300", fascia = "NERI", interni = "NOCE E NERO", statuina = "BUSSOLA" }
+riserva = { auto = "ford_v8_tudor_1932", colore = "blu_washington", pezzi = { testate = "ABBASSATE", aspirazione = "DOPPIO 97", monoblocco = "221 DEL 1936" }, stile = { cerchi = "RAGGI ROSSI" } }
 stacco_s = 0.18
 incerto_s = 0.04
 giri = 1.0
@@ -98,8 +107,10 @@ nome = "NINA"
 detto = "CAMPIONESSA DI BAKERSFIELD"
 auto = "chevrolet_corvette_sting_ray_1963"
 colore = "bianco_ermine"
-pezzi = { scarico = "FUORI STRADA" }
-riserva = { auto = "ford_mustang_fastback_1965", colore = "nero_raven", pezzi = { scarico = "DOPPIO" } }
+pezzi = { monoblocco = "L84 DEL 1964", camme = "30-30 DEL '64", scarico = "N11 FUORI STRADA", leva = "HURST COMPETITION", ponte = "4,11", ruote = "KELSEY-HAYES P48", freni = "J65 SINTERIZZATI" }
+a_punto = true
+stile = { striscia = "ROSSA", bande = "ROSSE", fascia = "NERI", interni = "ROSSO", volante = "TEAK N34" }
+riserva = { auto = "ford_mustang_fastback_1965", colore = "nero_raven", pezzi = { scarico = "DOPPIO GT", aspirazione = "COBRA CON HOLLEY 715" }, stile = { brancardo = "ORO" } }
 stacco_s = 0.12
 incerto_s = 0.03
 giri = 1.0
@@ -119,8 +130,10 @@ nome = "REX"
 detto = "NON PERDE DAL '66"
 auto = "dodge_charger_daytona_1969"
 colore = "rosso_r4"
-pezzi = { aspirazione = "TRE DOPPI CORPI", testate = "VALVOLE GRANDI", camme = "STRADALE", scarico = "COLLETTORI TUBOLARI", ponte = "3,55", gomme = "SEMISLICK", peso = "ALLEGGERITA" }
-riserva = { auto = "chrysler_imperial_1961", colore = "bordeaux_dubonnet", pezzi = { scarico = "DOPPIO LIBERO" } }
+pezzi = { monoblocco = "440 SIX PACK", aspirazione = "SIX PACK", testate = "VALVOLE GRANDI", camme = "HEMI STRADALE", accensione = "DOPPIO RUTTORE", scarico = "COLLETTORI TUBOLARI", radiatore = "COPPA DA SEI QUARTI", cambio = "PASSAGGI SECCHI", ponte = "3,55", differenziale = "SURE-GRIP", gomme = "F60-15 POLYGLAS", ruote = "MAGNUM 500", peso = "ALLEGGERITA" }
+a_punto = true
+stile = { fascia_coda = "BIANCHE", cofano = "NERO OPACO", volante = "TUFF WHEEL", pomello = "IMPUGNATURA A PISTOLA", vetri = "FUMÉ" }
+riserva = { auto = "chrysler_imperial_1961", colore = "bordeaux_dubonnet", pezzi = { scarico = "DOPPIO LIBERO", aspirazione = "DUE AFB IN LINEA" }, stile = { bicolore = "NERO" } }
 stacco_s = 0.1
 incerto_s = 0.03
 giri = 1.0
@@ -140,8 +153,10 @@ nome = "VEGA"
 detto = "L'UOMO DA BATTERE"
 auto = "dodge_charger_daytona_1969"
 colore = "blu_b5"
-pezzi = { aspirazione = "COMPRESSORE VOLUMETRICO", testate = "VALVOLE GRANDI", camme = "STRADALE", scarico = "COLLETTORI TUBOLARI", radiatore = "MAGGIORATO", ponte = "3,55", differenziale = "AUTOBLOCCANTE", gomme = "SEMISLICK", peso = "DA CORSA" }
-riserva = { auto = "chevrolet_corvette_sting_ray_1963", colore = "nero_tuxedo", pezzi = { gomme = "SEMISLICK", scarico = "COLLETTORI TUBOLARI" } }
+pezzi = { monoblocco = "426 HEMI", camme = "DA SUPEROVALE", accensione = "ELETTRONICA", scarico = "COLLETTORI TUBOLARI", radiatore = "MAGGIORATO", cambio = "4 MARCE MANUALE", disco = "BIDISCO", ponte = "4,10 DANA 60", differenziale = "DETROIT NO-SPIN", gomme = "SEMISLICK", ruote = "ACCIAIO NASCAR", assetto = "DA ACCELERAZIONE", peso = "DA CORSA", sotto = "LAMA LUNGA" }
+a_punto = true
+stile = { livrea = "NERO SOTTO", cerchi = "ROSSI", interni = "SUPEROVALE", volante = "PETTY", pomello = "PALLA OTTO" }
+riserva = { auto = "chevrolet_corvette_sting_ray_1963", colore = "nero_tuxedo", pezzi = { gomme = "SEMISLICK", scarico = "COLLETTORI TUBOLARI", ruote = "MAGNESIO HALIBRAND" }, stile = { striscia = "ARGENTO", cerchi = "NERI" } }
 stacco_s = 0.07
 incerto_s = 0.02
 giri = 1.0

@@ -22,7 +22,7 @@ namespace octane {
 
 class Garage {
 public:
-    enum class Stanza { piazzale, officina, banco, pista };
+    enum class Stanza { piazzale, officina, banco, pista, diario };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
     enum class Uscita { resta, da_solo, con_rivale, gara, chiudi };
 
@@ -45,6 +45,7 @@ public:
 
     // Per le foto e le prove: mette in scena senza passare dai tasti e aspetta che tutto sia fermo
     void vai(Stanza s);
+    void sfoglia(int pagina, int riga = 0, int colonna = 0) { vai(Stanza::diario), pagina_ = pagina, riga_[static_cast<std::size_t>(pagina)] = riga, colonna_[static_cast<std::size_t>(pagina)] = colonna; }
     void sfida(const std::string& chi);         // un pilota per nome, o «cronometro»
     void punta(int quale) { posta_ = quale; }   // una casella della posta; LIBRETTO è l'ultima
     static constexpr int LIBRETTO = 5;
@@ -53,33 +54,59 @@ public:
     void tira(double giri) { giri_ = giri, tirata_ = true, provata_ = giri; }
     void assesta();
     Stanza stanza() const { return stanza_; }
-    int pezzo() const { return pezzo_; }
+    int voce() const { return voce_; }          // la voce di officina che si sta guardando, in ordine di linguetta
     int variante() const { return variante_; }
-    int quante_voci() const { return voci_pezzi() + 3; }
+    int quante_voci() const { return static_cast<int>(voci_.size()); }
+    const std::string& avviso() const { return avviso_; }
     float alzata() const { return alzata_; }
 
 private:
-    // Dopo i pezzi del catalogo ci sono tre servizi
-    int voci_pezzi() const { return static_cast<int>(auto_().tipo->catalogo.pezzi.size()); }
-    bool vernice() const { return pezzo_ == voci_pezzi(); }
-    bool ripara() const { return pezzo_ == voci_pezzi() + 1; }
-    bool benzina() const { return pezzo_ == voci_pezzi() + 2; }
+    // Quello che si può fare in officina su quest'auto: i pezzi, le tarature, i ricambi, lo stile e i servizi, raccolti per linguetta
+    enum class Genere { pezzo, taratura, punto, ricambio, vernice, stile, ripara, benzina };
+    enum Linguetta { MOTORE, TRASMISSIONE, TELAIO, CARROZZERIA, TARATURE, RICAMBI, STILE, SERVIZI, LINGUETTE };
+    struct Voce_officina { Genere genere; int indice; Linguetta linguetta; std::string nome, id, icona; int alzata = 0; };
+    void elenca();                              // rifà voci_ per l'auto attiva
+    const Voce_officina& qui() const { return voci_[static_cast<std::size_t>(voce_)]; }
+    bool guarda(Genere g) const { return !voci_.empty() && qui().genere == g; }
     const Esemplare& auto_() const { return partita_.attiva(); }
     int varianti() const;
     int montata() const;                        // la variante che l'auto ha già
-    Montaggio visto() const;                    // i pezzi montati più quello che si sta guardando
-    void cambia_pezzo(int di);
+    Montaggio visto() const;                    // com'è montata più quello che si sta guardando
+    std::vector<int> stile_visto() const;
+    bool dentro() const;                        // si guarda il posto di guida e non la carrozzeria
+    void cambia_voce(int di);
+    void cambia_linguetta(int di);
     void cambia_auto(int di);
     void prendi_auto();
+    void prendi_motore();
+    std::vector<int> registri() const;          // le tarature che si girano dal banco
+    bool guarda_in_alto() const;                // da seduti: allo specchietto, dove pendono i dadi
+    void icona(Tela& t, const std::string& nome, const Posa_sprite& p) const;
+    // Il taccuino: statistiche, la scheda di ogni auto, il registro giorno per giorno, la telemetria, gli obiettivi
+    enum Pagina { STATISTICHE, SCHEDA_AUTO, REGISTRO, TELEMETRIA, OBIETTIVI, PAGINE };
+    struct Targa { std::vector<const Obiettivo*> gradi; };   // una serie con i suoi quattro gradi, o un'impresa da sola
+    static const std::vector<Targa>& targhe();
+    void premi_diario(Tasto t);
+    void disegna_diario(Tela& t);
+    void pagina_statistiche(Tela& t);
+    void pagina_auto(Tela& t);
+    void pagina_registro(Tela& t);
+    void pagina_telemetria(Tela& t);
+    void pagina_obiettivi(Tela& t);
     void rivernicia();
     void compra();
     void avvisa(const std::string& s, bool male);
     float quota_ponte() const;
+    float da_che_parte() const;                 // come si gira l'auto in officina: di fianco, o dove si vede lo stile che si sceglie
 
     void fascia(Tela& t, const std::string& titolo);
     void sfondo(Tela& t, const Immagine& i, const Tinte* tinte = nullptr) const;
     void disegna_piazzale(Tela& t);
     void disegna_officina(Tela& t);
+    void posto_di_guida(Tela& t);               // lo stile degli interni si guarda da seduti
+    void cursore(Tela& t, const Taratura& x, int scatto, int sinistra, int destra, int y) const;   // la scala graduata di una taratura
+    std::string lettura(const Taratura& r, const Montaggio& m, int scatto, std::uint8_t& tono) const;
+    void consumo(Tela& t, double usura, int x, int y, int largo) const;
     void disegna_banco(Tela& t);
     void disegna_pista(Tela& t);
     void premi_pista(Tasto t);
@@ -97,16 +124,16 @@ private:
     void motore(Tela& t, int x, int y);
     void curve(Tela& t, Rettangolo r);
     // Incolla l'auto: contatto a terra in (x, y), alzata in pixel, specchio per le pozze (facoltativo)
-    void incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua, int zero_acqua);
+    void incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua, int zero_acqua, bool dall_alto = false);
     void aiuto(Tela& t, const std::string& s);
     void zona(Rettangolo r, std::function<void()> f) { zone_.emplace_back(r, std::move(f)); }
 
     Partita& partita_;
     Palette palette_;
     Tinte tinte_{}, ombra_{}, buio_{}, riflesso_{};
-    Carattere piccolo_, doppio_, grande_;
+    Carattere piccolo_, doppio_, grande_, medio_;
     Immagine piazzale_, acqua_, interno_;
-    FoglioCose cose_, motore_;
+    FoglioCose cose_, motore_, traguardi_;
     std::string motore_di_;
     std::shared_ptr<const FoglioAuto> sprite_;
     Tela velo_;                                 // l'auto da sola, prima di incollarla e specchiarla
@@ -134,8 +161,16 @@ private:
 
     Stanza stanza_ = Stanza::piazzale;
     Uscita uscita_ = Uscita::resta;
-    int bottone_ = 0, pezzo_ = 0, variante_ = 0;
-    float angolo_ = 90, alzata_ = 0;
+    int bottone_ = 0, voce_ = 0, variante_ = 0;
+    std::vector<Voce_officina> voci_;
+    std::array<int, LINGUETTE> ultima_{};       // dove si era, in ogni linguetta
+    int pagina_ = 0;
+    std::array<int, PAGINE> riga_{}, colonna_{};   // dove si è in ogni pagina del taccuino
+    int registro_ = 0;                          // al banco: quale taratura si ha sotto le dita
+    std::unique_ptr<Abitacolo> abitacolo_;      // quello che si sta provando
+    std::string abitacolo_di_;
+    Tela riflesso_nero_{150, 40};
+    float angolo_ = 90, alzata_ = 0, sguardo_ = 1, posa_ = 90;   // sguardo: 0 in alto, 1 sulla plancia; posa: i gradi dell'auto in officina
     double tempo_ = 0, fermo_da_ = 0;           // da quanto si guarda la stessa variante: le prove partono quando la scelta si ferma
     double giri_ = 700, provata_ = 0, fase_ = 0;   // il banco: regime, fin dove è arrivata la tirata, posizione dell'albero
     bool tirata_ = false;

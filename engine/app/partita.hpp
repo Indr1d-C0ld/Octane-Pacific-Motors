@@ -9,8 +9,10 @@
 #include <vector>
 
 #include "grafica/modello_auto.hpp"
+#include "diario.hpp"
 #include "guida.hpp"
 #include "pezzi.hpp"
+#include "telemetria.hpp"
 
 namespace octane {
 
@@ -26,6 +28,8 @@ struct Esemplare {
     std::string colore;
     Montaggio montati;
     std::vector<std::vector<bool>> scorte;      // per pezzo e scelta: vero se è già stato pagato
+    std::vector<int> stile;                     // per ogni stile del catalogo, la scelta
+    std::vector<std::vector<bool>> pagati;      // e quelle già pagate
     double benzina = 0, km = 0;
     std::array<double, SPIGOLI> ammaccatura{};
     std::array<double, 2> storta{};
@@ -33,11 +37,16 @@ struct Esemplare {
 
     static Esemplare nuovo(const std::string& id);   // di serie, con mezzo serbatoio
     Scheda scheda(const Montaggio& m) const { return monta(tipo->scheda, tipo->catalogo, m); }
-    std::string chiave(const Montaggio& m) const;   // la stessa per la stessa auto con gli stessi pezzi
+    std::string chiave(const Montaggio& m) const;   // la stessa per la stessa auto con gli stessi pezzi, le stesse tarature e, a passi di un decimo, la stessa usura
+    double serbatoio() const { return scheda(montati).liquidi.serbatoio; }
+    std::vector<Veste> veste(const std::vector<int>& scelte) const;
+    std::map<std::string, std::string> arredo(const std::vector<int>& scelte) const;   // il posto di guida, dove non è di fabbrica
+    int ruote() const { return cerchi(tipo->catalogo, montati, stile); }   // il disegno dei cerchi che ha adesso
     Allestimento allestimento() const;          // l'auto com'è adesso, pronta per la strada
     int modifiche() const;                      // quanti pezzi non sono di serie
     bool danneggiata() const;
-    void segna(const Veicolo& v, double chilometri);   // torna dalla strada: benzina e danni sono quelli di v
+    double usura_massima() const;               // del ricambio messo peggio
+    void segna(const Veicolo& v, const Fatica& f);   // torna dalla strada: benzina e danni sono quelli di v, e quello che ha lavorato si è consumato
 };
 
 // Chi ha il libretto di che cosa, fra chi gioca e un rivale
@@ -53,7 +62,7 @@ struct Incasso {
     int totale() const { return borsa + posta; }
 };
 
-enum class Conto { fatto, gia_cosi, pochi_soldi };
+enum class Conto { fatto, gia_cosi, pochi_soldi, non_va };   // non_va: manca un altro pezzo
 
 class Partita {
 public:
@@ -72,11 +81,17 @@ public:
     int prezzo(int pezzo, int variante) const;  // zero se è già nelle scorte
     int prezzo_riparazione() const;
     int prezzo_benzina(double litri) const;
-    Conto monta(int pezzo, int variante);
+    Conto monta(int pezzo, int variante);       // quello che con il nuovo non va più torna di serie: i nomi restano in `tolti`
+    bool tara(int taratura, int scatto);        // gratis; falso se quella taratura, con questi pezzi, non c'è
+    Conto a_punto();                            // la fa chi se ne intende: tutte le tarature del motore sul loro ottimo
+    int prezzo_ricambio(int r) const { return attiva().tipo->catalogo.ricambi.at(static_cast<std::size_t>(r)).prezzo; }
+    Conto sostituisci(int ricambio);
+    int prezzo_stile(int stile, int scelta) const;
+    Conto vesti(int stile, int scelta);
     Conto vernicia(const std::string& colore);
     Conto ripara();
     Conto rifornisci(double litri);             // non oltre il pieno: paga solo quello che entra
-    void lavora() { cassa += PAGA, ++giorno; }
+    void lavora();
     void torna(const Guida& g);                 // dalla strada: benzina, chilometri e danni restano
     // Dopo una gara contro `rivale`: il giorno passa, la posta cambia tasca. tempo in s, zero se non è arrivata
     Incasso corsa(const std::string& rivale, int borsa, int posta, bool vinta, double tempo, double kmh);
@@ -87,10 +102,17 @@ public:
     bool cronometro(double tempo, double kmh);  // vero se è il nuovo record dell'auto
     bool battuto(const std::string& rivale) const { return std::find(battuti.begin(), battuti.end(), rivale) != battuti.end(); }
 
+    // Un fatto che si conta: nel totale e per il modello al volante. Le chiavi che finiscono in _max e _min tengono il primato, le altre la somma
+    void conta(const std::string& chiave, double quanto = 1) { diario.conta(attiva().tipo->id, chiave, quanto); }
+    void annota(const std::string& tipo, const std::string& testo) { diario.annota(giorno, tipo, testo); }
+
+    Diario diario;
+    Archivio tracce;                            // le ultime uscite, di fianco al salvataggio
+    std::vector<std::string> tolti;
     int giorno = 1, cassa = CASSA_INIZIALE;
     std::size_t scelta = 0;
     std::vector<std::string> battuti;           // i rivali della pista già battuti almeno una volta
-    int vinte = 0, perse = 0;
+    int vinte = 0, perse = 0, serie = 0;        // serie: vittorie di fila
     std::vector<Esemplare> rimessa;             // non è mai vuota
     std::map<std::string, Libretti> libretti;   // per rivale; chi manca non ha mai corso per il libretto
 

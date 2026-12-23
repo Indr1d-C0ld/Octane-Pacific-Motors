@@ -2,13 +2,13 @@
 """Gli sprite dell'officina che si muovono o cambiano: icone dei pezzi, ponte sollevatore, logo e i motori in sezione.
 
   python3 tools/stile/officina_pezzi.py                rifà data/sprite/officina/cose.* e motore_*.*
-  python3 tools/stile/officina_pezzi.py --prova cartella
+  python3 tools/stile/officina_pezzi.py --prova cartella    scrive lì, con icone.png, prese.png e vista_*.png per guardarle
 
 Un motore è un disegno fermo (blocco, teste, coppa) più 48 disegni delle parti in moto: due giri di manovella, un ciclo intero. Alesaggio, corsa,
 lunghezza della biella e altezza del blocco sono quelli veri, tutti alla stessa scala: il 440 è davvero più grande del 289.
 """
 import sys
-from math import atan2, cos, pi, radians, sin, sqrt
+from math import asin, atan2, cos, pi, radians, sin, sqrt
 from pathlib import Path
 
 import numpy as np
@@ -184,7 +184,790 @@ def benzina(t):
     t.p(NERO, (7, 11), (28, 11), (37, 18), (37, 43), (7, 43)), t.p(c(LUCI, 3), (9, 13), (27, 13), (35, 19), (35, 41), (9, 41)), t.r(9, 13, 18, 2, c(LUCI, 5)), t.r(32, 19, 3, 22, c(LUCI, 1)), t.l(13, 18, 31, 38, c(LUCI, 1), 2), t.l(31, 21, 13, 38, c(LUCI, 1), 2), t.l(12, 18, 30, 38, c(LUCI, 5)), t.r(10, 6, 16, 3, NERO), t.r(11, 5, 14, 2, c(LUCI, 4)), t.r(10, 5, 3, 7, c(LUCI, 2)), t.r(23, 5, 3, 7, c(LUCI, 2)), t.l(29, 12, 40, 3, c(PAGLIA, 9), 4), t.l(29, 11, 40, 2, c(PAGLIA, 13)), t.r(16, 25, 12, 9, c(NEUTRO, 14)), t.r(18, 28, 8, 3, c(LUCI, 2))
 
 
+# --- gli attrezzi delle icone nuove
+
+def giro(x, y, gradi):
+    """Un foglietto inclinato: dà il punto (u, v) girato di tanti gradi (in senso orario) attorno a (x, y)."""
+    a, b = cos(radians(gradi)), sin(radians(gradi))
+    return lambda u, v: (x + u * a - v * b, y + u * b + v * a)
+
+
+def curva(punti, liscia=True):
+    """Una fila fitta di punti che passa per quelli dati."""
+    P = np.array(punti, float)
+    fuori = []
+    for i in range(len(P) - 1):
+        p0, p1, p2, p3 = P[max(0, i - 1)], P[i], P[i + 1], P[min(len(P) - 1, i + 2)]
+        q = np.linspace(0, 1, max(3, int(np.hypot(*(p2 - p1)) * 2)), endpoint=False)[:, None]
+        fuori.append(0.5 * (2 * p1 + (p2 - p0) * q + (2 * p0 - 5 * p1 + 4 * p2 - p3) * q ** 2 + (3 * p1 - p0 - 3 * p2 + p3) * q ** 3) if liscia else p1 + (p2 - p1) * q)
+    return np.vstack(fuori + [P[-1:]])
+
+
+def condotto(t, punti, largo, rampa, toni, bordo=NERO, liscia=True, tondo=False):
+    """Un tubo, un cavo, un'asta: segue la curva a bande nette, dal lato che prende la luce a quello in ombra. `bordo`: il filo scuro che lo stacca da ciò che ha dietro."""
+    P = curva(punti, liscia)
+    T = np.gradient(P, axis=0)
+    T /= np.maximum(1e-9, np.hypot(T[:, 0], T[:, 1]))[:, None]
+    N = np.stack([T[:, 1], -T[:, 0]], 1)
+    if (N @ np.array([-0.45, -0.9])).mean() < 0:
+        N = -N
+    yy, xx = np.mgrid[0 : t.h, 0 : t.w]
+    dx, dy = xx[..., None] - P[:, 0], yy[..., None] - P[:, 1]
+    k = (dx * dx + dy * dy).argmin(2)
+    dx, dy = np.take_along_axis(dx, k[..., None], 2)[..., 0], np.take_along_axis(dy, k[..., None], 2)[..., 0]
+    d, lato, avanti = np.hypot(dx, dy), dx * N[k][..., 0] + dy * N[k][..., 1], dx * T[k][..., 0] + dy * T[k][..., 1]
+    dentro = np.ones_like(d, bool) if tondo else ~(((k == 0) & (avanti < -0.6)) | ((k == len(P) - 1) & (avanti > 0.6)))
+    q = t.arr()
+    if bordo is not None:
+        q[(d <= largo / 2 + 1) & dentro] = bordo
+    m = (d < largo / 2 + 0.01) & dentro
+    banda = np.clip((1 - lato / (largo / 2)) / 2 * len(toni), 0, len(toni) - 1).astype(int)
+    q[m] = np.array([c(rampa, k) for k in toni], np.uint8)[banda[m]]
+    t.metti(q)
+
+
+def molla(t, x0, y0, x1, y1, largo, spire, chiaro=12, scuro=7, rampa=PAGLIA):
+    """Una molla vista di fianco, dall'alto (x0, y0) al basso (x1, y1)."""
+    for k in range(spire):
+        a, b = k / spire, (k + 0.55) / spire
+        xa, ya, xb, yb = x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b
+        t.l(xa - largo / 2, yb + 1, xb + largo / 2, ya + 1, c(rampa, scuro), 2), t.l(xa - largo / 2, yb, xb + largo / 2, ya, c(rampa, chiaro), 1)
+
+
+def senza_orfani(a):
+    """Un punto solo, diverso da tutti gli otto vicini, prende il colore che ha più attorno."""
+    p = np.pad(a, 1)
+    vicini = np.stack([p[1 + y : p.shape[0] - 1 + y, 1 + x : p.shape[1] - 1 + x] for y in (-1, 0, 1) for x in (-1, 0, 1) if x or y])
+    b = a.copy()
+    for y, x in np.argwhere((a > 0) & (vicini != a).all(0)):
+        valori, quanti = np.unique(vicini[:, y, x][vicini[:, y, x] > 0], return_counts=True)
+        b[y, x] = valori[quanti.argmax()] if len(valori) else 0
+    return b
+
+
+def freccia(t, x, y, verso, col, lunga=6, larga=4):
+    """La punta di una freccia: `verso` è su, giù, sinistra o destra."""
+    dx, dy = {"su": (0, -1), "giu": (0, 1), "sinistra": (-1, 0), "destra": (1, 0)}[verso]
+    t.p(col, (x, y), (x - dx * lunga + dy * larga, y - dy * lunga + dx * larga), (x - dx * lunga - dy * larga, y - dy * lunga - dx * larga))
+
+
+def stella(t, x, y, r, col=c(NEUTRO, 15)):
+    """Il luccichio del cromo: una croce sottile con il cuore pieno."""
+    t.l(x - r, y, x + r, y, col), t.l(x, y - r, x, y + r, col), t.r(x - 1, y - 1, 3, 3, col)
+
+
+# --- le icone delle officine di marca: pezzi, regolazioni, ricambi e stile di ogni modello
+
+def accensione(t):
+    for punti in (((11, 18), (10, 10), (5, 9), (2, 17)), ((33, 18), (34, 10), (39, 9), (42, 17)), ((16, 13), (14, 5), (8, 3), (2, 6)), ((28, 13), (30, 5), (36, 3), (42, 6)), ((22, 11), (22, 1))):
+        condotto(t, punti, 3, LUCI, (5, 3, 2))
+    for x, y, w, h in ((0, 15, 5, 7), (40, 15, 5, 7), (0, 4, 4, 5), (41, 4, 4, 5)):          # i cappucci delle candele
+        t.r(x, y, w, h, c(CROMO, 7)), t.r(x, y, 2, h, c(CROMO, 12)), t.r(x, y, w, 1, NERO)
+    t.p(c(TERRA, 5), (8, 28), (8, 20), (12, 16), (32, 16), (36, 20), (36, 28)), t.p(c(TERRA, 8), (10, 27), (10, 21), (13, 17), (18, 17), (15, 27)), t.p(c(TERRA, 3), (31, 17), (32, 16), (36, 20), (36, 27), (32, 27))
+    for x, y in ((11, 15), (33, 15), (16, 12), (28, 12), (22, 9)):
+        t.r(x - 3, y, 6, 20 - y, NERO), t.r(x - 2, y, 5, 20 - y, c(TERRA, 5)), t.r(x - 2, y, 2, 20 - y, c(TERRA, 9)), t.r(x + 2, y, 1, 20 - y, c(TERRA, 3)), t.r(x - 2, y, 5, 1, c(TERRA, 11))
+    t.r(8, 27, 29, 2, NERO), t.tubo(10, 29, 25, 8, CROMO, (5, 9, 12, 14, 11, 9, 7, 5)), t.r(10, 29, 25, 1, c(CROMO, 13))
+    t.r(6, 23, 3, 9, c(CROMO, 13)), t.r(36, 23, 3, 9, c(CROMO, 9)), t.r(34, 32, 4, 3, c(CROMO, 7)), t.o(40, 33, 4, NERO, 5), t.o(40, 33, 3, c(PAGLIA, 9), 4), t.r(38, 30, 2, 6, c(PAGLIA, 12))
+    t.tubo(15, 37, 15, 2, CROMO, (4, 7, 10, 8, 5)), t.tubo(19, 39, 7, 2, CROMO, (6, 12, 8)), t.tubo(16, 41, 13, 4, PAGLIA, (7, 10, 13, 11, 9, 7))
+    for x in (18, 21, 24, 27):
+        t.r(x, 41, 1, 4, c(PAGLIA, 5))
+
+
+def ala(t):
+    t.p(c(LUCI, 1), (0, 36), (30, 29), (45, 33), (45, 40), (14, 46), (0, 42)), t.p(c(LUCI, 3), (0, 36), (30, 29), (45, 33), (14, 41)), t.l(0, 36, 30, 29, c(LUCI, 5)), t.l(14, 41, 45, 33, c(LUCI, 4))
+    t.p(c(NEUTRO, 13), (1, 35), (30, 28), (45, 32), (45, 35), (30, 32), (6, 37)), t.r(1, 39, 9, 2, c(LUCI, 5)), t.r(22, 41, 7, 2, c(CROMO, 11)), t.r(38, 37, 7, 2, c(LUCI, 5))
+    t.p(NERO, (32, 8), (38, 7), (44, 33), (29, 35)), t.p(c(CROMO, 8), (33, 9), (37, 8), (43, 32), (30, 34)), t.p(c(NEUTRO, 14), (33, 9), (35, 8), (36, 33), (30, 34)), t.l(35, 10, 36, 33, c(CROMO, 11))
+    t.p(NERO, (8, 14), (14, 13), (19, 39), (3, 41)), t.p(c(CROMO, 8), (9, 15), (13, 14), (18, 38), (4, 40)), t.p(c(NEUTRO, 14), (9, 15), (11, 15), (11, 39), (4, 40)), t.l(11, 16, 11, 39, c(CROMO, 11))
+    t.p(NERO, (0, 8), (33, 0), (45, 4), (45, 10), (13, 19), (0, 15)), t.p(c(NEUTRO, 14), (1, 9), (33, 1), (44, 5), (13, 13)), t.p(c(CROMO, 7), (1, 10), (13, 13), (44, 5), (44, 9), (13, 18), (1, 14)), t.p(c(CROMO, 11), (1, 10), (13, 14), (44, 6), (44, 7), (13, 16), (1, 12)), t.l(1, 9, 13, 13, c(NEUTRO, 14)), t.l(13, 13, 44, 5, c(NEUTRO, 14)), t.l(6, 10, 33, 3, c(NEUTRO, 11))
+
+
+def altezza(t):
+    t.r(9, 41, 36, 2, c(CROMO, 5)), t.r(9, 41, 36, 1, c(CROMO, 9))
+    t.p(c(CIPRESSO, 8), (10, 31), (11, 27), (18, 25), (24, 18), (32, 18), (38, 25), (44, 27), (45, 32), (45, 36), (10, 36)), t.p(c(CIPRESSO, 5), (10, 32), (45, 32), (45, 36), (10, 36)), t.l(11, 27, 44, 27, c(CIPRESSO, 12)), t.l(24, 18, 32, 18, c(CIPRESSO, 13), 2), t.r(10, 31, 36, 1, c(CROMO, 12))
+    t.p(c(VETRO, 3), (20, 25), (25, 20), (27, 20), (27, 25)), t.p(c(VETRO, 3), (29, 20), (32, 20), (36, 25), (29, 25)), t.l(22, 24, 25, 21, c(NEUTRO, 14)), t.l(31, 24, 33, 22, c(NEUTRO, 14)), t.r(43, 28, 2, 3, c(PAGLIA, 14)), t.r(10, 28, 2, 2, c(LUCI, 4)), t.r(24, 28, 3, 1, c(CROMO, 13))
+    for x in (17, 38):
+        t.o(x, 36, 5.5, NERO), t.o(x, 36, 4.5, c(ASFALTO, 6)), t.o(x, 36, 2.4, c(CROMO, 13)), t.r(x, 36, 2, 2, c(CROMO, 7))
+    t.r(3, 9, 3, 28, c(PAGLIA, 10)), t.r(3, 9, 1, 28, c(PAGLIA, 13)), freccia(t, 4, 2, "su", c(PAGLIA, 11), 8, 4), freccia(t, 4, 43, "giu", c(PAGLIA, 9), 8, 4)
+    for y, col in ((9, c(PAGLIA, 11)), (14, c(PAGLIA, 7))):          # dove arriva il tetto, alta e bassa
+        for x in range(10, 42, 5):
+            t.r(x, y, 3, 1, col)
+
+
+def ammortizzatori(t):
+    for x in (15, 36):
+        g = giro(x, 22, 12)
+        condotto(t, (g(0, -20), g(0, -13)), 3, CROMO, (13, 9, 6), liscia=False), condotto(t, (g(0, -1), g(0, 5)), 3, CROMO, (15, 12, 7), liscia=False)
+        condotto(t, (g(0, 3), g(0, 17)), 8, CIPRESSO, (10, 13, 9, 7, 5, 4), liscia=False), condotto(t, (g(0, 8), g(0, 10.4)), 8, PAGLIA, (12, 13, 11, 9, 7, 6), None, False), condotto(t, (g(0, -14), g(0, 1)), 11, CROMO, (9, 13, 15, 12, 9, 7, 5, 4), liscia=False)
+        condotto(t, (g(0, -14), g(0, -12.4)), 11, CROMO, (14, 15, 13, 10, 8), None, False), condotto(t, (g(0, -1), g(0, 0.5)), 11, CROMO, (6, 8, 7, 5, 3), None, False)
+        for v in (-19, 19):
+            X, Y = g(0, v)
+            t.o(X, Y, 4.4, NERO), t.o(X, Y, 3.4, c(CROMO, 11)), t.o(X, Y, 2, c(LUCI, 2))
+
+
+def anticipo(t):
+    t.o(15, 30, 14.4, c(CROMO, 9)), t.anello(15, 30, 14.4, c(CROMO, 12)), t.o(15, 30, 9.5, c(CROMO, 4)), t.o(15, 30, 8.5, c(CROMO, 6)), t.anello(15, 30, 8.5, c(CROMO, 8))
+    for i in range(3):
+        a = i * 2 * pi / 3 + 0.5
+        t.o(15 + 5.6 * cos(a), 30 + 5.6 * sin(a), 1.6, c(ASFALTO, 1))
+    t.o(15, 30, 2.6, c(CROMO, 13))
+    for i, g in enumerate(range(-170, 5, 12)):
+        a = radians(g)
+        t.l(15 + 11 * cos(a), 30 + 11 * sin(a), 15 + 14 * cos(a), 30 + 14 * sin(a), c(CROMO, 4))
+    t.p(c(PAGLIA, 13), (26, 11), (31, 16), (28, 27), (13, 16)), t.p(c(NEUTRO, 15), (26, 11), (30, 15), (26, 24), (17, 16)), t.l(22, 24, 25, 20, c(LUCI, 3), 3)          # il lampo ferma la tacca
+    g = giro(34, 9, 135)
+    condotto(t, ((35, 12), (40, 22), (41, 28)), 7, ASFALTO, (12, 10, 8, 6, 4)), condotto(t, ((41, 30), (43, 37), (38, 43), (31, 44)), 3, LUCI, (5, 3, 2))
+    t.p(NERO, g(11, -7), g(11, 7), g(-10, 7), g(-10, -7)), t.p(c(LUCI, 3), g(5, -5), g(5, 5), g(-9, 5), g(-9, -5)), t.p(c(LUCI, 5), g(5, 5), g(5, 2), g(-9, 2), g(-9, 5)), t.p(c(LUCI, 2), g(5, -5), g(5, -2), g(-9, -2), g(-9, -5))
+    t.p(c(CROMO, 9), g(9, -6), g(9, 6), g(5, 6), g(5, -6)), t.p(c(CROMO, 14), g(9, 6), g(9, 0), g(5, 0), g(5, 6)), t.l(*g(-3, -4), *g(-3, 4), NERO), t.l(*g(-6, -4), *g(-6, 4), NERO), t.r(35, 17, 3, 3, c(PAGLIA, 12))
+
+
+def balestre(t):
+    def foglia(k):
+        largo, y0 = (19, 18, 15, 11.5, 8)[k], 24 + k * 4
+        return [(22 + largo * q, y0 - 6 * abs(largo * q / 19) ** 1.6) for q in np.linspace(-1, 1, 41)]
+    t.r(0, 1, 46, 7, NERO), t.r(0, 2, 46, 5, c(LUCI, 2)), t.r(0, 2, 46, 1, c(LUCI, 5)), t.r(0, 3, 46, 1, c(LUCI, 3)), t.r(0, 6, 46, 1, c(LUCI, 1))          # il longherone
+    for x in (12, 22, 32):
+        t.r(x, 4, 2, 2, c(CROMO, 11))
+    t.p(NERO, (-1, 7), (12, 7), (8, 20), (0, 20)), t.p(c(CROMO, 7), (0, 8), (10, 8), (7, 19), (1, 19)), t.l(0, 8, 1, 19, c(CROMO, 13)), t.r(36, 6, 9, 14, NERO), t.r(37, 7, 7, 12, c(CROMO, 8)), t.r(37, 7, 2, 12, c(CROMO, 13)), t.r(39, 8, 3, 3, c(PAGLIA, 11))          # il supporto fisso e il biscottino che dondola
+    for k in range(4, -1, -1):          # il pacco: le foglie si toccano, e le separa solo la loro ombra
+        condotto(t, foglia(k), 4.2, CROMO, ((15, 13, 10, 4), (13, 11, 8, 3))[k % 2], None, False)
+    for x in (4, 40):
+        t.o(x, 18, 5, NERO), t.o(x, 18, 4, c(CROMO, 9)), t.anello(x, 18, 4, c(CROMO, 13)), t.o(x, 18, 2.2, c(PAGLIA, 10))
+    t.r(17, 17, 11, 6, NERO), t.r(18, 18, 9, 4, c(PAGLIA, 9)), t.r(18, 18, 9, 1, c(PAGLIA, 13)), t.r(18, 18, 2, 4, c(PAGLIA, 12)), t.r(20, 21, 5, 22, NERO), t.r(21, 22, 3, 21, c(PAGLIA, 9)), t.r(21, 22, 1, 21, c(PAGLIA, 13)), t.r(18, 41, 9, 5, NERO), t.r(19, 42, 7, 3, c(PAGLIA, 9)), t.r(19, 42, 7, 1, c(PAGLIA, 13))          # il perno che le attraversa
+
+
+def barra(t):
+    condotto(t, ((17, 40), (8, 34), (5, 29), (9, 24), (30, 8), (35, 7), (38, 11), (41, 22)), 5.4, CIPRESSO, (13, 11, 9, 7, 5))
+    for x, y in ((14, 20), (26, 11)):          # i supporti sul telaio
+        g = giro(x, y, -37)
+        t.p(NERO, g(-4, -6), g(5, -6), g(5, 6), g(-4, 6)), t.p(c(LUCI, 3), g(-3, -5), g(4, -5), g(4, 5), g(-3, 5)), t.p(c(LUCI, 5), g(-3, -5), g(4, -5), g(4, -3), g(-3, -3)), t.p(c(LUCI, 2), g(-3, 3), g(4, 3), g(4, 5), g(-3, 5))
+        t.p(c(CROMO, 9), g(-6, -9), g(7, -9), g(7, -6), g(-6, -6)), t.l(*g(-6, -9), *g(7, -9), c(CROMO, 14))
+    for x, a, lunga in ((18, 22, 22), (41, 17, 26)):          # le biellette, con i gommini
+        t.r(x - 2, a, 5, lunga, NERO), t.tubo(x - 1, a, 3, lunga, CROMO, (12, 14, 7))
+        for d in (1, 6, lunga - 4):
+            t.r(x - 4, a + d - 1, 9, 5, NERO), t.r(x - 3, a + d, 7, 3, c(LUCI, 2)), t.r(x - 3, a + d, 7, 2, c(LUCI, 3)), t.r(x - 3, a + d, 7, 1, c(LUCI, 5))
+
+
+def batteria(t):
+    t.p(c(ASFALTO, 9), (3, 16), (10, 10), (44, 10), (38, 16)), t.p(c(ASFALTO, 4), (38, 16), (44, 10), (44, 36), (38, 43)), t.r(3, 16, 35, 27, c(ASFALTO, 6)), t.r(3, 16, 35, 1, c(ASFALTO, 12)), t.r(3, 39, 35, 1, c(ASFALTO, 3)), t.r(37, 16, 1, 27, c(ASFALTO, 9)), t.l(38, 40, 44, 34, c(ASFALTO, 2))
+    for i in range(3):
+        x = 14 + i * 7
+        t.r(x, 9, 6, 5, NERO), t.r(x + 1, 9, 4, 4, c(PAGLIA, 9)), t.r(x + 1, 9, 4, 1, c(PAGLIA, 13))
+    t.r(6, 5, 7, 9, NERO), t.r(7, 6, 5, 7, c(LUCI, 3)), t.r(7, 6, 5, 2, c(LUCI, 5)), t.r(35, 5, 7, 9, NERO), t.r(36, 6, 5, 7, c(CROMO, 8)), t.r(36, 6, 5, 2, c(CROMO, 13))
+    condotto(t, ((9, 6), (7, 1), (0, 3)), 3, LUCI, (5, 3, 2))
+    t.r(6, 20, 29, 16, NERO), t.r(7, 21, 27, 14, c(PAGLIA, 10)), t.r(7, 21, 27, 2, c(PAGLIA, 13)), t.r(7, 33, 27, 2, c(PAGLIA, 7)), t.p(c(LUCI, 2), (23, 21), (15, 29), (20, 29), (17, 36), (27, 27), (21, 27), (26, 21))
+    t.r(9, 27, 5, 1, NERO), t.r(11, 25, 1, 5, NERO), t.r(28, 27, 4, 1, NERO)
+
+
+def boccole(t):
+    t.tubo(3, 3, 12, 40, CROMO, (6, 9, 12, 14, 13, 11, 9, 7, 6, 5, 4)), t.o(8.5, 3, 6, c(CROMO, 13), 2), t.o(8.5, 3, 4, c(CROMO, 9), 1), t.r(3, 19, 12, 5, c(CROMO, 5)), t.r(4, 19, 6, 5, c(CROMO, 3)), t.r(3, 24, 12, 1, c(CROMO, 14)), t.r(4, 42, 10, 2, c(CROMO, 6)), t.r(3, 36, 12, 1, c(CROMO, 5))
+    t.tubo(21, 7, 21, 13, PAGLIA, (7, 9, 11, 13, 14, 12, 10, 9, 8, 7, 6, 5)), t.o(31, 20, 10, c(PAGLIA, 8), 3), t.tubo(21, 15, 21, 5, PAGLIA, (7, 9, 11, 13, 14, 12, 10, 9, 8, 7, 6, 5)), t.o(31, 7, 10, c(PAGLIA, 13), 4), t.o(31, 7, 7, c(PAGLIA, 5), 2.6), t.o(31, 8, 6, NERO, 1.6), t.l(23, 17, 39, 12, c(PAGLIA, 5))
+    t.tubo(25, 26, 17, 18, TERRA, (11, 13, 14, 12, 11, 10, 9, 8, 7, 6), True), t.o(42, 34.5, 3, c(TERRA, 7), 8.6), t.o(25, 34.5, 5, c(TERRA, 12), 8.6), t.o(25, 34.5, 3.4, c(TERRA, 5), 6), t.o(26, 35, 2.4, NERO, 5), t.l(31, 27, 38, 42, c(TERRA, 5))
+
+
+def borchie(t):
+    t.o(22, 25, 14, c(CROMO, 4)), t.anello(22, 25, 14, c(CROMO, 8)), t.anello(22, 25, 11, c(CROMO, 6))
+    for k in range(3):
+        a = -pi / 2 + k * 2 * pi / 3
+        q = lambda r, v: (22 + r * cos(a) - v * sin(a), 25 + r * sin(a) + v * cos(a))
+        chiaro = -1 if k != 1 else 1
+        t.p(NERO, q(3, -9), q(9, -6), q(18, -5), q(23, -3), q(24, 0), q(23, 3), q(18, 5), q(9, 6), q(3, 9)), t.p(c(CROMO, 7), q(3, -8), q(9, -5), q(18, -4), q(22, -2), q(22.6, 0), q(22, 2), q(18, 4), q(9, 5), q(3, 8))
+        t.p(c(CROMO, 12), q(3, 8 * chiaro), q(9, 5 * chiaro), q(18, 4 * chiaro), q(22, 2 * chiaro), q(22.6, 0), q(3, 0)), t.l(*q(9, 0), *q(22, 0), c(CROMO, 15))
+    t.o(22, 25, 8.4, NERO), t.o(22, 25, 7.4, c(CROMO, 9)), t.anello(22, 25, 7.4, c(CROMO, 14)), t.o(22, 25, 5, c(LUCI, 3)), t.anello(22, 25, 5, c(PAGLIA, 11)), t.r(20, 24, 6, 2, c(NEUTRO, 14)), t.r(22, 22, 2, 6, c(NEUTRO, 14))
+
+
+def campanatura(t):
+    t.d.arc([-22, 4, 58, 84], 240, 300, fill=c(PAGLIA, 11), width=2)
+    for k in range(-5, 6):
+        a, q = radians(-90 + k * 6), 34 if k % 5 == 0 else 36
+        t.l(18 + 39 * cos(a), 44 + 39 * sin(a), 18 + q * cos(a), 44 + q * sin(a), c(PAGLIA, 13 if k % 5 == 0 else 9))
+    t.r(18, 34, 27, 5, c(CROMO, 5)), t.r(18, 34, 27, 2, c(CROMO, 11)), t.r(37, 29, 5, 15, c(CROMO, 7)), t.r(37, 29, 5, 1, c(CROMO, 13)), t.r(37, 29, 2, 15, c(CROMO, 10))
+    g = giro(20, 27, 13)
+    corpo = lambda e: (g(-6 - e, -15 - e), g(6 + e, -15 - e), g(9 + e, -11), g(9 + e, 11), g(6 + e, 15 + e), g(-6 - e, 15 + e), g(-9 - e, 11), g(-9 - e, -11))
+    t.p(NERO, *corpo(1)), t.p(c(ASFALTO, 8), *corpo(0)), t.p(c(ASFALTO, 12), g(-6, -15), g(-9, -11), g(-9, 11), g(-6, 15), g(-6, 0)), t.p(c(ASFALTO, 5), g(6, -15), g(9, -11), g(9, 11), g(6, 15), g(6, 0))
+    for v in range(-13, 15, 4):
+        t.l(*g(-5, v + 1), *g(0, v - 1), c(ASFALTO, 2)), t.l(*g(0, v - 1), *g(5, v + 1), c(ASFALTO, 2))
+    for y in range(4, 44, 5):
+        t.r(17, y, 2, 3, c(NEUTRO, 14))
+    t.l(*g(0, -16), *g(0, -22), c(LUCI, 4), 2)
+
+
+def candele(t):
+    t.r(19, 0, 6, 5, c(CROMO, 8)), t.r(20, 0, 2, 5, c(CROMO, 14)), t.r(18, 2, 8, 1, c(CROMO, 5))
+    t.tubo(17, 5, 11, 13, NEUTRO, (12, 14, 14, 13, 12, 11, 9, 7))
+    for y in (6, 9, 12):
+        t.tubo(16, y, 13, 2, NEUTRO, (13, 14, 14, 14, 13, 12, 10, 8)), t.r(16, y + 2, 13, 1, c(NEUTRO, 7))
+    t.r(17, 15, 11, 2, c(LUCI, 3)), t.r(18, 15, 4, 2, c(LUCI, 4))
+    t.tubo(15, 17, 15, 2, CROMO, (9, 13, 14, 11, 8, 6)), t.r(12, 19, 6, 8, c(CROMO, 10)), t.r(18, 19, 9, 8, c(CROMO, 13)), t.r(27, 19, 6, 8, c(CROMO, 6)), t.r(12, 19, 21, 1, c(CROMO, 14)), t.r(12, 26, 21, 1, c(CROMO, 5)), t.r(17, 20, 1, 6, c(CROMO, 7)), t.r(27, 20, 1, 6, c(CROMO, 4))
+    t.tubo(15, 27, 15, 2, PAGLIA, (8, 12, 13, 11, 9, 7)), t.tubo(17, 29, 11, 8, CROMO, (9, 13, 14, 11, 9, 7, 5))
+    for y in range(30, 37, 2):
+        t.r(17, y, 11, 1, c(CROMO, 4))
+    t.r(20, 37, 5, 2, c(NEUTRO, 13)), t.r(21, 39, 3, 1, c(CROMO, 11)), t.r(26, 36, 2, 8, c(CROMO, 8)), t.r(19, 43, 9, 2, c(CROMO, 12)), t.r(20, 40, 5, 3, c(NEUTRO, 15)), t.r(21, 41, 3, 1, c(PAGLIA, 13))
+    for s in (-1, 1):          # la scintilla
+        x = 22 + s * (7 if s < 0 else 10)
+        t.l(x, 41, x + s * 7, 41, c(PAGLIA, 14), 2), t.l(x, 38, x + s * 5, 34, c(PAGLIA, 12), 2), t.l(x, 44, x + s * 4, 46, c(PAGLIA, 12), 2)
+
+
+def carena(t):
+    t.p(c(TERRA, 10), (4, 29), (9, 25), (22, 20), (34, 16), (45, 14), (45, 34), (31, 36), (10, 35), (5, 32)), t.p(c(TERRA, 7), (4, 30), (45, 28), (45, 34), (31, 36), (10, 35), (5, 32)), t.p(c(TERRA, 13), (4, 29), (9, 25), (22, 20), (34, 16), (45, 14), (45, 16), (34, 18), (22, 22), (10, 27)), t.l(6, 30, 45, 27, c(NEUTRO, 13))
+    t.p(c(ASFALTO, 3), (16, 24), (23, 21), (25, 24), (18, 26)), t.l(17, 24, 22, 22, c(CROMO, 11)), t.l(31, 18, 30, 35, c(TERRA, 5))
+    t.p(c(CROMO, 9), (10, 36), (31, 37), (33, 40), (14, 40)), t.l(10, 36, 31, 37, c(CROMO, 14)), t.r(18, 37, 2, 4, c(CROMO, 5)), t.r(26, 37, 2, 4, c(CROMO, 5))
+    t.o(43, 37, 8.6, NERO), t.o(43, 37, 7, c(ASFALTO, 6)), t.o(43, 37, 4, c(CROMO, 11)), t.o(43, 37, 2, c(CROMO, 5))
+    for punti, k in ((((0, 21), (8, 18), (22, 12), (38, 7)), 13), (((0, 15), (10, 12), (22, 6), (36, 2)), 11), (((0, 26), (6, 22), (18, 17), (28, 13)), 11), (((0, 34), (8, 41), (22, 44), (32, 43)), 12)):
+        condotto(t, punti, 1.6, MARE, (k, k), None), freccia(t, punti[-1][0] + 5, punti[-1][1] - (2 if punti[-1][1] < 20 else 0), "destra", c(MARE, k), 5, 2)
+
+
+def cerchi(t):
+    t.o(22, 22, 21.4, c(CROMO, 9)), t.anello(22, 22, 21.4, c(CROMO, 6)), t.anello(22, 22, 20.2, c(CROMO, 14)), t.anello(22, 22, 18.8, c(CROMO, 11)), t.anello(22, 22, 17.6, c(CROMO, 5)), t.o(22, 22, 16.4, c(ASFALTO, 1))
+    for i in range(18):
+        a = i * pi / 9
+        for d, k in ((-0.42, 7), (0.42, 12)):
+            t.l(22 + 5 * cos(a), 22 + 5 * sin(a), 22 + 16.5 * cos(a + d), 22 + 16.5 * sin(a + d), c(CROMO, k))
+    t.d.arc([1, 1, 43, 43], 200, 290, fill=c(NEUTRO, 15), width=2)
+    t.o(22, 22, 7.4, NERO), t.o(22, 22, 6.4, c(CROMO, 7)), t.anello(22, 22, 6.4, c(CROMO, 13)), t.p(c(PAGLIA, 11), (12, 20), (20, 19), (24, 19), (32, 20), (32, 24), (24, 25), (20, 25), (12, 24)), t.p(c(PAGLIA, 7), (12, 23), (32, 23), (32, 24), (24, 25), (20, 25), (12, 24)), t.o(22, 22, 3, c(PAGLIA, 13)), t.o(22, 22, 1.4, c(LUCI, 3))
+
+
+def cinghia(t):
+    a, s = atan2(18, 19), np.arccos(5 / np.hypot(18, 19))
+    via = [(30 + 12.4 * cos(q), 29 + 12.4 * sin(q)) for q in np.linspace(a - pi + s, a + pi - s, 60)] + [(11 + 7.4 * cos(q), 11 + 7.4 * sin(q)) for q in np.linspace(a + pi - s, a + pi + s, 40)]
+    condotto(t, via + via[:1], 5, ASFALTO, (13, 9, 6), liscia=False)
+    for x, y in curva(via + via[:1], False)[::9]:
+        t.r(x, y, 2, 2, c(ASFALTO, 2))
+    t.o(30, 29, 10, NERO), t.o(30, 29, 9, c(CROMO, 9)), t.anello(30, 29, 9, c(CROMO, 13)), t.anello(30, 29, 6.4, c(CROMO, 5))
+    for i in range(5):
+        b = i * 2 * pi / 5 - 0.4
+        t.o(30 + 6 * cos(b), 29 + 6 * sin(b), 1.8, c(ASFALTO, 1))
+    t.o(30, 29, 3, c(CROMO, 13)), t.o(30, 29, 1.4, c(LUCI, 3))
+    t.o(11, 11, 5, NERO), t.o(11, 11, 4, c(PAGLIA, 9)), t.anello(11, 11, 4, c(PAGLIA, 12)), t.o(11, 11, 1.4, NERO)
+    condotto(t, ((2, 27), (8, 28), (11, 33), (11, 43)), 7, LUCI, (5, 3, 3, 2, 1)), t.r(6, 38, 11, 3, c(CROMO, 8)), t.r(6, 38, 11, 1, c(CROMO, 14)), t.r(3, 23, 3, 9, c(CROMO, 11)), t.r(5, 23, 1, 9, c(CROMO, 6))
+
+
+def convergenza(t):
+    t.r(8, 21, 28, 5, c(CROMO, 7)), t.r(8, 21, 28, 2, c(CROMO, 12)), t.r(16, 18, 12, 11, NERO), t.r(17, 19, 10, 9, c(CIPRESSO, 7)), t.r(17, 19, 10, 2, c(CIPRESSO, 11)), t.r(17, 26, 10, 2, c(CIPRESSO, 5))
+    for s in (-1, 1):
+        g = giro(22 + s * 14, 24, -s * 10)
+        corpo = lambda e: (g(-4 - e, -14 - e), g(4 + e, -14 - e), g(6 + e, -11), g(6 + e, 11), g(4 + e, 14 + e), g(-4 - e, 14 + e), g(-6 - e, 11), g(-6 - e, -11))
+        t.p(NERO, *corpo(1)), t.p(c(ASFALTO, 8), *corpo(0)), t.p(c(ASFALTO, 12), g(-4, -14), g(-6, -11), g(-6, 11), g(-4, 14), g(-4, 0)), t.p(c(ASFALTO, 5), g(4, -14), g(6, -11), g(6, 11), g(4, 14), g(4, 0))
+        for v in range(-12, 14, 4):
+            t.l(*g(-3, v + 1), *g(0, v - 1), c(ASFALTO, 2)), t.l(*g(0, v - 1), *g(3, v + 1), c(ASFALTO, 2))
+        freccia(t, 22 + s * 2, 5, "sinistra" if s > 0 else "destra", c(LUCI, 5), 6, 4), t.r(22 + s * 9 - (3 if s < 0 else 0), 4, 4, 3, c(LUCI, 3))
+        freccia(t, 22 + s * 14, 42, "destra" if s > 0 else "sinistra", c(PAGLIA, 11), 6, 3), t.r(22 + (0 if s > 0 else -9), 41, 10, 2, c(PAGLIA, 9))
+    for y in (11, 15, 31, 35):
+        t.r(21, y, 2, 3, c(NEUTRO, 13))
+
+
+def crociere(t):
+    t.p(c(CROMO, 5), (1, 12), (11, 12), (11, 29), (16, 34), (28, 34), (33, 29), (33, 12), (43, 12), (43, 30), (32, 42), (32, 46), (12, 46), (12, 42), (1, 30)), t.p(c(CROMO, 9), (1, 12), (4, 12), (4, 29), (15, 41), (15, 46), (12, 46), (12, 42), (1, 30)), t.l(11, 29, 16, 34, c(CROMO, 11)), t.l(16, 34, 28, 34, c(CROMO, 10)), t.r(12, 42, 20, 1, c(CROMO, 11))
+    t.r(8, 17, 28, 9, NERO), t.tubo(8, 18, 28, 7, CROMO, (12, 14, 11, 9, 7, 5), True), t.r(17, 8, 10, 28, NERO), t.tubo(18, 8, 8, 28, CROMO, (10, 14, 13, 11, 9, 7, 6, 5))
+    t.o(22, 21, 8, NERO), t.o(22, 21, 7, c(CROMO, 8)), t.o(21, 20, 5, c(CROMO, 11)), t.o(22, 21, 2.6, c(PAGLIA, 11)), t.o(22, 21, 1, NERO)
+    for x in (1, 33):          # i bicchierini con gli aghi
+        t.r(x - 1, 13, 12, 17, NERO), t.tubo(x, 14, 10, 15, CROMO, (12, 14, 15, 13, 11, 9, 8, 6, 5), True), t.r(x + (8 if x < 9 else 0), 14, 2, 15, c(PAGLIA, 9)), t.r(x + (8 if x < 9 else 0), 14, 2, 4, c(PAGLIA, 13))
+    for y in (0, 31):
+        t.r(14, y - 1, 17, 12, NERO), t.tubo(15, y, 15, 10, CROMO, (9, 13, 15, 14, 12, 10, 8, 7, 5)), t.r(15, y + (8 if y < 9 else 0), 15, 2, c(PAGLIA, 9)), t.r(17, y + (8 if y < 9 else 0), 5, 2, c(PAGLIA, 13)), t.r(15, y + (0 if y < 9 else 9), 15, 1, c(CROMO, 6))
+
+
+def cromature(t):
+    t.r(4, 6, 37, 14, c(ASFALTO, 2)), t.r(12, 6, 21, 13, c(ASFALTO, 1))
+    for y in (8, 11, 14, 17):
+        t.r(12, y, 21, 1, c(CROMO, 13)), t.r(12, y + 1, 21, 1, c(CROMO, 7))
+    for x in (7, 37):          # i fari
+        t.o(x, 12, 7, NERO), t.o(x, 12, 6, c(CROMO, 12)), t.o(x, 12, 4.4, c(MARE, 9)), t.o(x, 12, 3, c(MARE, 12)), t.l(x - 2, 13, x + 1, 10, c(NEUTRO, 15), 2)
+    t.p(NERO, (0, 24), (5, 19), (40, 19), (45, 24), (45, 35), (38, 41), (7, 41), (0, 35))
+    for y, k in zip(range(20, 41), (13, 15, 15, 14, 12, 11, 10, 9, 3, 4, 5, 7, 9, 12, 13, 11, 9, 7, 6, 5, 4)):          # il cielo, l'orizzonte scuro, la strada: tre bande nette
+        x = max(1, 5 - (y - 20)) if y < 26 else max(1, y - 34)
+        t.r(x, y, 45 - 2 * x, 1, c(CROMO, k))
+    for x in (9, 36):          # i rostri
+        t.o(x, 28, 7, NERO), t.o(x, 28, 6, c(CROMO, 5)), t.o(x, 27, 5, c(CROMO, 9)), t.o(x - 1, 26, 3.4, c(CROMO, 13)), t.o(x - 1, 25, 1.4, c(NEUTRO, 15)), t.d.arc([x - 5, 24, x + 5, 34], 30, 150, fill=c(PAGLIA, 9), width=1)
+    t.r(16, 25, 14, 10, NERO), t.r(17, 26, 12, 8, c(PAGLIA, 11)), t.r(17, 26, 12, 1, c(PAGLIA, 14)), t.r(19, 28, 2, 4, c(MARE, 4)), t.r(22, 28, 2, 4, c(MARE, 4)), t.r(25, 28, 2, 4, c(MARE, 4))
+    stella(t, 40, 4, 3), stella(t, 22, 21, 2)
+
+
+def dadi(t):
+    t.l(22, 2, 13, 14, c(NEUTRO, 12)), t.l(23, 2, 33, 22, c(NEUTRO, 12)), t.r(17, 0, 11, 3, c(CROMO, 8)), t.r(17, 0, 11, 1, c(CROMO, 14))
+    r = np.random.default_rng(5)
+    def dado(x, y, gradi, ra, chiaro, medio, scuro, pallino, facce):
+        g = giro(x, y, gradi)
+        for u, v in [(q, s * 9) for q in range(-8, 9, 3) for s in (-1, 1)] + [(s * 9, q) for q in range(-8, 9, 3) for s in (-1, 1)]:          # il pelo
+            X, Y = g(u + r.random(), v + r.random())
+            t.r(X - 1, Y - 1, 3, 3, c(ra, medio if v > -8 else chiaro))
+        t.p(c(ra, medio), g(-9, -9), g(9, -9), g(9, 9), g(-9, 9)), t.p(c(ra, chiaro), g(-9, -9), g(9, -9), g(6, -5), g(-9, -5)), t.p(c(ra, scuro), g(9, -9), g(9, 9), g(5, 9), g(5, -5))
+        for u, v in facce:
+            X, Y = g(u, v)
+            t.o(X, Y, 1.4, pallino)
+        X, Y = g(7, 2)
+        t.o(X, Y, 1, pallino, 1.6)
+    dado(12, 22, -12, NEUTRO, 15, 13, 10, NERO, ((-6, -2), (-2, 2), (2, 6), (2, -2), (-6, 6)))
+    dado(33, 32, 14, LUCI, 5, 3, 2, c(NEUTRO, 15), ((-6, -2), (2, 6), (-2, 2)))
+
+
+def disco(t):
+    t.p(c(CROMO, 6), (29, 3), (37, 12), (45, 15), (45, 29), (37, 32), (29, 41)), t.p(c(CROMO, 10), (29, 3), (37, 12), (45, 15), (45, 19), (37, 17), (29, 10)), t.l(30, 22, 45, 22, c(CROMO, 4)), t.l(31, 32, 44, 26, c(CROMO, 4)), t.o(29, 22, 6, NERO, 20), t.o(29, 22, 5, c(CROMO, 11), 19), t.o(29, 22, 3.6, c(ASFALTO, 1), 16)          # la campana
+    t.r(20, 20, 14, 4, c(CROMO, 5)), t.r(20, 20, 14, 1, c(CROMO, 13))
+    t.o(21, 22, 6, NERO, 17), t.o(21, 22, 5, c(LUCI, 2), 16), t.o(20, 22, 5, c(LUCI, 3), 16), t.d.arc([15, 6, 25, 38], 150, 260, fill=c(LUCI, 5), width=1), t.o(20, 22, 3, c(CROMO, 8), 9), t.o(20, 22, 1.6, NERO, 5)          # lo spingidisco
+    t.o(9, 22, 8.4, NERO, 19), t.o(10, 22, 7, c(CROMO, 5), 18), t.o(8, 22, 7, c(TERRA, 6), 18), t.d.arc([1, 4, 15, 40], 0, 360, fill=c(CROMO, 13), width=1), t.anello(8, 22, 5.4, c(TERRA, 10), 14.5, 1)
+    for i in range(10):
+        a = i * pi / 5 + 0.3
+        t.l(8 + 4.4 * cos(a), 22 + 11.5 * sin(a), 8 + 6.6 * cos(a), 22 + 17 * sin(a), NERO)
+    t.o(8, 22, 4, NERO, 10), t.o(8, 22, 3.4, c(CROMO, 9), 9)
+    for i in range(6):
+        a = i * pi / 3
+        t.r(7 + 2.4 * cos(a), 21 + 6 * sin(a), 2, 3, c(PAGLIA, 12))
+    t.o(8, 22, 1.4, NERO, 3)
+
+
+def fasce(t):
+    t.o(25, 21, 19, c(CROMO, 7)), t.d.arc([6, 2, 44, 40], 320, 60, fill=c(CROMO, 11), width=2)
+    t.o(20, 25, 20, NERO), t.o(20, 25, 19, c(CROMO, 9)), t.anello(20, 25, 19, c(CROMO, 14)), t.o(20, 25, 16, c(TERRA, 5)), t.anello(20, 25, 16, c(TERRA, 10), None, 2), t.o(25, 21, 14, 0)
+    for a in np.linspace(1.9, 3.7, 9):          # il materiale d'attrito, solcato
+        t.l(20 + 13.6 * cos(a), 25 + 13.6 * sin(a), 24 + 14 * cos(a), 22 + 14 * sin(a), c(TERRA, 3))
+    t.p(0, (14, 0), (28, 0), (26, 16), (17, 16))
+    t.p(NERO, (6, 1), (16, 0), (19, 14), (9, 17)), t.p(c(CROMO, 9), (7, 2), (15, 1), (18, 13), (10, 16)), t.p(c(CROMO, 14), (7, 2), (15, 1), (15, 3), (8, 4)), t.p(NERO, (26, 0), (36, 2), (34, 17), (24, 14)), t.p(c(CROMO, 7), (27, 1), (35, 3), (33, 16), (25, 13)), t.p(c(CROMO, 12), (27, 1), (35, 3), (35, 5), (27, 3))
+    t.r(3, 6, 38, 6, NERO), t.tubo(4, 7, 36, 4, PAGLIA, (13, 11, 9, 7), True)
+    for x in range(17, 27, 2):
+        t.r(x, 7, 1, 4, c(PAGLIA, 5))
+    t.r(0, 4, 6, 10, NERO), t.r(1, 5, 4, 8, c(PAGLIA, 10)), t.r(1, 5, 4, 2, c(PAGLIA, 13)), t.r(37, 4, 7, 10, NERO), t.r(38, 5, 5, 8, c(PAGLIA, 9)), t.r(38, 5, 5, 2, c(PAGLIA, 13))
+
+
+def fascia(t):
+    for d in range(12, 0, -1):
+        t.o(16 + d, 22, 14, c(ASFALTO, 7 if d % 3 else 2), 21.5)
+    t.d.arc([14, 0, 42, 43], 290, 70, fill=c(ASFALTO, 10), width=1)
+    t.o(16, 22, 15, NERO, 22), t.o(16, 22, 14.4, c(ASFALTO, 6), 21.4), t.d.arc([2, 1, 30, 43], 170, 300, fill=c(ASFALTO, 11), width=1)
+    t.o(16, 22, 12, c(NEUTRO, 14), 18), t.d.arc([4, 4, 28, 40], 20, 100, fill=c(NEUTRO, 11), width=2), t.o(16, 22, 8.4, c(ASFALTO, 3), 12.6), t.o(16, 22, 7.4, c(LUCI, 3), 11.4), t.d.arc([9, 11, 23, 33], 170, 290, fill=c(LUCI, 5), width=1), t.o(16, 22, 5.4, c(LUCI, 2), 8)
+    t.o(16, 22, 4.4, c(CROMO, 8), 6.6), t.o(15, 21, 3.4, c(CROMO, 12), 5), t.o(15, 20, 1.4, c(NEUTRO, 15), 2)
+
+
+def fianchi(t):
+    t.p(c(VETRO, 3), (9, 12), (22, 4), (45, 3), (45, 12)), t.p(c(PAGLIA, 12), (4, 12), (20, 2), (45, 1), (45, 3), (22, 4), (9, 12)), t.l(18, 11, 23, 6, c(NEUTRO, 14)), t.l(21, 11, 26, 6, c(NEUTRO, 14)), t.r(32, 3, 2, 9, c(PAGLIA, 10))
+    t.p(c(PAGLIA, 10), (0, 14), (4, 12), (45, 12), (45, 40), (0, 40)), t.p(c(PAGLIA, 13), (0, 14), (4, 12), (45, 12), (45, 13), (4, 14), (0, 16)), t.r(0, 34, 46, 6, c(PAGLIA, 7)), t.r(0, 18, 46, 1, c(PAGLIA, 7))
+    t.r(32, 14, 1, 24, c(PAGLIA, 5)), t.r(13, 14, 1, 24, c(PAGLIA, 5)), t.r(26, 15, 5, 2, c(CROMO, 13)), t.r(26, 17, 5, 1, c(CROMO, 5))
+    t.p(c(ASFALTO, 2), (0, 21), (45, 21), (45, 23), (0, 23)), t.p(c(ASFALTO, 2), (0, 25), (45, 25), (45, 34), (0, 34)), t.r(0, 25, 46, 1, c(ASFALTO, 7))
+    for k in range(3):          # tre tacche nella striscia
+        t.p(c(PAGLIA, 11), (17 + k * 4, 28), (19 + k * 4, 28), (17 + k * 4, 32), (15 + k * 4, 32))
+    for x in (2, 43):
+        t.o(x, 38, 10.4, NERO), t.o(x, 38, 8.4, c(ASFALTO, 7)), t.anello(x, 38, 8.4, c(ASFALTO, 10)), t.o(x, 38, 5, c(CROMO, 8)), t.anello(x, 38, 5, c(CROMO, 13)), t.o(x, 38, 2, c(LUCI, 3))
+    t.r(12, 40, 21, 2, c(CROMO, 5)), t.r(12, 40, 21, 1, c(CROMO, 11))
+
+
+def filtro(t):
+    t.o(22, 35, 21, c(TERRA, 8), 7.4), t.r(1, 32, 43, 4, c(TERRA, 8)), t.o(22, 32, 21, c(TERRA, 11), 7)
+    for i in range(43):          # le pieghe della carta, più fitte verso i bordi
+        x = 1 + i
+        q = asin(max(-1, min(1, (x - 22) / 20.6))) * 9.5
+        k = q % 1
+        y = sqrt(max(0, 1 - ((x - 22) / 21) ** 2)) * 7
+        t.r(x, 11 + y, 1, 21, c(NEUTRO, 14 if k < 0.34 else 11 if k < 0.67 else 7) if x < 32 else c(NEUTRO, 12 if k < 0.34 else 9 if k < 0.67 else 5))
+    for y in (17, 24):
+        t.d.arc([1, y - 7 + 1, 43, y + 7 + 1], 5, 175, fill=c(CROMO, 5), width=1)
+    t.o(22, 11, 22, NERO, 8), t.o(22, 12, 21, c(TERRA, 8), 7.4), t.o(22, 10, 21, c(TERRA, 11), 7.4), t.d.arc([1, 3, 43, 17], 180, 320, fill=c(TERRA, 14), width=1), t.o(22, 10, 13, c(TERRA, 7), 4.4), t.o(22, 11, 12, NERO, 3.6)
+    for x in range(12, 33, 3):
+        t.r(x, 8, 1, 3, c(NEUTRO, 9))
+
+
+def galleggiante(t):
+    t.r(2, 13, 41, 31, NERO), t.p(c(PAGLIA, 8), (3, 14), (42, 14), (42, 40), (39, 43), (6, 43), (3, 40)), t.r(3, 14, 2, 26, c(PAGLIA, 12)), t.r(6, 17, 33, 23, c(ASFALTO, 1)), t.r(6, 28, 33, 12, c(MARE, 7)), t.r(6, 28, 33, 2, c(MARE, 12)), t.r(6, 36, 33, 4, c(MARE, 5)), t.r(3, 41, 39, 2, c(PAGLIA, 6))
+    t.r(0, 10, 45, 6, NERO), t.r(1, 11, 43, 4, c(PAGLIA, 10)), t.r(1, 11, 43, 1, c(PAGLIA, 14)), t.r(5, 7, 5, 4, c(CROMO, 9)), t.r(5, 7, 5, 1, c(CROMO, 14)), t.r(36, 7, 5, 4, c(CROMO, 9)), t.r(36, 7, 5, 1, c(CROMO, 14))
+    t.r(13, 0, 9, 12, NERO), t.tubo(14, 1, 7, 13, CROMO, (9, 13, 14, 11, 9, 7, 5)), t.r(13, 4, 9, 3, c(PAGLIA, 9)), t.r(13, 4, 9, 1, c(PAGLIA, 13)), t.p(c(CROMO, 13), (15, 15), (20, 15), (18, 20), (17, 20))          # l'ago che chiude la benzina
+    t.l(10, 20, 26, 22, NERO, 4), t.l(10, 20, 26, 22, c(PAGLIA, 12), 2), t.o(10, 20, 2.4, c(CROMO, 13)), t.o(10, 20, 1, NERO)
+    t.o(27, 28, 10, NERO, 8), t.o(27, 28, 9, c(PAGLIA, 9), 7), t.o(26, 27, 7.4, c(PAGLIA, 11), 5), t.o(24, 25, 3.4, c(PAGLIA, 14), 1.6), t.d.arc([18, 21, 36, 35], 20, 150, fill=c(PAGLIA, 6), width=1), t.r(18, 28, 19, 1, c(PAGLIA, 7))
+    for x in range(7, 17, 3):
+        t.r(x, 33, 2, 1, c(MARE, 10))
+
+
+def getti(t):
+    def getto(x, y, m, numero):
+        r = 8 * m
+        t.tubo(x - 5 * m, y, 10 * m, 21 * m, PAGLIA, (7, 10, 13, 12, 10, 8, 6))
+        for k in range(int(8.5 * m)):          # il filetto
+            t.l(x - 5 * m, y + 3 * m + k * 2 + 1, x + 5 * m, y + 3 * m + k * 2, c(PAGLIA, 5))
+        t.r(x - r - 1, y - 13 * m, 2 * r + 2, 13 * m + 2, NERO), t.tubo(x - r, y - 12 * m, 2 * r, 12 * m, PAGLIA, (8, 10, 13, 14, 12, 10, 9, 8, 7, 6)), t.o(x, y - 12 * m, r, c(PAGLIA, 13), 3.4 * m), t.o(x, y - 12 * m, r * 0.5, c(PAGLIA, 6), 1.8 * m), t.o(x, y - 12 * m, r * 0.3, NERO, 1)
+        t.testo(numero, x + 0.5, y - 7.4 * m, c(PAGLIA, 3), 0, True)
+    getto(33, 14, 0.9, "64")
+    getto(13, 22, 1.05, "72")
+    t.o(33, 38, 7, NERO), t.o(33, 38, 6, c(PAGLIA, 10)), t.anello(33, 38, 6, c(PAGLIA, 14)), t.r(27, 37, 13, 2, c(PAGLIA, 5)), t.o(33, 38, 2.4, NERO)
+
+
+def gommini(t):
+    for x, y, r in ((13, 10, 11), (13, 31, 11)):
+        t.o(x + 4, y + 4, r + 1, NERO, r * 0.72 + 1)
+        for d in range(7, -1, -1):
+            t.o(x + d * 0.55, y + d, r, c(LUCI, 1 if d > 2 else 2), r * 0.72)
+        t.o(x, y, r, c(LUCI, 3), r * 0.72), t.d.arc([x - r, y - r * 0.72, x + r, y + r * 0.72], 170, 320, fill=c(LUCI, 5), width=1), t.o(x, y, r * 0.55, c(CROMO, 12), r * 0.4), t.o(x + 0.6, y + 0.6, r * 0.36, NERO, r * 0.25)
+    t.r(32, 0, 7, 12, NERO), t.tubo(33, 0, 5, 12, CROMO, (9, 14, 11, 8, 5))          # la testina: perno, cuffia, gambo
+    for y in (2, 4, 6):
+        t.r(33, y, 5, 1, c(CROMO, 5))
+    t.p(NERO, (31, 11), (40, 11), (45, 21), (26, 21)), t.p(c(ASFALTO, 7), (32, 12), (39, 12), (44, 20), (27, 20)), t.p(c(ASFALTO, 11), (32, 12), (35, 12), (33, 20), (28, 20)), t.r(29, 16, 14, 1, c(ASFALTO, 3))
+    t.r(25, 20, 21, 10, NERO), t.tubo(26, 21, 19, 8, CROMO, (7, 11, 14, 13, 10, 8, 6, 5)), t.r(26, 27, 19, 2, c(CROMO, 5)), t.r(30, 28, 11, 17, NERO), t.tubo(31, 29, 9, 15, CROMO, (8, 13, 14, 11, 9, 7, 5))
+    for y in range(34, 44, 2):
+        t.r(31, y, 9, 1, c(CROMO, 4))
+
+
+def guarnizione(t):
+    g = giro(22, 22, -34)
+    t.p(c(TERRA, 6), g(-24, -8), g(24, -8), g(24, 12), g(-24, 12)), t.p(c(TERRA, 10), g(-24, -11), g(24, -11), g(24, 9), g(-24, 9)), t.l(*g(-24, -11), *g(24, -11), c(TERRA, 13), 2)
+    for k in range(4):
+        X, Y = g(-17.4 + k * 11.6, -1)
+        t.o(X, Y, 5.6, c(CROMO, 13)), t.o(X, Y, 4.4, 0), t.d.arc([X - 5.6, Y - 5.6, X + 5.6, Y + 5.6], 20, 160, fill=c(CROMO, 7), width=1)
+    for u in (-22.4, -11.6, 0, 11.6, 22.4):
+        for v in (-8.4, 6.4):
+            X, Y = g(u, v)
+            t.r(X - 1, Y - 1, 2, 2, NERO)
+    for u in (-6, 6, -17, 17):
+        X, Y = g(u, 6.6)
+        t.r(X - 1, Y, 3, 1, c(TERRA, 5))
+
+
+def iniettori(t):
+    t.r(0, 1, 45, 7, NERO), t.tubo(0, 2, 45, 5, CROMO, (11, 14, 11, 8, 5), True)
+    for x in (11, 33):
+        t.r(x - 5, 0, 11, 10, NERO), t.r(x - 4, 1, 9, 8, c(PAGLIA, 9)), t.r(x - 4, 1, 3, 8, c(PAGLIA, 12)), t.r(x + 3, 1, 2, 8, c(PAGLIA, 7))
+        t.r(x - 3, 9, 7, 3, NERO), t.tubo(x - 2, 9, 5, 4, CROMO, (9, 14, 10, 7, 5)), t.r(x - 8, 12, 17, 8, NERO), t.r(x - 7, 13, 4, 6, c(PAGLIA, 11)), t.r(x - 3, 13, 7, 6, c(PAGLIA, 13)), t.r(x + 4, 13, 4, 6, c(PAGLIA, 7)), t.r(x - 7, 18, 15, 1, c(PAGLIA, 6))
+        t.r(x - 6, 19, 13, 8, NERO), t.tubo(x - 5, 20, 11, 7, CROMO, (7, 11, 14, 13, 11, 9, 7, 5)), t.r(x - 5, 22, 11, 1, c(LUCI, 3)), t.p(NERO, (x - 6, 26), (x + 6, 26), (x + 3, 33), (x - 3, 33)), t.p(c(CROMO, 8), (x - 5, 27), (x + 5, 27), (x + 2, 32), (x - 2, 32)), t.p(c(CROMO, 13), (x - 5, 27), (x - 1, 27), (x, 32), (x - 2, 32))
+        for y, passi, k in ((34, (0,), 14), (37, (-2, 2), 12), (40, (-4, 0, 4), 11), (43, (-7, -2, 3, 7), 9)):
+            for d in passi:
+                t.r(x + d - 1, y, 2, 2, c(MARE, k))
+
+
+def leva(t):
+    for k, (y, w) in enumerate(((41, 19), (37, 16), (33, 13), (29, 9))):          # la cuffia di pelle, a soffietto
+        t.o(20, y, w + 1, NERO, 4), t.o(20, y, w, c(ASFALTO, 7), 3), t.d.arc([20 - w, y - 3, 20 + w, y + 3], 180, 310, fill=c(ASFALTO, 13), width=1), t.r(20 + w * 0.4, y, w * 0.5, 2, c(ASFALTO, 4))
+    t.p(NERO, (0, 40), (6, 40), (6, 43), (35, 43), (35, 40), (41, 40), (43, 46), (-2, 46)), t.r(1, 43, 40, 3, c(CROMO, 8)), t.r(1, 43, 40, 1, c(CROMO, 14)), t.r(4, 44, 2, 1, c(CROMO, 4)), t.r(36, 44, 2, 1, c(CROMO, 4))
+    condotto(t, ((20, 27), (21, 21), (27, 16), (29, 8)), 7, CROMO, (12, 14, 15, 13, 10, 8, 5))
+    for x, y in ((21, 23), (26, 17)):
+        t.o(x, y, 1.4, c(ASFALTO, 2))
+    t.r(24, 7, 11, 5, NERO), t.r(25, 7, 9, 4, c(CROMO, 7)), t.r(25, 7, 3, 4, c(CROMO, 12)), t.o(16, 5, 5, NERO), t.o(42, 5, 5, NERO), t.r(16, 0, 26, 11, NERO)
+    t.tubo(14, 1, 30, 8, CROMO, (12, 15, 14, 12, 10, 8, 6, 4), True), t.o(15, 5, 3, c(CROMO, 9), 4), t.o(15, 4, 1.6, c(CROMO, 13), 2), t.r(24, 1, 2, 8, c(CROMO, 4)), t.r(34, 1, 2, 8, c(CROMO, 4)), t.r(28, 3, 4, 4, c(LUCI, 3)), t.r(28, 3, 4, 1, c(LUCI, 5))
+
+
+def livrea(t):
+    for y in (9, 32):
+        t.r(7, y, 31, 8, NERO), t.r(8, y + 1, 29, 6, c(ASFALTO, 7))
+    corpo = ((13, 1), (32, 1), (35, 5), (36, 14), (34, 20), (34, 27), (36, 32), (35, 41), (32, 45), (13, 45), (10, 41), (9, 32), (11, 27), (11, 20), (9, 14), (10, 5))
+    t.p(c(MARE, 6), *corpo), t.p(c(VETRO, 7), (13, 1), (10, 5), (9, 14), (11, 20), (11, 27), (9, 32), (10, 41), (13, 45), (13, 30), (13, 14)), t.p(c(MARE, 4), (32, 1), (35, 5), (36, 14), (34, 20), (34, 27), (36, 32), (35, 41), (32, 45), (32, 30), (32, 14))
+    t.p(NERO, (12, 14), (33, 14), (31, 20), (14, 20)), t.p(c(VETRO, 6), (13, 15), (32, 15), (30, 19), (15, 19)), t.p(NERO, (14, 30), (31, 30), (33, 35), (12, 35)), t.p(c(VETRO, 4), (15, 31), (30, 31), (32, 34), (13, 34)), t.l(16, 18, 19, 15, c(NEUTRO, 14)), t.l(12, 21, 12, 29, NERO), t.l(33, 21, 33, 29, NERO)
+    for x in (17, 24):
+        for y, h in ((1, 13), (20, 10), (36, 10)):
+            t.r(x, y, 4, h, c(NEUTRO, 14)), t.r(x + 3, y, 1, h, c(NEUTRO, 11))
+    t.r(11, 1, 4, 3, c(PAGLIA, 14)), t.r(30, 1, 4, 3, c(PAGLIA, 14)), t.r(11, 44, 5, 2, c(LUCI, 3)), t.r(29, 44, 5, 2, c(LUCI, 3)), t.r(5, 17, 6, 3, c(MARE, 8)), t.r(35, 17, 6, 3, c(MARE, 5)), t.l(9, 6, 9, 13, c(VETRO, 12))
+
+
+def monoblocco(t):
+    P = lambda x, y, q: (x + 22 * q, y - 13 * q)          # la profondità
+    ch, me, sc, bu = c(TERRA, 13), c(TERRA, 10), c(TERRA, 7), c(TERRA, 5)
+    t.p(bu, (22, 28), (19, 36), (19, 45), P(19, 45, 1), P(19, 36, 1), P(22, 28, 1)), t.p(sc, (22, 28), (19, 36), P(19, 36, 1), P(22, 28, 1))
+    t.p(c(ASFALTO, 1), (7, 20), (11, 26), (15, 20), P(15, 20, 1), P(7, 20, 1)), t.p(sc, (7, 20), (11, 26), P(11, 26, 1), P(7, 20, 1))
+    t.p(me, (0, 28), (7, 20), (11, 26), (15, 20), (22, 28), (19, 36), (19, 45), (3, 45), (3, 36))
+    for a, b in (((0, 28), (7, 20)), ((15, 20), (22, 28))):
+        t.p(c(CROMO, 11), a, b, P(*b, 1), P(*a, 1)), t.l(*a, *P(*a, 1), c(CROMO, 14)), t.l(*a, *b, c(CROMO, 14)), t.l(*b, *P(*b, 1), c(CROMO, 7))
+        for k in range(4):
+            x, y = P((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.13 + k * 0.245)
+            t.o(x, y, 2, c(CROMO, 5), 2), t.r(x - 1, y - 1, 3, 3, NERO)
+    t.o(11, 31, 2.6, NERO), t.o(11, 31, 1.4, c(CROMO, 10)), t.o(11, 40, 5.4, NERO), t.o(11, 40, 4.4, c(CROMO, 7)), t.d.arc([7, 36, 15, 44], 180, 330, fill=c(CROMO, 13), width=1), t.o(11, 40, 1.6, NERO), t.l(3, 36, 3, 45, ch), t.l(0, 28, 3, 36, ch)
+    for k in range(3):
+        x, y = P(21, 38, 0.2 + k * 0.29)
+        t.o(x, y, 2, c(PAGLIA, 8)), t.o(x, y - 0.4, 1, c(PAGLIA, 13))
+
+
+def olio(t):
+    t.tubo(4, 10, 27, 34, PAGLIA, (8, 10, 12, 13, 12, 11, 10, 9, 8, 7, 6)), t.tubo(4, 19, 27, 15, LUCI, (2, 3, 4, 5, 4, 3, 3, 3, 2, 2, 1)), t.o(17.5, 26, 7, NERO), t.o(17.5, 26, 6, c(NEUTRO, 14)), t.p(c(TERRA, 5), (17, 20), (18, 20), (21, 26), (21, 28), (19, 30), (16, 30), (14, 28), (14, 26)), t.r(16, 26, 1, 3, c(TERRA, 11))
+    t.o(17.5, 44, 13, c(CROMO, 6), 2), t.o(17.5, 10, 13.4, c(CROMO, 7), 3.6), t.o(17.5, 9, 13.4, c(CROMO, 13), 3.6), t.o(17.5, 9, 11, c(CROMO, 9), 2.4), t.r(4, 18, 27, 1, NERO), t.r(4, 34, 27, 1, NERO)
+    condotto(t, ((18, 9), (24, 5), (31, 3), (36, 6)), 6, CROMO, (13, 15, 12, 9, 6)), t.p(NERO, (12, 4), (22, 2), (23, 10), (13, 11)), t.p(c(CROMO, 10), (13, 5), (21, 3), (22, 9), (14, 10)), t.p(c(CROMO, 14), (13, 5), (21, 3), (21, 5), (13, 7))
+    t.p(NERO, (38, 11), (45, 24), (45, 30), (41, 34), (36, 34), (32, 30), (32, 24)), t.p(c(PAGLIA, 9), (38, 13), (44, 25), (44, 29), (41, 33), (36, 33), (33, 29), (33, 25)), t.p(c(PAGLIA, 12), (38, 13), (36, 25), (36, 30), (34, 29), (34, 25)), t.r(35, 26, 2, 4, c(NEUTRO, 15))
+    t.r(37, 38, 3, 4, c(PAGLIA, 10)), t.r(37, 38, 1, 4, c(PAGLIA, 13))
+
+
+def pomello(t):
+    t.tubo(17, 36, 11, 9, CROMO, (6, 11, 14, 12, 9, 7, 5))
+    for y in range(38, 45, 2):
+        t.r(17, y, 11, 1, c(CROMO, 4))
+    t.r(14, 34, 17, 4, NERO), t.tubo(15, 34, 15, 3, CROMO, (8, 13, 15, 12, 9, 6))
+    t.o(22, 18, 18.4, c(NEUTRO, 13)), t.d.pieslice([4, 0, 40, 36], 0, 80, fill=c(NEUTRO, 10)), t.o(20.5, 16.5, 16, c(NEUTRO, 14)), t.d.arc([4, 0, 40, 36], 20, 90, fill=c(NEUTRO, 8), width=2), t.o(12, 7, 3, c(NEUTRO, 15), 2)
+    for x in (14, 22, 30):
+        t.r(x - 1, 11, 2, 14 if x < 30 else 8, c(LUCI, 2))
+    t.r(13, 17, 18, 2, c(LUCI, 2))
+    for s, x, y in (("1", 14, 3), ("3", 22, 3), ("2", 14, 26), ("4", 22, 26), ("R", 30, 3)):
+        t.testo(s, x, y, c(ASFALTO, 3), 0, True)
+
+
+def pressione(t):
+    condotto(t, ((24, 34), (25, 41), (33, 44), (40, 40), (40, 30)), 4, ASFALTO, (13, 9, 6, 4))
+    t.r(35, 14, 10, 17, NERO), t.tubo(36, 21, 8, 9, PAGLIA, (8, 13, 12, 9, 6)), t.p(c(CROMO, 11), (34, 14), (44, 14), (44, 20), (36, 20)), t.p(c(CROMO, 14), (34, 14), (44, 14), (44, 16), (35, 16)), t.r(33, 13, 3, 6, c(CROMO, 7)), t.r(36, 24, 8, 1, c(PAGLIA, 5))
+    t.r(20, 32, 6, 5, NERO), t.r(21, 32, 5, 4, c(PAGLIA, 9)), t.o(17, 17, 17.4, NERO), t.o(17, 17, 16.4, c(PAGLIA, 9)), t.anello(17, 17, 16.4, c(PAGLIA, 13)), t.anello(17, 17, 14.4, c(PAGLIA, 6)), t.o(17, 17, 13.4, c(NEUTRO, 14)), t.d.arc([5, 5, 29, 29], 135, 200, fill=c(LUCI, 3), width=3), t.d.arc([5, 5, 29, 29], 200, 330, fill=c(CIPRESSO, 8), width=3), t.d.arc([5, 5, 29, 29], 330, 45, fill=c(LUCI, 3), width=3)
+    for i in range(10):
+        a = radians(135 + i * 30)
+        t.l(17 + 9 * cos(a), 17 + 9 * sin(a), 17 + 12.4 * cos(a), 17 + 12.4 * sin(a), NERO)
+    t.l(14, 21, 24, 9, NERO, 2), t.l(17, 17, 24, 9, c(LUCI, 3), 1), t.o(17, 17, 2.6, NERO), t.r(16, 16, 2, 2, c(PAGLIA, 12)), t.r(13, 24, 9, 2, c(ASFALTO, 5))
+
+
+def punterie(t):
+    for i, a in enumerate((-100, -78, -56, -34, -12)):          # le lamelle, ognuna con il suo spessore
+        g = giro(10, 33, a)
+        t.p(NERO, g(0, -4), g(31, -5), g(34, -2), g(34, 2), g(31, 5), g(0, 4)), t.p(c(CROMO, (13, 10, 14, 9, 12)[i]), g(0, -3), g(31, -4), g(33, -2), g(33, 2), g(31, 4), g(0, 3)), t.l(*g(4, -3), *g(31, -4), c(CROMO, 15)), t.l(*g(4, 3), *g(31, 4), c(CROMO, 6))
+        X, Y = g(27, 0)
+        t.r(X - 1, Y - 1, 3, 3, c(LUCI, 3))
+    g = giro(10, 33, 135)
+    t.p(NERO, g(16, -5), g(16, 5), g(-6, 6), g(-6, -6)), t.p(c(LUCI, 3), g(15, -4), g(15, 4), g(-5, 5), g(-5, -5)), t.p(c(LUCI, 5), g(15, 4), g(15, 2), g(-5, 3), g(-5, 5)), t.o(10, 33, 4, NERO), t.o(10, 33, 3, c(PAGLIA, 11)), t.r(9, 32, 2, 2, c(PAGLIA, 5))
+    t.r(33, 36, 6, 9, NERO), t.tubo(34, 37, 4, 8, CROMO, (13, 15, 9, 6)), t.p(NERO, (21, 34), (31, 31), (42, 33), (45, 39), (33, 38), (20, 42)), t.p(c(TERRA, 9), (22, 35), (31, 32), (41, 34), (43, 38), (33, 37), (21, 40)), t.l(22, 35, 31, 32, c(TERRA, 13)), t.l(31, 32, 41, 34, c(TERRA, 13)), t.o(30, 35, 1.6, c(CROMO, 13))
+
+
+def ridotta(t):
+    t.o(22, 22, 21.4, c(CROMO, 7)), t.anello(22, 22, 21.4, c(CROMO, 12), None, 1), t.o(22, 22, 17.6, NERO)
+    for i in range(30):          # la corona, con i denti all'interno
+        a = i * pi / 15
+        t.p(c(CROMO, 9), *[(22 + q * cos(a + d), 22 + q * sin(a + d)) for q, d in ((18.6, -0.075), (15.6, -0.03), (15.6, 0.03), (18.6, 0.075))])
+    t.anello(22, 22, 19, c(CROMO, 5)), t.d.arc([1, 1, 43, 43], 190, 300, fill=c(CROMO, 14), width=2)
+    t.p(c(LUCI, 2), *[(22 + 13 * cos(-pi / 2 + k * 2 * pi / 3 + d), 22 + 13 * sin(-pi / 2 + k * 2 * pi / 3 + d)) for k in range(3) for d in (-0.32, 0.32)])
+    for k in range(3):
+        a = -pi / 2 + k * 2 * pi / 3
+        x, y = 22 + 10.4 * cos(a), 22 + 10.4 * sin(a)
+        t.o(x, y, 6.4, NERO), dentata(t, x, y, 5.8, 11, 1.6, c(CROMO, 14), c(CROMO, 11), c(CROMO, 8), 0.36)
+    t.o(22, 22, 6.4, NERO), dentata(t, 22, 22, 5.8, 11, 1.6, c(PAGLIA, 13), c(PAGLIA, 10), c(PAGLIA, 7), 0.34)
+
+
+def ruote(t):
+    for d in range(9, 0, -1):
+        t.o(18 + d, 22, 17, c(CROMO, 5 if d < 8 else 9), 21.4)
+    t.o(18, 22, 18, NERO, 22), t.o(18, 22, 17.4, c(CROMO, 11), 21.4), t.d.arc([1, 1, 35, 43], 150, 300, fill=c(CROMO, 15), width=2), t.d.arc([1, 1, 35, 43], 330, 110, fill=c(CROMO, 7), width=2), t.o(18, 22, 14, c(CROMO, 6), 18), t.o(18, 22, 13, NERO, 17)
+    P = lambda q, a: (18 + 14 * q * cos(a), 22 + 18 * q * sin(a))
+    for i in range(5):
+        a = -pi / 2 + i * 2 * pi / 5
+        t.p(NERO, P(0.2, a - 1.3), P(0.98, a - 0.33), P(0.98, a + 0.33), P(0.2, a + 1.3)), t.p(c(ASFALTO, 10), P(0.2, a - 1.2), P(0.95, a - 0.24), P(0.95, a + 0.24), P(0.2, a + 1.2)), t.p(c(ASFALTO, 13), P(0.2, a - 1.2), P(0.95, a - 0.24), P(0.95, a - 0.08), P(0.1, a)), t.l(*P(0.4, a), *P(0.95, a), c(ASFALTO, 7))
+    t.o(18, 22, 6.4, NERO, 8.4), t.o(18, 22, 5.6, c(ASFALTO, 11), 7.6)
+    for i in range(5):
+        x, y = P(0.29, -pi / 2 + (i + 0.5) * 2 * pi / 5)
+        t.r(x - 1, y - 1, 3, 3, c(PAGLIA, 10)), t.r(x - 1, y - 1, 2, 1, c(PAGLIA, 14))
+    t.o(18, 22, 2, c(CROMO, 14), 2.6), t.o(18, 22, 1, c(LUCI, 3), 1)
+
+
+def seconda(t):
+    t.p(NERO, (17, 0), (46, 0), (46, 32), (30, 32), (17, 20)), t.p(c(CIPRESSO, 8), (18, 1), (45, 1), (45, 31), (31, 31), (18, 19)), t.r(18, 1, 28, 2, c(CIPRESSO, 12)), t.r(18, 1, 2, 18, c(CROMO, 13)), t.r(20, 1, 1, 18, c(CROMO, 7))
+    for x in range(25, 43, 4):          # le feritoie del cofano
+        t.p(c(CIPRESSO, 4), (x, 7), (x + 2, 7), (x + 1, 19), (x - 1, 19)), t.l(x + 2, 7, x + 1, 19, c(CIPRESSO, 12))
+    t.o(17, 35, 10.4, NERO), t.o(17, 35, 9.4, c(ASFALTO, 7)), t.anello(17, 35, 9.4, c(ASFALTO, 10)), t.anello(17, 35, 6.4, c(NEUTRO, 14)), t.o(17, 35, 5.4, c(LUCI, 3))
+    for i in range(6):
+        t.l(17, 35, 17 + 5 * cos(i * pi / 3), 35 + 5 * sin(i * pi / 3), c(LUCI, 1))
+    t.o(17, 35, 2, c(CROMO, 13))
+    fuori, dentro = ((0, 37), (1, 28), (6, 20), (14, 16), (23, 17), (30, 23), (36, 33), (45, 37)), ((45, 42), (34, 39), (28, 30), (22, 25), (15, 24), (9, 27), (6, 32), (5, 38))
+    t.p(NERO, *[(x, y - 1) for x, y in fuori], *[(x - 0, y + 1) for x, y in dentro]), t.p(c(PAGLIA, 13), *fuori, *dentro), t.p(c(PAGLIA, 9), (2, 38), (4, 30), (8, 24), (15, 21), (22, 22), (29, 28), (35, 37), (45, 41), *dentro)
+    condotto(t, fuori, 1.6, NEUTRO, (15, 15), None), condotto(t, ((3, 37), (4, 30), (8, 23), (15, 20), (23, 21), (30, 27), (36, 36), (45, 40)), 1.4, LUCI, (3, 3), None)
+    t.o(8, 10, 7.4, NERO), t.o(8, 10, 6.4, c(CROMO, 9)), t.anello(8, 10, 6.4, c(CROMO, 14)), t.o(7, 10, 4, c(PAGLIA, 14)), t.l(5, 11, 8, 8, c(NEUTRO, 15), 2), t.r(10, 16, 3, 4, c(CROMO, 7))
+
+
+def sedili(t):
+    for x in (9, 32):
+        t.r(x, 38, 4, 7, c(CROMO, 7)), t.r(x, 38, 1, 7, c(CROMO, 13))
+    t.r(5, 43, 35, 2, c(CROMO, 5)), t.r(5, 43, 35, 1, c(CROMO, 10))
+    t.p(NERO, (13, 0), (32, 0), (37, 4), (39, 26), (6, 26), (8, 4)), t.p(c(LUCI, 1), (14, 1), (31, 1), (36, 5), (38, 26), (7, 26), (9, 5)), t.p(c(NEUTRO, 13), (14, 1), (31, 1), (36, 5), (37, 16), (35, 16), (34, 6), (30, 3), (15, 3), (11, 6), (10, 16), (8, 16), (9, 5))
+    for k in range(6):          # i cannelloni
+        x = 11 + k * 4
+        t.r(x, 5 if 0 < k < 5 else 7, 4, 20, c(LUCI, 3)), t.r(x, 5 if 0 < k < 5 else 7, 1, 20, c(LUCI, 5)), t.r(x + 3, 5 if 0 < k < 5 else 7, 1, 20, c(LUCI, 2))
+    t.r(11, 11, 24, 1, c(LUCI, 1))
+    t.p(NERO, (6, 23), (39, 23), (44, 33), (44, 39), (40, 42), (5, 42), (1, 39), (1, 33)), t.p(c(NEUTRO, 13), (7, 24), (38, 24), (43, 33), (2, 33)), t.p(c(LUCI, 1), (2, 34), (43, 34), (43, 38), (39, 41), (6, 41), (2, 38))
+    for k in range(7):
+        xa, xb = 9 + k * 4, 5 + k * 5
+        t.p(c(LUCI, 3), (xa, 25), (xa + 3, 25), (xb + 4, 32), (xb, 32)), t.l(xa, 25, xb, 32, c(LUCI, 5)), t.r(xb, 34, 4, 6, c(LUCI, 2)), t.r(xb, 34, 1, 6, c(LUCI, 4))
+    t.r(2, 33, 42, 1, c(NEUTRO, 14))
+
+
+def serbatoio(t):
+    for x in (9, 31):
+        t.p(c(CROMO, 5), (x - 1, 34), (x + 6, 34), (x + 8, 44), (x - 3, 44)), t.r(x - 3, 42, 12, 2, c(CROMO, 10))
+    t.o(6, 25, 6, c(CROMO, 7), 13), t.o(39, 25, 6, c(CROMO, 5), 13), t.tubo(6, 12, 33, 27, CROMO, (7, 10, 13, 15, 15, 13, 12, 11, 10, 9, 8, 7, 5, 4, 5, 7), True), t.d.arc([0, 12, 12, 38], 100, 260, fill=c(CROMO, 13), width=1), t.o(5, 22, 2.4, c(CROMO, 12), 6)
+    for x in (12, 31):
+        t.r(x - 1, 11, 5, 29, NERO), t.tubo(x, 11, 3, 29, PAGLIA, (12, 9, 7)), t.r(x - 1, 36, 5, 3, c(CROMO, 9)), t.r(x - 1, 36, 5, 1, c(CROMO, 14))
+    t.r(16, 5, 14, 8, NERO), t.tubo(17, 8, 12, 5, CROMO, (6, 12, 14, 10, 7, 5)), t.o(23, 7, 8, NERO, 3.6), t.o(23, 6, 7, c(LUCI, 2), 3), t.o(23, 5, 7, c(LUCI, 3), 2.6), t.r(20, 1, 7, 4, NERO), t.r(21, 2, 5, 3, c(LUCI, 5)), t.l(17, 5, 22, 3, c(LUCI, 5))
+    t.p(NERO, (23, 17), (29, 26), (29, 29), (26, 32), (21, 32), (18, 29), (18, 26)), t.p(c(LUCI, 3), (23, 19), (28, 27), (28, 29), (25, 31), (21, 31), (19, 29), (19, 27)), t.p(c(LUCI, 5), (23, 19), (21, 27), (21, 30), (19, 29), (19, 27))
+    condotto(t, ((44, 31), (45, 37), (40, 41), (40, 46)), 3, LUCI, (5, 3, 2))
+
+
+def servizi(t):
+    t.r(1, 1, 43, 43, NERO), t.r(2, 2, 41, 41, c(TERRA, 5)), t.r(2, 2, 41, 2, c(TERRA, 9)), t.r(2, 2, 2, 41, c(TERRA, 7)), t.r(2, 41, 41, 2, c(TERRA, 3)), t.r(41, 4, 2, 37, c(TERRA, 3))
+    for x in (5, 24):          # le bocchette, con l'aria fredda che esce
+        t.r(x, 6, 16, 11, NERO), t.cornice(x, 6, 16, 11, c(CROMO, 13)), t.r(x, 16, 16, 1, c(CROMO, 7))
+        for k in range(3):
+            t.r(x + 2, 8 + k * 3, 12, 2, c(CROMO, 9)), t.r(x + 2, 8 + k * 3, 12, 1, c(CROMO, 13))
+        t.r(x + 7, 7, 2, 9, c(CROMO, 5))
+        for k in range(3):
+            t.r(x + 2 + k * 5, 18, 2, 3, c(MARE, 12)), t.r(x + 3 + k * 5, 20, 2, 3, c(MARE, 12))
+    t.r(5, 24, 35, 10, NERO), t.r(6, 25, 33, 8, c(CROMO, 10)), t.r(6, 25, 33, 1, c(CROMO, 14)), t.r(8, 27, 29, 4, c(PAGLIA, 12)), t.r(8, 27, 29, 1, c(PAGLIA, 14))
+    for x in range(10, 36, 3):
+        t.r(x, 29, 1, 2, c(TERRA, 3))
+    t.r(26, 26, 2, 6, c(LUCI, 3))
+    for x in (9, 36):
+        t.o(x, 37, 4.4, NERO), t.o(x, 37, 3.4, c(CROMO, 9)), t.o(x - 0.6, 36, 1.6, c(CROMO, 14))
+    for k in range(5):          # i cinque tasti
+        t.r(14 + k * 4, 35, 3, 5, NERO), t.r(14 + k * 4, 35, 3, 4, c(NEUTRO, 13 if k != 2 else 9)), t.r(14 + k * 4, 38, 3, 1, c(NEUTRO, 8))
+
+
+def servosterzo(t):
+    condotto(t, ((30, 10), (36, 5), (42, 9), (42, 20)), 4, ASFALTO, (13, 9, 6, 4)), condotto(t, ((34, 30), (41, 32), (41, 45)), 5, ASFALTO, (13, 10, 7, 5)), t.r(38, 36, 7, 3, c(CROMO, 9)), t.r(38, 36, 7, 1, c(CROMO, 14)), t.r(39, 17, 7, 4, c(PAGLIA, 9)), t.r(39, 17, 7, 1, c(PAGLIA, 13))
+    t.p(NERO, (14, 8), (32, 6), (38, 12), (38, 34), (31, 41), (14, 40)), t.p(c(MARE, 7), (15, 9), (31, 7), (37, 13), (37, 33), (30, 40), (15, 39)), t.p(c(MARE, 11), (15, 9), (31, 7), (37, 13), (34, 13), (30, 10), (15, 12)), t.p(c(MARE, 4), (37, 26), (37, 33), (30, 40), (15, 39), (15, 36), (29, 36), (34, 31)), t.r(29, 15, 6, 9, c(PAGLIA, 11)), t.r(29, 15, 6, 2, c(PAGLIA, 13)), t.r(30, 19, 4, 1, c(PAGLIA, 5)), t.r(30, 21, 4, 1, c(PAGLIA, 5))
+    t.r(20, 1, 9, 9, NERO), t.r(21, 3, 7, 6, c(CROMO, 8)), t.r(21, 3, 2, 6, c(CROMO, 13)), t.r(19, 1, 11, 3, c(CROMO, 11)), t.r(19, 1, 11, 1, c(CROMO, 15))
+    for d, k in ((6, 6), (5, 9), (4, 4), (3, 2), (2, 4), (1, 10)):          # la gola della puleggia
+        t.o(11 + d, 25, 9.4, c(CROMO, k), 14.6)
+    t.o(11, 25, 10.4, NERO, 15.6), t.o(11, 25, 9.4, c(CROMO, 9), 14.6), t.d.arc([2, 10, 20, 40], 150, 310, fill=c(CROMO, 14), width=2), t.o(11, 25, 6, c(CROMO, 6), 10)
+    for i in range(4):
+        a = i * pi / 2 + 0.6
+        t.o(11 + 4 * cos(a), 25 + 6.8 * sin(a), 1.4, NERO, 2)
+    t.o(11, 25, 2.4, c(CROMO, 13), 3.4), t.o(11, 25, 1, c(LUCI, 3), 1.4)
+
+
+def statuina(t):
+    t.r(5, 40, 35, 5, NERO), t.r(6, 41, 33, 3, c(PAGLIA, 9)), t.r(6, 41, 33, 1, c(PAGLIA, 13)), condotto(t, ((34, 38), (41, 34), (40, 26)), 4, TERRA, (12, 9, 7))
+    t.p(NERO, (15, 21), (30, 21), (37, 32), (37, 41), (8, 41), (9, 32)), t.p(c(TERRA, 9), (16, 22), (29, 22), (36, 32), (36, 40), (9, 40), (10, 32)), t.p(c(TERRA, 7), (27, 22), (29, 22), (36, 32), (36, 40), (27, 40), (30, 33)), t.p(c(NEUTRO, 13), (17, 25), (26, 25), (27, 36), (16, 36)), t.p(c(TERRA, 12), (12, 30), (16, 24), (15, 38), (11, 38))
+    for x in (9, 23):
+        t.r(x, 35, 11, 6, NERO), t.r(x + 1, 36, 9, 4, c(TERRA, 11)), t.r(x + 1, 38, 9, 2, c(NEUTRO, 13)), t.r(x + 4, 38, 1, 2, c(TERRA, 4)), t.r(x + 7, 38, 1, 2, c(TERRA, 4))
+    t.r(15, 20, 14, 4, NERO), t.r(15, 20, 14, 3, c(LUCI, 3)), t.r(15, 20, 14, 1, c(LUCI, 5)), t.o(22, 25, 2.4, c(PAGLIA, 12))
+    t.o(21, 11, 13.4, NERO, 11), t.o(21, 11, 12.4, c(TERRA, 9), 10), t.o(17, 6, 6, c(TERRA, 12), 3.4)          # la testa, che fa sì
+    t.p(NERO, (6, 3), (12, 2), (13, 14), (10, 21), (5, 18)), t.p(c(TERRA, 5), (7, 4), (11, 3), (12, 14), (10, 20), (6, 17)), t.l(7, 5, 6, 16, c(TERRA, 8)), t.p(NERO, (30, 2), (36, 3), (37, 18), (33, 21), (29, 14)), t.p(c(TERRA, 5), (31, 3), (35, 4), (36, 17), (33, 20), (30, 14))
+    t.o(21, 16, 7.4, c(NEUTRO, 13), 5), t.p(NERO, (17, 12), (25, 12), (23, 15), (19, 15)), t.r(18, 12, 3, 1, c(NEUTRO, 12)), t.r(21, 15, 1, 3, NERO), t.l(17, 19, 21, 18, NERO), t.l(21, 18, 25, 19, NERO), t.r(20, 19, 4, 3, c(LUCI, 4))
+    for x in (15, 25):
+        t.o(x, 8, 2.6, c(NEUTRO, 15), 3), t.r(x, 7, 2, 4, NERO)
+    for s, x in ((-1, 2), (1, 40)):          # il dondolio
+        t.p(c(CROMO, 13), (x, 4), (x + s * 2, 8), (x + s * 2, 12), (x, 16), (x + s, 12), (x + s, 8))
+
+
+def sterzo(t):
+    condotto(t, ((24, 18), (33, 9), (44, -2)), 5, CROMO, (12, 14, 10, 7, 5), liscia=False)
+    g = giro(34, 8, -45)
+    t.p(NERO, g(-4, -7), g(4, -7), g(4, 7), g(-4, 7)), t.p(c(LUCI, 3), g(-3, -6), g(3, -6), g(3, 6), g(-3, 6)), t.p(c(LUCI, 5), g(-3, -6), g(3, -6), g(3, -3), g(-3, -3)), t.l(*g(0, -6), *g(0, 6), c(LUCI, 1), 2)
+    t.p(NERO, (6, 13), (21, 10), (31, 16), (32, 29), (24, 35), (7, 34), (2, 26)), t.p(c(CROMO, 8), (7, 14), (21, 11), (30, 17), (31, 28), (23, 34), (8, 33), (3, 26)), t.p(c(CROMO, 12), (7, 14), (21, 11), (30, 17), (27, 18), (20, 14), (8, 17)), t.p(c(CROMO, 5), (31, 24), (31, 28), (23, 34), (8, 33), (6, 30), (22, 30))
+    t.o(16, 23, 8, NERO, 7), t.o(16, 23, 7, c(CROMO, 10), 6), t.d.arc([9, 17, 23, 29], 170, 320, fill=c(CROMO, 14), width=1), t.o(16, 23, 2.4, c(PAGLIA, 11)), t.r(15, 22, 3, 1, c(PAGLIA, 5))
+    for x, y in ((10, 22), (21, 22), (13, 27), (19, 27), (13, 18), (19, 18)):
+        t.r(x, y, 2, 2, c(CROMO, 4))
+    t.r(9, 32, 10, 5, NERO), t.r(10, 32, 8, 4, c(CROMO, 6)), t.p(NERO, (8, 35), (19, 35), (22, 40), (17, 46), (6, 44)), t.p(c(TERRA, 9), (9, 36), (18, 36), (21, 40), (17, 45), (7, 43)), t.l(9, 36, 18, 36, c(TERRA, 13))
+    condotto(t, ((15, 41), (30, 41), (45, 41)), 4, CROMO, (13, 11, 8, 5), liscia=False), t.r(27, 37, 10, 9, NERO), t.tubo(28, 38, 8, 7, PAGLIA, (12, 13, 11, 9, 8, 7, 5), True), t.r(31, 38, 2, 7, c(PAGLIA, 5)), t.o(14, 41, 4.4, NERO), t.o(14, 41, 3.4, c(CROMO, 12)), t.o(14, 41, 1.4, c(LUCI, 3))
+
+
+def tetto(t):
+    t.p(c(CROMO, 8), (0, 33), (45, 33), (45, 45), (0, 45)), t.r(0, 33, 46, 2, c(CROMO, 13)), t.r(0, 35, 46, 1, c(CROMO, 11)), t.r(0, 42, 46, 4, c(CROMO, 6)), t.r(24, 35, 1, 11, c(CROMO, 4)), t.r(12, 38, 6, 2, c(CROMO, 14)), t.r(12, 40, 6, 1, c(CROMO, 4))
+    t.p(c(CROMO, 9), (1, 33), (10, 21), (36, 21), (45, 33)), t.p(c(CROMO, 13), (1, 33), (10, 21), (12, 21), (4, 33)), t.p(NERO, (5, 32), (12, 22), (23, 22), (23, 32)), t.p(NERO, (26, 32), (26, 22), (33, 22), (41, 32)), t.p(c(VETRO, 3), (7, 31), (13, 23), (22, 23), (22, 31)), t.p(c(VETRO, 3), (27, 31), (27, 23), (32, 23), (38, 31)), t.l(11, 30, 16, 25, c(NEUTRO, 14)), t.l(15, 30, 20, 25, c(NEUTRO, 14)), t.l(29, 30, 32, 26, c(NEUTRO, 14))
+    t.p(NERO, (5, 23), (7, 17), (13, 12), (33, 12), (39, 17), (41, 23)), t.p(c(LUCI, 3), (6, 22), (8, 17), (13, 13), (33, 13), (38, 17), (40, 22)), t.p(c(LUCI, 5), (9, 16), (13, 13), (30, 13), (30, 15), (14, 15), (10, 18)), t.r(7, 20, 33, 2, c(LUCI, 2)), t.r(14, 17, 8, 1, c(NEUTRO, 15)), t.r(24, 17, 2, 1, c(NEUTRO, 15))
+    for x, h in ((9, 4), (17, 7), (28, 5)):          # la vernice ancora bagnata cola sul vetro
+        t.r(x - 1, 22, 5, h, NERO), t.r(x, 21, 3, h, c(LUCI, 3)), t.r(x, 21, 1, h, c(LUCI, 5)), t.r(x, 21 + h, 2, 1, c(LUCI, 2))
+    g = giro(36, 8, -48)          # il pennello
+    t.p(NERO, g(-12, -1), g(-9, -6), g(-1, -6), g(3, -3), g(14, -3), g(14, 3), g(3, 3), g(-1, 6), g(-9, 6)), t.p(c(PAGLIA, 9), g(3, -2), g(13, -2), g(13, 2), g(3, 2)), t.l(*g(3, -2), *g(13, -2), c(PAGLIA, 13)), t.p(c(CROMO, 9), g(-2, -5), g(2, -3), g(2, 3), g(-2, 5)), t.l(*g(-2, -5), *g(2, -3), c(CROMO, 14)), t.p(c(PAGLIA, 11), g(-3, -5), g(-6, -5), g(-6, 5), g(-3, 5)), t.p(c(LUCI, 3), g(-6, -5), g(-9, -5), g(-11, 0), g(-9, 5), g(-6, 5)), t.p(c(LUCI, 5), g(-6, -5), g(-9, -5), g(-10, -2), g(-6, -2))
+
+
+def tiranti(t):
+    g = giro(22, 22, -45)
+    condotto(t, (g(-17, 0), g(9, 0)), 5, CROMO, (13, 11, 8, 5), liscia=False)
+    for u in range(-15, 9, 2):          # il filetto
+        t.l(*g(u - 1, -2), *g(u, 2), c(CROMO, 4))
+    condotto(t, (g(-8, 0), g(5, 0)), 11, PAGLIA, (12, 14, 12, 10, 9, 8, 6), liscia=False), condotto(t, (g(-5, 0), g(2, 0)), 4, ASFALTO, (1, 1), None, False), condotto(t, (g(-5, 0), g(2, 0)), 2, CROMO, (13, 8), None, False)          # il registro, con la finestra
+    condotto(t, (g(-11.4, 0), g(-9.6, 0)), 10, CROMO, (14, 12, 9, 7, 5), liscia=False)
+    t.p(NERO, g(6, -4), g(9, -9), g(25, -9), g(25, -2), g(13, -2), g(13, 2), g(25, 2), g(25, 9), g(9, 9), g(6, 4))          # la forcella aperta, con il perno
+    t.p(c(CROMO, 10), g(7, -3), g(10, -8), g(24, -8), g(24, -4), g(12, -4), g(11, 0), g(7, 0)), t.p(c(CROMO, 6), g(7, 0), g(11, 0), g(12, 4), g(24, 4), g(24, 8), g(10, 8), g(7, 3)), t.l(*g(10, -8), *g(24, -8), c(CROMO, 14), 2), t.l(*g(13, 5), *g(24, 5), c(CROMO, 11))
+    condotto(t, (g(19, -11), g(19, 11)), 4, LUCI, (5, 3, 2), liscia=False)
+    X, Y = g(-21, 0)
+    t.o(X, Y, 7.4, NERO), t.o(X, Y, 6.4, c(CROMO, 9)), t.d.arc([X - 6, Y - 6, X + 6, Y + 6], 170, 320, fill=c(CROMO, 14), width=2), t.o(X, Y, 3.4, c(CROMO, 5)), t.o(X, Y, 2, NERO)
+
+
+def valvole(t):
+    t.r(9, 6, 7, 32, NERO), t.tubo(10, 1, 5, 38, CROMO, (9, 14, 12, 8, 5)), t.r(10, 4, 5, 1, c(CROMO, 4))
+    t.p(NERO, (9, 30), (16, 30), (18, 36), (25, 40), (25, 45), (0, 45), (0, 40), (7, 36)), t.p(c(CROMO, 9), (10, 30), (15, 30), (17, 37), (24, 41), (1, 41), (8, 37)), t.p(c(CROMO, 14), (10, 30), (12, 30), (11, 38), (4, 41), (1, 41), (8, 37)), t.r(1, 41, 24, 3, c(CROMO, 10)), t.r(1, 41, 24, 1, c(CROMO, 14)), t.r(1, 43, 24, 1, c(CROMO, 6))
+    for k in range(5):          # la molla
+        y = 7 + k * 4.4
+        t.l(4, y + 4, 21, y + 1, NERO, 5), t.l(4, y + 4, 21, y + 1, c(PAGLIA, 7), 3), t.l(4, y + 3, 21, y, c(PAGLIA, 12), 1)
+    t.r(3, 3, 19, 5, NERO), t.r(4, 4, 17, 3, c(LUCI, 3)), t.r(4, 4, 17, 1, c(LUCI, 5)), t.r(10, 0, 5, 4, c(CROMO, 12)), t.r(3, 28, 19, 3, NERO), t.r(4, 28, 17, 2, c(CROMO, 8))
+    t.tubo(33, 8, 4, 37, CROMO, (9, 14, 10, 6)), t.r(33, 40, 4, 1, c(CROMO, 3)), t.r(33, 8, 4, 16, c(TERRA, 9)), t.r(34, 8, 1, 16, c(TERRA, 13)), t.r(36, 8, 1, 16, c(TERRA, 6)), t.r(33, 24, 4, 2, c(CIELO, 4)), t.r(33, 26, 4, 2, c(MARE, 7))          # quella di scarico, brunita dal calore
+    t.p(c(TERRA, 9), (25, 4), (44, 4), (39, 6), (37, 9), (36, 15), (33, 15), (32, 9), (30, 6)), t.p(c(TERRA, 13), (25, 4), (32, 4), (34, 9), (34, 15), (33, 15), (32, 9), (30, 6)), t.p(c(TERRA, 6), (44, 4), (39, 6), (37, 9), (36, 15), (36, 9), (38, 4)), t.r(25, 1, 20, 3, c(TERRA, 7)), t.r(25, 1, 20, 1, c(TERRA, 12)), t.r(28, 1, 8, 1, c(NEUTRO, 14))
+
+
+def vetri(t):
+    v = Tavola(t.w, t.h)
+    v.p(1, (13, 9), (18, 7), (27, 7), (32, 9), (41, 33), (34, 36), (22, 37), (11, 36), (4, 33))
+    m = v.arr() > 0
+    yy, xx = np.mgrid[0 : t.h, 0 : t.w]
+    q = t.arr()
+    cornice = allarga(m, 4)
+    q[cornice] = c(CROMO, 8)
+    q[cornice & (xx + yy * 0.42 < 25.5)], q[cornice & (yy < 5)], q[cornice & (xx - yy * 0.42 > 27.5)] = c(CROMO, 13), c(CROMO, 14), c(CROMO, 5)
+    q[allarga(m, 1)] = NERO
+    q[m] = c(MARE, 9)
+    curva_ = yy + ((xx - 22.5) / 9.0) ** 2          # la fascia scura in alto segue la curva del vetro, con la scacchiera sul confine
+    q[m & (curva_ < 18)], q[m & (curva_ < 13)] = c(MARE, 6), c(MARE, 4)
+    q[m & (curva_ >= 17) & (curva_ < 19) & ((xx + yy) % 2 == 0)] = c(MARE, 6)
+    t.metti(q)
+    for x0, y0, x1, y1, w in ((11, 30, 20, 18, 2), (16, 31, 25, 19, 1), (29, 32, 35, 23, 2)):
+        t.l(x0, y0, x1, y1, c(NEUTRO, 15), w)
+    t.r(18, 9, 9, 5, NERO), t.r(19, 10, 7, 3, c(CROMO, 10)), t.r(19, 10, 7, 1, c(CROMO, 14))
+    t.p(NERO, (0, 38), (11, 40), (34, 40), (45, 38), (45, 45), (0, 45)), t.p(c(LUCI, 2), (0, 39), (11, 41), (34, 41), (45, 39), (45, 45), (0, 45)), t.l(0, 39, 11, 41, c(LUCI, 5)), t.l(11, 41, 34, 41, c(LUCI, 5)), t.l(34, 41, 45, 39, c(LUCI, 4))
+    for x0, x1 in ((12, 25), (28, 39)):          # i tergicristalli
+        t.l(x0, 40, x1, 33, NERO, 4), t.l(x0, 40, x1, 33, c(CROMO, 12), 2), t.o(x0, 40, 2.4, NERO), t.o(x0, 40, 1.4, c(CROMO, 10))
+
+
+def vite(t):
+    t.r(1, 37, 31, 8, NERO), t.r(2, 38, 29, 6, c(CROMO, 7)), t.r(2, 38, 29, 1, c(CROMO, 13)), t.r(2, 43, 29, 1, c(CROMO, 4))          # il corpo in cui entra la vite
+    t.r(10, 25, 12, 13, NERO), t.tubo(11, 25, 10, 13, CROMO, (7, 11, 14, 12, 9, 6))
+    for k in range(5):          # la molla che la tiene ferma
+        t.l(10, 28 + k * 2.4, 21, 27 + k * 2.4, c(PAGLIA, 12 if k % 2 else 9))
+    t.r(6, 19, 20, 7, NERO), t.tubo(7, 20, 18, 5, PAGLIA, (8, 11, 14, 13, 11, 9, 7, 6)), t.o(16, 20, 9, c(PAGLIA, 12), 2.4), t.o(16, 20, 6, c(PAGLIA, 13), 1.4), t.l(12, 21, 20, 18, NERO, 2)
+    condotto(t, ((17, 19), (27, 10)), 4, CROMO, (14, 11, 8, 5), liscia=False)
+    g = giro(33, 5, 138)
+    t.p(NERO, g(9, -4), g(9, 4), g(5, 6), g(-8, 7), g(-11, 4), g(-11, -4), g(-8, -7), g(5, -6)), t.p(c(LUCI, 3), g(8, -3), g(8, 3), g(5, 5), g(-8, 6), g(-10, 3), g(-10, -3), g(-8, -6), g(5, -5)), t.p(c(LUCI, 5), g(8, 3), g(5, 5), g(-8, 6), g(-10, 3), g(-8, 3), g(5, 2)), t.p(c(LUCI, 1), g(8, -3), g(5, -5), g(-8, -6), g(-10, -3), g(-8, -3), g(5, -2)), t.l(*g(5, 0), *g(-8, 0), c(LUCI, 1))
+    t.d.arc([22, 17, 44, 39], 290, 110, fill=NERO, width=6), t.d.arc([23, 18, 43, 38], 295, 100, fill=c(CIPRESSO, 12), width=3), t.p(NERO, (34, 29), (34, 45), (24, 37)), t.p(c(CIPRESSO, 12), (33, 32), (33, 42), (26, 37))          # da che parte si gira
+
+
+def volante(t):
+    t.anello(22, 22, 21.4, c(TERRA, 8), None, 5), t.anello(22, 22, 21.4, c(TERRA, 5), None, 1), t.anello(22, 22, 17.4, c(TERRA, 5), None, 1), t.d.arc([2, 2, 42, 42], 185, 330, fill=c(TERRA, 12), width=2)
+    for i in range(16):          # le giunte e i rivetti della corona di legno
+        a = i * pi / 8 + 0.2
+        t.o(22 + 19 * cos(a), 22 + 19 * sin(a), 0.6, c(PAGLIA, 14)) if i % 2 == 0 else t.l(22 + 17.4 * cos(a), 22 + 17.4 * sin(a), 22 + 20.6 * cos(a), 22 + 20.6 * sin(a), c(TERRA, 4))
+    for a in (pi, 0, pi / 2):
+        q = lambda r, v: (22 + r * cos(a) - v * sin(a), 23 + r * sin(a) + v * cos(a))
+        t.p(NERO, q(4, -5), q(17, -4), q(17, 4), q(4, 5)), t.p(c(CROMO, 10), q(4, -4), q(17, -3), q(17, 3), q(4, 4)), t.l(*q(5, -4 if a != pi else 4), *q(17, -3 if a != pi else 3), c(CROMO, 14))
+        for r in (9, 13):
+            X, Y = q(r, 0)
+            t.o(X, Y, 1.4, NERO)
+    t.o(22, 23, 7.4, NERO), t.o(22, 23, 6.4, c(CROMO, 8)), t.anello(22, 23, 6.4, c(CROMO, 14)), t.o(22, 23, 4.4, c(LUCI, 2)), t.d.arc([18, 19, 26, 27], 180, 300, fill=c(LUCI, 5), width=1), t.r(20, 22, 5, 2, c(PAGLIA, 13)), t.r(20, 24, 2, 2, c(PAGLIA, 13)), t.r(23, 24, 2, 2, c(PAGLIA, 13))
+
+
+def punto(t):
+    t.r(1, 1, 43, 38, NERO), t.r(2, 2, 41, 36, c(CIPRESSO, 6)), t.r(2, 2, 41, 2, c(CIPRESSO, 11)), t.r(2, 2, 2, 36, c(CIPRESSO, 9)), t.r(41, 4, 2, 34, c(CIPRESSO, 4)), t.r(2, 36, 41, 2, c(CIPRESSO, 4))
+    t.r(5, 6, 26, 24, NERO), t.r(6, 7, 24, 22, c(CROMO, 9)), t.r(6, 7, 24, 1, c(CROMO, 14)), t.o(17.5, 17.5, 10.6, NERO, 9.6), t.o(17.5, 17.5, 9.6, c(VERDE, 2), 8.6)
+    for k in (12, 17, 22):
+        t.r(9, k, 18, 1, c(VERDE, 4))
+    onda = [(9, 20), (11, 20), (12, 10), (13, 23), (14, 17), (15, 20), (18, 20), (19, 11), (20, 23), (21, 17), (22, 20), (26, 20)]          # il secondario delle candele
+    for a, b in zip(onda, onda[1:]):
+        t.l(*a, *b, c(VERDE, 13))
+    for y in (10, 18, 26):
+        t.o(36, y, 3.4, NERO), t.o(36, y, 2.6, c(CROMO, 10)), t.r(36, y - 2, 1, 3, c(LUCI, 3))
+    for k in range(4):
+        t.r(6 + k * 6, 31, 5, 4, NERO), t.r(6 + k * 6, 31, 4, 3, c((LUCI, PAGLIA, NEUTRO, LUCI)[k], (3, 11, 13, 5)[k]))
+    t.r(31, 31, 10, 4, c(PAGLIA, 11)), t.r(33, 32, 6, 1, c(TERRA, 4)), condotto(t, ((3, 34), (0, 40), (7, 44), (15, 43)), 2.6, LUCI, (5, 3), None), t.r(14, 41, 7, 5, NERO), t.r(15, 42, 6, 3, c(LUCI, 3)), t.r(20, 42, 3, 3, c(CROMO, 12))
+    for x in (28, 38):
+        t.o(x, 42, 3.4, NERO), t.o(x, 42, 2.4, c(ASFALTO, 9)), t.r(x, 42, 1, 1, c(CROMO, 14))
+
+
+def diario(t):
+    g = giro(20, 23, -7)
+    t.p(NERO, g(-17, -20), g(18, -20), g(18, 21), g(-17, 21)), t.p(c(LUCI, 1), g(-15, -17), g(17, -17), g(17, 20), g(-15, 20)), t.p(c(NEUTRO, 10), g(-14, -18), g(16, -18), g(16, 18), g(-14, 18)), t.p(c(NEUTRO, 14), g(-14, -19), g(14, -19), g(14, 16), g(-14, 16))
+    for k, fine in enumerate((11, 8, 10, 5)):          # le righe scritte e, sotto, il grafico
+        t.l(*g(-8, -13 + k * 3), *g(fine, -13 + k * 3), c(ASFALTO, 7))
+    t.l(*g(-8, 0), *g(-8, 12), c(MARE, 5)), t.l(*g(-8, 12), *g(12, 12), c(MARE, 5))
+    punti = (g(-6, 10), g(-2, 6), g(2, 8), g(6, 3), g(11, 0))
+    for a, b in zip(punti, punti[1:]):
+        t.l(*a, *b, c(LUCI, 3), 2)
+    for k in range(8):          # la spirale
+        X, Y = g(-14, -17 + k * 4.8)
+        t.o(X + 1, Y, 1.4, NERO), t.r(X - 4, Y - 1, 6, 2, c(CROMO, 8)), t.r(X - 4, Y - 1, 6, 1, c(CROMO, 14))
+    p = giro(33, 30, -58)          # la matita
+    t.p(NERO, p(-17, 0), p(-9, -4), p(19, -4), p(19, 4), p(-9, 4)), t.p(c(PAGLIA, 9), p(-9, -3), p(12, -3), p(12, 3), p(-9, 3)), t.p(c(PAGLIA, 13), p(-9, -3), p(12, -3), p(12, -1), p(-9, -1)), t.p(c(PAGLIA, 7), p(-9, 2), p(12, 2), p(12, 3), p(-9, 3)), t.p(c(LUCI, 14), p(-16, 0), p(-9, -3), p(-9, 3)), t.p(NERO, p(-17, 0), p(-13, -2), p(-13, 2)), t.p(c(CROMO, 11), p(12, -3), p(15, -3), p(15, 3), p(12, 3)), t.p(c(LUCI, 4), p(15, -3), p(18, -3), p(18, 3), p(15, 3))
+
+
+def allarga(m, n=1):
+    """La sagoma cresciuta di n pixel, spigoli compresi."""
+    for _ in range(n):
+        s = np.pad(m, 1)
+        m = np.any([s[1 + a : s.shape[0] - 1 + a, 1 + b : s.shape[1] - 1 + b] for a in (-1, 0, 1) for b in (-1, 0, 1)], 0)
+    return m
+
 ICONE = [aspirazione, testate, camme, scarico, radiatore, frizione, cambio, ponte, differenziale, gomme, freni, assetto, peso, vernice, ripara, benzina]
+# quelle nate con le officine di marca: passano anche da `senza_orfani`
+MARCHE = [accensione, ala, altezza, ammortizzatori, anticipo, balestre, barra, batteria, boccole, borchie, campanatura, candele, carena, cerchi,
+          cinghia, convergenza, crociere, cromature, dadi, disco, fasce, fascia, fianchi, filtro, galleggiante, getti, gommini, guarnizione,
+          iniettori, leva, livrea, monoblocco, olio, pomello, pressione, punterie, ridotta, ruote, seconda, sedili, serbatoio, servizi, servosterzo,
+          statuina, sterzo, tetto, tiranti, valvole, vetri, vite, volante, punto, diario]
 
 
 # ------------------------------------------------------------------------------------------------------------------------- ponte e logo
@@ -235,6 +1018,8 @@ MOTORI = {
     "mopar_413": dict(B=106.4, S=95.3, L=171.9, D=272, laterali=False, blocco=(NEUTRO, 8), coperchio=(VETRO, 9)),
     # il sei in linea Chrysler: una fila sola, coricata di 30 gradi, con aspirazione e scarico dalla stessa parte, quella che guarda in su
     "slant_170": dict(B=86.4, S=79.4, L=145.0, D=229, laterali=False, blocco=(LUCI, 4), coperchio=(VETRO, 9), gradi=30),
+    # il 426 Hemi: il basamento alto del 440, ma teste sue, con le valvole contrapposte sulla cupola e i coperchi larghi e neri
+    "mopar_426": dict(B=107.95, S=95.25, L=174.3, D=272.3, laterali=False, blocco=(TERRA, 10), coperchio=(ASFALTO, 5), emisferica=True),
 }
 
 
@@ -301,7 +1086,7 @@ def fermo(m):
     if in_linea(m):
         t.p(pieno, (CX - larga - 10, base), (CX + larga + 10, base), (CX + larga + 6, CY - 34 * K), (CX + larga * 0.4, CY - 86 * K), (CX - larga * 0.8, CY - 96 * K), (CX - larga - 10, CY - 34 * K))
     else:
-        t.p(pieno, (CX - larga - 10, base), (CX + larga + 10, base), (CX + larga + 12, CY - 30 * K), (CX, CY - 1.30 * D * K), (CX - larga - 12, CY - 30 * K))
+        t.p(pieno, (CX - larga - 10, base), (CX + larga + 10, base), (CX + larga + 12, CY - 30 * K), (CX, CY - (1.18 if m.get("emisferica") else 1.30) * D * K), (CX - larga - 12, CY - 30 * K))
     for s in bancate(m):
         t.bp(s, pieno, (30, -R - 26), (D, -R - 26), (D, R + 26), (40, R + 34)), t.bl(s, 34, -R - 26, D, -R - 26, luce if s > 0 else ombra, 2)
         for v0, v1 in ((-R - 20, -R - 7), (R + 7, R + 20)):          # le camicie d'acqua
@@ -346,7 +1131,75 @@ def ghisa(t, m):
     t.metti(q)
 
 
+# --- la testa emisferica. Tutto in millimetri di bancata, dal piano della testa (D) in su
+
+CUPOLA, VALVOLA, STELO = 38, 31, 104          # altezza della camera, inclinazione delle valvole (gradi per parte), lunghezza della valvola
+
+
+def cupola(m, gradi, stringe=0.0):
+    """Un punto della camera emisferica: 0 è il centro, dove sta la candela; i gradi positivi vanno verso la valle."""
+    R = m["B"] / 2
+    r = (R * R + CUPOLA * CUPOLA) / (2 * CUPOLA)
+    a = radians(gradi)
+    return m["D"] + CUPOLA - r + (r - stringe) * cos(a), (r - stringe) * sin(a)
+
+
+def camera(m, stringe=0.0):
+    largo = 70 if stringe == 0 else 69
+    return [cupola(m, g, stringe) for g in range(-largo, largo + 1, 5)]
+
+
+def asse_valvola(m, lato, alza=0.0):
+    """Le coordinate lungo una valvola: q dal fungo verso la coda, e di traverso. lato 1: aspirazione, verso la valle; -1: scarico, verso fuori."""
+    a = radians(VALVOLA) * lato
+    u0, v0 = cupola(m, VALVOLA * lato, alza)
+    return lambda q, e=0.0: (u0 + q * cos(a) - e * sin(a), v0 + q * sin(a) + e * cos(a))
+
+
+def testa_emisferica(t, s, m):
+    D, R = m["D"], m["B"] / 2
+    ra, to = m["blocco"]
+    pieno, luce, ombra, buio, acqua, viva = c(ra, to), c(ra, to + 3), c(ra, max(0, to - 2)), c(ASFALTO, 1), c(CIPRESSO, 8), c(CIPRESSO, 11)
+    asp, sca = asse_valvola(m, 1), asse_valvola(m, -1)
+    # la fusione: larga il doppio di una testa a cuneo, con le sedi delle molle inclinate come le valvole
+    t.bp(s, pieno, (D, -R - 26), (D + 80, -R - 26), (D + 84, -106), (D + 97, -106), (D + 97, -97), (D + 82, -93), sca(54, -17), sca(54, 16), (D + 98, -13), (D + 98, 13), asp(54, -16), asp(54, 17), (D + 82, 93), (D + 97, 97), (D + 97, 106), (D + 84, 106), (D + 80, R + 34), (D, R + 34))
+    t.bl(s, D + 1, -R - 26, D + 1, R + 34, c(CROMO, 11), 2), t.bl(s, D + 3, -R - 26, D + 80, -R - 26, luce if s > 0 else ombra, 2)
+    for pozza in (((D + 8, 62), (D + 8, 82), (D + 28, 82), (D + 17, 64)), ((D + 8, -60), (D + 8, -74), (D + 27, -74), (D + 17, -60)), ((D + 60, 13), (D + 82, 13), (D + 74, 30), (D + 60, 25)), ((D + 60, -13), (D + 82, -13), (D + 74, -30), (D + 60, -25))):          # l'acqua attorno alla camera e alla candela
+        t.bp(s, acqua, *pozza), t.bl(s, *pozza[1], *pozza[2], viva)
+    t.bp(s, buio, cupola(m, 58), cupola(m, 6), (D + 50, 21), (D + 54, 44), (D + 60, 66), (D + 68, R + 35), (D + 40, R + 35), (D + 26, 68))          # aspirazione, dalla valle
+    t.bp(s, c(TERRA, 1), cupola(m, -55), cupola(m, -6), (D + 48, -21), (D + 51, -42), (D + 54, -60), (D + 57, -R - 27), (D + 35, -R - 27), (D + 25, -60))          # scarico, verso fuori
+    t.bp(s, buio, (D, -R), *camera(m), (D, R))
+    for lato in (1, -1):          # la guida e l'anello della sede
+        g = asse_valvola(m, lato)
+        t.bp(s, c(PAGLIA, 7), g(30, -5), g(53, -5), g(53, 5), g(30, 5)), t.bl(s, *g(54, -15), *g(54, 15), c(CROMO, 8), 2)
+        for e in (-27, 27):
+            t.bl(s, *g(-1, e), *g(6, e * 0.92), c(CROMO, 13), 2)
+    # il coperchio largo, nero raggrinzito, e in mezzo il pozzetto della candela
+    rc, tc = m["coperchio"]
+    fuori = ((D + 98, -110), (D + 130, -112), (D + 162, -98), (D + 176, -66), (D + 176, 66), (D + 162, 98), (D + 130, 112), (D + 98, 110))
+    dentro = ((D + 98, -99), (D + 128, -101), (D + 154, -90), (D + 166, -62), (D + 166, 62), (D + 154, 90), (D + 128, 101), (D + 98, 99))
+    t.bp(s, c(rc, tc), *fuori), t.bp(s, buio, *dentro)
+    q = t.arr()
+    yy, xx = np.mgrid[0 : t.h, 0 : t.w]
+    q[(q == c(rc, tc)) & ((xx + 2 * yy) % 5 == 0)] = c(rc, tc + 4)
+    t.metti(q)
+    for a, b in zip(fuori, fuori[1:]):
+        (xa, ya), (xb, yb) = t.b(s, *a), t.b(s, *b)
+        t.l(xa, ya, xb, yb, c(rc, 12 if max(ya, yb) < CY - 100 and abs(yb - ya) < abs(xb - xa) * 1.6 else 8), 2)
+    for v in (-103, 103):
+        t.bl(s, D + 96, v - 9, D + 96, v + 9, c(CROMO, 12), 2), t.bl(s, D + 99, v, D + 106, v, c(CROMO, 14), 4)
+    t.bp(s, c(CROMO, 7), (D + 54, -11), (D + 178, -11), (D + 178, 11), (D + 54, 11)), t.bp(s, buio, (D + 56, -8), (D + 180, -8), (D + 180, 8), (D + 56, 8)), t.bl(s, D + 100, -11 if s > 0 else 11, D + 178, -11 if s > 0 else 11, c(CROMO, 13))
+    t.bp(s, c(CROMO, 9), (D + 36, -5), (D + 54, -5), (D + 54, 5), (D + 36, 5)), t.bp(s, c(CROMO, 13), (D + 54, -8), (D + 66, -8), (D + 66, 8), (D + 54, 8)), t.bp(s, c(NEUTRO, 14), (D + 66, -4), (D + 106, -4), (D + 106, 4), (D + 66, 4)), t.bl(s, D + 74, -4, D + 74, 4, c(NEUTRO, 9)), t.bl(s, D + 82, -4, D + 82, 4, c(NEUTRO, 9))
+    t.bp(s, c(LUCI, 2), (D + 100, -7), (D + 192, -7), (D + 192, 7), (D + 100, 7)), t.bl(s, D + 100, 3 if s < 0 else -3, D + 190, 3 if s < 0 else -3, c(LUCI, 5), 2)          # il cappuccio
+    condotto(t, [t.b(s, u, v) for u, v in ((D + 190, 0), (D + 203, 14), (D + 201, 46), (D + 186, 84), (D + 158, 114), (D + 118, 130), (D + 70, 132), (D + 24, 136))], 3, ASFALTO, (12, 8, 5))          # e il suo cavo, che gira attorno al coperchio
+    t.bp(s, c(CROMO, 11), (D + 178, 80), (D + 190, 88), (D + 184, 96), (D + 172, 88))
+    # il castelletto con i due alberini
+    t.bp(s, c(CROMO, 6), (D + 92, 20), (D + 92, 40), (D + 126, 66), (D + 142, 62), (D + 160, -6), (D + 154, -26), (D + 138, -26), (D + 96, -14)), t.bp(s, buio, (D + 104, 12), (D + 118, 26), (D + 128, 44), (D + 136, 36), (D + 144, 4), (D + 130, -10), (D + 108, -8))
+
+
 def testa(t, s, m):
+    if m.get("emisferica"):
+        return testa_emisferica(t, s, m)
     B, D = m["B"], m["D"]
     R = B / 2
     ra, to = m["blocco"]
@@ -448,7 +1301,10 @@ def moto(m, i, camma):
         else:
             q = (fi - 540) / 180
             gas, altro = c(MARE, 8 + 3 * q), c(CIELO, 7 + 4 * q) if q > 0.5 else c(MARE, 11)
-        t.bp(s, gas, (cielo_, -R + 1), (D, -R + 1), (cima, -R * 0.5), (cima, R * 0.55), (D, R - 1), (cielo_, R - 1))
+        if m.get("emisferica"):
+            t.bp(s, gas, (cielo_, -R + 1), (D, -R + 1), *camera(m, 1.5), (D, R - 1), (cielo_, R - 1))
+        else:
+            t.bp(s, gas, (cielo_, -R + 1), (D, -R + 1), (cima, -R * 0.5), (cima, R * 0.55), (D, R - 1), (cielo_, R - 1))
         if m["laterali"]:
             t.bp(s, gas, (D + 1, 0), (D + 11, 0), (D + 13, R + 42), (D + 1, R + 45))
         g = np.random.default_rng(i * 2 + (s > 0))
@@ -457,7 +1313,7 @@ def moto(m, i, camma):
             x, y = t.b(s, uu, vv)
             t.r(x, y, 3 if fi < 180 else 2, 2 if fi < 180 else 1, altro)
         if fi < 30 or fi > 705:          # la scintilla
-            x, y = t.b(s, D + (12 if not m["laterali"] else 8), -R * 0.55 if not m["laterali"] else -4)
+            x, y = t.b(s, D + (12 if not m["laterali"] else 8), -R * 0.55 if not m["laterali"] else -4) if not m.get("emisferica") else t.b(s, D + 29, 0)
             for k in range(8):
                 t.l(x, y, x + 9 * cos(k * pi / 4), y + 9 * sin(k * pi / 4), c(NEUTRO, 15))
         # biella
@@ -472,7 +1328,10 @@ def moto(m, i, camma):
         for k in range(3):
             t.bl(s, cielo_ - 6 - k * 8, -R + 2, cielo_ - 6 - k * 8, R - 2, c(ASFALTO, 1), 2)
         t.bl(s, cielo_, -R + 2, cielo_, R - 2, c(CROMO, 14)), t.o(sx, sy, 12 * K, c(CROMO, 4)), t.o(sx, sy, 10 * K, c(CROMO, 13)), t.o(sx, sy, 5 * K, c(CROMO, 6))
-        valvole(t, s, m, fi, camma)
+        if m.get("emisferica"):
+            t.bl(s, cielo_, -R + 3, cielo_, R - 3, c(CROMO, 5)), pistone_bombato(t, s, m, cielo_), distribuzione_emisferica(t, s, m, fi, camma)
+        else:
+            distribuzione(t, s, m, fi, camma)
     t.o(px, py, 27 * K, c(CROMO, 4)), t.o(px, py, 24 * K, c(CROMO, 9)), t.o(px, py, 15 * K, c(CROMO, 13)), t.o(px, py, 5 * K, c(CROMO, 5))
     # l'albero a camme, a metà velocità
     ca = teta / 2
@@ -486,7 +1345,7 @@ def moto(m, i, camma):
     return a[y : ys.max() + 1, x : xs.max() + 1], int(-x), int(-y)
 
 
-def valvole(t, s, m, fi, camma):
+def distribuzione(t, s, m, fi, camma):
     B, D = m["B"], m["D"]
     R = B / 2
     asp, sca = alzata(fi, 345, 250), alzata(fi, 128, 250)
@@ -520,14 +1379,243 @@ def valvole(t, s, m, fi, camma):
     t.l(ax, ay, bx, by, c(CROMO, 5), 4), t.l(ax, ay, bx, by, c(CROMO, 13), 2), t.l(bx, by, bx - s * 3, by + 11, c(CROMO, 7), 7), t.l(bx, by, bx - s * 1, by + 4, c(CROMO, 12), 7)
 
 
-# --- quello che si monta: tre prese d'aria e tre scarichi. L'ancora è la flangia
+def pistone_bombato(t, s, m, cielo_):
+    """La cupola del pistone, che riempie quella della testa: gli stessi toni del mantello, spicchio per spicchio."""
+    largo, toni = m["B"] / 2 - 5, (7, 9, 12, 14, 15, 13, 11, 10, 9, 8, 7, 6)
+    alto = lambda v: 21 * sqrt(max(0, 1 - (v / largo) ** 2)) ** 0.8
+    n = len(toni)
+    for i in range(n):
+        a, b = -largo + 2 * largo * i / n, -largo + 2 * largo * (i + 1) / n
+        t.bp(s, c(CROMO, toni[i] if s > 0 else toni[n - 1 - i]), (cielo_, a), (cielo_ + alto(a), a), (cielo_ + alto(b), b), (cielo_, b))
+    orlo = [(cielo_ + alto(v), v) for v in np.linspace(-largo, largo, 13)]
+    for a, b in zip(orlo, orlo[1:]):
+        t.bl(s, *a, *b, c(CROMO, 14))
+
+
+def distribuzione_emisferica(t, s, m, fi, camma):
+    """Due valvole contrapposte, ognuna con il suo bilanciere sul suo alberino: corto quello dell'aspirazione, lungo quello dello scarico."""
+    D = m["D"]
+    alzate = {1: alzata(fi, 345, 250) * 13, -1: alzata(fi, 128, 250) * 13}
+    # alberino, punta dell'asta, e quanto si scosta la punteria dal centro dell'albero a camme
+    leve = {1: ((D + 134, 56), (D + 122, 31), 15), -1: ((D + 150, -15), (D + 141, 39), 5)}
+    for lato in (-1, 1):
+        al, (_, (ua, va), scosta) = alzate[lato], leve[lato]
+        ax, ay = t.b(s, ua + al * 0.75, va)
+        bx, by = camma[0] + s * scosta, camma[1] - 21 * K - al * K * 0.7
+        t.l(ax, ay, bx, by, c(CROMO, 4), 4), t.l(ax, ay, bx, by, c(CROMO, 13), 2), t.l(bx, by, bx, by + 9, c(CROMO, 7), 7), t.l(bx, by, bx, by + 3, c(CROMO, 12), 7)
+    for lato in (-1, 1):
+        al = alzate[lato]
+        g = asse_valvola(m, lato, al)          # la valvola scende lungo il suo asse
+        largo = 26 if lato > 0 else 23
+        chiaro, medio = (c(CROMO, 14), c(CROMO, 11)) if lato > 0 else (c(LUCI, 5), c(LUCI, 3)) if al > 1.5 else (c(LUCI, 4), c(CROMO, 6))
+        t.bp(s, medio, g(-3, -largo), g(1, -largo), g(12, -5), g(20, -3), g(20, 3), g(12, 5), g(1, largo), g(-3, largo)), t.bl(s, *g(-3, -largo), *g(-3, largo), chiaro, 2), t.bl(s, *g(8), *g(STELO - 2), c(CROMO, 12), 3)
+        sotto, sopra = 57 + al, 95          # la molla, che si schiaccia contro la testa ferma
+        for k in range(7):
+            q = sotto + (sopra - sotto) * k / 6
+            t.bl(s, *g(q, -13), *g(q + 3, 13), c(PAGLIA, 9 if k % 2 else 12), 2)
+        t.bl(s, *g(97, -13), *g(97, 13), c(CROMO, 13), 3)
+    for lato in (1, -1):
+        al, ((up, vp), (ua, va), _) = alzate[lato], leve[lato]
+        ut, vt = asse_valvola(m, lato, al)(STELO)
+        ua += al * 0.75
+        t.bp(s, NERO, (ut - 4, vt + 7 * lato), (ut + 9, vt + 8 * lato), (up + 14, vp + 3 * lato), (ua + 10, va - 8 * lato), (ua - 4, va - 8 * lato), (up - 12, vp - 2 * lato), (ut - 3, vt - 8 * lato))
+        t.bp(s, c(CROMO, 10), (ut - 1, vt + 5 * lato), (ut + 6, vt + 6 * lato), (up + 11, vp + 2 * lato), (ua + 7, va - 6 * lato), (ua - 1, va - 6 * lato), (up - 9, vp - 2 * lato), (ut, vt - 5 * lato)), t.bl(s, ut + 6, vt + 6 * lato, up + 11, vp + 2 * lato, c(CROMO, 14)), t.bl(s, up + 11, vp + 2 * lato, ua + 7, va - 6 * lato, c(CROMO, 14))
+        x, y = t.b(s, up, vp)
+        t.o(x, y, 5, NERO), t.o(x, y, 4, c(CROMO, 7)), t.o(x, y, 2, c(CROMO, 14))
+
+
+# --- quello che si monta: le prese d'aria e gli scarichi. L'ancora è la flangia
+
+def stromberg(t, x, y):
+    """Uno Stromberg 97 visto di fronte, 27 pixel d'altezza: la base, la vaschetta con il numero, la bocca svasata."""
+    t.r(x - 13, y - 28, 28, 28, NERO), t.r(x - 12, y - 4, 24, 4, c(CROMO, 6)), t.r(x - 12, y - 4, 24, 1, c(CROMO, 13)), t.tubo(x - 10, y - 16, 20, 12, PAGLIA, (7, 9, 11, 12, 10, 8, 7, 6))
+    t.p(c(PAGLIA, 9), (x - 9, y - 17), (x + 9, y - 17), (x + 12, y - 25), (x - 12, y - 25)), t.p(c(PAGLIA, 11), (x - 9, y - 17), (x - 4, y - 17), (x - 6, y - 25), (x - 12, y - 25)), t.r(x - 13, y - 27, 27, 3, c(PAGLIA, 10)), t.r(x - 13, y - 27, 27, 1, c(PAGLIA, 14))
+    t.r(x - 8, y - 16, 17, 11, c(PAGLIA, 5)), t.r(x - 7, y - 15, 15, 9, c(PAGLIA, 10)), t.r(x - 7, y - 15, 15, 1, c(PAGLIA, 13)), t.testo("97", x + 0.5, y - 14, c(TERRA, 3), 0, True)
+    for q in (-11, 9):
+        t.r(x + q, y - 3, 2, 2, c(CROMO, 13))
+    t.r(x + 10, y - 12, 5, 2, c(CROMO, 12)), t.r(x + 13, y - 12, 2, 8, c(CROMO, 9))
+
+
+def filtrino(t, x, y):
+    """Il cappellotto cromato con le feritoie."""
+    t.r(x - 17, y - 16, 34, 16, NERO), t.r(x - 14, y - 3, 28, 3, c(CROMO, 5)), t.tubo(x - 16, y - 12, 32, 10, CROMO, (14, 15, 13, 11, 9, 8, 7, 6, 5), True), t.r(x - 13, y - 14, 26, 2, c(CROMO, 13)), t.r(x - 9, y - 15, 18, 1, c(CROMO, 11))
+    for i in range(5):
+        t.r(x - 13 + i * 5.6, y - 8, 4, 3, c(ASFALTO, 2)), t.r(x - 13 + i * 5.6, y - 9, 4, 1, c(NEUTRO, 15))
+    t.r(x - 3, y - 19, 6, 5, NERO), t.r(x - 2, y - 18, 4, 4, c(PAGLIA, 10)), t.r(x - 2, y - 18, 4, 1, c(PAGLIA, 14)), t.r(x - 5, y - 17, 10, 2, c(PAGLIA, 11))
+
+
+def presa_di_marca(t, x, y, quale, corpo):
+    """Le alimentazioni che ha avuto una macchina sola, o quasi."""
+    def collettore_alettato(largo, alto):
+        t.p(c(CROMO, 7), (x - largo, y), (x + largo, y), (x + largo - 8, y - alto), (x - largo + 8, y - alto)), t.r(x - largo, y - 3, 2 * largo, 3, c(CROMO, 5)), t.r(x - largo + 8, y - alto, 2 * largo - 16, 2, c(CROMO, 14))
+        for i in range(int((2 * largo - 24) / 6)):
+            t.r(x - largo + 13 + i * 6, y - alto + 3, 2, alto - 7, c(CROMO, 13)), t.r(x - largo + 15 + i * 6, y - alto + 3, 2, alto - 7, c(CROMO, 4))
+    if quale == 4:          # due Stromberg 97 su un collettore alettato, con i filtrini
+        collettore_alettato(56, 15)
+        for X in (x - 28, x + 28):
+            stromberg(t, X, y - 15), filtrino(t, X, y - 41)
+        t.r(x - 6, y - 32, 13, 9, NERO), t.r(x - 5, y - 31, 11, 7, c(PAGLIA, 9)), t.r(x - 5, y - 31, 11, 2, c(PAGLIA, 13)), t.r(x - 2, y - 36, 5, 5, c(CROMO, 11))          # il blocchetto che divide la benzina
+        for s in (-1, 1):
+            t.l(x + s * 6, y - 28, x + s * 13, y - 28, c(TERRA, 11), 2)
+        t.r(x - 14, y - 21, 29, 2, c(CROMO, 13)), t.r(x - 14, y - 19, 29, 1, c(CROMO, 5))
+    elif quale == 5:          # tre in fila, a bocca aperta
+        collettore_alettato(62, 13)
+        for X in (x - 40, x, x + 40):
+            stromberg(t, X, y - 13), t.o(X, y - 41, 14, NERO, 4.4), t.o(X, y - 41, 13, c(PAGLIA, 12), 3.4), t.o(X, y - 41, 11, c(PAGLIA, 5), 2.4)
+            for d in (-5, 5):
+                t.o(X + d, y - 41, 4, NERO, 1.6), t.r(X + d - 2, y - 41, 5, 1, c(CROMO, 12))
+        t.r(x - 26, y - 21, 12, 2, c(CROMO, 13)), t.r(x + 14, y - 21, 12, 2, c(CROMO, 13))
+        condotto(t, ((x - 54, y - 23), (x - 58, y - 14), (x - 50, y - 5), (x, y - 4), (x + 50, y - 5), (x + 57, y - 10)), 3, TERRA, (13, 10, 7)), t.r(x - 4, y - 8, 9, 7, NERO), t.r(x - 3, y - 7, 7, 5, c(PAGLIA, 10)), t.r(x - 3, y - 7, 7, 1, c(PAGLIA, 14))
+    elif quale == 6:          # quattro doppi corpi Weber, otto cornetti lucidi
+        t.r(x - 62, y - 5, 124, 5, c(CROMO, 6)), t.r(x - 62, y - 5, 124, 1, c(CROMO, 13))
+        for k in range(4):
+            X = x - 46.5 + k * 31
+            for d in (-7, 7):
+                t.p(NERO, (X + d - 6, y - 16), (X + d + 6, y - 16), (X + d * 0.6 + 6, y - 5), (X + d * 0.6 - 6, y - 5)), t.p(c(CROMO, 9), (X + d - 5, y - 16), (X + d + 5, y - 16), (X + d * 0.6 + 5, y - 5), (X + d * 0.6 - 5, y - 5)), t.l(X + d - 3, y - 16, X + d * 0.6 - 3, y - 6, c(CROMO, 14), 2)
+            t.r(X - 15, y - 37, 30, 22, NERO), t.r(X - 14, y - 36, 28, 20, c(CROMO, 7)), t.r(X - 14, y - 36, 28, 2, c(CROMO, 13)), t.r(X - 14, y - 36, 2, 20, c(CROMO, 11)), t.r(X - 14, y - 18, 28, 2, c(CROMO, 5))
+            t.r(X - 9, y - 32, 18, 9, c(PAGLIA, 9)), t.r(X - 9, y - 32, 18, 2, c(PAGLIA, 13)), t.r(X - 9, y - 24, 18, 1, c(PAGLIA, 6)), t.r(X - 1, y - 30, 2, 5, c(PAGLIA, 6))
+            for d in (-9, 7):
+                t.r(X + d, y - 21, 2, 2, c(CROMO, 13))
+            for d in (-7, 7):
+                Z = X + d
+                t.p(NERO, (Z - 9, y - 63), (Z + 9, y - 63), (Z + 6, y - 54), (Z + 6, y - 36), (Z - 6, y - 36), (Z - 6, y - 54))
+                for a, b, tono in ((-1, -0.55, 9), (-0.55, -0.1, 14), (-0.1, 0.35, 11), (0.35, 0.7, 8), (0.7, 1, 5)):
+                    t.p(c(CROMO, tono), (Z + 7 * a, y - 62), (Z + 7 * b, y - 62), (Z + 5 * b, y - 54), (Z + 5 * b, y - 37), (Z + 5 * a, y - 37), (Z + 5 * a, y - 54))
+                t.o(Z, y - 63, 7.4, NERO, 3.4), t.o(Z, y - 63, 6.6, c(CROMO, 14), 2.6), t.o(Z, y - 63, 5, c(ASFALTO, 1), 1.6)
+        t.r(x - 62, y - 13, 124, 3, NERO), t.r(x - 62, y - 12, 124, 1, c(CROMO, 13))
+    elif quale == 7:          # il Paxton centrifugo: la chiocciola di lato, il tubo, il cappello d'alluminio sul quadricorpo
+        corpo(x, 44, 24)
+        t.p(NERO, (x - 33, y - 24), (x + 32, y - 24), (x + 37, y - 34), (x + 28, y - 50), (x - 26, y - 50), (x - 36, y - 40)), t.p(c(CROMO, 9), (x - 32, y - 25), (x + 31, y - 25), (x + 36, y - 34), (x + 27, y - 49), (x - 26, y - 49), (x - 35, y - 39)), t.p(c(CROMO, 13), (x - 35, y - 39), (x - 26, y - 49), (x + 27, y - 49), (x + 30, y - 44), (x - 24, y - 44), (x - 31, y - 37)), t.r(x - 32, y - 28, 64, 3, c(CROMO, 6))
+        for i in range(6):
+            t.r(x - 12 + i * 7, y - 42, 2, 13, c(CROMO, 13)), t.r(x - 10 + i * 7, y - 42, 2, 13, c(CROMO, 5))
+        X, Y = x - 86, y - 34
+        t.p(NERO, (X + 6, y - 16), (x - 22, y - 9), (x - 22, y), (X, y), (X - 8, y - 8)), t.p(c(CROMO, 6), (X + 6, y - 15), (x - 22, y - 8), (x - 22, y - 1), (X, y - 1), (X - 7, y - 8)), t.r(X, y - 2, x - 22 - X, 2, c(CROMO, 4)), t.l(X + 20, y - 13, x - 22, y - 8, c(CROMO, 13)), t.o(X + 36, y - 6, 2, NERO), t.o(X + 48, y - 5, 2, NERO)          # la staffa che la regge al motore
+        giri = [(X + (15 + 8 * q) * cos(a), Y + (15 + 8 * q) * sin(a)) for q, a in zip(np.linspace(0, 1, 14), np.linspace(radians(-50), radians(270), 14))]
+        condotto(t, giri + [(X + 16, Y - 25), (X + 34, Y - 20), (x - 34, y - 38)], 17, CROMO, (11, 14, 13, 11, 10, 9, 8, 6, 5), tondo=True)          # la chiocciola che si allarga e soffia nel tubo
+        g = giro(X + 33, Y - 20, 25)
+        for u in (-6, 5):
+            t.p(NERO, g(u - 3, -11), g(u + 3, -11), g(u + 3, 11), g(u - 3, 11)), t.p(c(LUCI, 3), g(u - 2, -10), g(u + 2, -10), g(u + 2, 10), g(u - 2, 10)), t.p(c(LUCI, 5), g(u - 2, -10), g(u + 2, -10), g(u + 2, -5), g(u - 2, -5))
+        t.o(X, Y, 18, NERO), t.o(X, Y, 17, c(CROMO, 6)), t.anello(X, Y, 17, c(CROMO, 12)), t.anello(X, Y, 14.4, c(CROMO, 3), None, 2), t.o(X, Y, 11.4, c(CROMO, 9)), t.anello(X, Y, 11.4, c(CROMO, 13))          # la puleggia, con la sua gola
+        for i in range(5):
+            a = i * 2 * pi / 5 - 0.3
+            t.o(X + 7.4 * cos(a), Y + 7.4 * sin(a), 2, NERO)
+        t.o(X, Y, 3.4, c(CROMO, 14)), t.o(X, Y, 1.4, c(LUCI, 3))
+        for i in range(7):          # le viti della carcassa
+            a = radians(110 + i * 26)
+            t.r(X + 27 * cos(a) - 1, Y + 27 * sin(a) - 1, 2, 2, c(CROMO, 4))
+    elif quale == 8:          # i condotti da trenta pollici: ogni bancata respira dal quadricorpo dell'altra
+        t.r(x - 50, y - 6, 100, 6, c(CROMO, 6)), t.r(x - 50, y - 6, 100, 1, c(CROMO, 13))
+        for s in (1, -1):
+            condotto(t, ((x + s * 42, y - 9), (x + s * 24, y - 15), (x - s * 30, y - 38), (x - s * 74, y - 44), (x - s * 118, y - 38)), 25, CROMO, (11, 14, 11, 7, 4, 10, 14, 10, 7, 4, 9, 13, 9, 6, 4), liscia=True)
+        for s in (-1, 1):          # gli attacchi alle teste
+            t.p(NERO, (x + s * 32, y - 28), (x + s * 56, y - 16), (x + s * 56, y), (x + s * 38, y)), t.p(c(CROMO, 8), (x + s * 35, y - 25), (x + s * 54, y - 15), (x + s * 54, y - 1), (x + s * 40, y - 1)), t.p(c(CROMO, 13), (x + s * 35, y - 25), (x + s * 54, y - 15), (x + s * 54, y - 12), (x + s * 36, y - 21))
+            for X, Y in ((44, 14), (49, 6)):
+                t.r(x + s * X - 1, y - Y, 3, 3, c(CROMO, 4)), t.r(x + s * X - 1, y - Y, 2, 1, c(CROMO, 13))
+        for s in (-1, 1):
+            X = x + s * 122
+            t.r(X - 25, y - 52, 50, 28, NERO), t.r(X - 24, y - 51, 48, 26, c(CROMO, 8)), t.r(X - 24, y - 51, 48, 2, c(CROMO, 14)), t.r(X - 24, y - 28, 48, 3, c(CROMO, 5))
+            for k in range(4):
+                t.r(X - 19 + k * 10, y - 45, 7, 14, c(CROMO, 5)), t.r(X - 19 + k * 10, y - 45, 7, 1, c(CROMO, 3)), t.r(X - 13 + k * 10, y - 45, 1, 14, c(CROMO, 12))
+            quadricorpo_basso(t, X, y - 52), t.tubo(X - 32, y - 82, 64, 10, CROMO, (15, 13, 11, 9, 7, 5), True), t.r(X - 30, y - 79, 60, 5, c(PAGLIA, 12)), t.r(X - 34, y - 84, 68, 3, c(CROMO, 13)), t.r(X - 34, y - 73, 68, 2, c(CROMO, 5)), t.r(X - 4, y - 88, 8, 4, c(CROMO, 12))
+            for i in range(14):
+                t.r(X - 28 + i * 4.2, y - 79, 1, 5, c(TERRA, 7))
+    elif quale == 9:          # l'Hyper Pak: sei condotti lunghissimi che girano verso il parafango, e il quadricorpo laggiù
+        t.r(x - 34, y - 5, 68, 5, c(CROMO, 6)), t.r(x - 34, y - 5, 68, 1, c(CROMO, 13))
+        X = x + 90
+        t.r(X - 27, y - 62, 52, 50, NERO), t.r(X - 26, y - 61, 50, 48, c(CROMO, 8)), t.r(X - 26, y - 61, 50, 2, c(CROMO, 14)), t.r(X + 20, y - 59, 4, 46, c(CROMO, 5)), t.r(X - 26, y - 16, 50, 3, c(CROMO, 5))
+        for i in range(3):
+            t.r(X - 14 + i * 12, y - 54, 2, 36, c(CROMO, 13)), t.r(X - 12 + i * 12, y - 54, 2, 36, c(CROMO, 4))
+        for k in range(6):          # dal più lungo al più corto
+            a, b = x - 29 + k * 11.4, y - 57 + k * 8
+            condotto(t, ((a, y - 3), (a - 2 + k * 0.4, (y + b) / 2 - 2), (a + 12 - k, b + 1), (a + 34 - k * 4, b), (X - 30, b + 1), (X - 22, b + 1)), 9, CROMO, (12, 14, 12, 9, 7, 5, 4))
+            t.r(X - 26, b - 5, 5, 12, NERO), t.r(X - 25, b - 4, 3, 10, c(CROMO, 10)), t.r(X - 25, b - 4, 3, 2, c(CROMO, 14)), t.r(a - 6, y - 6, 12, 4, NERO), t.r(a - 5, y - 5, 10, 3, c(CROMO, 10)), t.r(a - 5, y - 5, 10, 1, c(CROMO, 14))
+        quadricorpo_basso(t, X, y - 62), t.r(X - 30, y - 100, 60, 17, NERO), t.tubo(X - 26, y - 95, 52, 10, LUCI, (4, 3, 3, 2, 2, 1), True), t.r(X - 30, y - 99, 60, 4, c(CROMO, 9)), t.r(X - 30, y - 99, 60, 1, c(CROMO, 15)), t.r(X - 30, y - 86, 60, 3, c(CROMO, 6)), t.r(X - 4, y - 103, 8, 4, c(CROMO, 13))
+        for i in range(12):
+            t.r(X - 23 + i * 4, y - 94, 1, 7, c(LUCI, 5))
+    elif quale == 10:          # il Latham assiale: il cilindro a costole con gli undici stadi, quattro carburatori orizzontali sul fianco
+        t.p(NERO, (x - 46, y), (x + 46, y), (x + 40, y - 20), (x - 40, y - 20)), t.p(c(CROMO, 7), (x - 44, y), (x + 44, y), (x + 39, y - 20), (x - 39, y - 20)), t.r(x - 44, y - 3, 88, 3, c(CROMO, 5))
+        t.tubo(x - 72, y - 62, 144, 42, CROMO, (12, 15, 14, 12, 11, 10, 9, 8, 7, 6, 5, 4), True), t.p(NERO, (x + 72, y - 62), (x + 86, y - 54), (x + 90, y - 41), (x + 86, y - 28), (x + 72, y - 20)), t.p(c(CROMO, 7), (x + 72, y - 60), (x + 84, y - 53), (x + 88, y - 41), (x + 84, y - 29), (x + 72, y - 22)), t.p(c(CROMO, 13), (x + 72, y - 60), (x + 84, y - 53), (x + 86, y - 47), (x + 72, y - 52))
+        for i in range(12):          # le costole della carcassa: una per stadio
+            X = x - 71 + i * 12.6
+            t.r(X, y - 65, 5, 48, NERO), t.tubo(X + 1, y - 64, 3, 46, CROMO, (14, 15, 14, 13, 12, 11, 9, 8, 7, 6, 5), True)
+        t.r(x - 98, y - 58, 22, 34, NERO), t.r(x - 78, y - 47, 8, 12, NERO), t.r(x - 77, y - 46, 6, 10, c(CROMO, 9)), t.r(x - 77, y - 46, 6, 2, c(CROMO, 14))          # la puleggia, di taglio, con le sue tre gole
+        for i in range(3):
+            t.tubo(x - 97 + i * 7, y - 57, 3, 32, CROMO, (12, 15, 13, 11, 9, 7, 5), True), t.tubo(x - 94 + i * 7, y - 54, 4, 26, ASFALTO, (9, 6, 4, 2), True)
+        for i, X in enumerate((x - 48, x - 16, x + 16, x + 48)):
+            t.r(X - 12, y - 24, 24, 20, NERO), t.tubo(X - 11, y - 23, 22, 18, PAGLIA, (7, 9, 11, 12, 10, 8, 7, 6)), t.r(X - 11, y - 8, 22, 3, c(PAGLIA, 6)), t.r(X - 7, y - 16, 14, 1, c(PAGLIA, 6)), t.r(X - 2, y - 13, 4, 4, c(CROMO, 12))
+            t.o(X, y - 35, 14, NERO), t.o(X, y - 35, 13, c(PAGLIA, 9)), t.d.arc([X - 13, y - 48, X + 13, y - 22], 180, 320, fill=c(PAGLIA, 13), width=2), t.o(X, y - 35, 9.4, c(PAGLIA, 6)), t.o(X, y - 35, 8.4, c(ASFALTO, 1)), t.p(c(CROMO, 11), (X - 7, y - 33), (X + 6, y - 39), (X + 7, y - 37), (X - 6, y - 31)), t.r(X - 1, y - 36, 3, 3, c(PAGLIA, 13))
+            for a in (0.8, 2.35, 3.95, 5.5):
+                t.r(X + 11 * cos(a) - 1, y - 35 + 11 * sin(a) - 1, 2, 2, c(PAGLIA, 5))
+        t.r(x - 60, y - 4, 120, 2, c(CROMO, 13)), t.r(x - 60, y - 2, 120, 1, c(CROMO, 5))
+    elif quale == 11:          # il Six Pack: tre Holley doppi corpi sotto un filtro ovale basso
+        t.p(c(CROMO, 7), (x - 62, y), (x + 62, y), (x + 58, y - 8), (x - 58, y - 8)), t.r(x - 58, y - 8, 116, 2, c(CROMO, 14)), t.r(x - 62, y - 2, 124, 2, c(CROMO, 5))
+        for X in (x - 42, x, x + 42):
+            t.r(X - 17, y - 32, 34, 25, NERO), t.r(X - 16, y - 31, 32, 23, c(PAGLIA, 7)), t.r(X - 16, y - 31, 32, 2, c(PAGLIA, 12)), t.r(X - 12, y - 26, 24, 14, c(PAGLIA, 5)), t.r(X - 11, y - 25, 22, 12, c(PAGLIA, 10)), t.r(X - 11, y - 25, 22, 2, c(PAGLIA, 13)), t.r(X - 11, y - 15, 22, 2, c(PAGLIA, 8))
+            for d in (-9, 7):
+                t.r(X + d, y - 23, 2, 2, c(CROMO, 5)), t.r(X + d, y - 17, 2, 2, c(CROMO, 5))
+            t.o(X, y - 19, 2.4, c(CROMO, 6)), t.r(X - 1, y - 20, 2, 2, c(CROMO, 14)), t.r(X - 16, y - 10, 32, 2, c(CROMO, 9))
+        for X in (x - 21, x + 21):          # il tirante che apre i due di fuori
+            t.r(X - 5, y - 15, 10, 4, NERO), t.r(X - 5, y - 14, 10, 2, c(CROMO, 13))
+        t.p(NERO, (x - 82, y - 37), (x - 76, y - 32), (x + 76, y - 32), (x + 82, y - 37), (x + 82, y - 50), (x + 74, y - 56), (x - 74, y - 56), (x - 82, y - 50))
+        t.p(c(CROMO, 5), (x - 81, y - 37), (x - 75, y - 33), (x + 75, y - 33), (x + 81, y - 37)), t.r(x - 81, y - 38, 163, 2, c(CROMO, 10)), t.r(x - 77, y - 48, 155, 10, c(PAGLIA, 13)), t.r(x - 77, y - 40, 155, 2, c(PAGLIA, 10))
+        for i in range(38):          # la carta pieghettata
+            t.r(x - 75 + i * 4, y - 48, 1, 9, c(TERRA, 8))
+        t.p(c(TERRA, 10), (x - 81, y - 48), (x + 81, y - 48), (x + 81, y - 50), (x + 73, y - 55), (x - 73, y - 55), (x - 81, y - 50)), t.p(c(TERRA, 13), (x - 78, y - 52), (x - 73, y - 55), (x + 73, y - 55), (x + 77, y - 53)), t.r(x - 81, y - 49, 163, 1, c(TERRA, 7))
+        for X in (x - 42, x, x + 42):
+            t.r(X - 5, y - 59, 10, 5, NERO), t.r(X - 4, y - 58, 8, 3, c(CROMO, 10)), t.r(X - 4, y - 58, 8, 1, c(CROMO, 15))
+    elif quale == 12:          # due quadricorpi in linea sotto il filtro ovale lungo, tutto cromato
+        t.r(x - 58, y - 5, 116, 5, c(CROMO, 6)), t.r(x - 58, y - 5, 116, 1, c(CROMO, 13))
+        for X in (x - 32, x + 32):
+            quadricorpo_basso(t, X, y - 4)
+        t.r(x - 12, y - 16, 24, 2, c(CROMO, 13)), t.r(x - 12, y - 14, 24, 1, c(CROMO, 5)), t.r(x - 4, y - 12, 9, 7, c(PAGLIA, 9)), t.r(x - 4, y - 12, 9, 2, c(PAGLIA, 13))
+        t.p(NERO, (x - 72, y - 32), (x - 66, y - 26), (x + 66, y - 26), (x + 72, y - 32), (x + 72, y - 44), (x + 58, y - 57), (x - 58, y - 57), (x - 72, y - 44))
+        for k, (y0, y1, a, b, tono) in enumerate(((56, 53, 58, 62, 13), (53, 49, 62, 66, 15), (49, 46, 66, 69, 12), (46, 43, 69, 71, 9), (43, 40, 71, 71, 5), (40, 37, 71, 71, 4), (37, 34, 71, 71, 8), (34, 31, 71, 70, 11), (31, 27, 70, 66, 7))):          # la cupola: cielo, orizzonte, terra
+            t.p(c(CROMO, tono), (x - a, y - y0), (x + a, y - y0), (x + b, y - y1), (x - b, y - y1))
+        t.r(x - 71, y - 42, 143, 1, c(CROMO, 14)), t.r(x - 71, y - 41, 143, 3, c(LUCI, 2))
+        for i in range(9):          # le nervature stampate nel coperchio
+            t.r(x - 46 + i * 11.4, y - 54, 2, 8, c(CROMO, 7))
+        for X in (x - 32, x + 32):
+            t.r(X - 7, y - 62, 14, 7, NERO), t.r(X - 6, y - 61, 12, 2, c(CROMO, 14)), t.r(X - 3, y - 61, 6, 5, c(CROMO, 9)), t.r(X - 3, y - 61, 2, 5, c(CROMO, 13))
+    elif quale == 13:          # un corpo solo, piccolo, con il filtro a bagno d'olio
+        t.r(x - 16, y - 4, 32, 4, c(CROMO, 6)), t.r(x - 16, y - 4, 32, 1, c(CROMO, 13)), t.r(x - 13, y - 28, 26, 25, NERO), t.tubo(x - 8, y - 14, 16, 10, PAGLIA, (7, 9, 12, 11, 9, 7)), t.r(x - 12, y - 26, 24, 13, c(PAGLIA, 8)), t.r(x - 12, y - 26, 24, 2, c(PAGLIA, 12)), t.r(x - 11, y - 22, 13, 8, c(PAGLIA, 10)), t.r(x - 11, y - 22, 13, 1, c(PAGLIA, 13)), t.r(x + 5, y - 21, 4, 4, c(CROMO, 11)), t.r(x + 11, y - 12, 9, 2, c(CROMO, 12)), t.r(x + 18, y - 12, 2, 7, c(CROMO, 9)), t.r(x - 21, y - 21, 9, 3, c(TERRA, 11)), t.r(x - 21, y - 21, 3, 9, c(TERRA, 10))
+        t.r(x - 10, y - 33, 20, 6, NERO), t.tubo(x - 9, y - 33, 18, 6, CROMO, (6, 10, 13, 9, 6, 4)), t.r(x - 11, y - 30, 22, 2, c(CROMO, 11))
+        t.p(NERO, (x - 33, y - 48), (x + 33, y - 48), (x + 33, y - 36), (x + 27, y - 32), (x - 27, y - 32), (x - 33, y - 36)), t.tubo(x - 32, y - 47, 64, 11, CIPRESSO, (3, 4, 6, 8, 10, 9, 7, 6, 5, 4, 3)), t.p(c(CIPRESSO, 3), (x - 32, y - 36), (x + 32, y - 36), (x + 27, y - 33), (x - 27, y - 33)), t.r(x - 32, y - 40, 64, 1, c(CIPRESSO, 2))          # la vasca dell'olio
+        t.r(x - 40, y - 52, 80, 5, NERO), t.r(x - 39, y - 51, 78, 3, c(CIPRESSO, 7)), t.r(x - 39, y - 51, 78, 1, c(CIPRESSO, 13)), t.p(NERO, (x - 37, y - 52), (x - 32, y - 64), (x + 32, y - 64), (x + 37, y - 52)), t.p(c(CIPRESSO, 6), (x - 36, y - 52), (x - 31, y - 63), (x + 31, y - 63), (x + 36, y - 52)), t.p(c(CIPRESSO, 9), (x - 22, y - 52), (x - 20, y - 63), (x + 6, y - 63), (x + 8, y - 52)), t.p(c(CIPRESSO, 12), (x - 14, y - 52), (x - 13, y - 63), (x - 6, y - 63), (x - 6, y - 52)), t.r(x - 31, y - 63, 62, 1, c(CIPRESSO, 13))
+        t.r(x + 12, y - 60, 16, 7, c(PAGLIA, 12)), t.r(x + 14, y - 58, 12, 1, c(TERRA, 4)), t.r(x + 14, y - 56, 8, 1, c(TERRA, 4)), t.r(x - 6, y - 68, 12, 5, NERO), t.r(x - 5, y - 67, 10, 2, c(CROMO, 14)), t.r(x - 2, y - 67, 4, 4, c(CROMO, 9))
+    else:          # l'S.Co.T.: due rotori in una carcassa piccola tutta alette, due cinghie, due Stromberg sopra
+        t.r(x - 44, y - 6, 88, 6, c(CROMO, 6)), t.r(x - 44, y - 6, 88, 1, c(CROMO, 13))
+        t.p(NERO, (x - 48, y - 12), (x - 48, y - 38), (x - 40, y - 47), (x + 40, y - 47), (x + 48, y - 38), (x + 48, y - 12), (x + 40, y - 5), (x - 40, y - 5))
+        for k in range(10):          # le alette, coricate: il volumetrico americano le ha in piedi
+            y0, a = y - 45 + k * 4, (39, 43, 46, 47, 47, 47, 47, 46, 43, 39)[k]
+            t.r(x - a, y0, 2 * a, 3, c(CROMO, (13, 12, 11, 10, 9, 9, 8, 7, 6, 5)[k])), t.r(x - a, y0, 2 * a, 1, c(CROMO, (15, 15, 14, 14, 13, 13, 12, 11, 10, 9)[k])), t.r(x - a + 1, y0 + 3, 2 * a - 2, 1, c(CROMO, 3))
+        t.o(x, y - 30, 15.4, NERO), t.r(x - 15, y - 30, 31, 25, NERO), t.o(x, y - 30, 14.4, c(CROMO, 8)), t.p(c(CROMO, 8), (x - 14, y - 30), (x + 14, y - 30), (x + 14, y - 6), (x - 14, y - 6)), t.d.arc([x - 14, y - 44, x + 14, y - 16], 180, 330, fill=c(CROMO, 14), width=2)
+        for s in (-1, 1):          # le due cinghie che scendono all'albero
+            for d, tono in ((0, 9), (4, 6)):
+                t.r(x + s * (9 - d) - 2, y - 30, 4, 30, NERO), t.r(x + s * (9 - d) - 1, y - 30, 3, 30, c(ASFALTO, tono)), t.r(x + s * (9 - d) - 1, y - 30, 1, 30, c(ASFALTO, tono + 4))
+        t.o(x, y - 30, 12, NERO), t.o(x, y - 30, 11, c(ASFALTO, 7)), t.anello(x, y - 30, 11, c(ASFALTO, 11)), t.o(x, y - 30, 8.4, c(CROMO, 9)), t.anello(x, y - 30, 8.4, c(CROMO, 14)), t.o(x, y - 30, 3, c(CROMO, 5)), t.o(x, y - 30, 1.4, c(PAGLIA, 12))
+        for a in (0.5, 2.6, 4.7):
+            t.o(x + 5.6 * cos(a), y - 30 + 5.6 * sin(a), 1.4, NERO)
+        for X in (x - 24, x + 24):
+            stromberg(t, X, y - 45), t.o(X, y - 73, 14, NERO, 4), t.o(X, y - 73, 13, c(PAGLIA, 12), 3), t.o(X, y - 73, 11, c(PAGLIA, 5), 2), t.o(X - 5, y - 73, 4, NERO, 1.4), t.o(X + 5, y - 73, 4, NERO, 1.4)
+        t.r(x - 9, y - 56, 19, 2, c(CROMO, 13)), t.r(x - 3, y - 64, 7, 6, NERO), t.r(x - 2, y - 63, 5, 4, c(PAGLIA, 11)), t.l(x - 9, y - 61, x - 3, y - 61, c(TERRA, 11), 2), t.l(x + 4, y - 61, x + 10, y - 61, c(TERRA, 11), 2)
+
+
+def quadricorpo_basso(t, x, y):
+    """Un quadricorpo in 21 pixel, per quando lo spazio sotto il cofano è poco."""
+    t.r(x - 20, y - 21, 40, 21, NERO), t.r(x - 19, y - 20, 38, 20, c(PAGLIA, 7)), t.r(x - 19, y - 20, 38, 2, c(PAGLIA, 12)), t.r(x + 16, y - 20, 3, 20, c(PAGLIA, 10)), t.r(x - 15, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x + 1, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x - 15, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x + 1, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x - 19, y - 3, 38, 3, c(CROMO, 7)), t.r(x - 24, y - 10, 6, 3, c(CROMO, 11))
+
+
+PRESE = 15          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
+
 
 def presa_aria(quale):
-    t = Tavola(210, 120)
-    x, y = 105, 119
+    t = Tavola(323, 120)          # larga abbastanza per i collettori che scavalcano i coperchi: il vuoto attorno lo toglie `stringi`
+    x, y = 161, 119               # dispari: con un centro pari i mezzi pixel si arrotondano dall'altra parte
     def corpo(X, w=44, h=26):
         t.r(X - w / 2, y - h, w, h, c(PAGLIA, 7)), t.r(X - w / 2, y - h, w, 2, c(PAGLIA, 12)), t.r(X - w / 2 + 5, y - h + 6, w / 2 - 8, h - 9, c(PAGLIA, 9)), t.r(X + 3, y - h + 6, w / 2 - 8, h - 9, c(PAGLIA, 9)), t.r(X + w / 2 - 3, y - h, 3, h, c(PAGLIA, 10)), t.r(X - w / 2 - 6, y - 12, 7, 3, c(CROMO, 11)), t.r(X - 7, y - h - 4, 14, 4, c(CROMO, 7))
-    if quale == 0:          # un carburatore e il filtro a padella
+    if quale > 3:
+        presa_di_marca(t, x, y, quale, corpo)
+    elif quale == 0:          # un carburatore e il filtro a padella
         corpo(x), t.tubo(x - 58, y - 46, 116, 17, CROMO, (14, 12, 10, 8, 7, 5, 4), True), t.r(x - 62, y - 48, 124, 3, c(CROMO, 13)), t.r(x - 62, y - 30, 124, 2, c(CROMO, 5)), t.r(x - 5, y - 53, 10, 5, c(CROMO, 12))
         for i in range(24):
             t.r(x - 54 + i * 4.6, y - 43, 2, 11, c(TERRA, 6))
@@ -634,15 +1722,15 @@ def main():
     dove = Path(sys.argv[2]) if prova else USCITA
     dove.mkdir(parents=True, exist_ok=True)
     pezzi = []
-    for f in ICONE:
+    for f in ICONE + MARCHE:
         t = Tavola(48, 48)
         i = Tavola(46, 46)
         f(i)
-        t.posa(i.arr(), 2, 2)
+        t.posa(senza_orfani(i.arr()) if f in MARCHE else i.arr(), 2, 2)
         pezzi.append((f"icona_{f.__name__}", *stringi(contorno(t.arr()), 24, 24)))
     for n, f in (("ponte_testa", ponte_testa), ("pistone", pistone), ("logo", logo)):
         pezzi.append((n, *f()))
-    for k in range(4):
+    for k in range(PRESE):
         pezzi.append((f"presa_{k}", *stringi(*presa_aria(k))))
     for k in range(3):
         pezzi += [(f"scarico_{k}_{'d' if s > 0 else 's'}", *stringi(*scarichi(k, s))) for s in (-1, 1)]
@@ -663,14 +1751,20 @@ def main():
                     t.posa(q, X - ax, Y - ay + 40)
                 t.posa(base, 0, 40), t.posa(giro[4 + 9 * k][0], -giro[4 + 9 * k][1], -giro[4 + 9 * k][2] + 40)
                 xf, yf = flangia_aria(m)
-                q, ax, ay = cose["presa_3" if nome == "chevrolet_327" else f"presa_{k}"]
+                q, ax, ay = cose[{"chevrolet_327": "presa_3", "mopar_426": "presa_12"}.get(nome, f"presa_{k}")]
                 t.posa(q, round(xf - ax), round(yf - ay) + 40)
                 Image.fromarray(PAL[t.arr()]).save(dove / f"vista_{nome}.png")
     if prova:
-        t = Tavola(16 * 52, 56, c(SISTEMA, 14))
-        for i, (n, a, ax, ay) in enumerate(pezzi[:16]):
-            t.posa(a, 26 + i * 52 - ax, 28 - ay)
-        Image.fromarray(PAL[t.arr()]).resize((16 * 104, 112), 0).save(dove / "icone.png")
+        icone, prese = [q for q in pezzi if q[0].startswith("icona_")], [q for q in pezzi if q[0].startswith("presa_")]
+        t = Tavola(10 * 52, -(-len(icone) // 10) * 52, c(SISTEMA, 14))
+        for i, (n, a, ax, ay) in enumerate(icone):
+            t.posa(a, i % 10 * 52 + 26 - ax, i // 10 * 52 + 26 - ay)
+        Image.fromarray(PAL[t.arr()]).resize((t.w * 3, t.h * 3), 0).save(dove / "icone.png")
+        t = Tavola(3 * 330, -(-len(prese) // 3) * 124, c(SISTEMA, 14))
+        for i, (n, a, ax, ay) in enumerate(prese):
+            x, y = i % 3 * 330 + 165, i // 3 * 124 + 116
+            t.r(x - 36, y, 72, 5, c(CROMO, 5)), t.r(x - 36, y, 72, 1, c(CROMO, 9)), t.posa(a, x - ax, y - ay), t.testo(n[6:], i % 3 * 330 + 4, i // 3 * 124 + 4, c(CROMO, 10), 0)
+        Image.fromarray(PAL[t.arr()]).resize((t.w * 2, t.h * 2), 0).save(dove / "prese.png")
 
 
 if __name__ == "__main__":

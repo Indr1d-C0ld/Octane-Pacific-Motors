@@ -133,7 +133,7 @@ Immagine Immagine::png(const std::string& percorso) try {
     Immagine im;
     im.w = static_cast<int>(numero(16)), im.h = static_cast<int>(numero(20));
     if (b[24] != 8 || b[25] != 3 || b[28] != 0) throw std::runtime_error("serve un PNG a 8 bit con tavolozza, senza interlacciamento");
-    if (im.w <= 0 || im.h <= 0 || im.w > 16384 || im.h > 32768) throw std::runtime_error("misure impossibili");
+    if (im.w <= 0 || im.h <= 0 || im.w > 16384 || im.h > 65536) throw std::runtime_error("misure impossibili");
     std::vector<std::uint8_t> z;
     for (std::size_t i = 8; i + 12 <= b.size();) {
         const std::size_t n = numero(i);

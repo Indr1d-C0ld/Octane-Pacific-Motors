@@ -3,7 +3,7 @@
 
   python3 tools/stile/fogli.py [id ...]                 rifà data/sprite/auto/<id>/<quota>_<gradino>.png e .fgl (tutte le auto se non se ne dice una)
   python3 tools/stile/fogli.py --cofano id ...          solo il cofano visto dal posto di guida
-  python3 tools/stile/fogli.py --prova id file.png      una tavola sola, per guardare la mano
+  python3 tools/stile/fogli.py --prova id file.png [angoli gradini alta|bassa "tetto=r,g,b;livrea=r,g,b" ruota]      una tavola sola, per guardare la mano
 
 Serve engine/build/app/officina (engine/costruisci.sh). Ogni pixel dello sprite nasce da 4×4 campioni: vince il pezzo che ne copre di più, il tono si
 riduce a campiture di due toni con la scacchiera solo sul confine, i pixel orfani spariscono e la sagoma prende il contorno scuro.
@@ -24,20 +24,23 @@ OFFICINA = Path(__import__("os").environ.get("OFFICINA", RADICE / "engine/build/
 RAMPE = "SISTEMA ASFALTO NEUTRO TERRA PAGLIA VERDE CIPRESSO MARE CIELO NUVOLE CROMO VETRO VERNICE_A VERNICE_B VERNICE_C LUCI".split()
 R = {n: i for i, n in enumerate(RAMPE)}
 OMBRA = 1          # indice riservato: non è un colore, scurisce quello che ha sotto
-VERNICI = (R["VERNICE_A"], R["VERNICE_C"])
+# le rampe che segnano una zona ritingibile (grafica/modello_auto.hpp, namespace zona): il gioco le rimanda al materiale di fabbrica o alla tinta scelta
+ZONE = {"tetto": R["VERDE"], "livrea": R["CIPRESSO"], "fianchi": R["NUVOLE"], "vetri": R["VERNICE_B"], "cerchi": R["MARE"], "borchie": R["CIELO"], "fascia": R["PAGLIA"], "sedili": R["ASFALTO"]}
+VERNICI = (R["VERNICE_A"], R["VERNICE_C"], ZONE["tetto"], ZONE["livrea"], ZONE["fianchi"])
 
 
 def leggi(percorso):
     d = Path(percorso).read_bytes()
     assert d[:4] == b"OGRZ", percorso
     g = struct.unpack_from("<i", d, 4)[0]
-    p = 8
+    n_strati = struct.unpack_from("<i", d, 8)[0]
+    p = 12
     while p < len(d):
         alta, grad, ang, w, h, ax, ay = struct.unpack_from("<iifiiii", d, p)
         p += 28
         n = w * h * g * g
-        s = np.frombuffer(d, np.uint8, 9 * n, p).reshape(9, h * g, w * g)
-        p += 9 * n
+        s = np.frombuffer(d, np.uint8, n_strati * n, p).reshape(n_strati, h * g, w * g)
+        p += n_strati * n
         yield dict(alta=alta, gradino=grad, angolo=ang, w=w, h=h, ax=ax, ay=ay, grana=g, strati=s)
 
 
@@ -156,7 +159,7 @@ def targa(ind, testo):
 
 
 # il tono del contorno per ogni rampa
-SCURI = np.array([r * 16 + {R["VERNICE_A"]: 1, R["VERNICE_C"]: 0, R["CROMO"]: 1, R["VETRO"]: 0, R["LUCI"]: 0}.get(r, 0) for r in range(16)], np.uint8)
+SCURI = np.array([r * 16 + {R["VERNICE_A"]: 1, R["VERNICE_C"]: 0, R["CROMO"]: 1, R["VETRO"]: 0, R["LUCI"]: 0, **{ZONE[k]: 1 for k in ("tetto", "livrea", "fianchi", "cerchi", "borchie")}}.get(r, 0) for r in range(16)], np.uint8)
 SCURI[0] = 16
 
 
@@ -184,7 +187,7 @@ def sprite(f, testo):
     yy, xx = np.mgrid[0 : f["h"], 0 : f["w"]]
     ombra = (om > 3.0) | ((om > 0.8) & (((xx + yy) & 1) == 0))
     sotto = []
-    for k in (3, 6):     # ferme e in corsa
+    for k in range(3, len(s), 3):     # ferme e in corsa, per ogni disegno di cerchio
         a2, r2, t2 = riduci(np.where(s[k] == 2, 2, 0), s[k + 1], s[k + 2], g)
         i2 = r2 * 16 + campiture(t2, r2, 2.0 if grande else 1.0)
         i2[i2 == 0] = 16
@@ -194,11 +197,21 @@ def sprite(f, testo):
     return scocca, *sotto
 
 
-def tavolozza(scheda=None):
+def tavolozza(scheda=None, veste=""):
     p = np.frombuffer((RADICE / "data/palette/tramonto.pal").read_bytes(), np.uint8).reshape(256, 3).copy()
     if scheda:      # l'anteprima con i colori veri dell'auto
-        for banco, c in ((12, scheda["colori"][scheda["colore"]]), (14, scheda.get("seconda_tinta", [26, 26, 30]))):
-            p[banco * 16 : banco * 16 + 16] = palette.vernice(tuple(c))
+        carrozzeria = palette.vernice(tuple(scheda["colori"][scheda["colore"]]))
+        p[12 * 16 : 13 * 16], p[14 * 16 : 15 * 16] = carrozzeria, palette.vernice(tuple(scheda.get("seconda_tinta", [26, 26, 30])))
+        ruota = scheda.get("ruota", {})
+        di_fabbrica = {"tetto": carrozzeria, "livrea": carrozzeria, "fianchi": carrozzeria, "vetri": p[11 * 16 : 12 * 16], "borchie": p[10 * 16 : 11 * 16], "sedili": p[11 * 16 : 12 * 16],
+                       "cerchi": carrozzeria if ruota.get("verniciata") else p[10 * 16 : 11 * 16]}
+        fascia = {"bianca": p[2 * 16 + 14], "nera": p[11 * 16 + 2], "rossa": palette.vernice((190, 30, 30))[8]}[ruota.get("fascia", "bianca")]
+        nuove = {ZONE[k]: v.copy() for k, v in di_fabbrica.items()} | {ZONE["fascia"]: np.tile(fascia, (16, 1))}
+        for voce in filter(None, veste.split(";")):      # «tetto=240,230,200;livrea=20,20,24»
+            k, c = voce.split("=")
+            nuove[ZONE[k]] = palette.vernice(tuple(map(int, c.split(","))))
+        for r, v in nuove.items():
+            p[r * 16 : r * 16 + 16] = v
     return p
 
 
@@ -213,25 +226,27 @@ def chiama(*argomenti):
     return r.stdout.strip()
 
 
-def prova(id_, uscita, angoli="0,20,-35,90", gradini="1,3,5", quote="alta"):
+def prova(id_, uscita, angoli="0,20,-35,90", gradini="1,3,5", quote="alta", veste="", ruota=0):
     from PIL import Image
     sch = scheda(id_)
-    pal = tavolozza(sch)
+    pal = tavolozza(sch, veste)
+    pal[1], pal[2] = (0x2c, 0x2a, 0x28), (0x6a, 0x64, 0x60)      # l'ombra e il fondo della tavola
     with tempfile.TemporaryDirectory() as d:
         chiama(id_, f"{d}/x", "--angoli", angoli, "--gradini", gradini, "--quote", quote)
         v = [(f, *sprite(f, sch.get("targa", "OCT 965"))) for f in leggi(f"{d}/x")]
     righe = {}
-    for f, a, b, _ in v:
+    for f, a, *sotto in v:
+        b = sotto[2 * int(ruota)]
         righe.setdefault(f["gradino"], []).append(np.where(a > 0, a, b))
     alto = sum(max(i.shape[0] for i in r) for r in righe.values())
     largo = max(sum(i.shape[1] for i in r) for r in righe.values())
-    t = np.full((alto, largo), 16 + 6, np.uint8)
+    t = np.full((alto, largo), 2, np.uint8)
     y = 0
     for r in righe.values():
         x = 0
         for i in r:
             z = t[y : y + i.shape[0], x : x + i.shape[1]]
-            z[:] = np.where(i == OMBRA, 17, np.where(i > 0, i, z))
+            z[:] = np.where(i > 0, i, z)
             x += i.shape[1]
         y += max(i.shape[0] for i in r)
     Image.fromarray(pal[t]).save(uscita)
@@ -281,10 +296,37 @@ def lotto(lavoro):
     id_, testo, quota, gradini, angoli = lavoro
     with tempfile.TemporaryDirectory() as d:
         chiama(id_, f"{d}/x", "--gradini", gradini, "--quote", quota, *(["--angoli", angoli] if angoli else []))
-        return [(f["alta"], f["gradino"], f["angolo"], f["ax"], f["ay"], [ritaglia(a) for a in sprite(f, testo)]) for f in leggi(f"{d}/x")]
+        return [(f["alta"], f["gradino"], f["angolo"], f["ax"], f["ay"], strati(sprite(f, testo))) for f in leggi(f"{d}/x")]
 
 
-STRATI = ("scocca", "ruote", "ruote_mosse")
+STRATI = ("ruote", "ruote_mosse", "ruote1", "ruote1_mosse", "ruote2", "ruote2_mosse", "ruote3", "ruote3_mosse")
+
+
+def dividi(a):
+    """Uno strato in uno o due ritagli, dove il vuoto in mezzo conviene non salvarlo: le ruote davanti e quelle dietro."""
+    a, x, y = ritaglia(a)
+    if not a.any():
+        return []
+    pieno, meglio, dove = a != 0, a.size * 0.9, 0
+    for k in range(4, a.shape[1] - 3, 4):
+        area = sum(ritaglia(q)[0].size for q in (pieno[:, :k], pieno[:, k:]))
+        if area < meglio:
+            meglio, dove = area, k
+    if not dove:
+        return [(a, x, y)]
+    return [(q, x + d + x1, y + y1) for d, (q, x1, y1) in ((0, ritaglia(a[:, :dove])), (dove, ritaglia(a[:, dove:])))]
+
+
+def strati(viste):
+    """Scocca, poi quello che tutte le ruote hanno in comune, ombra e gomme, poi di ogni disegno solo i pixel suoi. Sovrapposti ridanno esattamente i disegni interi."""
+    scocca, *ruote = viste
+    prima = ruote[0]
+    uguali = np.logical_and.reduce([r == prima for r in ruote])
+    v = [("scocca", *ritaglia(scocca)), ("ombra", *ritaglia(np.where(uguali & (prima == 1), prima, 0)))]
+    v += [("gomme", *q) for q in dividi(np.where(uguali & (prima > 1), prima, 0))]
+    for nome, r in zip(STRATI, ruote):
+        v += [(nome, *q) for q in dividi(np.where(uguali, 0, r))]
+    return v
 
 
 def cofano(id_):
@@ -292,7 +334,7 @@ def cofano(id_):
     sch = scheda(id_)
     with tempfile.TemporaryDirectory() as d:
         chiama(id_, f"{d}/x", "--cofano", 1)
-        a, b, _ = sprite(next(leggi(f"{d}/x")), sch.get("targa", ""))
+        a, b, *_ = sprite(next(leggi(f"{d}/x")), sch.get("targa", ""))
     (USCITA / id_).mkdir(parents=True, exist_ok=True)
     salva(np.where(a > 0, a, b), tavolozza(sch), USCITA / id_ / "cofano.png")
 
@@ -316,13 +358,12 @@ def fogli_auto(id_, processi=8):
     peso = 0
     for quota, gradino in sorted({(v[0], v[1]) for v in viste}):
         mie = [v for v in viste if v[:2] == (quota, gradino)]
-        foglio, posti = impagina([a for v in mie for a, _, _ in v[5]])
+        foglio, posti = impagina([a for v in mie for _, a, _, _ in v[5]])
         nome = USCITA / id_ / f"{'alta' if quota else 'bassa'}_{gradino}"
         salva(foglio, pal, f"{nome}.png")
         righe = ["# angolo strato  x y larghezza altezza  ancora_x ancora_y (dal bordo del ritaglio)"]
-        for k, (v, s) in enumerate((v, s) for v in mie for s in range(3)):
-            a, x, y = v[5][s]
-            righe.append(f"{v[2]:g} {STRATI[s]} {posti[k][0]} {posti[k][1]} {a.shape[1]} {a.shape[0]} {v[3] - x} {v[4] - y}")
+        for k, (v, (strato, a, x, y)) in enumerate((v, s) for v in mie for s in v[5]):
+            righe.append(f"{v[2]:g} {strato} {posti[k][0]} {posti[k][1]} {a.shape[1]} {a.shape[0]} {v[3] - x} {v[4] - y}")
         Path(f"{nome}.fgl").write_text("\n".join(righe) + "\n")
         peso += Path(f"{nome}.png").stat().st_size
     print(f"{id_}: {len(viste)} viste, {peso / 1e6:.2f} MB")

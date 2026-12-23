@@ -30,11 +30,16 @@ struct Posa_sprite {
 
 // Indice 0 = trasparente, indice 1 = ombra: scurisce quello che c'è sotto. Il resto passa da `tinte`
 void incolla(Tela& t, const Immagine& foglio, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra);
+void incolla(Tela& t, const Immagine& foglio, const std::vector<Vignetta>& strati, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra);   // uno sull'altro
 
 class FoglioAuto {
 public:
     static FoglioAuto carica(const std::string& cartella);   // alta_1 … bassa_10, ognuno .png e .fgl
-    struct Vista { Vignetta scocca, ruote, ruote_mosse; };
+    struct Vista {
+        Vignetta scocca;
+        std::vector<std::array<std::vector<Vignetta>, 2>> cerchi;   // per ogni disegno di cerchio, ferme e in corsa: ombra, gomme, e sopra quello che è solo suo
+        const std::vector<Vignetta>& ruote(int disegno = 0, bool in_corsa = false) const { return cerchi[static_cast<std::size_t>(disegno) < cerchi.size() ? static_cast<std::size_t>(disegno) : 0][in_corsa]; }
+    };
     struct Scelta { const Immagine* foglio; const Vista* vista; float misura; };
     // La vista disegnata più vicina a quella chiesta: gradi fra il muso e lo sguardo (+ a sinistra), pixel per metro
     Scelta scegli(bool alta, float gradi, float misura) const;

@@ -8,6 +8,9 @@ PNG a 256 colori con accanto un elenco di testo dello stesso nome, `.fgl`. Si ap
 | 1 | ombra: scurisce quello che ha sotto |
 | 192–207 | vernice dell'auto: in gioco diventa il colore scelto |
 | 224–239 | seconda tinta: vinile, alettone, parafanghi |
+| 80–95, 96–111, 144–159 | tetto, livrea, fianchi: di fabbrica come la vernice |
+| 112–127, 128–143, 64–79 | cerchi, borchie, fascia delle gomme |
+| 208–223, 16–31 | vetri, sedili |
 | 241–243 | luci posteriori spente: in frenata diventano 244 e 245 |
 
 ## Auto · `auto/<id>/`
@@ -15,7 +18,8 @@ PNG a 256 colori con accanto un elenco di testo dello stesso nome, `.fgl`. Si ap
 - `alta_1` … `alta_6`: viste da 2,35 m, per la vista da dietro. `bassa_0` … `bassa_10`: viste da 1,15 m, per abitacolo, specchietto e vista di fianco.
 - Il numero è il gradino di misura: 133 pixel per metro divisi per √2 a ogni passo.
 - `cofano.png`: quello che si vede dal posto di guida, grande come lo schermo.
-- Ogni riga di `.fgl`: `angolo strato x y larghezza altezza ancora_x ancora_y`. Angolo 0 = da dietro, positivo = muso a sinistra. Strati: `scocca`, `ruote`, `ruote_mosse`.
+- Ogni riga di `.fgl`: `angolo strato x y larghezza altezza ancora_x ancora_y`. Angolo 0 = da dietro, positivo = muso a sinistra. Le righe con lo stesso strato sono ritagli della stessa cosa: di solito le ruote davanti e quelle dietro.
+- Strati: `scocca`; `ombra` e `gomme`, uguali per ogni cerchio; poi di ogni cerchio **solo i pixel suoi**, fermo (`ruote`, `ruote1`, `ruote2`, `ruote3`) e in corsa (`ruote_mosse`, `ruote1_mosse`…). Il disegno intero è ombra + gomme + cerchio. Salvarli interi raddoppiava la memoria.
 - L'ancora è il punto a terra sotto il centro dell'auto, contato dal bordo del ritaglio.
 
 Le misure sono definite in `engine/grafica/include/grafica/scala_sprite.hpp`.
@@ -40,9 +44,13 @@ Le misure sono definite in `engine/grafica/include/grafica/scala_sprite.hpp`.
 
 - `piazzale.png` e `interno.png`: le due scene, 960 × 364.
 - `piazzale_acqua.png`: quanto riflette ogni punto del piazzale. 0 asciutto, 128 cemento bagnato, 255 pozza.
-- `cose.png` e `.fgl`: icone, ponte, logo, prese d'aria e scarichi. Stessa riga del paesaggio, con misura 1: si incollano a grandezza naturale.
+- `cose.png` e `.fgl`: icone, ponte, logo, prese d'aria e scarichi. Le icone si chiamano `icona_<nome>`, le prese `presa_<numero>`. Stessa riga del paesaggio, con misura 1: si incollano a grandezza naturale.
 - `motore_<nome>.png` e `.fgl`: `fermo`, le parti che non si muovono; `moto_0` … `moto_47`, due giri di albero; `punto_…`, dove si attaccano presa d'aria e scarichi.
 - Nessuna scena usa le tre rampe di vernice: cambiano con l'auto.
+
+## Traguardi
+
+- `traguardi.png` e `.fgl`: un'icona per obiettivo. Le serie sono `<serie>_0` … `<serie>_3`, dal bronzo al platino, e cambia la cornice; le imprese hanno il loro `id`. Gli stessi nomi di `data/obiettivi.toml`.
 
 ## Rifarli
 
@@ -68,6 +76,10 @@ python3 tools/stile/officina.py
 
 ```bash
 python3 tools/stile/officina_pezzi.py
+```
+
+```bash
+python3 tools/stile/traguardi.py
 ```
 
 Il primo richiede il simulatore compilato. Rifare un foglio **cancella i ritocchi a mano**.

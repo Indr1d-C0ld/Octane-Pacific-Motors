@@ -13,9 +13,19 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `gruppo`, `gruppo_materia` | il pannello degli strumenti: `nero`, `alluminio`, `legno`, `vernice` |
 | `cassetto`, `scritta`, `radio` | facoltativi. Una radio più alta che larga è l'autoradio in piedi della Corvette |
 | `leva = [x, y]` | il pomello in folle |
-| `dadi` | `true` per i dadi appesi allo specchietto |
+| `dadi` | `true` per i dadi rossi appesi allo specchietto |
+| `statuina_x` | dove sta la statuina sulla plancia, se se ne compra una; predefinita 640 |
 
 `[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`, `schiaccia` (da 0 a 0,4: quanto è più basso che largo, come sull'Imperial).
+
+**Arredo.** Lo stile dell'officina può cambiare queste voci senza toccare il file: `corona`, `razze` (2–5), `razze_materia`, `fori` (0–3), `schiaccia` (0 o 1), `clacson`, `plancia`, `gruppo`, `pomello`, `dadi`, `statuina`.
+
+- Materie di corona e razze: `cromo`, `nero`, `legno`, `teak`, `vernice`, `bianco`, `avorio`, `rosso`, `azzurro`, `verde`, `pelle`.
+- Plancia: `nero`, `vernice`, `legno`, `alluminio`, `pelle`, `bianco`, `trapuntato`, `trapuntato_bianco`, `trapuntato_rosso`.
+- Dallo specchietto: `niente`, dadi `rossi`, `bianchi`, `neri`, `azzurri`, `verdi`, oppure `alberello`. Sulla plancia: `cane`, `tiki`, `palma`, `bussola`.
+- Pomello: `bianco`, `otto`, `teschio`, `traversa`, `pistola`, `cromo`, `legno`, `teak`, `rosso`, `avorio`.
+
+Una voce o un valore sconosciuti fermano il caricamento del catalogo.
 
 `[[vetro]]`: `punti`, ciascuno `[x, y]` o `[x, y, raggio]` per smussare l'angolo, `cornice` (`cromo`, `nero`, `vernice`), `spessore`. Dai vetri si vede il mondo. Almeno uno.
 

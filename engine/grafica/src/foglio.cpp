@@ -19,19 +19,27 @@ Tinte tinte_uguali() {
 void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra) {
     const Rettangolo& r = t.ritaglio();
     const float s = p.scala, inv = 1.0f / s;
+    // Da pixel dello schermo a pixel del disegno si passa contando dall'ancora: così gli strati di una stessa vista, ritagliati ognuno per conto suo, restano a registro a ogni scala
+    const auto sorgente = [inv](int q, float dove) { return static_cast<int>(std::floor((static_cast<float>(q) + 0.5f - dove) * inv)); };
+    const auto colonna = [&](int x) { const int q = sorgente(x, p.x); return p.specchiata ? v.ax - 1 - q : v.ax + q; };
+    const auto riga = [&](int y) { return v.ay + sorgente(y, p.y); };
     const int ax = p.specchiata ? v.w - v.ax : v.ax;
-    const int x0 = static_cast<int>(std::lround(p.x - static_cast<float>(ax) * s)), y0 = static_cast<int>(std::lround(p.y - static_cast<float>(v.ay) * s));
-    const int w = std::max(1, static_cast<int>(std::lround(static_cast<float>(v.w) * s))), h = std::max(1, static_cast<int>(std::lround(static_cast<float>(v.h) * s)));
-    const int xa = std::max(r.x, x0), xb = std::min(r.x + r.w, x0 + w), fondo = std::min(r.y + r.h, p.fondo);
-    if (xa >= xb || y0 - 32 >= fondo || y0 + h + 32 <= r.y) return;
+    int xa = std::max(r.x, static_cast<int>(std::floor(p.x - static_cast<float>(ax) * s)) - 1), xb = std::min(r.x + r.w, static_cast<int>(std::ceil(p.x + static_cast<float>(v.w - ax) * s)) + 1);
+    int y0 = static_cast<int>(std::floor(p.y - static_cast<float>(v.ay) * s)) - 1, y1 = static_cast<int>(std::ceil(p.y + static_cast<float>(v.h - v.ay) * s)) + 1;
+    const auto fuori = [](int q, int quanti) { return q < 0 || q >= quanti; };
+    while (xa < xb && fuori(colonna(xa), v.w)) ++xa;
+    while (xa < xb && fuori(colonna(xb - 1), v.w)) --xb;
+    while (y0 < y1 && fuori(riga(y0), v.h)) ++y0;
+    while (y0 < y1 && fuori(riga(y1 - 1), v.h)) --y1;
+    const int fondo = std::min(r.y + r.h, p.fondo);
+    if (xa >= xb || y0 >= y1 || y0 - 32 >= fondo || y1 + 32 <= r.y) return;
     // colonne: si calcolano una volta. Con la scala 1 ogni pixel del disegno è un pixel dello schermo
     static thread_local std::vector<int> col, giu;
     col.resize(static_cast<std::size_t>(xb - xa)), giu.resize(col.size());
     bool dritta = true;
     for (int x = xa; x < xb; ++x) {
-        const int q = std::clamp(static_cast<int>((static_cast<float>(x - x0) + 0.5f) * inv), 0, v.w - 1);
         const auto k = static_cast<std::size_t>(x - xa);
-        col[k] = v.x + (p.specchiata ? v.w - 1 - q : q), giu[k] = static_cast<int>(std::lround(p.pende * (static_cast<float>(x) - p.x)));
+        col[k] = v.x + std::clamp(colonna(x), 0, v.w - 1), giu[k] = static_cast<int>(std::lround(p.pende * (static_cast<float>(x) - p.x)));
         dritta = dritta && giu[k] == 0;
     }
     const auto pixel = [&](std::uint8_t& d, std::uint8_t c) {
@@ -39,8 +47,8 @@ void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p
         else if (c == 1) d = ombra[d];
     };
     if (dritta) {
-        for (int y = std::max(r.y, y0), yb = std::min(fondo, y0 + h); y < yb; ++y) {
-            const std::uint8_t* q = f.riga(v.y + std::clamp(static_cast<int>((static_cast<float>(y - y0) + 0.5f) * inv), 0, v.h - 1));
+        for (int y = std::max(r.y, y0), yb = std::min(fondo, y1); y < yb; ++y) {
+            const std::uint8_t* q = f.riga(v.y + std::clamp(riga(y), 0, v.h - 1));
             std::uint8_t* d = t.riga(y);
             for (int x = xa; x < xb; ++x) pixel(d[x], q[col[static_cast<std::size_t>(x - xa)]]);
         }
@@ -48,9 +56,13 @@ void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p
     }
     for (int x = xa; x < xb; ++x) {   // la cassa che rolla: le colonne scivolano su e giù di pixel interi
         const auto k = static_cast<std::size_t>(x - xa);
-        for (int y = std::max(r.y, y0 + giu[k]), yb = std::min(fondo, y0 + giu[k] + h); y < yb; ++y)
-            pixel(t.riga(y)[x], f.at(col[k], v.y + std::clamp(static_cast<int>((static_cast<float>(y - y0 - giu[k]) + 0.5f) * inv), 0, v.h - 1)));
+        for (int y = std::max(r.y, y0 + giu[k]), yb = std::min(fondo, y1 + giu[k]); y < yb; ++y)
+            pixel(t.riga(y)[x], f.at(col[k], v.y + std::clamp(riga(y - giu[k]), 0, v.h - 1)));
     }
+}
+
+void incolla(Tela& t, const Immagine& f, const std::vector<Vignetta>& strati, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra) {
+    for (const Vignetta& v : strati) incolla(t, f, v, p, tinte, ombra);
 }
 
 namespace {
@@ -87,16 +99,34 @@ FoglioAuto FoglioAuto::carica(const std::string& cartella) {
             const std::string nome = cartella + (alta ? "/alta_" : "/bassa_") + std::to_string(g);
             Pagina& p = u.pagine_[alta][static_cast<std::size_t>(g)];
             p.foglio = Immagine::png(nome + ".png"), p.viste.resize(angoli.size());
-            std::size_t messe = 0;
+            struct Strati { std::vector<Vignetta> comuni; std::map<std::string, std::vector<Vignetta>> propri; };   // ombra e gomme valgono per ogni cerchio
+            std::vector<Strati> strati(angoli.size());
+            std::size_t disegni = 0, scocche = 0;
             for (const auto& r : elenco(nome + ".fgl")) {
                 if (r.size() < 8) throw std::runtime_error(nome + ".fgl: riga incompleta");
                 const float a = std::stof(r[0]);
                 const auto k = std::find_if(angoli.begin(), angoli.end(), [&](float x) { return std::abs(x - a) < 0.01f; });
                 if (k == angoli.end()) throw std::runtime_error(nome + ".fgl: angolo fuori scala (" + r[0] + ")");
-                Vista& v = p.viste[static_cast<std::size_t>(k - angoli.begin())];
-                (r[1] == "scocca" ? v.scocca : r[1] == "ruote" ? v.ruote : v.ruote_mosse) = vignetta(r, 2, p.foglio, nome + ".fgl"), ++messe;
+                const auto i = static_cast<std::size_t>(k - angoli.begin());
+                const Vignetta q = vignetta(r, 2, p.foglio, nome + ".fgl");
+                if (r[1] == "scocca") { p.viste[i].scocca = q, ++scocche; continue; }
+                if (r[1] == "ombra" || r[1] == "gomme") { strati[i].comuni.push_back(q); continue; }
+                strati[i].propri[r[1]].push_back(q);   // ruote, ruote_mosse, ruote1, ruote1_mosse, ruote2 …
+                disegni = std::max(disegni, static_cast<std::size_t>(r[1].size() > 5 && r[1][5] >= '1' && r[1][5] <= '9' ? r[1][5] - '0' : 0) + 1);
             }
-            if (messe != 3 * p.viste.size()) throw std::runtime_error(nome + ".fgl: mancano delle viste, rifare il foglio con tools/stile/fogli.py");
+            if (scocche != angoli.size()) throw std::runtime_error(nome + ".fgl: mancano delle viste, rifare il foglio con tools/stile/fogli.py");
+            for (std::size_t i = 0; i < angoli.size(); ++i) {
+                Vista& v = p.viste[i];
+                v.cerchi.resize(disegni);
+                for (std::size_t d = 0; d < disegni; ++d)
+                    for (std::size_t mosse = 0; mosse < 2; ++mosse) {   // chi non ha strati suoi è uguale alle gomme e basta: da certi angoli il cerchio non si vede
+                        auto& w = v.cerchi[d][mosse];
+                        w = strati[i].comuni;
+                        const auto q = strati[i].propri.find("ruote" + (d ? std::to_string(d) : "") + (mosse ? "_mosse" : ""));
+                        if (q != strati[i].propri.end()) w.insert(w.end(), q->second.begin(), q->second.end());
+                        if (w.empty()) throw std::runtime_error(nome + ".fgl: mancano delle ruote, rifare il foglio con tools/stile/fogli.py");
+                    }
+            }
             u.viste_ += p.viste.size();
         }
     return u;

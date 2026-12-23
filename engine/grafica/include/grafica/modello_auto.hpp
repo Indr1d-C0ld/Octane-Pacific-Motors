@@ -14,7 +14,11 @@ namespace octane {
 
 struct Punto2 { float x = 0, y = 0; };
 
-enum class Materia : std::uint8_t { vernice, vernice2, cromo, vetro, nero, griglia, faro, rosso, ambra, retromarcia, targa, piega, fuga, tela, pelle, legno, stoffa, incarnato };
+// Livrea e fianchi sono carrozzeria come la vernice, ma si possono ritingere da sole: strisce, fiamme, fasce
+enum class Materia : std::uint8_t { vernice, vernice2, cromo, vetro, nero, griglia, faro, rosso, ambra, retromarcia, targa, piega, fuga, tela, pelle, legno, stoffa, incarnato, livrea, fianchi };
+
+// Le rampe che nei fogli delle auto segnano una zona ritingibile: in gioco `tinte_auto` le rimanda al materiale di fabbrica o alla tinta scelta
+namespace zona { constexpr Rampa TETTO = VERDE, LIVREA = CIPRESSO, FIANCHI = NUVOLE, VETRI = VERNICE_B, CERCHI = MARE, BORCHIE = CIELO, FASCIA = PAGLIA, SEDILI = ASFALTO; }
 
 struct Segno {
     enum Vista : std::uint8_t { lato, sopra, fronte, retro } vista = lato;
@@ -37,6 +41,8 @@ struct Stile_ruota {
     int fessure = 0;                        // della coppa
     float fessura0 = 0.0f, fessura1 = 0.0f, fessura_larga = 0.4f;
     float coppa = 0.0f;                     // raggio della borchia centrale
+    int dadi = 0;                           // colonnette in vista, sul raggio dadi_r
+    float dadi_r = 0.0f;
     bool verniciata = false;                // cerchio color carrozzeria fuori dalla borchia
 };
 
@@ -60,6 +66,8 @@ public:
     std::array<float, 2> carreggiata{1.42f, 1.42f};
     std::array<Punto2, 2> arco{};           // x = raggio, y = altezza del centro sopra il mozzo
     Stile_ruota ruota;
+    std::vector<Stile_ruota> altre_ruote;   // altri cerchi che quest'auto può montare, disegnati negli stessi fogli
+    std::string fascia = "bianca";          // il fianco della gomma di fabbrica: bianca, nera o rossa
     std::vector<std::pair<std::string, Rgb>> colori;
     std::string colore;                     // quello di listino con cui si presenta
     std::string targa = "OCT 965";
@@ -81,6 +89,8 @@ public:
     };
     static constexpr int LATO_OMBRA = 160;
     static constexpr float CAMPO_OMBRA = 9.0f;   // m
+
+    ModelloAuto con_ruota(std::size_t disegno) const;   // 0 quella di fabbrica, poi le altre
 
     void prepara(Vista& v, const AspettoAuto& a, const Camera& c, const Luce& l) const;
     void disegna_scocca(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const;
@@ -109,6 +119,7 @@ private:
 
     std::vector<Linea> linee_;
     std::vector<Segno> segni_;
+    Segno tetto_;                           // di fianco: dove la lamiera è tetto, e si può ritingere da sola
     float muso_ = 0.04f, coda_ = 0.03f;     // bombatura in pianta di frontale e coda
     Maglia scocca_, interni_, ruota_;
     float base_parabrezza_ = 0.8f;          // m dietro l'asse anteriore

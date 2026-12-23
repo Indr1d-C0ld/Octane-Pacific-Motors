@@ -27,8 +27,9 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 - **84 angolazioni**: ogni 2,5° da dietro, dove l'occhio nota di più lo scatto, ogni 5° sul resto del giro.
 - **11 misure**, da 133 a 4 pixel per metro. Un'auto lontana è ridisegnata piccola, non rimpicciolita.
 - **2 altezze d'occhio**: dalla strada e da dietro l'auto. In tutto 1.428 vedute per auto.
-- Ogni veduta ha **tre strati**: cassa, ruote ferme, ruote in corsa. La cassa si muove sulle ruote di pixel interi, quindi si vedono rollio, beccheggio e molle.
+- Ogni veduta è **a strati**: cassa, ombra, gomme, e per ogni disegno di cerchio i soli pixel suoi, fermo e in corsa. La cassa si muove sulle ruote di pixel interi, quindi si vedono rollio, beccheggio e molle.
 - **Vernici**: si cambia colore scambiando gli indici della tavolozza, come nel 1991. Allo stesso modo si accendono i freni.
+- **Vesti**: tetto, livrea, fianchi, vetri, cerchi, borchie, fascia delle gomme e sedili hanno ciascuno una rampa sua nel foglio. In officina si ritingono senza un disegno in più.
 
 I fogli stanno in `data/sprite/`: PNG a 256 colori con accanto un elenco di testo (`.fgl`) che dice dove sta ogni disegno. Si aprono e si ritoccano con Aseprite, GIMP o Krita. Due indici sono riservati: 0 è trasparente, 1 è ombra.
 
@@ -58,7 +59,7 @@ python3 tools/stile/paesaggio.py
 
 Sedici rampe da sedici toni: sistema, asfalto, neutro, terra, paglia, verde, cipresso, mare, cielo, nuvole, cromo, vetro, tre vernici, luci. La scena è `tramonto`, con i colori di `gioco/arte.py`: ombre prugna, luci corallo e oro. La genera `tools/stile/palette.py`.
 
-`vernice A` è l'auto del giocatore, `vernice B` quella del rivale. La seconda tinta prende il colore fisso più vicino.
+`vernice A` è l'auto del giocatore, `vernice B` quella del rivale. La seconda tinta e le vesti usano i colori fissi: si sceglie una scala intera di sedici toni, vicina alla tinta voluta e che cambi rampa il meno possibile. Cercare il colore più vicino un tono alla volta dà fasce crema che virano al verde e al grigio.
 
 ## 5. Le viste
 
@@ -85,7 +86,10 @@ Tre stanze, con la composizione di `gioco/`: il piazzale al tramonto, l'officina
 - **Le pozze** hanno una maschera (`piazzale_acqua.png`): il riflesso è l'auto capovolta, scurita e mossa di uno o due pixel.
 - **I motori in sezione** (`tools/stile/officina_pezzi.py`) sono 48 disegni per due giri dell'albero. Alesaggio, corsa e biella sono quelli veri alla stessa scala; basamento, teste e condotti sono a occhio.
 - **La prossima auto** aspetta alla ringhiera, a poco più di un terzo della misura. Dietro Daytona e Imperial non si vedrebbe, quindi non c'è.
-- **Icone** di 48 pixel, una per gruppo di pezzi.
+- **Icone** di 48 pixel, 69 in tutto: una per ogni genere di pezzo, registro, ricambio e stile.
+- **Mentre si sceglie uno stile l'auto si gira** dove quello stile si vede: dietro per le pinne e le strisce, davanti per il cofano. Per interni, volante e pomello ci si siede al posto di guida.
+
+![Le icone dell'officina](img/icone_officina.png)
 
 ![Il motore a valvole laterali della Ford del 1932, preparato](img/garage_banco_1932.png)
 
@@ -112,8 +116,16 @@ Busti di 168 × 164 pixel, sette piloti con cinque espressioni ciascuno: serio, 
 
 In California il certificato di proprietà era rosa: da lì «pink slip». I due fogli usano la rampa `VERNICE_C`, libera nel garage perché le seconde tinte passano ai colori fissi. La foto è lo sprite dell'auto. La firma nasce dal nome del pilota, sempre uguale; quella di chi gioca manca, perché tocca a lui.
 
-## 10. Da correggere
+## 10. Il taccuino e gli obiettivi
+
+![Le pagine del taccuino](img/taccuino.png)
+
+Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita rossa, e una bacheca scura per gli obiettivi. Le icone (`tools/stile/traguardi.py`) dicono due cose con la cornice. La forma è l'argomento: scudo stradale per la strada, pneumatico per la pista, moneta per i soldi, dado per l'officina e così via. Il metallo è il valore: bronzo, argento, oro e platino secondo il valore; la ruota dentata per le imprese. Finché non si raggiungono restano in penombra.
+
+![Le icone degli obiettivi](img/obiettivi.png)
+
+## 11. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
-- I fogli pesano circa 3,5 MB per auto. Con sessanta auto servirà ridurli, per esempio specchiando le vedute simmetriche.
+- I fogli pesano da 4 a 6 MB per auto, e un'auto aperta occupa circa 90 MB di memoria. Con sessanta auto servirà ridurli, per esempio specchiando le vedute simmetriche.
 - Esiste solo il tramonto.

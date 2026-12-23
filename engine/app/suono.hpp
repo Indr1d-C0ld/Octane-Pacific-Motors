@@ -35,6 +35,7 @@ struct QuadroSonoro {
     double vento = 0;                           // m/s
     double folla = 0;                           // 0–1
     double mare = 0;                            // 0–1
+    int rintocchi = 0;                          // quanti finora: quando cresce suona il campanello degli obiettivi
     int urti = 0;                               // quanti finora: quando cresce si sente il colpo
     double colpo = 0;                           // m/s dell'ultimo
 };
@@ -73,7 +74,8 @@ private:
     std::uint32_t seme_ = 0x9E3779B9u;
     float vento1_ = 0, vento2_ = 0, folla1_ = 0, folla2_ = 0, folla3_ = 0, mare1_ = 0, mare2_ = 0, vento_ = 0, livello_folla_ = 0, livello_mare_ = 0, colpo_ = 0, botto_ = 0, ferro_ = 0, livello_ = 0;
     double onda_ = 0, tonfo_ = 0;
-    int urti_ = 0;
+    int urti_ = 0, rintocchi_ = 0;
+    double campana_ = 1e9;                      // s dall'ultimo rintocco
     bool primo_ = true;
 };
 

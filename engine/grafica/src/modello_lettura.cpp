@@ -13,7 +13,7 @@ const std::map<std::string, Materia> NOMI_MATERIA{
     {"vernice", Materia::vernice}, {"vernice2", Materia::vernice2}, {"cromo", Materia::cromo}, {"vetro", Materia::vetro}, {"nero", Materia::nero},
     {"griglia", Materia::griglia}, {"faro", Materia::faro}, {"rosso", Materia::rosso}, {"ambra", Materia::ambra}, {"retromarcia", Materia::retromarcia},
     {"targa", Materia::targa}, {"piega", Materia::piega}, {"fuga", Materia::fuga}, {"tela", Materia::tela}, {"pelle", Materia::pelle},
-    {"legno", Materia::legno}, {"stoffa", Materia::stoffa}, {"incarnato", Materia::incarnato}};
+    {"legno", Materia::legno}, {"stoffa", Materia::stoffa}, {"incarnato", Materia::incarnato}, {"livrea", Materia::livrea}, {"fianchi", Materia::fianchi}};
 
 [[noreturn]] void errore(const std::string& file, const std::string& che) { throw std::runtime_error(file + ": " + che); }
 
@@ -46,13 +46,24 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
     m.muso_ = num(t, "bombatura_muso", 0.04), m.coda_ = num(t, "bombatura_coda", 0.03);
     m.carreggiata = {static_cast<float>(t["carreggiata"][0].value_or(1.42)), static_cast<float>(t["carreggiata"][1].value_or(1.42))};
     for (std::size_t i = 0; i < 2; ++i) m.arco[i] = {static_cast<float>(t["arco"][i][0].value_or(0.37)), static_cast<float>(t["arco"][i][1].value_or(0.0))};
+    const auto cerchio = [&](const toml::table& r, Stile_ruota s) {   // quello che non dice resta com'era in `s`
+        const auto due = [&](const char* k, float& a, float& b) { a = static_cast<float>(r[k][0].value_or(static_cast<double>(a))), b = static_cast<float>(r[k][1].value_or(static_cast<double>(b))); };
+        s.raggio = num(r, "raggio", s.raggio), s.larghezza = num(r, "larghezza", s.larghezza), s.cerchio = num(r, "cerchio", s.cerchio);
+        due("fascia_bianca", s.bianco0, s.bianco1), due("fessure_raggi", s.fessura0, s.fessura1);
+        s.fessure = r["fessure"].value_or(s.fessure), s.fessura_larga = num(r, "fessure_larghezza", s.fessura_larga), s.coppa = num(r, "borchia", s.coppa);
+        s.dadi = r["dadi"].value_or(s.dadi), s.dadi_r = num(r, "dadi_raggio", s.dadi_r), s.verniciata = r["verniciata"].value_or(s.verniciata);
+        return s;
+    };
     if (const auto* r = t["ruota"].as_table()) {
-        auto& s = m.ruota;
-        s.raggio = num(*r, "raggio", 0.33), s.larghezza = num(*r, "larghezza", 0.17), s.cerchio = num(*r, "cerchio", 0.18);
-        s.bianco0 = static_cast<float>((*r)["fascia_bianca"][0].value_or(0.0)), s.bianco1 = static_cast<float>((*r)["fascia_bianca"][1].value_or(0.0));
-        s.fessure = (*r)["fessure"].value_or(0);
-        s.fessura0 = static_cast<float>((*r)["fessure_raggi"][0].value_or(0.0)), s.fessura1 = static_cast<float>((*r)["fessure_raggi"][1].value_or(0.0));
-        s.fessura_larga = num(*r, "fessure_larghezza", 0.4), s.coppa = num(*r, "borchia", 0.05), s.verniciata = (*r)["verniciata"].value_or(false);
+        m.ruota = cerchio(*r, m.ruota), m.fascia = (*r)["fascia"].value_or(m.fascia);
+        if (m.fascia != "bianca" && m.fascia != "nera" && m.fascia != "rossa") errore(percorso, "ruota: la fascia è bianca, nera o rossa");
+    }
+    if (const auto* a = t["altra_ruota"].as_array())
+        for (const auto& e : *a) m.altre_ruote.push_back(cerchio(*e.as_table(), m.ruota));
+    if (t.contains("tetto")) {
+        Segno& s = m.tetto_;
+        s.punti = punti2(std::as_const(t)["tetto"], "tetto"), s.x0 = s.y0 = 1e9f, s.x1 = s.y1 = -1e9f;
+        for (const auto& p : s.punti) s.x0 = std::min(s.x0, p.x), s.x1 = std::max(s.x1, p.x), s.y0 = std::min(s.y0, p.y), s.y1 = std::max(s.y1, p.y);
     }
     if (const auto* c = t["colori"].as_table())
         for (const auto& [k, v] : *c)

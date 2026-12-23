@@ -1,5 +1,6 @@
 #include "grafica/abitacolo.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <numbers>
 
@@ -18,11 +19,18 @@ Tinta profilo(const std::string& materia, float q) {
     static constexpr float Q[] = {-1.0f, -0.80f, -0.62f, -0.22f, 0.0f, 0.22f, 0.45f, 0.80f, 0.93f, 1.0f};
     static constexpr float CR[] = {7.0f, 7.0f, 0.5f, 2.0f, 6.0f, 9.5f, 13.5f, 15.0f, 9.0f, 6.0f}, NE[] = {4.0f, 2.0f, 0.0f, 0.0f, 1.0f, 2.0f, 3.5f, 9.5f, 5.0f, 2.0f};
     static constexpr float LE[] = {3.0f, 2.0f, 1.5f, 4.0f, 6.0f, 7.5f, 9.0f, 13.5f, 10.0f, 5.0f}, VE[] = {3.0f, 2.0f, 2.0f, 4.0f, 6.0f, 8.0f, 8.5f, 13.0f, 10.0f, 4.0f};
-    const float* t = materia == "nero" ? NE : materia == "legno" ? LE : materia == "vernice" ? VE : CR;
+    static constexpr float TE[] = {2.0f, 2.0f, 3.0f, 5.5f, 7.5f, 9.0f, 10.5f, 14.0f, 11.5f, 5.0f};     // teak oliato: più chiaro e dorato del noce
+    static constexpr float SM[] = {4.0f, 3.0f, 4.0f, 6.0f, 8.0f, 9.5f, 11.0f, 14.5f, 12.0f, 7.0f};   // smalto: bianco, avorio, rosso, azzurro
+    struct Materiale { const char* nome; std::uint8_t rampa; const float* toni; float su; };
+    static constexpr Materiale MATERIE[] = {{"cromo", CROMO, CR, 0}, {"nero", VETRO, NE, 0}, {"legno", TERRA, LE, 0}, {"teak", PAGLIA, TE, 0}, {"vernice", VERNICE_A, VE, 0}, {"bianco", NEUTRO, SM, 2}, {"avorio", PAGLIA, SM, 0}, {"rosso", LUCI, nullptr, 0},
+                                            {"azzurro", CIELO, SM, -1}, {"verde", CIPRESSO, SM, -1}, {"pelle", TERRA, NE, 1}};
+    const Materiale* m = std::find_if(std::begin(MATERIE), std::end(MATERIE), [&](const Materiale& x) { return materia == x.nome; });
+    if (m == std::end(MATERIE)) m = MATERIE;
+    if (!m->toni) return {LUCI, q > 0.72f ? 5.0f : q > 0.30f ? 4.0f : q > -0.35f ? 3.0f : 2.0f};   // il rosso sta nella rampa delle luci: quattro toni pieni
+    const float* t = m->toni;
     int i = 0;
     while (i < 8 && q > Q[i + 1]) ++i;
-    return {materia == "nero" ? std::uint8_t{VETRO} : materia == "legno" ? std::uint8_t{TERRA} : materia == "vernice" ? std::uint8_t{VERNICE_A} : std::uint8_t{CROMO},
-            mescola(t[i], t[i + 1], std::clamp((q - Q[i]) / (Q[i + 1] - Q[i]), 0.0f, 1.0f))};
+    return {m->rampa, std::clamp(m->su + mescola(t[i], t[i + 1], std::clamp((q - Q[i]) / (Q[i + 1] - Q[i]), 0.0f, 1.0f)), 0.0f, 15.0f)};
 }
 
 float a_segmento(Punto2 p, Punto2 a, Punto2 b, Punto2& vicino) {
@@ -113,6 +121,17 @@ Tinta superficie(const std::string& materia, Punto2 p, float y0, float y1) {
         const float cx = std::fmod(p.x, 11.0f) - 5.5f, cy = std::fmod(p.y, 11.0f) - 5.5f, a = std::atan2(cy, cx) * 2;
         return {CROMO, 9.5f + 4.0f * std::sin(a) - (cx * cx + cy * cy > 27 ? 3.0f : 0.0f)};
     }
+    if (materia == "trapuntato" || materia == "trapuntato_bianco" || materia == "trapuntato_rosso") {   // a rombi, con il bottone dove le cuciture si incrociano
+        const float u = std::fmod(p.x + p.y * 1.6f + 960, 24.0f) - 12, v = std::fmod(p.x - p.y * 1.6f + 960, 24.0f) - 12, orlo = std::min(12 - std::abs(u), 12 - std::abs(v));
+        const float t = orlo < 1.1f ? 0.5f : 5.0f - 1.6f * q + 0.18f * orlo - 0.10f * (u - v);
+        if (materia == "trapuntato_rosso") return {LUCI, orlo < 1.1f ? 0.0f : t > 6.4f ? 4.0f : t > 4.6f ? 3.0f : 2.0f};
+        return materia == "trapuntato" ? Tinta{VETRO, t * 0.8f} : Tinta{NEUTRO, orlo < 1.1f ? 8.0f : std::min(14.0f, t + 7.6f)};
+    }
+    if (materia == "pelle") {   // cuoio marrone, cucito in cima e in fondo
+        const bool punto = (q > 0.10f && q < 0.16f) || (q > 0.86f && q < 0.92f);
+        return {TERRA, punto && std::fmod(p.x, 6.0f) < 3.5f ? 10.0f : (sorte(x * 5 + y * 7919, 7) < 0.08f ? 6.0f : 4.6f) - 1.8f * q};
+    }
+    if (materia == "bianco") return {NEUTRO, q < 0.10f ? 15.0f : 13.0f - 3.5f * q};
     if (materia == "vernice") return {VERNICE_A, q < 0.10f ? 12.6f : q < 0.62f ? 8.0f : 8.0f - 6.5f * (q - 0.62f) / 0.38f};
     // vinile a buccia: nero con una grana rada
     return {VETRO, (sorte(x * 3 + y * 7919, 5) < 0.10f ? 6.0f : 3.6f) - 2.4f * q};
@@ -219,7 +238,8 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
         const auto c = tondo(cassetto_, 7);
         mano.campitura(c, [&](Punto2 p) { Tinta t = superficie(plancia_, p, static_cast<float>(cassetto_.y), static_cast<float>(cassetto_.y + cassetto_.h)); t.tono += p.y < static_cast<float>(cassetto_.y + 4) ? 3.0f : 0.8f; return t; });
         mano.sfera(static_cast<float>(cassetto_.x + cassetto_.w / 2), static_cast<float>(cassetto_.y + 13), 6, "cromo");
-        medio.disegna(strato_, cassetto_.x + cassetto_.w / 2, cassetto_.y + cassetto_.h - 28, scritta_, CROMO * 16 + 14, Allinea::centro, std::uint8_t{0});
+        const bool chiara = plancia_ == "bianco" || plancia_ == "trapuntato_bianco";
+        piccolo.doppio().disegna(strato_, cassetto_.x + cassetto_.w / 2, cassetto_.y + cassetto_.h - 27, scritta_, chiara ? std::uint8_t{VETRO * 16 + 2} : std::uint8_t{CROMO * 16 + 14}, Allinea::centro, chiara ? std::uint8_t{NEUTRO * 16 + 10} : std::uint8_t{0});   // una targhetta cromata, non la mascherina delle casse
     }
     if (radio_.w) {   // autoradio: scala, due manopole, cinque tasti
         mano.campitura(tondo(radio_, 5), [&](Punto2 p) { return Tinta{CROMO, p.y < static_cast<float>(radio_.y + 3) ? 15.0f : std::fmod(p.y, 4.0f) < 1.0f ? 8.0f : 11.0f}; });
@@ -302,6 +322,59 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     mano.tondino(tondo({s.x - 3, s.y - 3, s.w + 6, s.h + 6}, 7), 3.2f, true, "cromo");
     // la riga di stato in fondo, della stessa mano delle fasce delle viste esterne
     mano.area(0, H - 16, W, H, [&](int x, int y, Punto2) { mano.punto(x, y, {SISTEMA, y < ALTEZZA_TELA - 14 ? 12.0f : 6.0f}); });
+}
+
+// Quello che ondeggia sulla plancia. Disegnato a mano, una lettera per pixel; la parte che si muove scivola di pixel interi
+void Abitacolo::statuetta(Tela& t, float oscilla) const {
+    struct Disegno { const char* nome; int mobile; std::vector<std::string> righe; };   // mobile: quante righe dall'alto dondolano
+    static const std::vector<Disegno> DISEGNI{
+        {"cane", 11, {"......kkkkkkk.........", "....kkaaaaaabkk.......", "...kbaaaaaaaabbk......", "..kcbkaaaaaabkbck.....", "..kccbwkaawkabcck.....", "..kccbaaaaaaabcck.....", "..kcckaakkkaabcck.....", "...kkkaannnaakkk......",
+                      "....kbaakkaabk........", ".....kbbaabbk.........", "......krrrrkkkkkk.....", ".....kaaobbaaaabbkk...", "....kaaaabaaaaaabbbkk.", "....kaaaabaaaaaaabbbbk", "....kaaabaaaaaaabbbkbk", "....kaabkkabbbaabbkkbk", "...kaaak.kaaakkaaak.k.", "...kkkkk.kkkkk.kkkkk.."}},
+        {"tiki", 0, {"...kkkkkkkkk....", "..kaabaabaabk...", ".kabaabaabaabk..", ".kkkkkkkkkkkkk..", ".kaaaaaaaaaabk..", ".kakkkaakkkabk..", ".kkwwkkkwwkkbk..", ".kkwkkkkkwkkbk..", ".kakkkaakkkabk..", ".kaaakaakaaabk..", ".kaakaaaakaabk..", ".kaakkkkkkaabk..",
+                     ".kabbbbbbbbbbk..", ".kkkkkkkkkkkkk..", ".kkwkwkwkwkkbk..", ".kkkwkwkwkwkbk..", ".kkkkkkkkkkkkk..", ".kaabaaaabaabk..", "kaabkaaaakbaabk.", "kabkaaaaaakbabk.", "kabkabaababkabk.", "kaabkkkkkkbaabk.", ".kkaaaaaaaabkk..", ".kaaabkkabaabk..", ".kaabk..kbaabk..", "kkkkkkkkkkkkkkk.", "kccccccccccccck.", "kkkkkkkkkkkkkkk."}},
+        {"palma", 14, {"....kkk....kkkk.....", "..kkvvvk.kkvvuvkk...", ".kvvuuvvkvvuukkuvk..", "kvukkkuvvvukkk.kkvk.", "kuk.kkvvuvvvvkk..kk.", "kk.kvvuuvvuuvvvk....", "..kvukkkccukkuuvk...", "..kvk.kcoock.kkuk...", "..kk..kkoockk..kk...", ".......kbakk........", ".......kabk.........", "........kabk........", "........kbak........",
+                      "........kabk........", ".........kabk.......", ".........kbak.......", ".........kabk.......", ".........kbak.......", "....kkkkkkabkkkkk...", "..kkpppppppppppppkk.", ".kppqppppqpppppqpppk", "..kkkkkkkkkkkkkkkkk."}},
+        {"bussola", 0, {"......kkkkkk......", "....kkddddddkk....", "...kdwwwwwwwwdk...", "..kdwkkkkkkkkwdk..", ".kdkkwkkrrkkwkkdk.", ".kdkwkkkrrkkkwkdk.", ".kdkkkkkkkkkkkkdk.", ".kdkwwkwkkwkwwkdk.", ".kedkkkkkkkkkkdek.", "..keddkkkkkkddek..", "...kkeeeeeeeekk...", ".....kkkkkkkk.....", "....kddeeeedek....", "...kddeeeeeeeek...", "...kkkkkkkkkkkk..."}},
+    };
+    const auto q = std::find_if(DISEGNI.begin(), DISEGNI.end(), [&](const Disegno& d) { return statuina_ == d.nome; });
+    if (q == DISEGNI.end()) return;
+    const auto indice = [](char c, bool legno) -> int {
+        switch (c) {
+            case 'k': return tinta::NERO;
+            case 'a': return legno ? TERRA * 16 + 9 : TERRA * 16 + 10;
+            case 'b': return TERRA * 16 + 6;
+            case 'c': return TERRA * 16 + 3;
+            case 'w': return NUVOLE * 16 + 14;
+            case 'n': return tinta::NERO;
+            case 'r': return LUCI * 16 + 3;
+            case 'o': return PAGLIA * 16 + 11;
+            case 'v': return CIPRESSO * 16 + 9;
+            case 'u': return CIPRESSO * 16 + 5;
+            case 'p': return PAGLIA * 16 + 12;
+            case 'q': return PAGLIA * 16 + 8;
+            case 'd': return CROMO * 16 + 14;
+            case 'e': return CROMO * 16 + 6;
+            default: return -1;
+        }
+    };
+    const int n = static_cast<int>(q->righe.size()), x0 = statuina_x_ - static_cast<int>(q->righe[0].size()), y0 = sopra_ + 5 - 2 * n;   // due pixel per pixel: è vicina a chi guarda
+    for (int j = 0; j < n; ++j) {
+        const float su = q->mobile ? std::max(0.0f, static_cast<float>(q->mobile - j) / static_cast<float>(q->mobile)) : 0.0f;
+        const int dx = static_cast<int>(std::lround(oscilla * 22.0f * su)), dy = statuina_ == "cane" && j < q->mobile ? static_cast<int>(std::lround(std::abs(oscilla) * 9.0f)) : 0;
+        const std::string& r = q->righe[static_cast<std::size_t>(j)];
+        for (int i = 0; i < static_cast<int>(r.size()); ++i)
+            if (const int c = indice(r[static_cast<std::size_t>(i)], statuina_ == "tiki"); c >= 0) t.rettangolo_pieno(x0 + 2 * i + dx, y0 + 2 * j + dy, 2, 2, static_cast<std::uint8_t>(c));
+    }
+}
+
+bool Abitacolo::arredo_noto(const std::string& voce, const std::string& valore) {
+    static const std::map<std::string, std::vector<std::string>> NOTI{
+        {"corona", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}}, {"razze_materia", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}},
+        {"razze", {"2", "3", "4", "5"}}, {"fori", {"0", "1", "2", "3"}}, {"schiaccia", {"0", "1"}}, {"clacson", {"si", "no"}}, {"plancia", {"nero", "vernice", "legno", "alluminio", "trapuntato", "trapuntato_bianco", "trapuntato_rosso", "pelle", "bianco"}},
+        {"gruppo", {"nero", "vernice", "legno", "alluminio", "bianco", "pelle"}}, {"pomello", {"bianco", "otto", "teschio", "traversa", "pistola", "cromo", "legno", "teak", "rosso", "avorio"}},
+        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}};
+    const auto q = NOTI.find(voce);
+    return q != NOTI.end() && std::find(q->second.begin(), q->second.end(), valore) != q->second.end();
 }
 
 void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
@@ -409,7 +482,7 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                     continue;
                 }
                 const float q = h / mozzo;
-                mano.punto(x, y, q > 0.86f ? profilo("cromo", verso * 0.9f) : q > 0.80f ? Tinta{SISTEMA, 0} : q > 0.52f ? profilo(corona_ == "legno" ? "nero" : corona_, verso * 0.7f) : q > 0.47f ? Tinta{CROMO, 14.0f} : Tinta{MARE, 7.4f - 3.0f * dy / mozzo});
+                mano.punto(x, y, q > 0.86f ? profilo("cromo", verso * 0.9f) : q > 0.80f ? Tinta{SISTEMA, 0} : q > 0.52f ? profilo(corona_ == "legno" || corona_ == "teak" ? "nero" : corona_, verso * 0.7f) : q > 0.47f ? Tinta{CROMO, 14.0f} : Tinta{MARE, 7.4f - 3.0f * dy / mozzo});
             }
     });
     if (vy < static_cast<float>(ALTEZZA_TELA) - 18) piccolo_->disegna(t, volante_x_ + 1, volante_y_ - 3, stemma_, tinta::BIANCO, Allinea::centro);
@@ -418,12 +491,37 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
         const float col = l.automatico ? 0.0f : m <= 0 ? (m == 0 ? 0.0f : -1.0f) : static_cast<float>((m - 1) / 2) - 0.5f, rig = l.automatico ? static_cast<float>(m) * 0.5f - 1.0f : m == 0 ? 0.0f : m < 0 || m % 2 == 1 ? -1.0f : 1.0f;
         const float kx = leva_.x + 15 * col, ky = leva_.y + 10 * rig;
         mano.tondino({{leva_.x + 12, 548}, {mescola(leva_.x + 12, kx, 0.55f), mescola(540.0f, ky, 0.5f)}, {kx, ky}}, 4, false, "cromo");
-        mano.sfera(kx, ky, 13, "nero");
-        mano.area(kx - 7, ky - 7, kx + 7, ky + 7, [&](int x, int y, Punto2 p) { if (std::hypot(p.x - kx, p.y - ky) < 6.2f) mano.punto(x, y, {NEUTRO, 15.0f}); });
         const std::string segno = l.automatico ? "D" : m < 0 ? "R" : m == 0 ? "N" : std::to_string(m);
-        piccolo_->disegna(t, static_cast<int>(kx) + 1, static_cast<int>(ky) - 3, segno, tinta::NERO, Allinea::centro);
+        const auto tondo_pieno = [&](float x0, float y0, float g, Tinta c) { mano.area(x0 - g - 1, y0 - g - 1, x0 + g + 1, y0 + g + 1, [&](int x, int y, Punto2 p) { if (std::hypot(p.x - x0, p.y - y0) < g) mano.punto(x, y, c); }); };
+        if (pomello_ == "otto") {                 // la palla da biliardo
+            mano.sfera(kx, ky, 14, "nero"), tondo_pieno(kx, ky, 6.6f, {NEUTRO, 15.0f});
+            piccolo_->disegna(t, static_cast<int>(kx) + 1, static_cast<int>(ky) - 3, "8", tinta::NERO, Allinea::centro);
+        } else if (pomello_ == "teschio") {
+            mano.sfera(kx, ky - 2, 13, "avorio"), mano.campitura({{kx - 7, ky + 6}, {kx + 7, ky + 6}, {kx + 5, ky + 15}, {kx - 5, ky + 15}}, [](Punto2) { return Tinta{PAGLIA, 11.0f}; });
+            for (const float d : {-5.0f, 5.0f}) tondo_pieno(kx + d, ky, 3.6f, {SISTEMA, 0});
+            tondo_pieno(kx, ky + 6, 1.6f, {SISTEMA, 0});
+            for (const int d : {-3, 0, 3}) t.linea_verticale(static_cast<int>(kx) + d, static_cast<int>(ky) + 10, static_cast<int>(ky) + 14, tinta::NERO);
+        } else if (pomello_ == "traversa") {      // la maniglia a T cromata delle Hurst
+            mano.tondino({{kx - 17, ky - 1}, {kx + 17, ky - 1}}, 6, false, "cromo");
+            piccolo_->disegna(t, static_cast<int>(kx) + 1, static_cast<int>(ky) - 3, segno, tinta::NERO, Allinea::centro);
+        } else if (pomello_ == "pistola") {       // l'impugnatura di legno delle Mopar
+            mano.tondino({{kx + 3, ky + 16}, {kx + 1, ky + 4}, {kx - 3, ky - 14}}, 9, false, "legno"), mano.tondino({{kx - 9, ky - 21}, {kx + 7, ky - 19}}, 5, false, "cromo");
+            for (const float d : {-6.0f, 1.0f, 8.0f}) tondo_pieno(kx + 1, ky + d, 1.7f, {CROMO, 14.0f});
+        } else {
+            mano.sfera(kx, ky, 13, pomello_ == "bianco" ? "nero" : pomello_);
+            if (pomello_ != "cromo") tondo_pieno(kx, ky, 6.2f, {NEUTRO, 15.0f});
+            piccolo_->disegna(t, static_cast<int>(kx) + 1, static_cast<int>(ky) - 3, segno, tinta::NERO, Allinea::centro);
+        }
     }
-    if (dadi_)   // due dadi di stoffa: pendono, e l'accelerazione li sposta
+    if (!statuina_.empty()) statuetta(t, l.oscilla);
+    if (dadi_ == "alberello") {   // il pino profumato, legato allo specchietto
+        const float ax = static_cast<float>(specchio.x) + static_cast<float>(specchio.w) * 0.5f, ay = static_cast<float>(specchio.y + specchio.h) + 6, a = l.oscilla;
+        const auto in = [&](float u, float v) { return Punto2{ax + u * std::cos(a) + v * std::sin(a), ay + v * std::cos(a) - u * std::sin(a)}; };
+        const Punto2 g = in(0, 24);
+        t.linea(static_cast<int>(ax), static_cast<int>(ay), static_cast<int>(g.x), static_cast<int>(g.y), tinta::AVORIO);
+        mano.campitura({in(-3.5f, 62), in(-3.5f, 72), in(3.5f, 72), in(3.5f, 62)}, [](Punto2) { return Tinta{TERRA, 6.0f}; });
+        mano.campitura({in(0, 24), in(9, 36), in(5, 36), in(14, 49), in(8, 49), in(18, 63), in(-18, 63), in(-8, 49), in(-14, 49), in(-5, 36), in(-9, 36)}, [&](Punto2 p) { return Tinta{CIPRESSO, 8.0f - 0.16f * (p.x - ax) - (std::fmod(p.y, 9.0f) < 2 ? 2.0f : 0.0f)}; });
+    } else if (dadi_ != "niente" && !dadi_.empty())   // due dadi di stoffa: pendono, e l'accelerazione li sposta
         for (int i = 0; i < 2; ++i) {
             const float ax = static_cast<float>(specchio.x) + static_cast<float>(specchio.w) * 0.5f + (i ? 9.0f : -7.0f), ay = static_cast<float>(specchio.y + specchio.h) + 6, a = l.oscilla * (i ? 1.12f : 0.94f) + (i ? 0.05f : -0.05f), lungo = i ? 38.0f : 26.0f;
             const Punto2 c{ax + lungo * std::sin(a), ay + lungo * std::cos(a)};
@@ -436,7 +534,12 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                 bool punto = false;
                 for (const auto& [pu, pv] : {std::pair{-6.5f, -6.5f}, {6.5f, 6.5f}, {-6.5f, 6.5f}, {6.5f, -6.5f}, {0.0f, 0.0f}})
                     if ((i == 0 || pu != 0.0f || pv != 0.0f) && std::hypot(u - pu, v - pv) < 2.7f) punto = true;
-                mano.punto(x, y, punto ? Tinta{SISTEMA, 0} : Tinta{LUCI, u + v > 11 ? 2.0f : u + v < -13 ? 5.0f : 3.0f});
+                const float luce = u + v > 11 ? -1.0f : u + v < -13 ? 1.0f : 0.0f;
+                if (dadi_ == "rossi") mano.punto(x, y, punto ? Tinta{SISTEMA, 0} : Tinta{LUCI, luce < 0 ? 2.0f : luce > 0 ? 5.0f : 3.0f});
+                else if (dadi_ == "bianchi") mano.punto(x, y, punto ? Tinta{SISTEMA, 0} : Tinta{NEUTRO, 12.0f + 2.5f * luce});
+                else if (dadi_ == "azzurri") mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{CIELO, 7.0f + 3.0f * luce});
+                else if (dadi_ == "verdi") mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{CIPRESSO, 7.0f + 3.0f * luce});
+                else mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{VETRO, 3.0f + 2.0f * luce});
             });
         }
     const int y = ALTEZZA_TELA - 10;

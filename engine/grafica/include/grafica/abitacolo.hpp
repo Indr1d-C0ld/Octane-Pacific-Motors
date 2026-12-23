@@ -3,6 +3,7 @@
 // La parte ferma si dipinge una volta sola e copre il mondo: i pixel che nasconde non vengono nemmeno calcolati.
 
 #include <cstdint>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -14,7 +15,9 @@ namespace octane {
 
 class Abitacolo {
 public:
-    static Abitacolo carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio);   // lancia std::runtime_error
+    // `arredo` è quello che chi guida ha cambiato: corona, razze_materia, razze, fori, schiaccia, clacson, plancia, gruppo, pomello, dadi, statuina
+    static Abitacolo carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio, const std::map<std::string, std::string>& arredo = {});   // lancia std::runtime_error
+    static bool arredo_noto(const std::string& voce, const std::string& valore);
 
     struct Lettura {                    // quello che serve al disegno, già in unità da cruscotto
         double mph = 0, giri = 0, rosso = 5000, benzina = 1, acqua = 0.5, olio = 0.5, ampere = 0.5;   // gli ultimi quattro 0..1
@@ -42,6 +45,7 @@ private:
 
     void dipingi(const Carattere& piccolo, const Carattere& medio);
     void quadrante(Tela& t, const Strumento& s, const Carattere& c) const;
+    void statuetta(Tela& t, float oscilla) const;
     void nastro(Tela& t, const Strumento& s, const Carattere& c) const;
     static double angolo(const Strumento& s, double frazione);
     static int margine(const Strumento& s);     // fra il bordo di un nastro e la prima tacca
@@ -54,11 +58,13 @@ private:
     std::string plancia_ = "nero", gruppo_materia_ = "nero", corona_ = "nero", razze_materia_ = "cromo", stemma_ = "V8", scritta_;
     int sopra_ = 348, sotto_ = 470;             // y del bordo alto della plancia e del bordo basso della fascia
     int volante_x_ = 400, volante_y_ = 500, volante_r_ = 190, volante_s_ = 10, razze_ = 3, fori_ = 0;
+    int statuina_x_ = 640;                      // dove sta, sul bordo alto della plancia
     float razze_giro_ = 0;                      // rad
     float volante_schiaccia_ = 0;               // 0 tondo; 0,15 squadrato, più basso che largo del 15%
     Punto2 leva_{0, 0};
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
-    bool dadi_ = false, clacson_ = false;
+    std::string dadi_, pomello_ = "bianco", statuina_;   // appesi, in cima alla leva, sulla plancia; vuoto: niente
+    bool clacson_ = false;
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;
     std::vector<std::uint8_t> maschera_;

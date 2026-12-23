@@ -40,8 +40,8 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 - `engine/grafica/`: tela, tavolozza, disegno in tre dimensioni, modelli, paesaggio, caratteri. Legge lo stato del nucleo e non lo modifica.
 - `engine/piattaforma/`: finestra, ingressi, audio con SDL3.
 - `engine/app/`: scene e regole del gioco.
-- `data/auto/`: una scheda per auto. `data/modelli/`: una carrozzeria per auto. `data/officina/`: i pezzi che si possono montare su ognuna. `data/piloti.toml`: i rivali.
-- `tools/stile/`: gli strumenti che generano tavolozze e caratteri.
+- `data/auto/`: una scheda per auto. `data/modelli/`: una carrozzeria per auto. `data/officina/`: pezzi, tarature, ricambi e stile di ognuna. `data/piloti.toml`: i rivali. `data/obiettivi.toml`: gli obiettivi.
+- `tools/stile/`: gli strumenti che generano tavolozze, caratteri e fogli di sprite.
 
 ## 5. La grafica
 
@@ -59,9 +59,15 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 
 1. **La strada**: nucleo fisico, prime sei auto, Litoranea, guida libera con aiuti. *Fatta il 23/12/2026, a sprite e non in tre dimensioni.*
 2. **La pista**: Drag, partenza, avversari con la stessa fisica, cronologico, suono del motore calcolato dagli scoppi. *Fatta il 23/12/2026: sette rivali con posta in dollari o libretto, albero a cinque gialle, prova da soli con il cronometro, suono di motore, gomme, vento e folla. Mancano la temperatura della pista e la Grudge Night.*
-3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Iniziata il 23/12/2026: tredici gruppi di pezzi per sei auto, banco prova, scorte, vernice, riparazioni, benzina, lavoro e salvataggio. Mancano la diagnosi, i kit, l'usura e la regolazione fine dell'assetto.*
+3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Fatta il 24/12/2026 per le sei auto: 19–22 gruppi di pezzi ciascuna, tarature, ricambi che si consumano, stile visibile dentro e fuori, banco prova, taccuino con statistiche, registro e telemetria, 314 obiettivi. Mancano la diagnosi a orecchio, i kit, lo smontaggio pezzo per pezzo e la regolazione dell'assetto angolo per angolo.*
 4. **La costa**: Collina, Passo, Passo Alto, Acquedotto, traffico, pattuglia, stazione di servizio, meteo, notte.
 5. **La vita**: Club, raduni a piedi, legami, scuderie, Grudge Night, stagione, usato, aste, passaporto.
 6. **Le sessanta**: schede e carrozzerie complete, trofei e leggende.
+
+Tre lavori attraversano le tappe, chiesti il 23/12/2026. Vengono subito dopo l'officina.
+
+- **I comandi**: una schermata per il gamepad con prova dal vivo di leve e grilletti, zona morta, curva dello sterzo, corsa dei pedali, vibrazione e rimappa di ogni azione. Una libreria di profili pronti: Trust GXT 542 Muta, Xbox 360 e successivi, PlayStation 3, 4 e 5, altri modelli e un generico. Ogni profilo si copia, si cambia, si salva e si esporta. Il profilo del Muta va confermato con quello vero collegato.
+- **L'editor di missioni e scenari**: luogo, ora, auto e pezzi ammessi, rivali, percorso, obiettivi, premi, condizioni di vittoria e di sconfitta, testi e scene. Ogni creazione si prova subito, si salva, si esporta in un file solo e si importa.
+- **Le mod**: cartelle con gli stessi file di dati del gioco (auto, officine, stili, rivali, obiettivi, luoghi, missioni, sprite, profili), un cartellino che dice nome, autore, versione e che cosa serve, un elenco in gioco per accenderle, spegnerle e ordinarle. Una mod porta dati e non programmi, così applicare quella di un altro non mette a rischio il computer. Una mod sbagliata si spegne da sola e dice dove sta l'errore.
 
 Ogni tappa si gioca e si confronta con la versione Python prima di passare alla successiva.

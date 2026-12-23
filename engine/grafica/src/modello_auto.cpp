@@ -337,6 +337,14 @@ void ModelloAuto::maglia_ruota() {
     }
 }
 
+ModelloAuto ModelloAuto::con_ruota(std::size_t disegno) const {
+    ModelloAuto m = *this;
+    if (disegno == 0) return m;
+    m.ruota = altre_ruote.at(disegno - 1), m.ruota_ = {};
+    m.maglia_ruota();
+    return m;
+}
+
 ModelloAuto::Ingombro ModelloAuto::ingombro() const {
     float x0 = 1e9f, x1 = -1e9f, y = 0.5f * std::max(carreggiata[0], carreggiata[1]) + 0.5f * ruota.larghezza;
     for (const Vertice& v : scocca_.vertici) x0 = std::min(x0, v.p.x), x1 = std::max(x1, v.p.x), y = std::max(y, -v.p.y);
@@ -422,9 +430,11 @@ Esito ModelloAuto::materiale(Materia m, V3 n, V3 vista, const Vista& v, const Lu
     switch (m) {
         case Materia::vernice:
         case Materia::vernice2:
+        case Materia::livrea:
+        case Materia::fianchi:
         case Materia::piega:
         case Materia::fuga: {
-            const std::uint8_t tinta = m == Materia::vernice2 ? v.aspetto.vernice2 : v.aspetto.vernice;
+            const std::uint8_t tinta = m == Materia::vernice2 ? v.aspetto.vernice2 : m == Materia::livrea ? zona::LIVREA : m == Materia::fianchi ? zona::FIANCHI : v.aspetto.vernice;
             // la spalla prende la luce del tramonto, il fianco resta pieno, il tetto un tono sopra, il sottoscocca va in ombra
             float t = su > 0.70f ? 8.6f : su > 0.34f ? 10.6f : su > -0.06f ? 6.0f : 6.0f + 7.0f * su;
             t += 2.6f * nl * nl + (lampo > 0.55f ? 3.0f : 0.0f);
@@ -436,16 +446,16 @@ Esito ModelloAuto::materiale(Materia m, V3 n, V3 vista, const Vista& v, const Lu
             while (i < 8 && rz > Q[i + 1]) ++i;
             return {CROMO, mescola(T[i], T[i + 1], std::clamp((rz - Q[i]) / (Q[i + 1] - Q[i]), 0.0f, 1.0f)) * (0.72f + 0.28f * diretta)};
         }
-        case Materia::vetro: return {VETRO, rz > 0.62f ? 2.0f : rz > 0.30f ? 3.6f : rz > 0.02f ? 5.4f : 1.4f};   // il cielo riflesso a bande, più chiaro verso l'orizzonte
+        case Materia::vetro: return {zona::VETRI, rz > 0.62f ? 2.0f : rz > 0.30f ? 3.6f : rz > 0.02f ? 5.4f : 1.4f};   // il cielo riflesso a bande, più chiaro verso l'orizzonte
         case Materia::nero: return {VETRO, 0.4f + 2.2f * luce};
         case Materia::griglia: return {CROMO, 0.4f};
-        case Materia::faro: return {v.aspetto.luci ? LUCI : CROMO, v.aspetto.luci ? 15.0f : 8.0f + 7.0f * std::clamp(0.5f + rz, 0.0f, 1.0f)};
+        case Materia::faro: return {v.aspetto.luci ? LUCI : NEUTRO, v.aspetto.luci ? 15.0f : 8.0f + 7.0f * std::clamp(0.5f + rz, 0.0f, 1.0f)};
         case Materia::rosso: return {LUCI, v.aspetto.freno ? 5.0f : v.aspetto.luci ? 4.0f : lampo > 0.5f ? 4.0f : 2.4f + 0.7f * luce};
         case Materia::ambra: return {LUCI, luce > 0.7f ? 8.0f : 7.0f};
-        case Materia::retromarcia: return {CROMO, 9.0f + 5.0f * luce};
+        case Materia::retromarcia: return {NEUTRO, 9.0f + 5.0f * luce};
         case Materia::targa: return {VETRO, 1.0f};
         case Materia::tela: return {NEUTRO, 5.0f + 8.0f * luce};
-        case Materia::pelle: return {VETRO, 2.0f + 5.0f * luce};
+        case Materia::pelle: return {zona::SEDILI, 2.0f + 5.0f * luce};
         case Materia::legno: return {TERRA, 2.0f + 6.0f * luce};
         case Materia::stoffa: return {NEUTRO, 4.0f + 10.0f * luce};
         case Materia::incarnato: return {TERRA, 8.0f + 5.0f * luce};
@@ -477,12 +487,23 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
     const float px = f.px * v.grana * std::min(3.0f, 0.8f + 0.2f / std::max(0.08f, std::abs(punto(n, vista))));
     if (f.retro) n = -n;
     Materia mat = Materia::vernice;
+    std::uint8_t pelle = v.aspetto.vernice;   // la rampa della lamiera nuda: cambia dove si può ritingere
+    if (!tetto_.punti.empty() && x > tetto_.x0 && x < tetto_.x1 && z > tetto_.y0 && z < tetto_.y1 && tetto_.distanza({x, z}) < 0) pelle = zona::TETTO;
     float aggiunta = 0.0f;
     for (int i = segni_vista_[sv]; i < segni_vista_[sv + 1]; ++i) {
         const Segno& s = segni_[static_cast<std::size_t>(i)];
         const float ag = px;
         if (p.x < s.x0 - ag || p.x > s.x1 + ag || p.y < s.y0 - ag || p.y > s.y1 + ag) continue;
         const float d = s.distanza(p);
+        if (s.materia == Materia::livrea || s.materia == Materia::fianchi) {   // sta sotto a tutto il resto: cambia il colore della lamiera, non quello che c'è sopra
+            bool dentro = d <= 0;
+            if (dentro && !s.testo.empty()) {
+                const float q = sv == Segno::lato || sv == Segno::sopra ? (p.x - s.x0) / (s.x1 - s.x0) : 0.5f - 0.5f * (sv == Segno::retro ? f.p.y : -f.p.y) / s.x1;
+                dentro = scritta_accesa(s.testo, sv == Segno::lato && f.p.y < 0 ? 1.0f - q : q, (s.y1 - p.y) / (s.y1 - s.y0), 0.0f, 0.0f);
+            }
+            if (dentro) pelle = s.materia == Materia::livrea ? zona::LIVREA : zona::FIANCHI;
+            continue;
+        }
         if (s.forma == Segno::linea) {   // le linee non spariscono: sotto il pixel restano larghe uno, ma si attenuano
             const float mezzo = s.misura * 0.5f, visto = std::max(mezzo, px * 0.5f);
             if (d + mezzo > visto) {
@@ -536,6 +557,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
         e.tono += aggiunta;
         if (largo > 0.4f) e.tono += 1.9f * gradino(0.60f, 0.70f, z) - 4.6f * (1.0f - gradino(0.18f, 0.48f, z));   // tre fasce: cielo, tinta piena, terra
         e.tono = std::max(e.tono, 1.0f);
+        if (mat == Materia::vernice) e.rampa = pelle;
     }
     return e;
 }
@@ -549,7 +571,7 @@ Esito ModelloAuto::gomma(const Frammento& f, const Vista& v, const Luce& l, int 
     const float alfa = std::atan2(f.p.z, f.p.x) - (i % 2 == 0 ? -1.0f : 1.0f) * v.aspetto.giro[iu];
     const float mosso = v.aspetto.strisciata[iu];
     if (r > s.cerchio * 1.02f) {
-        if (f.p.y > 0 && s.bianco1 > 0 && r > s.bianco0 && r < std::max(s.bianco1, s.bianco0 + f.px)) return {NEUTRO, 14.0f};
+        if (f.p.y > 0 && s.bianco1 > 0 && r > s.bianco0 && r < std::max(s.bianco1, s.bianco0 + f.px)) return {zona::FASCIA, 8.0f};
         float tono = r > s.raggio * 0.93f ? 1.0f : r > s.raggio * 0.86f ? 4.2f : 2.4f;   // spalla, filo di luce, fianco
         if (r > s.raggio * 0.985f && f.px < 0.012f) {   // battistrada a nervature, intagli solo da fermi o quasi
             const float q = f.p.y / s.larghezza * 6.0f + 0.5f;
@@ -572,6 +594,11 @@ Esito ModelloAuto::gomma(const Frammento& f, const Vista& v, const Luce& l, int 
     }
     if (std::abs(r - s.coppa) < std::max(0.004f, f.px * 0.5f)) e.tono -= 4.0f;
     if (r > bordo) e.tono -= 1.5f;
+    if (s.dadi > 0 && f.px < 0.012f && mosso < 0.03f) {
+        const float q = alfa / (2 * PIG) * static_cast<float>(s.dadi) + 0.25f, da_dado = (q - static_cast<float>(basso(q)) - 0.5f) * 2 * PIG / static_cast<float>(s.dadi) * s.dadi_r;
+        if (std::hypot(da_dado, r - s.dadi_r) < std::max(0.008f, f.px * 0.7f)) e.tono = e.tono > 7.0f ? 2.0f : 13.0f;
+    }
+    e.rampa = r <= s.coppa ? zona::BORCHIE : zona::CERCHI;
     return e;
 }
 

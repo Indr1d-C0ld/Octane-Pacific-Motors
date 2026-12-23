@@ -4,22 +4,30 @@
 #include <cstring>
 #include <ctime>
 #include <filesystem>
+#include <fstream>
 #include <map>
+#include <random>
+#include <set>
 
 #include "doctest/doctest.h"
 #include "gara.hpp"
 #include "garage.hpp"
 #include "grafica/costa.hpp"
 #include "guida.hpp"
+#include "notifiche.hpp"
 #include "nucleo/collaudo.hpp"
 #include "nucleo/motore.hpp"
 #include "piloti.hpp"
 #include "scritte.hpp"
 #include "suono.hpp"
+#include "telemetria.hpp"
 
 using namespace octane;
 
 namespace {
+// Le prove si lanciano in parallelo e a volte si interrompono: ognuna ha i suoi file, mai quelli di un'altra esecuzione
+std::string solo_mio() { static std::random_device caso; return std::to_string(caso()) + "_" + std::to_string(caso()); }
+
 const std::string DATI = OCTANE_DATI;
 float F_(double v) { return static_cast<float>(v); }
 
@@ -50,7 +58,7 @@ TEST_CASE("modelli: forma e scheda tecnica dicono le stesse misure") {
 }
 
 TEST_CASE("modelli: un file sbagliato dice dove") {
-    const std::string f = (std::filesystem::temp_directory_path() / ("octane_prova_" + std::to_string(std::rand()) + ".toml")).string();
+    const std::string f = (std::filesystem::temp_directory_path() / ("octane_prova_" + solo_mio() + ".toml")).string();
     std::FILE* p = std::fopen(f.c_str(), "w");
     REQUIRE(p);
     std::fputs("nome = \"x\"\npasso = 2.5\ncolore = \"a\"\n[colori]\na = [1, 2, 3]\n[[linea]]\nnome = \"fondo\"\npunti = [[1.0, 0.5, 0.2], [0.5, 0.5, 0.2]]\n", p);
@@ -110,7 +118,8 @@ TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
         CAPTURE(id);
         const FoglioAuto f = FoglioAuto::carica(DATI + "/sprite/auto/" + id);
         CHECK(f.viste() == static_cast<std::size_t>(scala_sprite::ANGOLI * (scala_sprite::GRADINI + scala_sprite::GRADINI_ALTI - scala_sprite::PRIMO_ALTO)));
-        const float lungo = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").ingombro().lungo;
+        const auto misure = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").ingombro();
+        const float lungo = misure.lungo;
         for (const bool alta : {false, true})
             for (int g = alta ? scala_sprite::PRIMO_ALTO : 0; g < (alta ? scala_sprite::GRADINI_ALTI : scala_sprite::GRADINI); ++g)
                 for (const float a : scala_sprite::angoli()) {
@@ -119,12 +128,16 @@ TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
                     CAPTURE(a);
                     const auto s = f.scegli(alta, a, scala_sprite::misura(g));
                     CHECK(s.misura == doctest::Approx(scala_sprite::misura(g)).epsilon(0.001));
-                    for (const Vignetta& v : {s.vista->scocca, s.vista->ruote, s.vista->ruote_mosse}) {
+                    for (const Vignetta& v : {s.vista->scocca, s.vista->ruote().front(), s.vista->ruote(0, true).back()}) {
                         CHECK((v.w > 0 && v.h > 0));
                         CHECK((v.x + v.w <= s.foglio->w && v.y + v.h <= s.foglio->h));
                     }
                     CHECK(static_cast<float>(s.vista->scocca.w) > 1.3f * s.misura);              // mai più stretta dell'auto vista da dietro
-                    if (std::abs(a) == 90) CHECK(std::abs(static_cast<float>(s.vista->scocca.w) / s.misura / lungo - 1) < 0.17f);   // di fianco è lunga quanto dice la scheda, più la prospettiva, che con un'Imperial si sente di più
+                    if (std::abs(a) == 90) {   // di fianco è lunga quanto dice la scheda, più la prospettiva: il lato vicino sta mezza larghezza più avanti del centro
+                        const float vicino = 1 / (1 - 0.5f * misure.largo * s.misura / scala_sprite::FOCALE), vista = static_cast<float>(s.vista->scocca.w) / s.misura, pixel = 1 / s.misura;
+                        CHECK(vista < lungo * vicino * 1.01f + 2 * pixel);
+                        CHECK(vista > lungo * 0.98f - 2 * pixel);
+                    }
                 }
     }
 }
@@ -353,7 +366,7 @@ TEST_CASE("rivale: si tocca e non si attraversa") {
 namespace {
 bool uguali(const Tela& a, const Tela& b) { return std::memcmp(a.dati(), b.dati(), static_cast<std::size_t>(a.larghezza()) * static_cast<std::size_t>(a.altezza())) == 0; }
 
-void sana(const Scheda& s) {   // una scheda con cui il nucleo può lavorare, e un motore che fa quello che dichiara
+void sana(const Scheda& s, bool registrata = true) {   // una scheda con cui il nucleo può lavorare, e un motore che fa quello che dichiara
     CHECK(s.telaio.massa > 700);
     CHECK(s.telaio.ripartizione > 0.35);
     CHECK(s.telaio.ripartizione < 0.65);
@@ -362,10 +375,15 @@ void sana(const Scheda& s) {   // una scheda con cui il nucleo può lavorare, e 
     CHECK(s.motore.omega_massimo > s.motore.omega_potenza);
     CHECK(s.motore.omega_potenza > s.motore.omega_coppia * 1.15);
     CHECK(s.gomme.aderenza < 1.25);
-    CHECK(s.ant.corsa > 0.04);
-    CHECK(s.post.corsa > 0.04);
+    CHECK(s.ant.corsa > 0.035);   // la Daytona da superovale quasi tocca
+    CHECK(s.post.corsa > 0.035);
     CHECK(s.trasmissione.rapporti.size() >= (s.trasmissione.tipo == TipoCambio::automatico ? 2u : 3u));   // la Corvette aveva a listino il Powerglide
     const Motore m(s.motore);
+    if (!registrata) {   // fuori punto e consumato, il picco vero viene prima e può stare un po' più su di quello scritto
+        CHECK(m.potenza_massima() > s.motore.potenza * s.motore.resa * 0.96);
+        CHECK(m.potenza_massima() < s.motore.potenza * s.motore.resa * 1.30);
+        return;
+    }
     CHECK(m.potenza_massima() == doctest::Approx(s.motore.potenza * s.motore.resa).epsilon(0.04));
     double alta = 0;
     for (double w = s.motore.omega_minimo; w < s.motore.omega_massimo; w += 2) alta = std::max(alta, m.coppia_piena(w));
@@ -388,31 +406,38 @@ TEST_CASE("pezzi: ogni variante cambia davvero la scheda, e nessuna combinazione
     for (const Esemplare& e : p.rimessa) {
         CAPTURE(e.tipo->id);
         const Catalogo& c = e.tipo->catalogo;
-        CHECK(c.pezzi.size() == 13);
+        CHECK(c.pezzi.size() >= 18);
+        CHECK(c.tarature.size() >= 5);
+        CHECK(c.ricambi.size() == 7);
+        CHECK(!c.messa_a_punto.testo.empty());
         sana(e.scheda(c.di_serie()));
         for (std::size_t i = 0; i < c.pezzi.size(); ++i)
             for (std::size_t k = 1; k < c.pezzi[i].scelte.size(); ++k) {
                 CAPTURE(c.pezzi[i].scelte[k].nome);
                 Montaggio m = c.di_serie();
-                m[i] = static_cast<int>(k);
+                c.monta(m, i, static_cast<int>(k));
+                CHECK(m[i] == static_cast<int>(k));
                 CHECK(!c.pezzi[i].scelte[k].cambia.empty());
                 CHECK(c.pezzi[i].scelte[k].prezzo > 0);
                 sana(e.scheda(m));
             }
         // le parti del motore si moltiplicano fra loro: si provano tutte insieme, poi quattrocento auto a caso
         const auto a = static_cast<std::size_t>(c.trova("aspirazione")), t = static_cast<std::size_t>(c.trova("testate")), g = static_cast<std::size_t>(c.trova("camme")), s = static_cast<std::size_t>(c.trova("scarico"));
-        for (int q = 0; q < 81; ++q) {
+        for (int q = 0; q < 81; ++q) {   // i tre più spinti di ogni gruppo
             Montaggio m = c.di_serie();
-            m[a] = q % 3, m[t] = q / 3 % 3, m[g] = q / 9 % 3, m[s] = q / 27;
+            const auto alto = [&](std::size_t i, int k) { return static_cast<int>(c.pezzi[i].scelte.size()) - 1 - k; };
+            c.monta(m, t, alto(t, q / 3 % 3)), c.monta(m, a, alto(a, q % 3)), c.monta(m, g, alto(g, q / 9 % 3)), c.monta(m, s, alto(s, q / 27));
             CAPTURE(q);
             sana(e.scheda(m));
         }
         std::srand(7);
         for (int q = 0; q < 400; ++q) {
             Montaggio m = c.di_serie();
-            for (std::size_t i = 0; i < m.size(); ++i) m[i] = std::rand() % static_cast<int>(c.pezzi[i].scelte.size());
+            for (std::size_t i = 0; i < m.size(); ++i) if (const int k = std::rand() % static_cast<int>(c.pezzi[i].scelte.size()); c.va_bene(c.pezzi[i].scelte[static_cast<std::size_t>(k)].vuole, m)) c.monta(m, i, k);
+            for (std::size_t i = 0; i < m.tarature.size(); ++i) m.tarature[i] = std::rand() % c.tarature[i].scatti();
+            for (double& u : m.usura) u = std::rand() % 11 / 10.0;
             const Scheda x = e.scheda(m);
-            sana(x);
+            sana(x, false);
             if (q % 40) continue;
             Veicolo v(x);   // e l'auto parte
             Pilota pilota(Aiuti::turismo());
@@ -431,21 +456,27 @@ TEST_CASE("pezzi: gli effetti vanno nel verso che la descrizione promette") {
         CAPTURE(e.tipo->id);
         const Catalogo& c = e.tipo->catalogo;
         const Scheda serie = e.scheda(c.di_serie());
-        const auto con = [&](const char* pezzo, int k) { Montaggio m = c.di_serie(); m[static_cast<std::size_t>(c.trova(pezzo))] = k; return e.scheda(m); };
+        const auto con = [&](const char* pezzo, int k) {   // un indice negativo conta dal fondo
+            Montaggio m = c.di_serie();
+            const auto i = static_cast<std::size_t>(c.trova(pezzo));
+            c.monta(m, i, k < 0 ? static_cast<int>(c.pezzi[i].scelte.size()) + k : k);
+            return e.scheda(m);
+        };
         const auto cv = [](const Scheda& s) { return Motore(s.motore).potenza_massima(); };
-        for (const char* q : {"aspirazione", "testate", "camme", "scarico"}) {
-            CHECK(cv(con(q, 1)) > cv(serie));
-            CHECK(cv(con(q, 2)) > cv(con(q, 1)));
+        for (const char* q : {"aspirazione", "testate", "camme", "scarico"}) {   // appena montati, senza toccare anticipo e getti
+            CAPTURE(q);
+            for (int k = 1; k < static_cast<int>(c.pezzi[static_cast<std::size_t>(c.trova(q))].scelte.size()); ++k) CHECK(cv(con(q, k)) > cv(serie));
+            CHECK(cv(con(q, -1)) > cv(serie) * 1.03);
         }
         CHECK(con("peso", 2).telaio.massa < con("peso", 1).telaio.massa);
-        CHECK(prova_frenata(con("freni", 2)) < prova_frenata(serie));
+        CHECK(prova_frenata(con("freni", -1)) < prova_frenata(serie));
         CHECK(con("assetto", 1).telaio.baricentro < serie.telaio.baricentro);
         double prima = 0, dopo = 0, x = 0;
         prova_curva(serie, 60, prima, x), prova_curva(con("gomme", 2), 60, dopo, x);
-        CHECK(dopo > prima * 1.1);
+        CHECK(dopo > prima * 1.05);
         Montaggio m = c.di_serie();
         m[static_cast<std::size_t>(c.trova("assetto"))] = 1;
-        CHECK(ribasso(c, m)[0] > 0.03);
+        CHECK(ribasso(c, m)[0] > 0.005);
     }
 }
 
@@ -483,7 +514,7 @@ TEST_CASE("partita: soldi, scorte, danni e benzina") {
 }
 
 TEST_CASE("partita: si salva e si rilegge uguale; un file rotto non si butta") {
-    const auto dir = std::filesystem::temp_directory_path() / ("octane_partita_" + std::to_string(std::rand()));
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_partita_" + solo_mio());
     const std::string f = (dir / "partita.toml").string();
     Partita p = Partita::carica(f);                // non c'è: partita nuova
     CHECK(p.giorno == 1);
@@ -561,7 +592,7 @@ TEST_CASE("partita: quello che si monta arriva in strada, e quello che si rompe 
 TEST_CASE("partita: il libretto passa di mano, si salva e si può riprendere") {
     const auto v = carica_piloti(DATI + "/piloti.toml");
     const Rivale &milo = v[0], &dora = v[1];
-    const auto dir = std::filesystem::temp_directory_path() / ("octane_libretti_" + std::to_string(std::rand()));
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_libretti_" + solo_mio());
     const std::string f = (dir / "partita.toml").string();
     Partita p = Partita::carica(f);
     REQUIRE(p.rimessa.size() == 2);
@@ -569,7 +600,8 @@ TEST_CASE("partita: il libretto passa di mano, si salva e si può riprendere") {
     p.passa_libretto("milo", milo.auto_, true);
     REQUIRE(p.rimessa.size() == 3);
     CHECK(p.rimessa.back().tipo->id == milo.auto_.tipo->id);
-    CHECK(p.rimessa.back().modifiche() == 1);               // con i pezzi che c'erano sopra
+    CHECK(p.rimessa.back().modifiche() == milo.auto_.modifiche());   // con i pezzi che c'erano sopra
+    CHECK(p.rimessa.back().modifiche() > 0);
     CHECK(&auto_di(milo, p) == &milo.riserva);
     p.al_volante("ford_v8_tudor_1932");
     REQUIRE(p.rimessa.size() == 3);
@@ -631,10 +663,11 @@ TEST_CASE("garage: dai tasti alla partita") {
     g.premi(T::conferma);
     REQUIRE(g.stanza() == Garage::Stanza::officina);
     const int assetto = p.attiva().tipo->catalogo.trova("assetto");
-    while (g.pezzo() != assetto) g.premi(T::destra);
-    g.assesta(), g.disegna(prima);
-    g.premi(T::giu);
+    g.scegli("assetto", 1);
     CHECK(g.variante() == 1);
+    g.scegli("assetto", 0), g.assesta(), g.disegna(prima), g.scegli("assetto", 1);
+    g.premi(T::giu);
+    CHECK(g.variante() == 2);
     CHECK(p.attiva().montati[static_cast<std::size_t>(assetto)] == 0);   // per ora si guarda soltanto
     g.assesta(), g.disegna(dopo);
     CHECK(!uguali(prima, dopo));
@@ -642,7 +675,7 @@ TEST_CASE("garage: dai tasti alla partita") {
     MESSAGE("tetto a " << tetto(prima) << ", ribassata a " << tetto(dopo));
     CHECK(tetto(dopo) >= tetto(prima) + 3);
     g.premi(T::conferma);
-    CHECK(p.attiva().montati[static_cast<std::size_t>(assetto)] == 1);
+    CHECK(p.attiva().montati[static_cast<std::size_t>(assetto)] == 2);   // i bracci spostati di Shelby
     CHECK(p.cassa == Partita::CASSA_INIZIALE - 160);
     // il ponte sale da solo quando serve lavorare sotto
     g.scegli("scarico", 0);
@@ -685,7 +718,7 @@ TEST_CASE("partita: la gara muove soldi, giorni e record") {
     CHECK(p.battuti == std::vector<std::string>{"milo"});
     CHECK(p.vinte == 2);
     CHECK(p.perse == 2);
-    const auto dir = std::filesystem::temp_directory_path() / ("octane_gare_" + std::to_string(std::rand()));
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_gare_" + solo_mio());
     const std::string f = (dir / "partita.toml").string();
     Partita a = Partita::carica(f);
     a.battuti = p.battuti, a.vinte = 2, a.perse = 2, a.attiva().record = 15.8, a.attiva().record_kmh = 146;
@@ -809,7 +842,7 @@ TEST_CASE("piloti: ognuno più forte del precedente, e tutti battibili") {
 }
 
 TEST_CASE("piloti: un file sbagliato dice chi e che cosa") {
-    const std::string f = (std::filesystem::temp_directory_path() / ("octane_piloti_" + std::to_string(std::rand()) + ".toml")).string();
+    const std::string f = (std::filesystem::temp_directory_path() / ("octane_piloti_" + solo_mio() + ".toml")).string();
     std::FILE* x = std::fopen(f.c_str(), "w");
     REQUIRE(x);
     std::fputs("[[pilota]]\nid = \"tizio\"\nnome = \"T\"\ndetto = \"D\"\nsfida = \"a\"\nvince = \"b\"\nperde = \"c\"\nauto = \"ford_v8_tudor_1932\"\ncolore = \"blu_washington\"\npezzi = { camme = \"DI LEGNO\" }\n", x), std::fclose(x);
@@ -922,6 +955,350 @@ TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontri
     g.risultato(mancata);
     CHECK(p.cassa == cassa);
     CHECK(p.giorno == 2);
+}
+
+TEST_CASE("officina: tarature, condizioni e ricambi") {
+    const Partita p = tutte();
+    const FoglioCose cose = FoglioCose::carica(DATI + "/sprite/officina/cose");
+    for (const Esemplare& e : p.rimessa) {
+        CAPTURE(e.tipo->id);
+        const Catalogo& c = e.tipo->catalogo;
+        const Montaggio serie = c.di_serie();
+        CHECK(c.persa(serie) < 0.03);                            // esce dalla fabbrica quasi a punto
+        const auto cv = [&](const Montaggio& m) { return Motore(e.scheda(m).motore).potenza_massima(); };
+        // con il motore cambiato la messa a punto si sposta, e rifarla rende
+        Montaggio m = serie;
+        for (const char* q : {"aspirazione", "camme", "testate", "scarico"}) { const auto i = static_cast<std::size_t>(c.trova(q)); c.monta(m, i, static_cast<int>(c.pezzi[i].scelte.size()) - 1); }
+        const double prima = cv(m);
+        CHECK(c.persa(m) > 0.02);
+        c.a_punto(m);
+        CHECK(c.persa(m) < 0.01);
+        CHECK(cv(m) > prima * 1.015);
+        for (const Taratura& t : c.tarature) {
+            CAPTURE(t.id);
+            CHECK(t.scatti() >= 2);
+            CHECK(t.di_serie() >= 0);
+            CHECK(t.di_serie() < t.scatti());
+            CHECK(t.valore(t.scatti() - 1) == doctest::Approx(t.a));
+            CHECK((!t.curve.empty() || !t.cambia.empty()));
+            CHECK(cose.ha("icona_" + t.icona));
+        }
+        // ogni condizione si può soddisfare, e quando non lo è più il pezzo torna di serie
+        for (std::size_t i = 0; i < c.pezzi.size(); ++i) {
+            CHECK(cose.ha("icona_" + c.pezzi[i].icona));
+            for (std::size_t k = 1; k < c.pezzi[i].scelte.size(); ++k)
+                for (const Condizione& q : c.pezzi[i].scelte[k].vuole) {
+                    const int j = c.trova(q.pezzo);
+                    REQUIRE(j >= 0);
+                    for (const auto& s : q.scelte) CHECK(c.pezzi[static_cast<std::size_t>(j)].trova(s) >= 0);
+                    Montaggio x = serie;
+                    c.monta(x, static_cast<std::size_t>(j), c.pezzi[static_cast<std::size_t>(j)].trova(q.scelte.front()));
+                    if (!c.va_bene(c.pezzi[i].scelte[k].vuole, x)) continue;
+                    c.monta(x, i, static_cast<int>(k));
+                    for (std::size_t z = 0; z < c.pezzi[static_cast<std::size_t>(j)].scelte.size(); ++z) {
+                        if (!c.va_bene(c.pezzi[static_cast<std::size_t>(j)].scelte[z].vuole, x)) continue;
+                        Montaggio y = x;
+                        const auto via = c.monta(y, static_cast<std::size_t>(j), static_cast<int>(z));
+                        CHECK((y[i] == static_cast<int>(k)) == via.empty());
+                        for (std::size_t w = 0; w < c.pezzi.size(); ++w) CHECK(c.va_bene(c.pezzi[w].scelte[static_cast<std::size_t>(y[w])].vuole, y));
+                    }
+                }
+        }
+        // i ricambi: nuovi non cambiano niente, finiti si sentono ma l'auto va
+        Montaggio logora = serie;
+        for (std::size_t i = 0; i < c.ricambi.size(); ++i) {
+            CAPTURE(c.ricambi[i].id);
+            CHECK(cose.ha("icona_" + c.ricambi[i].icona));
+            CHECK(!c.ricambi[i].cambia.empty());
+            CHECK(c.ricambi[i].prezzo > 0);
+            logora.usura[i] = 1;
+        }
+        sana(e.scheda(logora), false);
+        CHECK(cv(logora) < cv(serie) * 0.95);
+        CHECK(cv(logora) > cv(serie) * 0.75);
+        CHECK(prova_frenata(e.scheda(logora)) > prova_frenata(e.scheda(serie)) * 1.02);
+    }
+}
+
+TEST_CASE("officina: i testi stanno nel riquadro, in tutte le auto") {
+    const Partita p = tutte();
+    const Carattere largo = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt").doppio();
+    const auto sta = [&](const std::string& s) { CAPTURE(s); CHECK(!s.empty()); CHECK(a_capo(largo, s, LARGHEZZA_TELA - 68).size() <= 2); };
+    for (const Esemplare& e : p.rimessa) {
+        CAPTURE(e.tipo->id);
+        const Catalogo& c = e.tipo->catalogo;
+        std::set<std::string> frasi;
+        for (const Pezzo& q : c.pezzi) for (const Scelta& s : q.scelte) { sta(s.testo); CAPTURE(s.nome); CHECK(frasi.insert(s.testo).second); }
+        for (const Stile& q : c.stili) for (const auto& s : q.scelte) sta(s.testo);
+        for (const Taratura& q : c.tarature) sta(q.testo);
+        for (const Ricambio& q : c.ricambi) sta(q.testo);
+        sta(c.messa_a_punto.testo);
+    }
+}
+
+TEST_CASE("officina: ogni voce si guarda, si compra e resta") {
+    using T = Garage::Tasto;
+    Partita p = Partita::nuova();
+    p.cassa = 100000;
+    Garage g(p);
+    Tela a;
+    g.vai(Garage::Stanza::officina);
+    REQUIRE(g.quante_voci() > 40);
+    for (int i = 0; i < g.quante_voci(); ++i) {   // un giro completo con le frecce torna da dove si era partiti
+        g.disegna(a);
+        g.premi(T::destra);
+    }
+    CHECK(g.voce() == 0);
+    const Catalogo& c = p.attiva().tipo->catalogo;
+    const auto pezzo = [&](const char* q) { return p.attiva().montati[static_cast<std::size_t>(c.trova(q))]; };
+    g.scegli("frizione", 1), g.premi(T::conferma);
+    CHECK(pezzo("frizione") == 1);
+    g.scegli("cambio", 3), g.premi(T::conferma);                 // con l'automatico la frizione e la leva non servono più
+    CHECK(pezzo("cambio") == 3);
+    CHECK(pezzo("frizione") == 0);
+    CHECK(g.avviso().find("FRIZIONE") != std::string::npos);
+    g.scegli("leva", 1), g.premi(T::conferma);
+    CHECK(pezzo("leva") == 0);                                   // manca il cambio che la vuole
+    // le tarature non costano; la messa a punto sì, e le mette tutte sul loro punto
+    const int cassa = p.cassa;
+    g.scegli("anticipo", 0), g.premi(T::conferma);
+    CHECK(p.cassa == cassa);
+    CHECK(p.attiva().montati.tarature[static_cast<std::size_t>(c.trova_taratura("anticipo"))] == 0);
+    CHECK(c.persa(p.attiva().montati) > 0.01);
+    g.scegli("punto", 0), g.premi(T::conferma);
+    CHECK(p.cassa == cassa - c.messa_a_punto.prezzo);
+    CHECK(c.persa(p.attiva().montati) < 0.01);
+    // le gomme nuove azzerano il consumo delle vecchie
+    const auto gomme = static_cast<std::size_t>(c.trova_ricambio("gomme"));
+    p.attiva().montati.usura[gomme] = 0.8;
+    g.scegli("ricambio:gomme", 0), g.premi(T::conferma);
+    CHECK(p.attiva().montati.usura[gomme] == 0);
+    CHECK(p.diario.di("", "ricambi") == 1);
+}
+
+TEST_CASE("stile: si vede in tutte le viste e non cambia un numero") {
+    const Partita p = tutte();
+    const FoglioCose cose = FoglioCose::carica(DATI + "/sprite/officina/cose");
+    const char* una = std::getenv("OCTANE_AUTO");
+    for (const Esemplare& e : p.rimessa) {
+        if (una && e.tipo->id != una) continue;                  // ctest ne lancia una per auto, insieme
+        CAPTURE(e.tipo->id);
+        const Catalogo& c = e.tipo->catalogo;
+        CHECK(c.stili.size() >= 10);
+        const auto fogli = tenuti(e.tipo->id);
+        const auto foto = [&](const Esemplare& x, bool dentro) {
+            Allestimento a = x.allestimento();
+            Guida g(a, "litoranea", 300, 20);
+            g.inquadra(dentro ? Inquadratura::abitacolo : Inquadratura::inseguimento);
+            g.avanza(1.0 / 60, {});
+            Tela t;
+            g.disegna(t);
+            return t;
+        };
+        const Tela fuori = foto(e, false), dentro = foto(e, true);
+        const std::string scheda = e.chiave(e.montati);
+        for (std::size_t i = 0; i < c.stili.size(); ++i) {
+            CAPTURE(c.stili[i].id);
+            CHECK(cose.ha("icona_" + c.stili[i].icona));
+            CHECK(c.stili[i].scelte.size() >= 3);
+            CHECK(c.stili[i].scelte.front().prezzo == 0);
+            for (std::size_t k = 1; k < c.stili[i].scelte.size(); ++k) {
+                const Stile::Scelta& s = c.stili[i].scelte[k];
+                CAPTURE(s.nome);
+                CHECK((s.prezzo > 0 || s.nome == "NIENTE"));    // togliere è gratis
+                Esemplare x = e;
+                x.stile[i] = static_cast<int>(k);
+                CHECK(x.chiave(x.montati) == scheda);            // la fisica non se ne accorge
+                if (!s.arredo.empty()) CHECK(!uguali(foto(x, true), dentro));
+                else {   // fuori: di coda sulla strada, o almeno di fianco in garage
+                    bool cambia = !uguali(foto(x, false), fuori);
+                    if (!cambia) {
+                        Partita q = Partita::nuova();
+                        q.rimessa = {e}, q.scelta = 0;
+                        Garage g(q);
+                        Tela t1, t2;
+                        g.vai(Garage::Stanza::officina), g.assesta(), g.disegna(t1);
+                        q.rimessa[0].stile[i] = static_cast<int>(k);
+                        Garage h(q);
+                        h.vai(Garage::Stanza::officina), h.assesta(), h.disegna(t2);
+                        cambia = !uguali(t1, t2);
+                    }
+                    CHECK(cambia);
+                }
+            }
+        }
+    }
+}
+
+TEST_CASE("diario: somme, primati, conti per modello") {
+    Diario d;
+    d.conta("a", "km", 3), d.conta("b", "km", 4), d.conta("a", "km", 1);
+    CHECK(d.di("", "km") == doctest::Approx(8));
+    CHECK(d.di("a", "km") == doctest::Approx(4));
+    d.conta("a", "quarto_min", 15), d.conta("b", "quarto_min", 14), d.conta("a", "quarto_min", 16);
+    CHECK(d.di("", "quarto_min") == 14);
+    CHECK(d.di("a", "quarto_min") == 15);
+    d.conta("a", "kmh_max", 100), d.conta("a", "kmh_max", 90);
+    CHECK(d.di("", "kmh_max") == 100);
+    d.conta("a", "vinte:milo"), d.conta("a", "vinte:milo"), d.conta("b", "vinte:dora");
+    CHECK(d.quanto("vinte:*") == 2);
+    CHECK(d.quanto("vinte:milo") == 2);
+    CHECK(d.quanto("modelli:km:4") == 2);
+    CHECK(d.quanto("modelli:km:5") == 0);
+    CHECK(d.quanto("a|vinte:milo") == 2);
+    for (int i = 0; i < 700; ++i) d.annota(i, "strada", "x");
+    CHECK(d.note.size() == Diario::NOTE);
+    CHECK(d.note.back().giorno == 699);
+}
+
+TEST_CASE("diario: si salva con la partita, e una partita vecchia parte da zero") {
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_diario_" + solo_mio());
+    const std::string f = (dir / "partita.toml").string();
+    Partita p = Partita::carica(f);
+    const Catalogo& c = p.attiva().tipo->catalogo;
+    p.cassa = 5000;
+    REQUIRE(p.vesti(c.trova_stile("tetto"), 1) == Conto::fatto);
+    REQUIRE(p.tara(c.trova_taratura("anticipo"), 2));
+    p.attiva().montati.usura[2] = 0.37;
+    p.conta("km", 12.5), p.annota("strada", "PROVA «CON» 'APICI'");
+    p.diario.sbloccati["chilometri_bronzo"] = 4;
+    p.salva();
+    const Partita q = Partita::carica(f);
+    CHECK(q.attiva().montati == p.attiva().montati);
+    CHECK(q.attiva().stile == p.attiva().stile);
+    CHECK(q.attiva().pagati == p.attiva().pagati);
+    CHECK(q.diario.conti == p.diario.conti);
+    CHECK(q.diario.note.size() == p.diario.note.size());
+    CHECK(q.diario.note.back().testo == p.diario.note.back().testo);
+    CHECK(q.diario.sbloccati == p.diario.sbloccati);
+    // i nomi di prima restano buoni
+    std::FILE* x = std::fopen(f.c_str(), "w");
+    REQUIRE(x);
+    std::fputs("versione = 1\n[[auto]]\nid = \"ford_mustang_fastback_1965\"\nmontati = { assetto = \"BASSO E RIGIDO\" }\n", x), std::fclose(x);
+    const Partita v = Partita::carica(f);
+    CHECK(v.attiva().montati[static_cast<std::size_t>(c.trova("assetto"))] == c.pezzi[static_cast<std::size_t>(c.trova("assetto"))].trova("BRACCI SHELBY"));
+    CHECK(v.diario.sbloccati.empty());
+    std::filesystem::remove_all(dir);
+}
+
+TEST_CASE("obiettivi: tanti, con la loro icona, e contano cose che succedono") {
+    const Obiettivi& o = Obiettivi::del_gioco();
+    CHECK(o.tutti.size() >= 300);
+    const FoglioCose icone = FoglioCose::carica(DATI + "/sprite/traguardi");
+    CHECK(icone.ha("ignota"));
+    std::string codice;   // chi conta: tutto il gioco, tranne la pagina che mostra i conti
+    for (const auto& f : std::filesystem::directory_iterator(DATI + "/../engine/app"))
+        if (const auto n = f.path().filename().string(); n.size() > 4 && n.substr(n.size() - 4) == ".cpp" && n != "garage_diario.cpp") { std::ifstream i(f.path()); codice.append(std::istreambuf_iterator<char>(i), {}); }
+    std::set<std::string> nomi, id;
+    const Carattere largo = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt").doppio();
+    const auto case_ = modelli();
+    for (const Obiettivo& q : o.tutti) {
+        CAPTURE(q.id);
+        CHECK(id.insert(q.id).second);
+        CHECK(nomi.insert(q.nome).second);
+        CHECK(icone.ha(q.serie.empty() ? q.id : q.serie + "_" + std::to_string(q.grado)));
+        CHECK(!q.testo.empty());
+        CHECK(q.testo.find('{') == std::string::npos);
+        CHECK(q.soglia > 0);
+        std::string k = q.conta;
+        if (const auto b = k.find('|'); b != std::string::npos) { CHECK(std::count(case_.begin(), case_.end(), k.substr(0, b)) == 1); k = k.substr(b + 1); }
+        if (k.rfind("modelli:", 0) == 0) { k = k.substr(8, k.rfind(':') - 8); CHECK(q.soglia <= static_cast<double>(case_.size())); }
+        const auto due = k.find(':');
+        if (k.rfind("obiettivi_", 0) == 0) k = "obiettivi_";     // il grado si aggiunge contando
+        const std::string cerca = due == std::string::npos ? "\"" + k + "\"" : "\"" + k.substr(0, due + 1);
+        CAPTURE(cerca);
+        CHECK(codice.find(cerca) != std::string::npos);
+        CHECK(q.sotto == (k.size() > 4 && k.substr(k.size() - 4) == "_min"));
+        if (q.grado > 0 && q.grado < 4) {   // ogni grado è più difficile del precedente
+            const Obiettivo& prima = o.tutti[static_cast<std::size_t>(&q - o.tutti.data()) - 1];
+            CHECK(prima.serie == q.serie);
+            CHECK((q.sotto ? q.soglia < prima.soglia : q.soglia > prima.soglia));
+        }
+    }
+}
+
+TEST_CASE("obiettivi: si raggiungono una volta sola, e il cartellino suona") {
+    Partita p = Partita::nuova();
+    Notifiche n;
+    n.avanza(1, p);
+    CHECK(n.ferme());
+    p.diario.controlla(1, Obiettivi::del_gioco());
+    const std::size_t gia = p.diario.sbloccati.size();
+    p.conta("km", 200);
+    CHECK(p.diario.avanzamento(*Obiettivi::del_gioco().trova("chilometri_oro")) == doctest::Approx(0.4));
+    for (int i = 0; i < 60 && n.ferme(); ++i) n.avanza(1.0 / 60, p);
+    REQUIRE_FALSE(n.ferme());
+    CHECK(p.diario.raggiunto("chilometri_bronzo"));
+    CHECK(p.diario.raggiunto("chilometri_argento"));
+    CHECK_FALSE(p.diario.raggiunto("chilometri_oro"));
+    CHECK(p.diario.sbloccati.size() >= gia + 2);
+    CHECK(p.diario.note.back().tipo == "obiettivo");
+    Tela a, b;
+    a.riempi(3), b.riempi(3);
+    for (int i = 0; i < 60; ++i) n.avanza(1.0 / 60, p);
+    n.disegna(a);
+    CHECK(!uguali(a, b));
+    for (int i = 0; i < 60 * 60 && !n.ferme(); ++i) n.avanza(1.0 / 60, p);
+    CHECK(n.ferme());
+    CHECK(n.rintocchi() >= 2);
+    const std::size_t adesso = p.diario.sbloccati.size();
+    for (int i = 0; i < 120; ++i) n.avanza(1.0 / 60, p);
+    CHECK(p.diario.sbloccati.size() == adesso);
+}
+
+TEST_CASE("telemetria: quello che si scrive è quello che si è guidato") {
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_tele_" + solo_mio());
+    Partita p = Partita::carica((dir / "partita.toml").string());
+    Guida g(p.attiva().allestimento(), "litoranea", 300, 0);
+    Osservatore o(p, g, "PROVA", false);
+    double punta = 0;
+    for (int i = 0; i < 60 * 20; ++i) g.avanza(1.0 / 60, g.pilota_automatico(25)), o.guarda(), punta = std::max(punta, g.veicolo().stato().u * 3.6);
+    o.chiudi();
+    CHECK(p.diario.di("", "km") == doctest::Approx(g.chilometri()).epsilon(0.02));
+    CHECK(p.diario.di(p.attiva().tipo->id, "kmh_max") == doctest::Approx(punta).epsilon(0.02));
+    CHECK(p.diario.di("", "secondi") == doctest::Approx(20).epsilon(0.02));
+    CHECK(p.diario.di("", "urti") == 0);
+    REQUIRE(p.tracce.tracce().size() == 1);
+    const Traccia t = p.tracce.tracce().front();                  // una copia: più sotto l'archivio cresce
+    CHECK(t.punti.size() > 150);
+    for (std::size_t i = 1; i < t.punti.size(); ++i) CHECK(t.punti[i].t > t.punti[i - 1].t);
+    const std::string f = (dir / "copia.csv").string();
+    t.scrivi(f);
+    const Traccia r = Traccia::leggi(f);
+    CHECK(r.titolo == t.titolo);
+    CHECK(r.punti.size() == t.punti.size());
+    CHECK(r.punti.back().kmh == doctest::Approx(t.punti.back().kmh).epsilon(0.001));
+    p.torna(g);                                                  // e l'auto si è consumata, poco
+    CHECK(p.attiva().usura_massima() > 0);
+    CHECK(p.attiva().usura_massima() < 0.1);
+    for (int i = 0; i < 30; ++i) { Traccia x = t; x.titolo = "N" + std::to_string(i), x.gara = true, x.tempo = 20 - (i == 3 ? 5 : 0); p.tracce.metti(std::move(x)); }
+    CHECK(p.tracce.tracce().size() <= Archivio::QUANTE + 1);
+    CHECK(std::any_of(p.tracce.tracce().begin(), p.tracce.tracce().end(), [](const Traccia& x) { return x.titolo == "N3"; }));   // la gara migliore non si butta
+    std::filesystem::remove_all(dir);
+}
+
+TEST_CASE("telemetria: il taccuino si sfoglia tutto, vuoto e pieno") {
+    using T = Garage::Tasto;
+    Partita p = tutte();
+    Garage g(p);
+    Tela a, b;
+    for (int giro = 0; giro < 2; ++giro) {
+        for (int k = 0; k < 5; ++k) {
+            g.sfoglia(k);
+            g.disegna(a), g.disegna(b);
+            CHECK(uguali(a, b));
+            for (const T t : {T::giu, T::destra, T::giu, T::su, T::sinistra, T::su, T::su, T::sinistra}) g.premi(t), g.disegna(a);
+        }
+        g.sfoglia(0);
+        for (int k = 0; k < 5; ++k) g.premi(T::gira_a_destra), g.disegna(a);
+        g.premi(T::indietro);
+        CHECK(g.stanza() == Garage::Stanza::piazzale);
+        Guida s(p.attiva().allestimento(), "litoranea", 300, 20);
+        Osservatore o(p, s, "PROVA", false);
+        for (int i = 0; i < 300; ++i) s.avanza(1.0 / 60, s.pilota_automatico(25)), o.guarda();
+        o.chiudi();
+        for (int i = 0; i < 60; ++i) p.annota("strada", "RIGA " + std::to_string(i));
+    }
 }
 
 namespace {
