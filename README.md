@@ -134,11 +134,93 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione** e una prima **guida libera** sulla Litoranea, senza gare, traffico né suono. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con sette rivali e la **guida libera** sulla Litoranea, tutti con il suono. Mancano ancora le altre strade, il traffico, l'usato e la gara per il libretto. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
-Il nucleo:
+### Il garage
+
+![Il piazzale di Pacific Motors al tramonto, con la Mustang fra le pozze](docs/img/garage.png)
+
+Si parte con tre auto in rimessa e 950 dollari. Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova o in pista, si esce in strada o si lavora una giornata per 50 dollari.
+
+![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
+
+- **Ogni pezzo cambia la scheda tecnica**, e il nucleo simula l'auto che ne esce. Tredici gruppi per auto, da aspirazione a peso, con varianti proprie: [formato e misure](data/officina/FORMATO.md).
+- **La lavagna misura prima di comprare.** Il nucleo rifà in sottofondo scatto, quarto di miglio, velocità massima, frenate e curva, con e senza il pezzo. Le combinazioni contano: su una Mustang di serie il ponte corto peggiora i tempi, con camme spinte e gomme morbide li migliora.
+- **Le scorte restano.** Un pezzo pagato si smonta e si rimonta gratis.
+- **Benzina, chilometri e danni passano dalla strada al garage** e viceversa. L'assetto ribassato si vede anche mentre si guida.
+- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il 221 a valvole laterali, il 289 e il 440 sono tre motori diversi. Aspirazione e scarico sono quelli montati.
+
+![Il banco prova: il 440 della Daytona con il compressore e le curve di coppia e potenza](docs/img/garage_banco.png)
+
+La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di testo leggibile. Per ricominciare basta rinominarlo.
+
+| Nel garage | Effetto |
+|---|---|
+| Destra e sinistra | scelgono l'attività o il pezzo |
+| Su e giù | cambiano auto o variante |
+| Invio, Esc | entra, monta o paga; torna indietro |
+| Q, E | girano l'auto sul piazzale |
+| Mouse | un clic su pulsanti, icone, frecce e prezzo |
+
+### La pista
+
+![La partenza alla Pacific Dragstrip: la Mustang e la Daytona sotto l'albero verde](docs/img/pista.png)
+
+Alla Pacific Dragstrip si sfidano sette rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
+
+![La schermata della sfida: le due auto a confronto, il ritratto di Nina, la posta](docs/img/pista_sfida.png)
+
+- **I rivali hanno la stessa fisica di chi gioca.** Nel file [`data/piloti.toml`](data/piloti.toml) ci sono solo l'auto, i pezzi montati e la mano: quanto tardano a partire, a quanti giri, quanto sanno dosare il gas.
+- **Nessun aiuto nascosto.** Chi insegue non riceve potenza e chi è in testa non rallenta.
+- **Si vince con la testa e con la chiave inglese.** Conta chi arriva primo, non chi fa il tempo migliore: una buona partenza batte un'auto poco più veloce. Chi parte prima del verde ha perso.
+- **La borsa** la mette l'organizzazione: piena alla prima vittoria, un quarto dalla seconda. Chi perde prende 10 dollari di presenza.
+- **La posta** si sceglie, fino a 100 dollari. Un rivale che si vede battuto dai numeri punta meno, o non punta.
+- **Lo scontrino** ha reazione, cinque parziali, velocità all'ottavo e al quarto di miglio. Il record resta scritto sull'auto.
+
+| Rivale | Auto | Quarto di miglio | Borsa |
+|---|---|---|---|
+| Milo | Ford V8 Tudor 1932 | 21,2 s a 101 km/h | $50 |
+| Dora | Ford V8 Tudor 1932, preparata | 18,7 s a 115 km/h | $75 |
+| Luna | Mustang Fastback 1965, ponte corto | 16,0 s a 145 km/h | $100 |
+| Axel | Charger Daytona 1969, di serie | 14,7 s a 160 km/h | $130 |
+| Nina | Mustang Fastback 1965, preparata | 14,3 s a 165 km/h | $170 |
+| Rex | Charger Daytona 1969, preparata | 13,3 s a 179 km/h | $220 |
+| Vega | Charger Daytona 1969, con il compressore | 12,8 s a 191 km/h | $320 |
+
+Vega accetta solo chi ne ha già battuti tre. Con le auto di serie la Mustang fa 15,9 s, la Daytona 15,0 e la Ford del 1932 21,9. Al banco prova risultano 16,0, 14,9 e 22,3.
+
+![La gara vista di fianco, con il pubblico in tribuna](docs/img/pista_fianco.png)
+
+![Lo scontrino di una gara vinta contro Luna](docs/img/pista_scontrino.png)
+
+| In pista | Effetto |
+|---|---|
+| Su o W | gas: prima del verde si tengono i giri |
+| Spazio o Invio | lascia la frizione. In Turismo, con il gas premuto, parte da sola 0,22 s dopo il verde: a mano si può fare meglio |
+| Q, E | marcia sotto, marcia sopra |
+| V | cambia vista |
+| F1 | aiuti, solo prima dell'albero |
+| Spazio, dopo il traguardo | salta la frenata |
+| Esc | ritiro |
+
+### Il suono
+
+Non ci sono registrazioni: il suono si calcola mentre si gioca, dal regime e dal carico che escono dal nucleo.
+
+- **Ogni scoppio parte dal suo cilindro**, nell'ordine d'accensione di quel motore e nel tubo della sua bancata. Il borbottio dei V8 viene da lì: due scoppi di fila finiscono ogni tanto dallo stesso lato.
+- **I pezzi si sentono.** Lo scarico aperto è più forte e più secco, le camme spinte fanno zoppicare il minimo, il compressore fischia.
+- **Gomme, vento, folla, mare e urti** seguono quello che succede. L'auto rivale si sente dalla sua parte e cambia tono quando passa.
+- Dall'abitacolo lo scarico arriva più cupo. **M** toglie e rimette il suono, ovunque.
+
+Il timbro è verificato con misure e non ancora a orecchio. Per ascoltarlo senza giocare:
+
+```bash
+engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965 --rivale dodge_charger_daytona_1969
+```
+
+### Il nucleo
 
 - quattro ruote indipendenti con gomme che cedono al carico e slittano, motore, frizione, convertitore, differenziale, sospensioni e freni che si scaldano;
 - una scheda per auto in [`data/auto/`](data/auto/FORMATO.md), con la fonte di ogni valore e il suo grado: documento d'epoca, fonte secondaria o stima;
@@ -149,6 +231,8 @@ Il nucleo:
 
 Le schede sono sei su sessanta: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
+### La grafica
+
 La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'ambiente è quello della versione Python, portato a 960 × 540. Le regole sono in [02_STILE.md](docs/02_STILE.md):
 
 - **niente poligoni a schermo**: fondale che scorre, mare a righe, strada a strisce e sprite dal più lontano al più vicino;
@@ -156,14 +240,16 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - **vernici e luci dei freni** scambiando gli indici della tavolozza;
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
-- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Per ora accompagna e non sa scansarsi: non c'è ancora una gara;
+- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; le gare si fanno in pista;
 - tre auto pronte: Mustang Fastback 1965, Charger Daytona 1969 e Ford V8 Tudor 1932. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
-- dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
+- dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora, e cerchi e motori nuovi non cambiano il disegno dell'auto.
 
 ![La stessa auto vista da tante angolazioni](docs/img/simulatore_vedute.png)
 
 ![I tre posti di guida e la vista di fianco](docs/img/simulatore_abitacoli.png)
+
+### Provarlo
 
 Progetto e tappe sono in [00_VISIONE.md](docs/00_VISIONE.md), il censimento di luoghi e attività in [01_LUOGHI_E_ATTIVITA.md](docs/01_LUOGHI_E_ATTIVITA.md).
 
@@ -178,23 +264,30 @@ engine/build/collaudo
 ```
 
 ```bash
-engine/build/app/octane --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
+engine/build/app/octane
+```
+
+Si apre il garage. Per andare subito in strada con un'auto di serie, senza partita:
+
+```bash
+engine/build/app/octane --strada --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
 ```
 
 Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista.
 
-| Tasto | Effetto |
+| In strada | Effetto |
 |---|---|
 | Frecce o WASD | gas, freno e sterzo |
 | Q, E | marcia sotto, marcia sopra |
 | Spazio, Maiusc | freno a mano, frizione |
 | V | cambia vista: da dietro, abitacolo, di fianco |
 | G | guida automatica |
-| R | rimette l'auto in corsia, riparata e con almeno dieci litri di benzina |
+| R | rimette l'auto in corsia con le ruote dritte e almeno dieci litri di benzina; le ammaccature si pagano in officina |
+| Esc | torna al garage |
 | F1 | aiuti: Turismo, Sportivo, Esperto |
-| F2, F11, P | strumenti, schermo intero, pausa |
+| F2, F11, P, M | strumenti, schermo intero, pausa, suono |
 
-Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede in media 6 ms da dietro, 5 ms di fianco e 15 ms dall'abitacolo; con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
+Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede in media 6 ms da dietro, 5 ms di fianco e 15 ms dall'abitacolo, da 3 a 7 ms in pista, 2 ms nel garage; con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
 
 ## Sviluppo e test
 

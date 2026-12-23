@@ -1,0 +1,107 @@
+# Il catalogo dell'officina per la Charger Daytona. Formato e gradi delle fonti in FORMATO.md
+motore = "mopar_440"
+scoppi = "SDDSDSSD"   # la bancata di ogni scoppio (D destra, S sinistra): ordine 1-8-4-3-6-5-7-2, cilindri dispari a sinistra
+
+[[pezzo]]
+id = "aspirazione"
+scelte = [
+  { nome = "QUADRICORPO DI SERIE", testo = "Il quattro corpi del 440 Magnum: tanta coppia già da poco sopra il minimo." },
+  { nome = "TRE DOPPI CORPI", prezzo = 290, testo = "Tre carburatori in fila: in città ne lavora uno solo, a tutto gas si aprono gli altri due.", figura = 1, cambia = ["motore.potenza_hp * 1.05", "motore.potenza_giri * 1.02", "motore.coppia_lbft * 1.02", "telaio.massa_kg + 7"] },
+  { nome = "COMPRESSORE VOLUMETRICO", prezzo = 890, testo = "Una carcassa grande come una valigia sopra il motore. Serve una coppia di gomme al mese.", figura = 2, cambia = ["motore.potenza_hp * 1.30", "motore.coppia_lbft * 1.28", "motore.compressione * 0.88", "telaio.massa_kg + 46", "telaio.ripartizione_ant + 0.010", "liquidi.radiatore * 0.80"] },
+]
+
+[[pezzo]]
+id = "testate"
+scelte = [
+  { nome = "DI SERIE", testo = "Camere a cuneo e compressione 9,7:1." },
+  { nome = "LUCIDATE", prezzo = 110, testo = "Condotti spianati a mano: il grande blocco ha sempre fame d'aria.", cambia = ["motore.potenza_hp * 1.05", "motore.coppia_lbft * 1.02"] },
+  { nome = "VALVOLE GRANDI", prezzo = 270, testo = "Teste lavorate, valvole più larghe, compressione 10,8:1.", cambia = ["motore.potenza_hp * 1.11", "motore.potenza_giri * 1.05", "motore.coppia_lbft * 1.04", "motore.coppia_giri * 1.03", "motore.compressione = 10.8"] },
+]
+
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "DI SERIE", testo = "Tutta la forza in basso: il motore non ha bisogno di girare." },
+  { nome = "STRADALE", prezzo = 145, testo = "Più incrocio e punterie meccaniche: guadagna in alto senza svuotarsi sotto.", cambia = ["motore.potenza_hp * 1.09", "motore.potenza_giri * 1.08", "motore.coppia_giri * 1.08", "motore.massimo_giri + 500", "motore.minimo_giri + 120"] },
+  { nome = "DA CORSA", prezzo = 290, testo = "Per i superovali: sotto i 3500 giri borbotta, sopra è una valanga.", cambia = ["motore.potenza_hp * 1.18", "motore.potenza_giri * 1.20", "motore.coppia_lbft * 0.98", "motore.coppia_giri * 1.24", "motore.massimo_giri + 1100", "motore.minimo_giri + 300"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [
+  { nome = "DOPPIO DI SERIE", testo = "Collettori in ghisa e due tubi con i silenziatori." },
+  { nome = "DOPPIO LIBERO", prezzo = 85, testo = "Silenziatori corti a flusso dritto.", figura = 1, cambia = ["motore.resa * 1.03"] },
+  { nome = "COLLETTORI TUBOLARI", prezzo = 210, testo = "Quattro tubi uguali per lato, aperti sotto le porte.", figura = 2, cambia = ["motore.resa * 1.08", "telaio.massa_kg - 17"] },
+]
+
+[[pezzo]]
+id = "radiatore"
+scelte = [
+  { nome = "DI SERIE", testo = "Dietro al muso chiuso l'aria arriva solo dalla feritoia in basso." },
+  { nome = "MAGGIORATO", prezzo = 135, testo = "Massa radiante a quattro file e ventola a sei pale.", cambia = ["liquidi.radiatore * 1.40", "liquidi.ebollizione_c + 5", "telaio.massa_kg + 6"] },
+]
+
+[[pezzo]]
+id = "frizione"
+nome = "CONVERTITORE"
+scelte = [
+  { nome = "DI SERIE", testo = "Convertitore di coppia con stallo a 2200 giri. Con il cambio manuale non conta." },
+  { nome = "STRETTO", prezzo = 130, testo = "Stallo a 1800 giri: slitta meno, e quello che non slitta arriva alle ruote. Con il cambio manuale non conta.", cambia = ["trasmissione.stallo_giri = 1800"] },
+]
+
+[[pezzo]]
+id = "cambio"
+scelte = [
+  { nome = "AUTOMATICO A 3", testo = "Il tre marce automatico: robusto, svelto, instancabile." },
+  { nome = "PASSAGGI SECCHI", prezzo = 70, testo = "Corpo valvole modificato: le marce entrano con un colpo. Il cronometro non se ne accorge, il collo sì.", cambia = ["trasmissione.tempo_cambiata_s * 0.62"] },
+  { nome = "4 MARCE MANUALE", prezzo = 340, testo = "Quattro marce con la leva a impugnatura e una frizione da uomo di fatica.", cambia = ["trasmissione.tipo = manuale", "trasmissione.rapporti = 2.65 1.93 1.39 1.00", "trasmissione.frizione_nm = 900", "trasmissione.tempo_cambiata_s = 0.42", "trasmissione.rendimento * 1.02", "telaio.massa_kg - 12"] },
+]
+
+[[pezzo]]
+id = "ponte"
+scelte = [
+  { nome = "3,23", testo = "Il rapporto di serie con l'automatico: nato per le velocità alte." },
+  { nome = "2,94", prezzo = 90, testo = "Più lungo: con quel muso si va dove le altre non arrivano.", cambia = ["trasmissione.ponte = 2.94"] },
+  { nome = "3,55", prezzo = 90, testo = "Il giusto mezzo fra autostrada e semaforo, se le gomme tengono.", cambia = ["trasmissione.ponte = 3.55"] },
+  { nome = "3,91", prezzo = 110, testo = "Da quarto di miglio, con camme spinte e gomme da corsa.", cambia = ["trasmissione.ponte = 3.91"] },
+  { nome = "4,10", prezzo = 160, testo = "Ponte rinforzato con la corona più grande: pesa, ma non si rompe.", cambia = ["trasmissione.ponte = 4.10", "telaio.massa_kg + 16"] },
+]
+
+[[pezzo]]
+id = "differenziale"
+scelte = [
+  { nome = "APERTO", testo = "Una striscia nera sola a ogni partenza." },
+  { nome = "AUTOBLOCCANTE", prezzo = 135, testo = "Due strisce nere. Sul dritto cambia poco: si sente all'uscita delle curve.", cambia = ["trasmissione.autobloccante = si"] },
+]
+
+[[pezzo]]
+id = "gomme"
+scelte = [
+  { nome = "CINTURATE F70-14", testo = "Le larghe di serie, con la riga bianca." },
+  { nome = "RADIALI", prezzo = 150, testo = "Più precise e più scorrevoli; quando mollano, mollano prima.", cambia = ["gomme.aderenza * 1.05", "gomme.deriva_picco_gradi * 0.80", "gomme.coda * 0.97", "gomme.rotolamento * 0.82", "gomme.sensibilita_carico * 0.90"] },
+  { nome = "SEMISLICK", prezzo = 260, testo = "Mescola tenera da superovale: larghe, lisce e affamate.", cambia = ["gomme.aderenza * 1.20", "gomme.deriva_picco_gradi * 0.74", "gomme.coda * 0.96", "gomme.rotolamento * 1.20", "gomme.massa_ruota_kg + 2"] },
+]
+
+[[pezzo]]
+id = "freni"
+scelte = [
+  { nome = "TAMBURI RINFORZATI", testo = "Tamburi da undici pollici: per fermare 1850 chili ci vuole spazio." },
+  { nome = "GUARNIZIONI METALLICHE", prezzo = 95, testo = "Ferodi sinterizzati: la prima frenata è uguale, la quinta no.", cambia = ["freni.decelerazione_g * 1.06", "freni.massa_ant_kg * 1.5", "freni.massa_post_kg * 1.5"] },
+  { nome = "DISCHI DAVANTI", prezzo = 310, testo = "Dischi ventilati con pinze a quattro pistoncini.", cambia = ["freni.ant = disco", "freni.decelerazione_g * 1.09", "freni.ripartizione_ant = 0.68", "freni.massa_ant_kg + 2"] },
+]
+
+[[pezzo]]
+id = "assetto"
+scelte = [
+  { nome = "DI SERIE", testo = "Barre di torsione già rinforzate in fabbrica." },
+  { nome = "DA SUPEROVALE", prezzo = 180, testo = "Barre di torsione più grosse, tutto più basso di 50 mm davanti e 35 dietro.", ribasso = [50, 35], cambia = ["sospensioni_ant.molla_n_mm * 1.40", "sospensioni_ant.barra_n_mm * 1.40", "sospensioni_ant.compressione_ns_m * 1.35", "sospensioni_ant.estensione_ns_m * 1.35", "sospensioni_ant.corsa_mm - 25", "sospensioni_post.molla_n_mm * 1.30", "sospensioni_post.compressione_ns_m * 1.30", "sospensioni_post.estensione_ns_m * 1.30", "sospensioni_post.corsa_mm - 20", "telaio.baricentro_mm - 40", "aerodinamica.cx * 0.98"] },
+  { nome = "DA ACCELERAZIONE", prezzo = 150, testo = "Muso su, balestre asimmetriche, batteria nel bagagliaio: il ponte non scalcia più.", ribasso = [-50, 5], cambia = ["sospensioni_ant.molla_n_mm * 0.82", "sospensioni_ant.barra_n_mm * 0.30", "sospensioni_ant.estensione_ns_m * 0.65", "sospensioni_post.antiaffondamento = 0.72", "telaio.baricentro_mm + 25", "aerodinamica.cx * 1.04", "telaio.ripartizione_ant - 0.02"] },
+]
+
+[[pezzo]]
+id = "peso"
+scelte = [
+  { nome = "COMPLETA", testo = "Sedili separati, consolle e tutto il resto." },
+  { nome = "ALLEGGERITA", prezzo = 70, testo = "Via il sedile dietro, i tappeti e l'insonorizzante: 74 kg in meno.", cambia = ["telaio.massa_kg - 74"] },
+  { nome = "DA CORSA", prezzo = 330, testo = "Vetri in plastica, porte svuotate, un sedile solo: 165 kg in meno.", cambia = ["telaio.massa_kg - 165", "telaio.baricentro_mm - 8"] },
+]

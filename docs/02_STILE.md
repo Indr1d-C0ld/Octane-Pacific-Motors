@@ -72,7 +72,38 @@ Si cambiano con il tasto V.
 
 Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
 
-## 6. Da correggere
+## 6. Il garage
+
+![Il piazzale](img/garage.png)
+
+Tre stanze, con la composizione di `gioco/`: il piazzale al tramonto, l'officina, il banco prova. Fascia alta di 36 righe con nome, giorno e cassa; scena di 364; quadro di 140.
+
+- **Le scene** (`tools/stile/officina.py`) sono dipinte da un programma, un pezzo di arredo alla volta. Le luci sono gradini di tinta con la scacchiera sul confine, non sfumature.
+- **L'auto** è lo stesso foglio della strada, alla misura più grande: 133 pixel per metro sul piazzale, 94 in officina. Cassa e ruote sono strati separati, quindi l'assetto scende davvero e sul ponte le ruote pendono.
+- **Le pozze** hanno una maschera (`piazzale_acqua.png`): il riflesso è l'auto capovolta, scurita e mossa di uno o due pixel.
+- **I motori in sezione** (`tools/stile/officina_pezzi.py`) sono 48 disegni per due giri dell'albero. Alesaggio, corsa e biella sono quelli veri alla stessa scala; basamento, teste e condotti sono a occhio.
+- **Icone** di 48 pixel, una per gruppo di pezzi.
+
+![Il motore a valvole laterali della Ford del 1932, preparato](img/garage_banco_1932.png)
+
+## 7. La pista
+
+![La partenza vista da dietro](img/pista.png)
+
+La Pacific Dragstrip ha lo stesso tramonto della Litoranea, con la città al posto del mare. La dipinge `tools/stile/pista.py`.
+
+- **Il pubblico** è fatto di persone, una per una, con pelle, capelli e maglia propri. Ogni tribuna ha due disegni e li alterna per conto suo, più in fretta quando la gara è tirata.
+- **L'albero** è uno sprite spento. Le lampade accese si aggiungono sopra, con un alone a scacchiera. Di fianco se ne vede una copia grande in un riquadro.
+- **Di fianco si guarda sempre dalla parte di chi gioca**: la sua auto sta davanti, il rivale dietro.
+- **Il fumo delle gomme** è di tre toni pieni con il bordo a scacchiera. Nasce solo dove il nucleo dice che la gomma slitta, e si dirada lasciando cadere pixel, non con la trasparenza.
+
+## 8. I volti
+
+![La schermata della sfida](img/pista_sfida.png)
+
+Busti di 168 × 164 pixel, sette piloti con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Le facce sono inventate: quelle degli originali non entrano nel repo.
+
+## 9. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
 - I fogli pesano circa 3,5 MB per auto. Con sessanta auto servirà ridurli, per esempio specchiando le vedute simmetriche.

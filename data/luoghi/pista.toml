@@ -1,0 +1,7 @@
+# Pacific Dragstrip: due corsie dritte, il quarto di miglio e lo spazio per fermarsi.
+# tratti: lunghezza m, raggio m (0 dritto), pendenza %
+nome = "Pacific Dragstrip"
+quota = 12.0          # m sul mare
+corsia = 5.4          # m: mezza larghezza dell'asfalto, le due corsie insieme
+banchina = 1.5        # m
+tratti = [ [1150, 0, 0.0] ]

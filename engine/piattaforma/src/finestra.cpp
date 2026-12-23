@@ -54,6 +54,8 @@ void Finestra::schermo_intero() {
     SDL_SetWindowFullscreen(finestra_, intero_);
 }
 
+void Finestra::sulla_tela(SDL_Event& e) const { SDL_ConvertEventToRenderCoordinates(renderer_, &e); }
+
 double Finestra::secondi() { return static_cast<double>(SDL_GetTicksNS()) * 1e-9; }
 
 }  // namespace octane

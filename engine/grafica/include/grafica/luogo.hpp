@@ -1,0 +1,70 @@
+#pragma once
+// Un posto dove si guida, visto dall'esterno e dal posto di guida. La Litoranea e la pista sono due luoghi: chi guida non sa quale dei due sta disegnando.
+
+#include <array>
+#include <functional>
+#include <string>
+#include <vector>
+
+#include "grafica/foglio.hpp"
+#include "grafica/percorso.hpp"
+#include "grafica/tela.hpp"
+
+namespace octane {
+
+// Da dove si guarda. Lo sguardo è sempre orizzontale; se la strada sale, a spostarsi è la riga dell'orizzonte
+struct Sguardo {
+    V3 pos;                      // nel mondo
+    float dir = 0;               // rad
+    float focale = 800, cx = 480, orizzonte = 156;
+    Rettangolo campo{0, 0, LARGHEZZA_TELA, ALTEZZA_TELA};
+
+    struct Punto { float x, y, misura, lontano; };   // schermo, px per metro, m
+    Punto proietta(V3 p) const {
+        const float c = std::cos(dir), s = std::sin(dir), dx = p.x - pos.x, dy = p.y - pos.y, z = dx * c + dy * s, m = focale / std::max(z, 0.05f);
+        return {cx + (dx * s - dy * c) * m, orizzonte + (pos.z - p.z) * m, m, z};
+    }
+};
+
+class Luogo {
+public:
+    virtual ~Luogo() = default;
+    virtual void carica_sprite(const std::string& cartella) = 0;     // data/sprite: serve solo a chi disegna
+
+    // Un'auto da incollare al suo posto fra gli altri sprite. `fondo`: la riga da cui un dosso la nasconde
+    struct Comparsa { float s; std::function<void(Tela&, int fondo)> incolla; bool oltre = false; };   // oltre: di fianco, dall'altra parte della mezzeria
+    // s: dov'è chi guarda, lungo la strada
+    virtual void disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const = 0;
+    // Di fianco: la strada è una striscia orizzontale e il mondo scorre dietro. d_occhio: lo scarto di chi guarda, + da sinistra, - da destra
+    virtual void disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const = 0;
+
+    // Quello che ferma le auto, per chi prepara gli urti: è quello che si disegna
+    struct Bordo { int id; float d; bool guardrail; float da, a; };  // scarto della faccia verso la strada, m; altrimenti è una scarpata; tratto lungo la strada
+    const std::vector<Bordo>& bordi() const { return bordi_; }
+
+    // Come ci si guida e da dove si guarda
+    struct Ripresa {
+        float corsia_mia, corsia_sua;                                // scarto dall'asse, m
+        float fianco;                                                // m fra chi guarda di fianco e la corsia di chi gioca
+        float insegue;                                               // chi sta dietro: quanta parte dello scarto dell'auto segue. 1 le sta in coda, 0 resta in mezzo alla strada
+        float fuori_destra, fuori_sinistra;                          // oltre, l'auto è persa
+        bool sempre_da_destra = false;                               // di fianco si guarda da destra anche quando si è soli
+    };
+    const Ripresa& ripresa() const { return ripresa_; }
+
+    // Quello che cambia durante una gara. Lampade per corsia (destra, sinistra), un bit ciascuna, dal basso: rossa, verde, cinque gialle, in posizione, quasi in posizione
+    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; };
+    virtual void segnali(const Segnali&) {}
+
+protected:
+    explicit Luogo(Ripresa r) : ripresa_(r) {}
+    std::vector<Bordo> bordi_;                                       // in ordine lungo la strada
+    Ripresa ripresa_;
+};
+
+// Un tratto orizzontale fra due x qualunque, tagliato sul campo
+void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8_t col);
+// Il cielo dipinto, largo un giro intero, con il sole nel mezzo: un radiante vale una focale di pixel, e i pixel non si stirano mai
+void stendi_fondale(Tela& t, const Immagine& fondale, const Sguardo& g, float sole);
+
+}  // namespace octane

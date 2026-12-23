@@ -42,7 +42,9 @@
 !/data/caratteri/
 !/data/luoghi/
 !/data/modelli/
+!/data/officina/
 !/data/palette/
+!/data/piloti.toml
 !/data/sprite/
 !/tools/
 /tools/*

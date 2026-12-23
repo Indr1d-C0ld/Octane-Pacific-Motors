@@ -8,6 +8,7 @@
 struct SDL_Window;
 struct SDL_Renderer;
 struct SDL_Texture;
+union SDL_Event;
 
 namespace octane {
 
@@ -23,6 +24,7 @@ public:
 
     void presenta(const Tela& t, const Palette& p);
     void schermo_intero();                          // alterna
+    void sulla_tela(SDL_Event& e) const;            // porta le coordinate del mouse ai pixel della tela
     static double secondi();                        // orologio monotono
 
 private:

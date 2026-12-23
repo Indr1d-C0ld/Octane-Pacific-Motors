@@ -3,13 +3,16 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string>
+#include <vector>
 
 #include "grafica/abitacolo.hpp"
 #include "grafica/caratteri.hpp"
-#include "grafica/costa.hpp"
 #include "grafica/foglio.hpp"
+#include "grafica/luogo.hpp"
+#include "suono.hpp"
 #include "grafica/modello_auto.hpp"
 #include "nucleo/aiuti.hpp"
 #include "nucleo/scontro.hpp"
@@ -19,43 +22,79 @@ namespace octane {
 
 enum class Inquadratura { inseguimento, abitacolo, fianco, N };
 
+// Un'auto pronta a uscire: la scheda con i pezzi che ha addosso, il colore, i segni dell'ultima volta
+struct Allestimento {
+    std::string id;                                            // sprite, modello e abitacolo
+    Scheda scheda;
+    std::string colore;                                        // vuoto: quello di listino
+    std::array<double, 2> ribasso{0, 0};                       // m, davanti e dietro: di quanto la cassa sta più bassa del disegno
+    double benzina = -1;                                       // litri; negativo: il pieno
+    std::array<double, SPIGOLI> ammaccatura{};
+    std::array<double, 2> storta{};
+    Voce voce;
+    bool danni_restano = false;                                // il soccorso raddrizza le ruote ma la lamiera si paga in officina
+    static Allestimento di_serie(const std::string& id, const std::string& colore = "");
+};
+
 // Un'auto sulla strada: la sua fisica, il suo pilota, la sua carrozzeria. Giocatore e rivale sono la stessa cosa
 class Mezzo {
 public:
-    Mezzo(const std::string& id, const Percorso& p, const Costa& bordi, float corsia);
+    Mezzo(const Allestimento& a, const Percorso& p, const Luogo& bordi, float corsia);
+    Mezzo(const std::string& auto_id, const Percorso& p, const Luogo& bordi, float c) : Mezzo(Allestimento::di_serie(auto_id), p, bordi, c) {}
 
-    void colloca(float s, double velocita, bool officina = false);   // benzina e temperature restano; officina: motore a posto e almeno dieci litri
+    void colloca(float s, double velocita, bool officina = false);   // benzina, temperature e danni restano; officina: tutto riparato e almeno dieci litri
     void passo(ComandiGiocatore& c);                           // un PASSO di fisica
     ComandiGiocatore pilota_automatico(double velocita) const; // tiene la sua corsia; velocita in m/s, rallenta da solo in curva
     PostoAuto posto_comune() const;                            // baricentro e prua sul mondo, in doppia precisione: per l'urto fra auto
     Posa a_terra() const;                                      // sotto l'auto, sul piano della strada
     float imbardata() const { return dir0 + static_cast<float>(veicolo->stato().imbardata); }
 
+    struct Assetto { float z, becc; };
+    Assetto assetto() const;                                   // della cassa sulle ruote: molle del nucleo più ribasso, m e rad (+ se il muso affonda)
+
+    std::string id;
+    Voce voce;
     ModelloAuto modello;
+    std::array<double, 2> ribasso{0, 0};
     std::unique_ptr<Veicolo> veicolo;
     Pilota pilota{Aiuti::turismo()};
     Comandi ultimi;
     Percorso::Posto posto{0, 0};
     float dir0 = 0, corsia;
     bool spostata = false;                                     // appena collocata a mano: i contatti in corso non valgono più
+    bool in_linea = false;                                     // ferma alla partenza: freni tirati, frizione giù, la prima dentro. Il gas fa salire i giri
+    double regime_linea = 0;                                   // rad/s: a che regime la tiene chi guida con il gas a fondo; zero: il gas va diretto al motore
     std::shared_ptr<const FoglioAuto> sprite;
     Tinte tinte{}, tinte_freno{};                              // dai colori del foglio a quelli di quest'auto, a fanali spenti e accesi
 
 private:
     Fondo fondo() const;
     std::span<const Barriera> barriere();                      // guardrail e scarpata attorno all'auto, nelle coordinate del suo stato
+    Comandi alla_linea(const ComandiGiocatore& c) const;
     const Percorso& p_;
-    const Costa& bordi_;
+    const Luogo& bordi_;
     std::array<Barriera, 3> vicine_;
     V3 origine_;                                               // dove stava l'auto quando il suo tempo è cominciato
     std::array<double, 4> giro_{};
+};
+
+// Chi dirige una gara: a ogni passo di fisica decide che cosa fanno i due piloti, poi guarda dove sono arrivati
+class Direttore {
+public:
+    virtual ~Direttore() = default;
+    virtual void prima(ComandiGiocatore& miei, ComandiGiocatore& suoi) = 0;
+    virtual void dopo() = 0;
 };
 
 class Guida {
 public:
     // rivale: id di un'altra auto, vuoto per guidare da soli
     Guida(const std::string& auto_id, const std::string& colore, const std::string& luogo, float partenza = 12.0f, double lancio = 0.0, const std::string& rivale = "",
-          float davanti = 15.0f);                             // m: dove parte il rivale, negativo se dietro
+          float davanti = 15.0f)                              // m: dove parte il rivale, negativo se dietro
+        : Guida(Allestimento::di_serie(auto_id, colore), luogo, partenza, lancio, rivale, davanti) {}
+    Guida(const Allestimento& mia, const std::string& luogo, float partenza = 12.0f, double lancio = 0.0, const std::string& rivale = "", float davanti = 15.0f)
+        : Guida(mia, luogo, rivale.empty() ? std::optional<Allestimento>{} : std::optional<Allestimento>{Allestimento::di_serie(rivale)}, partenza, lancio, davanti) {}
+    Guida(const Allestimento& mia, const std::string& luogo, const std::optional<Allestimento>& rivale, float partenza, double lancio, float davanti);
 
     void avanza(double dt, const ComandiGiocatore& g);        // dt qualunque: dentro si fanno passi interi
     ComandiGiocatore pilota_automatico(double velocita) const { return io_.pilota_automatico(velocita); }
@@ -72,9 +111,25 @@ public:
     float scarto() const { return io_.posto.d; }
     float distacco() const { return rivale_ ? rivale_->posto.s - io_.posto.s : 0.0f; }   // m, + se il rivale è davanti
     int rientri() const { return rientri_; }
+    double chilometri() const { return metri_ * 1e-3; }       // fatti da quando si è partiti
     Abitacolo::Lettura lettura() const;                       // quello che segnano gli strumenti dell'abitacolo
     std::string messaggio() const;
+    void annuncia(const std::string& s) { annuncio_ = s; }    // una riga del direttore, che viene prima delle altre
     const Mezzo* rivale() const { return rivale_.get(); }
+    Mezzo& mia() { return io_; }
+    Mezzo* sua() { return rivale_.get(); }
+    Luogo& luogo() { return *luogo_; }
+    void dirige(Direttore* d) { direttore_ = d; }             // con un direttore il rivale non segue più chi gioca, e nessuno viene rimesso in strada da solo
+    int aiuti() const { return livello_aiuti_; }              // 0 turismo, 1 sportivo, 2 esperto
+    void aiuti(int livello);
+    Inquadratura inquadratura() const { return vista_; }
+    double tempo() const { return tempo_; }
+    // Il quadro senza le fasce degli strumenti: chi ha le sue le scrive sopra
+    void disegna_scena(Tela& t);
+    QuadroSonoro suono() const;                               // quello che si sente da dove si guarda
+    const Carattere& piccolo() const { return piccolo_; }
+    const Carattere& doppio() const { return doppio_; }
+    const Carattere& grande() const { return grande_; }
     const ContattoAuto& contatto() const { return contatto_; }
 
 private:
@@ -83,10 +138,15 @@ private:
     void rifletti();
     // Incolla un'auto dove la vede `g`: sceglie la vista più vicina per angolo e distanza, poi muove la cassa sulle sospensioni di pixel interi
     void incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fondo) const;
-    Costa::Comparsa comparsa(const Mezzo& m, const Sguardo& g, bool alta) const;
+    Luogo::Comparsa comparsa(const Mezzo& m, const Sguardo& g, bool alta) const;
+    bool da_destra() const { return rivale_ || luogo_->ripresa().sempre_da_destra; }
+    float centro_fianco() const;                               // m lungo la strada: dove punta chi guarda di fianco
+    void fuma(const Mezzo& m, float h);
+    void incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const;
 
     Percorso percorso_;
-    Costa costa_;
+    std::unique_ptr<Luogo> luogo_;
+    Direttore* direttore_ = nullptr;
     Mezzo io_;
     std::unique_ptr<Mezzo> rivale_;
     ContattoAuto contatto_;                                    // fra io_ e rivale_
@@ -95,14 +155,25 @@ private:
     Palette palette_;
     Tinte ombra_{};
     Tela specchio_;
+    struct Sbuffo { V3 p; float eta = 0, vita = 0, raggio = 0; std::uint32_t seme = 0; };
+    std::vector<Sbuffo> fumo_;                                 // delle gomme che slittano
+    float da_fumare_ = 0;
+    std::uint32_t sbuffi_ = 0;
 
-    double resto_ = 0, tempo_ = 0;
+    double resto_ = 0, tempo_ = 0, metri_ = 0;
+    bool danni_restano_ = false;
+    std::string annuncio_;
     float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
     Immagine cofano_;                                          // quello che si vede oltre il parabrezza, dal posto di guida
     float dado_ = 0, vdado_ = 0;                               // i dadi appesi: un pendolo mosso dall'accelerazione
     int livello_aiuti_ = 0, rientri_ = 0;
     Inquadratura vista_ = Inquadratura::inseguimento;
 };
+
+// I fogli di un'auto, letti una volta sola finché qualcuno li tiene
+std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id);
+// Dal colore di listino alle tinte degli sprite: riempie il banco di vernice e ridipinge le seconde tinte. Lancia std::runtime_error se il colore non c'è
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco);
 
 // Le due fasce delle viste esterne, come in gioco/: sopra il percorso e il rivale, sotto velocità, giri, livelli e messaggi
 inline constexpr int FASCIA_ALTA = 36, FASCIA_BASSA = 436;

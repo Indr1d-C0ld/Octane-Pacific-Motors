@@ -1,34 +1,94 @@
 #include "guida.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
+#include <map>
+#include <mutex>
 #include <numbers>
 #include <stdexcept>
+
+#include "grafica/costa.hpp"
+#include "grafica/pista.hpp"
+#include "grafica/rumore.hpp"
+#include "pezzi.hpp"
 
 namespace octane {
 
 namespace {
 const std::string DATI = OCTANE_DATI;
 constexpr float PIG = std::numbers::pi_v<float>;
-constexpr float CORSIA_DESTRA = -1.72f, CORSIA_SINISTRA = 1.72f;
-// La vista di fianco, sempre a 9,4 m dalla corsia di destra: da soli si guarda dal monte verso il mare; con un rivale dal mare, così sta dietro e non copre l'auto di chi gioca
-constexpr float DAL_MONTE = CORSIA_DESTRA + 9.4f, DAL_MARE = CORSIA_DESTRA - 9.4f;
 float F(double v) { return static_cast<float>(v); }
-bool fuori(float d) { return d < -7.5f || d > 9.5f; }   // a destra il ciglio; a sinistra oltre la scarpata non si dovrebbe arrivare mai
+bool fuori(const Luogo& l, float d) { return d < l.ripresa().fuori_destra || d > l.ripresa().fuori_sinistra; }
+// La vista di fianco, sempre alla stessa distanza dalla corsia di chi gioca: da soli si guarda da sinistra; con un rivale da destra, così sta dietro e non copre
+float occhio_di_fianco(const Luogo& l, bool da_destra) { return l.ripresa().corsia_mia + (da_destra ? -1.0f : 1.0f) * l.ripresa().fianco; }
+
+std::unique_ptr<Luogo> apri(const std::string& nome, const Percorso& p) {
+    if (nome == "litoranea") return std::make_unique<Costa>(p, 1965);
+    if (nome == "pista") return std::make_unique<Pista>(p, 1965);
+    throw std::runtime_error("luogo sconosciuto «" + nome + "»");
+}
+std::string maiuscole(std::string s) {
+    for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    return s;
+}
 }  // namespace
 
 // ---------------------------------------------------------------- il mezzo
 
-Mezzo::Mezzo(const std::string& id, const Percorso& p, const Costa& bordi, float c)
-    : modello(ModelloAuto::carica(DATI + "/modelli/" + id + ".toml")), veicolo(std::make_unique<Veicolo>(Scheda::carica(DATI + "/auto/" + id + ".toml"))), corsia(c), p_(p), bordi_(bordi) {}
+Allestimento Allestimento::di_serie(const std::string& id, const std::string& colore) {
+    Allestimento a;
+    a.id = id, a.scheda = Scheda::carica(DATI + "/auto/" + id + ".toml"), a.colore = colore;
+    const Catalogo c = Catalogo::carica(DATI + "/officina/" + id + ".toml");
+    a.voce = octane::voce(c, c.di_serie(), a.scheda);
+    return a;
+}
+
+std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id) {
+    static std::mutex m;
+    static std::map<std::string, std::weak_ptr<const FoglioAuto>> letti;
+    const std::lock_guard blocco(m);
+    if (auto f = letti[id].lock()) return f;
+    auto f = std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + id));
+    letti[id] = f;
+    return f;
+}
+
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Rampa banco) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C
+    const auto c = std::find_if(m.colori.begin(), m.colori.end(), [&](const auto& x) { return x.first == nome; });
+    if (c == m.colori.end()) throw std::runtime_error(m.nome + ": colore sconosciuto «" + nome + "»");
+    p.vernicia(banco, c->second);
+    Tinte t = tinte_uguali();
+    p.ritingi(t, VERNICE_C, m.seconda);
+    for (std::size_t i = 0; i < 16; ++i) t[VERNICE_A * 16 + i] = static_cast<std::uint8_t>(banco * 16 + static_cast<int>(i));
+    return t;
+}
+
+Mezzo::Mezzo(const Allestimento& a, const Percorso& p, const Luogo& bordi, float c)
+    : id(a.id), voce(a.voce), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(a.scheda)), corsia(c), p_(p), bordi_(bordi) {
+    if (a.benzina >= 0) {
+        StatoLiquidi l = veicolo->stato().liquidi;
+        l.benzina = std::min(a.benzina, a.scheda.liquidi.serbatoio);
+        veicolo->liquidi(l);
+    }
+    veicolo->danni(a.ammaccatura, a.storta);
+}
+
+Mezzo::Assetto Mezzo::assetto() const {
+    const auto& st = veicolo->stato();
+    return {F(st.z - 0.5 * (ribasso[0] + ribasso[1])), F(st.beccheggio + (ribasso[0] - ribasso[1]) / veicolo->scheda().telaio.passo)};
+}
 
 void Mezzo::colloca(float s, double velocita, bool officina) {
     const StatoLiquidi prima = veicolo->stato().liquidi;
+    const auto lamiera = veicolo->stato().urto.ammaccatura;
+    const auto storta = veicolo->stato().urto.storta;
     veicolo = std::make_unique<Veicolo>(veicolo->scheda());   // nasce caldo e con il pieno
     StatoLiquidi ora = officina ? veicolo->stato().liquidi : prima;
     if (officina) ora.benzina = std::min(ora.benzina, std::max(prima.benzina, 10.0));
     veicolo->liquidi(ora);
-    pilota = Pilota(pilota.aiuti());
+    if (!officina) veicolo->danni(lamiera, storta);
+    pilota = Pilota(pilota.aiuti()), in_linea = false;
     const auto q = p_.in(s);
     origine_ = p_.punto_a(s, corsia), dir0 = q.dir, posto = {s, corsia}, spostata = true;
     if (velocita > 1.0) {   // la marcia più alta che tiene il motore sopra i 1900 giri
@@ -42,13 +102,25 @@ void Mezzo::colloca(float s, double velocita, bool officina) {
 
 void Mezzo::passo(ComandiGiocatore& comandi) {
     const Fondo f = fondo();
-    ultimi = pilota.traduci(comandi, *veicolo, PASSO, f);
+    ultimi = in_linea ? alla_linea(comandi) : pilota.traduci(comandi, *veicolo, PASSO, f);
     comandi.cambio = 0;   // la leva si muove una volta sola
     veicolo->passo(ultimi, f, barriere());
     const auto& st = veicolo->stato();
     for (std::size_t i = 0; i < 4; ++i) giro_[i] = std::remainder(giro_[i] + st.ruote[i].omega * PASSO, 2 * PI);
     const float c = std::cos(dir0), s = std::sin(dir0), x = F(st.x), y = F(st.y);
     posto = p_.proietta(origine_.x + c * x - s * y, origine_.y + s * x + c * y, posto.s);
+}
+
+Comandi Mezzo::alla_linea(const ComandiGiocatore& g) const {
+    const auto& st = veicolo->stato();
+    const auto& sc = veicolo->scheda();
+    Comandi c;
+    c.freno = c.freno_a_mano = 1, c.marcia = 1, c.gas = g.gas, c.avviamento = !st.acceso;
+    double tetto = regime_linea;
+    if (sc.trasmissione.tipo == TipoCambio::manuale) c.frizione = 1;
+    else tetto = 0.72 * sc.trasmissione.omega_stallo;          // un automatico sta in presa: oltre, le ruote vincono i freni
+    if (tetto > 0) c.gas = std::clamp((sc.motore.omega_minimo + g.gas * (tetto - sc.motore.omega_minimo) - st.omega_motore) * 0.02 + 0.08, 0.0, g.gas);
+    return c;
 }
 
 PostoAuto Mezzo::posto_comune() const {
@@ -61,18 +133,20 @@ std::span<const Barriera> Mezzo::barriere() {
     const auto q = p_.in(posto.s);
     const double c = std::cos(dir0), s = std::sin(dir0), dir = q.dir - dir0;
     std::size_t n = 0;
-    const auto linea = [&](int id, TipoBarriera tipo, float d, float da, float a) {   // la tangente nel punto più vicino all'auto
+    const auto linea = [&](int quale, TipoBarriera tipo, float d, float da, float a) {   // la tangente nel punto più vicino all'auto
         const V3 w = p_.punto_a(posto.s, d);
         const double ex = w.x - origine_.x, ey = w.y - origine_.y, lato = d < 0 ? 1.0 : -1.0;
         Barriera& b = vicine_[n++];
-        b = {id, tipo, c * ex + s * ey, c * ey - s * ex, -std::sin(dir) * lato, std::cos(dir) * lato};
+        b = {quale, tipo, c * ex + s * ey, c * ey - s * ex, -std::sin(dir) * lato, std::cos(dir) * lato};
         if (d < 0) b.da = da, b.a = a;   // a destra la tangente va nel verso di marcia
+        else b.da = -a, b.a = -da;
     };
-    linea(0, TipoBarriera::scarpata, Costa::FILO_SCARPATA, 0, 0);
-    const auto& g = bordi_.guardrail();
-    const float k = 1.0f - q.curva * Costa::FILO_GUARDRAIL;
-    for (std::size_t i = 0; i < g.size() && n < vicine_.size(); ++i)
-        if (g[i].a > posto.s - 9.0f && g[i].da < posto.s + 9.0f) linea(static_cast<int>(i) + 1, TipoBarriera::guardrail, Costa::FILO_GUARDRAIL, (g[i].da - posto.s) * k, (g[i].a - posto.s) * k);
+    for (const Luogo::Bordo& b : bordi_.bordi()) {
+        if (n == vicine_.size()) break;
+        if (b.a <= posto.s - 9.0f || b.da >= posto.s + 9.0f) continue;
+        const float k = 1.0f - q.curva * b.d;
+        linea(b.id, b.guardrail ? TipoBarriera::guardrail : TipoBarriera::scarpata, b.d, (b.da - posto.s) * k, (b.a - posto.s) * k);
+    }
     return {vicine_.data(), n};
 }
 
@@ -126,70 +200,129 @@ Posa Mezzo::a_terra() const {
 
 // ---------------------------------------------------------------- la scena
 
-Guida::Guida(const std::string& id, const std::string& colore, const std::string& luogo, float partenza, double lancio, const std::string& rivale, float davanti)
-    : percorso_(Percorso::carica(DATI + "/luoghi/" + luogo + ".toml")), costa_(percorso_, 1965), io_(id, percorso_, costa_, CORSIA_DESTRA), piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")),
-      medio_(Carattere::carica(DATI + "/caratteri/stampino16.fnt")), doppio_(piccolo_.doppio()), grande_(doppio_.doppio()), abitacolo_(Abitacolo::carica(DATI + "/abitacoli/" + id + ".toml", piccolo_, medio_)),
+Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optional<Allestimento>& rivale, float partenza, double lancio, float davanti)
+    : percorso_(Percorso::carica(DATI + "/luoghi/" + luogo + ".toml")), luogo_(apri(luogo, percorso_)), io_(mia, percorso_, *luogo_, luogo_->ripresa().corsia_mia), piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")),
+      medio_(Carattere::carica(DATI + "/caratteri/stampino16.fnt")), doppio_(piccolo_.doppio()), grande_(doppio_.doppio()), abitacolo_(Abitacolo::carica(DATI + "/abitacoli/" + mia.id + ".toml", piccolo_, medio_)),
       palette_(Palette::carica(DATI + "/palette/tramonto.pal")), specchio_(abitacolo_.specchio.w, abitacolo_.specchio.h) {
-    costa_.carica_sprite(DATI + "/sprite");
+    luogo_->carica_sprite(DATI + "/sprite");
     ombra_ = palette_.ombra(0.62);
-    const auto prepara = [&](Mezzo& m, const std::string& nome, Rampa banco) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C: qui prendono i colori di quest'auto
-        const auto c = std::find_if(m.modello.colori.begin(), m.modello.colori.end(), [&](const auto& x) { return x.first == nome; });
-        if (c == m.modello.colori.end()) throw std::runtime_error(m.modello.nome + ": colore sconosciuto «" + nome + "»");
-        palette_.vernicia(banco, c->second);
-        m.tinte = tinte_uguali();
-        palette_.ritingi(m.tinte, VERNICE_C, m.modello.seconda);
-        for (std::size_t i = 0; i < 16; ++i) m.tinte[VERNICE_A * 16 + i] = static_cast<std::uint8_t>(banco * 16 + static_cast<int>(i));
+    danni_restano_ = mia.danni_restano;
+    const auto prepara = [&](Mezzo& m, const std::string& nome, Rampa banco) {
+        m.tinte = tinte_auto(palette_, m.modello, nome, banco);
         m.tinte_freno = m.tinte;
         for (std::size_t i = 0; i < 4; ++i) m.tinte_freno[LUCI * 16 + i] = static_cast<std::uint8_t>(LUCI * 16 + 4 + (i > 1));
     };
-    const std::string mio = colore.empty() ? io_.modello.colore : colore;
+    const std::string mio = mia.colore.empty() ? io_.modello.colore : mia.colore;
     prepara(io_, mio, VERNICE_A);
-    io_.sprite = std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + id));
-    cofano_ = Immagine::png(DATI + "/sprite/auto/" + id + "/cofano.png");
-    if (!rivale.empty()) {
-        rivale_ = std::make_unique<Mezzo>(rivale, percorso_, costa_, CORSIA_SINISTRA);
-        std::string tinta = rivale_->modello.colore;
-        if (rivale == id)   // due auto uguali non si presentano dello stesso colore
+    io_.sprite = fogli_di(mia.id);
+    cofano_ = Immagine::png(DATI + "/sprite/auto/" + mia.id + "/cofano.png");
+    if (rivale) {
+        rivale_ = std::make_unique<Mezzo>(*rivale, percorso_, *luogo_, luogo_->ripresa().corsia_sua);
+        std::string tinta = rivale->colore.empty() ? rivale_->modello.colore : rivale->colore;
+        if (rivale->id == mia.id && tinta == mio)   // due auto uguali non si presentano dello stesso colore
             for (const auto& [n, c] : rivale_->modello.colori) if (n != mio) tinta = n;
         prepara(*rivale_, tinta, VERNICE_B);
-        rivale_->sprite = rivale == id ? io_.sprite : std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + rivale));
+        rivale_->sprite = fogli_di(rivale->id);
         rivale_->colloca(partenza + davanti, lancio);
     }
     io_.colloca(partenza, lancio);
-    camera_d_ = CORSIA_DESTRA * 0.7f, camera_dir_ = io_.dir0;
+    camera_d_ = luogo_->ripresa().corsia_mia * luogo_->ripresa().insegue, camera_dir_ = io_.dir0;
 }
 
 void Guida::avanza(double dt, const ComandiGiocatore& g) {
     resto_ += dt, tempo_ += dt;
     ComandiGiocatore miei = g, suoi;
-    if (rivale_) {   // resta in vista: tira se è vicino, aspetta se è lontano. Guida con gli stessi comandi e la stessa fisica del giocatore
+    if (rivale_ && !direttore_) {   // resta in vista: tira se è vicino, aspetta se è lontano. Guida con gli stessi comandi e la stessa fisica del giocatore
         const double u = io_.veicolo->stato().u;
         suoi = rivale_->pilota_automatico(std::clamp(u + 0.30 * (15.0 - static_cast<double>(distacco())), 0.0, 60.0));
         if (u < 1.5 && distacco() > 12.0f) suoi.gas = 0, suoi.freno = 0.6;
     }
     while (resto_ >= PASSO) {
         resto_ -= PASSO;
+        if (direttore_) direttore_->prima(miei, suoi);
         io_.passo(miei);
-        if (!rivale_) continue;
-        rivale_->passo(suoi);
-        if (io_.spostata || rivale_->spostata) contatto_ = {}, io_.spostata = rivale_->spostata = false;
-        scontra(*io_.veicolo, io_.posto_comune(), *rivale_->veicolo, rivale_->posto_comune(), contatto_);
+        if (rivale_) {
+            rivale_->passo(suoi);
+            if (io_.spostata || rivale_->spostata) contatto_ = {}, io_.spostata = rivale_->spostata = false;
+            scontra(*io_.veicolo, io_.posto_comune(), *rivale_->veicolo, rivale_->posto_comune(), contatto_);
+        }
+        if (direttore_) direttore_->dopo();
     }
     const auto& st = io_.veicolo->stato();
+    metri_ += std::hypot(st.u, st.v) * dt;
     const float h = F(std::min(dt, 0.05)), molle = 1.0f - std::exp(-F(dt) * 6.0f);
     // chi insegue tiene la strada, non l'auto: così le derapate si vedono di lato, dal foglio delle angolazioni
-    camera_d_ += (io_.posto.d * 0.78f - camera_d_) * molle;
+    camera_d_ += (io_.posto.d * luogo_->ripresa().insegue - camera_d_) * molle;
     const V3 da = percorso_.punto_a(io_.posto.s - 4.0f, camera_d_), verso = percorso_.punto_a(io_.posto.s + 12.0f, camera_d_ * 0.8f);
     camera_dir_ += std::remainder(std::atan2(verso.y - da.y, verso.x - da.x) - camera_dir_, 2 * PIG) * molle;
     vdado_ += h * (-26.0f * std::sin(dado_) - 1.6f * vdado_ + 2.6f * std::clamp(F(st.ay), -9.0f, 9.0f)), dado_ = std::clamp(dado_ + h * vdado_, -1.2f, 1.2f);
+    for (Sbuffo& f : fumo_) f.eta += h, f.p.z += h * 0.55f, f.raggio += h * (0.75f - 0.45f * f.eta / f.vita), f.p.y += h * 0.35f;
+    std::erase_if(fumo_, [](const Sbuffo& f) { return f.eta > f.vita; });
+    if (dt > 0) {
+        fuma(io_, h);
+        if (rivale_) fuma(*rivale_, h);
+    }
+    if (direttore_) return;                                   // la gara finisce dove dice lui
     // guardrail e scarpata fermano l'auto. Chi passa da un varco, o sfonda, arriva al ciglio: lì lo si rimette in strada
-    if (fuori(io_.posto.d)) soccorso();
+    if (fuori(*luogo_, io_.posto.d)) soccorso();
     if (io_.posto.s > percorso_.lunghezza() - 160.0f) {
         io_.colloca(12.0f, 0.0), camera_dir_ = io_.dir0;
         if (rivale_) rivale_->colloca(27.0f, 0.0, true);
     }
-    if (rivale_ && (fuori(rivale_->posto.d) || std::abs(distacco()) > 160.0f || rivale_->posto.s > percorso_.lunghezza() - 100.0f))
+    if (rivale_ && (fuori(*luogo_, rivale_->posto.d) || std::abs(distacco()) > 160.0f || rivale_->posto.s > percorso_.lunghezza() - 100.0f))
         rivale_->colloca(std::clamp(io_.posto.s + 25.0f, 5.0f, percorso_.lunghezza() - 110.0f), std::max(0.0, st.u), true);
+}
+
+// Le gomme che slittano: uno sbuffo dietro ogni ruota motrice, tanto più fitto quanto più lavoro si perde
+void Guida::fuma(const Mezzo& m, float h) {
+    const auto& st = m.veicolo->stato();
+    const float yaw = m.imbardata(), c = std::cos(yaw), s = std::sin(yaw);
+    const V3 p = m.a_terra().t;
+    for (std::size_t i = 2; i < 4; ++i) {
+        const auto& r = st.ruote[i];
+        const double slitta = std::abs(r.omega * m.veicolo->scheda().gomme.raggio - st.u);
+        if (r.impegno < 1.3 || slitta < 2.0) continue;
+        da_fumare_ += h * F(std::min(26.0, 5.0 + 2.2 * slitta));
+        for (; da_fumare_ > 1; --da_fumare_) {
+            if (fumo_.size() > 90) fumo_.erase(fumo_.begin());
+            const float x = -F(m.veicolo->braccio_post()) - 0.35f, y = (i == 2 ? 0.5f : -0.5f) * F(m.veicolo->scheda().telaio.carreggiata_post), q = sorte(++sbuffi_, 3) - 0.5f;
+            fumo_.push_back({{p.x + c * (x - 0.4f * q) - s * (y + 0.3f * q), p.y + s * (x - 0.4f * q) + c * (y + 0.3f * q), p.z + 0.12f}, 0, 0.7f + 0.9f * sorte(sbuffi_, 4), 0.16f, sbuffi_});
+        }
+    }
+}
+
+// Uno sbuffo: tre tondi a scacchiera, che si aprono e si diradano
+void Guida::incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const {
+    const Sbuffo& f = fumo_[quale];
+    auto q = g.proietta(f.p);
+    if (vista_ == Inquadratura::fianco) {
+        const float occhio = occhio_di_fianco(*luogo_, da_destra()), lato = da_destra() ? -1.0f : 1.0f;
+        const auto posto = percorso_.proietta(f.p.x, f.p.y, io_.posto.s);
+        const float dist = lato * (occhio - posto.d);
+        if (dist < 1.5f) return;
+        q.lontano = dist, q.misura = g.focale / dist, q.x = g.cx - lato * (posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + (g.pos.z - f.p.z) * q.misura;
+    }
+    if (q.lontano < 5.5f) return;                              // addosso a chi guarda coprirebbe tutto
+    const float r = std::min(46.0f, f.raggio * q.misura), k = f.eta / f.vita;
+    const int fitto = k < 0.25f ? 0 : k < 0.6f ? 1 : 2;       // pieno, scacchiera, un punto su quattro
+    for (int n = 0; n < 4; ++n) {
+        const float a = 6.2831853f * sorte(f.seme, static_cast<std::uint32_t>(n + 10)), cx = q.x + 0.55f * r * std::cos(a), cy = q.y - r * 0.6f + 0.35f * r * std::sin(a), rr = r * (0.42f + 0.36f * sorte(f.seme, static_cast<std::uint32_t>(n + 20)));
+        for (int y = static_cast<int>(cy - rr); y <= static_cast<int>(cy + rr); ++y)
+            for (int x = static_cast<int>(cx - rr); x <= static_cast<int>(cx + rr); ++x) {
+                const float dx = static_cast<float>(x) - cx, dy = static_cast<float>(y) - cy, d = (dx * dx + dy * dy) / std::max(1.0f, rr * rr);
+                if (d > 1 || y >= ALTEZZA_TELA) continue;
+                const int trama = d > 0.6f ? std::max(1, fitto) : fitto;
+                if ((trama == 1 && (x + y) % 2) || (trama == 2 && (x % 2 || y % 2))) continue;
+                const float lx = dx - 0.34f * rr, ly = dy + 0.42f * rr, luce = (lx * lx + ly * ly) / std::max(1.0f, rr * rr);   // il sole è a destra, basso: tre campiture curve
+                t.pixel(x, y, luce < 0.30f ? static_cast<std::uint8_t>(NUVOLE * 16 + 15) : static_cast<std::uint8_t>(NEUTRO * 16 + (luce < 1.05f ? 11 : 8) - (k > 0.6f)));
+            }
+    }
+}
+
+// In gara chi guarda di fianco tiene dentro tutte e due le auto finché può, e poi sta con chi gioca
+float Guida::centro_fianco() const {
+    if (!direttore_) return io_.posto.s;
+    return io_.posto.s + (rivale_ ? std::clamp(2.4f + distacco() * 0.5f, -3.8f, 4.2f) : 2.0f);   // un po' avanti: alla partenza il muso di chi sta dietro spunta
 }
 
 Sguardo Guida::sguardo() const {
@@ -201,13 +334,13 @@ Sguardo Guida::sguardo() const {
     if (vista_ == Inquadratura::abitacolo) {   // gli occhi stanno nella cassa: se il muso affonda, l'orizzonte sale
         const V3 o = io_.modello.occhio_guida() + abitacolo_.occhio;
         const float x = o.x + F(io_.veicolo->braccio_ant()), c = std::cos(yaw), s = std::sin(yaw);
-        g.pos = {p.x + c * x - s * o.y, p.y + s * x + c * o.y, quota + o.z + F(st.z)}, g.dir = yaw;
+        g.pos = {p.x + c * x - s * o.y, p.y + s * x + c * o.y, quota + o.z + io_.assetto().z}, g.dir = yaw;
         g.focale = abitacolo_.focale, g.cx = abitacolo_.cx, g.orizzonte = abitacolo_.cy + g.focale * (std::sin(q.pendenza) * std::cos(yaw - q.dir) - F(st.beccheggio));
         return g;
     }
     if (vista_ == Inquadratura::fianco) {
         g.campo = {0, FASCIA_ALTA, LARGHEZZA_TELA, FASCIA_BASSA - FASCIA_ALTA}, g.focale = scala_sprite::FOCALE, g.orizzonte = 262;
-        g.dir = q.dir + (rivale_ ? PIG : -PIG) * 0.5f, g.pos = percorso_.punto_a(io_.posto.s, rivale_ ? DAL_MARE : DAL_MONTE), g.pos.z = quota + scala_sprite::QUOTA_BASSA;
+        g.dir = q.dir + (da_destra() ? PIG : -PIG) * 0.5f, g.pos = percorso_.punto_a(centro_fianco(), occhio_di_fianco(*luogo_, da_destra())), g.pos.z = quota + scala_sprite::QUOTA_BASSA;
         return g;
     }
     // il centro dell'auto sta sempre a 8,5 m: è la distanza a cui è disegnata, e i suoi pixel restano interi
@@ -242,9 +375,9 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     if (q.lontano < 1.2f) return;
     float ang = std::remainder(yaw - std::atan2(p.y - g.pos.y, p.x - g.pos.x), 2 * PIG);
     if (vista_ == Inquadratura::fianco) {   // la strada è srotolata: conta solo quanto è lontano lungo e di traverso
-        const float lato = rivale_ ? -1.0f : 1.0f, dist = lato * ((rivale_ ? DAL_MARE : DAL_MONTE) - m.posto.d);
+        const float lato = da_destra() ? -1.0f : 1.0f, dist = lato * (occhio_di_fianco(*luogo_, da_destra()) - m.posto.d);
         if (dist < 1.5f) return;
-        q.misura = g.focale / dist, q.x = g.cx - lato * (m.posto.s - io_.posto.s) * q.misura, q.y = g.orizzonte + scala_sprite::QUOTA_BASSA * q.misura;
+        q.misura = g.focale / dist, q.x = g.cx - lato * (m.posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + scala_sprite::QUOTA_BASSA * q.misura;
         ang = std::remainder(yaw - percorso_.in(m.posto.s).dir, 2 * PIG) + lato * PIG * 0.5f;
     }
     const auto s = m.sprite->scegli(alta, ang * 180 / PIG, q.misura);
@@ -253,28 +386,30 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     const Tinte& tinte = m.ultimi.freno > 0.02 ? m.tinte_freno : m.tinte;
     octane::incolla(t, *s.foglio, std::abs(st.u) > 6 ? s.vista->ruote_mosse : s.vista->ruote, posa, tinte, ombra_);
     // la cassa sulle molle: su e giù, e inclinata a gradini. Da dietro si vede il rollio, di fianco il beccheggio
-    const float becc = F(st.beccheggio), roll = F(st.rollio), ca = std::cos(ang), sa = std::sin(ang);
-    posa.y -= std::round((F(st.z) + becc * 1.35f * ca) * q.misura);
+    const auto [z, becc] = m.assetto();
+    const float roll = F(st.rollio), ca = std::cos(ang), sa = std::sin(ang);
+    posa.y -= std::round((z + becc * 1.35f * ca) * q.misura);
     posa.pende = std::clamp(roll * ca - becc * sa, -0.08f, 0.08f);
     octane::incolla(t, *s.foglio, s.vista->scocca, posa, tinte, ombra_);
 }
 
-Costa::Comparsa Guida::comparsa(const Mezzo& m, const Sguardo& g, bool alta) const {
+Luogo::Comparsa Guida::comparsa(const Mezzo& m, const Sguardo& g, bool alta) const {
     return {m.posto.s, [this, &m, g, alta](Tela& t, int fondo) { incolla(t, m, g, alta, fondo); }};
 }
 
 // Lo specchietto è una seconda vista del mondo, piccola, girata all'indietro: ci si vede davvero chi sta dietro. A scambiare destra e sinistra pensa l'abitacolo
 void Guida::rifletti() {
     const Sguardo g = retrovisore();
-    std::vector<Costa::Comparsa> v;
+    std::vector<Luogo::Comparsa> v;
     if (rivale_ && distacco() < 1.0f && distacco() > -120.0f) v.push_back(comparsa(*rivale_, g, false));
-    costa_.disegna(specchio_, g, io_.posto.s, tempo_, ombra_, std::move(v));
+    luogo_->disegna(specchio_, g, io_.posto.s, tempo_, ombra_, std::move(v));
 }
 
 // Quello che chi guida deve sapere subito; vuoto se va tutto bene
 std::string Guida::messaggio() const {
     const auto& st = io_.veicolo->stato();
     char b[96];
+    if (!annuncio_.empty()) return annuncio_;
     if (st.liquidi.benzina <= 0) return "SENZA BENZINA: TASTO R";
     if (st.liquidi.bolle) return "L'ACQUA BOLLE";
     if (const auto& u = st.urto; u.urti > 0 && u.libera < 3.0) {   // per tre secondi la riga racconta il colpo
@@ -283,6 +418,40 @@ std::string Guida::messaggio() const {
         return b;
     }
     return {};
+}
+
+QuadroSonoro Guida::suono() const {
+    QuadroSonoro q;
+    const Sguardo g = sguardo();
+    const bool dentro = vista_ == Inquadratura::abitacolo;
+    const auto velocita = [](const Mezzo& m) { const auto& st = m.veicolo->stato(); const double a = static_cast<double>(m.imbardata()); return std::array{st.u * std::cos(a) - st.v * std::sin(a), st.u * std::sin(a) + st.v * std::cos(a)}; };
+    const auto mia = velocita(io_);
+    const auto ascolta = [&](const Mezzo& m, SuonoAuto& a, bool propria) {
+        const auto& st = m.veicolo->stato();
+        const auto& mo = m.veicolo->scheda().motore;
+        a.voce = m.voce, a.omega = st.omega_motore, a.minimo = mo.omega_minimo, a.massimo = mo.omega_massimo, a.acceso = st.acceso, a.carico = std::clamp(st.farfalla, 0.0, 1.0), a.dentro = dentro && propria;
+        double stride = 0;
+        for (const auto& r : st.ruote) {
+            const double striscia = std::max(std::abs(r.omega * m.veicolo->scheda().gomme.raggio - st.u), 0.8 * std::abs(st.v) + 0.02 * std::abs(st.u));
+            stride = std::max(stride, std::clamp((r.impegno - 0.92) * 1.6, 0.0, 1.0) * std::clamp(striscia / 3, 0.0, 1.0));
+        }
+        a.gomme = stride;
+        const V3 p = m.a_terra().t;
+        const double dx = static_cast<double>(p.x - g.pos.x), dy = static_cast<double>(p.y - g.pos.y), lontano = std::max(1.0, std::hypot(dx, dy));
+        const double riferimento = vista_ == Inquadratura::fianco ? static_cast<double>(luogo_->ripresa().fianco) : 8.5;
+        a.volume = propria ? 1.0 : std::min(1.0, 1.15 * riferimento / (riferimento * 0.35 + lontano)) * (dentro ? 0.55 : 0.9);
+        a.lato = dentro && propria ? 0.0 : (dx * std::sin(static_cast<double>(g.dir)) - dy * std::cos(static_cast<double>(g.dir))) / lontano * (propria ? 0.4 : 0.9);
+        if (!propria) {   // chi guarda corre con chi gioca: conta quanto in fretta il rivale si allontana
+            const auto sua = velocita(m);
+            a.altezza = 343 / std::clamp(343 + ((sua[0] - mia[0]) * dx + (sua[1] - mia[1]) * dy) / lontano, 240.0, 460.0);
+        }
+    };
+    ascolta(io_, q.auto_[0], true);
+    if (rivale_) ascolta(*rivale_, q.auto_[1], false);
+    else q.auto_[1].volume = 0;
+    q.vento = std::hypot(io_.veicolo->stato().u, io_.veicolo->stato().v) * (dentro ? 0.7 : 1.0);
+    q.urti = io_.veicolo->stato().urto.urti, q.colpo = io_.veicolo->stato().urto.velocita;
+    return q;
 }
 
 Abitacolo::Lettura Guida::lettura() const {
@@ -297,11 +466,9 @@ Abitacolo::Lettura Guida::lettura() const {
     l.volante = st.sterzo * v.scheda().sterzo.rapporto, l.marcia = st.marcia, l.automatico = v.scheda().trasmissione.tipo == TipoCambio::automatico;
     l.oscilla = dado_;
     char b[96];
-    std::snprintf(b, sizeof b, "%s   MILE %.1f", "LITORANEA", static_cast<double>(io_.posto.s) / 1609.344), l.sinistra = b;
+    std::snprintf(b, sizeof b, "%s   MILE %.1f", maiuscole(percorso_.nome).c_str(), static_cast<double>(io_.posto.s) / 1609.344), l.sinistra = b;
     if (rivale_) {
-        std::string n = rivale_->modello.nome;
-        for (char& c : n) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-        std::snprintf(b, sizeof b, "%s  %+.0f M", n.c_str(), static_cast<double>(distacco())), l.centro = b;
+        std::snprintf(b, sizeof b, "%s  %+.0f M", maiuscole(rivale_->modello.nome).c_str(), static_cast<double>(distacco())), l.centro = b;
     }
     if (const std::string m = messaggio(); !m.empty()) l.centro = m;
     std::snprintf(b, sizeof b, "%.0f MPH   %.0f KM/H   %s", l.mph, l.mph * 1.609344, nome_aiuti()), l.destra = b;
@@ -310,38 +477,51 @@ Abitacolo::Lettura Guida::lettura() const {
 
 void Guida::soccorso() {
     ++rientri_;
+    const auto lamiera = io_.veicolo->stato().urto.ammaccatura;
     io_.colloca(std::min(io_.posto.s, percorso_.lunghezza() - 170.0f), 0.0, true);   // un veicolo nuovo: niente ammaccature né ruote storte
+    if (danni_restano_) io_.veicolo->danni(lamiera, {});
     camera_dir_ = percorso_.in(io_.posto.s).dir;
 }
 
 void Guida::cambia_aiuti() {
-    livello_aiuti_ = (livello_aiuti_ + 1) % 3;
+    aiuti((livello_aiuti_ + 1) % 3);
+}
+
+void Guida::aiuti(int livello) {
+    livello_aiuti_ = std::clamp(livello, 0, 2);
     io_.pilota.aiuti() = livello_aiuti_ == 0 ? Aiuti::turismo() : livello_aiuti_ == 1 ? Aiuti::sportivo() : Aiuti::esperto();
 }
 
 const char* Guida::nome_aiuti() const { return livello_aiuti_ == 0 ? "TURISMO" : livello_aiuti_ == 1 ? "SPORTIVO" : "ESPERTO"; }
 
-void Guida::disegna(Tela& t, bool strumenti) {
+void Guida::disegna_scena(Tela& t) {
     const Sguardo g = sguardo();
     const bool dentro = vista_ == Inquadratura::abitacolo, fianco = vista_ == Inquadratura::fianco;
-    std::vector<Costa::Comparsa> scena;
+    std::vector<Luogo::Comparsa> scena;
     if (rivale_) scena.push_back(comparsa(*rivale_, g, !dentro && !fianco));
     if (!dentro) scena.push_back(comparsa(io_, g, !fianco));
     if (fianco) {
         if (rivale_ && rivale_->posto.d < io_.posto.d) std::swap(scena[0], scena[1]);   // prima chi sta più lontano da chi guarda
-        costa_.disegna_fianco(t, g, io_.posto.s, rivale_ ? DAL_MARE : DAL_MONTE, tempo_, ombra_, std::move(scena));
+        if (rivale_) scena[0].oltre = true;
+        scena.push_back({io_.posto.s, [this, g](Tela& u, int) { for (std::size_t i = 0; i < fumo_.size(); ++i) incolla_fumo(u, g, i); }});
+        luogo_->disegna_fianco(t, g, centro_fianco(), occhio_di_fianco(*luogo_, da_destra()), tempo_, ombra_, std::move(scena));
     } else {
-        costa_.disegna(t, g, io_.posto.s - (dentro ? 0.0f : 8.5f), tempo_, ombra_, std::move(scena));
+        for (std::size_t i = 0; i < fumo_.size(); ++i) scena.push_back({percorso_.proietta(fumo_[i].p.x, fumo_[i].p.y, io_.posto.s).s, [this, g, i](Tela& u, int) { incolla_fumo(u, g, i); }});
+        luogo_->disegna(t, g, io_.posto.s - (dentro ? 0.0f : 8.5f), tempo_, ombra_, std::move(scena));
     }
     if (dentro) {
         rifletti();
         octane::incolla(t, cofano_, {0, 0, cofano_.w, cofano_.h, 0, 0}, Posa_sprite{}, io_.tinte, ombra_);
         abitacolo_.disegna(t, lettura(), specchio_);
-        return;
     }
-    if (!strumenti) return;
+}
+
+void Guida::disegna(Tela& t, bool strumenti) {
+    disegna_scena(t);
+    if (!strumenti || vista_ == Inquadratura::abitacolo) return;
+    const std::string dove = maiuscole(percorso_.nome);
     const Abitacolo::Lettura l = lettura();
-    disegna_strumenti(t, *io_.veicolo, io_.ultimi, l, {"LITORANEA", io_.posto.s / percorso_.lunghezza(), rivale_ ? rivale_->modello.nome : std::string{}, messaggio(), nome_aiuti(), distacco(), rivale_ != nullptr, tempo_},
+    disegna_strumenti(t, *io_.veicolo, io_.ultimi, l, {dove.c_str(), io_.posto.s / percorso_.lunghezza(), rivale_ ? rivale_->modello.nome : std::string{}, messaggio(), nome_aiuti(), distacco(), rivale_ != nullptr, tempo_},
                       piccolo_, doppio_, grande_);
 }
 

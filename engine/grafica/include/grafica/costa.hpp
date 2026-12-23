@@ -2,42 +2,20 @@
 // La Litoranea come la disegnavano i giochi del 1990: un fondale dipinto che scorre con la direzione, il mare a righe, la strada a strisce una riga alla
 // volta, e sopra gli sprite dal più lontano al più vicino. Niente poligoni: la profondità la fanno la prospettiva delle strisce e la misura degli sprite.
 
-#include <functional>
-#include <span>
 #include <string>
 #include <vector>
 
-#include "grafica/foglio.hpp"
-#include "grafica/percorso.hpp"
-#include "grafica/tela.hpp"
+#include "grafica/luogo.hpp"
 
 namespace octane {
 
-// Da dove si guarda. Lo sguardo è sempre orizzontale; se la strada sale, a spostarsi è la riga dell'orizzonte
-struct Sguardo {
-    V3 pos;                      // nel mondo
-    float dir = 0;               // rad
-    float focale = 800, cx = 480, orizzonte = 156;
-    Rettangolo campo{0, 0, LARGHEZZA_TELA, ALTEZZA_TELA};
-
-    struct Punto { float x, y, misura, lontano; };   // schermo, px per metro, m
-    Punto proietta(V3 p) const {
-        const float c = std::cos(dir), s = std::sin(dir), dx = p.x - pos.x, dy = p.y - pos.y, z = dx * c + dy * s, m = focale / std::max(z, 0.05f);
-        return {cx + (dx * s - dy * c) * m, orizzonte + (pos.z - p.z) * m, m, z};
-    }
-};
-
-class Costa {
+class Costa : public Luogo {
 public:
     Costa(const Percorso& p, std::uint32_t seme);
-    void carica_sprite(const std::string& cartella);     // data/sprite: serve solo a chi disegna
-
-    // Un'auto da incollare al suo posto fra gli altri sprite. `fondo`: la riga da cui un dosso la nasconde
-    struct Comparsa { float s; std::function<void(Tela&, int fondo)> incolla; };
-    // s: dov'è chi guarda, lungo la strada
-    void disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const;
-    // Di fianco, come una gara sui 402 metri: la strada è una striscia orizzontale e il mondo scorre dietro. d_occhio: lo scarto di chi guarda, + dal monte, - dal mare
-    void disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const;
+    void carica_sprite(const std::string& cartella) override;
+    void disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const override;
+    // Come una gara sui 402 metri. d_occhio: + dal monte, - dal mare
+    void disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const override;
 
     // I bordi della strada, per chi prepara gli urti: sono gli stessi che si disegnano
     struct Tratta { float da, a; };                      // m lungo la strada

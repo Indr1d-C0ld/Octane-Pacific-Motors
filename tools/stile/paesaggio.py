@@ -645,7 +645,8 @@ def nuvola(a, x, y, largo, alto, seme, tono):
         a[yy, (np.arange(int(cx + l / 2), int(cx + l / 2 + bordi), 2)) % LARGO] = c(NUVOLE, tono)
 
 
-def cielo():
+def aria():
+    """Il cielo senza la terra: bande, stelle, sole e nuvole, uguali per tutti i luoghi. Restituisce anche il caso, che chi continua riprende da lì."""
     a = np.zeros((ALTO, LARGO), np.uint8)
     xx = np.arange(LARGO)
     dal_sole = np.abs(xx - SOLE) / (LARGO / 2)
@@ -685,26 +686,33 @@ def cielo():
     for i in range(130):
         x, y = int(r.integers(LARGO)), int(30 + r.random() * 235)
         a[y, np.arange(x, x + int(12 + 90 * r.random())) % LARGO] = c(NUVOLE, 4 + y // 32)
+    return a, r
+
+
+def monte(a, da, per, base, alto, passo, seme, tono, rampa, luce, sfuma=420):
+    n = per - da
+    h = rumore(n, 1, passo, seme)[0] * alto + rumore(n, 1, passo / 4, seme + 1)[0] * alto * 0.34 + rumore(n, 1, passo / 15, seme + 2)[0] * alto * 0.10
+    rampa_su = np.clip(np.minimum(np.arange(n), n - 1 - np.arange(n)) / sfuma, 0, 1) ** 0.7
+    h = (base + h) * rampa_su
+    for i in range(n):
+        x, k = (da + i) % LARGO, int(h[i])
+        if k < 1:
+            continue
+        a[ALTO - k :, x] = c(rampa, tono)
+        sale = h[min(n - 1, i + 3)] - h[max(0, i - 3)]
+        if sale < -0.4:            # il versante verso il sole prende la luce
+            l = int(min(k * 0.5, 3 + 5 * abs(sale)))
+            a[ALTO - k : ALTO - k + l, x] = np.where((np.arange(l) + x) % 2 == 0, c(rampa, tono + luce), a[ALTO - k : ALTO - k + l, x])
+            a[ALTO - k, x] = c(rampa, tono + luce + 2)
+
+
+def cielo():
+    a, r = aria()
     # la terra: due catene di monti e un promontorio. Dal sole verso destra è tutto mare
-    def monte(da, per, base, alto, passo, seme, tono, rampa, luce):
-        n = per - da
-        h = rumore(n, 1, passo, seme)[0] * alto + rumore(n, 1, passo / 4, seme + 1)[0] * alto * 0.34 + rumore(n, 1, passo / 15, seme + 2)[0] * alto * 0.10
-        rampa_su = np.clip(np.minimum(np.arange(n), n - 1 - np.arange(n)) / 420, 0, 1) ** 0.7
-        h = (base + h) * rampa_su
-        for i in range(n):
-            x, k = (da + i) % LARGO, int(h[i])
-            if k < 1:
-                continue
-            a[ALTO - k :, x] = c(rampa, tono)
-            sale = h[min(n - 1, i + 3)] - h[max(0, i - 3)]
-            if sale < -0.4:        # il versante verso il sole prende la luce
-                l = int(min(k * 0.5, 3 + 5 * abs(sale)))
-                a[ALTO - k : ALTO - k + l, x] = np.where((np.arange(l) + x) % 2 == 0, c(rampa, tono + luce), a[ALTO - k : ALTO - k + l, x])
-                a[ALTO - k, x] = c(rampa, tono + luce + 2)
     terra0, terra1 = SOLE + 1700 - LARGO, SOLE - 330       # il giro va dal largo, 120° a destra del sole, fino al promontorio alla sua sinistra
-    monte(terra0 + 60, terra1 + 150, 34, 62, 190, 71, 3, NUVOLE, 3)
-    monte(terra0, terra1 - 60, 16, 58, 130, 81, 2, CIELO, 2)
-    monte(terra0 + 260, terra1 - 330, 8, 44, 90, 91, 1, NUVOLE, 1)
+    monte(a, terra0 + 60, terra1 + 150, 34, 62, 190, 71, 3, NUVOLE, 3)
+    monte(a, terra0, terra1 - 60, 16, 58, 130, 81, 2, CIELO, 2)
+    monte(a, terra0 + 260, terra1 - 330, 8, 44, 90, 91, 1, NUVOLE, 1)
     for i in range(190):       # luci dei paesi sotto i monti
         x = int(terra0 + 300 + r.random() * (terra1 - terra0 - 800)) % LARGO
         if a[ALTO - 6, x] // 16 in (NUVOLE, CIELO):

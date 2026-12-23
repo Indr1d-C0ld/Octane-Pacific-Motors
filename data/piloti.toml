@@ -1,0 +1,120 @@
+# I rivali della pista. Corrono con la stessa fisica di chi gioca: qui ci sono solo l'auto, i pezzi montati (per nome, dal catalogo della loro auto) e la mano.
+#   stacco_s    dal verde a quando molla la frizione; incerto_s: quanto varia da una gara all'altra
+#   giri        regime di partenza rispetto a quello giusto per quell'auto: sotto 1 si siede, sopra pattina
+#   piede       da 0 a 1: quanto riesce a dosare il gas quando le gomme slittano
+#   borsa       dollari che mette l'organizzazione alla prima vittoria; dalla seconda un quarto
+#   servono     quanti altri rivali vanno battuti prima che accetti
+versione = 1
+
+[[pilota]]
+id = "milo"
+nome = "MILO"
+detto = "GARZONE DEL DRIVE-IN"
+auto = "ford_v8_tudor_1932"
+colore = "marrone_emperor"
+pezzi = { testate = "ABBASSATE", scarico = "DOPPIO" }
+stacco_s = 0.26
+incerto_s = 0.08
+giri = 0.80
+piede = 0.85
+borsa = 50
+sfida = "L'ho tirata fuori da un pollaio. Adesso corre. Più o meno."
+vince = "Hai visto? Hai visto? Aspetta che lo dica a mio fratello."
+perde = "Va bene, va bene. Però al prossimo stipendio monto il secondo carburatore."
+
+[[pilota]]
+id = "dora"
+nome = "DORA"
+detto = "OFFICINA RAMIREZ & FIGLIA"
+auto = "ford_v8_tudor_1932"
+colore = "blu_washington"
+pezzi = { aspirazione = "DOPPIO CARBURATORE", testate = "IN ALLUMINIO", camme = "TRE QUARTI", scarico = "TUBI DA LAGO", peso = "ALLEGGERITA", gomme = "GRANDI DIETRO" }
+stacco_s = 0.20
+incerto_s = 0.06
+giri = 0.95
+piede = 0.95
+borsa = 75
+sfida = "Le valvole laterali le regolo a orecchio. E le tue, da qui, le sento male."
+vince = "Passa in officina, quando vuoi. A te faccio lo sconto."
+perde = "Bella partenza. Stasera smonto le teste e guardo che cosa mi hai fatto."
+
+[[pilota]]
+id = "luna"
+nome = "LUNA"
+detto = "CORRE SOLO AL TRAMONTO"
+auto = "ford_mustang_fastback_1965"
+colore = "blu_guardsman"
+pezzi = { scarico = "DOPPIO", ponte = "3,50" }
+stacco_s = 0.16
+incerto_s = 0.05
+giri = 0.95
+piede = 0.95
+borsa = 100
+sfida = "Guarda le luci, non guardare me. Lo dico per il tuo bene."
+vince = "Il sole è sceso di due dita, e tu con lui."
+perde = "Domani il tramonto è alla stessa ora. Ci sarò."
+
+[[pilota]]
+id = "axel"
+nome = "AXEL"
+detto = "IN CONGEDO DALLA MARINA"
+auto = "dodge_charger_daytona_1969"
+colore = "bianco_w1"
+pezzi = {}
+stacco_s = 0.18
+incerto_s = 0.04
+giri = 1.0
+piede = 0.90
+borsa = 130
+sfida = "Tonnellate e cavalli: è come far partire una portaerei. Poi però non si ferma."
+vince = "Rotta mantenuta. Riposo."
+perde = "Colpito e affondato. Offro io da bere."
+
+[[pilota]]
+id = "nina"
+nome = "NINA"
+detto = "CAMPIONESSA DI BAKERSFIELD"
+auto = "ford_mustang_fastback_1965"
+colore = "nero_raven"
+pezzi = { aspirazione = "DUE QUADRICORPI", testate = "VALVOLE GRANDI", camme = "STRADALE", scarico = "COLLETTORI TUBOLARI", frizione = "RINFORZATA", ponte = "3,89", gomme = "SEMISLICK", peso = "ALLEGGERITA" }
+stacco_s = 0.12
+incerto_s = 0.03
+giri = 1.0
+piede = 1.0
+borsa = 170
+sfida = "Il mio tempo è scritto sul muro del bar. Il tuo dove lo scriviamo?"
+vince = "Un'altra riga sul muro del bar."
+perde = "Tieni il gesso. Il tempo sul muro lo scrivi tu."
+
+[[pilota]]
+id = "rex"
+nome = "REX"
+detto = "NON PERDE DAL '66"
+auto = "dodge_charger_daytona_1969"
+colore = "rosso_r4"
+pezzi = { aspirazione = "TRE DOPPI CORPI", testate = "VALVOLE GRANDI", camme = "STRADALE", scarico = "COLLETTORI TUBOLARI", ponte = "3,55", gomme = "SEMISLICK", peso = "ALLEGGERITA" }
+stacco_s = 0.10
+incerto_s = 0.03
+giri = 1.0
+piede = 0.95
+borsa = 220
+sfida = "Ti lascio la corsia buona. Tanto la vedi solo per un momento."
+vince = "Non è cattiveria. È abitudine."
+perde = "Si vede che era destino. Non dirlo a nessuno."
+
+[[pilota]]
+id = "vega"
+nome = "VEGA"
+detto = "L'UOMO DA BATTERE"
+auto = "dodge_charger_daytona_1969"
+colore = "blu_b5"
+pezzi = { aspirazione = "COMPRESSORE VOLUMETRICO", testate = "VALVOLE GRANDI", camme = "STRADALE", scarico = "COLLETTORI TUBOLARI", radiatore = "MAGGIORATO", ponte = "3,55", differenziale = "AUTOBLOCCANTE", gomme = "SEMISLICK", peso = "DA CORSA" }
+stacco_s = 0.07
+incerto_s = 0.02
+giri = 1.0
+piede = 0.9
+borsa = 320
+servono = 3
+sfida = "Ne hai battuti tre. Bravo. Adesso si fa sul serio."
+vince = "Torna quando avrai un'altra auto. O un'altra vita."
+perde = "Tolgo gli occhiali, ragazzo. Voglio vederti bene in faccia."

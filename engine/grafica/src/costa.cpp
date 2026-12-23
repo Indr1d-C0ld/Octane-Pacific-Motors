@@ -18,13 +18,6 @@ constexpr float DISTRIBUTORE = 1445.0f, MOTEL = 3520.0f;
 std::uint8_t I(int rampa, int tono) { return static_cast<std::uint8_t>(rampa * 16 + std::clamp(tono, 0, 15)); }
 std::uint32_t U(int v) { return static_cast<std::uint32_t>(v); }
 
-// Un tratto orizzontale fra due x qualunque, tagliato sul campo
-void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8_t col) {
-    if (a > b) std::swap(a, b);
-    const int x0 = std::max(c.x, static_cast<int>(std::lround(std::max(a, -1e6f)))), x1 = std::min(c.x + c.w, static_cast<int>(std::lround(std::min(b, 1e6f))));
-    if (x1 > x0) std::fill(r + x0, r + x1, col);
-}
-
 constexpr float CARTELLONI[] = {300, 690, 1180, 1700, 2080, 2560, 2990, 3300, 3900, 4380};
 // Chi arriva deve poterlo leggere: niente alberi per una trentina di metri prima
 bool copre_cartellone(float s) {
@@ -36,7 +29,7 @@ bool in_piazzola(float s) { return (s > DISTRIBUTORE - 34 && s < DISTRIBUTORE + 
 
 }  // namespace
 
-Costa::Costa(const Percorso& p, std::uint32_t seme) : p_(p), seme_(seme) {
+Costa::Costa(const Percorso& p, std::uint32_t seme) : Luogo({-1.72f, 1.72f, 9.4f, 0.78f, -7.5f, 9.5f}), p_(p), seme_(seme) {
     const Rumore varchi(seme + 2);
     for (float s = 8; s < p_.lunghezza(); s += 4.0f) {   // un varco qua e là, mai in curva
         if (varchi.morbido(s * 0.02f, 30.0f) < -0.45f && std::abs(p_.in(s).curva) < 0.002f) continue;
@@ -44,6 +37,8 @@ Costa::Costa(const Percorso& p, std::uint32_t seme) : p_(p), seme_(seme) {
         if (guardrail_.empty() || s - guardrail_.back().a > 0.1f) guardrail_.push_back({s, s1});
         else guardrail_.back().a = s1;
     }
+    bordi_.push_back({0, FILO_SCARPATA, false, 0, p_.lunghezza()});
+    for (const Tratta& q : guardrail_) bordi_.push_back({static_cast<int>(bordi_.size()), FILO_GUARDRAIL, true, q.da, q.a});
     arreda();
 }
 
@@ -119,19 +114,8 @@ void Costa::metti(Tela& t, const Cosa& c, const Sguardo& g, int fondo, const Tin
 
 void Costa::cielo(Tela& t, const Sguardo& g, double tempo, const Tinte& ombra) const {
     static const Tinte UGUALI = tinte_uguali();
-    const int oriz = static_cast<int>(std::lround(g.orizzonte)), W = fondale_.w;
-    // il sole sta a metà del fondale; un radiante vale una focale di pixel, e i pixel del dipinto non si stirano mai
-    const float az = std::remainder(g.dir - SOLE, 2 * PIG);
-    const int da = W / 2 - static_cast<int>(std::lround(az * g.focale));
-    const int y1 = std::min(oriz, g.campo.y + g.campo.h);
-    for (int y = g.campo.y; y < y1; ++y) {
-        const std::uint8_t* q = fondale_.riga(std::max(0, fondale_.h - (oriz - y)));
-        std::uint8_t* r = t.riga(y);
-        for (int x = g.campo.x; x < g.campo.x + g.campo.w; ++x) {
-            const int dx = x - static_cast<int>(g.cx);
-            r[x] = q[((da + dx) % W + W) % W];
-        }
-    }
+    const int oriz = static_cast<int>(std::lround(g.orizzonte));
+    stendi_fondale(t, fondale_, g, SOLE);
     const auto a_largo = [&](int id, float rad, float su, float scala, bool gira = false) {   // cose ferme all'orizzonte, a un certo angolo dal sole
         const float x = g.cx + std::remainder(g.dir - SOLE - rad, 2 * PIG) * g.focale;
         if (x < static_cast<float>(g.campo.x) - 300 || x > static_cast<float>(g.campo.x + g.campo.w) + 300) return;

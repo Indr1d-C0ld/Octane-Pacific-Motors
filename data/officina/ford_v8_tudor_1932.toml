@@ -1,0 +1,106 @@
+# Il catalogo dell'officina per la Ford V8 del 1932. Formato e gradi delle fonti in FORMATO.md
+motore = "ford_221"
+scoppi = "DSDSSDSD"   # la bancata di ogni scoppio (D destra, S sinistra): ordine 1-5-4-8-6-3-7-2, cilindri 1–4 a destra
+
+[[pezzo]]
+id = "aspirazione"
+scelte = [
+  { nome = "MONOCORPO DI SERIE", testo = "Un carburatore solo per otto cilindri. Nel 1932 bastava ad avere un V8." },
+  { nome = "DOPPIO CARBURATORE", prezzo = 120, testo = "Due carburatori a due corpi su un collettore in alluminio: il classico delle strade di California.", figura = 1, cambia = ["motore.potenza_hp * 1.15", "motore.potenza_giri * 1.04", "motore.coppia_lbft * 1.05", "motore.coppia_giri * 1.10"] },
+  { nome = "COMPRESSORE", prezzo = 520, testo = "Un compressore a cinghia sopra le valvole laterali: quello che manca al respiro lo spinge a forza.", figura = 2, cambia = ["motore.potenza_hp * 1.42", "motore.potenza_giri * 1.04", "motore.coppia_lbft * 1.36", "motore.coppia_giri * 1.15", "telaio.massa_kg + 36", "telaio.ripartizione_ant + 0.014", "liquidi.radiatore * 0.82"] },
+]
+
+[[pezzo]]
+id = "testate"
+scelte = [
+  { nome = "DI SERIE", testo = "Teste piatte e compressione 5,5:1, buona anche per la benzina peggiore." },
+  { nome = "ABBASSATE", prezzo = 45, testo = "Una passata di fresa: compressione 6,3:1 quasi gratis.", cambia = ["motore.potenza_hp * 1.06", "motore.coppia_lbft * 1.05", "motore.compressione = 6.3"] },
+  { nome = "IN ALLUMINIO", prezzo = 155, testo = "Teste alettate ad alta compressione, 7,5:1. Smaltiscono anche meglio il calore.", cambia = ["motore.potenza_hp * 1.12", "motore.coppia_lbft * 1.10", "motore.compressione = 7.5", "liquidi.radiatore * 1.08", "telaio.massa_kg - 9"] },
+]
+
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "DI SERIE", testo = "Tutta la coppia a passo d'uomo." },
+  { nome = "TRE QUARTI", prezzo = 85, testo = "Il profilo a tre quarti, la prima cosa che monta chiunque voglia farsi sentire.", cambia = ["motore.potenza_hp * 1.14", "motore.potenza_giri * 1.12", "motore.coppia_giri * 1.30", "motore.massimo_giri + 500", "motore.minimo_giri + 100"] },
+  { nome = "DA LAGO SALATO", prezzo = 175, testo = "Per i laghi asciutti, dove si va a tavoletta: in città sussulta.", cambia = ["motore.potenza_hp * 1.24", "motore.potenza_giri * 1.24", "motore.coppia_lbft * 0.98", "motore.coppia_giri * 1.70", "motore.massimo_giri + 1000", "motore.minimo_giri + 220"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [
+  { nome = "DI SERIE", testo = "Gli scarichi attraversano il blocco e finiscono in un tubo solo." },
+  { nome = "DOPPIO", prezzo = 60, testo = "Un tubo per lato con due silenziatori corti.", figura = 1, cambia = ["motore.resa * 1.04"] },
+  { nome = "TUBI DA LAGO", prezzo = 130, testo = "Collettori saldati che escono sotto le porte, con il tappo da togliere quando si fa sul serio.", figura = 2, cambia = ["motore.resa * 1.09", "liquidi.calore_acqua * 0.92", "telaio.massa_kg - 8"] },
+]
+
+[[pezzo]]
+id = "radiatore"
+scelte = [
+  { nome = "DI SERIE", testo = "In salita d'estate bolle: lo sapevano tutti." },
+  { nome = "MAGGIORATO", prezzo = 85, testo = "Massa radiante più spessa, pompe nuove e un tappo a pressione.", cambia = ["liquidi.radiatore * 1.55", "liquidi.ebollizione_c = 108", "telaio.massa_kg + 5"] },
+]
+
+[[pezzo]]
+id = "frizione"
+nome = "FRIZIONE E LEVA"
+scelte = [
+  { nome = "DI SERIE", testo = "La leva è lunga come un ombrello e gli innesti vanno accompagnati." },
+  { nome = "RINFORZATA", prezzo = 75, testo = "Molle più dure e volano alleggerito.", cambia = ["trasmissione.frizione_nm * 1.45", "motore.inerzia_kgm2 * 0.80"] },
+]
+
+[[pezzo]]
+id = "cambio"
+scelte = [
+  { nome = "3 MARCE DI SERIE", testo = "Sincronizzate solo la seconda e la terza." },
+  { nome = "SCATOLA DEL '39", prezzo = 95, testo = "Il tre marce più recente, con sincronizzatori migliori: stessi rapporti, innesti più rapidi.", cambia = ["trasmissione.tempo_cambiata_s = 0.60"] },
+  { nome = "INGRANAGGI LINCOLN", prezzo = 165, testo = "Ingranaggi più lunghi nella scatola del '39: prima e seconda tirano fino a velocità da corsa.", cambia = ["trasmissione.rapporti = 2.33 1.57 1.00", "trasmissione.tempo_cambiata_s = 0.60"] },
+]
+
+[[pezzo]]
+id = "ponte"
+scelte = [
+  { nome = "4,11", testo = "Il rapporto di serie." },
+  { nome = "3,54", prezzo = 60, testo = "Da viaggio: il motore gira più calmo e la massima sale, se la potenza c'è.", cambia = ["trasmissione.ponte = 3.54"] },
+  { nome = "3,78", prezzo = 60, testo = "Un po' più lungo di quello di serie.", cambia = ["trasmissione.ponte = 3.78"] },
+  { nome = "4,33", prezzo = 60, testo = "Da salita: spinge sempre, corre poco.", cambia = ["trasmissione.ponte = 4.33"] },
+]
+
+[[pezzo]]
+id = "differenziale"
+scelte = [
+  { nome = "APERTO", testo = "Quello di sempre, con il tubo di spinta." },
+  { nome = "AUTOBLOCCANTE", prezzo = 150, testo = "Un gruppo a frizioni adattato in officina. Con 65 cavalli si sente solo con una ruota nella ghiaia.", cambia = ["trasmissione.autobloccante = si"] },
+]
+
+[[pezzo]]
+id = "gomme"
+scelte = [
+  { nome = "STRETTE 5.25-18", testo = "Alte e strette, buone per la terra battuta." },
+  { nome = "GRANDI DIETRO", prezzo = 90, testo = "Piccole davanti e grandi dietro: più gomma a terra e il muso che punta l'asfalto.", ribasso = [30, -15], cambia = ["gomme.aderenza * 1.12", "gomme.carico_nominale_n * 1.10", "gomme.deriva_picco_gradi * 0.90", "gomme.rotolamento * 1.04"] },
+  { nome = "DA LAGO SALATO", prezzo = 165, testo = "Scolpite appena, di mescola tenera: su una '32 sono quasi troppo.", ribasso = [30, -15], cambia = ["gomme.aderenza * 1.28", "gomme.carico_nominale_n * 1.12", "gomme.deriva_picco_gradi * 0.82", "gomme.coda * 0.97", "gomme.rotolamento * 1.15"] },
+]
+
+[[pezzo]]
+id = "freni"
+scelte = [
+  { nome = "MECCANICI", testo = "Quattro tamburi mossi da aste: si frena con la gamba e con le preghiere." },
+  { nome = "IDRAULICI DEL '39", prezzo = 115, testo = "I tamburi idraulici più recenti si imbullonano quasi senza modifiche.", cambia = ["freni.decelerazione_g = 0.80", "freni.ripartizione_ant = 0.55"] },
+  { nome = "SERVOFRENANTI", prezzo = 190, testo = "Ceppi autofrenanti da camioncino: poco sforzo sul pedale e molta forza alle ruote.", cambia = ["freni.ant = tamburo_servo", "freni.post = tamburo_servo", "freni.decelerazione_g = 0.90", "freni.ripartizione_ant = 0.57", "freni.massa_ant_kg + 2"] },
+]
+
+[[pezzo]]
+id = "assetto"
+scelte = [
+  { nome = "DI SERIE", testo = "Due balestre di traverso, una davanti e una dietro." },
+  { nome = "ASSALE RIBASSATO", prezzo = 70, testo = "L'assale anteriore piegato in forgia: muso più basso di 65 mm, che è metà dell'aspetto.", ribasso = [65, 20], cambia = ["telaio.baricentro_mm - 38", "sospensioni_ant.compressione_ns_m * 1.25", "sospensioni_ant.estensione_ns_m * 1.25"] },
+  { nome = "TUBOLARI E BARRA", prezzo = 135, testo = "Assale ribassato, ammortizzatori telescopici e una barra davanti: finalmente segue le curve.", ribasso = [65, 45], cambia = ["telaio.baricentro_mm - 55", "sospensioni_ant.molla_n_mm * 1.15", "sospensioni_ant.barra_n_mm + 7", "sospensioni_ant.compressione_ns_m * 1.60", "sospensioni_ant.estensione_ns_m * 1.60", "sospensioni_ant.corsa_mm - 15", "sospensioni_post.compressione_ns_m * 1.50", "sospensioni_post.estensione_ns_m * 1.50", "sospensioni_post.corsa_mm - 15"] },
+]
+
+[[pezzo]]
+id = "peso"
+scelte = [
+  { nome = "COMPLETA", testo = "Panche imbottite e ruota di scorta." },
+  { nome = "ALLEGGERITA", prezzo = 40, testo = "Via la panca dietro e i rivestimenti: 52 kg in meno.", cambia = ["telaio.massa_kg - 52"] },
+  { nome = "DA CORSA", prezzo = 140, testo = "Resta un sedile da aeroplano e la lamiera nuda: 105 kg in meno.", cambia = ["telaio.massa_kg - 105", "telaio.baricentro_mm - 12"] },
+]
