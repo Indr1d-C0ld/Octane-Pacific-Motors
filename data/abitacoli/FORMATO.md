@@ -11,12 +11,16 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `plancia` | `nero` (vinile a buccia) o `vernice` (lamiera del colore dell'auto) |
 | `sopra`, `sotto` | bordo alto della plancia e bordo basso della sua fascia |
 | `gruppo`, `gruppo_materia` | il pannello degli strumenti: `nero`, `alluminio`, `legno`, `vernice` |
-| `cassetto`, `scritta`, `radio` | facoltativi |
+| `cassetto`, `scritta`, `radio` | facoltativi. Una radio più alta che larga è l'autoradio in piedi della Corvette |
 | `leva = [x, y]` | il pomello in folle |
 | `dadi` | `true` per i dadi appesi allo specchietto |
 
-`[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`.
+`[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`, `schiaccia` (da 0 a 0,4: quanto è più basso che largo, come sull'Imperial).
 
 `[[vetro]]`: `punti`, ciascuno `[x, y]` o `[x, y, raggio]` per smussare l'angolo, `cornice` (`cromo`, `nero`, `vernice`), `spessore`. Dai vetri si vede il mondo. Almeno uno.
 
-`[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri.
+`[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri. `fondo` è `nero`, `chiaro` o `cono` (nero con il centro d'argento). Con `largo` lo strumento non è tondo: è un nastro orizzontale, largo due volte tanto. Il contagiri si mette solo se quell'auto l'aveva.
+
+`[[tastiera]]`: `posto = [x, y, w, h]` e `tasti`, una colonna di pulsanti. Con `cambio = true` si accende il tasto della marcia: è la leva delle Chrysler a pulsanti.
+
+`[[cupola]]`: `punti`, una gobba della plancia che sporge davanti al parabrezza.

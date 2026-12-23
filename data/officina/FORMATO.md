@@ -5,7 +5,7 @@ Un file per auto, `data/officina/<id>.toml`, con lo stesso `id` della scheda tec
 ## Come è scritto
 
 ```toml
-motore = "ford_289"                 # il disegno in sezione: data/sprite/officina/motore_<nome>
+motore = "ford_289"                 # il disegno in sezione: data/sprite/officina/motore_<nome>, da tools/stile/officina_pezzi.py
 scoppi = "DSDDSDSS"                 # la bancata di ogni scoppio, nell'ordine d'accensione: D destra, S sinistra
 
 [[pezzo]]
@@ -20,9 +20,11 @@ scelte = [
 - `id`: `aspirazione`, `testate`, `camme`, `scarico`, `radiatore`, `frizione`, `cambio`, `ponte`, `differenziale`, `gomme`, `freni`, `assetto`, `peso`.
 - La **prima scelta** è quella di serie: senza prezzo e senza modifiche.
 - `scoppi`: decide il timbro del motore. Un V8 americano borbotta perché due scoppi di fila finiscono ogni tanto nella stessa bancata.
-- `figura`: quale disegno va sul motore del banco prova (0, 1 o 2), per aspirazione e scarico.
+- `figura`: quale disegno va sul motore del banco prova (0, 1 o 2), per aspirazione e scarico. L'aspirazione ha anche il 3, l'iniezione Rochester della Corvette. Un sei cilindri in linea ha un solo scarico.
 - `ribasso = [davanti, dietro]`: millimetri di cui scende la cassa. Si vede nel garage e in strada.
 - `cambia`: `campo segno valore`. Il campo è quello della [scheda](../auto/FORMATO.md), con le sue unità. `=` imposta, `*` moltiplica, `+` e `-` aggiungono e tolgono. Prima si applicano i valori impostati, poi il resto: l'ordine dei pezzi non conta.
+
+I regimi di cambiata fissati nella scheda di un automatico salgono insieme al regime di potenza: chi prepara il motore regola anche il cambio.
 
 Un campo sconosciuto ferma il programma con il nome del file e del pezzo.
 
@@ -58,4 +60,4 @@ Cinque frenate di fila da 160 km/h, con venti secondi di pausa. Spazio della qui
 | Mustang | 155 m | 147 m | 122 m |
 | Daytona | 148 m | 134 m | 113 m |
 
-**Senza effetto sul cronometro**, e il testo del pezzo lo dice: differenziale autobloccante sul dritto, passaggi secchi dell'automatico.
+**Senza effetto sul cronometro**, e il testo del pezzo lo dice: differenziale autobloccante sul dritto, passaggi secchi dell'automatico della Daytona. Quelli dell'Imperial tolgono 0,15 s sui 402 metri, perché il pezzo riduce anche gli slittamenti.

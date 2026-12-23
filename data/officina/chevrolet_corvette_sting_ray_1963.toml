@@ -1,0 +1,108 @@
+# Il catalogo dell'officina per la Corvette Sting Ray. Formato e gradi delle fonti in FORMATO.md
+motore = "chevrolet_327"
+scoppi = "SDDSDSSD"   # la bancata di ogni scoppio (D destra, S sinistra): ordine 1-8-4-3-6-5-7-2, cilindri dispari a sinistra
+
+[[pezzo]]
+id = "aspirazione"
+scelte = [
+  { nome = "INIEZIONE DI SERIE", testo = "Iniezione meccanica Rochester: non si ingolfa mai in curva, e quasi nessun meccanico la sa registrare.", figura = 3 },
+  { nome = "CORNETTI APERTI", prezzo = 380, testo = "Un cornetto per cilindro e nessun filtro. Un filo di potenza in alto, e la polvere la paghi tu.", figura = 1, cambia = ["motore.potenza_hp * 1.06", "motore.potenza_giri * 1.03", "motore.coppia_lbft * 1.01", "motore.coppia_giri * 1.05", "telaio.massa_kg - 6"] },
+  { nome = "COMPRESSORE VOLUMETRICO", prezzo = 760, testo = "Esce dal cofano e copre mezza strada. Con questa compressione va tenuto a bada.", figura = 2, cambia = ["motore.potenza_hp * 1.24", "motore.potenza_giri * 0.98", "motore.coppia_lbft * 1.28", "motore.compressione * 0.82", "telaio.massa_kg + 38", "telaio.ripartizione_ant + 0.012", "liquidi.radiatore * 0.80"] },
+]
+
+[[pezzo]]
+id = "testate"
+scelte = [
+  { nome = "DI SERIE", testo = "Le teste a valvole grandi delle Corvette più spinte, compressione 11,25:1." },
+  { nome = "LUCIDATE", prezzo = 115, testo = "Condotti raccordati con il collettore: poco lavoro, perché in fabbrica avevano già fatto bene.", cambia = ["motore.potenza_hp * 1.03", "motore.coppia_lbft * 1.015"] },
+  { nome = "DA CORSA", prezzo = 320, testo = "Condotti allargati, camere rifatte, molle doppie: respira fino in cima al contagiri.", cambia = ["motore.potenza_hp * 1.07", "motore.potenza_giri * 1.03", "motore.coppia_lbft * 1.03", "motore.coppia_giri * 1.03", "motore.compressione = 11.8"] },
+]
+
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "DI SERIE", testo = "Già con punterie meccaniche: sotto i 3000 giri dorme, sopra i 4000 morde." },
+  { nome = "STRADALE", prezzo = 140, testo = "Un gradino più alto di quello di fabbrica. Il minimo comincia a zoppicare.", cambia = ["motore.potenza_hp * 1.05", "motore.potenza_giri * 1.05", "motore.coppia_giri * 1.06", "motore.massimo_giri + 300", "motore.minimo_giri + 100"] },
+  { nome = "DA CORSA", prezzo = 280, testo = "Oltre i 7000 giri, dove i V8 di strada non arrivano. In città è una tortura.", cambia = ["motore.potenza_hp * 1.10", "motore.potenza_giri * 1.12", "motore.coppia_lbft * 0.98", "motore.coppia_giri * 1.18", "motore.massimo_giri + 800", "motore.minimo_giri + 300"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [
+  { nome = "DOPPIO DI SERIE", testo = "Collettori in ghisa ben fatti e due tubi che escono sotto la coda." },
+  { nome = "FUORI STRADA", prezzo = 90, testo = "I silenziatori liberi del listino corse: legali solo dove non c'è nessuno ad ascoltare.", figura = 1, cambia = ["motore.resa * 1.03"] },
+  { nome = "COLLETTORI TUBOLARI", prezzo = 215, testo = "Quattro tubi uguali per lato, fuori sotto le porte.", figura = 2, cambia = ["motore.resa * 1.08", "telaio.massa_kg - 15"] },
+]
+
+[[pezzo]]
+id = "radiatore"
+scelte = [
+  { nome = "DI SERIE", testo = "In alluminio, stretto dietro a un muso che lascia passare poca aria." },
+  { nome = "MAGGIORATO", prezzo = 145, testo = "Una fila di tubi in più e il convogliatore attorno alla ventola.", cambia = ["liquidi.radiatore * 1.35", "liquidi.ebollizione_c + 5", "telaio.massa_kg + 4"] },
+]
+
+[[pezzo]]
+id = "frizione"
+nome = "FRIZIONE E LEVA"
+scelte = [
+  { nome = "DI SERIE", testo = "Leva corta e innesti svelti: è già una delle migliori in vendita." },
+  { nome = "RINFORZATA", prezzo = 150, testo = "Spingidisco più duro: la frizione non slitta più nelle partenze cattive.", cambia = ["trasmissione.frizione_nm * 1.25", "trasmissione.tempo_cambiata_s * 0.86"] },
+  { nome = "DA CORSA", prezzo = 300, testo = "Volano alleggerito e disco in bronzo: il motore sale di giri come una lama.", cambia = ["trasmissione.frizione_nm * 1.55", "trasmissione.tempo_cambiata_s * 0.72", "motore.inerzia_kgm2 * 0.74"] },
+]
+
+[[pezzo]]
+id = "cambio"
+scelte = [
+  { nome = "4 MARCE RAVVICINATE", testo = "Prima da 2,20 e marce vicine: il motore non esce mai dalla coppia." },
+  { nome = "4 MARCE LUNGHE", prezzo = 190, testo = "Prima da 2,54: più spunto da fermo e un salto più largo fino alla seconda.", cambia = ["trasmissione.rapporti = 2.54 1.89 1.51 1.00"] },
+  { nome = "AUTOMATICO A 2", prezzo = 160, testo = "Due marce sole e il convertitore. C'era davvero nel listino, e quasi nessuno la confessa.", cambia = ["trasmissione.tipo = automatico", "trasmissione.rapporti = 1.76 1.00", "trasmissione.stallo_giri = 2100", "trasmissione.moltiplicazione = 2.1", "trasmissione.rendimento * 0.98", "telaio.massa_kg + 8"] },
+]
+
+[[pezzo]]
+id = "ponte"
+scelte = [
+  { nome = "3,70", testo = "Il rapporto di serie con il motore a iniezione." },
+  { nome = "3,08", prezzo = 95, testo = "Da autostrada: la massima sale, il semaforo ringrazia gli altri.", cambia = ["trasmissione.ponte = 3.08"] },
+  { nome = "3,36", prezzo = 95, testo = "Un po' più lungo di quello di serie: una cambiata in meno prima dei duecento.", cambia = ["trasmissione.ponte = 3.36"] },
+  { nome = "4,11", prezzo = 95, testo = "Per piste corte e partenze da fermo, se dietro c'è gomma abbastanza.", cambia = ["trasmissione.ponte = 4.11"] },
+  { nome = "4,56", prezzo = 120, testo = "Da quarto di miglio e basta: in quarta il contagiri finisce a centottanta all'ora.", cambia = ["trasmissione.ponte = 4.56"] },
+]
+
+[[pezzo]]
+id = "differenziale"
+scelte = [
+  { nome = "AUTOBLOCCANTE", testo = "Spingono tutte e due le ruote, sempre." },
+  { nome = "APERTO", prezzo = 30, testo = "Quello semplice: in curva stretta è più docile, in uscita pattina la ruota interna.", cambia = ["trasmissione.autobloccante = no"] },
+]
+
+[[pezzo]]
+id = "gomme"
+scelte = [
+  { nome = "SPORTIVE 6.70-15", testo = "Tele incrociate da velocità, con il filo bianco sul fianco." },
+  { nome = "RADIALI 205-15", prezzo = 140, testo = "Struttura radiale francese: più tenuta e meno attrito, ma il limite arriva di colpo.", cambia = ["gomme.aderenza * 1.06", "gomme.deriva_picco_gradi * 0.80", "gomme.coda * 0.97", "gomme.rotolamento * 0.84", "gomme.sensibilita_carico * 0.90"] },
+  { nome = "SEMISLICK", prezzo = 250, testo = "Mescola da corsa appena intagliata. Riempiono i parafanghi e si consumano in un mese.", cambia = ["gomme.aderenza * 1.20", "gomme.deriva_picco_gradi * 0.76", "gomme.coda * 0.96", "gomme.rotolamento * 1.18", "gomme.massa_ruota_kg + 2"] },
+]
+
+[[pezzo]]
+id = "freni"
+scelte = [
+  { nome = "TAMBURI", testo = "Quattro tamburi da undici pollici: bene la prima volta, poi si allungano." },
+  { nome = "SINTERIZZATI", prezzo = 110, testo = "Le guarnizioni metalliche del listino corse: fredde stridono, calde non mollano.", cambia = ["freni.decelerazione_g * 1.04", "freni.massa_ant_kg * 1.5", "freni.massa_post_kg * 1.5"] },
+  { nome = "QUATTRO DISCHI", prezzo = 420, testo = "I dischi che la Corvette avrà di serie due anni dopo. Quattro pistoncini per ruota.", cambia = ["freni.ant = disco", "freni.post = disco", "freni.decelerazione_g * 1.08", "freni.ripartizione_ant = 0.62", "freni.massa_ant_kg + 1"] },
+]
+
+[[pezzo]]
+id = "assetto"
+scelte = [
+  { nome = "DI SERIE", testo = "Quattro ruote indipendenti, con una balestra di traverso dietro: nessun'altra qui le ha." },
+  { nome = "DA PISTA", prezzo = 210, testo = "Molle e ammortizzatori del pacchetto corse, barra più grossa: 32 mm più bassa e dura come un tavolo.", ribasso = [35, 32], cambia = ["sospensioni_ant.molla_n_mm * 1.60", "sospensioni_ant.barra_n_mm * 1.50", "sospensioni_ant.compressione_ns_m * 1.45", "sospensioni_ant.estensione_ns_m * 1.40", "sospensioni_ant.corsa_mm - 20", "sospensioni_post.molla_n_mm * 1.55", "sospensioni_post.compressione_ns_m * 1.40", "sospensioni_post.estensione_ns_m * 1.40", "sospensioni_post.corsa_mm - 20", "telaio.baricentro_mm - 30"] },
+  { nome = "DA ACCELERAZIONE", prezzo = 150, testo = "Muso alto e molle dietro cedevoli: in partenza si siede e spinge. In curva è un'altra auto, peggiore.", ribasso = [-45, 10], cambia = ["sospensioni_ant.molla_n_mm * 0.82", "sospensioni_ant.barra_n_mm * 0.30", "sospensioni_ant.estensione_ns_m * 0.65", "sospensioni_post.antiaffondamento = 0.55", "telaio.baricentro_mm + 24", "telaio.ripartizione_ant - 0.015"] },
+]
+
+[[pezzo]]
+id = "peso"
+scelte = [
+  { nome = "COMPLETA", testo = "Radio, riscaldamento, tappeti. La carrozzeria è già in vetroresina." },
+  { nome = "ALLEGGERITA", prezzo = 65, testo = "Via i tappeti, la radio e i paraurti: 46 kg in meno.", cambia = ["telaio.massa_kg - 46"] },
+  { nome = "DA CORSA", prezzo = 320, testo = "Pannelli più sottili, vetri in plastica, un sedile solo: 105 kg in meno.", cambia = ["telaio.massa_kg - 105", "telaio.ripartizione_ant - 0.006", "telaio.baricentro_mm - 8"] },
+]

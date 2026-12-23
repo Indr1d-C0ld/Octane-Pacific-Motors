@@ -119,6 +119,8 @@ Tinta superficie(const std::string& materia, Punto2 p, float y0, float y1) {
 }
 }  // namespace
 
+int Abitacolo::margine(const Strumento& s) { return s.tipo == Tipo::velocita || s.tipo == Tipo::giri ? 14 : 7; }
+
 double Abitacolo::angolo(const Strumento& s, double f) {
     const bool grande = s.tipo == Tipo::velocita || s.tipo == Tipo::giri;
     if (s.tipo == Tipo::orologio) return PIG * 0.5 - 2 * std::numbers::pi * f;
@@ -130,8 +132,16 @@ void Abitacolo::quadrante(Tela& t, const Strumento& s, const Carattere& c) const
     const auto qx = static_cast<float>(s.x), qy = static_cast<float>(s.y), r = static_cast<float>(s.r);
     mano.area(qx - r, qy - r, qx + r, qy + r, [&](int x, int y, Punto2 p) {
         const float d = std::hypot(p.x - qx, p.y - qy);
-        if (d < r) mano.punto(x, y, {VETRO, d > r * 0.90f ? 0.0f : 1.0f});
+        if (d >= r) return;
+        if (s.fondo == "chiaro") { mano.punto(x, y, {NEUTRO, d > r * 0.90f ? 8.0f : p.y < qy - r * 0.45f ? 11.0f : 13.0f}); return; }
+        if (s.fondo == "cono" && d < r * 0.46f) {   // il centro tornito della Sting Ray: riflessi a ventaglio
+            const float a = std::atan2(p.y - qy, p.x - qx);
+            mano.punto(x, y, d > r * 0.41f ? Tinta{SISTEMA, 0} : Tinta{CROMO, 8.5f + 5.5f * std::sin(2 * a + 0.9f)});
+            return;
+        }
+        mano.punto(x, y, {VETRO, d > r * 0.90f ? 0.0f : 1.0f});
     });
+    const std::uint8_t segno = s.fondo == "chiaro" ? tinta::NERO : tinta::BIANCO;
     const bool grande = s.tipo == Tipo::velocita || s.tipo == Tipo::giri;
     const int tacche = s.tipo == Tipo::velocita ? static_cast<int>(s.massimo / 5) : s.tipo == Tipo::giri ? static_cast<int>(s.massimo / 250) : s.tipo == Tipo::orologio ? 12 : 4;
     const int numero = s.tipo == Tipo::velocita ? (r < 46 && s.massimo > 100 ? 8 : 4) : s.tipo == Tipo::giri ? (r < 34 ? 8 : 4) : 1;
@@ -141,16 +151,38 @@ void Abitacolo::quadrante(Tela& t, const Strumento& s, const Carattere& c) const
         const double r1 = r - 5, r0 = r1 - (lunga ? 5 : 2);
         const auto X = [&](double q) { return s.x + static_cast<int>(std::lround(q * ca)); };
         const auto Y = [&](double q) { return s.y - static_cast<int>(std::lround(q * sa)); };
-        t.linea(X(r0), Y(r0), X(r1), Y(r1), tinta::BIANCO);
+        t.linea(X(r0), Y(r0), X(r1), Y(r1), segno);
         if (grande && i % numero == 0 && r > 22) {
             char b[16];
             std::snprintf(b, sizeof b, "%d", s.tipo == Tipo::velocita ? i * 5 : i / 4);
-            c.disegna(t, X(r - (s.tipo == Tipo::velocita ? 18 : 16)) + 1, Y(r - (s.tipo == Tipo::velocita ? 17 : 16)) - 3, b, tinta::BIANCO, Allinea::centro);
+            c.disegna(t, X(r - (s.tipo == Tipo::velocita ? 18 : 16)) + 1, Y(r - (s.tipo == Tipo::velocita ? 17 : 16)) - 3, b, segno, Allinea::centro);
         }
     }
     const char* nome = s.tipo == Tipo::velocita ? "MPH" : s.tipo == Tipo::giri ? "RPM" : s.tipo == Tipo::benzina ? "FUEL" : s.tipo == Tipo::acqua ? "TEMP" : s.tipo == Tipo::olio ? "OIL" : s.tipo == Tipo::ampere ? "AMP" : "";
-    c.disegna(t, s.x + 1, s.y + static_cast<int>(r * (grande ? 0.52f : 0.34f)), nome, grande ? tinta::SABBIA : tinta::GIALLO, Allinea::centro);
+    c.disegna(t, s.x + 1, s.y + static_cast<int>(r * (grande ? 0.52f : 0.34f)), nome, s.fondo == "chiaro" ? tinta::NERO : grande ? tinta::SABBIA : tinta::GIALLO, Allinea::centro);
     mano.anello(qx, qy, r, grande ? 3.2f : 2.4f, "cromo");
+}
+
+// Il quadro elettroluminescente dell'Imperial: scale diritte color acqua sul nero, con la barra che cresce
+void Abitacolo::nastro(Tela& t, const Strumento& s, const Carattere& c) const {
+    const Mano mano{t, nullptr};
+    const auto bordo = tondo({s.x - s.largo, s.y - s.r, 2 * s.largo, 2 * s.r}, static_cast<float>(std::min(s.r / 2, 6)));
+    mano.campitura(bordo, [&](Punto2 p) { return Tinta{VETRO, p.y < static_cast<float>(s.y - s.r + 3) ? 0.0f : 1.0f}; });
+    const bool grande = s.tipo == Tipo::velocita || s.tipo == Tipo::giri;
+    const int x0 = s.x - s.largo + margine(s), x1 = s.x + s.largo - margine(s), giu = s.y + s.r - 4;
+    if (grande) {
+        const double salto = s.tipo == Tipo::velocita ? 5 : 250;
+        const int tacche = static_cast<int>(s.massimo / salto), ogni = s.largo > 90 ? 2 : 4;
+        for (int i = 0; i <= tacche; ++i) {
+            const int x = x0 + (x1 - x0) * i / tacche;
+            t.linea_verticale(x, giu - (i % 2 ? 11 : 14), giu - 8, tinta::TURCHESE);
+            if (i % (2 * ogni) == 0) c.disegna(t, x + 1, s.y - s.r + 5, std::to_string(s.tipo == Tipo::velocita ? i * 5 : i / 4), tinta::TURCHESE, Allinea::centro);
+        }
+    } else {
+        const char* nome = s.tipo == Tipo::benzina ? "FUEL" : s.tipo == Tipo::acqua ? "TEMP" : s.tipo == Tipo::olio ? "OIL" : "AMP";
+        c.disegna(t, s.x + 1, s.y - s.r + 4, nome, tinta::TURCHESE, Allinea::centro);
+    }
+    mano.tondino(bordo, grande ? 2.6f : 1.8f, true, "cromo");
 }
 
 void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
@@ -191,12 +223,19 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     }
     if (radio_.w) {   // autoradio: scala, due manopole, cinque tasti
         mano.campitura(tondo(radio_, 5), [&](Punto2 p) { return Tinta{CROMO, p.y < static_cast<float>(radio_.y + 3) ? 15.0f : std::fmod(p.y, 4.0f) < 1.0f ? 8.0f : 11.0f}; });
-        const Rettangolo v{radio_.x + 24, radio_.y + 7, radio_.w - 48, 17};
+        const bool ritta = radio_.h > radio_.w;   // nella Sting Ray l'autoradio sta in piedi: scala verticale, manopole sotto
+        const Rettangolo v = ritta ? Rettangolo{radio_.x + radio_.w / 2 - 10, radio_.y + 7, 20, radio_.h - 34} : Rettangolo{radio_.x + 24, radio_.y + 7, radio_.w - 48, 17};
         mano.campitura(tondo(v, 3), [&](Punto2) { return Tinta{VETRO, 1.0f}; });
-        piccolo.disegna(strato_, v.x + v.w / 2 + 1, v.y + 3, "6 8 10 14", LUCI * 16 + 8, Allinea::centro);
-        strato_.linea_verticale(v.x + v.w * 5 / 9, v.y + 2, v.y + v.h - 3, tinta::ROSSO);
-        for (const int x : {radio_.x + 12, radio_.x + radio_.w - 12}) mano.sfera(static_cast<float>(x), static_cast<float>(radio_.y + 16), 7, "cromo");
-        for (int i = 0; i < 5; ++i) mano.campitura(tondo({v.x + 1 + i * (v.w / 5), radio_.y + radio_.h - 14, v.w / 5 - 3, 8}, 2), [&](Punto2 p) { return Tinta{NEUTRO, p.y < static_cast<float>(radio_.y + radio_.h - 11) ? 15.0f : 9.0f}; });
+        if (ritta) {
+            const char* scala[] = {"16", "12", "8", "6"};
+            for (int i = 0; i < 4; ++i) piccolo.disegna(strato_, v.x + v.w / 2 + 1, v.y + 3 + i * (v.h - 11) / 3, scala[i], LUCI * 16 + 8, Allinea::centro);
+            for (int x = v.x + 2; x < v.x + v.w - 2; ++x) strato_.pixel(x, v.y + v.h * 4 / 9, tinta::ROSSO);
+        } else {
+            piccolo.disegna(strato_, v.x + v.w / 2 + 1, v.y + 3, "6 8 10 14", LUCI * 16 + 8, Allinea::centro);
+            strato_.linea_verticale(v.x + v.w * 5 / 9, v.y + 2, v.y + v.h - 3, tinta::ROSSO);
+        }
+        for (const int x : {radio_.x + 12, radio_.x + radio_.w - 12}) mano.sfera(static_cast<float>(x), static_cast<float>(ritta ? radio_.y + radio_.h - 14 : radio_.y + 16), 7, "cromo");
+        for (int i = 0; i < 5 && !ritta; ++i) mano.campitura(tondo({v.x + 1 + i * (v.w / 5), radio_.y + radio_.h - 14, v.w / 5 - 3, 8}, 2), [&](Punto2 p) { return Tinta{NEUTRO, p.y < static_cast<float>(radio_.y + radio_.h - 11) ? 15.0f : 9.0f}; });
     }
     if (gruppo_.w) {
         const auto c = tondo(gruppo_, static_cast<float>(std::min(gruppo_.h / 2 - 1, 26)));
@@ -210,8 +249,18 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     for (const Strumento& s : strumenti_) {
         const auto y = static_cast<float>(s.y), x = static_cast<float>(s.x), r = static_cast<float>(s.r);
         if (fuori(s)) mano.sfera(x, y, r + 5, "nero");
+        if (s.largo > 0) { nastro(strato_, s, piccolo); continue; }
         quadrante(strato_, s, piccolo);
         mano.area(x - r - 4, y - r - 4, x + r + 4, y + r + 4, [&](int xx, int yy, Punto2 p) { if (std::hypot(p.x - x, p.y - y) < r + 4) maschera_[static_cast<std::size_t>(yy) * LARGHEZZA_TELA + static_cast<std::size_t>(xx)] = 1; });
+    }
+    for (const Tastiera& k : tastiere_) {   // i pulsanti: una cornice di cromo, i tasti d'avorio uno sotto l'altro
+        mano.campitura(tondo({k.r.x - 4, k.r.y - 4, k.r.w + 8, k.r.h + 8}, 5), [&](Punto2 p) { return Tinta{CROMO, p.y < static_cast<float>(k.r.y - 1) ? 15.0f : 10.0f - 4.0f * (p.y - static_cast<float>(k.r.y)) / static_cast<float>(k.r.h)}; });
+        const int alto = k.r.h / static_cast<int>(k.tasti.size());
+        for (std::size_t i = 0; i < k.tasti.size(); ++i) {
+            const Rettangolo b{k.r.x, k.r.y + static_cast<int>(i) * alto, k.r.w, alto - 2};
+            mano.campitura(tondo(b, 2), [&](Punto2 p) { return Tinta{NEUTRO, p.y < static_cast<float>(b.y + 3) ? 15.0f : p.y > static_cast<float>(b.y + b.h - 2) ? 8.0f : 12.0f}; });
+            piccolo.disegna(strato_, b.x + b.w / 2 + 1, b.y + (b.h - 7) / 2 + 1, k.tasti[i], tinta::NERO, Allinea::centro);
+        }
     }
     // i vetri: si ritagliano, poi la cornice. Le parti della plancia davanti al vetro restano
     const std::vector<std::uint8_t> prima(strato_.dati(), strato_.dati() + maschera_.size());
@@ -227,6 +276,15 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
         });
     }
     for (const Vetro& v : vetri_) mano.tondino(v.contorno, v.spessore, true, v.cornice);
+    for (const auto& c : cupole_)   // imbottitura: filo di luce sul bordo alto, poi il vinile che scende nel buio
+        mano.campitura(c, [&](Punto2 p) {
+            float orlo = p.y;   // il bordo alto della cupola su questa colonna
+            for (std::size_t i = 0, j = c.size() - 1; i < c.size(); j = i++)
+                if ((c[i].x > p.x) != (c[j].x > p.x)) orlo = std::min(orlo, c[j].y + (p.x - c[j].x) * (c[i].y - c[j].y) / (c[i].x - c[j].x));
+            const float su = p.y - orlo;
+            const auto x = static_cast<std::uint32_t>(p.x), y = static_cast<std::uint32_t>(p.y);
+            return su < 2.5f ? Tinta{CROMO, 8.0f} : su < 6 ? Tinta{VETRO, 7.0f} : Tinta{VETRO, std::max(1.0f, (sorte(x * 3 + y * 7919, 5) < 0.10f ? 6.4f : 4.8f) - 0.07f * su)};
+        });
     for (const Strumento& s : strumenti_) {   // un contagiri sulla colonna sta davanti al parabrezza: si ridipinge sopra
         const auto y = static_cast<float>(s.y), x = static_cast<float>(s.x), r = static_cast<float>(s.r) + 6.4f;
         if (s.y - s.r > sopra_ + 8) continue;
@@ -270,6 +328,12 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
             case Tipo::ampere: f = l.ampere; break;
             case Tipo::orologio: f = 0.42; break;
         }
+        if (s.largo > 0) {   // la barra luminosa e il suo indice
+            const int g = margine(s), x0 = s.x - s.largo + g, x1 = s.x + s.largo - g, x = x0 + static_cast<int>(std::lround((x1 - x0) * std::clamp(f, 0.0, 1.0))), giu = s.y + s.r - 4;
+            for (int y = giu - 5; y < giu - 1; ++y)
+                for (int k = x0; k <= x; ++k) t.pixel(k, y, k > x - 2 ? tinta::BIANCO : tinta::ARANCIO);
+            continue;
+        }
         if (s.tipo == Tipo::giri)   // l'arco rosso del fuorigiri di questo motore
             for (double g = l.rosso; g <= s.massimo; g += s.massimo / 400) {
                 const double a = angolo(s, g / s.massimo);
@@ -278,8 +342,19 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
         const double a = angolo(s, f), ca = std::cos(a), sa = std::sin(a);
         const bool grande = s.tipo == Tipo::velocita || s.tipo == Tipo::giri;   // lancetta arancio: sui numeri bianchi si deve leggere
         for (int o = 0; o < (grande ? 2 : 1); ++o)
-            t.linea(s.x + o - static_cast<int>(std::lround(5 * ca)), s.y + static_cast<int>(std::lround(5 * sa)), s.x + o + static_cast<int>(std::lround((s.r - 8) * ca)), s.y - static_cast<int>(std::lround((s.r - 8) * sa)), grande ? tinta::ARANCIO : tinta::BIANCO);
+            t.linea(s.x + o - static_cast<int>(std::lround(5 * ca)), s.y + static_cast<int>(std::lround(5 * sa)), s.x + o + static_cast<int>(std::lround((s.r - 8) * ca)), s.y - static_cast<int>(std::lround((s.r - 8) * sa)), s.fondo == "chiaro" ? tinta::ROSSO : grande ? tinta::ARANCIO : tinta::BIANCO);
         mano.sfera(static_cast<float>(s.x), static_cast<float>(s.y), s.r > 30 ? 4.0f : 2.0f, "cromo");
+    }
+    for (const Tastiera& k : tastiere_) {
+        if (!k.cambio) continue;
+        const int alto = k.r.h / static_cast<int>(k.tasti.size());
+        const char* premuto = l.marcia < 0 ? "R" : l.marcia == 0 ? "N" : "D";
+        for (std::size_t i = 0; i < k.tasti.size(); ++i)   // il tasto premuto è rientrato e acceso
+            if (k.tasti[i] == premuto) {
+                const Rettangolo b{k.r.x, k.r.y + static_cast<int>(i) * alto, k.r.w, alto - 2};
+                mano.campitura(tondo(b, 2), [&](Punto2 p) { return Tinta{LUCI, p.y < static_cast<float>(b.y + 3) ? 7.0f : 9.0f}; });
+                piccolo_->disegna(t, b.x + b.w / 2 + 1, b.y + (b.h - 7) / 2 + 1, k.tasti[i], tinta::NERO, Allinea::centro);
+            }
     }
     // volante: corona con le impugnature, razze, anello del clacson, mozzo. Gira con le ruote, moltiplicato per il rapporto dello sterzo
     const auto vx = static_cast<float>(volante_x_), vy = static_cast<float>(volante_y_), R = static_cast<float>(volante_r_), r = static_cast<float>(volante_s_), giro = static_cast<float>(l.volante);
@@ -290,10 +365,18 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
         const float a = giro + razze_giro_ + 2 * PIG * static_cast<float>(i) / static_cast<float>(razze_);
         assi[static_cast<std::size_t>(i)] = {std::cos(a), std::sin(a)};
     }
+    const float cgiro = std::cos(giro), sgiro = std::sin(giro), basso_v = 1.0f - volante_schiaccia_;
     a_fasce(t.altezza(), [&](Fascia fa) {
         for (int y = std::max(fa.y0, static_cast<int>(vy - R - r - 2)); y < std::min(fa.y1, ALTEZZA_TELA - 16); ++y)
             for (int x = static_cast<int>(vx - R - r - 2); x <= static_cast<int>(vx + R + r + 2); ++x) {
-                const float dx = static_cast<float>(x) + 0.5f - vx, dy = static_cast<float>(y) + 0.5f - vy, h = std::sqrt(dx * dx + dy * dy), d = h - R;
+                const float dx = static_cast<float>(x) + 0.5f - vx, dy = static_cast<float>(y) + 0.5f - vy, h = std::sqrt(dx * dx + dy * dy);
+                float raggio = R;
+                if (volante_schiaccia_ > 0 && h > 1) {   // squadrato: un'ellisse piena, che gira con le ruote
+                    const float u = std::abs(dx * cgiro - dy * sgiro) / h, w = std::abs(dx * sgiro + dy * cgiro) / (h * basso_v);
+                    raggio = R / std::pow(u * u * u + w * w * w, 1.0f / 3.0f);
+                    raggio = std::min(raggio, R * 1.04f);
+                }
+                const float d = h - raggio;
                 if (d > r + 1.3f) continue;
                 const float verso = (dx * LUCE.x + dy * LUCE.y) / std::max(h, 1.0f);
                 if (d > -r - 1.3f) {
@@ -306,7 +389,7 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                 if (h > mozzo) {
                     for (int i = 0; i < razze; ++i) {
                         const auto [ca, sa] = assi[static_cast<std::size_t>(i)];
-                        const float lungo = dx * ca - dy * sa, lato = -dy * ca - dx * sa, q = (h - mozzo) / (R - mozzo), mezza = razze_ > 3 ? 5.5f : mescola(17.0f, 10.0f, q);
+                        const float lungo = dx * ca - dy * sa, lato = -dy * ca - dx * sa, q = (h - mozzo) / (raggio - mozzo), mezza = razze_ > 3 ? 5.5f : mescola(17.0f, 10.0f, q);
                         if (lungo < 0 || std::abs(lato) > mezza + 1.3f) continue;
                         if (std::abs(lato) > mezza) { mano.punto(x, y, {SISTEMA, 0}); break; }
                         bool foro = false;
@@ -319,7 +402,7 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                         break;
                     }
                     if (clacson_) {
-                        const float e = h - R * 0.58f;
+                        const float e = h - raggio * 0.58f;
                         if (std::abs(e) < 4.4f) mano.punto(x, y, std::abs(e) > 3.2f ? Tinta{SISTEMA, 0} : profilo("cromo", e * verso / 3.2f));
                     }
                     if (h < mozzo + 1.4f) mano.punto(x, y, {SISTEMA, 0});

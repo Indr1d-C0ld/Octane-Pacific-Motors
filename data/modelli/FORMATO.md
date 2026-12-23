@@ -25,6 +25,8 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 - `spigolo = false` se la lamiera passa liscia sopra la linea. Il valore predefinito è `true`.
 - `gronda` e `colmo` corrono sul cofano, salgono lungo il parabrezza, fanno il tetto e scendono sul baule. L'ultimo spigolo del `colmo` è la testa del parabrezza: da lì si collocano sedili e guidatore.
 
+- **Pinne**: se dopo la `cresta` la lamiera scende di oltre 4 cm verso il centro, muso e coda si chiudono pinna per pinna e in mezzo resta la valle. Si veda l'Imperial.
+
 ## Segni
 
 `[[segno]]`: disegni sulla lamiera, in metri. Valgono nell'ordine in cui sono scritti, l'ultimo copre.

@@ -6,7 +6,7 @@ Censimento di OCTANE 0.1.0, letto in `gioco/` e nel [manuale](MANUALE.md) il 22/
 
 | Luogo | Oggi | Nel simulatore |
 |---|---|---|
-| Pacific Dragstrip | 402 m, due corsie, verde e falsa partenza | **c'è**: quarto di miglio vero con zona di rallentamento, albero a cinque gialle, sette rivali, cronometro. Mancano gomma a terra e temperatura della pista |
+| Pacific Dragstrip | 402 m, due corsie, verde e falsa partenza | **c'è**: quarto di miglio vero con zona di rallentamento, albero a cinque gialle, sette rivali, posta in dollari o libretto, cronometro. Mancano gomma a terra e temperatura della pista |
 | Collina | 805 m, dosso a 500 m da passare sotto i 120 km/h | dosso vero: le ruote si scaricano perché la strada scende, non per una regola |
 | Passo | 1.350 m, curve diverse ogni giorno, da 3 a 6 barili, guardrail, contatti | tornanti con pendenza e inclinazione, stesso sorteggio per giorno |
 | Litoranea | 1.200 m, arrivo entro il tempo | strada sull'oceano, guida libera; il tratto a tempo è una parte |

@@ -231,15 +231,38 @@ MOTORI = {
     "ford_221": dict(B=77.8, S=95.3, L=177.8, D=268, laterali=True, blocco=(VERDE, 5), coperchio=(CROMO, 9)),
     "ford_289": dict(B=101.6, S=72.9, L=130.9, D=208, laterali=False, blocco=(MARE, 6), coperchio=(PAGLIA, 10)),
     "mopar_440": dict(B=109.7, S=95.3, L=171.9, D=272, laterali=False, blocco=(LUCI, 4), coperchio=(CROMO, 9)),
+    "chevrolet_327": dict(B=101.6, S=82.6, L=144.8, D=229, laterali=False, blocco=(LUCI, 6), coperchio=(CROMO, 11)),
+    "mopar_413": dict(B=106.4, S=95.3, L=171.9, D=272, laterali=False, blocco=(NEUTRO, 8), coperchio=(VETRO, 9)),
+    # il sei in linea Chrysler: una fila sola, coricata di 30 gradi, con aspirazione e scarico dalla stessa parte, quella che guarda in su
+    "slant_170": dict(B=86.4, S=79.4, L=145.0, D=229, laterali=False, blocco=(LUCI, 4), coperchio=(VETRO, 9), gradi=30),
 }
+
+
+def in_linea(m):
+    return "gradi" in m
+
+
+def bancate(m):
+    return (-1,) if in_linea(m) else (-1, 1)
+
+
+def sezione(m):
+    return Sezione(QL, QA, radians(m.get("gradi", 45)))
 
 
 class Sezione(Tavola):
     """Coordinate di bancata: u lungo il cilindro dall'albero in su, v di traverso, positivo verso la valle. In millimetri."""
 
+    def __init__(self, w, h, corica=pi / 4):
+        super().__init__(w, h)
+        self.corica = corica          # quanto la bancata si scosta dalla verticale
+
     def b(self, s, u, v):
-        q = sqrt(0.5) * K
-        return CX + q * s * (u - v), CY - q * (u + v)
+        if self.corica == pi / 4:
+            q = sqrt(0.5) * K
+            return CX + q * s * (u - v), CY - q * (u + v)
+        a, b = K * sin(self.corica), K * cos(self.corica)
+        return CX + s * (a * u - b * v), CY - (b * u + a * v)
 
     def bp(self, s, col, *punti):
         self.p(col, *[self.b(s, u, v) for u, v in punti])
@@ -262,7 +285,7 @@ def alzata(fi, apre, dura):
 
 def fermo(m):
     """Blocco, teste, coppa: quello che non si muove."""
-    t = Sezione(QL, QA)
+    t = sezione(m)
     B, S, D = m["B"], m["S"], m["D"]
     ra, to = m["blocco"]
     pieno, luce, ombra = c(ra, to), c(ra, to + 3), c(ra, max(0, to - 2))
@@ -275,22 +298,27 @@ def fermo(m):
     t.p(ombra, (CX - larga - 8, base), (CX + larga + 8, base), (CX + larga - 2, base + 96 * K), (CX - larga + 2, base + 96 * K)), t.p(c(ASFALTO, 1), (CX - larga, base), (CX + larga, base), (CX + larga - 8, base + 90 * K), (CX - larga + 8, base + 90 * K))
     t.r(CX - larga + 7, base + 58 * K, 2 * larga - 14, 31 * K, c(PAGLIA, 6)), t.r(CX - larga + 6, base + 58 * K, 2 * larga - 12, 2, c(PAGLIA, 10)), t.r(CX - 5, base + 92 * K, 10, 6, c(CROMO, 11)), t.r(CX - larga - 12, base - 3, 2 * larga + 24, 5, luce)
     # basamento
-    t.p(pieno, (CX - larga - 10, base), (CX + larga + 10, base), (CX + larga + 12, CY - 30 * K), (CX, CY - 1.30 * D * K), (CX - larga - 12, CY - 30 * K))
-    for s in (-1, 1):
+    if in_linea(m):
+        t.p(pieno, (CX - larga - 10, base), (CX + larga + 10, base), (CX + larga + 6, CY - 34 * K), (CX + larga * 0.4, CY - 86 * K), (CX - larga * 0.8, CY - 96 * K), (CX - larga - 10, CY - 34 * K))
+    else:
+        t.p(pieno, (CX - larga - 10, base), (CX + larga + 10, base), (CX + larga + 12, CY - 30 * K), (CX, CY - 1.30 * D * K), (CX - larga - 12, CY - 30 * K))
+    for s in bancate(m):
         t.bp(s, pieno, (30, -R - 26), (D, -R - 26), (D, R + 26), (40, R + 34)), t.bl(s, 34, -R - 26, D, -R - 26, luce if s > 0 else ombra, 2)
         for v0, v1 in ((-R - 20, -R - 7), (R + 7, R + 20)):          # le camicie d'acqua
             t.bp(s, acqua, (D * 0.52, v0), (D - 9, v0), (D - 9, v1), (D * 0.52, v1)), t.bl(s, D * 0.55, (v0 + v1) / 2, D - 14, (v0 + v1) / 2, c(CIPRESSO, 11))
     t.o(CX, CY, (S * 0.5 + 56) * K, c(ASFALTO, 1)), t.p(c(ASFALTO, 1), (CX - larga, base + 1), (CX + larga, base + 1), (CX + larga * 0.92, CY), (CX - larga * 0.92, CY))
-    for s in (-1, 1):
+    for s in bancate(m):
         t.bp(s, taglio, (D * 0.42, -R - 3), (D, -R - 3), (D, R + 3), (D * 0.42, R + 3)), t.bp(s, c(ASFALTO, 1), (0, -R), (D, -R), (D, R), (0, R))
-    camma = (CX, CY - 0.62 * D * K * (0.72 if not m["laterali"] else 0.78))
+    camma = t.b(-1, D * 0.40, B / 2 + 44) if in_linea(m) else (CX, CY - 0.62 * D * K * (0.72 if not m["laterali"] else 0.78))
+    if in_linea(m):          # l'albero a camme sta di fianco: il blocco si allarga per fargli posto
+        t.bp(-1, pieno, (D * 0.10, B / 2 + 20), (D * 0.98, B / 2 + 20), (D * 0.80, B / 2 + 62), (D * 0.52, B / 2 + 84), (D * 0.22, B / 2 + 84))
     t.o(*camma, 25 * K, c(ASFALTO, 1)), t.anello(*camma, 25 * K, taglio)
-    for s in (-1, 1):
+    for s in bancate(m):
         testa(t, s, m)
     ghisa(t, m)
     collettore(t, m)
     for s in (-1, 1):          # i bulloni delle teste e della coppa
-        for v in (-R - 13, R + 13):
+        for v in () if s not in bancate(m) else (-R - 13, R + 13):
             if not m["laterali"] and v > 0:
                 continue
             x, y = t.b(s, D * 0.44, v)
@@ -334,8 +362,13 @@ def testa(t, s, m):
     t.bp(s, pieno, (D, -R - 26), (D + 88, -R - 20), (D + 92, R + 30), (D, R + 34)), t.bl(s, D + 1, -R - 26, D + 1, R + 34, c(TERRA, 8), 2), t.bl(s, D + 2, -R - 26, D + 88, -R - 20, luce if s > 0 else ombra, 2)
     t.bp(s, c(CIPRESSO, 8), (D + 12, -R - 14), (D + 30, -R - 14), (D + 26, -R + 2), (D + 14, -R + 2)), t.bp(s, c(CIPRESSO, 8), (D + 14, R + 6), (D + 24, R + 6), (D + 22, R + 24), (D + 14, R + 24))
     t.bp(s, c(ASFALTO, 1), (D, -R), (D + 20, -R * 0.55), (D + 24, R * 0.62), (D, R))          # la camera a cuneo
-    t.bp(s, c(ASFALTO, 1), (D + 18, -R * 0.1), (D + 22, R * 0.62), (D + 40, R + 36), (D + 68, R + 36), (D + 58, R * 0.6), (D + 46, 0))          # il condotto di aspirazione, dalla valle
-    t.bp(s, c(TERRA, 1), (D + 20, -R * 0.55), (D + 18, -R * 0.05), (D + 44, -R * 0.2), (D + 56, -R - 25), (D + 36, -R - 25), (D + 30, -R * 0.7))          # quello di scarico, verso fuori
+    if in_linea(m):          # i due condotti escono dalla stessa parte: sopra l'aria, sotto i gas
+        t.bp(s, c(TERRA, 1), (D + 18, -R * 0.1), (D + 20, R * 0.62), (D + 10, R + 36), (D + 32, R + 36), (D + 38, R * 0.6), (D + 34, 0))
+        t.bp(s, c(ASFALTO, 1), (D + 26, -R * 0.1), (D + 36, R * 0.62), (D + 44, R + 36), (D + 70, R + 36), (D + 60, R * 0.6), (D + 48, 0))
+    else:
+        t.bp(s, c(ASFALTO, 1), (D + 18, -R * 0.1), (D + 22, R * 0.62), (D + 40, R + 36), (D + 68, R + 36), (D + 58, R * 0.6), (D + 46, 0))          # il condotto di aspirazione, dalla valle
+    if not in_linea(m):
+        t.bp(s, c(TERRA, 1), (D + 20, -R * 0.55), (D + 18, -R * 0.05), (D + 44, -R * 0.2), (D + 56, -R - 25), (D + 36, -R - 25), (D + 30, -R * 0.7))          # quello di scarico, verso fuori
     t.bl(s, D + 13, -R * 0.62, D + 34, -R - 20, c(NEUTRO, 13), 4), t.bl(s, D + 28, -R - 10, D + 36, -R - 26, c(CROMO, 8), 6)          # la candela
     rc, tc = m["coperchio"]
     t.bp(s, c(rc, tc), (D + 90, -24), (D + 142, -12), (D + 156, 14), (D + 156, 66), (D + 142, 88), (D + 90, 94)), t.bp(s, c(ASFALTO, 1), (D + 90, -16), (D + 137, -6), (D + 149, 17), (D + 149, 62), (D + 137, 81), (D + 90, 86))
@@ -345,7 +378,19 @@ def testa(t, s, m):
 def collettore(t, m):
     """I condotti fra le teste e la flangia del carburatore: sopra ci va la presa d'aria scelta."""
     D, R = m["D"], m["B"] / 2
-    xf, yf = CX, presa(m)
+    xf, yf = flangia_aria(m)
+    if in_linea(m):
+        # sei condotti lunghi che si allargano sopra il collettore di scarico: qui se ne vede uno, tagliato, e quelli dietro
+        x0, y0 = t.b(-1, D + 57, R + 36)
+        for tinta, w in ((c(CROMO, 5), 21), (c(CROMO, 9), 17), (c(MARE, 4), 10)):
+            for (xa, ya), (xb, yb) in zip(((x0, y0), (x0 + 34, y0 + 5), (xf - 30, yf + 21), (xf - 6, yf + 13)), ((x0 + 34, y0 + 5), (xf - 30, yf + 21), (xf - 6, yf + 13), (xf, yf + 4))):
+                t.l(xa, ya, xb, yb, tinta, w), t.o(xb, yb, w / 2, tinta)
+        xs, ys = flangia(m, 1)
+        xa, ya = t.b(-1, D + 21, R + 36)
+        for tinta, w in ((c(TERRA, 3), 19), (c(TERRA, 6), 15), (c(TERRA, 1), 8)):
+            t.l(xa, ya, xa + 24, ya + 7, tinta, w), t.o(xa + 24, ya + 7, w / 2, tinta), t.l(xa + 24, ya + 7, xs, ys, tinta, w)
+        t.r(xf - 30, yf, 60, 6, c(CROMO, 6)), t.r(xf - 30, yf, 60, 2, c(CROMO, 13))
+        return
     if m["laterali"]:
         for s in (-1, 1):
             x, y = t.b(s, D - 36, R + 90)
@@ -358,18 +403,24 @@ def collettore(t, m):
     t.r(xf - 36, yf, 72, 6, c(CROMO, 6)), t.r(xf - 36, yf, 72, 2, c(CROMO, 13))
 
 
+def flangia_aria(m):
+    """Dove si appoggia il carburatore."""
+    return (CX + 92, CY - 158) if in_linea(m) else (CX, presa(m))
+
+
 def presa(m):
-    """La quota della flangia del carburatore."""
+    """La quota della flangia del carburatore, nei motori a V."""
     return round(CY - (1.42 * m["D"] + (70 if not m["laterali"] else 20)) * sqrt(0.5) * K - 10)
 
 
 def moto(m, i, camma):
     """Le parti in moto al disegno i: albero, bielle, pistoni, gas, valvole."""
-    t = Sezione(QL, QA)
+    t = sezione(m)
+    corica = t.corica
     B, S, L, D = m["B"], m["S"], m["L"], m["D"]
     R, r = B / 2, S / 2
     fi0 = 720 * i / GIRI
-    teta = radians(315 + fi0)
+    teta = radians(315 + fi0) if corica == pi / 4 else radians(fi0) - corica
     px, py = CX + K * r * sin(teta), CY - K * r * cos(teta)
     # il contrappeso
     a = teta + pi
@@ -379,9 +430,9 @@ def moto(m, i, camma):
         t.l(*[(CX + K * (r + 33) * sin(a + d)), (CY - K * (r + 33) * cos(a + d))], CX + K * (r + 33) * sin(a + d + 0.12), CY - K * (r + 33) * cos(a + d + 0.12), c(CROMO, 11 if cos(a + d) > 0 else 7), 2)
     t.p(c(CROMO, 7), *[(x + K * 21 * sin(teta + e), y - K * 21 * cos(teta + e)) for x, y, e in ((CX, CY, -pi / 2), (px, py, -pi / 2), (px, py, 0), (px, py, pi / 2), (CX, CY, pi / 2))])
     t.o(CX, CY, 33 * K, c(CROMO, 4)), t.o(CX, CY, 30 * K, c(CROMO, 10)), t.o(CX, CY, 9 * K, c(ASFALTO, 2))
-    for s in (1, -1):
+    for s in reversed(bancate(m)):
         fi = (fi0 - (90 if s > 0 else 0)) % 720          # la bancata di sinistra di chi guarda precede l'altra di 90 gradi, come nell'ordine di accensione
-        d = teta - s * pi / 4
+        d = teta - s * corica
         u = r * cos(d) + sqrt(L * L - (r * sin(d)) ** 2)          # lo spinotto
         cielo_, corto = u + 0.34 * B + 6, 0.36 * B
         # i gas fra il cielo del pistone e la testa
@@ -465,7 +516,7 @@ def valvole(t, s, m, fi, camma):
     x, y = t.b(s, *perno)
     t.o(x, y, 4, c(CROMO, 5)), t.o(x, y, 2, c(CROMO, 14))
     ax, ay = t.b(s, *asta)
-    bx, by = camma[0] + s * 16 * K, camma[1] - 20 * K - al * K * 0.7
+    bx, by = camma[0] + (0 if in_linea(m) else s * 16 * K), camma[1] - 20 * K - al * K * 0.7
     t.l(ax, ay, bx, by, c(CROMO, 5), 4), t.l(ax, ay, bx, by, c(CROMO, 13), 2), t.l(bx, by, bx - s * 3, by + 11, c(CROMO, 7), 7), t.l(bx, by, bx - s * 1, by + 4, c(CROMO, 12), 7)
 
 
@@ -486,6 +537,17 @@ def presa_aria(quale):
             for d in (-10, 10):
                 t.p(c(CROMO, 9), (X + d - 10, y - 52), (X + d + 10, y - 52), (X + d + 6, y - 44), (X + d + 6, y - 26), (X + d - 6, y - 26), (X + d - 6, y - 44)), t.r(X + d + 2, y - 48, 2, 22, c(CROMO, 14)), t.o(X + d, y - 53, 10, c(CROMO, 12), 3), t.o(X + d, y - 53, 7, c(ASFALTO, 1), 2)
         t.r(x - 56, y - 4, 112, 4, c(CROMO, 8)), t.r(x - 56, y - 4, 112, 1, c(CROMO, 14)), t.r(x - 12, y - 18, 24, 2, c(CROMO, 12))
+    elif quale == 3:          # l'iniezione Rochester: il cassone alettato, il corpo farfallato davanti, il distributore di benzina di lato
+        t.r(x - 50, y - 12, 100, 12, c(CROMO, 7)), t.r(x - 50, y - 12, 100, 2, c(CROMO, 14))
+        for k in range(4):          # i condotti che entrano nelle teste
+            t.p(c(CROMO, 9), (x - 44 + k * 24, y - 30), (x - 30 + k * 24, y - 30), (x - 32 + k * 24, y - 10), (x - 42 + k * 24, y - 10)), t.r(x - 42 + k * 24, y - 30, 3, 20, c(CROMO, 14))
+        t.p(NERO, (x - 58, y - 28), (x + 58, y - 28), (x + 52, y - 60), (x - 52, y - 60)), t.p(c(CROMO, 10), (x - 57, y - 29), (x + 57, y - 29), (x + 51, y - 59), (x - 51, y - 59))
+        t.r(x - 51, y - 59, 102, 3, c(CROMO, 15)), t.r(x - 56, y - 32, 112, 3, c(CROMO, 5))
+        for k in range(12):
+            t.r(x - 46 + k * 8, y - 55, 3, 21, c(CROMO, 14)), t.r(x - 43 + k * 8, y - 55, 2, 21, c(CROMO, 4))
+        t.o(x, y - 44, 13, NERO), t.o(x, y - 44, 11.5, c(CROMO, 6)), t.o(x, y - 44, 9, c(ASFALTO, 1)), t.l(x - 7, y - 47, x + 7, y - 41, c(PAGLIA, 12), 2)
+        t.r(x + 58, y - 46, 22, 30, NERO), t.r(x + 59, y - 45, 20, 28, c(CROMO, 8)), t.r(x + 59, y - 45, 20, 2, c(CROMO, 14)), t.o(x + 69, y - 31, 6, c(CROMO, 12)), t.o(x + 69, y - 31, 3, c(CROMO, 5))
+        t.l(x + 60, y - 20, x + 40, y - 14, c(PAGLIA, 10), 2), t.l(x + 62, y - 48, x + 50, y - 56, c(PAGLIA, 10), 2)
     else:          # il compressore: carcassa alettata, puleggia, cinghia, due carburatori sopra
         t.r(x - 50, y - 52, 100, 52, NERO), t.tubo(x - 49, y - 51, 98, 50, CROMO, (12, 14, 11, 10, 9, 8, 8, 7, 6, 5, 4), True)
         for i in range(9):
@@ -533,7 +595,10 @@ def scarichi(quale, s):
 
 def flangia(m, s):
     """Dove si attacca lo scarico sulla testa: fuori dalla bancata s, in pixel della tavola."""
-    t = Sezione(8, 8)
+    t = Sezione(8, 8, radians(m.get("gradi", 45)))
+    if in_linea(m):
+        x, y = t.b(-1, m["D"] + 21, m["B"] / 2 + 36)
+        return x + 62, y + 16
     return t.b(s, m["D"] + 46, -m["B"] / 2 - 26) if not m["laterali"] else t.b(s, m["D"] - 60, -m["B"] / 2 - 28)
 
 
@@ -577,26 +642,29 @@ def main():
         pezzi.append((f"icona_{f.__name__}", *stringi(contorno(t.arr()), 24, 24)))
     for n, f in (("ponte_testa", ponte_testa), ("pistone", pistone), ("logo", logo)):
         pezzi.append((n, *f()))
-    for k in range(3):
+    for k in range(4):
         pezzi.append((f"presa_{k}", *stringi(*presa_aria(k))))
+    for k in range(3):
         pezzi += [(f"scarico_{k}_{'d' if s > 0 else 's'}", *stringi(*scarichi(k, s))) for s in (-1, 1)]
     scrivi(dove, "cose", pezzi)
     with ProcessPoolExecutor(3) as ex:
         for nome, base, giro in ex.map(un_motore, MOTORI):
             m = MOTORI[nome]
             a, ax, ay = stringi(base, 0, 0)
-            punti = [("presa", CX, presa(m)), ("scarico_s", *flangia(m, -1)), ("scarico_d", *flangia(m, 1))]
+            lati = [("d", 1)] if in_linea(m) else [("s", -1), ("d", 1)]
+            punti = [("presa", *flangia_aria(m))] + [(f"scarico_{n}", *flangia(m, s)) for n, s in lati]
             scrivi(dove, f"motore_{nome}", [("fermo", a, ax, ay)] + [(f"moto_{i}", *q) for i, q in enumerate(giro)] + [(f"punto_{n}", np.full((1, 1), 2, np.uint8), round(-x), round(-y)) for n, x, y in punti])
             if prova:
                 t = Tavola(QL, 420, c(SISTEMA, 14))
                 cose = {n: (a, ax, ay) for n, a, ax, ay in pezzi}
-                k = list(MOTORI).index(nome)
-                for n, X, Y in (("s", *flangia(m, -1)), ("d", *flangia(m, 1))):
+                k = list(MOTORI).index(nome) % 3
+                for n, X, Y in [(n, *flangia(m, s)) for n, s in lati]:
                     q, ax, ay = cose[f"scarico_{k}_{n}"]
                     t.posa(q, X - ax, Y - ay + 40)
                 t.posa(base, 0, 40), t.posa(giro[4 + 9 * k][0], -giro[4 + 9 * k][1], -giro[4 + 9 * k][2] + 40)
-                q, ax, ay = cose[f"presa_{k}"]
-                t.posa(q, CX - ax, presa(m) - ay + 40)
+                xf, yf = flangia_aria(m)
+                q, ax, ay = cose["presa_3" if nome == "chevrolet_327" else f"presa_{k}"]
+                t.posa(q, round(xf - ax), round(yf - ay) + 40)
                 Image.fromarray(PAL[t.arr()]).save(dove / f"vista_{nome}.png")
     if prova:
         t = Tavola(16 * 52, 56, c(SISTEMA, 14))

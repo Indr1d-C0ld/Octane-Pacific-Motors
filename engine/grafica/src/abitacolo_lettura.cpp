@@ -59,6 +59,22 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     a.volante_x_ = v["x"].value_or(a.volante_x_), a.volante_y_ = v["y"].value_or(a.volante_y_), a.volante_r_ = v["r"].value_or(a.volante_r_), a.volante_s_ = v["spessore"].value_or(a.volante_s_);
     a.razze_ = v["razze"].value_or(a.razze_), a.fori_ = v["fori"].value_or(0), a.razze_giro_ = v["razze_giro_gradi"].value_or(0.0f) * 3.14159265f / 180, a.corona_ = v["corona"].value_or(a.corona_);
     a.razze_materia_ = v["razze_materia"].value_or(a.razze_materia_), a.stemma_ = v["stemma"].value_or(a.stemma_), a.clacson_ = v["clacson"].value_or(false);
+    a.volante_schiaccia_ = std::clamp(v["schiaccia"].value_or(0.0f), 0.0f, 0.4f);
+    if (const auto* e = T["cupola"].as_array())
+        for (const auto& n : *e) {
+            const auto* p = (*n.as_table())["punti"].as_array();
+            if (!p) errore(percorso, "cupola senza punti");
+            a.cupole_.push_back(contorno(*p, percorso));
+        }
+    if (const auto* e = T["tastiera"].as_array())
+        for (const auto& n : *e) {
+            const toml::table& g = *n.as_table();
+            Tastiera k{rett(g["posto"]), {}, g["cambio"].value_or(false)};
+            if (const auto* s = g["tasti"].as_array())
+                for (const auto& x : *s) k.tasti.push_back(x.value_or(std::string{}));
+            if (k.r.w == 0 || k.tasti.empty()) errore(percorso, "tastiera: servono posto e tasti");
+            a.tastiere_.push_back(std::move(k));
+        }
     if (const auto* e = T["vetro"].as_array())
         for (const auto& n : *e) {
             const auto& g = *n.as_table();
@@ -73,7 +89,8 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
             const auto& g = *n.as_table();
             const std::string tipo = g["tipo"].value_or(std::string{});
             if (!TIPI.contains(tipo)) errore(percorso, "strumento sconosciuto «" + tipo + "»");
-            a.strumenti_.push_back({TIPI.at(tipo), g["x"].value_or(0), g["y"].value_or(0), g["r"].value_or(20), g["massimo"].value_or(1.0)});
+            a.strumenti_.push_back({TIPI.at(tipo), g["x"].value_or(0), g["y"].value_or(0), g["r"].value_or(20), g["massimo"].value_or(1.0), g["largo"].value_or(0), g["fondo"].value_or(std::string("nero"))});
+            if (const auto& s = a.strumenti_.back(); s.fondo != "nero" && s.fondo != "chiaro" && s.fondo != "cono") errore(percorso, "fondo sconosciuto «" + s.fondo + "»");
         }
     a.dipingi(piccolo, medio);
     return a;

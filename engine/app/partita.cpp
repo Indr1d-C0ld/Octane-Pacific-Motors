@@ -16,23 +16,68 @@ namespace octane {
 namespace {
 
 const std::string DATI = OCTANE_DATI;
-constexpr const char* IN_RIMESSA[] = {"ford_mustang_fastback_1965", "ford_v8_tudor_1932", "dodge_charger_daytona_1969"};   // finché non c'è il mercato dell'usato
+constexpr const char* IN_RIMESSA[] = {"ford_mustang_fastback_1965", "ford_v8_tudor_1932"};   // la prima come in gioco/, la seconda per avere una riserva. Le altre si vincono
 
 // Un numero del salvataggio: nei limiti, e zero se non è un numero. Veicolo::liquidi non controlla niente, e i prezzi si calcolano da qui
 double sano(double v, double minimo, double massimo) { return std::isfinite(v) ? std::clamp(v, minimo, massimo) : 0.0; }
 
+// Un'auto nel salvataggio: gli stessi campi in rimessa e in mano ai rivali
+void scrivi(std::ostream& o, const Esemplare& e) {
+    const auto fila = [&](const auto& v) { for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << std::fixed << v[i]; o << std::defaultfloat; };
+    o << "colore = \"" << e.colore << "\"\nbenzina_l = " << std::fixed << e.benzina << "\nkm = " << e.km << "\nrecord_s = " << e.record << "\nrecord_kmh = " << e.record_kmh << std::defaultfloat;
+    o << "\nammaccatura_m = [", fila(e.ammaccatura), o << "]\nruote_storte_rad = [", fila(e.storta), o << "]\nmontati = { ";
+    for (std::size_t k = 0; k < e.montati.size(); ++k) o << (k ? ", " : "") << e.tipo->catalogo.pezzi[k].id << " = \"" << e.tipo->catalogo.pezzi[k].scelte[static_cast<std::size_t>(e.montati[k])].nome << '"';
+    o << " }\nscorte = { ";
+    for (std::size_t k = 0; k < e.scorte.size(); ++k) {
+        o << (k ? ", " : "") << e.tipo->catalogo.pezzi[k].id << " = [";
+        const char* virgola = "";
+        for (std::size_t j = 1; j < e.scorte[k].size(); ++j)
+            if (e.scorte[k][j]) o << virgola << '"' << e.tipo->catalogo.pezzi[k].scelte[j].nome << '"', virgola = ", ";
+        o << ']';
+    }
+    o << " }\n";
+}
+
+Esemplare leggi(const toml::table& q) {
+    const std::string id = q["id"].value_or(std::string{});
+    if (id.empty() || id.find_first_of("/\\.") != std::string::npos || !std::filesystem::exists(DATI + "/officina/" + id + ".toml")) throw std::runtime_error("auto sconosciuta «" + id + "»");
+    Esemplare e = Esemplare::nuovo(id);
+    const auto& colori = e.tipo->modello.colori;
+    if (const std::string c = q["colore"].value_or(std::string{}); std::any_of(colori.begin(), colori.end(), [&](const auto& x) { return x.first == c; })) e.colore = c;
+    e.benzina = sano(q["benzina_l"].value_or(0.0), 0, e.tipo->scheda.liquidi.serbatoio), e.km = sano(q["km"].value_or(0.0), 0, 1e7);
+    e.record = sano(q["record_s"].value_or(0.0), 0, 60), e.record_kmh = sano(q["record_kmh"].value_or(0.0), 0, 500);
+    for (std::size_t i = 0; i < SPIGOLI; ++i) e.ammaccatura[i] = sano(q["ammaccatura_m"][i].value_or(0.0), 0, 0.80);   // gli stessi limiti di Veicolo::danni
+    for (std::size_t i = 0; i < 2; ++i) e.storta[i] = sano(q["ruote_storte_rad"][i].value_or(0.0), -3 * PI / 180, 3 * PI / 180);
+    for (std::size_t i = 0; i < e.montati.size(); ++i) {   // per nome: se il catalogo cambia, resta quello che esiste ancora
+        const Pezzo& z = e.tipo->catalogo.pezzi[i];
+        if (const auto* s = q["scorte"][z.id].as_array())
+            for (const auto& v : *s)
+                if (const int k = z.trova(v.value_or(std::string{})); k >= 0) e.scorte[i][static_cast<std::size_t>(k)] = true;
+        if (const int k = z.trova(q["montati"][z.id].value_or(std::string{})); k >= 0) e.montati[i] = k, e.scorte[i][static_cast<std::size_t>(k)] = true;
+    }
+    return e;
+}
+
+std::shared_ptr<const Tipo> tipo_di(const std::string& id) {   // quello che non cambia si legge una volta sola, finché qualcuno lo usa
+    static std::map<std::string, std::weak_ptr<const Tipo>> letti;
+    if (auto t = letti[id].lock()) return t;
+    auto t = std::make_shared<Tipo>();
+    t->id = id, t->scheda = Scheda::carica(DATI + "/auto/" + id + ".toml"), t->catalogo = Catalogo::carica(DATI + "/officina/" + id + ".toml"), t->modello = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml");
+    letti[id] = t;
+    return t;
+}
+
 }  // namespace
 
 Esemplare Esemplare::nuovo(const std::string& id) {
-    auto t = std::make_shared<Tipo>();
-    t->id = id, t->scheda = Scheda::carica(DATI + "/auto/" + id + ".toml"), t->catalogo = Catalogo::carica(DATI + "/officina/" + id + ".toml"), t->modello = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml");
+    const auto t = tipo_di(id);
     Esemplare e;
     e.colore = t->modello.colore, e.montati = t->catalogo.di_serie(), e.benzina = std::round(t->scheda.liquidi.serbatoio * 0.5);
     for (const Pezzo& p : t->catalogo.pezzi) {
         e.scorte.emplace_back(p.scelte.size(), false);
         e.scorte.back()[0] = true;
     }
-    e.tipo = std::move(t);
+    e.tipo = t;
     return e;
 }
 
@@ -56,6 +101,12 @@ bool Esemplare::danneggiata() const {
     return std::any_of(ammaccatura.begin(), ammaccatura.end(), [](double a) { return a > 0.005; }) || std::abs(storta[0]) > 0.001 || std::abs(storta[1]) > 0.001;
 }
 
+void Esemplare::segna(const Veicolo& v, double chilometri) {
+    const auto& st = v.stato();
+    benzina = std::clamp(st.liquidi.benzina, 0.0, tipo->scheda.liquidi.serbatoio), km += chilometri;
+    ammaccatura = st.urto.ammaccatura, storta = st.urto.storta;
+}
+
 Partita Partita::nuova() {
     Partita p;
     for (const char* id : IN_RIMESSA) p.rimessa.push_back(Esemplare::nuovo(id));
@@ -74,33 +125,25 @@ Partita Partita::carica(const std::string& percorso) {
     if (!std::filesystem::exists(percorso)) return p;
     try {
         const toml::table t = toml::parse_file(percorso);
-        if (t["versione"].value_or(0) != 1) throw std::runtime_error("versione sconosciuta");
+        if (const int v = t["versione"].value_or(0); v != 1 && v != 2) throw std::runtime_error("versione sconosciuta");   // la 1 non aveva i libretti
         p.giorno = std::max(1, t["giorno"].value_or(1)), p.cassa = std::max(0, t["cassa"].value_or(0));
         p.vinte = std::max(0, t["vinte"].value_or(0)), p.perse = std::max(0, t["perse"].value_or(0));
         if (const auto* b = t["battuti"].as_array())
             for (const auto& n : *b) if (const auto s = n.value<std::string>(); s && !p.battuto(*s)) p.battuti.push_back(*s);
         const toml::array* a = t["auto"].as_array();
-        if (!a) throw std::runtime_error("mancano le auto");
+        if (!a || a->empty()) throw std::runtime_error("mancano le auto");
+        p.rimessa.clear(), p.scelta = 0;
         for (const auto& n : *a) {
-            const toml::table& q = *n.as_table();
-            const std::string id = q["id"].value_or(std::string{});
-            const auto e = std::find_if(p.rimessa.begin(), p.rimessa.end(), [&](const Esemplare& x) { return x.tipo->id == id; });
-            if (e == p.rimessa.end()) throw std::runtime_error("auto sconosciuta «" + id + "»");
-            const auto& colori = e->tipo->modello.colori;
-            if (const std::string c = q["colore"].value_or(std::string{}); std::any_of(colori.begin(), colori.end(), [&](const auto& x) { return x.first == c; })) e->colore = c;
-            e->benzina = sano(q["benzina_l"].value_or(0.0), 0, e->tipo->scheda.liquidi.serbatoio), e->km = sano(q["km"].value_or(0.0), 0, 1e7);
-            e->record = sano(q["record_s"].value_or(0.0), 0, 60), e->record_kmh = sano(q["record_kmh"].value_or(0.0), 0, 500);
-            for (std::size_t i = 0; i < SPIGOLI; ++i) e->ammaccatura[i] = sano(q["ammaccatura_m"][i].value_or(0.0), 0, 0.80);   // gli stessi limiti di Veicolo::danni
-            for (std::size_t i = 0; i < 2; ++i) e->storta[i] = sano(q["ruote_storte_rad"][i].value_or(0.0), -3 * PI / 180, 3 * PI / 180);
-            for (std::size_t i = 0; i < e->montati.size(); ++i) {   // per nome: se il catalogo cambia, resta quello che esiste ancora
-                const Pezzo& z = e->tipo->catalogo.pezzi[i];
-                if (const auto* s = q["scorte"][z.id].as_array())
-                    for (const auto& v : *s)
-                        if (const int k = z.trova(v.value_or(std::string{})); k >= 0) e->scorte[i][static_cast<std::size_t>(k)] = true;
-                if (const int k = z.trova(q["montati"][z.id].value_or(std::string{})); k >= 0) e->montati[i] = k, e->scorte[i][static_cast<std::size_t>(k)] = true;
-            }
-            if (q["attiva"].value_or(false)) p.scelta = static_cast<std::size_t>(e - p.rimessa.begin());
+            const auto* q = n.as_table();
+            if (!q) throw std::runtime_error("un'auto non è una tabella");
+            if ((*q)["attiva"].value_or(false)) p.scelta = p.rimessa.size();
+            p.rimessa.push_back(leggi(*q));
         }
+        if (const auto* c = t["libretti_ceduti"].as_array())
+            for (const auto& n : *c) if (const auto s = n.value<std::string>()) p.libretti[*s].ceduto = true;
+        if (const auto* c = t["persa"].as_array())
+            for (const auto& n : *c)
+                if (const auto* q = n.as_table()) p.libretti[(*q)["pilota"].value_or(std::string{})].presi.push_back(leggi(*q));
     } catch (const std::exception& e) {   // non si riparte da zero in silenzio: il file resta dov'è
         throw std::runtime_error("il salvataggio " + percorso + " non si legge: " + e.what());
     }
@@ -111,24 +154,15 @@ void Partita::salva() const {
     if (percorso_.empty()) return;
     std::ostringstream o;
     o.precision(10);
-    const auto fila = [&](const auto& v) { for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << std::fixed << v[i]; o << std::defaultfloat; };
-    o << "# OCTANE, la partita. Si scrive da sola dal garage\nversione = 1\ngiorno = " << giorno << "\ncassa = " << cassa << "\nvinte = " << vinte << "\nperse = " << perse << "\nbattuti = [";
-    for (std::size_t i = 0; i < battuti.size(); ++i) o << (i ? ", " : "") << '"' << battuti[i] << '"';
-    o << "]\n";
-    for (std::size_t i = 0; i < rimessa.size(); ++i) {
-        const Esemplare& e = rimessa[i];
-        o << "\n[[auto]]\nid = \"" << e.tipo->id << "\"\nattiva = " << (i == scelta ? "true" : "false") << "\ncolore = \"" << e.colore << "\"\nbenzina_l = " << std::fixed << e.benzina << "\nkm = " << e.km << "\nrecord_s = " << e.record << "\nrecord_kmh = " << e.record_kmh << std::defaultfloat;
-        o << "\nammaccatura_m = [", fila(e.ammaccatura), o << "]\nruote_storte_rad = [", fila(e.storta), o << "]\n[auto.montati]\n";
-        for (std::size_t k = 0; k < e.montati.size(); ++k) o << e.tipo->catalogo.pezzi[k].id << " = \"" << e.tipo->catalogo.pezzi[k].scelte[static_cast<std::size_t>(e.montati[k])].nome << "\"\n";
-        o << "[auto.scorte]\n";
-        for (std::size_t k = 0; k < e.scorte.size(); ++k) {
-            o << e.tipo->catalogo.pezzi[k].id << " = [";
-            const char* virgola = "";
-            for (std::size_t j = 1; j < e.scorte[k].size(); ++j)
-                if (e.scorte[k][j]) o << virgola << '"' << e.tipo->catalogo.pezzi[k].scelte[j].nome << '"', virgola = ", ";
-            o << "]\n";
-        }
-    }
+    const auto nomi = [&](const std::vector<std::string>& v) { o << '['; for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << '"' << v[i] << '"'; o << "]\n"; };
+    o << "# OCTANE, la partita. Si scrive da sola dal garage\nversione = 2\ngiorno = " << giorno << "\ncassa = " << cassa << "\nvinte = " << vinte << "\nperse = " << perse << "\nbattuti = ";
+    nomi(battuti);
+    std::vector<std::string> ceduti;
+    for (const auto& [chi, l] : libretti) if (l.ceduto) ceduti.push_back(chi);
+    o << "libretti_ceduti = ", nomi(ceduti);
+    for (std::size_t i = 0; i < rimessa.size(); ++i) o << "\n[[auto]]\nid = \"" << rimessa[i].tipo->id << "\"\nattiva = " << (i == scelta ? "true" : "false") << '\n', scrivi(o, rimessa[i]);
+    for (const auto& [chi, l] : libretti)
+        for (const Esemplare& e : l.presi) o << "\n[[persa]]\npilota = \"" << chi << "\"\nid = \"" << e.tipo->id << "\"\n", scrivi(o, e);
     // prima di fianco e poi al suo posto: se manca la corrente resta il salvataggio di prima
     std::filesystem::create_directories(std::filesystem::path(percorso_).parent_path());
     const std::string nuovo = percorso_ + ".nuovo";
@@ -197,10 +231,7 @@ Conto Partita::rifornisci(double litri) {
 }
 
 void Partita::torna(const Guida& g) {
-    Esemplare& e = attiva();
-    const auto& st = g.veicolo().stato();
-    e.benzina = std::clamp(st.liquidi.benzina, 0.0, e.tipo->scheda.liquidi.serbatoio), e.km += g.chilometri();
-    e.ammaccatura = st.urto.ammaccatura, e.storta = st.urto.storta;
+    attiva().segna(g.veicolo(), g.chilometri());
 }
 
 bool Partita::cronometro(double tempo, double kmh) {
@@ -218,6 +249,26 @@ Incasso Partita::corsa(const std::string& rivale, int borsa, int posta, bool vin
     if (i.prima_volta) battuti.push_back(rivale);
     ++(vinta ? vinte : perse), ++giorno, cassa += i.totale();
     return i;
+}
+
+void Partita::passa_libretto(const std::string& rivale, Esemplare sua, bool vinta) {
+    if (!vinta && rimessa.size() < 2) throw std::logic_error("non si mette in palio l'ultima auto");
+    Libretti& l = libretti[rivale];
+    if (vinta) {
+        if (l.presi.empty()) l.ceduto = true;
+        else l.presi.pop_back();
+        rimessa.push_back(std::move(sua));
+        return;
+    }
+    Esemplare mia = std::move(attiva());
+    mia.ammaccatura = {}, mia.storta = {}, mia.benzina = std::max(mia.benzina, mia.tipo->scheda.liquidi.serbatoio * 0.5);   // lui la rimette a posto
+    l.presi.push_back(std::move(mia)), rimessa.erase(rimessa.begin() + static_cast<std::ptrdiff_t>(scelta)), scelta = 0;
+}
+
+void Partita::al_volante(const std::string& id) {
+    const auto e = std::find_if(rimessa.begin(), rimessa.end(), [&](const Esemplare& x) { return x.tipo->id == id; });
+    scelta = static_cast<std::size_t>(e - rimessa.begin());
+    if (e == rimessa.end()) rimessa.push_back(Esemplare::nuovo(id));
 }
 
 }  // namespace octane

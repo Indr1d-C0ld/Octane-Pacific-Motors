@@ -17,15 +17,15 @@ void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitac
     // sopra: il luogo, quanta strada è fatta, il rivale
     t.rettangolo_pieno(0, 0, W, FASCIA_ALTA, tinta::INCHIOSTRO), t.linea_orizzontale(0, W - 1, FASCIA_ALTA - 1, tinta::NOTTE);
     doppio.disegna(t, 18, 11, q.luogo, tinta::TURCHESE);
-    const int x0 = 214, x1 = 560, px = x0 + static_cast<int>(static_cast<float>(x1 - x0) * std::clamp(q.percorso, 0.0f, 1.0f));
+    std::string chi = maiuscole(q.rivale);
+    if (chi.size() > 5) chi = chi.substr(0, chi.size() - 5);   // senza l'anno
+    const int x0 = 214, x1 = q.c_e_rivale ? std::min(560, W - 96 - doppio.misura(chi) - 22) : 560, px = x0 + static_cast<int>(static_cast<float>(x1 - x0) * std::clamp(q.percorso, 0.0f, 1.0f));
     t.rettangolo_pieno(x0, 16, x1 - x0, 5, tinta::FUMO), t.rettangolo_pieno(x0, 16, px - x0, 5, tinta::TURCHESE);
     for (int i = -5; i <= 5; ++i) t.linea_orizzontale(px - (5 - std::abs(i)), px + (5 - std::abs(i)), 18 + i, tinta::AVORIO);
     if (q.c_e_rivale) {
-        std::string n = maiuscole(q.rivale);
-        if (n.size() > 5) n = n.substr(0, n.size() - 5);   // senza l'anno
         std::snprintf(s, sizeof s, "%+.0f M", static_cast<double>(q.distacco));
         doppio.disegna(t, W - 18, 11, s, q.distacco > 0 ? tinta::ARANCIO : tinta::TURCHESE, Allinea::destra);
-        doppio.disegna(t, W - 96, 11, n, tinta::SABBIA, Allinea::destra);
+        doppio.disegna(t, W - 96, 11, chi, tinta::SABBIA, Allinea::destra);
     }
     // sotto: prima riga, i numeri
     const int y = FASCIA_BASSA;

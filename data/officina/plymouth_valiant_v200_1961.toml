@@ -1,0 +1,107 @@
+# Il catalogo dell'officina per la Valiant V-200. Formato e gradi delle fonti in FORMATO.md
+motore = "slant_170"
+scoppi = "DDDDDD"   # sei in linea: una bancata sola, ordine 1-5-3-6-2-4, scoppi tutti alla stessa distanza
+
+[[pezzo]]
+id = "aspirazione"
+scelte = [
+  { nome = "MONOCORPO DI SERIE", testo = "Un carburatore grande come un pugno e sei condotti lunghi, tutti uguali." },
+  { nome = "QUADRICORPO", prezzo = 155, testo = "Il collettore lungo delle Valiant che corsero a Daytona nel 1960, con un quattro corpi sopra.", figura = 1, cambia = ["motore.potenza_hp * 1.22", "motore.potenza_giri * 1.09", "motore.coppia_lbft * 1.05", "motore.coppia_giri * 1.15", "telaio.massa_kg + 5"] },
+  { nome = "COMPRESSORE", prezzo = 460, testo = "Un piccolo volumetrico a cinghia. Il basamento è robusto: era pensato per un motore più grande.", figura = 2, cambia = ["motore.potenza_hp * 1.45", "motore.potenza_giri * 1.05", "motore.coppia_lbft * 1.38", "motore.coppia_giri * 1.10", "motore.compressione * 0.92", "telaio.massa_kg + 30", "telaio.ripartizione_ant + 0.012", "liquidi.radiatore * 0.85"] },
+]
+
+[[pezzo]]
+id = "testate"
+scelte = [
+  { nome = "DI SERIE", testo = "Testa in ghisa, camere a cuneo, compressione 8,5:1." },
+  { nome = "ABBASSATA", prezzo = 40, testo = "Due millimetri di fresa: compressione 9,8:1 per il prezzo di una cena.", cambia = ["motore.potenza_hp * 1.06", "motore.coppia_lbft * 1.05", "motore.compressione = 9.8"] },
+  { nome = "DA GARA", prezzo = 170, testo = "Valvole più larghe, molle doppie, compressione 10,5:1: la ricetta del pacchetto corse.", cambia = ["motore.potenza_hp * 1.16", "motore.potenza_giri * 1.06", "motore.coppia_lbft * 1.08", "motore.coppia_giri * 1.06", "motore.massimo_giri + 300", "motore.compressione = 10.5"] },
+]
+
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "DI SERIE", testo = "Tira da 1000 giri come un trattore, e a 4400 ha finito." },
+  { nome = "STRADALE", prezzo = 80, testo = "Alzata più generosa: il sei cilindri scopre di avere una seconda metà del contagiri.", cambia = ["motore.potenza_hp * 1.12", "motore.potenza_giri * 1.12", "motore.coppia_giri * 1.18", "motore.massimo_giri + 600", "motore.minimo_giri + 100"] },
+  { nome = "DA CORSA", prezzo = 165, testo = "Quello della corsa delle compatte: oltre i 6000 giri, e guai a fermarsi al semaforo.", cambia = ["motore.potenza_hp * 1.22", "motore.potenza_giri * 1.24", "motore.coppia_lbft * 0.98", "motore.coppia_giri * 1.40", "motore.massimo_giri + 1200", "motore.minimo_giri + 250"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [
+  { nome = "SINGOLO DI SERIE", testo = "Un tubo sottile e un silenziatore da salotto." },
+  { nome = "TUBO LARGO", prezzo = 45, testo = "Un tubo solo, ma da due pollici e un quarto, con un silenziatore corto.", figura = 1, cambia = ["motore.resa * 1.04"] },
+  { nome = "COLLETTORE TUBOLARE", prezzo = 120, testo = "Sei tubi che si riuniscono a tre a tre: suona come un'auto europea.", figura = 2, cambia = ["motore.resa * 1.10", "telaio.massa_kg - 9"] },
+]
+
+[[pezzo]]
+id = "radiatore"
+scelte = [
+  { nome = "DI SERIE", testo = "Per un sei cilindri tranquillo avanza." },
+  { nome = "MAGGIORATO", prezzo = 70, testo = "Quello delle Valiant con l'aria condizionata: entra senza toccare niente.", cambia = ["liquidi.radiatore * 1.45", "liquidi.ebollizione_c + 5", "telaio.massa_kg + 3"] },
+]
+
+[[pezzo]]
+id = "frizione"
+nome = "FRIZIONE E LEVA"
+scelte = [
+  { nome = "DI SERIE", testo = "Frizione morbida e una leva lunga che esce dal pavimento." },
+  { nome = "RINFORZATA", prezzo = 70, testo = "Disco da furgone e leva accorciata: innesti più svelti.", cambia = ["trasmissione.frizione_nm * 1.60", "trasmissione.tempo_cambiata_s * 0.78"] },
+  { nome = "DA CORSA", prezzo = 160, testo = "Volano alleggerito, molle dure, leva rigida.", cambia = ["trasmissione.frizione_nm * 2.00", "trasmissione.tempo_cambiata_s * 0.62", "motore.inerzia_kgm2 * 0.74"] },
+]
+
+[[pezzo]]
+id = "cambio"
+scelte = [
+  { nome = "3 MARCE DI SERIE", testo = "Tre marce, con la prima da innestare a macchina ferma." },
+  { nome = "4 MARCE", prezzo = 240, testo = "Il quattro marce che la Valiant avrà nel 1964: prima da 3,09 e niente più buchi.", cambia = ["trasmissione.rapporti = 3.09 1.92 1.40 1.00", "trasmissione.tempo_cambiata_s * 0.80", "telaio.massa_kg + 9"] },
+  { nome = "PULSANTI", prezzo = 180, testo = "L'automatico a tre marce comandato dai tasti sul cruscotto. Comodo, e un po' più lento.", cambia = ["trasmissione.tipo = automatico", "trasmissione.rapporti = 2.45 1.45 1.00", "trasmissione.stallo_giri = 1700", "trasmissione.moltiplicazione = 2.0", "trasmissione.rendimento * 0.92", "telaio.massa_kg + 14"] },
+]
+
+[[pezzo]]
+id = "ponte"
+scelte = [
+  { nome = "3,55", testo = "Il rapporto di serie." },
+  { nome = "3,23", prezzo = 55, testo = "Da viaggio: motore calmo e benzina che dura.", cambia = ["trasmissione.ponte = 3.23"] },
+  { nome = "3,91", prezzo = 55, testo = "Tira di più in ogni marcia. Con il motore di serie si arriva presto a fine corsa.", cambia = ["trasmissione.ponte = 3.91"] },
+  { nome = "4,30", prezzo = 70, testo = "Per un sei cilindri che ha imparato a girare.", cambia = ["trasmissione.ponte = 4.30"] },
+]
+
+[[pezzo]]
+id = "differenziale"
+scelte = [
+  { nome = "APERTO", testo = "Con cento cavalli basta e avanza." },
+  { nome = "AUTOBLOCCANTE", prezzo = 110, testo = "Serve quando i cavalli diventano duecento, o quando piove.", cambia = ["trasmissione.autobloccante = si"] },
+]
+
+[[pezzo]]
+id = "gomme"
+scelte = [
+  { nome = "TELE INCROCIATE 6.50-13", testo = "Piccole, morbide, e urlano a ogni incrocio." },
+  { nome = "RADIALI 175-13", prezzo = 85, testo = "Arrivano dall'Europa, dove le auto sono tutte piccole: più tenuta e meno attrito.", cambia = ["gomme.aderenza * 1.09", "gomme.deriva_picco_gradi * 0.76", "gomme.coda * 0.97", "gomme.rotolamento * 0.82", "gomme.sensibilita_carico * 0.90"] },
+  { nome = "SEMISLICK", prezzo = 170, testo = "Mescola tenera su cerchi più larghi: la Valiant non sa più scivolare.", cambia = ["gomme.aderenza * 1.25", "gomme.carico_nominale_n * 1.08", "gomme.deriva_picco_gradi * 0.70", "gomme.coda * 0.96", "gomme.rotolamento * 1.18", "gomme.massa_ruota_kg + 2"] },
+]
+
+[[pezzo]]
+id = "freni"
+scelte = [
+  { nome = "TAMBURI DA 9", testo = "Tamburi da nove pollici: per la spesa vanno bene." },
+  { nome = "TAMBURI DA 10", prezzo = 80, testo = "Presi da una sorella più grande: più ferro da scaldare.", cambia = ["freni.decelerazione_g * 1.05", "freni.massa_ant_kg * 1.5", "freni.massa_post_kg * 1.4"] },
+  { nome = "DISCHI DAVANTI", prezzo = 230, testo = "Dischi con pinze a quattro pistoncini, adattati con due staffe.", cambia = ["freni.ant = disco", "freni.decelerazione_g * 1.10", "freni.ripartizione_ant = 0.67", "freni.massa_ant_kg + 3"] },
+]
+
+[[pezzo]]
+id = "assetto"
+scelte = [
+  { nome = "DI SERIE", testo = "Barre di torsione davanti e balestre dietro: rolla, ma perdona tutto." },
+  { nome = "BASSO E RIGIDO", prezzo = 95, testo = "Barre di torsione più grosse, una barra antirollio che non c'era, 40 mm più bassa.", ribasso = [42, 38], cambia = ["sospensioni_ant.molla_n_mm * 1.45", "sospensioni_ant.barra_n_mm + 9", "sospensioni_ant.compressione_ns_m * 1.45", "sospensioni_ant.estensione_ns_m * 1.40", "sospensioni_ant.corsa_mm - 20", "sospensioni_post.molla_n_mm * 1.35", "sospensioni_post.compressione_ns_m * 1.40", "sospensioni_post.estensione_ns_m * 1.35", "sospensioni_post.corsa_mm - 20", "telaio.baricentro_mm - 36"] },
+  { nome = "DA ACCELERAZIONE", prezzo = 85, testo = "Muso alto e foglie aggiunte alle balestre: il peso va dove servono le ruote.", ribasso = [-50, 8], cambia = ["sospensioni_ant.molla_n_mm * 0.84", "sospensioni_ant.estensione_ns_m * 0.65", "sospensioni_post.antiaffondamento = 0.70", "telaio.baricentro_mm + 26", "telaio.ripartizione_ant - 0.02"] },
+]
+
+[[pezzo]]
+id = "peso"
+scelte = [
+  { nome = "COMPLETA", testo = "Due panche, quattro porte, la finta ruota di scorta sul baule." },
+  { nome = "ALLEGGERITA", prezzo = 45, testo = "Via la panca dietro, i tappeti e i cromi: 54 kg in meno.", cambia = ["telaio.massa_kg - 54"] },
+  { nome = "DA CORSA", prezzo = 190, testo = "Porte svuotate, vetri in plastica, un sedile solo: 118 kg in meno.", cambia = ["telaio.massa_kg - 118", "telaio.ripartizione_ant + 0.006", "telaio.baricentro_mm - 10"] },
+]

@@ -26,22 +26,36 @@ std::vector<Rivale> carica_piloti(const std::string& percorso) {
             return *d;
         };
         r.id = testo("id"), r.nome = testo("nome"), r.detto = testo("detto"), r.sfida = testo("sfida"), r.vince = testo("vince"), r.perde = testo("perde");
-        r.auto_ = Esemplare::nuovo(testo("auto")), r.auto_.colore = testo("colore");
-        r.auto_.benzina = r.auto_.tipo->scheda.liquidi.serbatoio * 0.5;
-        const auto& colori = r.auto_.tipo->modello.colori;
-        if (std::none_of(colori.begin(), colori.end(), [&](const auto& c) { return c.first == r.auto_.colore; })) throw std::runtime_error(percorso + ": «" + r.id + "», colore sconosciuto " + r.auto_.colore);
-        if (const auto* p = q["pezzi"].as_table())
-            for (const auto& [k, nome] : *p) {
-                const std::string pezzo(k.str());
-                const int i = r.auto_.tipo->catalogo.trova(pezzo), s = i < 0 ? -1 : r.auto_.tipo->catalogo.pezzi[static_cast<std::size_t>(i)].trova(nome.value_or(std::string{}));
-                if (s < 0) throw std::runtime_error(percorso + ": «" + r.id + "», pezzo sconosciuto " + pezzo + " = " + nome.value_or(std::string{"?"}));
-                r.auto_.montati[static_cast<std::size_t>(i)] = s;
-            }
+        const auto esemplare = [&](const toml::table& e, const std::string& modello, const std::string& colore) {
+            Esemplare x = Esemplare::nuovo(modello);
+            x.colore = colore;
+            const auto& colori = x.tipo->modello.colori;
+            if (std::none_of(colori.begin(), colori.end(), [&](const auto& c) { return c.first == x.colore; })) throw std::runtime_error(percorso + ": «" + r.id + "», colore sconosciuto " + x.colore);
+            if (const auto* p = e["pezzi"].as_table())
+                for (const auto& [k, nome] : *p) {
+                    const std::string pezzo(k.str());
+                    const int i = x.tipo->catalogo.trova(pezzo), s = i < 0 ? -1 : x.tipo->catalogo.pezzi[static_cast<std::size_t>(i)].trova(nome.value_or(std::string{}));
+                    if (s < 0) throw std::runtime_error(percorso + ": «" + r.id + "», pezzo sconosciuto " + pezzo + " = " + nome.value_or(std::string{"?"}));
+                    x.montati[static_cast<std::size_t>(i)] = s, x.scorte[static_cast<std::size_t>(i)][static_cast<std::size_t>(s)] = true;
+                }
+            return x;
+        };
+        r.auto_ = esemplare(q, testo("auto"), testo("colore"));
+        const auto* s = q["riserva"].as_table();
+        if (!s) throw std::runtime_error(percorso + ": al pilota «" + r.id + "» manca riserva");
+        r.riserva = esemplare(*s, (*s)["auto"].value_or(std::string{}), (*s)["colore"].value_or(std::string{}));
+        r.ha_la_tua = testo("ha_la_tua"), r.rivuole = testo("rivuole"), r.prende = testo("prende"), r.cede = testo("cede");
         r.mano = {numero("stacco_s", 0, 2), numero("incerto_s", 0, 0.5), numero("giri", 0.4, 1.6), numero("piede", 0, 1)};
         r.borsa = static_cast<int>(numero("borsa", 0, 10000)), r.servono = q["servono"].value_or(0);
         v.push_back(std::move(r));
     }
     return v;
+}
+
+const Esemplare& auto_di(const Rivale& r, const Partita& p) {
+    const auto l = p.libretti.find(r.id);
+    if (l == p.libretti.end()) return r.auto_;
+    return !l->second.presi.empty() ? l->second.presi.back() : l->second.ceduto ? r.riserva : r.auto_;
 }
 
 int posta_massima(double mio, double suo) {

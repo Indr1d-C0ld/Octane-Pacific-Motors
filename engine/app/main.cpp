@@ -5,7 +5,7 @@
 //                                   [--vista inseguimento|abitacolo|fianco|tutte] [--velocita km/h] [--lancio km/h] [--pulita]
 //                                   [--pista] una gara sul quarto di miglio invece della Litoranea
 //                                   [--vista piazzale|officina|banco] [--pezzo nome:variante] [--monta nome:variante,...] [--gira gradi] [--giri n]
-//                                   [--vista pista] [--sfida pilota|cronometro] [--scontrino] la schermata della sfida, prima o dopo averla corsa
+//                                   [--vista pista] [--sfida pilota|cronometro] [--scontrino] [--libretto] la schermata della sfida, prima o dopo averla corsa; con il libretto, il documento da firmare
 //   octane --wav file.wav [--pista] [--auto id] [--monta ...] [--rivale id|nessuno] [--vista nome]    il suono di una tirata al banco o di una gara
 
 #include <SDL3/SDL.h>
@@ -210,14 +210,14 @@ int garage(const std::string& salvataggio) {
         if (u == Garage::Uscita::resta) continue;
         if (u == Garage::Uscita::gara) {
             const Rivale* r = g.sfidante();
-            Gara gara(partita.attiva().allestimento(), r ? std::optional<Allestimento>{r->auto_.allestimento()} : std::nullopt, r ? r->mano : Mano{}, static_cast<std::uint32_t>(partita.giorno * 97 + partita.vinte * 13 + partita.perse * 7));
+            Gara gara(partita.attiva().allestimento(), r ? std::optional<Allestimento>{auto_di(*r, partita).allestimento()} : std::nullopt, r ? r->mano : Mano{}, static_cast<std::uint32_t>(partita.giorno * 97 + partita.vinte * 13 + partita.perse * 7));
             const Fine fine = corri(f, pad, suono, gara, r ? r->nome : "");
             g.risultato(gara), partita.salva();
             if (fine == Fine::chiude) return 0;
             prima = Finestra::secondi();
             continue;
         }
-        Guida strada(partita.attiva().allestimento(), "litoranea", 12.0f, 0.0, u == Garage::Uscita::con_rivale ? g.rivale() : "");
+        Guida strada(partita.attiva().allestimento(), "litoranea", u == Garage::Uscita::con_rivale ? std::optional<Allestimento>{g.compagno()} : std::nullopt, 12.0f, 0.0, 15.0f);
         const Fine fine = guida(f, pad, suono, strada);
         partita.torna(strada), partita.salva(), g.rientra();
         if (fine == Fine::chiude) return 0;
@@ -238,7 +238,7 @@ int main(int argc, char** argv) try {
     std::string auto_id = "ford_mustang_fastback_1965", colore, foto, vista = "inseguimento", istanti = "8", chi, wav, rivale = "dodge_charger_daytona_1969", salvataggio = Partita::percorso_normale(), pezzo, montati;
     float da = 12.0f;
     double velocita = 100, lancio = 0;
-    bool pulita = false, subito = false, in_pista = false, scontrino = false;
+    bool pulita = false, subito = false, in_pista = false, scontrino = false, libretto = false;
     float gradi = 90;
     double giri = 0;
     for (int i = 1; i < argc; ++i) {
@@ -259,6 +259,7 @@ int main(int argc, char** argv) try {
         else if (a == "--sfida") chi = prossimo();
         else if (a == "--wav") wav = prossimo();
         else if (a == "--scontrino") scontrino = true;
+        else if (a == "--libretto") libretto = true;
         else if (a == "--partita") salvataggio = prossimo();
         else if (a == "--pezzo") pezzo = prossimo();
         else if (a == "--monta") montati = prossimo();
@@ -273,9 +274,9 @@ int main(int argc, char** argv) try {
     if (stanza != stanze.end()) {   // una foto del garage, su una partita nuova che non si salva
         if (foto.empty()) throw std::runtime_error("--strada non va in " + vista);
         Partita p = Partita::nuova();
-        const auto e = std::find_if(p.rimessa.begin(), p.rimessa.end(), [&](const Esemplare& x) { return x.tipo->id == auto_id; });
-        if (e == p.rimessa.end()) throw std::runtime_error("auto sconosciuta " + auto_id);
-        p.scelta = static_cast<std::size_t>(e - p.rimessa.begin());
+        p.al_volante(auto_id);
+        Esemplare* const e = &p.attiva();
+        if (libretto) p.battuti.push_back(chi);     // chi non ha mai perso non si gioca l'auto
         if (!colore.empty()) e->colore = colore;
         std::stringstream ss(montati);
         for (std::string v; std::getline(ss, v, ',');) {
@@ -291,9 +292,11 @@ int main(int argc, char** argv) try {
         if (giri > 0) g.tira(giri);
         if (!chi.empty()) g.sfida(chi);
         g.assesta();
+        if (libretto) g.punta(Garage::LIBRETTO);
+        if (libretto && !scontrino) g.premi(Garage::Tasto::conferma);
         if (scontrino) {                            // corre davvero, con il gas a fondo e gli aiuti del Turismo
             const Rivale* r = g.sfidante();
-            Gara gara(p.attiva().allestimento(), r ? std::optional<Allestimento>{r->auto_.allestimento()} : std::nullopt, r ? r->mano : Mano{}, 7);
+            Gara gara(p.attiva().allestimento(), r ? std::optional<Allestimento>{auto_di(*r, p).allestimento()} : std::nullopt, r ? r->mano : Mano{}, 7);
             ComandiGiocatore c;
             for (c.gas = 1; !gara.finita();) gara.avanza(1.0 / 60, c, false);
             g.risultato(gara);
@@ -314,7 +317,7 @@ int main(int argc, char** argv) try {
         std::vector<float> nastro;
         const auto registra = [&](const QuadroSonoro& q) { sint.ricevi(q), nastro.resize(nastro.size() + 1600), sint.suona(nastro.data() + nastro.size() - 1600, 800); };
         Partita p = Partita::nuova();
-        for (std::size_t i = 0; i < p.rimessa.size(); ++i) if (p.rimessa[i].tipo->id == auto_id) p.scelta = i;
+        p.al_volante(auto_id);
         std::stringstream ss(montati);
         for (std::string v; std::getline(ss, v, ',');) { const auto [nome, k] = pezzo_scritto(v); p.attiva().montati.at(static_cast<std::size_t>(p.attiva().tipo->catalogo.trova(nome))) = k; }
         if (in_pista) {

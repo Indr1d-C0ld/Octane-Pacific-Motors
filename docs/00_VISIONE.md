@@ -57,9 +57,9 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 
 ## 6. Le tappe [P]
 
-1. **La strada**: nucleo fisico, prime sei auto, Litoranea in tre dimensioni, guida libera con aiuti.
-2. **La pista**: Drag, partenza, avversari con la stessa fisica, cronologico, suono del motore calcolato dagli scoppi. *Fatta il 23/12/2026: sette rivali con posta in dollari, albero a cinque gialle, prova da soli con il cronometro, suono di motore, gomme, vento e folla. Mancano la gara per il libretto, la temperatura della pista e la Grudge Night.*
-3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Iniziata il 23/12/2026: tredici gruppi di pezzi per tre auto, banco prova, scorte, vernice, riparazioni, benzina, lavoro e salvataggio. Mancano la diagnosi, i kit, l'usura e la regolazione fine dell'assetto.*
+1. **La strada**: nucleo fisico, prime sei auto, Litoranea, guida libera con aiuti. *Fatta il 23/12/2026, a sprite e non in tre dimensioni.*
+2. **La pista**: Drag, partenza, avversari con la stessa fisica, cronologico, suono del motore calcolato dagli scoppi. *Fatta il 23/12/2026: sette rivali con posta in dollari o libretto, albero a cinque gialle, prova da soli con il cronometro, suono di motore, gomme, vento e folla. Mancano la temperatura della pista e la Grudge Night.*
+3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Iniziata il 23/12/2026: tredici gruppi di pezzi per sei auto, banco prova, scorte, vernice, riparazioni, benzina, lavoro e salvataggio. Mancano la diagnosi, i kit, l'usura e la regolazione fine dell'assetto.*
 4. **La costa**: Collina, Passo, Passo Alto, Acquedotto, traffico, pattuglia, stazione di servizio, meteo, notte.
 5. **La vita**: Club, raduni a piedi, legami, scuderie, Grudge Night, stagione, usato, aste, passaporto.
 6. **Le sessanta**: schede e carrozzerie complete, trofei e leggende.

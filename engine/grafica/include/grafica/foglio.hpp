@@ -2,6 +2,7 @@
 // I fogli di sprite: PNG a 256 colori con accanto un elenco di testo (.fgl) che dice dove sta ogni disegno e dov'è la sua ancora, il punto che tocca terra.
 // Ogni oggetto è disegnato a molte misure, e le auto anche da molte angolazioni: in gioco si sceglie la più vicina e si incolla.
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <map>
@@ -51,6 +52,7 @@ public:
     static FoglioCose carica(const std::string& base);
     struct Cosa { std::string nome; std::vector<std::pair<float, Vignetta>> misure; };   // pixel per metro, dalla più grande
     int trova(const std::string& nome) const;            // lancia std::runtime_error se manca
+    bool ha(const std::string& nome) const { return std::any_of(cose_.begin(), cose_.end(), [&](const Cosa& c) { return c.nome == nome; }); }
     const Cosa& cosa(int i) const { return cose_[static_cast<std::size_t>(i)]; }
     int quante() const { return static_cast<int>(cose_.size()); }
     const Immagine& foglio() const { return foglio_; }

@@ -137,6 +137,7 @@ Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m) {
         for (std::size_t i = 0; i < c.pezzi.size(); ++i)
             for (const Modifica& q : c.pezzi[i].scelte.at(static_cast<std::size_t>(m.at(i))).cambia) applica(s, q, assoluti);
     s.motore.resa = std::min(s.motore.resa, 0.98);
+    for (double& w : s.trasmissione.cambiate) w *= s.motore.omega_potenza / di_serie.motore.omega_potenza;   // chi alza i giri del motore regola anche il cambio automatico
     return s;
 }
 

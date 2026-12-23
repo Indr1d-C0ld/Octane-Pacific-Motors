@@ -20,6 +20,8 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 
 ## 2. Le auto
 
+![Le sei auto alla stessa scala](img/simulatore_auto.png)
+
 ![La stessa auto da più angolazioni](img/simulatore_vedute.png)
 
 - **84 angolazioni**: ogni 2,5° da dietro, dove l'occhio nota di più lo scatto, ogni 5° sul resto del giro.
@@ -68,9 +70,9 @@ Sedici rampe da sedici toni: sistema, asfalto, neutro, terra, paglia, verde, cip
 
 Si cambiano con il tasto V.
 
-![I tre posti di guida e la vista di fianco](img/simulatore_abitacoli.png)
+![I sei posti di guida](img/simulatore_abitacoli.png)
 
-Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
+Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Valiant e Imperial non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
 
 ## 6. Il garage
 
@@ -82,6 +84,7 @@ Tre stanze, con la composizione di `gioco/`: il piazzale al tramonto, l'officina
 - **L'auto** è lo stesso foglio della strada, alla misura più grande: 133 pixel per metro sul piazzale, 94 in officina. Cassa e ruote sono strati separati, quindi l'assetto scende davvero e sul ponte le ruote pendono.
 - **Le pozze** hanno una maschera (`piazzale_acqua.png`): il riflesso è l'auto capovolta, scurita e mossa di uno o due pixel.
 - **I motori in sezione** (`tools/stile/officina_pezzi.py`) sono 48 disegni per due giri dell'albero. Alesaggio, corsa e biella sono quelli veri alla stessa scala; basamento, teste e condotti sono a occhio.
+- **La prossima auto** aspetta alla ringhiera, a poco più di un terzo della misura. Dietro Daytona e Imperial non si vedrebbe, quindi non c'è.
 - **Icone** di 48 pixel, una per gruppo di pezzi.
 
 ![Il motore a valvole laterali della Ford del 1932, preparato](img/garage_banco_1932.png)
@@ -103,7 +106,13 @@ La Pacific Dragstrip ha lo stesso tramonto della Litoranea, con la città al pos
 
 Busti di 168 × 164 pixel, sette piloti con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
-## 9. Da correggere
+## 9. I libretti
+
+![I due documenti sul tavolo](img/pista_libretto.png)
+
+In California il certificato di proprietà era rosa: da lì «pink slip». I due fogli usano la rampa `VERNICE_C`, libera nel garage perché le seconde tinte passano ai colori fissi. La foto è lo sprite dell'auto. La firma nasce dal nome del pilota, sempre uguale; quella di chi gioca manca, perché tocca a lui.
+
+## 10. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
 - I fogli pesano circa 3,5 MB per auto. Con sessanta auto servirà ridurli, per esempio specchiando le vedute simmetriche.

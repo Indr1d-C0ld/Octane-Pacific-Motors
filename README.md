@@ -134,15 +134,15 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con sette rivali e la **guida libera** sulla Litoranea, tutti con il suono. Mancano ancora le altre strade, il traffico, l'usato e la gara per il libretto. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con sette rivali e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono sei, tutte da guidare e da vincere. Mancano ancora le altre strade, il traffico e l'usato. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
 ### Il garage
 
-![Il piazzale di Pacific Motors al tramonto, con la Mustang fra le pozze](docs/img/garage.png)
+![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford del 1932 alla ringhiera](docs/img/garage.png)
 
-Si parte con tre auto in rimessa e 950 dollari. Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova o in pista, si esce in strada o si lavora una giornata per 50 dollari.
+Si parte con una Mustang del 1965, una Ford del 1932 e 950 dollari. Le altre auto si vincono in pista. Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova o in pista, si esce in strada o si lavora una giornata per 50 dollari.
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
@@ -150,11 +150,13 @@ Si parte con tre auto in rimessa e 950 dollari. Dal piazzale si gira attorno all
 - **La lavagna misura prima di comprare.** Il nucleo rifà in sottofondo scatto, quarto di miglio, velocità massima, frenate e curva, con e senza il pezzo. Le combinazioni contano: su una Mustang di serie il ponte corto peggiora i tempi, con camme spinte e gomme morbide li migliora.
 - **Le scorte restano.** Un pezzo pagato si smonta e si rimonta gratis.
 - **Benzina, chilometri e danni passano dalla strada al garage** e viceversa. L'assetto ribassato si vede anche mentre si guida.
-- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il 221 a valvole laterali, il 289 e il 440 sono tre motori diversi. Aspirazione e scarico sono quelli montati.
+- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413 e il 440 sono sei motori diversi. Aspirazione e scarico sono quelli montati.
 
 ![Il banco prova: il 440 della Daytona con il compressore e le curve di coppia e potenza](docs/img/garage_banco.png)
 
-La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di testo leggibile. Per ricominciare basta rinominarlo.
+![Il sei cilindri della Valiant, inclinato di trenta gradi, con il collettore tubolare](docs/img/garage_banco_slant.png)
+
+La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di testo leggibile. Per ricominciare basta rinominarlo. Le partite cominciate prima del libretto si leggono ancora e tengono le loro tre auto.
 
 | Nel garage | Effetto |
 |---|---|
@@ -176,24 +178,45 @@ Alla Pacific Dragstrip si sfidano sette rivali sul quarto di miglio, oppure si c
 - **Nessun aiuto nascosto.** Chi insegue non riceve potenza e chi è in testa non rallenta.
 - **Si vince con la testa e con la chiave inglese.** Conta chi arriva primo, non chi fa il tempo migliore: una buona partenza batte un'auto poco più veloce. Chi parte prima del verde ha perso.
 - **La borsa** la mette l'organizzazione: piena alla prima vittoria, un quarto dalla seconda. Chi perde prende 10 dollari di presenza.
-- **La posta** si sceglie, fino a 100 dollari. Un rivale che si vede battuto dai numeri punta meno, o non punta.
+- **La posta** si sceglie: fino a 100 dollari, oppure il libretto. Un rivale che si vede battuto dai numeri punta meno, o non punta.
 - **Lo scontrino** ha reazione, cinque parziali, velocità all'ottavo e al quarto di miglio. Il record resta scritto sull'auto.
 
 | Rivale | Auto | Quarto di miglio | Borsa |
 |---|---|---|---|
-| Milo | Ford V8 Tudor 1932 | 21,2 s a 101 km/h | $50 |
+| Milo | Plymouth Valiant V-200 1961 | 19,3 s a 112 km/h | $50 |
 | Dora | Ford V8 Tudor 1932, preparata | 18,7 s a 115 km/h | $75 |
 | Luna | Mustang Fastback 1965, ponte corto | 16,0 s a 145 km/h | $100 |
-| Axel | Charger Daytona 1969, di serie | 14,7 s a 160 km/h | $130 |
-| Nina | Mustang Fastback 1965, preparata | 14,3 s a 165 km/h | $170 |
+| Axel | Imperial Crown 1961, preparata | 15,5 s a 148 km/h | $130 |
+| Nina | Corvette Sting Ray 1963, scarichi aperti | 13,8 s a 163 km/h | $170 |
 | Rex | Charger Daytona 1969, preparata | 13,3 s a 179 km/h | $220 |
 | Vega | Charger Daytona 1969, con il compressore | 12,8 s a 191 km/h | $320 |
 
-Vega accetta solo chi ne ha già battuti tre. Con le auto di serie la Mustang fa 15,9 s, la Daytona 15,0 e la Ford del 1932 21,9. Al banco prova risultano 16,0, 14,9 e 22,3.
+Vega accetta solo chi ne ha già battuti tre. Con le auto di serie, guidate dal Turismo:
+
+| Auto | In pista | Al banco prova |
+|---|---|---|
+| Ford V8 Tudor 1932 | 21,9 s | 22,3 s |
+| Plymouth Valiant V-200 1961 | 19,6 s | 19,9 s |
+| Imperial Crown 1961 | 17,2 s | 17,3 s |
+| Mustang Fastback 1965 | 15,9 s | 16,0 s |
+| Charger Daytona 1969 | 15,0 s | 14,9 s |
+| Corvette Sting Ray 1963 | 14,0 s | 14,2 s |
+
+#### La gara per il libretto
+
+![I due libretti rosa sul tavolo: la Ford di chi gioca e la Valiant di Milo, che ha già firmato](docs/img/pista_libretto.png)
+
+Le altre auto si vincono. Dopo i 100 dollari, l'ultima posta è il libretto: chi arriva primo torna a casa con tutte e due.
+
+- **Chi ci sta.** Un rivale si gioca l'auto solo con chi lo ha già battuto, e solo se la sfida è alla pari: contro un'auto molto più forte della sua rifiuta.
+- **Che cosa serve.** Almeno un'altra auto in rimessa. L'ultima non si mette in palio.
+- **La firma.** Il documento va firmato a parte, e la penna parte da «non firmo». Fino all'albero si può tornare indietro; dalla prima gialla in poi ritirarsi è perdere.
+- **Che cosa passa di mano.** L'auto com'è, con i pezzi montati, le scorte e i segni della gara.
+- **Dopo.** Chi perde la sua auto corre con una riserva più lenta, che non mette in palio. Chi vince la tua la usa contro di te, con i tuoi pezzi: la rivincita non la nega mai.
 
 ![La gara vista di fianco, con il pubblico in tribuna](docs/img/pista_fianco.png)
 
-![Lo scontrino di una gara vinta contro Luna](docs/img/pista_scontrino.png)
+![Lo scontrino della gara vinta contro Milo: la Valiant cambia padrone](docs/img/pista_scontrino.png)
 
 | In pista | Effetto |
 |---|---|
@@ -241,13 +264,15 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
 - un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; le gare si fanno in pista;
-- tre auto pronte: Mustang Fastback 1965, Charger Daytona 1969 e Ford V8 Tudor 1932. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
+- sei auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora, e cerchi e motori nuovi non cambiano il disegno dell'auto.
 
+![Le sei auto alla stessa scala: Ford 1932, Valiant, Imperial, Corvette, Mustang, Daytona](docs/img/simulatore_auto.png)
+
 ![La stessa auto vista da tante angolazioni](docs/img/simulatore_vedute.png)
 
-![I tre posti di guida e la vista di fianco](docs/img/simulatore_abitacoli.png)
+![I sei posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
 
 ### Provarlo
 

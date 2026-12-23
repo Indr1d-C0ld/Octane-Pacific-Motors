@@ -37,6 +37,14 @@ Garage::Garage(Partita& p)
       piazzale_(Immagine::png(DATI + "/sprite/officina/piazzale.png")), acqua_(Immagine::png(DATI + "/sprite/officina/piazzale_acqua.png")), interno_(Immagine::png(DATI + "/sprite/officina/interno.png")),
       cose_(FoglioCose::carica(DATI + "/sprite/officina/cose")), piloti_(carica_piloti(DATI + "/piloti.toml")) {
     ombra_ = palette_.ombra(0.62), buio_ = palette_.ombra(0.66);
+    static constexpr std::array<std::pair<int, Rgb>, 5> CARTA{{{0, {58, 20, 48}}, {5, {158, 66, 100}}, {9, {222, 134, 154}}, {14, {250, 208, 208}}, {15, {255, 230, 226}}}};   // il rosa dei libretti
+    for (std::size_t i = 1; i < CARTA.size(); ++i)   // nella rampa della seconda tinta, che il garage non usa: i fogli la ritingono con i colori fissi
+        for (int k = CARTA[i - 1].first; k <= CARTA[i].first; ++k) {
+            const double f = static_cast<double>(k - CARTA[i - 1].first) / (CARTA[i].first - CARTA[i - 1].first);
+            Rgb c{};
+            for (std::size_t j = 0; j < 3; ++j) c[j] = static_cast<std::uint8_t>(std::lround(CARTA[i - 1].second[j] * (1 - f) + CARTA[i].second[j] * f));
+            palette_.imposta(VERNICE_C * 16 + k, c);
+        }
     prendi_auto();
 }
 
@@ -64,9 +72,14 @@ void Garage::rientra() {
     rivernicia();
 }
 
-std::string Garage::rivale() const {   // a turno le altre due
-    const std::size_t n = partita_.rimessa.size();
-    return partita_.rimessa[(partita_.scelta + 1 + static_cast<std::size_t>(partita_.giorno) % (n - 1)) % n].tipo->id;
+Allestimento Garage::compagno() const {   // uno al giorno, a turno, fra chi accetterebbe anche in pista; meglio se con un'auto diversa
+    const std::size_t n = piloti_.size(), da = static_cast<std::size_t>(partita_.giorno);
+    for (std::size_t i = 0; i < n; ++i) {
+        const Rivale& r = piloti_[(da + i) % n];
+        const Esemplare& e = auto_di(r, partita_);
+        if (static_cast<int>(partita_.battuti.size()) >= r.servono && e.tipo->id != auto_().tipo->id) return e.allestimento();
+    }
+    return auto_di(piloti_[da % n], partita_).allestimento();
 }
 
 // ---------------------------------------------------------------- che cosa si sta guardando
@@ -199,7 +212,7 @@ void Garage::assesta() {
     alzata_ = quota_ponte(), fermo_da_ = 1;
     const Esemplare& e = auto_();
     for (const Montaggio& m : {e.tipo->catalogo.di_serie(), e.montati, visto()}) banco_.attendi(e.chiave(m), e.scheda(m));
-    if (const Rivale* r = sfidante(); r && stanza_ == Stanza::pista) banco_.attendi(r->auto_.chiave(r->auto_.montati), r->auto_.scheda(r->auto_.montati));
+    if (sfidante() && stanza_ == Stanza::pista) banco_.attendi(sua().chiave(sua().montati), sua().scheda(sua().montati));
 }
 
 QuadroSonoro Garage::suono() const {
@@ -312,10 +325,24 @@ void Garage::disegna_piazzale(Tela& t) {
         for (int k = 0; k < larga; ++k)
             if (x + k < W && t.at(x + k, y) / 16 == MARE) t.pixel(x + k, y, static_cast<std::uint8_t>(i % 2 ? MARE * 16 + 13 : PAGLIA * 16 + 14));
     }
-    const int lunga = I(tipo.scheda.telaio.lunghezza * scala_sprite::misura(0)), cx = std::clamp(590, 24 + lunga / 2, W - 24 - lunga / 2);
+    if (partita_.rimessa.size() > 1 && tipo.scheda.telaio.lunghezza < 5.4) {   // la prossima auto aspetta alla ringhiera, a metà strada fra qui e il mare; le più lunghe la coprirebbero
+        const Esemplare& x = partita_.rimessa[(partita_.scelta + 1) % partita_.rimessa.size()];
+        auto& foglio = fogli_[x.tipo->id];
+        if (!foglio) foglio = fogli_di(x.tipo->id);
+        const float misura = scala_sprite::misura(0) * 0.35f;
+        const auto v = foglio->scegli(false, 90, misura);
+        const Tinte sue = tinte_auto(palette_, x.tipo->modello, x.colore, VERNICE_B);
+        Posa_sprite p;
+        p.x = static_cast<float>(W - 14) - static_cast<float>(x.tipo->scheda.telaio.lunghezza) * misura / 2, p.y = SCENA + 264, p.scala = misura / v.misura;
+        incolla(t, *v.foglio, v.vista->ruote, p, sue, ombra_), incolla(t, *v.foglio, v.vista->scocca, p, sue, ombra_);
+    }
+    const int lunga = I(tipo.scheda.telaio.lunghezza * scala_sprite::misura(0));
+    const Vignetta& sagoma = sprite_->scegli(false, angolo_, scala_sprite::misura(0)).vista->scocca;   // tutta dentro lo schermo, anche la coda di un'Imperial
+    const int cx = std::max(8 + sagoma.ax, std::min(590, W - 8 - sagoma.w + sagoma.ax));
     incolla_auto(t, cx, SCENA + 334, 0, angolo_, 0, e.montati, &acqua_, SCENA);
 
-    doppio_.disegna(t, 18, 410, grande_scritto(tipo.modello.nome), tinta::AVORIO);
+    const int dopo = doppio_.disegna(t, 18, 410, grande_scritto(tipo.modello.nome), tinta::AVORIO);
+    if (partita_.rimessa.size() > 1) piccolo_.disegna(t, dopo + 14, 415, std::to_string(partita_.scelta + 1) + " DI " + std::to_string(partita_.rimessa.size()) + " IN RIMESSA", tinta::GRIGIO);
     doppio_.disegna(t, W - 18, 410, grande_scritto(e.colore), tinta::SABBIA, Allinea::destra);
     const Numeri& n = banco_.chiedi(e.chiave(e.montati), s);
     const int modifiche = e.modifiche();
@@ -466,6 +493,7 @@ void Garage::motore(Tela& t, int x, int y) {
     };
     const auto punto = [&](const std::string& nome) { const Vignetta& v = motore_.cosa(motore_.trova("punto_" + nome)).misure[0].second; return std::pair{x - v.ax, y - v.ay}; };
     for (const char* lato : {"s", "d"}) {
+        if (!motore_.ha(std::string("punto_scarico_") + lato)) continue;   // un motore in linea scarica da una parte sola
         const auto [px, py] = punto(std::string("scarico_") + lato);
         metti(cose_, "scarico_" + figura("scarico") + "_" + lato, px, py);
     }

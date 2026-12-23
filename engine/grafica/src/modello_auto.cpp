@@ -139,26 +139,59 @@ void ModelloAuto::tessi() {
         std::vector<V3> riga;
         for (std::size_t s = 0; s < ns; ++s)
             for (int j = s == 0 ? 0 : 1; j <= NT; ++j) riga.push_back(sezione(x, s, static_cast<float>(j) / NT));
+        const auto sporge = [&](V3 p, float q) {
+            const float ampio = std::min(1.0f, p.y / 0.5f);   // sul colmo la bombatura si annulla: lì c'è già il punto più sporgente
+            return V3{-p.x + (davanti ? muso_ : -coda_) * (1.0f - q * q) * ampio, p.y * q, p.z};
+        };
+        const auto rete = [&](std::size_t base, std::size_t righe, std::size_t colonne) {
+            for (std::size_t i = 0; i + 1 < righe; ++i)
+                for (std::size_t k = 0; k + 1 < colonne; ++k) {
+                    const auto a = static_cast<std::uint32_t>(base + i * colonne + k), b = a + 1, c = static_cast<std::uint32_t>(b + colonne), d = static_cast<std::uint32_t>(a + colonne);
+                    for (Faccia f : {Faccia{a, d, c, davanti ? FRONTE : RETRO}, Faccia{a, c, b, davanti ? FRONTE : RETRO}}) {
+                        if (!davanti) std::swap(f.b, f.c);
+                        auto &va = scocca_.vertici[f.a], &vb = scocca_.vertici[f.b], &vc = scocca_.vertici[f.c];
+                        const V3 n = vettore(vb.p - va.p, vc.p - va.p);
+                        if (punto(n, n) < 1e-14f) continue;
+                        va.n = va.n + n, vb.n = vb.n + n, vc.n = vc.n + n;
+                        scocca_.facce.push_back(f);
+                    }
+                }
+        };
+        // Le pinne: se dopo la cresta la sezione scende verso il centro, sopra quel fondo la parete non va da un lato all'altro. Ogni pinna si chiude da sola
+        std::size_t cresta = 0, valle = 0;
+        for (std::size_t i = 1; i < riga.size(); ++i) {
+            if (valle == 0 && riga[i].z >= riga[cresta].z) cresta = i;
+            else if (riga[i].z < riga[valle ? valle : cresta].z) valle = i;
+        }
+        if (valle && riga[cresta].z - riga[valle].z > 0.04f) {
+            const auto a_quota = [&](std::size_t da, std::size_t a, float z) {   // il punto della sezione a una certa altezza, fra due indici
+                const bool sale = riga[a].z > riga[da].z;
+                std::size_t i = da;
+                while (i + 1 < a && (sale ? riga[i + 1].z < z : riga[i + 1].z > z)) ++i;
+                const float h = riga[i + 1].z - riga[i].z, k = std::abs(h) < 1e-5f ? 0.0f : std::clamp((z - riga[i].z) / h, 0.0f, 1.0f);
+                return riga[i] + (riga[i + 1] - riga[i]) * k;
+            };
+            const float fondo = riga[valle].z;
+            std::vector<V3> sotto;
+            for (std::size_t i = 0; i < cresta && riga[i].z < fondo; ++i) sotto.push_back(riga[i]);
+            sotto.push_back(a_quota(0, cresta, fondo));
+            constexpr int PIANI = 8;
+            for (const float lato : {1.0f, -1.0f}) {
+                const std::size_t base = scocca_.vertici.size();
+                for (int i = 0; i <= PIANI; ++i) {
+                    const float z = mescola(fondo, riga[cresta].z, static_cast<float>(i) / PIANI);
+                    const V3 fuori = a_quota(0, cresta, z), dentro = a_quota(cresta, valle, z);
+                    for (const V3& p : {lato > 0 ? fuori : dentro, lato > 0 ? dentro : fuori}) scocca_.vertici.push_back({{-p.x, p.y * lato, p.z}, {}, 0, 0});
+                }
+                rete(base, PIANI + 1, 2);
+            }
+            sotto.insert(sotto.end(), riga.begin() + static_cast<std::ptrdiff_t>(valle), riga.end());
+            riga = std::move(sotto);
+        }
         const std::size_t base = scocca_.vertici.size();
         for (const V3& p : riga)
-            for (int k = 0; k <= NY; ++k) {
-                const float q = 1.0f - 2.0f * static_cast<float>(k) / NY;
-                const float ampio = std::min(1.0f, p.y / 0.5f);   // sul colmo la bombatura si annulla: lì c'è già il punto più sporgente
-                const float dx = (davanti ? muso_ : -coda_) * (1.0f - q * q) * ampio;
-                scocca_.vertici.push_back({{-p.x + dx, p.y * q, p.z}, {}, 0, 0});
-            }
-        for (std::size_t i = 0; i + 1 < riga.size(); ++i)
-            for (int k = 0; k < NY; ++k) {
-                const auto a = static_cast<std::uint32_t>(base + i * (NY + 1) + static_cast<std::size_t>(k)), b = a + 1, c = b + NY + 1, d = a + NY + 1;
-                for (Faccia f : {Faccia{a, d, c, davanti ? FRONTE : RETRO}, Faccia{a, c, b, davanti ? FRONTE : RETRO}}) {
-                    if (!davanti) std::swap(f.b, f.c);
-                    auto &va = scocca_.vertici[f.a], &vb = scocca_.vertici[f.b], &vc = scocca_.vertici[f.c];
-                    const V3 n = vettore(vb.p - va.p, vc.p - va.p);
-                    if (punto(n, n) < 1e-14f) continue;
-                    va.n = va.n + n, vb.n = vb.n + n, vc.n = vc.n + n;
-                    scocca_.facce.push_back(f);
-                }
-            }
+            for (int k = 0; k <= NY; ++k) scocca_.vertici.push_back({sporge(p, 1.0f - 2.0f * static_cast<float>(k) / NY), {}, 0, 0});
+        rete(base, riga.size(), NY + 1);
     }
 }
 

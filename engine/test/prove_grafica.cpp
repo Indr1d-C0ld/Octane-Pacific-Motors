@@ -5,7 +5,6 @@
 #include <ctime>
 #include <filesystem>
 #include <map>
-#include <map>
 
 #include "doctest/doctest.h"
 #include "gara.hpp"
@@ -15,6 +14,7 @@
 #include "nucleo/collaudo.hpp"
 #include "nucleo/motore.hpp"
 #include "piloti.hpp"
+#include "scritte.hpp"
 #include "suono.hpp"
 
 using namespace octane;
@@ -124,7 +124,7 @@ TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
                         CHECK((v.x + v.w <= s.foglio->w && v.y + v.h <= s.foglio->h));
                     }
                     CHECK(static_cast<float>(s.vista->scocca.w) > 1.3f * s.misura);              // mai più stretta dell'auto vista da dietro
-                    if (std::abs(a) == 90) CHECK(std::abs(static_cast<float>(s.vista->scocca.w) / s.misura / lungo - 1) < 0.16f);   // di fianco è lunga quanto dice la scheda, più la prospettiva
+                    if (std::abs(a) == 90) CHECK(std::abs(static_cast<float>(s.vista->scocca.w) / s.misura / lungo - 1) < 0.17f);   // di fianco è lunga quanto dice la scheda, più la prospettiva, che con un'Imperial si sente di più
                 }
     }
 }
@@ -221,7 +221,10 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         l.mph = 60;
         CHECK(diversi() > 20);
         l.mph = 0, l.giri = 3000;
-        CHECK(diversi() > 20);
+        if (a.contagiri()) CHECK(diversi() > 20);
+        else CHECK(diversi() == 0);
+        const bool sportiva = id != "plymouth_valiant_v200_1961" && id != "chrysler_imperial_1961";
+        CHECK(a.contagiri() == sportiva);                   // sulle altre, nel loro anno, non c'era: si cambia a orecchio
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
         for (const auto& v : visti) CHECK(v != fermo);
@@ -361,7 +364,7 @@ void sana(const Scheda& s) {   // una scheda con cui il nucleo può lavorare, e 
     CHECK(s.gomme.aderenza < 1.25);
     CHECK(s.ant.corsa > 0.04);
     CHECK(s.post.corsa > 0.04);
-    CHECK(s.trasmissione.rapporti.size() >= 3);
+    CHECK(s.trasmissione.rapporti.size() >= (s.trasmissione.tipo == TipoCambio::automatico ? 2u : 3u));   // la Corvette aveva a listino il Powerglide
     const Motore m(s.motore);
     CHECK(m.potenza_massima() == doctest::Approx(s.motore.potenza * s.motore.resa).epsilon(0.04));
     double alta = 0;
@@ -370,8 +373,17 @@ void sana(const Scheda& s) {   // una scheda con cui il nucleo può lavorare, e 
 }
 }  // namespace
 
+namespace {
+Partita tutte() {   // una rimessa con un'auto per ogni modello che c'è
+    Partita p = Partita::nuova();
+    for (const auto& id : modelli()) p.al_volante(id);
+    p.scelta = 0;
+    return p;
+}
+}  // namespace
+
 TEST_CASE("pezzi: ogni variante cambia davvero la scheda, e nessuna combinazione la rompe") {
-    const Partita p = Partita::nuova();
+    const Partita p = tutte();
     REQUIRE(p.rimessa.size() == modelli().size());
     for (const Esemplare& e : p.rimessa) {
         CAPTURE(e.tipo->id);
@@ -414,7 +426,7 @@ TEST_CASE("pezzi: ogni variante cambia davvero la scheda, e nessuna combinazione
 }
 
 TEST_CASE("pezzi: gli effetti vanno nel verso che la descrizione promette") {
-    const Partita p = Partita::nuova();
+    const Partita p = tutte();
     for (const Esemplare& e : p.rimessa) {
         CAPTURE(e.tipo->id);
         const Catalogo& c = e.tipo->catalogo;
@@ -475,15 +487,15 @@ TEST_CASE("partita: si salva e si rilegge uguale; un file rotto non si butta") {
     const std::string f = (dir / "partita.toml").string();
     Partita p = Partita::carica(f);                // non c'è: partita nuova
     CHECK(p.giorno == 1);
-    p.scelta = 2, p.giorno = 9, p.cassa = 1234;
+    p.scelta = 1, p.giorno = 9, p.cassa = 1234;
     Esemplare& e = p.attiva();
-    e.colore = "blu_b5", e.montati[0] = 1, e.scorte[0][1] = e.scorte[3][2] = true, e.benzina = 12.5, e.km = 345.6, e.ammaccatura[7] = 0.123, e.storta[0] = -0.02;
+    e.colore = "blu_washington", e.montati[0] = 1, e.scorte[0][1] = e.scorte[3][2] = true, e.benzina = 12.5, e.km = 345.6, e.ammaccatura[7] = 0.123, e.storta[0] = -0.02;
     p.salva();
     const Partita q = Partita::carica(f);
-    CHECK(q.scelta == 2);
+    CHECK(q.scelta == 1);
     CHECK(q.giorno == 9);
     CHECK(q.cassa == 1234);
-    CHECK(q.attiva().colore == "blu_b5");
+    CHECK(q.attiva().colore == "blu_washington");
     CHECK(q.attiva().benzina == doctest::Approx(12.5));
     CHECK(q.attiva().km == doctest::Approx(345.6));
     CHECK(q.attiva().ammaccatura[7] == doctest::Approx(0.123));
@@ -546,8 +558,55 @@ TEST_CASE("partita: quello che si monta arriva in strada, e quello che si rompe 
     CHECK(p.attiva().danneggiata());
 }
 
+TEST_CASE("partita: il libretto passa di mano, si salva e si può riprendere") {
+    const auto v = carica_piloti(DATI + "/piloti.toml");
+    const Rivale &milo = v[0], &dora = v[1];
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_libretti_" + std::to_string(std::rand()));
+    const std::string f = (dir / "partita.toml").string();
+    Partita p = Partita::carica(f);
+    REQUIRE(p.rimessa.size() == 2);
+    CHECK(&auto_di(milo, p) == &milo.auto_);
+    p.passa_libretto("milo", milo.auto_, true);
+    REQUIRE(p.rimessa.size() == 3);
+    CHECK(p.rimessa.back().tipo->id == milo.auto_.tipo->id);
+    CHECK(p.rimessa.back().modifiche() == 1);               // con i pezzi che c'erano sopra
+    CHECK(&auto_di(milo, p) == &milo.riserva);
+    p.al_volante("ford_v8_tudor_1932");
+    REQUIRE(p.rimessa.size() == 3);
+    const auto camme = static_cast<std::size_t>(p.attiva().tipo->catalogo.trova("camme"));
+    p.attiva().montati[camme] = 1, p.attiva().scorte[camme][1] = p.attiva().scorte[camme][2] = true, p.attiva().km = 77, p.attiva().ammaccatura[0] = 0.2;
+    p.passa_libretto("dora", {}, false);
+    REQUIRE(p.rimessa.size() == 2);
+    p.salva();
+    Partita q = Partita::carica(f);
+    REQUIRE(q.rimessa.size() == 2);
+    CHECK(auto_di(milo, q).tipo->id == milo.riserva.tipo->id);
+    const Esemplare persa = auto_di(dora, q);
+    CHECK(persa.tipo->id == "ford_v8_tudor_1932");
+    CHECK(persa.montati[camme] == 1);
+    CHECK(persa.scorte[camme][2]);                          // le scorte vanno con l'auto
+    CHECK(persa.km == doctest::Approx(77));
+    CHECK(!persa.danneggiata());                            // l'ha rimessa a posto
+    q.passa_libretto("dora", persa, true);
+    CHECK(q.rimessa.size() == 3);
+    CHECK(&auto_di(dora, q) == &dora.auto_);                // la sua non l'aveva mai persa
+    while (q.rimessa.size() > 1) q.passa_libretto("rex", {}, false);
+    CHECK(q.libretti["rex"].presi.size() == 2);
+    CHECK_THROWS_AS(q.passa_libretto("rex", {}, false), std::logic_error);
+    CHECK(q.rimessa.size() == 1);
+    // i salvataggi di prima avevano tre auto e nessun libretto: restano tutte
+    std::FILE* x = std::fopen(f.c_str(), "w");
+    REQUIRE(x);
+    std::fputs("versione = 1\ncassa = 12\nbattuti = [\"milo\"]\n[[auto]]\nid = \"ford_mustang_fastback_1965\"\n[[auto]]\nid = \"ford_v8_tudor_1932\"\n[[auto]]\nid = \"dodge_charger_daytona_1969\"\nattiva = true\n", x), std::fclose(x);
+    const Partita vecchia = Partita::carica(f);
+    CHECK(vecchia.rimessa.size() == 3);
+    CHECK(vecchia.attiva().tipo->id == "dodge_charger_daytona_1969");
+    CHECK(vecchia.libretti.empty());
+    std::filesystem::remove(f), std::filesystem::remove(dir);
+}
+
 TEST_CASE("garage: le tre stanze si disegnano per ogni auto, sempre uguali") {
-    Partita p = Partita::nuova();
+    Partita p = tutte();
     Tela a, b;
     for (std::size_t i = 0; i < p.rimessa.size(); ++i) {
         p.scelta = i;
@@ -601,7 +660,7 @@ TEST_CASE("garage: dai tasti alla partita") {
     p.attiva().benzina = 0;
     g.clicca(560, 480);
     CHECK(g.uscita() == Garage::Uscita::resta);   // a secco non si parte
-    CHECK(g.rivale() != p.attiva().tipo->id);
+    CHECK(g.compagno().id != p.attiva().tipo->id);
 }
 
 TEST_CASE("partita: la gara muove soldi, giorni e record") {
@@ -658,7 +717,7 @@ void corri(Gara& g, double molla = 0, int aiuti = 0) {
 }  // namespace
 
 TEST_CASE("gara: il tempo in pista è quello del banco") {
-    for (const char* id : {"ford_v8_tudor_1932", "ford_mustang_fastback_1965", "dodge_charger_daytona_1969"}) {
+    for (const auto& id : modelli()) {
         CAPTURE(id);
         const Allestimento a = Allestimento::di_serie(id);
         Gara g(a, std::nullopt, {}, 3);
@@ -724,6 +783,7 @@ TEST_CASE("piloti: ognuno più forte del precedente, e tutti battibili") {
     const auto v = carica_piloti(DATI + "/piloti.toml");
     REQUIRE(v.size() == 7);
     const FoglioCose volti = FoglioCose::carica(DATI + "/sprite/piloti");
+    const Carattere largo = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt").doppio();
     Banco banco;
     double prima = 99;
     for (const Rivale& r : v) {
@@ -733,6 +793,10 @@ TEST_CASE("piloti: ognuno più forte del precedente, e tutti battibili") {
         MESSAGE(r.nome << ": " << n.t400 << " s a " << n.v400 << " km/h");
         CHECK(n.t400 < prima);
         prima = n.t400;
+        const Numeri s = banco.attendi(r.riserva.chiave(r.riserva.montati), r.riserva.scheda(r.riserva.montati));
+        CHECK(s.t400 > n.t400);                              // chi perde l'auto buona va più piano
+        for (const std::string* f : {&r.sfida, &r.ha_la_tua, &r.rivuole}) CHECK(a_capo(largo, *f, 398).size() <= 5);   // le frasi stanno nei loro riquadri
+        for (const std::string* f : {&r.vince, &r.perde, &r.prende, &r.cede}) CHECK(a_capo(largo, *f, 274).size() <= 5);
     }
     CHECK(v.back().servono == 3);
     CHECK(prima > 11);                                       // nessuno è fuori portata di una Daytona preparata
@@ -751,6 +815,69 @@ TEST_CASE("piloti: un file sbagliato dice chi e che cosa") {
     std::fputs("[[pilota]]\nid = \"tizio\"\nnome = \"T\"\ndetto = \"D\"\nsfida = \"a\"\nvince = \"b\"\nperde = \"c\"\nauto = \"ford_v8_tudor_1932\"\ncolore = \"blu_washington\"\npezzi = { camme = \"DI LEGNO\" }\n", x), std::fclose(x);
     CHECK_THROWS_WITH_AS(carica_piloti(f), doctest::Contains("camme = DI LEGNO"), std::runtime_error);
     std::filesystem::remove(f);
+}
+
+TEST_CASE("libretto: si firma, e chi si ritira l'ha perso") {
+    using T = Garage::Tasto;
+    Partita p = Partita::nuova();
+    p.al_volante("ford_v8_tudor_1932");
+    const Catalogo& c = p.attiva().tipo->catalogo;
+    for (const auto& [pezzo, k] : {std::pair{"testate", 2}, {"aspirazione", 1}, {"scarico", 2}, {"camme", 1}, {"gomme", 1}}) p.attiva().montati[static_cast<std::size_t>(c.trova(pezzo))] = k, p.attiva().scorte[static_cast<std::size_t>(c.trova(pezzo))][static_cast<std::size_t>(k)] = true;
+    p.battuti = {"milo"};
+    p.cassa = 0;                                             // anche chi è al verde può giocarsi l'auto
+    Garage g(p);
+    Tela a, b;
+    g.vai(Garage::Stanza::pista), g.sfida("dora"), g.assesta();
+    for (int i = 0; i < 9; ++i) g.premi(T::su);
+    CHECK_FALSE(g.libretto());                               // Dora non ha ancora perso
+    g.sfida("milo"), g.assesta(), g.premi(T::su);
+    REQUIRE(g.libretto());
+    CHECK(g.posta() == 0);
+    g.disegna(a), g.premi(T::conferma);
+    CHECK(g.firma());
+    CHECK(g.uscita() == Garage::Uscita::resta);
+    g.disegna(b);
+    CHECK(!uguali(a, b));
+    g.premi(T::conferma);                                    // la penna parte da «non firmo»
+    CHECK_FALSE(g.firma());
+    CHECK(g.uscita() == Garage::Uscita::resta);
+    g.premi(T::conferma), g.premi(T::destra), g.premi(T::conferma);
+    REQUIRE(g.uscita() == Garage::Uscita::gara);
+    const auto corsa = [&] { return Gara(p.attiva().allestimento(), auto_di(*g.sfidante(), p).allestimento(), g.sfidante()->mano, 7); };
+    {   // tornare indietro prima dell'albero: nessuno ha corso
+        Gara gara = corsa();
+        gara.avanza(0.5, {}, false), g.risultato(gara);
+        CHECK(p.rimessa.size() == 2);
+        CHECK(g.libretto());
+    }
+    {   // a gialle accese non si torna più indietro
+        Gara gara = corsa();
+        while (gara.fase() == Gara::Fase::in_linea) gara.avanza(1.0 / 60, {}, false);
+        g.risultato(gara);
+        REQUIRE(p.rimessa.size() == 1);
+        CHECK(p.attiva().tipo->id == "ford_mustang_fastback_1965");
+        CHECK(auto_di(*g.sfidante(), p).tipo->id == "ford_v8_tudor_1932");
+        CHECK(auto_di(*g.sfidante(), p).modifiche() == 5);
+        g.disegna(a), g.disegna(b);
+        CHECK(uguali(a, b));
+        g.premi(T::conferma), g.assesta(), g.punta(Garage::LIBRETTO);
+        CHECK_FALSE(g.libretto());                           // con una sola auto non si può
+    }
+    // la rivincita: accetta anche contro un'auto molto più forte della sua
+    p.al_volante("plymouth_valiant_v200_1961"), p.al_volante("ford_mustang_fastback_1965");
+    g.vai(Garage::Stanza::piazzale), g.premi(T::giu), g.premi(T::su), g.vai(Garage::Stanza::pista), g.assesta(), g.punta(Garage::LIBRETTO);
+    REQUIRE(g.libretto());
+    {
+        Gara gara = corsa();
+        corri(gara);
+        REQUIRE(gara.vinta());
+        g.risultato(gara);
+        CHECK(p.rimessa.size() == 3);
+        CHECK(p.rimessa.back().tipo->id == "ford_v8_tudor_1932");
+        CHECK(p.rimessa.back().modifiche() == 5);
+        CHECK(auto_di(*g.sfidante(), p).tipo->id == "plymouth_valiant_v200_1961");   // torna alla sua
+        CHECK_FALSE(g.libretto());
+    }
 }
 
 TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontrino") {

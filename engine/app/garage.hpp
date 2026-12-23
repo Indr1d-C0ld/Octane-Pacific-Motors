@@ -33,10 +33,12 @@ public:
     void avanza(double dt);
     void disegna(Tela& t);
     Uscita uscita() { return std::exchange(uscita_, Uscita::resta); }
-    std::string rivale() const;                 // con chi si esce oggi
+    Allestimento compagno() const;              // con che auto si presenta chi esce oggi sulla strada
     void rientra();                             // l'auto è tornata dalla strada
     const Rivale* sfidante() const { return chi_ < piloti_.size() ? &piloti_[chi_] : nullptr; }   // nullo: si corre contro il cronometro
-    int posta() const;                          // dollari sul tavolo
+    int posta() const;                          // dollari sul tavolo; zero se si gioca il libretto
+    bool libretto() const { return sfidante() && scelta_posta() == LIBRETTO; }   // ci si gioca l'auto
+    bool firma() const { return firma_; }       // il documento è sul tavolo, da firmare
     void risultato(const Gara& g);              // la gara è finita: si pagano i conti e si stampa lo scontrino
     const Palette& palette() const { return palette_; }
     QuadroSonoro suono() const;                 // il mare, la folla, il motore al banco
@@ -44,6 +46,8 @@ public:
     // Per le foto e le prove: mette in scena senza passare dai tasti e aspetta che tutto sia fermo
     void vai(Stanza s);
     void sfida(const std::string& chi);         // un pilota per nome, o «cronometro»
+    void punta(int quale) { posta_ = quale; }   // una casella della posta; LIBRETTO è l'ultima
+    static constexpr int LIBRETTO = 5;
     void scegli(const std::string& pezzo, int variante);
     void gira(float gradi) { angolo_ = gradi; }
     void tira(double giri) { giri_ = giri, tirata_ = true, provata_ = giri; }
@@ -79,6 +83,12 @@ private:
     void disegna_banco(Tela& t);
     void disegna_pista(Tela& t);
     void premi_pista(Tasto t);
+    const Esemplare& sua() const { return auto_di(piloti_[chi_], partita_); }   // l'auto con cui si presenta chi si sfida
+    std::string niente_libretto() const;        // perché non ci si può giocare l'auto; vuoto se si può
+    bool si_punta(int quale) const;
+    int scelta_posta() const;                   // la casella buona più vicina a quella voluta
+    void disegna_firma(Tela& t);
+    void foglio_rosa(Tela& t, int x, int y, const Esemplare& e, const std::string& proprietario, const Tinte& tinte, bool firmato, double t400);
     void confronto(Tela& t);
     void scontrino(Tela& t);
     bool accetta() const;                       // il rivale scelto ci sta
@@ -105,13 +115,21 @@ private:
 
     std::vector<Rivale> piloti_;
     std::size_t chi_ = 0;                       // dopo l'ultimo pilota c'è il cronometro
-    int posta_ = 0;                             // quale delle poste
+    int posta_ = 0;                             // quale delle poste si vorrebbe
+    bool firma_ = false, si_ = false;           // il libretto sul tavolo, e se la penna è su «firma»
     double parla_da_ = 0;
     std::optional<Percorso> dritto_;            // si caricano la prima volta che si va in pista
     std::unique_ptr<Pista> pista_;
     FoglioCose volti_;
     std::map<std::string, std::shared_ptr<const FoglioAuto>> fogli_;   // quelli dei rivali: si tengono, se no si rileggono a ogni quadro
-    struct Scontrino { Biglietto io, lui; Incasso soldi; bool vinta = false, contro = false, ritirato = false; std::string chi; int numero = 0; };
+    struct Scontrino {
+        Biglietto io, lui;
+        Incasso soldi;
+        bool vinta = false, contro = false, ritirato = false, libretto = false, ripresa = false;   // ripresa: era un'auto di chi gioca
+        std::string chi;
+        int numero = 0;
+        Esemplare mia, sua;                     // le auto che hanno corso: dopo il libretto non sono più quelle di adesso
+    };
     std::optional<Scontrino> scontrino_;
 
     Stanza stanza_ = Stanza::piazzale;

@@ -27,6 +27,7 @@ public:
 
     const std::uint8_t* maschera() const { return maschera_.data(); }
     void disegna(Tela& t, const Lettura& l, const Tela& specchio) const;
+    bool contagiri() const { return std::any_of(strumenti_.begin(), strumenti_.end(), [](const Strumento& s) { return s.tipo == Tipo::giri; }); }
 
     float cx = 430, cy = 205, focale = 620;     // dove cade lo sguardo e quanto si vede
     V3 occhio{0, 0, 0};                         // m, spostamento degli occhi rispetto a quelli del modello: avanti, a sinistra, in alto
@@ -34,20 +35,27 @@ public:
 
 private:
     enum class Tipo : std::uint8_t { velocita, giri, benzina, acqua, olio, ampere, orologio };
-    struct Strumento { Tipo tipo; int x, y, r; double massimo; };
+    // `largo` maggiore di zero: non è tondo, è un nastro largo due volte tanto. `fondo`: nero, chiaro, cono (nero con il centro d'argento)
+    struct Strumento { Tipo tipo; int x, y, r; double massimo; int largo = 0; std::string fondo = "nero"; };
+    struct Tastiera { Rettangolo r; std::vector<std::string> tasti; bool cambio; };   // una colonna di pulsanti; quella del cambio accende la marcia
     struct Vetro { std::vector<Punto2> contorno; std::string cornice; float spessore; };
 
     void dipingi(const Carattere& piccolo, const Carattere& medio);
     void quadrante(Tela& t, const Strumento& s, const Carattere& c) const;
+    void nastro(Tela& t, const Strumento& s, const Carattere& c) const;
     static double angolo(const Strumento& s, double frazione);
+    static int margine(const Strumento& s);     // fra il bordo di un nastro e la prima tacca
 
     std::vector<Vetro> vetri_;
     std::vector<Strumento> strumenti_;
+    std::vector<Tastiera> tastiere_;
+    std::vector<std::vector<Punto2>> cupole_;   // le gobbe della plancia che sporgono davanti al parabrezza
     Rettangolo gruppo_{}, cassetto_{}, radio_{};
     std::string plancia_ = "nero", gruppo_materia_ = "nero", corona_ = "nero", razze_materia_ = "cromo", stemma_ = "V8", scritta_;
     int sopra_ = 348, sotto_ = 470;             // y del bordo alto della plancia e del bordo basso della fascia
     int volante_x_ = 400, volante_y_ = 500, volante_r_ = 190, volante_s_ = 10, razze_ = 3, fori_ = 0;
     float razze_giro_ = 0;                      // rad
+    float volante_schiaccia_ = 0;               // 0 tondo; 0,15 squadrato, più basso che largo del 15%
     Punto2 leva_{0, 0};
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
     bool dadi_ = false, clacson_ = false;

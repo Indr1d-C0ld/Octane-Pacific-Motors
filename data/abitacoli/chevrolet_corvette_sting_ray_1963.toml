@@ -1,0 +1,88 @@
+# Posto di guida della Chevrolet Corvette Sting Ray 1963. Misure in pixel della tela, 960 × 540.
+# Le due cupole gemelle della plancia, contamiglia e contagiri con il centro d'argento, quattro strumenti piccoli ai lati, autoradio in piedi e
+# orologio nella consolle, volante di legno a tre razze forate. Disposizione ricavata a occhio da fotografie: grado C.
+sguardo = [440, 208, 610]
+occhio = [0.08, 0.0, 0.06]
+esterno = [70, 292, 20]
+specchio = [694, 50, 176, 48]
+plancia = "nero"
+sopra = 354
+sotto = 470
+gruppo = [226, 376, 354, 82]
+gruppo_materia = "nero"
+cassetto = [728, 392, 214, 66]
+scritta = "CORVETTE"
+radio = [622, 412, 62, 100]
+leva = [712, 496]
+
+[volante]
+x = 403
+y = 506
+r = 182
+spessore = 10
+corona = "legno"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+stemma = "327"
+
+[[vetro]]   # parabrezza
+punti = [[176, 52, 60], [1010, 40], [1010, 350], [224, 358, 26]]
+spessore = 7
+
+[[vetro]]   # deflettore e finestrino
+punti = [[14, 52, 14], [100, 100, 34], [146, 330, 30], [14, 420, 10]]
+spessore = 6
+
+[[cupola]]   # davanti a chi guida
+punti = [[214, 372], [236, 326, 40], [570, 324, 40], [594, 372]]
+
+[[cupola]]   # davanti al passeggero
+punti = [[708, 372], [730, 326, 40], [1000, 322, 10], [1000, 372]]
+
+[[strumento]]
+tipo = "velocita"
+x = 337
+y = 417
+r = 43
+massimo = 160
+fondo = "cono"
+
+[[strumento]]
+tipo = "giri"
+x = 469
+y = 417
+r = 43
+massimo = 7000
+fondo = "cono"
+
+[[strumento]]
+tipo = "acqua"
+x = 262
+y = 398
+r = 18
+
+[[strumento]]
+tipo = "olio"
+x = 262
+y = 438
+r = 18
+
+[[strumento]]
+tipo = "benzina"
+x = 544
+y = 398
+r = 18
+
+[[strumento]]
+tipo = "ampere"
+x = 544
+y = 438
+r = 18
+
+[[strumento]]   # sopra l'autoradio
+tipo = "orologio"
+x = 653
+y = 390
+r = 18

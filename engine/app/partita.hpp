@@ -1,8 +1,9 @@
 #pragma once
-// La partita: giorni, soldi, le auto in rimessa con i pezzi montati e quelli messi da parte. Si salva in un file di testo leggibile.
+// La partita: giorni, soldi, le auto in rimessa con i pezzi montati e quelli messi da parte, i libretti passati di mano. Si salva in un file di testo leggibile.
 
 #include <algorithm>
 #include <array>
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>
@@ -36,6 +37,13 @@ struct Esemplare {
     Allestimento allestimento() const;          // l'auto com'è adesso, pronta per la strada
     int modifiche() const;                      // quanti pezzi non sono di serie
     bool danneggiata() const;
+    void segna(const Veicolo& v, double chilometri);   // torna dalla strada: benzina e danni sono quelli di v
+};
+
+// Chi ha il libretto di che cosa, fra chi gioca e un rivale
+struct Libretti {
+    bool ceduto = false;                        // la sua auto l'ha persa: da allora corre con la riserva, che non mette in palio
+    std::vector<Esemplare> presi;               // le auto che ha vinto a chi gioca, l'ultima in fondo: corre con quella finché non se la fa riprendere
 };
 
 // Com'è andata in pista, in soldi
@@ -72,6 +80,10 @@ public:
     void torna(const Guida& g);                 // dalla strada: benzina, chilometri e danni restano
     // Dopo una gara contro `rivale`: il giorno passa, la posta cambia tasca. tempo in s, zero se non è arrivata
     Incasso corsa(const std::string& rivale, int borsa, int posta, bool vinta, double tempo, double kmh);
+    // Il libretto passa di mano. Se `vinta`, `sua` entra in rimessa; se no l'auto attiva va al rivale con tutte le sue scorte, e si torna a casa con un'altra.
+    // Perdere l'ultima auto non si può: lancia std::logic_error
+    void passa_libretto(const std::string& rivale, Esemplare sua, bool vinta);
+    void al_volante(const std::string& id);     // per foto e prove: quell'auto diventa l'attiva, e se in rimessa non c'è ci arriva di serie
     bool cronometro(double tempo, double kmh);  // vero se è il nuovo record dell'auto
     bool battuto(const std::string& rivale) const { return std::find(battuti.begin(), battuti.end(), rivale) != battuti.end(); }
 
@@ -79,7 +91,8 @@ public:
     std::size_t scelta = 0;
     std::vector<std::string> battuti;           // i rivali della pista già battuti almeno una volta
     int vinte = 0, perse = 0;
-    std::vector<Esemplare> rimessa;
+    std::vector<Esemplare> rimessa;             // non è mai vuota
+    std::map<std::string, Libretti> libretti;   // per rivale; chi manca non ha mai corso per il libretto
 
 private:
     bool paga(int quanto);

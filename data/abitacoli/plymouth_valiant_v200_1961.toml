@@ -1,0 +1,58 @@
+# Posto di guida della Plymouth Valiant V-200 1961. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera del colore dell'auto, gruppo ovale con i quadranti chiari, volante sottile a due razze con l'anello del clacson,
+# cambio a tre marce con la leva lunga sul pavimento. Disposizione ricavata a occhio da fotografie: grado C.
+sguardo = [438, 200, 625]
+occhio = [0.08, 0.0, 0.05]
+esterno = [64, 304, 20]
+specchio = [690, 58, 186, 48]
+plancia = "vernice"
+sopra = 350
+sotto = 462
+gruppo = [262, 366, 284, 88]
+gruppo_materia = "nero"
+cassetto = [724, 384, 214, 66]
+scritta = "VALIANT"
+radio = [596, 390, 100, 50]
+leva = [664, 470]
+
+[volante]
+x = 404
+y = 500
+r = 194
+spessore = 8
+corona = "nero"
+razze = 2
+razze_giro_gradi = -12
+razze_materia = "nero"
+clacson = true
+stemma = "V-200"
+
+[[vetro]]   # parabrezza
+punti = [[170, 42, 50], [1010, 38], [1010, 346], [220, 354, 24]]
+spessore = 7.5
+
+[[vetro]]   # deflettore e finestrino
+punti = [[14, 40, 14], [106, 90, 28], [150, 332, 28], [14, 428, 10]]
+spessore = 6.5
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 410
+r = 40
+massimo = 110
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "benzina"
+x = 304
+y = 410
+r = 26
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "acqua"
+x = 504
+y = 410
+r = 26
+fondo = "chiaro"

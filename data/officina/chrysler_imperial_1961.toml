@@ -1,0 +1,105 @@
+# Il catalogo dell'officina per la Imperial Crown. Formato e gradi delle fonti in FORMATO.md
+motore = "mopar_413"
+scoppi = "SDDSDSSD"   # la bancata di ogni scoppio (D destra, S sinistra): ordine 1-8-4-3-6-5-7-2, cilindri dispari a sinistra
+
+[[pezzo]]
+id = "aspirazione"
+scelte = [
+  { nome = "QUADRICORPO DI SERIE", testo = "Un quattro corpi solo. Muove due tonnellate e un quarto senza alzare la voce." },
+  { nome = "COLLETTORI LUNGHI", prezzo = 340, testo = "Due quadricorpi all'estremità di condotti lunghi tre quarti di metro, incrociati sopra il motore: coppia, non giri.", figura = 1, cambia = ["motore.potenza_hp * 1.08", "motore.potenza_giri * 1.04", "motore.coppia_lbft * 1.06", "telaio.massa_kg + 16"] },
+  { nome = "COMPRESSORE VOLUMETRICO", prezzo = 890, testo = "Sotto quel cofano ci sta. Sopra i sedili di raso si sente appena.", figura = 2, cambia = ["motore.potenza_hp * 1.32", "motore.coppia_lbft * 1.28", "motore.compressione * 0.86", "telaio.massa_kg + 46", "telaio.ripartizione_ant + 0.008", "liquidi.radiatore * 0.80"] },
+]
+
+[[pezzo]]
+id = "testate"
+scelte = [
+  { nome = "DI SERIE", testo = "Camere a cuneo, compressione 10,1:1." },
+  { nome = "LUCIDATE", prezzo = 115, testo = "Condotti spianati a mano: un lavoro che nessun cliente Imperial ha mai chiesto.", cambia = ["motore.potenza_hp * 1.05", "motore.coppia_lbft * 1.02"] },
+  { nome = "VALVOLE GRANDI", prezzo = 285, testo = "Le teste del 413 da gara, con le molle doppie e la compressione a 11:1.", cambia = ["motore.potenza_hp * 1.12", "motore.potenza_giri * 1.05", "motore.coppia_lbft * 1.04", "motore.coppia_giri * 1.04", "motore.massimo_giri + 300", "motore.compressione = 11.0"] },
+]
+
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "DI SERIE", testo = "Punterie idrauliche: al minimo si sente solo l'orologio, e l'orologio è elettrico." },
+  { nome = "STRADALE", prezzo = 150, testo = "Il profilo della sorella sportiva con la lettera sul baule.", cambia = ["motore.potenza_hp * 1.08", "motore.potenza_giri * 1.08", "motore.coppia_giri * 1.08", "motore.massimo_giri + 400", "motore.minimo_giri + 100"] },
+  { nome = "DA CORSA", prezzo = 295, testo = "Il pianerottolo del palazzo trema quando arrivi. Le signore si voltano, e non per le pinne.", cambia = ["motore.potenza_hp * 1.18", "motore.potenza_giri * 1.20", "motore.coppia_lbft * 0.98", "motore.coppia_giri * 1.25", "motore.massimo_giri + 1000", "motore.minimo_giri + 250"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [
+  { nome = "DOPPIO DI SERIE", testo = "Quattro silenziatori in tutto: deve sembrare spenta." },
+  { nome = "DOPPIO LIBERO", prezzo = 95, testo = "Via due silenziatori su quattro.", figura = 1, cambia = ["motore.resa * 1.05"] },
+  { nome = "COLLETTORI TUBOLARI", prezzo = 220, testo = "Quattro tubi uguali per lato. In fabbrica ne avrebbero fatto una malattia.", figura = 2, cambia = ["motore.resa * 1.12", "telaio.massa_kg - 18"] },
+]
+
+[[pezzo]]
+id = "radiatore"
+scelte = [
+  { nome = "DI SERIE", testo = "Grande come una porta, dietro una calandra larga." },
+  { nome = "MAGGIORATO", prezzo = 130, testo = "Quattro file di tubi e la ventola a sette pale delle auto con il condizionatore.", cambia = ["liquidi.radiatore * 1.35", "liquidi.ebollizione_c + 5", "telaio.massa_kg + 6"] },
+]
+
+[[pezzo]]
+id = "frizione"
+nome = "CONVERTITORE"
+scelte = [
+  { nome = "DI SERIE", testo = "Convertitore di coppia con stallo a 1900 giri: parte come un ascensore." },
+  { nome = "DA GARA", prezzo = 165, testo = "Stallo a 2600 giri: al semaforo il motore è già in coppia. In viaggio scalda e basta.", cambia = ["trasmissione.stallo_giri = 2600"] },
+]
+
+[[pezzo]]
+id = "cambio"
+scelte = [
+  { nome = "TORQUEFLITE A PULSANTI", testo = "Tre marce automatiche, cinque tasti a sinistra del volante. Nessuna leva." },
+  { nome = "PASSAGGI SECCHI", prezzo = 75, testo = "Corpo valvole modificato, più pressione: le frizioni non slittano e le marce entrano con un colpo. Il passeggero dietro se ne accorge.", cambia = ["trasmissione.tempo_cambiata_s * 0.62", "trasmissione.rendimento * 1.03"] },
+]
+
+[[pezzo]]
+id = "ponte"
+scelte = [
+  { nome = "3,23", testo = "Il rapporto di questa Imperial." },
+  { nome = "2,93", prezzo = 95, testo = "Il più lungo del listino: a cento all'ora il motore passeggia.", cambia = ["trasmissione.ponte = 2.93"] },
+  { nome = "3,55", prezzo = 95, testo = "Più spunto per tanto peso: il primo pezzo da cambiare, per chi vuole vincere.", cambia = ["trasmissione.ponte = 3.55"] },
+  { nome = "3,91", prezzo = 115, testo = "Ingranaggi da rimorchio. Con le gomme giuste, due tonnellate partono davvero.", cambia = ["trasmissione.ponte = 3.91"] },
+]
+
+[[pezzo]]
+id = "differenziale"
+scelte = [
+  { nome = "APERTO", testo = "Una riga nera sola, molto larga." },
+  { nome = "AUTOBLOCCANTE", prezzo = 140, testo = "Due righe nere. Di serie si sente in curva; con il compressore, anche in partenza.", cambia = ["trasmissione.autobloccante = si"] },
+]
+
+[[pezzo]]
+id = "gomme"
+scelte = [
+  { nome = "TELE INCROCIATE 8.20-15", testo = "Morbide e altissime, con sette centimetri di fascia bianca." },
+  { nome = "RADIALI 235-15", prezzo = 175, testo = "Più precise e più scorrevoli. La fascia bianca si stringe.", cambia = ["gomme.aderenza * 1.08", "gomme.deriva_picco_gradi * 0.76", "gomme.coda * 0.97", "gomme.rotolamento * 0.86", "gomme.sensibilita_carico * 0.90"] },
+  { nome = "SEMISLICK", prezzo = 290, testo = "Da corsa e di misura grande: costano come una Valiant usata.", cambia = ["gomme.aderenza * 1.24", "gomme.carico_nominale_n * 1.06", "gomme.deriva_picco_gradi * 0.70", "gomme.coda * 0.96", "gomme.rotolamento * 1.20", "gomme.massa_ruota_kg + 3"] },
+]
+
+[[pezzo]]
+id = "freni"
+scelte = [
+  { nome = "TAMBURI E SERVOFRENO", testo = "Tamburi da dodici pollici con il servofreno: si ferma con un dito, ma una volta sola." },
+  { nome = "GUARNIZIONI METALLICHE", prezzo = 105, testo = "Ferodi sinterizzati: la prima frenata è uguale, la quinta no.", cambia = ["freni.decelerazione_g * 1.04", "freni.massa_ant_kg * 1.5", "freni.massa_post_kg * 1.5"] },
+  { nome = "DISCHI", prezzo = 390, testo = "I primi dischi americani li montò proprio la Imperial, dieci anni prima. Questi funzionano.", cambia = ["freni.ant = disco", "freni.post = disco", "freni.decelerazione_g * 1.08", "freni.ripartizione_ant = 0.64", "freni.massa_ant_kg + 3"] },
+]
+
+[[pezzo]]
+id = "assetto"
+scelte = [
+  { nome = "DI SERIE", testo = "Galleggia. È quello per cui la compravano." },
+  { nome = "BASSO E RIGIDO", prezzo = 190, testo = "Barre di torsione più grosse, ammortizzatori veri, 55 mm più bassa: le pinne sfiorano i lampioni un po' meno.", ribasso = [58, 52], cambia = ["sospensioni_ant.molla_n_mm * 1.45", "sospensioni_ant.barra_n_mm * 2.40", "sospensioni_ant.compressione_ns_m * 1.60", "sospensioni_ant.estensione_ns_m * 1.45", "sospensioni_ant.corsa_mm - 28", "sospensioni_post.molla_n_mm * 1.40", "sospensioni_post.compressione_ns_m * 1.55", "sospensioni_post.estensione_ns_m * 1.40", "sospensioni_post.corsa_mm - 28", "telaio.baricentro_mm - 48"] },
+  { nome = "DA ACCELERAZIONE", prezzo = 160, testo = "Muso alto e balestre rinforzate: in partenza le pinne guardano l'asfalto.", ribasso = [-50, 15], cambia = ["sospensioni_ant.molla_n_mm * 0.84", "sospensioni_ant.barra_n_mm * 0.40", "sospensioni_ant.estensione_ns_m * 0.65", "sospensioni_post.antiaffondamento = 0.70", "telaio.baricentro_mm + 22", "telaio.ripartizione_ant - 0.02"] },
+]
+
+[[pezzo]]
+id = "peso"
+scelte = [
+  { nome = "COMPLETA", testo = "Aria condizionata, autopilota, sedili elettrici, moquette alta un dito." },
+  { nome = "ALLEGGERITA", prezzo = 80, testo = "Via il condizionatore, i motorini e l'isolante: 128 kg in meno, e nessuno se ne accorge.", cambia = ["telaio.massa_kg - 128", "telaio.ripartizione_ant - 0.008"] },
+  { nome = "DA CORSA", prezzo = 360, testo = "Porte svuotate, vetri in plastica, un sedile solo: 290 kg in meno. Ne restano duemila.", cambia = ["telaio.massa_kg - 290", "telaio.ripartizione_ant - 0.010", "telaio.baricentro_mm - 12"] },
+]
