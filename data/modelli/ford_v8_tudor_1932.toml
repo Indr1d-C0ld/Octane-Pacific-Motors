@@ -2,6 +2,7 @@
 # Passo 106 pollici, carreggiata 56, lunghezza 165,5 (gradi A e B). I parafanghi sono pezzi a sé, come sull'auto vera. Le linee sono ricavate a occhio: grado C.
 nome = "Ford V8 Tudor 1932"
 colore = "verde_brewster"
+targa = "DCE 032"
 passo = 2.692
 carreggiata = [1.422, 1.422]
 arco = [[0.0, 0.0], [0.0, 0.0]]

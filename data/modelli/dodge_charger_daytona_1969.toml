@@ -2,6 +2,7 @@
 # Passo 117 pollici, lunghezza 226,5, ala alta 23 pollici sul baule (grado B). Le linee sono ricavate a occhio dalle proporzioni: grado C.
 nome = "Dodge Charger Daytona 1969"
 colore = "arancio_hemi"
+targa = "KNG 069"
 passo = 2.972
 carreggiata = [1.516, 1.504]
 arco = [[0.385, 0.02], [0.375, 0.0]]

@@ -23,6 +23,7 @@ public:
     // Scrive una riga (UTF-8); restituisce la x dopo l'ultimo carattere. `ombra`: incisione di 1 px in basso a destra.
     int disegna(Tela& t, int x, int y, std::string_view testo, std::uint8_t colore, Allinea a = Allinea::sinistra,
                 std::optional<std::uint8_t> ombra = std::nullopt) const;
+    Carattere doppio() const;       // lo stesso carattere al doppio, con gli spigoli smussati (Scale2x)
     int misura(std::string_view testo) const;
     // L'inchiostro di una riga scritta con la x a sinistra e la y data (0.83.1): scostamento dall'origine e misure del rettangolo che contiene tutti
     // i punti accesi, accenti e discendenti compresi. Vuoto ({0, 0, 0, 0}) se la riga non accende niente

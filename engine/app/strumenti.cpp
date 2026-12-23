@@ -1,5 +1,6 @@
-// I quadranti. Ogni lancetta mostra un numero del nucleo, nessuno è decorativo.
+// Le due fasce delle viste esterne, con la mano di gioco/: fondo notte, turchese, crema e ambra. Ogni numero viene dal nucleo.
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <numbers>
@@ -8,66 +9,61 @@
 
 namespace octane {
 
-namespace {
-constexpr double PIG = std::numbers::pi;
-
-struct Quadrante { int cx, cy, r; double massimo; int tacche, per_numero, divisore; double zona; const char *sopra, *nome; };
-
-void quadrante(Tela& t, const Quadrante& q, double valore, const Carattere& c) {
-    const double a0 = 225 * PIG / 180, arco = 270 * PIG / 180;
-    for (int y = -q.r - 3; y <= q.r + 3; ++y)
-        for (int x = -q.r - 3; x <= q.r + 3; ++x) {
-            const double d = std::hypot(x, y);
-            if (d > q.r + 2.6) continue;
-            if (d > q.r - 0.4) {   // ghiera cromata: chiara in alto a sinistra, scura in basso, con il riflesso dell'orizzonte
-                const double l = 7.5 - 5.0 * (x + 2.2 * y) / (2.4 * q.r) + (std::abs(y - 2) < 2 ? -4.0 : 0.0);
-                t.pixel(q.cx + x, q.cy + y, static_cast<std::uint8_t>(CROMO * 16 + std::clamp(static_cast<int>(l + retino(q.cx + x, q.cy + y) + 0.5), 0, 15)));
-            } else {
-                const double l = 1.1 + 1.5 * (d / q.r) * (y > 0 ? 1.0 : 0.3);
-                t.pixel(q.cx + x, q.cy + y, static_cast<std::uint8_t>(VETRO * 16 + std::clamp(static_cast<int>(l + retino(q.cx + x, q.cy + y) + 0.5), 0, 15)));
-            }
-        }
-    for (int i = 0; i <= q.tacche; ++i) {
-        const double f = static_cast<double>(i) / q.tacche, a = a0 - arco * f, ca = std::cos(a), sa = std::sin(a);
-        const bool lunga = i % q.per_numero == 0, rossa = q.zona > 0 && f * q.massimo >= q.zona - 1e-6;
-        const double r1 = q.r - 3, r0 = r1 - (lunga ? 6 : 3);
-        t.linea(q.cx + static_cast<int>(std::lround(r0 * ca)), q.cy - static_cast<int>(std::lround(r0 * sa)), q.cx + static_cast<int>(std::lround(r1 * ca)), q.cy - static_cast<int>(std::lround(r1 * sa)), rossa ? tinta::ROSSO : tinta::AVORIO);
-        if (lunga) {
-            char s[8];
-            std::snprintf(s, sizeof s, "%d", static_cast<int>(f * q.massimo + 0.5) / q.divisore);
-            c.disegna(t, q.cx + static_cast<int>(std::lround((q.r - 15) * ca)) + 1, q.cy - static_cast<int>(std::lround((q.r - 15) * sa)) - 3, s, tinta::AVORIO, Allinea::centro);
-        }
-    }
-    c.disegna(t, q.cx, q.cy + q.r / 2 - 4, q.sopra, tinta::SABBIA, Allinea::centro);
-    c.disegna(t, q.cx, q.cy + q.r / 2 + 6, q.nome, tinta::SABBIA, Allinea::centro);
-    const double a = a0 - arco * std::clamp(valore / q.massimo, 0.0, 1.02), ca = std::cos(a), sa = std::sin(a);
-    for (int o = -1; o <= 1; ++o)
-        t.linea(q.cx + static_cast<int>(std::lround(-8 * ca + o * sa)), q.cy + static_cast<int>(std::lround(8 * sa + o * ca)), q.cx + static_cast<int>(std::lround((q.r - 8) * ca)), q.cy - static_cast<int>(std::lround((q.r - 8) * sa)), o == 0 ? tinta::ARANCIO : tinta::ROSSO);
-    for (int y = -4; y <= 4; ++y)
-        for (int x = -4; x <= 4; ++x)
-            if (x * x + y * y < 20) t.pixel(q.cx + x, q.cy + y, static_cast<std::uint8_t>(CROMO * 16 + std::clamp(9 - x - 2 * y, 2, 15)));
-}
-}  // namespace
-
-void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Carattere& piccolo, const Carattere& medio, const char* aiuti) {
+void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitacolo::Lettura& l, const Quadro_corsa& q, const Carattere& piccolo, const Carattere& doppio, const Carattere& grande) {
+    constexpr int W = LARGHEZZA_TELA;
     const auto& st = v.stato();
-    const double mph = std::hypot(st.u, st.v) / 0.44704, giri = v.giri(), rosso = v.scheda().motore.omega_massimo * 30 / PIG;
-    const double fondo_giri = rosso > 6000 ? 8000 : 6000;
-    quadrante(t, {72, 470, 56, 140, 28, 4, 1, 0, "", "MPH"}, mph, piccolo);
-    quadrante(t, {888, 470, 56, fondo_giri, static_cast<int>(fondo_giri / 250), 4, 1000, rosso - 500, "GIRI", "X1000"}, giri, piccolo);
-    char s[48];
-    t.rettangolo_pieno(812, 500, 16, 24, tinta::INCHIOSTRO), t.cornice(811, 499, 18, 26, tinta::GRIGIO);
-    std::snprintf(s, sizeof s, "%s", st.marcia < 0 ? "R" : st.marcia == 0 ? "F" : std::to_string(st.marcia).c_str());
-    medio.disegna(t, 820, 504, s, tinta::AVORIO, Allinea::centro);
-    const auto barra = [&](int x, double val, std::uint8_t col) {
-        t.rettangolo_pieno(x, 500, 5, 24, tinta::INCHIOSTRO), t.cornice(x - 1, 499, 7, 26, tinta::GRIGIO);
-        const int h = static_cast<int>(std::lround(24 * std::clamp(val, 0.0, 1.0)));
-        t.rettangolo_pieno(x, 524 - h, 5, h, col);
+    char s[96];
+    const auto maiuscole = [](std::string x) { for (char& k : x) k = static_cast<char>(std::toupper(static_cast<unsigned char>(k))); return x; };
+    // sopra: il luogo, quanta strada è fatta, il rivale
+    t.rettangolo_pieno(0, 0, W, FASCIA_ALTA, tinta::INCHIOSTRO), t.linea_orizzontale(0, W - 1, FASCIA_ALTA - 1, tinta::NOTTE);
+    doppio.disegna(t, 18, 11, q.luogo, tinta::TURCHESE);
+    const int x0 = 214, x1 = 560, px = x0 + static_cast<int>(static_cast<float>(x1 - x0) * std::clamp(q.percorso, 0.0f, 1.0f));
+    t.rettangolo_pieno(x0, 16, x1 - x0, 5, tinta::FUMO), t.rettangolo_pieno(x0, 16, px - x0, 5, tinta::TURCHESE);
+    for (int i = -5; i <= 5; ++i) t.linea_orizzontale(px - (5 - std::abs(i)), px + (5 - std::abs(i)), 18 + i, tinta::AVORIO);
+    if (q.c_e_rivale) {
+        std::string n = maiuscole(q.rivale);
+        if (n.size() > 5) n = n.substr(0, n.size() - 5);   // senza l'anno
+        std::snprintf(s, sizeof s, "%+.0f M", static_cast<double>(q.distacco));
+        doppio.disegna(t, W - 18, 11, s, q.distacco > 0 ? tinta::ARANCIO : tinta::TURCHESE, Allinea::destra);
+        doppio.disegna(t, W - 96, 11, n, tinta::SABBIA, Allinea::destra);
+    }
+    // sotto: prima riga, i numeri
+    const int y = FASCIA_BASSA;
+    t.rettangolo_pieno(0, y, W, ALTEZZA_TELA - y, tinta::INCHIOSTRO), t.rettangolo_pieno(0, y, W, 3, tinta::TURCHESE);
+    std::snprintf(s, sizeof s, "%03.0f", l.mph * 1.609344);
+    const int dopo = grande.disegna(t, 18, y + 14, s, tinta::AVORIO);
+    doppio.disegna(t, dopo + 4, y + 28, "KM/H", tinta::GRIGIO);
+    std::snprintf(s, sizeof s, "%s%s", l.automatico ? "A" : "M", st.marcia < 0 ? "R" : st.marcia == 0 ? "F" : std::to_string(st.marcia).c_str());
+    grande.disegna(t, 206, y + 14, s, tinta::SABBIA);
+    std::snprintf(s, sizeof s, "%04.0f GIRI", l.giri);
+    doppio.disegna(t, 294, y + 14, s, tinta::AVORIO);
+    // il contagiri a tacche: turchese, ambra vicino al limite, rosso oltre
+    const double fondo = std::ceil((l.rosso + 900) / 1000) * 1000;
+    const int tacche = 58, bx = 294, by = y + 36;
+    for (int i = 0; i < tacche; ++i) {
+        const double g = (i + 0.5) / tacche * fondo;
+        const bool acceso = g <= l.giri;
+        const std::uint8_t col = g > l.rosso ? (acceso ? tinta::ROSSO : tinta::VINO) : g > l.rosso - 900 ? (acceso ? tinta::SABBIA : tinta::BOTTIGLIA) : acceso ? tinta::TURCHESE : tinta::BOTTIGLIA;
+        t.rettangolo_pieno(bx + i * 7, by, 5, 10, col);
+    }
+    // livelli: benzina, acqua, olio
+    const auto livello = [&](int x, const char* nome, double f, bool male) {
+        piccolo.disegna(t, x, y + 14, nome, tinta::GRIGIO);
+        t.rettangolo_pieno(x, y + 26, 64, 20, tinta::NOTTE);
+        for (int i = 0; i < 10; ++i) t.rettangolo_pieno(x + 2 + i * 6, y + 29, 5, 14, (i + 0.5) / 10 <= f ? (male ? tinta::ROSSO : tinta::TURCHESE) : tinta::BOTTIGLIA);
     };
-    barra(140, c.gas, tinta::VERDE), barra(150, c.freno, tinta::ROSSO), barra(160, c.frizione, tinta::TURCHESE);
-    std::snprintf(s, sizeof s, "%.0f KM/H", mph * 1.609344);
-    piccolo.disegna(t, 140, 486, s, tinta::AVORIO, Allinea::sinistra, tinta::INCHIOSTRO);
-    piccolo.disegna(t, 828, 486, aiuti, tinta::AVORIO, Allinea::destra, tinta::INCHIOSTRO);
+    livello(722, "BENZINA", l.benzina, l.benzina < 0.12), livello(800, "ACQUA", l.acqua, l.acqua > 0.80), livello(878, "OLIO", l.olio, l.olio < 0.12);
+    // seconda riga: i pedali, il messaggio, il tempo
+    const auto pedale = [&](int x, const char* nome, double f, std::uint8_t col) {
+        piccolo.disegna(t, x, y + 60, nome, tinta::GRIGIO);
+        t.rettangolo_pieno(x + 38, y + 59, 52, 8, tinta::NOTTE), t.rettangolo_pieno(x + 38, y + 59, static_cast<int>(52 * std::clamp(f, 0.0, 1.0)), 8, col);
+    };
+    pedale(18, "GAS", c.gas, tinta::TURCHESE), pedale(120, "FRENO", c.freno, tinta::ROSSO);
+    if (!q.messaggio.empty()) doppio.disegna(t, 294, y + 56, q.messaggio, tinta::ARANCIO);
+    const int decimi = static_cast<int>(std::floor(q.tempo * 10 + 1e-6));   // si contano i decimi interi: mai «00:60.0»
+    std::snprintf(s, sizeof s, "%02d:%02d.%d", decimi / 600, decimi / 10 % 60, decimi % 10);
+    doppio.disegna(t, W - 18, y + 56, s, tinta::AVORIO, Allinea::destra);
+    piccolo.disegna(t, W / 2, y + 86, "FRECCE GUIDA   E/Q MARCIA   SPAZIO FRENO A MANO   V VISTA   F1 AIUTI: " + q.aiuti + "   R SOCCORSO   P PAUSA   ESC ESCE", tinta::GRIGIO, Allinea::centro);
 }
 
 }  // namespace octane

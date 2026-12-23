@@ -11,7 +11,7 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 | Linguaggio | C++20 + SDL3, nessun motore di terzi |
 | Tela | 960 × 540, 16:9; a 1920 × 1080 ogni pixel è un quadrato di 2 × 2 |
 | Colori | 256, tavolozza indicizzata, un banco che cambia con la scena |
-| Stile | tributo a Street Rod I e II: pixel art dettagliata e curata, disegnata dal programma e da noi ([regole](02_STILE.md)) |
+| Stile | sprite in pixel art VGA, ispirati a Street Rod II, con l'ambiente di `gioco/` ([regole](02_STILE.md)) |
 | Passo | fisso, 1/240 s con 4 sottopassi, deterministico: stessi comandi, stessa corsa |
 
 ## 2. Le cinque regole
@@ -45,11 +45,13 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 
 ## 5. La grafica
 
-**È un tributo a Street Rod e Street Rod II**, non una grafica moderna: campiture piatte, contorni neri, scacchiera, cromature a bande, guida dall'abitacolo. Le regole complete sono in [02_STILE.md](02_STILE.md).
+**È pixel art a sprite, VGA a 256 colori**, nello stile di Street Rod II e con l'ambiente della versione Python in `gioco/`. Le regole complete sono in [02_STILE.md](02_STILE.md).
 
-**Il mondo e le auto in movimento** sono modelli disegnati dal programma, pixel per pixel, dentro la tavolozza. Ogni materiale ha una rampa di 16 toni e ne usa pochi alla volta. Le linee di cofano, porte, modanature e griglie sono definite in metri sulla carrozzeria, quindi restano nitide a ogni distanza.
+**A schermo non ci sono poligoni.** Fondale che scorre, mare a righe, strada a strisce, sprite dal più lontano al più vicino. Ogni auto ha 1.428 vedute: 84 angolazioni, più misure, due altezze d'occhio.
 
-**Garage, motori, pezzi, locali e ritratti** saranno schermate di pixel art con la stessa mano.
+**Garage, motori, pezzi, locali e ritratti** saranno schermate di pixel art con la stessa mano, partendo da quelle di `gioco/`.
+
+**Gli sprite nascono da una maquette.** L'officina la fotografa da ogni angolazione e un programma riduce le fotografie a pixel e le ripulisce. I fogli si possono ritoccare a mano.
 
 **La carrozzeria nasce da linee.** Un'auto è descritta dalle linee che un progettista riconosce: sottoporta, spigolo della fiancata, cintura, gronda, colmo del tetto. Bastano poche decine di punti per auto. Passo, carreggiate, ingombri e ruote devono coincidere con la scheda tecnica, e una prova automatica lo controlla. L'andamento delle linee fra una misura e l'altra è per ora ricavato a occhio dalle proporzioni: grado C, da correggere quando ci sono disegni quotati.
 

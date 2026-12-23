@@ -2,6 +2,7 @@
 # Passo, lunghezza, larghezza e altezza: 108; 181,6; 68,2; 51,2 pollici (grado B). Le linee sono ricavate a occhio dalle proporzioni: grado C.
 nome = "Ford Mustang Fastback 1965"
 colore = "rosso_rangoon"
+targa = "OCT 965"
 passo = 2.743
 carreggiata = [1.422, 1.422]
 arco = [[0.372, 0.015], [0.365, 0.0]]
@@ -292,9 +293,9 @@ specchio = true
 alto = 0.027
 largo = 0.027
 [[tubo]]   # retrovisore
-asse = [[0.920, 0.79, 0.90], [0.910, 0.84, 0.955]]
-alto = 0.010
-largo = 0.010
+asse = [[0.930, 0.755, 0.885], [0.918, 0.850, 0.955]]
+alto = 0.022
+largo = 0.022
 [[tubo]]
 asse = [[0.890, 0.850, 0.975], [0.945, 0.855, 0.975]]
 alto = 0.045

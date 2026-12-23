@@ -9,6 +9,7 @@
 #include "grafica/abitacolo.hpp"
 #include "grafica/caratteri.hpp"
 #include "grafica/costa.hpp"
+#include "grafica/foglio.hpp"
 #include "grafica/modello_auto.hpp"
 #include "nucleo/aiuti.hpp"
 #include "nucleo/scontro.hpp"
@@ -16,7 +17,7 @@
 
 namespace octane {
 
-enum class Inquadratura { abitacolo, inseguimento, bassa, laterale, elicottero, muso, N };
+enum class Inquadratura { inseguimento, abitacolo, fianco, N };
 
 // Un'auto sulla strada: la sua fisica, il suo pilota, la sua carrozzeria. Giocatore e rivale sono la stessa cosa
 class Mezzo {
@@ -28,7 +29,6 @@ public:
     ComandiGiocatore pilota_automatico(double velocita) const; // tiene la sua corsia; velocita in m/s, rallenta da solo in curva
     PostoAuto posto_comune() const;                            // baricentro e prua sul mondo, in doppia precisione: per l'urto fra auto
     Posa a_terra() const;                                      // sotto l'auto, sul piano della strada
-    AspettoAuto aspetto() const;
     float imbardata() const { return dir0 + static_cast<float>(veicolo->stato().imbardata); }
 
     ModelloAuto modello;
@@ -38,9 +38,8 @@ public:
     Percorso::Posto posto{0, 0};
     float dir0 = 0, corsia;
     bool spostata = false;                                     // appena collocata a mano: i contatti in corso non valgono più
-    Rampa vernice = VERNICE_A;
-    std::string targa;
-    ModelloAuto::Vista vista, vista_riflessa;
+    std::shared_ptr<const FoglioAuto> sprite;
+    Tinte tinte{}, tinte_freno{};                              // dai colori del foglio a quelli di quest'auto, a fanali spenti e accesi
 
 private:
     Fondo fondo() const;
@@ -74,35 +73,40 @@ public:
     float distacco() const { return rivale_ ? rivale_->posto.s - io_.posto.s : 0.0f; }   // m, + se il rivale è davanti
     int rientri() const { return rientri_; }
     Abitacolo::Lettura lettura() const;                       // quello che segnano gli strumenti dell'abitacolo
+    std::string messaggio() const;
     const Mezzo* rivale() const { return rivale_.get(); }
     const ContattoAuto& contatto() const { return contatto_; }
 
 private:
-    Camera camera() const;
-    Camera retrovisore() const;
+    Sguardo sguardo() const;
+    Sguardo retrovisore() const;
     void rifletti();
+    // Incolla un'auto dove la vede `g`: sceglie la vista più vicina per angolo e distanza, poi muove la cassa sulle sospensioni di pixel interi
+    void incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fondo) const;
+    Costa::Comparsa comparsa(const Mezzo& m, const Sguardo& g, bool alta) const;
 
     Percorso percorso_;
     Costa costa_;
     Mezzo io_;
     std::unique_ptr<Mezzo> rivale_;
     ContattoAuto contatto_;                                    // fra io_ e rivale_
-    Carattere piccolo_, medio_;
+    Carattere piccolo_, medio_, doppio_, grande_;
     Abitacolo abitacolo_;
     Palette palette_;
-    Foschia foschia_;
-    Luce luce_;
-    Quadro quadro_, quadro_specchio_;
+    Tinte ombra_{};
     Tela specchio_;
 
     double resto_ = 0, tempo_ = 0;
-    float dir_camera_ = 0;                                     // le viste esterne seguono la direzione con un poco di ritardo
+    float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
+    Immagine cofano_;                                          // quello che si vede oltre il parabrezza, dal posto di guida
     float dado_ = 0, vdado_ = 0;                               // i dadi appesi: un pendolo mosso dall'accelerazione
     int livello_aiuti_ = 0, rientri_ = 0;
-    Inquadratura vista_ = Inquadratura::abitacolo;
+    Inquadratura vista_ = Inquadratura::inseguimento;
 };
 
-// Quadranti in basso per le viste esterne: contamiglia, contagiri, marcia, pedali
-void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Carattere& piccolo, const Carattere& medio, const char* aiuti);
+// Le due fasce delle viste esterne, come in gioco/: sopra il percorso e il rivale, sotto velocità, giri, livelli e messaggi
+inline constexpr int FASCIA_ALTA = 36, FASCIA_BASSA = 436;
+struct Quadro_corsa { const char* luogo; float percorso; std::string rivale, messaggio, aiuti; float distacco; bool c_e_rivale; double tempo; };
+void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitacolo::Lettura& l, const Quadro_corsa& q, const Carattere& piccolo, const Carattere& doppio, const Carattere& grande);
 
 }  // namespace octane

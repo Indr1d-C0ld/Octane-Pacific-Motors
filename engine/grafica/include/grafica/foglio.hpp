@@ -1,0 +1,65 @@
+#pragma once
+// I fogli di sprite: PNG a 256 colori con accanto un elenco di testo (.fgl) che dice dove sta ogni disegno e dov'è la sua ancora, il punto che tocca terra.
+// Ogni oggetto è disegnato a molte misure, e le auto anche da molte angolazioni: in gioco si sceglie la più vicina e si incolla.
+
+#include <array>
+#include <cstdint>
+#include <map>
+#include <string>
+#include <vector>
+
+#include "grafica/immagine.hpp"
+#include "grafica/palette.hpp"
+#include "grafica/scala_sprite.hpp"
+#include "grafica/tela.hpp"
+
+namespace octane {
+
+Tinte tinte_uguali();
+
+struct Vignetta { int x = 0, y = 0, w = 0, h = 0, ax = 0, ay = 0; };
+
+struct Posa_sprite {
+    float x = 0, y = 0;            // dove cade l'ancora, pixel dello schermo
+    float scala = 1;
+    float pende = 0;               // px in giù per ogni px verso destra: il rollio, a gradini
+    int fondo = 1 << 20;           // da questa riga in giù non si disegna: ci sta davanti un dosso
+    bool specchiata = false;
+};
+
+// Indice 0 = trasparente, indice 1 = ombra: scurisce quello che c'è sotto. Il resto passa da `tinte`
+void incolla(Tela& t, const Immagine& foglio, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra);
+
+class FoglioAuto {
+public:
+    static FoglioAuto carica(const std::string& cartella);   // alta_1 … bassa_10, ognuno .png e .fgl
+    struct Vista { Vignetta scocca, ruote, ruote_mosse; };
+    struct Scelta { const Immagine* foglio; const Vista* vista; float misura; };
+    // La vista disegnata più vicina a quella chiesta: gradi fra il muso e lo sguardo (+ a sinistra), pixel per metro
+    Scelta scegli(bool alta, float gradi, float misura) const;
+    std::size_t viste() const { return viste_; }
+
+private:
+    struct Pagina { Immagine foglio; std::vector<Vista> viste; };
+    std::array<std::array<Pagina, scala_sprite::GRADINI>, 2> pagine_;     // bassa, alta
+    std::size_t viste_ = 0;
+};
+
+// Alberi, pali, cartelli, rocce: ogni nome a più misure
+class FoglioCose {
+public:
+    static FoglioCose carica(const std::string& base);
+    struct Cosa { std::string nome; std::vector<std::pair<float, Vignetta>> misure; };   // pixel per metro, dalla più grande
+    int trova(const std::string& nome) const;            // lancia std::runtime_error se manca
+    const Cosa& cosa(int i) const { return cose_[static_cast<std::size_t>(i)]; }
+    int quante() const { return static_cast<int>(cose_.size()); }
+    const Immagine& foglio() const { return foglio_; }
+    // Incolla la cosa `i` alla misura voluta (px/m), scegliendo il disegno più vicino
+    void incolla(Tela& t, int i, float misura, Posa_sprite p, const Tinte& tinte, const Tinte& ombra) const;
+
+private:
+    Immagine foglio_;
+    std::vector<Cosa> cose_;
+};
+
+}  // namespace octane

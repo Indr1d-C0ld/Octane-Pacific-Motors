@@ -307,7 +307,7 @@ void ModelloAuto::maglia_ruota() {
 ModelloAuto::Ingombro ModelloAuto::ingombro() const {
     float x0 = 1e9f, x1 = -1e9f, y = 0.5f * std::max(carreggiata[0], carreggiata[1]) + 0.5f * ruota.larghezza;
     for (const Vertice& v : scocca_.vertici) x0 = std::min(x0, v.p.x), x1 = std::max(x1, v.p.x), y = std::max(y, -v.p.y);
-    return {x1 - x0, 2 * y};
+    return {x1 - x0, 2 * y, 0.5f * (x0 + x1)};
 }
 
 AspettoAuto ModelloAuto::fermo(const Posa& terra) const {
@@ -365,11 +365,14 @@ float ModelloAuto::ombra_al_suolo(const Vista& v, V3 p) {
     return gradino(0.35f, 0.65f, mescola(mescola(o(x, y), o(x + 1, y), tx), mescola(o(x, y + 1), o(x + 1, y + 1), tx), ty));
 }
 
-void ModelloAuto::disegna(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const {
+void ModelloAuto::disegna_scocca(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const {
     q.disegna(v.scocca, f, c.focale, oggetto, true, [&](const Frammento& fr) { return lamiera(fr, v, l); });
     if (!v.dall_interno) q.disegna(v.interni, f, c.focale, oggetto, false, [&](const Frammento& fr) {
         return materiale(static_cast<Materia>(fr.materiale - MATERIA), unita(fr.n), unita(v.occhio - fr.p), v, l, 0.25f);
     });
+}
+
+void ModelloAuto::disegna_ruote(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const {
     for (int i = 0; i < (v.dall_interno ? 2 : 4); ++i) {
         const Posa& p = v.aspetto.ruote[static_cast<std::size_t>(i)];
         const V3 occhio = p.r.inverso(c.pos - p.t), sole = p.r.inverso(l.sole), su = p.r.inverso({0, 0, 1});
@@ -389,9 +392,10 @@ Esito ModelloAuto::materiale(Materia m, V3 n, V3 vista, const Vista& v, const Lu
         case Materia::piega:
         case Materia::fuga: {
             const std::uint8_t tinta = m == Materia::vernice2 ? v.aspetto.vernice2 : v.aspetto.vernice;
-            if (lampo > 0.80f) return {CROMO, 15.0f};
-            if (su > 0.47f && su < 0.70f) return {CROMO, 9.0f + 2.6f * std::min(1.0f, std::min(su - 0.47f, 0.70f - su) / 0.08f)};   // la spalla
-            return {tinta, 3.9f + 5.0f * luce + (su > 0.74f ? 1.3f : 0.0f) + (su < -0.05f ? 7.0f * su : 0.0f)};
+            // la spalla prende la luce del tramonto, il fianco resta pieno, il tetto un tono sopra, il sottoscocca va in ombra
+            float t = su > 0.70f ? 8.6f : su > 0.34f ? 10.6f : su > -0.06f ? 6.0f : 6.0f + 7.0f * su;
+            t += 2.6f * nl * nl + (lampo > 0.55f ? 3.0f : 0.0f);
+            return {tinta, std::clamp(t, 1.0f, 14.0f)};
         }
         case Materia::cromo: {   // cielo, filo dell'orizzonte, terra: tre bande e niente in mezzo
             static constexpr float Q[] = {-1.0f, -0.62f, -0.40f, -0.16f, -0.05f, 0.03f, 0.10f, 0.42f, 0.62f, 1.0f}, T[] = {8.0f, 7.0f, 4.0f, 2.6f, 0.0f, 0.0f, 13.0f, 15.0f, 10.5f, 9.0f};
@@ -399,7 +403,7 @@ Esito ModelloAuto::materiale(Materia m, V3 n, V3 vista, const Vista& v, const Lu
             while (i < 8 && rz > Q[i + 1]) ++i;
             return {CROMO, mescola(T[i], T[i + 1], std::clamp((rz - Q[i]) / (Q[i + 1] - Q[i]), 0.0f, 1.0f)) * (0.72f + 0.28f * diretta)};
         }
-        case Materia::vetro: return {VETRO, rz > 0.80f ? 3.0f : 0.6f};   // nero, come sempre: la luce la fanno i graffi bianchi
+        case Materia::vetro: return {VETRO, rz > 0.62f ? 2.0f : rz > 0.30f ? 3.6f : rz > 0.02f ? 5.4f : 1.4f};   // il cielo riflesso a bande, più chiaro verso l'orizzonte
         case Materia::nero: return {VETRO, 0.4f + 2.2f * luce};
         case Materia::griglia: return {CROMO, 0.4f};
         case Materia::faro: return {v.aspetto.luci ? LUCI : CROMO, v.aspetto.luci ? 15.0f : 8.0f + 7.0f * std::clamp(0.5f + rz, 0.0f, 1.0f)};
@@ -429,15 +433,15 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
         for (int i = 0; i < 2; ++i) {
             const float d = std::hypot(x - (i == 0 ? 0.0f : passo), z - ruota.raggio - arco[static_cast<std::size_t>(i)].y), r = arco[static_cast<std::size_t>(i)].x;
             if (d < r) return {0, 0, Esito::vuoto};
-            if (r > 0 && !f.retro && d < r + std::max(0.014f, f.px)) {   // labbro del parafango
+            if (r > 0 && !f.retro && d < r + std::max(0.014f, f.px * v.grana)) {   // labbro del parafango
                 Esito e = materiale(Materia::vernice, n, vista, v, l, v.aspetto.ombra_propria);
-                return z > ruota.raggio + 0.1f ? Esito{CROMO, 11.0f} : Esito{e.rampa, 2.0f};
+                return z > ruota.raggio + 0.1f ? Esito{e.rampa, 11.0f} : Esito{e.rampa, 2.0f};
             }
         }
     const Segno::Vista sv = f.materiale == FRONTE ? Segno::fronte : f.materiale == RETRO ? Segno::retro : f.materiale == DORSO ? Segno::sopra : Segno::lato;
     const Punto2 p = sv == Segno::lato ? Punto2{x, z} : sv == Segno::sopra ? Punto2{x, y} : Punto2{y, z};
     // di sbieco un pixel copre più lamiera: lo spessore minimo delle linee segue la vista
-    const float px = f.px * std::min(3.0f, 0.8f + 0.2f / std::max(0.08f, std::abs(punto(n, vista))));
+    const float px = f.px * v.grana * std::min(3.0f, 0.8f + 0.2f / std::max(0.08f, std::abs(punto(n, vista))));
     if (f.retro) n = -n;
     Materia mat = Materia::vernice;
     float aggiunta = 0.0f;
@@ -484,8 +488,9 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
         } else if (s.materia == Materia::targa) {
             // si legge da sinistra a destra di chi guarda: dietro l'auto la sinistra è +y, davanti è -y
             const float u = 0.5f - 0.5f * (sv == Segno::retro ? f.p.y : -f.p.y) / s.x1, w = (s.y1 - p.y) / (s.y1 - s.y0);
-            if (scritta_accesa(v.aspetto.targa, u, w)) return {SISTEMA, 9.0f};
-            return {VETRO, 1.2f};
+            // nei fogli la targa resta liscia: le lettere le mette fogli.py, pixel per pixel
+            if (v.grana <= 1.0f && scritta_accesa(v.aspetto.targa, u, w)) return {SISTEMA, 6.0f};
+            return {SISTEMA, 3.0f};
         }
     }
     if (f.retro) {   // dentro l'abitacolo si vede il rivestimento; sotto la cintura, il buio
@@ -496,7 +501,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
     Esito e = materiale(mat, n, vista, v, l, v.aspetto.ombra_propria);
     if (e.rampa == v.aspetto.vernice || e.rampa == v.aspetto.vernice2) {   // verso terra la tinta scende nel nero
         e.tono += aggiunta;
-        if (largo > 0.4f) e.tono -= 5.5f * (1.0f - gradino(0.18f, 0.46f, z));
+        if (largo > 0.4f) e.tono += 1.9f * gradino(0.60f, 0.70f, z) - 4.6f * (1.0f - gradino(0.18f, 0.48f, z));   // tre fasce: cielo, tinta piena, terra
         e.tono = std::max(e.tono, 1.0f);
     }
     return e;

@@ -72,17 +72,101 @@ TEST_CASE("percorso: pendenze da strada vera") {
     }
 }
 
-TEST_CASE("colori: 256 voci, foschia che parte da niente") {
-    Palette p = Palette::carica(DATI + "/palette/giorno.pal");
+TEST_CASE("colori: rampe dal buio alla luce, ombra che scurisce") {
+    Palette p = Palette::carica(DATI + "/palette/tramonto.pal");
     p.vernicia(VERNICE_A, {176, 24, 28});
     for (int r = SISTEMA + 1; r < LUCI; ++r)   // ogni rampa sale dal buio alla luce
         for (int i = 1; i < 16; ++i) {
             const auto a = p.rgb(r * 16 + i - 1), b = p.rgb(r * 16 + i);
             CHECK(3 * b[0] + 6 * b[1] + b[2] >= 3 * a[0] + 6 * a[1] + a[2]);
         }
-    Foschia f;
-    f.calcola(p, {238, 212, 180});
-    for (int i = 0; i < 256; ++i) CHECK(f(0, static_cast<std::uint8_t>(i)) == i);
+    const auto chiaro = [&](int i) { const auto c = p.rgb(i); return 3 * c[0] + 6 * c[1] + c[2]; };
+    const Tinte o = p.ombra(0.62);
+    for (int i = 16; i < LUCI * 16; ++i) {
+        CHECK(chiaro(o[static_cast<std::size_t>(i)]) <= chiaro(i));
+        CHECK(o[static_cast<std::size_t>(i)] / 16 == i / 16);   // una riga gialla in ombra resta gialla
+    }
+    Tinte t = tinte_uguali();
+    p.ritingi(t, VERNICE_C, {20, 20, 24});
+    for (int i = 0; i < 256; ++i) {
+        CAPTURE(i);
+        if (i / 16 != VERNICE_C) CHECK(t[static_cast<std::size_t>(i)] == i);
+        else CHECK(t[static_cast<std::size_t>(i)] / 16 < VERNICE_A);   // la seconda tinta non prende in prestito la vernice di un'altra auto
+    }
+}
+
+TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
+    for (const auto& id : modelli()) {
+        CAPTURE(id);
+        const FoglioAuto f = FoglioAuto::carica(DATI + "/sprite/auto/" + id);
+        CHECK(f.viste() == static_cast<std::size_t>(scala_sprite::ANGOLI * (scala_sprite::GRADINI + scala_sprite::GRADINI_ALTI - scala_sprite::PRIMO_ALTO)));
+        const float lungo = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").ingombro().lungo;
+        for (const bool alta : {false, true})
+            for (int g = alta ? scala_sprite::PRIMO_ALTO : 0; g < (alta ? scala_sprite::GRADINI_ALTI : scala_sprite::GRADINI); ++g)
+                for (const float a : scala_sprite::angoli()) {
+                    CAPTURE(alta);
+                    CAPTURE(g);
+                    CAPTURE(a);
+                    const auto s = f.scegli(alta, a, scala_sprite::misura(g));
+                    CHECK(s.misura == doctest::Approx(scala_sprite::misura(g)).epsilon(0.001));
+                    for (const Vignetta& v : {s.vista->scocca, s.vista->ruote, s.vista->ruote_mosse}) {
+                        CHECK((v.w > 0 && v.h > 0));
+                        CHECK((v.x + v.w <= s.foglio->w && v.y + v.h <= s.foglio->h));
+                    }
+                    CHECK(static_cast<float>(s.vista->scocca.w) > 1.3f * s.misura);              // mai più stretta dell'auto vista da dietro
+                    if (std::abs(a) == 90) CHECK(std::abs(static_cast<float>(s.vista->scocca.w) / s.misura / lungo - 1) < 0.16f);   // di fianco è lunga quanto dice la scheda, più la prospettiva
+                }
+    }
+}
+
+TEST_CASE("sprite: due vedute vicine non sono la stessa") {   // l'auto gira davvero: fra un angolo e il prossimo il disegno cambia
+    const FoglioAuto f = FoglioAuto::carica(DATI + "/sprite/auto/ford_mustang_fastback_1965");
+    auto angoli = scala_sprite::angoli();
+    std::sort(angoli.begin(), angoli.end());
+    for (std::size_t i = 1; i < angoli.size(); ++i) {
+        const auto a = f.scegli(true, angoli[i - 1], scala_sprite::misura(1)), b = f.scegli(true, angoli[i], scala_sprite::misura(1));
+        CHECK(a.vista != b.vista);
+        CHECK(f.scegli(true, angoli[i] + 0.4f, scala_sprite::misura(1)).vista == b.vista);
+    }
+    CHECK(f.scegli(true, 181, scala_sprite::misura(1)).vista == f.scegli(true, -179, scala_sprite::misura(1)).vista);
+}
+
+TEST_CASE("sprite: un PNG sbagliato si rifiuta") {
+    CHECK_THROWS_AS(Immagine::png(DATI + "/palette/tramonto.pal"), std::runtime_error);
+    CHECK_THROWS_AS(Immagine::png(DATI + "/sprite/che_non_esiste.png"), std::runtime_error);
+    CHECK_THROWS_AS(FoglioCose::carica(DATI + "/sprite/paesaggio").trova("astronave"), std::runtime_error);
+}
+
+TEST_CASE("disegno: l'auto sta sulla strada, intera, in tutte le viste") {
+    Guida g("dodge_charger_daytona_1969", "", "litoranea", 300, 20);
+    for (int i = 0; i < 90; ++i) g.avanza(1.0 / 60, g.pilota_automatico(20));
+    Tela t;
+    for (const Inquadratura v : {Inquadratura::inseguimento, Inquadratura::fianco}) {
+        g.inquadra(v), g.disegna(t);
+        int n = 0, x0 = LARGHEZZA_TELA, x1 = 0, y1 = 0;
+        for (int y = FASCIA_ALTA; y < FASCIA_BASSA; ++y)
+            for (int x = 0; x < LARGHEZZA_TELA; ++x)
+                if (t.at(x, y) / 16 == VERNICE_A) ++n, x0 = std::min(x0, x), x1 = std::max(x1, x), y1 = std::max(y1, y);
+        CHECK(n > 8000);
+        CHECK(x0 > 150);
+        CHECK(x1 < LARGHEZZA_TELA - 150);
+        CHECK(y1 < FASCIA_BASSA - 6);
+    }
+}
+
+TEST_CASE("disegno: il rivale si vede da ogni vista") {
+    for (const Inquadratura v : {Inquadratura::inseguimento, Inquadratura::abitacolo, Inquadratura::fianco}) {
+        const float davanti = v == Inquadratura::fianco ? 3.0f : 12.0f;
+        Guida g("ford_v8_tudor_1932", "", "litoranea", 300, 15, "dodge_charger_daytona_1969", davanti);
+        g.inquadra(v);
+        Tela t;
+        g.disegna(t);
+        int n = 0;
+        for (int y = 0; y < ALTEZZA_TELA; ++y)
+            for (int x = 0; x < LARGHEZZA_TELA; ++x) n += t.at(x, y) / 16 == VERNICE_B;
+        CAPTURE(davanti);
+        CHECK(n > 900);
+    }
 }
 
 TEST_CASE("disegno: non tocca la fisica e si ripete identico") {
@@ -95,8 +179,11 @@ TEST_CASE("disegno: non tocca la fisica e si ripete identico") {
     CHECK(a.veicolo().stato().x == b.veicolo().stato().x);
     CHECK(a.veicolo().stato().imbardata == b.veicolo().stato().imbardata);
     CHECK(a.veicolo().stato().omega_motore == b.veicolo().stato().omega_motore);
-    a.disegna(ta), b.disegna(tb);
-    CHECK(std::memcmp(ta.dati(), tb.dati(), static_cast<std::size_t>(LARGHEZZA_TELA) * ALTEZZA_TELA) == 0);
+    for (const Inquadratura v : {Inquadratura::inseguimento, Inquadratura::abitacolo, Inquadratura::fianco}) {
+        a.inquadra(v), b.inquadra(v);
+        a.disegna(ta), b.disegna(tb);
+        CHECK(std::memcmp(ta.dati(), tb.dati(), static_cast<std::size_t>(LARGHEZZA_TELA) * ALTEZZA_TELA) == 0);
+    }
 }
 
 TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
@@ -138,14 +225,19 @@ TEST_CASE("abitacolo: nello specchietto si vede chi sta dietro") {
     Guida sola(id, "", "litoranea", 300, 25), due(id, "", "litoranea", 300, 25, altra, -14.0f);
     REQUIRE(due.distacco() < -10.0f);
     Tela a, b;
+    sola.inquadra(Inquadratura::abitacolo), due.inquadra(Inquadratura::abitacolo);
     sola.disegna(a), due.disegna(b);
     const Rettangolo s = Abitacolo::carica(DATI + "/abitacoli/" + id + ".toml", Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt"), Carattere::carica(DATI + "/caratteri/stampino16.fnt")).specchio;
     int vetro = 0, fuori = 0;
-    for (int y = 0; y < ALTEZZA_TELA - 15; ++y)   // la riga in fondo dice chi c'è e a che distanza
+    for (int y = 0; y < ALTEZZA_TELA - 16; ++y)   // la riga in fondo dice chi c'è e a che distanza
         for (int x = 0; x < LARGHEZZA_TELA; ++x)
             if (a.at(x, y) != b.at(x, y)) ++(x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h ? vetro : fuori);
     CHECK(vetro > 150);
     CHECK(fuori == 0);
+    int mare[2] = {0, 0};   // il mare sta alla destra dell'auto: si vede a destra anche nello specchietto
+    for (int y = s.y; y < s.y + s.h; ++y)
+        for (int x = s.x; x < s.x + s.w; ++x) mare[x >= s.x + s.w / 2] += a.at(x, y) / 16 == MARE;
+    CHECK(mare[1] > 4 * mare[0]);
 }
 
 TEST_CASE("bordi: guardrail e scarpata fermano l'auto") {

@@ -39,38 +39,61 @@ def rampa(*chiavi):
     return rgb(np.stack([np.interp(t, x, lab[:, i]) for i in range(3)], axis=1))
 
 
-SISTEMA = np.array([(0, 0, 0), (255, 255, 255), (232, 228, 214), (196, 184, 152), (170, 170, 170), (85, 85, 85), (18, 18, 26), (214, 16, 16),
-                    (255, 128, 32), (255, 255, 85), (85, 255, 85), (0, 120, 40), (85, 255, 255), (52, 64, 214), (0, 0, 104), (140, 0, 44)], np.uint8)
-# 0-5 rossi dei fanali, 6-9 ambra, 10-15 bianchi caldi dei fari
-LUCI = np.concatenate([
-    rgb(np.stack([np.interp(np.arange(6), [0, 3, 5], oklab([(64, 0, 0), (200, 0, 8), (255, 96, 72)])[:, i]) for i in range(3)], 1)),
-    rgb(np.stack([np.interp(np.arange(4), [0, 3], oklab([(170, 85, 0), (255, 214, 64)])[:, i]) for i in range(3)], 1)),
-    rgb(np.stack([np.interp(np.arange(6), [0, 5], oklab([(160, 152, 120), (255, 255, 236)])[:, i]) for i in range(3)], 1))])
+def tinte(esa, posizioni=None):
+    """Una rampa dai colori scritti in esadecimale, equidistanti o alle posizioni date."""
+    c = [tuple(int(x[i:i + 2], 16) for i in (0, 2, 4)) for x in esa.split()]
+    q = posizioni or np.linspace(0, 15, len(c))
+    return rampa(*[(k, *v) for k, v in zip(q, c)])
 
 
-def giorno():
-    """Il giorno di Street Rod: ogni rampa passa per i colori EGA degli originali (170,85,0 / 85,85,255 / 0,170,0 ...) e parte dal nero dell'inchiostro."""
+# Colori dell'interfaccia, gli stessi di gioco/ (grafica/palette.hpp, namespace tinta). L'indice 0 negli sprite è il trasparente
+SISTEMA = np.array([[int(x[i:i + 2], 16) for i in (0, 2, 4)] for x in
+                    "000000 fffaf0 fff4de ffc465 8998b4 56577a 090c19 f34435 ff8c69 ffde85 83f3db 0b364d 5eddd3 156a91 111329 471127".split()], np.uint8)
+
+
+def luci(rosso0, rosso1, rosso2):
+    """0-5 rossi dei fanali, 6-9 ambra, 10-15 bianchi caldi dei fari."""
+    def fra(a, b, n):
+        return rgb(np.stack([np.interp(np.arange(n), [0, n - 1], oklab([a, b])[:, i]) for i in range(3)], 1))
+    return np.concatenate([fra(rosso0, rosso1, 4), fra(rosso1, rosso2, 3)[1:], fra((176, 84, 48), (255, 200, 80), 4), fra((197, 140, 101), (255, 252, 226), 6)])
+
+
+def tramonto():
+    """Il tramonto di Pacific Motors: cielo viola e corallo, ombre blu notte, luci crema. Le tinte vengono da gioco/arte.py."""
     return [
         SISTEMA,
-        rampa((0, 8, 8, 12), (4, 52, 52, 58), (8, 88, 88, 92), (12, 142, 142, 144), (15, 206, 206, 200)),
-        rampa((0, 0, 0, 0), (5, 85, 85, 85), (10, 170, 170, 170), (15, 255, 255, 254)),
-        rampa((0, 22, 8, 2), (4, 98, 44, 2), (8, 170, 85, 6), (12, 222, 142, 60), (15, 255, 210, 140)),
-        rampa((0, 40, 26, 2), (4, 124, 84, 4), (8, 204, 152, 22), (12, 248, 214, 70), (15, 255, 252, 160)),
-        rampa((0, 0, 20, 6), (4, 0, 84, 12), (8, 0, 146, 14), (11, 46, 196, 44), (13, 88, 246, 84), (15, 196, 255, 150)),
-        rampa((0, 0, 12, 10), (5, 0, 54, 34), (10, 4, 104, 56), (13, 40, 150, 80), (15, 110, 196, 104)),
-        rampa((0, 0, 0, 40), (4, 0, 14, 112), (8, 0, 44, 172), (11, 22, 112, 214), (13, 85, 214, 248), (15, 252, 255, 255)),
-        rampa((0, 24, 40, 168), (4, 52, 72, 224), (8, 85, 118, 255), (12, 128, 196, 255), (15, 204, 242, 255)),
-        rampa((0, 58, 62, 134), (5, 112, 124, 188), (9, 168, 184, 226), (12, 222, 230, 246), (15, 255, 255, 253)),
-        rampa((0, 0, 0, 2), (4, 58, 60, 68), (7, 112, 114, 122), (10, 170, 172, 180), (13, 224, 228, 232), (15, 255, 255, 252)),
-        rampa((0, 2, 2, 6), (5, 26, 28, 44), (10, 72, 82, 112), (13, 142, 160, 186), (15, 226, 240, 252)),
-        rampa((0, 20, 0, 4), (4, 100, 0, 10), (8, 184, 12, 22), (12, 246, 100, 84), (15, 255, 224, 210)),
-        rampa((0, 24, 8, 0), (4, 120, 44, 4), (8, 214, 92, 16), (12, 250, 158, 80), (15, 255, 232, 200)),
-        rampa((0, 4, 4, 8), (4, 28, 28, 34), (8, 52, 52, 62), (12, 122, 124, 136), (15, 236, 238, 244)),
-        LUCI,
+        tinte("090c19 111329 191c34 242544 303354 414368 56577a 707997 a9bbce"),                                  # asfalto
+        tinte("080816 201b32 35304a 56577a 8998b4 c5c8d8 fff4de ffffff"),                                         # neutro
+        tinte("1a0e20 35162a 602339 8e3639 b05430 d67229 ed9129 ffbd76 ffe0a8"),                                  # terra
+        tinte("35162a 602339 974231 c46a34 ed9129 ffc850 ffea92 fffad9"),                                         # paglia
+        tinte("070f1c 0a2430 10403f 1d6250 3f8a5e 86b066 d8cf78 fff1a8"),                                         # verde
+        tinte("060a16 091a2c 0c2f42 124a58 1f6a70 479490 8cc4a8 e0e8c0"),                                         # cipresso
+        tinte("101b2c 15273e 203654 2b4763 39607a 4f7890 6493a1 82b6bb a3ccd0 ddfbe5 fffad9"),                    # mare
+        tinte("2d2454 392c64 463371 674084 934c89 b45886 d96280 f47376 ff8c69 ffa761 ffc465 ffde85 fff1a8"),       # cielo
+        tinte("2d2454 463371 78467f 934c89 b45886 d96280 f47376 ff9a72 ffc78a ffe9b8"),                            # nuvole
+        tinte("090c19 191c34 303354 4b5072 707997 a9bbce d9ecf5 fff4de ffffff"),                                   # cromo
+        tinte("060814 0e1226 191f3a 28345a 355370 4f6885 7089a4 a4bccf e8f7ff"),                                   # vetro
+        tinte("1c0a20 471127 751731 9b1b32 dc3035 f34435 ff603d ff8751 ffb374 ffe2a8 fff8e4"),                     # vernice A (il gioco le riscrive)
+        tinte("0a1024 092339 105172 1185a5 2fbfc7 5eddd3 acffdd f4fff0"),                                          # vernice B
+        tinte("080816 151520 201b32 303354 56577a 8998b4 d9ecf5 ffffff"),                                          # vernice C
+        luci((58, 6, 22), (206, 24, 34), (255, 128, 92)),
     ]
 
 
-SCENE = {"giorno": giorno}
+def vernice(colore):
+    """La rampa di una vernice lucida: la stessa di Palette::vernicia (grafica/src/palette.cpp)."""
+    base, prugna, crema, brace, buio, grigio = oklab([colore, (30, 12, 36), (255, 246, 226), (255, 160, 90), (12, 12, 24), (168, 178, 204)])
+    viva = min(1.0, float(np.hypot(base[1], base[2])) / 0.07)
+    prugna, brace = buio + (prugna - buio) * viva, grigio + (brace - grigio) * viva
+    l = min(max(base[0] * 1.10, 0.27), 0.90)
+    pieno = np.array([l, base[1] * 1.16, base[2] * 1.16])
+    ombra = np.array([l * 0.60, pieno[1] * 0.80, pieno[2] * 0.80]) * 0.72 + prugna * 0.28
+    chiaro = np.array([l + 0.36 * (0.97 - l), pieno[1] * 0.90, pieno[2] * 0.90]) * 0.76 + brace * 0.24
+    lab = np.stack([prugna, ombra, pieno, chiaro, chiaro * 0.38 + crema * 0.62, crema])
+    return rgb(np.stack([np.interp(np.arange(16), [0, 2, 6, 11, 13, 15], lab[:, i]) for i in range(3)], 1))
+
+
+SCENE = {"tramonto": tramonto}
 
 
 def main():

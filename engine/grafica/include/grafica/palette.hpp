@@ -8,6 +8,8 @@
 
 namespace octane {
 
+using Tinte = std::array<std::uint8_t, 256>;   // da un indice all'altro: vernici diverse, fanali accesi, ombra
+
 enum Rampa : std::uint8_t {
     SISTEMA, ASFALTO, NEUTRO, TERRA, PAGLIA, VERDE, CIPRESSO, MARE, CIELO, NUVOLE, CROMO, VETRO, VERNICE_A, VERNICE_B, VERNICE_C, LUCI
 };
@@ -25,6 +27,9 @@ public:
     static Palette carica(const std::string& percorso);   // lancia std::runtime_error se il file non va bene
     void imposta(int i, Rgb c) { dati_[3 * i] = c[0], dati_[3 * i + 1] = c[1], dati_[3 * i + 2] = c[2]; }
     void vernicia(Rampa banco, Rgb colore);               // riempie una rampa con i toni di una vernice lucida
+    // Dagli indici della rampa `da` ai colori fissi più vicini a quelli della vernice data: le seconde tinte non hanno un banco loro
+    void ritingi(Tinte& t, Rampa da, Rgb colore) const;
+    Tinte ombra(double quanto) const;                     // ogni colore visto all'ombra: `quanto` 0 lo lascia com'è, 1 lo porta al buio
     Rgb rgb(int i) const { return {dati_[3 * i], dati_[3 * i + 1], dati_[3 * i + 2]}; }
     std::uint32_t argb(int i) const {
         return 0xff000000u | (std::uint32_t{dati_[3 * i]} << 16) | (std::uint32_t{dati_[3 * i + 1]} << 8) | dati_[3 * i + 2];
@@ -32,17 +37,6 @@ public:
 
 private:
     std::array<std::uint8_t, 768> dati_{};
-};
-
-// La foschia: per ogni livello, il colore della tavolozza più vicino a quello velato. Si ricalcola quando cambiano i colori.
-class Foschia {
-public:
-    static constexpr int LIVELLI = 24;
-    void calcola(const Palette& p, Rgb orizzonte);
-    std::uint8_t operator()(int livello, std::uint8_t indice) const { return dati_[static_cast<std::size_t>(livello) * 256 + indice]; }
-
-private:
-    std::vector<std::uint8_t> dati_ = std::vector<std::uint8_t>(LIVELLI * 256);
 };
 
 }  // namespace octane

@@ -76,14 +76,16 @@ public:
         iz_[k] = iz, rampa_[k] = rampa, tono_[k] = tono, oggetto_[k] = oggetto;
     }
     float iz(int x, int y) const { return iz_[static_cast<std::size_t>(y) * w_ + x]; }
+    // Quello che c'è in un pixel, prima che diventi un colore: serve all'officina degli sprite
+    struct Campione { std::uint8_t rampa, oggetto; float tono; };
+    Campione campione(int x, int y) const {
+        const auto k = static_cast<std::size_t>(y) * w_ + x;
+        return {rampa_[k], iz_[k] > 0 ? oggetto_[k] : std::uint8_t{0}, tono_[k]};
+    }
 
     // S: Esito(const Frammento&). `doppia`: disegna anche le facce viste da dietro.
     template <class S>
     void disegna(const MagliaVista& mv, Fascia f, float focale, std::uint8_t oggetto, bool doppia, S&& ombra);
-
-    // Dai toni alla tela. `velo` dice quanta foschia c'è a una certa distanza, 0..1.
-    template <class Velo>
-    void risolvi(Tela& t, Fascia f, const Foschia& foschia, Velo&& velo) const;
 
 private:
     template <class S>
@@ -192,32 +194,6 @@ void Quadro::triangolo(const Vertice* const v[3], const MagliaVista::Punto p[3],
             } else if (e.tipo == Esito::vetro && iz > iz_vetro_[k]) {
                 iz_vetro_[k] = iz, tono_vetro_[k] = e.tono;
             }
-        }
-    }
-}
-
-template <class Velo>
-void Quadro::risolvi(Tela& t, Fascia f, const Foschia& foschia, Velo&& velo) const {
-    for (int y = f.y0; y < f.y1; ++y) {
-        std::uint8_t* riga = t.riga(y);
-        for (int x = 0; x < w_; ++x) {
-            const auto k = static_cast<std::size_t>(y) * w_ + x;
-            const float iz = iz_[k];
-            if (iz >= COPERTO) continue;
-            std::uint8_t ra = rampa_[k];
-            float to = tono_[k];
-            if (oggetto_[k] != 0 && iz > 0.006f) {   // l'inchiostro attorno a ogni oggetto, finché è abbastanza vicino da reggerlo
-                const auto dietro = [&](int xx, int yy) {
-                    if (xx < 0 || yy < 0 || xx >= w_ || yy >= h_) return false;
-                    const auto j = static_cast<std::size_t>(yy) * w_ + xx;
-                    return oggetto_[j] != oggetto_[k] && iz_[j] < iz;
-                };
-                if (dietro(x - 1, y) || dietro(x + 1, y) || dietro(x, y - 1) || dietro(x, y + 1)) to = 0.0f;
-            }
-            if (iz_vetro_[k] > iz) ra = VETRO, to = tono_vetro_[k];
-            const auto indice = static_cast<std::uint8_t>(ra * 16 + (ra == LUCI || ra == SISTEMA ? std::clamp(basso(to + 0.5f), 0, 15) : tratto(to, x, y)));
-            const int lv = iz <= 0.0f ? 0 : std::clamp(basso(velo(1.0f / iz) * (Foschia::LIVELLI - 1) + 0.5f), 0, Foschia::LIVELLI - 1);
-            riga[x] = lv == 0 ? indice : foschia(lv, indice);
         }
     }
 }

@@ -80,6 +80,24 @@ const Carattere::Glifo* Carattere::glifo(char32_t c) const {
     return nullptr;
 }
 
+Carattere Carattere::doppio() const {
+    Carattere d = *this;
+    d.altezza_ *= 2, d.interlinea_ *= 2, d.spazio_ *= 2, d.spaziatura_ *= 2, d.monospazio_ *= 2;
+    for (auto& [codice, g] : d.glifi_) {
+        const Glifo& o = glifi_.at(codice);
+        g.w = o.w * 2, g.h = o.h * 2, g.riga = o.riga * 2;
+        g.bit.assign(static_cast<std::size_t>((g.w + 7) / 8) * static_cast<std::size_t>(g.h), 0);
+        const auto a = [&](int x, int y) { return x >= 0 && y >= 0 && x < o.w && y < o.h && o.acceso(x, y); };
+        for (int y = 0; y < g.h; ++y)
+            for (int x = 0; x < g.w; ++x) {
+                const int ox = x / 2, oy = y / 2;
+                const bool su = a(ox, oy - 1), giu = a(ox, oy + 1), sx = a(ox - 1, oy), dx = a(ox + 1, oy), qui = a(ox, oy), v = y % 2 ? giu : su, l = x % 2 ? dx : sx;
+                if (su != giu && sx != dx && v == l ? v : qui) g.bit[static_cast<std::size_t>(y) * static_cast<std::size_t>((g.w + 7) / 8) + static_cast<std::size_t>(x / 8)] |= static_cast<std::uint8_t>(0x80 >> (x % 8));
+            }
+    }
+    return d;
+}
+
 int Carattere::avanzamento(char32_t c) const {
     if (c == U' ') return monospazio_ ? monospazio_ : spazio_;
     if (monospazio_) return monospazio_;

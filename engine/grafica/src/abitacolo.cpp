@@ -158,10 +158,11 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     maschera_.assign(static_cast<std::size_t>(LARGHEZZA_TELA) * ALTEZZA_TELA, 1);
     const Mano mano{strato_, &maschera_};
     const auto W = static_cast<float>(LARGHEZZA_TELA), H = static_cast<float>(ALTEZZA_TELA), sopra = static_cast<float>(sopra_), sotto = static_cast<float>(sotto_);
-    // il cielo dell'abitacolo: panno grigio punteggiato di nero, più buio negli angoli
+    // il cielo dell'abitacolo: finta pelle a forellini, cucita a teli, più buia negli angoli
     mano.area(0, 0, W, H, [&](int x, int y, Punto2 p) {
-        const float buio = std::max(0.0f, 1.0f - std::hypot((p.x - 520) / 560, p.y / 420)), s = sorte(static_cast<std::uint32_t>(x) + static_cast<std::uint32_t>(y) * 4099u, 3);
-        mano.punto(x, y, {CROMO, s < 0.42f - 0.36f * buio ? 0.0f : 3.2f + 2.6f * buio});
+        const float luce = std::max(0.0f, 1.0f - std::hypot((p.x - 520) / 560, p.y / 420)), telo = std::fmod(p.x + 60 + (p.x - 480) * p.y * 0.0006f, 120.0f);
+        const bool foro = y % 6 == 2 && (x + (y / 6 % 2) * 3) % 6 == 1;
+        mano.punto(x, y, {CROMO, std::clamp((telo < 1.2f ? 0.0f : telo < 2.6f ? 4.6f : foro ? 0.6f : 2.0f) + 2.4f * luce, 0.0f, 15.0f)});
     });
     // aletta parasole, con le cuciture
     mano.campitura({{212, -6}, {664, -6}, {650, 27}, {640, 32}, {238, 32}, {226, 27}}, [&](Punto2 p) { return Tinta{CROMO, p.y > 27 ? 4.0f : std::fmod(p.y, 7.0f) < 1.0f ? 6.0f : 9.0f + 2.0f * (p.y < 6)}; });
@@ -241,8 +242,8 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     mano.tondino({{sx, -8}, {sx, static_cast<float>(s.y) - 4}}, 5, false, "cromo"), mano.sfera(sx, static_cast<float>(s.y) - 9, 8, "cromo");
     mano.campitura(tondo({s.x - 5, s.y - 5, s.w + 10, s.h + 10}, 8), [](Punto2) { return Tinta{VETRO, 0.0f}; });
     mano.tondino(tondo({s.x - 3, s.y - 3, s.w + 6, s.h + 6}, 7), 3.2f, true, "cromo");
-    // la riga di stato in fondo, grigia come quella del 1989
-    mano.area(0, H - 15, W, H, [&](int x, int y, Punto2) { mano.punto(x, y, {SISTEMA, y == ALTEZZA_TELA - 15 ? 0.0f : 5.0f}); });
+    // la riga di stato in fondo, della stessa mano delle fasce delle viste esterne
+    mano.area(0, H - 16, W, H, [&](int x, int y, Punto2) { mano.punto(x, y, {SISTEMA, y < ALTEZZA_TELA - 14 ? 12.0f : 6.0f}); });
 }
 
 void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
@@ -283,23 +284,29 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
     // volante: corona con le impugnature, razze, anello del clacson, mozzo. Gira con le ruote, moltiplicato per il rapporto dello sterzo
     const auto vx = static_cast<float>(volante_x_), vy = static_cast<float>(volante_y_), R = static_cast<float>(volante_r_), r = static_cast<float>(volante_s_), giro = static_cast<float>(l.volante);
     const float mozzo = R * 0.17f;
+    std::array<Punto2, 8> assi{};   // la direzione di ogni razza: coseno e seno, y verso l'alto
+    const int razze = std::min(razze_, 8);
+    for (int i = 0; i < razze; ++i) {
+        const float a = giro + razze_giro_ + 2 * PIG * static_cast<float>(i) / static_cast<float>(razze_);
+        assi[static_cast<std::size_t>(i)] = {std::cos(a), std::sin(a)};
+    }
     a_fasce(t.altezza(), [&](Fascia fa) {
-        for (int y = std::max(fa.y0, static_cast<int>(vy - R - r - 2)); y < std::min(fa.y1, ALTEZZA_TELA - 15); ++y)
+        for (int y = std::max(fa.y0, static_cast<int>(vy - R - r - 2)); y < std::min(fa.y1, ALTEZZA_TELA - 16); ++y)
             for (int x = static_cast<int>(vx - R - r - 2); x <= static_cast<int>(vx + R + r + 2); ++x) {
-                const float dx = static_cast<float>(x) + 0.5f - vx, dy = static_cast<float>(y) + 0.5f - vy, h = std::hypot(dx, dy), d = h - R;
+                const float dx = static_cast<float>(x) + 0.5f - vx, dy = static_cast<float>(y) + 0.5f - vy, h = std::sqrt(dx * dx + dy * dy), d = h - R;
                 if (d > r + 1.3f) continue;
-                const float ang = std::atan2(-dy, dx) - giro, verso = (dx * LUCE.x + dy * LUCE.y) / std::max(h, 1.0f);
+                const float verso = (dx * LUCE.x + dy * LUCE.y) / std::max(h, 1.0f);
                 if (d > -r - 1.3f) {
                     Tinta c = profilo(corona_, d * verso / r);
-                    const float dita = ang * R / 9.0f, fr = dita - static_cast<float>(basso(dita));
+                    const float dita = (std::atan2(-dy, dx) - giro) * R / 9.0f, fr = dita - static_cast<float>(basso(dita));
                     if (d < -0.15f * r && fr < 0.34f) c.tono = std::max(0.0f, c.tono - 4.0f);   // le impugnature, dalla parte interna
                     mano.punto(x, y, std::abs(d) > r ? Tinta{SISTEMA, 0} : c);
                     continue;
                 }
                 if (h > mozzo) {
-                    for (int i = 0; i < razze_; ++i) {
-                        const float a = std::remainder(ang - razze_giro_ - 2 * PIG * static_cast<float>(i) / static_cast<float>(razze_), 2 * PIG);
-                        const float lungo = h * std::cos(a), lato = h * std::sin(a), q = (h - mozzo) / (R - mozzo), mezza = razze_ > 3 ? 5.5f : mescola(17.0f, 10.0f, q);
+                    for (int i = 0; i < razze; ++i) {
+                        const auto [ca, sa] = assi[static_cast<std::size_t>(i)];
+                        const float lungo = dx * ca - dy * sa, lato = -dy * ca - dx * sa, q = (h - mozzo) / (R - mozzo), mezza = razze_ > 3 ? 5.5f : mescola(17.0f, 10.0f, q);
                         if (lungo < 0 || std::abs(lato) > mezza + 1.3f) continue;
                         if (std::abs(lato) > mezza) { mano.punto(x, y, {SISTEMA, 0}); break; }
                         bool foro = false;
@@ -308,10 +315,7 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                             if (e < mezza * 0.52f) foro = true;
                             else if (e < mezza * 0.52f + 1.4f) { mano.punto(x, y, {SISTEMA, 0}); foro = true; }
                         }
-                        if (!foro) {
-                            const float s = std::sin(ang + giro - a), k = std::cos(ang + giro - a);   // asse della razza sullo schermo
-                            mano.punto(x, y, profilo(razze_materia_, std::clamp(lato / mezza * (-s * LUCE.x - k * LUCE.y), -1.0f, 1.0f)));
-                        }
+                        if (!foro) mano.punto(x, y, profilo(razze_materia_, std::clamp(lato / mezza * (-sa * LUCE.x - ca * LUCE.y), -1.0f, 1.0f)));
                         break;
                     }
                     if (clacson_) {
@@ -352,8 +356,8 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                 mano.punto(x, y, punto ? Tinta{SISTEMA, 0} : Tinta{LUCI, u + v > 11 ? 2.0f : u + v < -13 ? 5.0f : 3.0f});
             });
         }
-    const int y = ALTEZZA_TELA - 11;
-    piccolo_->disegna(t, 8, y, l.sinistra, tinta::ARANCIO), piccolo_->disegna(t, LARGHEZZA_TELA / 2, y, l.centro, tinta::ARANCIO, Allinea::centro), piccolo_->disegna(t, LARGHEZZA_TELA - 8, y, l.destra, tinta::ARANCIO, Allinea::destra);
+    const int y = ALTEZZA_TELA - 10;
+    piccolo_->disegna(t, 8, y, l.sinistra, tinta::TURCHESE), piccolo_->disegna(t, LARGHEZZA_TELA / 2, y, l.centro, tinta::ARANCIO, Allinea::centro), piccolo_->disegna(t, LARGHEZZA_TELA - 8, y, l.destra, tinta::AVORIO, Allinea::destra);
 }
 
 }  // namespace octane

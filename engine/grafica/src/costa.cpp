@@ -1,569 +1,454 @@
 #include "grafica/costa.hpp"
 
+#include <algorithm>
+#include <cmath>
 #include <numbers>
 
-#include "grafica/scritte.hpp"
+#include "grafica/palette.hpp"
+#include "grafica/rumore.hpp"
 
 namespace octane {
 
 namespace {
-constexpr float LUNGO_TRATTO = 64.0f, VISIBILE = 2400.0f;
-// Scarti laterali delle file di vertici: a destra il mare, a sinistra la collina
-constexpr float COLONNE[] = {-125, -96, -78, -64, -53, -44, -36, -29, -23, -18, -14, -11, -9, -7.6f, -6.4f, -4.95f, -3.45f, 0, 3.45f, 4.95f, 6.0f, 6.9f, 8.0f, 9.6f, 12, 16, 22, 30, 40, 53, 70, 92, 120, 155, 200, 260, 340};
-constexpr int NC = sizeof COLONNE / sizeof *COLONNE;
+
 constexpr float PIG = std::numbers::pi_v<float>;
-// Una gobba che somiglia a exp(-x²) e costa una divisione
-float campana(float x) { return 1.0f / quarta(1.0f + 0.27f * x * x); }
+constexpr float LINEA = 3.25f, GHIAIA = 4.95f, CIGLIO = -7.3f;
+constexpr float DISTRIBUTORE = 1445.0f, MOTEL = 3520.0f;
+
+std::uint8_t I(int rampa, int tono) { return static_cast<std::uint8_t>(rampa * 16 + std::clamp(tono, 0, 15)); }
+std::uint32_t U(int v) { return static_cast<std::uint32_t>(v); }
+
+// Un tratto orizzontale fra due x qualunque, tagliato sul campo
+void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8_t col) {
+    if (a > b) std::swap(a, b);
+    const int x0 = std::max(c.x, static_cast<int>(std::lround(std::max(a, -1e6f)))), x1 = std::min(c.x + c.w, static_cast<int>(std::lround(std::min(b, 1e6f))));
+    if (x1 > x0) std::fill(r + x0, r + x1, col);
+}
+
+constexpr float CARTELLONI[] = {300, 690, 1180, 1700, 2080, 2560, 2990, 3300, 3900, 4380};
+// Chi arriva deve poterlo leggere: niente alberi per una trentina di metri prima
+bool copre_cartellone(float s) {
+    for (const float c : CARTELLONI) if (s > c - 34 && s < c + 5) return true;
+    return false;
+}
+
+bool in_piazzola(float s) { return (s > DISTRIBUTORE - 34 && s < DISTRIBUTORE + 14) || (s > MOTEL - 36 && s < MOTEL + 16); }
+
 }  // namespace
 
-Costa::Costa(const Percorso& p, std::uint32_t seme) : p_(p), seme_(seme), fine_(seme + 1, 0.72f, 8), largo_(seme + 2, 0.5f, 4), nuvole_(seme + 3, 0.56f, 3) {
-    terreno();
-    arredo();
-}
-
-float Costa::quota(float s, float d) const {
-    const V3 q = p_.punto_a(s, std::clamp(d, -4.95f, 4.95f));
-    const float a = std::abs(d);
-    if (a <= 4.95f) return q.z;
-    const float n1 = largo_.morbido(s * 0.045f, d * 0.045f + 40.0f), n2 = largo_.morbido(s * 0.17f + 90.0f, d * 0.17f), n3 = largo_.morbido(s * 0.012f, 7.0f);
-    if (d < 0) {   // la scogliera: un ciglio, poi giù fino alla risacca
-        const float ciglio = 7.0f + 5.0f * std::max(0.0f, n3), base = 40.0f + 16.0f * n1 + 14.0f * n3;
-        const float t = std::clamp((a - ciglio) / (base - ciglio), 0.0f, 1.2f);
-        const float giu = t < 0.12f ? t * 1.2f : 0.144f + (t - 0.12f) * 0.98f;   // il ciglio si arrotonda
-        return q.z - (a - 4.95f) * 0.03f - (q.z + 2.6f) * std::min(1.0f, giu) + (t > 0.02f ? 2.4f * n2 * std::min(1.0f, t * 4.0f) * (t < 1.0f ? 1.0f : 0.25f) : 0.0f);
-    }
-    const float taglio = 1.4f + 3.6f * std::max(0.0f, n3 + 0.55f);                 // altezza dello scavo nella collina
-    const float fosso = a < 6.9f ? -0.22f * gradino(4.95f, 6.0f, a) : -0.22f;
-    const float parete = taglio * gradino(6.6f, 9.8f, a);
-    const float dolce = std::max(0.0f, a - 9.0f), monte = 95.0f * (1.0f - std::exp(-dolce / 190.0f)) * (0.85f + 0.4f * n3);
-    return q.z + fosso + parete + monte + (3.8f * n1 + 1.0f * n2) * gradino(9.0f, 30.0f, a) * std::min(2.6f, 0.6f + dolce / 70.0f);
-}
-
-void Costa::terreno() {
-    const int n = static_cast<int>(p_.lunghezza() / LUNGO_TRATTO);
-    tratti_.resize(static_cast<std::size_t>(n)), fiocchi_.resize(static_cast<std::size_t>(n)), aste_.resize(static_cast<std::size_t>(n));
-    const auto posto = [&](float s, float d) {   // dentro le curve le file lontane si avvicinano, così il terreno non si ripiega
-        const float k = p_.raccolta(s) * d;
-        const float dd = std::abs(d) > 9 && k > 0 ? d / (1.0f + 1.25f * k) : d;
-        V3 v = p_.punto_a(s, dd);
-        v.z = quota(s, dd);
-        return v;
-    };
-    a_fasce(n * 20, [&](Fascia f) {   // una fascia, un tratto
-        const int i = f.y0 / 20;
-        auto& t = tratti_[static_cast<std::size_t>(i)];
-        t.s0 = static_cast<float>(i) * LUNGO_TRATTO;
-        t.centro = p_.punto_a(t.s0 + LUNGO_TRATTO * 0.5f, 0);
-        for (const bool fitto : {true, false}) {
-            Maglia& m = fitto ? t.vicino : t.lontano;
-            const int ns = fitto ? 16 : 4;
-            for (int j = 0; j <= ns; ++j) {
-                const float s = t.s0 + LUNGO_TRATTO * static_cast<float>(j) / static_cast<float>(ns);
-                for (const float d : COLONNE) {
-                    const V3 v = posto(s, d);
-                    const V3 ds = posto(s + 1.5f, d) - posto(s - 1.5f, d), dd = posto(s, d + 0.02f * std::abs(d) + 0.3f) - posto(s, d - 0.02f * std::abs(d) - 0.3f);
-                    m.vertici.push_back({v, unita(vettore(ds, dd)), s, d});
-                }
-            }
-            for (int j = 0; j < ns; ++j)
-                for (int c = 0; c + 1 < NC; ++c) {
-                    const float mezzo = 0.5f * (COLONNE[c] + COLONNE[c + 1]), am = std::abs(mezzo);
-                    const Materiale mat = am < 3.45f ? STRADA : mezzo < 0 ? (am < 7.6f ? GHIAIA : SCOGLIERA) : am < 6.9f ? GHIAIA : am < 9.6f ? SCARPATA : COLLINA;
-                    const auto a = static_cast<std::uint32_t>(j * NC + c), b = a + NC;
-                    m.facce.push_back({a, b, b + 1, mat}), m.facce.push_back({a, b + 1, a + 1, mat});
-                }
-        }
-    });
-}
-
-void Costa::arredo() {
-    const auto tratto = [&](float s) { return static_cast<std::size_t>(std::clamp(s / LUNGO_TRATTO, 0.0f, static_cast<float>(tratti_.size()) - 1.0f)); };
-    const auto a_terra = [&](float s, float d) { V3 v = p_.punto_a(s, d); v.z = quota(s, d); return v; };
-    const auto albero = [&](float s, float d, float alto, std::uint32_t k) {
-        auto &fi = fiocchi_[tratto(s)];
-        auto &as = aste_[tratto(s)];
-        const V3 piede = a_terra(s, d) - V3{0, 0, 0.3f};
-        const float dir = p_.in(s).dir + PIG * 0.5f;   // il vento viene dal mare e piega verso terra
-        const V3 vento{std::cos(dir), std::sin(dir), 0};
-        const float piega = 0.10f + 0.22f * sorte(k, 1);
-        const V3 cima = piede + vento * (alto * piega) + V3{0, 0, alto * 0.78f}, gomito = piede + vento * (alto * piega * 0.25f) + V3{0, 0, alto * 0.42f};
-        as.push_back({piede, gomito, 0.045f * alto, 0.034f * alto, TERRA, 1.5f}), as.push_back({gomito, cima, 0.034f * alto, 0.015f * alto, TERRA, 1.5f});
-        const int rami = 5 + static_cast<int>(sorte(k, 2) * 4);
-        for (int r = 0; r < rami; ++r) {
-            const float h = 0.46f + 0.50f * static_cast<float>(r) / static_cast<float>(rami - 1), a = 2.4f * static_cast<float>(r) + 6.0f * sorte(k, 3);
-            const float lungo = alto * (0.42f - 0.24f * h) * (0.8f + 0.5f * sorte(k, 10u + static_cast<std::uint32_t>(r)));
-            const V3 nodo = mescola(gomito, cima, std::clamp((h - 0.42f) / 0.36f, 0.0f, 1.0f)), punta = nodo + V3{std::cos(a), std::sin(a), 0.16f} * lungo + vento * (lungo * 0.35f);
-            as.push_back({nodo, punta, 0.013f * alto, 0.006f * alto, TERRA, 1.0f});
-            for (int g = 0; g < 4; ++g) {   // ripiani larghi e bassi
-                const auto kk = static_cast<std::uint32_t>(r * 8 + g);
-                const float q = 0.45f + 0.2f * static_cast<float>(g);
-                const V3 c = mescola(nodo, punta, q) + V3{sorte(k, 100 + kk) - 0.5f, sorte(k, 200 + kk) - 0.5f, 0.35f * sorte(k, 300 + kk)} * (0.16f * alto);
-                fi.push_back({c, alto * (0.085f + 0.045f * sorte(k, 400 + kk)), CIPRESSO, 0.6f, k * 64 + kk});
-            }
-        }
-    };
-    const auto ciuffo = [&](float s, float d, float r, std::uint32_t k, std::uint8_t rampa) {
-        auto& fi = fiocchi_[tratto(s)];
-        const V3 b = a_terra(s, d);
-        const int n = 2 + static_cast<int>(3 * sorte(k, 5));
-        for (int i = 0; i < n; ++i) {
-            const auto ki = static_cast<std::uint32_t>(i);
-            fi.push_back({b + V3{(sorte(k, 20 + ki) - 0.5f) * r * 1.8f, (sorte(k, 30 + ki) - 0.5f) * r * 1.8f, r * (0.25f + 0.4f * sorte(k, 40 + ki))}, r * (0.55f + 0.4f * sorte(k, 50 + ki)), rampa, 1.2f, k * 16 + ki});
-        }
-    };
-    const float L = static_cast<float>(tratti_.size()) * LUNGO_TRATTO - 4.0f;
-    for (float s = 20; s < L; s += 2.6f) {   // cespugli lungo la scarpata e sul ciglio
-        const auto k = seme_ * 31u + static_cast<std::uint32_t>(s * 10);
-        const float densita = 0.5f + 0.5f * largo_.morbido(s * 0.05f, 100.0f);
-        if (sorte(k, 60) < 0.75f * densita) ciuffo(s, 9.5f + 7.0f * sorte(k, 61), 0.35f + 0.6f * sorte(k, 62), k, VERDE);
-        if (sorte(k, 63) < 0.55f * densita) ciuffo(s, -8.2f - 5.0f * sorte(k, 64), 0.25f + 0.45f * sorte(k, 65), k + 1, sorte(k, 66) < 0.4f ? std::uint8_t{PAGLIA} : std::uint8_t{VERDE});
-        if (sorte(k, 67) < 0.8f * densita) ciuffo(s, 18.0f + 75.0f * sorte(k, 68), 0.7f + 1.5f * sorte(k, 69), k + 2, sorte(k, 70) < 0.3f ? std::uint8_t{CIPRESSO} : std::uint8_t{VERDE});
-    }
-    for (float s = 60; s < L; s += 13.0f) {   // cipressi a gruppi
-        const auto k = seme_ * 77u + static_cast<std::uint32_t>(s);
-        const float gruppo = largo_.morbido(s * 0.022f, 180.0f);
-        if (gruppo > 0.15f && sorte(k, 1) < 0.75f) albero(s + 6 * sorte(k, 2), 13.0f + 30.0f * sorte(k, 3) * sorte(k, 4), 5.5f + 5.0f * sorte(k, 5), k);
-        if (gruppo < -0.42f && sorte(k, 6) < 0.6f) albero(s + 6 * sorte(k, 7), -8.6f - 2.5f * sorte(k, 8), 4.5f + 3.0f * sorte(k, 9), k + 7);
-    }
-    V3 prima[3];
-    bool c_e = false;
-    for (float s = 30; s < L; s += 42.0f) {   // linea telefonica a monte
-        auto& as = aste_[tratto(s)];
-        const V3 b = a_terra(s, 10.6f);
-        const float dir = p_.in(s).dir;
-        const V3 lato{-std::sin(dir), std::cos(dir), 0};
-        as.push_back({b - V3{0, 0, 0.4f}, b + V3{0, 0, 8.6f}, 0.15f, 0.10f, TERRA, 1.0f});
-        V3 ora[3];
-        for (int i = 0; i < 2; ++i) {
-            const V3 h = b + V3{0, 0, 8.1f - 0.75f * static_cast<float>(i)};
-            as.push_back({h - lato * 1.1f, h + lato * 1.1f, 0.06f, 0.06f, TERRA, 1.0f});
-        }
-        for (int i = 0; i < 3; ++i) ora[i] = b + V3{0, 0, i == 2 ? 7.5f : 8.25f} + lato * (i == 0 ? -1.0f : i == 1 ? 1.0f : -0.8f);
-        if (c_e)
-            for (int i = 0; i < 3; ++i) {   // i fili pendono fra un palo e l'altro
-                V3 q = prima[i];
-                for (int j = 1; j <= 8; ++j) {
-                    const float t = static_cast<float>(j) / 8;
-                    const V3 r = mescola(prima[i], ora[i], t) - V3{0, 0, 3.0f * t * (1 - t)};
-                    as.push_back({q, r, 0.012f, 0.012f, VETRO, 1.0f});
-                    q = r;
-                }
-            }
-        for (int i = 0; i < 3; ++i) prima[i] = ora[i];
-        c_e = true;
-    }
-    for (float s = 8; s < L; s += 3.81f) {   // guardrail: paletti di legno e fascia d'acciaio, 12 piedi e mezzo di passo
-        if (largo_.morbido(s * 0.02f, 30.0f) < -0.45f && std::abs(p_.in(s).curva) < 0.002f) continue;
-        const std::size_t t = tratto(s);
-        const V3 b = a_terra(s, -5.75f);
-        aste_[t].push_back({b - V3{0, 0, 0.2f}, b + V3{0, 0, 0.72f}, 0.085f, 0.085f, NEUTRO, 3.5f});
-        const float s1 = std::min(s + 3.81f, L);
+Costa::Costa(const Percorso& p, std::uint32_t seme) : p_(p), seme_(seme) {
+    const Rumore varchi(seme + 2);
+    for (float s = 8; s < p_.lunghezza(); s += 4.0f) {   // un varco qua e là, mai in curva
+        if (varchi.morbido(s * 0.02f, 30.0f) < -0.45f && std::abs(p_.in(s).curva) < 0.002f) continue;
+        const float s1 = std::min(s + 4.0f, p_.lunghezza());
         if (guardrail_.empty() || s - guardrail_.back().a > 0.1f) guardrail_.push_back({s, s1});
         else guardrail_.back().a = s1;
-        for (Maglia* m : {&tratti_[t].vicino, &tratti_[t].lontano}) {
-            const auto base = static_cast<std::uint32_t>(m->vertici.size());
-            for (int e = 0; e < 2; ++e) {
-                const float se = e ? s1 : s, dir = p_.in(se).dir;
-                const V3 q = a_terra(se, FILO_GUARDRAIL - 0.07f), n{-std::sin(dir), std::cos(dir), 0};
-                const float profilo[5][2] = {{0.42f, 0}, {0.50f, 0.07f}, {0.57f, 0.0f}, {0.64f, 0.07f}, {0.72f, 0}};
-                for (const auto& r : profilo) m->vertici.push_back({q + V3{0, 0, r[0]} + n * r[1], n, se, r[0]});
-            }
-            for (std::uint32_t i = 0; i < 4; ++i) m->facce.push_back({base + i, base + 6 + i, base + 5 + i, LAMIERA}), m->facce.push_back({base + i, base + 1 + i, base + 6 + i, LAMIERA});
+    }
+    arreda();
+}
+
+void Costa::arreda() {
+    const float L = p_.lunghezza();
+    std::uint32_t n = seme_;
+    const auto caso = [&] { return sorte(++n, 77); };
+    const auto metti = [&](float s, float d, float z, std::string nome, bool gira = false) { cose_.push_back({s, d, z, std::move(nome), -1, gira}); };
+    const auto uno = [&](const char* base, int quanti) { return std::string(base) + std::to_string(1 + static_cast<int>(caso() * 0.999f * static_cast<float>(quanti))); };
+
+    for (float s = 3; s < L; s += 4.4f) {                // la scarpata: rocce una dietro l'altra
+        if (in_piazzola(s)) continue;
+        metti(s + caso(), 10.5f + 0.7f * caso(), 0, uno("banco_", 4), caso() < 0.5f);
+        if (caso() < 0.42f && !copre_cartellone(s)) metti(s + 0.6f, 10.0f + 3.0f * caso(), 2.7f + 0.6f * caso(), uno("cespuglio_", 3), caso() < 0.5f);
+    }
+    for (float s = 14; s < L; s += 17.0f + 15.0f * caso()) {   // palme e cipressi in cima
+        if (in_piazzola(s) || copre_cartellone(s)) continue;
+        if (caso() < 0.62f) metti(s, 10.5f + 4.0f * caso(), 2.4f, uno("palma_", 3), caso() < 0.5f);
+        else metti(s, 13.0f + 5.0f * caso(), 2.6f, uno("cipresso_", 2), caso() < 0.5f);
+    }
+    for (float s = 40; s < L + 500; s += 27.0f + 10.0f * caso()) metti(std::min(s, L - 1), 58.0f + 26.0f * caso(), 1.0f, uno("collina_", 3), caso() < 0.5f);
+    for (float s = 24; s < L; s += 47.0f) metti(s, -6.15f, 0, "lampione");
+    for (float s = 47; s < L; s += 29.0f + 34.0f * caso()) metti(s, -6.75f - 0.3f * caso(), -0.1f, uno("palma_", 3), caso() < 0.5f);
+    for (float s = 5; s < L; s += 2.6f) {                // erba, sassi e agavi sui bordi
+        const float q = caso();
+        if (q < 0.55f) metti(s, 5.4f + 1.5f * caso(), 0, uno("ciuffo_", 2));
+        else if (q < 0.72f) metti(s, 5.8f + 1.2f * caso(), 0, uno("sasso_", 2), caso() < 0.5f);
+        if (q > 0.35f) metti(s + 1.1f, -5.95f - 1.2f * caso(), -0.05f, q > 0.988f ? std::string("agave_1") : q > 0.89f ? std::string("agave_2") : q > 0.82f ? std::string("cespuglio_2") : uno("ciuffo_", 2));
+    }
+    for (float s = 30; s < L; s += 42.0f) {
+        pali_.push_back(s);
+        metti(s, 9.4f, 1.6f, "palo");
+    }
+    // avvisi di curva sul bordo destro, frecce all'esterno
+    int prima = 0;
+    for (float s = 40; s < L - 60; s += 2.0f) {
+        const float k = p_.in(s).curva;
+        const int ora = std::abs(k) < 1.0f / 330 ? 0 : k > 0 ? 1 : -1;
+        if (ora && ora != prima && s > 90) metti(s - 55, -5.05f, 0, ora > 0 ? "curva_s" : "curva_d");
+        if (ora && static_cast<int>(s / 2) % 10 == 0) {
+            if (ora > 0) metti(s, -6.0f, 0, "freccia_s");
+            else if (!in_piazzola(s)) metti(s, 6.75f, 0, "freccia_d");
+        }
+        prima = ora;
+    }
+    int k = 0;
+    for (const float s : CARTELLONI) metti(s, 13.2f, 3.0f, "cartellone_" + std::to_string(1 + k++ % 4));
+    metti(150, -7.4f, 0, "distanze_1"), metti(2380, -7.4f, 0, "distanze_2");
+    metti(DISTRIBUTORE, 18.5f, 0, "distributore"), metti(MOTEL, 19.5f, 0, "motel");
+    for (const float s : {DISTRIBUTORE + 13, MOTEL + 15}) metti(s, 11.5f, 0, "palma_1"), metti(s + 1, 22.0f, 0, "cipresso_2");
+    std::stable_sort(cose_.begin(), cose_.end(), [](const Cosa& a, const Cosa& b) { return a.s < b.s; });
+}
+
+void Costa::carica_sprite(const std::string& cartella) {
+    foglio_ = FoglioCose::carica(cartella + "/paesaggio");
+    fondale_ = Immagine::png(cartella + "/litoranea_cielo.png");
+    for (Cosa& c : cose_) c.id = foglio_.trova(c.nome);
+    faro_ = foglio_.trova("faro");
+    for (int i = 0; i < 2; ++i) barche_[i] = foglio_.trova("barca_" + std::to_string(i + 1)), gabbiani_[i] = foglio_.trova("gabbiano_" + std::to_string(i + 1));
+}
+
+void Costa::metti(Tela& t, const Cosa& c, const Sguardo& g, int fondo, const Tinte& ombra) const {
+    static const Tinte UGUALI = tinte_uguali();
+    V3 p = p_.punto_a(c.s, c.d);
+    p.z = p_.in(c.s).p.z + c.z;
+    const auto q = g.proietta(p);
+    if (q.lontano < 1.6f || q.misura < 0.5f) return;
+    if (q.x < static_cast<float>(g.campo.x) - 30 * q.misura || q.x > static_cast<float>(g.campo.x + g.campo.w) + 30 * q.misura) return;
+    foglio_.incolla(t, c.id, q.misura, {q.x, q.y, 1, 0, fondo, c.specchiata}, UGUALI, ombra);
+}
+
+// ---------------------------------------------------------------- cielo e mare
+
+void Costa::cielo(Tela& t, const Sguardo& g, double tempo, const Tinte& ombra) const {
+    static const Tinte UGUALI = tinte_uguali();
+    const int oriz = static_cast<int>(std::lround(g.orizzonte)), W = fondale_.w;
+    // il sole sta a metà del fondale; un radiante vale una focale di pixel, e i pixel del dipinto non si stirano mai
+    const float az = std::remainder(g.dir - SOLE, 2 * PIG);
+    const int da = W / 2 - static_cast<int>(std::lround(az * g.focale));
+    const int y1 = std::min(oriz, g.campo.y + g.campo.h);
+    for (int y = g.campo.y; y < y1; ++y) {
+        const std::uint8_t* q = fondale_.riga(std::max(0, fondale_.h - (oriz - y)));
+        std::uint8_t* r = t.riga(y);
+        for (int x = g.campo.x; x < g.campo.x + g.campo.w; ++x) {
+            const int dx = x - static_cast<int>(g.cx);
+            r[x] = q[((da + dx) % W + W) % W];
         }
     }
-    const auto cartello = [&](float s, float d, int tipo, std::string testo, float largo, float alto, float su) {
-        const V3 b = a_terra(s, d);
-        const float dir = p_.in(s).dir;
-        aste_[tratto(s)].push_back({b, b + V3{0, 0, su + alto * 0.8f}, 0.05f, 0.05f, NEUTRO, 5.0f});
-        const V3 lato{-std::sin(dir), std::cos(dir), 0}, n{-std::cos(dir), -std::sin(dir), 0}, c = b + V3{0, 0, su + alto * 0.5f} + n * 0.07f;
-        const auto base = static_cast<std::uint32_t>(cartelli_.vertici.size());
-        for (int i = 0; i < 4; ++i) {   // u cresce verso destra di chi arriva
-            const float u = i == 1 || i == 2 ? 1.0f : 0.0f, v = i >= 2 ? 1.0f : 0.0f;
-            cartelli_.vertici.push_back({c + lato * ((0.5f - u) * largo) + V3{0, 0, (0.5f - v) * alto}, n, u + 2.0f * static_cast<float>(elenco_.size()), v});
-        }
-        cartelli_.facce.push_back({base, base + 2, base + 1, CARTELLO}), cartelli_.facce.push_back({base, base + 3, base + 2, CARTELLO});
-        elenco_.push_back({c, dir, tipo, std::move(testo)});
+    const auto a_largo = [&](int id, float rad, float su, float scala, bool gira = false) {   // cose ferme all'orizzonte, a un certo angolo dal sole
+        const float x = g.cx + std::remainder(g.dir - SOLE - rad, 2 * PIG) * g.focale;
+        if (x < static_cast<float>(g.campo.x) - 300 || x > static_cast<float>(g.campo.x + g.campo.w) + 300) return;
+        const float m = foglio_.cosa(id).misure.front().first;
+        foglio_.incolla(t, id, m * scala, {x, static_cast<float>(oriz) - su, 1, 0, 1 << 20, gira}, UGUALI, ombra);
     };
-    cartello(95, -6.6f, 0, "1", 0.75f, 0.75f, 1.6f);
-    cartello(150, -6.6f, 1, "55", 0.75f, 0.95f, 1.5f);
-    // cartelloni come quelli di Street Rod, ridisegnati: due pali e un pannello dipinto
-    const auto pannello = [&](float s, float d, int tipo) {
-        const V3 b = a_terra(s, d);
-        const float dir = p_.in(s).dir + (d > 0 ? -0.22f : 0.22f), largo = 5.6f, alto = 2.8f, su = 1.5f;
-        const V3 lato{-std::sin(dir), std::cos(dir), 0}, n{-std::cos(dir), -std::sin(dir), 0};
-        for (const float e : {-0.36f, 0.36f}) aste_[tratto(s)].push_back({b + lato * (e * largo) - V3{0, 0, 2.0f}, b + lato * (e * largo) + V3{0, 0, su + 0.2f}, 0.10f, 0.10f, TERRA, 4.0f});
-        const V3 c = b + V3{0, 0, su + alto * 0.5f};
-        const auto base = static_cast<std::uint32_t>(cartelli_.vertici.size());
-        for (int i = 0; i < 4; ++i) {
-            const float u = i == 1 || i == 2 ? 1.0f : 0.0f, v = i >= 2 ? 1.0f : 0.0f;
-            cartelli_.vertici.push_back({c + lato * ((0.5f - u) * largo) + V3{0, 0, (0.5f - v) * alto}, n, u + 2.0f * static_cast<float>(elenco_.size()), v});
-        }
-        cartelli_.facce.push_back({base, base + 2, base + 1, CARTELLO}), cartelli_.facce.push_back({base, base + 3, base + 2, CARTELLO});
-        elenco_.push_back({c, dir, tipo, ""});
-    };
-    for (int i = 0; 330.0f + 290.0f * static_cast<float>(i) < L - 60; ++i) pannello(330.0f + 290.0f * static_cast<float>(i), i % 3 == 1 ? -9.4f : 10.6f, 4 + i % 4);
-    bool curva = false;
-    for (float s = 120; s < L - 120; s += 4) {   // rombo giallo prima di ogni curva stretta
-        const float k = p_.in(s + 85).curva;
-        if (std::abs(k) > 1.0f / 260.0f && !curva) cartello(s, -6.6f, k > 0 ? 2 : 3, "", 0.95f, 0.95f, 1.5f);
-        curva = std::abs(k) > 1.0f / 420.0f;
-    }
-}
-
-void Costa::aggiorna_cielo(const Luce& l) {
-    if (pano_tono_.empty() || l.sole.x != sole_cielo_.x || l.sole.y != sole_cielo_.y || l.sole.z != sole_cielo_.z) dipingi_cielo(l), sole_cielo_ = l.sole;
-}
-
-void Costa::prepara(const Camera& c, const Luce& l, float s, double tempo, float vista) {
-    tempo_ = tempo;
-    n_viste_ = 0, fiocchi_visti_.clear(), aste_viste_.clear();
-    aggiorna_cielo(l);
-    std::vector<std::pair<float, std::size_t>> ordine;   // dal più vicino: ciò che resta coperto non si calcola
-    for (std::size_t i = 0; i < tratti_.size(); ++i) {
-        const Tratto& t = tratti_[i];
-        const V3 v = c.vista(t.centro);
-        const float dist = lunghezza(v);
-        if (dist > vista || t.s0 + LUNGO_TRATTO < s - 900.0f) continue;
-        if (v.z < -380.0f || std::abs(v.x) > std::max(0.0f, v.z) * (std::max(c.cx, c.w - c.cx) / c.focale) + 420.0f) continue;
-        ordine.emplace_back(dist, i);
-        if (dist > 1500.0f) continue;
-        for (const Fiocco& f : fiocchi_[i]) {
-            const V3 q = c.vista(f.c);
-            if (q.z < 0.6f) continue;
-            const float iz = 1.0f / q.z, r = f.r * c.focale * iz;
-            const float sx = c.cx + c.focale * q.x * iz, sy = c.cy - c.focale * q.y * iz;
-            if (r < 0.35f || sx + r < 0 || sx - r > c.w || sy + r < 0 || sy - r > c.h) continue;
-            fiocchi_visti_.push_back({sx, sy, iz, r, &f});
-        }
-        for (const Asta& a : aste_[i]) {
-            const V3 q0 = c.vista(a.a), q1 = c.vista(a.b);
-            if (q0.z < 0.5f || q1.z < 0.5f) continue;
-            const float i0 = 1 / q0.z, i1 = 1 / q1.z;
-            aste_viste_.push_back({c.cx + c.focale * q0.x * i0, c.cy - c.focale * q0.y * i0, c.cx + c.focale * q1.x * i1, c.cy - c.focale * q1.y * i1, i0, i1, a.r0 * c.focale * i0, a.r1 * c.focale * i1, a.rampa, a.base});
-        }
-    }
-    std::sort(ordine.begin(), ordine.end());
-    for (const auto& [dist, i] : ordine) {
-        if (n_viste_ == viste_.size()) viste_.push_back(std::make_unique<MagliaVista>());
-        viste_[n_viste_++]->prepara(dist < 420.0f ? tratti_[i].vicino : tratti_[i].lontano, {}, c);
-    }
-    std::sort(fiocchi_visti_.begin(), fiocchi_visti_.end(), [](const FioccoVisto& a, const FioccoVisto& b) { return a.iz != b.iz ? a.iz > b.iz : a.f < b.f; });
-    vista_cartelli_.prepara(cartelli_, {}, c);
-}
-
-// Il paesaggio a campiture: ogni superficie ha una tinta piena, pochi segni di pennello e, dove due materie si toccano, un filo d'inchiostro
-Esito Costa::cartellone(const Cartello& k, float u, float v, float px) const {
-    // Un pannello da bordo strada, largo il doppio dell'altezza: cornice, disegno a tinte piatte, scritta
-    const float bordo = std::max(0.018f, 0.25f * px), x = u * 2.0f;   // x e v nella stessa unità
-    if (u < bordo * 0.5f || u > 1 - bordo * 0.5f || v < bordo || v > 1 - bordo) return {CROMO, 13.0f};
-    if (u < bordo || u > 1 - bordo || v < 2 * bordo || v > 1 - 2 * bordo) return {VETRO, 0.0f};
-    const auto in = [&](float u0, float v0, float u1, float v1, const char* t) { return u > u0 && u < u1 && v > v0 && v < v1 && scritta_accesa(t, (u - u0) / (u1 - u0), (v - v0) / (v1 - v0), 0.0f, 0.0f); };
-    const auto cerchio = [&](float cx, float cy, float r) { return std::hypot(x - cx, v - cy) - r; };
-    switch (k.tipo) {
-        case 4: {   // confine di contea: palma, sabbia, cielo
-            if (in(0.07f, 0.16f, 0.56f, 0.38f, "COUNTY") || in(0.07f, 0.46f, 0.40f, 0.68f, "LINE")) return {MARE, 7.0f};
-            const float tronco = std::abs(x - 1.52f - 0.10f * std::sin(v * 3.0f));
-            if (v > 0.34f && v < 0.84f && tronco < 0.022f + 0.012f * v) return {TERRA, static_cast<int>(v * 30.0f) % 2 ? 6.0f : 9.0f};
-            for (int i = 0; i < 7; ++i) {
-                const float a = -2.9f + 0.44f * static_cast<float>(i), dx = x - 1.53f, dy = v - 0.33f, lungo = dx * std::cos(a) + dy * std::sin(a), lato = -dx * std::sin(a) + dy * std::cos(a) - 0.9f * lungo * lungo;
-                if (lungo > 0 && lungo < 0.34f && std::abs(lato) < 0.030f * (1.15f - lungo / 0.34f)) return {VERDE, lato < 0 ? 11.0f : 6.0f};
-            }
-            if (cerchio(1.80f, 0.24f, 0.09f) < 0) return {PAGLIA, 14.0f};
-            return v > 0.80f ? Esito{PAGLIA, 13.0f} : Esito{NEUTRO, 15.0f};
-        }
-        case 5: {   // il drive-in: panino e insegna al neon
-            if (in(0.42f, 0.14f, 0.93f, 0.36f, "DRIVE IN")) return {PAGLIA, 14.0f};
-            if (in(0.46f, 0.46f, 0.89f, 0.60f, "BURGERS")) return {LUCI, 5.0f};
-            if (in(0.50f, 0.70f, 0.85f, 0.84f, "5 MILES")) return {NEUTRO, 15.0f};
-            const float dx = (x - 0.42f) / 0.30f, onda = 0.012f * std::sin(x * 46.0f);
-            if (std::abs(dx) < 1.0f) {
-                const float cupola = 0.46f - 0.22f * std::sqrt(1.0f - dx * dx);
-                if (v > cupola && v < 0.46f) return std::fmod(x * 13.0f + v * 31.0f, 1.0f) < 0.16f && v < 0.38f ? Esito{PAGLIA, 14.0f} : Esito{TERRA, v < cupola + 0.05f ? 12.0f : 9.0f};
-                if (v < 0.51f + onda && v >= 0.46f) return {VERDE, 11.0f};
-                if (v < 0.55f && v >= 0.46f) return {LUCI, 3.0f};
-                if (v < 0.63f && v >= 0.46f) return {TERRA, 4.0f};
-                if (v < 0.655f + 1.5f * onda && v >= 0.46f) return {PAGLIA, 13.0f};
-                if (v < 0.76f - 0.05f * dx * dx && v >= 0.46f) return {TERRA, 9.0f};
-            }
-            return {MARE, v < 0.5f ? 1.0f : 3.0f};
-        }
-        case 6: {   // l'officina, con la freccia
-            if (in(0.38f, 0.18f, 0.92f, 0.44f, "GARAGE")) return {NEUTRO, 15.0f};
-            if (v > 0.60f && v < 0.80f && u > 0.40f && u < 0.74f) return {PAGLIA, 14.0f};
-            if (u >= 0.74f && u < 0.90f && std::abs(v - 0.70f) < 0.20f * (0.90f - u) / 0.16f) return {PAGLIA, 14.0f};
-            const float dx = std::abs(x - 0.36f);   // un pistone
-            if (v > 0.18f && v < 0.46f && dx < 0.15f) return {CROMO, std::fmod(v * 18.0f, 1.0f) < 0.30f && v < 0.36f ? 1.0f : dx < 0.04f ? 15.0f : dx < 0.10f ? 11.0f : 6.0f};
-            if (v >= 0.46f && v < 0.80f && dx < 0.05f) return {CROMO, dx < 0.02f ? 13.0f : 6.0f};
-            if (const float c = cerchio(0.36f, 0.80f, 0.085f); c < 0) return {CROMO, c > -0.03f ? 13.0f : 0.0f};
-            return {CIELO, 5.0f};
-        }
-        default: {   // benzina
-            if (in(0.10f, 0.16f, 0.52f, 0.46f, "GAS")) return {VERDE, 13.0f};
-            if (in(0.10f, 0.60f, 0.52f, 0.80f, "29 C")) return {PAGLIA, 14.0f};
-            const float dx = std::abs(x - 1.50f);
-            if (v > 0.16f && v < 0.86f && dx < 0.20f) {
-                if (dx > 0.17f || v < 0.20f) return {CROMO, 13.0f};
-                if (v > 0.26f && v < 0.44f && dx < 0.12f) return {NEUTRO, std::fmod(x * 21.0f, 1.0f) < 0.4f && v > 0.31f && v < 0.38f ? 0.0f : 15.0f};
-                return {LUCI, v < 0.52f ? 4.0f : 3.0f};
-            }
-            return {VETRO, 0.0f};
-        }
-    }
-}
-
-Esito Costa::suolo(const Frammento& f, const Luce& l, V3 occhio, const std::vector<const ModelloAuto::Vista*>& in_scena) const {
-    const float s = f.u, d = f.v, a = std::abs(d);
-    const V3 n = unita(f.n), vista = unita(occhio - f.p);
-    const float radente = std::max(0.06f, std::abs(punto(n, vista))), px = f.px / std::sqrt(radente);   // via di mezzo fra i due lati del pixel
-    const float nl = std::max(0.0f, punto(n, l.sole)) * l.forza;
-    float ombra = 0.0f;
-    if (a < 12)
-        for (const auto* v : in_scena)
-            if (const V3 r = f.p - v->inversa_ombra.t; std::abs(r.x) < 0.5f * ModelloAuto::CAMPO_OMBRA && std::abs(r.y) < 0.5f * ModelloAuto::CAMPO_OMBRA) ombra = std::max(ombra, ModelloAuto::ombra_al_suolo(*v, f.p));
-    switch (f.materiale) {
-        case STRADA:
-        case GHIAIA: {
-            const float segno = fine_.grana(s, d, px, 0.02f), orlo = p_.corsia + 0.10f * fine_.forma(s * 3.0f, d * 0.5f, px * 3.0f) + 0.06f;
-            if (a < orlo) {
-                if (a > orlo - std::max(0.05f, px * 0.8f)) return {ASFALTO, 0.0f};
-                const float corsia = a - p_.corsia * 0.5f, ruote = campana((std::abs(corsia) - 0.72f) / 0.30f);
-                float t = 8.1f - 1.1f * ruote + (segno > 0.62f ? 2.0f : segno < -0.62f ? -2.0f : 0.0f);
-                if (px < 0.06f) {   // toppe di bitume e crepe, a inchiostro
-                    const float toppa = largo_.forma(s * 0.9f + 17.0f, d * 1.6f, px * 1.6f);
-                    if (toppa > 0.50f) t -= 2.0f;
-                    if (std::abs(toppa - 0.18f) < 0.012f + 0.4f * px) t = 2.0f;
-                }
-                if (std::abs(std::fmod(s, 61.0f) - 30.0f) < std::max(0.04f, px * 0.5f)) t = 2.0f;   // giunti
-                const float mezza = std::max(0.060f, px * 0.45f), curva = a < 0.12f + mezza ? std::abs(p_.in(s).curva) : 0.0f;
-                const bool rettilineo = curva < 1.0f / 520.0f, scrostata = segno < -0.55f && px < 0.05f;
-                std::uint8_t rampa = ASFALTO;
-                if (!scrostata) {
-                    if (rettilineo ? a < mezza && std::fmod(s, 12.2f) < 4.6f : std::abs(a - 0.11f) < mezza) rampa = PAGLIA, t = 12.6f;
-                    else if (std::abs(a - (p_.corsia - 0.18f)) < mezza) rampa = NEUTRO, t = 14.4f;
-                }
-                return {rampa, ombra > 0.5f ? t * 0.42f : t};
-            }
-            const float erba = largo_.forma(s * 1.6f, d * 6.0f, px * 6.0f) + (a > 5.4f ? 0.30f : -0.40f);
-            if (erba > 0.25f) {   // ciuffi: fili chiari su verde scuro
-                const float filo = fine_.grana(s * 2.0f, d * 0.7f, px, 0.03f);
-                return {VERDE, (filo > 0.35f ? 12.0f : filo < -0.45f ? 4.0f : 8.0f) * (ombra > 0.5f ? 0.45f : 1.0f)};
-            }
-            if (erba > 0.25f - 0.04f - px) return {CIPRESSO, 2.0f};
-            return {TERRA, (9.8f + (segno > 0.55f ? 2.4f : segno < -0.55f ? -3.4f : 0.0f)) * (ombra > 0.5f ? 0.45f : 1.0f)};
-        }
-        case SCARPATA:
-        case SCOGLIERA: {
-            if (f.p.z < -0.6f && f.materiale == SCOGLIERA) return {0, 0, Esito::vuoto};
-            const float z = f.p.z;
-            if (f.materiale == SCOGLIERA) {
-                const float onda = 0.5f + 0.5f * std::sin(static_cast<float>(tempo_) * 0.8f + s * 0.05f);
-                if (z < 0.35f + 0.9f * onda + 0.8f * largo_.forma(s * 1.7f + 3.0f * onda, d * 1.7f, px * 1.7f)) return {MARE, 15.0f};
-            }
-            const float macchia = largo_.forma(s * 0.35f + 60.0f, d * 0.6f + z * 0.3f, px * 0.6f) + (f.materiale == SCOGLIERA ? 1.4f * (n.z - 0.62f) : 1.1f * (n.z - 0.94f));
-            const float segno = fine_.grana(s, z + d, px, 0.03f);
-            if (macchia > 0.20f) return {VERDE, (segno > 0.45f ? 11.6f : segno < -0.40f ? 4.0f : 7.6f) - (nl < 0.35f ? 2.0f : 0.0f)};
-            if (macchia > 0.17f - 0.5f * px) return {CIPRESSO, 1.0f};
-            // rocce: facce in luce e facce in ombra, spaccate da crepe nere
-            const float faccia = fine_.forma(s * 0.9f + z * 0.8f, z * 2.6f + s * 0.35f, px * 2.6f), crepa = fine_.forma(s * 2.6f, z * 0.8f, px * 2.6f);
-            if (std::abs(crepa) < 0.045f && px < 0.25f) return {TERRA, 1.0f};
-            const float t = 7.4f + 3.2f * (nl - 0.45f) + (faccia > 0.22f ? 2.4f : faccia < -0.22f ? -2.6f : 0.0f) + (segno > 0.7f ? 1.6f : 0.0f);
-            return {TERRA, ombra > 0.5f ? t * 0.45f : t};
-        }
-        case COLLINA: {
-            const float segno = fine_.grana(s * 1.6f, d * 0.8f, px, 0.03f), macchia = largo_.forma(s * 0.16f + 20.0f, d * 0.22f + 70.0f, px * 0.22f) + 0.30f * fine_.forma(s * 0.9f, d * 0.9f, px * 0.9f);
-            const float pendio = 5.0f * (nl - 0.62f);
-            if (macchia > 0.30f) return {macchia > 0.75f ? std::uint8_t{CIPRESSO} : std::uint8_t{VERDE}, 7.8f + pendio + (segno > 0.45f ? 3.0f : segno < -0.45f ? -3.0f : 0.0f)};
-            if (macchia > 0.26f - 0.2f * px) return {CIPRESSO, 1.0f};
-            return {PAGLIA, 8.6f + pendio + (segno > 0.55f ? 2.4f : segno < -0.50f ? -2.6f : 0.0f)};
-        }
-        case LAMIERA: {
-            if (f.retro) return {CROMO, 3.0f};
-            const float z = f.v, q = (z - 0.42f) / 0.30f;   // le due onde della lamiera, a bande
-            if (px < 0.04f && fine_.forma(s * 5.0f, z * 26.0f, px * 12.0f) > 0.70f) return {TERRA, 7.0f};
-            if (px < 0.02f && std::abs(std::fmod(s, 3.81f) - 0.4f) < 0.02f && std::abs(q - 0.5f) < 0.06f) return {CROMO, 1.0f};   // bulloni
-            return {CROMO, q > 0.86f ? 15.0f : q > 0.62f ? 11.0f : q > 0.44f ? 3.0f : q > 0.28f ? 14.0f : q > 0.10f ? 9.0f : 3.0f};
-        }
-        case CARTELLO: {
-            const auto i = static_cast<std::size_t>(f.u * 0.5f);
-            const float u = f.u - 2.0f * static_cast<float>(i), v = f.v;
-            const Cartello& k = elenco_[std::min(i, elenco_.size() - 1)];
-            const float du = u - 0.5f, dv = v - 0.5f, luce = 14.6f;
-            if (k.tipo >= 4) return cartellone(k, u, v, px);
-            if (k.tipo == 0) {   // lo scudo della statale
-                const float largo = v < 0.18f ? 0.40f : v < 0.62f ? 0.48f - 0.10f * std::abs(v - 0.4f) : 0.48f * std::sqrt(std::max(0.0f, 1.0f - (v - 0.62f) / 0.38f * ((v - 0.62f) / 0.38f)));
-                if (std::abs(du) > largo) return {0, 0, Esito::vuoto};
-                if (std::abs(du) > largo - 0.05f || (v > 0.24f && v < 0.28f)) return {VETRO, 1.0f};
-                return scritta_accesa(k.testo, u, v, 0.38f, 0.33f) ? Esito{VETRO, 1.0f} : Esito{NEUTRO, luce};
-            }
-            if (k.tipo == 1) {
-                if (std::abs(du) > 0.46f || std::abs(dv) > 0.47f) return {VETRO, 2.0f};
-                if (v < 0.24f && scritta_accesa("SPEED", u, v / 0.24f, 0.14f, 0.24f)) return {VETRO, 1.0f};
-                if (v >= 0.24f && v < 0.44f && scritta_accesa("LIMIT", u, (v - 0.24f) / 0.20f, 0.14f, 0.16f)) return {VETRO, 1.0f};
-                if (v >= 0.44f && scritta_accesa(k.testo, u, (v - 0.44f) / 0.56f, 0.20f, 0.14f)) return {VETRO, 1.0f};
-                return {NEUTRO, luce};
-            }
-            const float rombo = std::abs(du) + std::abs(dv);
-            if (rombo > 0.5f) return {0, 0, Esito::vuoto};
-            if (rombo > 0.44f && rombo < 0.465f) return {VETRO, 1.0f};
-            const float verso = k.tipo == 2 ? -1.0f : 1.0f, asta = std::abs(du + verso * 0.06f), piega = std::abs(du - verso * (0.30f * (0.5f - v) - 0.03f));
-            if ((v > 0.48f && v < 0.74f && asta < 0.035f) || (v > 0.30f && v <= 0.48f && piega < 0.045f) || (v > 0.24f && v < 0.36f && std::abs(du - verso * 0.05f) < (v - 0.24f) * 0.9f)) return {VETRO, 1.0f};
-            return {PAGLIA, luce + 1.5f};
-        }
-        default: return {TERRA, 6.0f};
-    }
-}
-
-void Costa::disegna(Quadro& q, Fascia f, const Camera& c, const Luce& l, const std::vector<const ModelloAuto::Vista*>& a) const {
-    const auto ombra = [&](const Frammento& fr) { return suolo(fr, l, c.pos, a); };
-    for (const AstaVista& t : aste_viste_) {
-        const float rm = std::max({t.r0, t.r1, 0.5f});
-        const float ya = std::min(t.y0, t.y1) - rm, yb = std::max(t.y0, t.y1) + rm;
-        if (yb < static_cast<float>(f.y0) || ya > static_cast<float>(f.y1)) continue;
-        const float dx = t.x1 - t.x0, dy = t.y1 - t.y0, l2 = std::max(1e-6f, dx * dx + dy * dy), lung = std::sqrt(l2);
-        const auto prova = [&](int x, int y) {
-            const float ex = static_cast<float>(x) + 0.5f - t.x0, ey = static_cast<float>(y) + 0.5f - t.y0, k = std::clamp((ex * dx + ey * dy) / l2, 0.0f, 1.0f);
-            const float r = std::max(0.5f, mescola(t.r0, t.r1, k)), lato = (ex * dy - ey * dx) / lung;
-            if (std::abs(lato) > r || ex * dx + ey * dy < -r * lung || ex * dx + ey * dy > l2 + r * lung) return;
-            q.scrivi(x, y, mescola(t.iz0, t.iz1, k), t.rampa, t.base + 2.0f + 5.0f * (lato / r > 0.2f) - (r > 1.5f && lato / r < -0.55f ? 3.0f : 0.0f), r > 1.6f ? 4 : 0);
-        };
-        if (std::abs(dy) > std::abs(dx)) {
-            for (int y = std::max(f.y0, static_cast<int>(ya)); y < std::min(f.y1, static_cast<int>(yb) + 1); ++y) {
-                const float xm = t.x0 + dx * std::clamp((static_cast<float>(y) + 0.5f - t.y0) / dy, 0.0f, 1.0f), am = rm * 1.5f + 1;
-                for (int x = std::max(0, static_cast<int>(xm - am)); x < std::min(q.larghezza(), static_cast<int>(xm + am) + 1); ++x) prova(x, y);
-            }
-        } else {
-            for (int x = std::max(0, static_cast<int>(std::min(t.x0, t.x1) - rm)); x < std::min(q.larghezza(), static_cast<int>(std::max(t.x0, t.x1) + rm) + 1); ++x) {
-                const float ym = t.y0 + dy * std::clamp((static_cast<float>(x) + 0.5f - t.x0) / (std::abs(dx) < 1e-3f ? 1e-3f : dx), 0.0f, 1.0f), am = rm * 1.5f + 1;
-                for (int y = std::max(f.y0, static_cast<int>(ym - am)); y < std::min(f.y1, static_cast<int>(ym + am) + 1); ++y) prova(x, y);
-            }
-        }
-    }
-    const V3 sole = c.r.inverso(l.sole);
-    for (const FioccoVisto& t : fiocchi_visti_) {
-        if (t.sy + t.r < static_cast<float>(f.y0) || t.sy - t.r > static_cast<float>(f.y1)) continue;
-        const float ir = 1.0f / std::max(t.r, 0.5f), su = static_cast<float>(t.f->seme % 251u), sv = static_cast<float>(t.f->seme % 173u), m = t.f->r, pixel = m * ir;
-        for (int y = std::max(f.y0, static_cast<int>(t.sy - t.r)); y < std::min(f.y1, static_cast<int>(t.sy + t.r) + 1); ++y)
-            for (int x = std::max(0, static_cast<int>(t.sx - t.r)); x < std::min(q.larghezza(), static_cast<int>(t.sx + t.r) + 1); ++x) {
-                const float a0 = (static_cast<float>(x) + 0.5f - t.sx) * ir, b0 = -(static_cast<float>(y) + 0.5f - t.sy) * ir, r2 = a0 * a0 + b0 * b0;
-                if (r2 > 1.0f || t.iz * (1.0f + 0.75f * m * t.iz) <= q.iz(x, y)) continue;   // già coperto
-                const float u = su + a0 * m, v = sv + b0 * m, foglia = fine_.grana(u, v, pixel, 0.05f), lobo = fine_.forma(u * 4.0f, v * 4.0f, pixel * 4.0f);
-                if (r2 > 0.66f + 0.40f * lobo + 0.18f * foglia && t.r > 1.2f) continue;   // il contorno si sfrangia
-                const float nz = std::sqrt(1.0f - r2), nl = a0 * sole.x + b0 * sole.y - nz * sole.z + 0.35f * lobo;
-                // tre campiture e i colpi chiari delle foglie in luce
-                const float tono = (nl > 0.42f ? 9.6f : nl > 0.02f ? 6.6f : 3.6f) + (foglia > 0.50f && nl > 0.1f ? 3.4f : foglia < -0.55f ? -2.6f : 0.0f);
-                q.scrivi(x, y, t.iz * (1.0f + (0.5f * nz + 0.25f * lobo) * m * t.iz), t.f->rampa, tono, 3);
-            }
-    }
-    for (std::size_t i = 0; i < n_viste_; ++i) q.disegna(*viste_[i], f, c.focale, 0, true, ombra);
-    q.disegna(vista_cartelli_, f, c.focale, 0, false, ombra);
-}
-
-void Costa::sfondo(Quadro& q, Fascia f, const Camera& c, const Luce& l) const {
-    const float t = static_cast<float>(tempo_), as = std::atan2(l.sole.y, l.sole.x);
-    for (int y = f.y0; y < f.y1; ++y)
-        for (int x = 0; x < q.larghezza(); ++x) {
-            if (q.iz(x, y) > 0) continue;
-            const V3 r = c.raggio(static_cast<float>(x) + 0.5f, static_cast<float>(y) + 0.5f);
-            const float piano = std::sqrt(r.x * r.x + r.y * r.y);
-            const float az = std::atan2(r.y, r.x);
-            if (r.z < -0.0012f * piano) {   // il mare
-                const float daz = std::remainder(az - as, 2 * PIG);
-                const float k = -c.pos.z / r.z, dist = k * piano;
-                const V3 p = c.pos + r * k;
-                const float px = k / c.focale, passo = px * std::sqrt(piano / std::max(0.003f, -r.z));
-                // onde a trattini orizzontali su due blu; verso il sole diventano bianche
-                const float o1 = fine_.forma(p.x * 0.16f + t * 0.5f, p.y * 0.42f + t * 0.25f, passo * 0.30f), o2 = largo_.forma(p.x * 0.035f, p.y * 0.09f + t * 0.03f, passo * 0.06f);
-                const float largo = 0.12f + 0.55f * std::min(1.0f, -r.z / piano * 3.0f), scia = std::exp(-daz * daz / (largo * largo)) * l.forza;
-                float tono = 7.8f - 2.6f * std::min(1.0f, -r.z / piano * 4.0f) + (o2 > 0.22f ? 1.6f : o2 < -0.30f ? -1.6f : 0.0f);
-                const float o3 = fine_.grana(p.x * 0.30f + t * 0.4f, p.y * 1.3f, passo * 1.1f, 0.10f);
-                if (0.85f * scia + 0.55f * o1 + 0.50f * o3 > 0.92f) tono = 15.0f;
-                else if (o1 > 0.50f - 0.25f * scia) tono = 12.4f;
-                else if (o1 < -0.50f) tono -= 2.4f;
-                if (-r.z < 0.0030f * piano) tono = 2.0f;   // il filo scuro dell'orizzonte
-                q.scrivi(x, y, 1.0f / std::max(1.0f, dist * 0.8f), MARE, tono, 0);
-                continue;
-            }
-            const int cx = std::clamp(static_cast<int>((az + PIG) * (PANO_L / (2 * PIG))), 0, PANO_L - 1), cy = std::clamp(static_cast<int>(std::atan2(r.z, piano) * (PANO_L / (2 * PIG))), 0, PANO_H - 1);
-            const auto k = static_cast<std::size_t>(cy) * PANO_L + static_cast<std::size_t>(cx);
-            q.scrivi(x, y, 1e-6f, pano_rampa_[k], pano_tono_[k], 0);
+    const float k = g.campo.w < 300 ? 0.5f : 1.0f, T = static_cast<float>(tempo);
+    a_largo(faro_, 0.30f, -3 * k, k);
+    for (int i = 0; i < 5; ++i) a_largo(barche_[i % 2], -0.16f - 0.31f * static_cast<float>(i) - 0.0016f * T * static_cast<float>(1 + i % 3), -3 * k - static_cast<float>(i % 3) * 3 * k, k, i % 3 == 1);
+    if (g.campo.w > 300)
+        for (int i = 0; i < 7; ++i) {
+            const float f = static_cast<float>(i);
+            a_largo(gabbiani_[static_cast<int>(T * 3.5f + f * 1.7f) % 2], -0.30f + 0.045f * f + 0.35f * std::sin(T * 0.05f + f * 0.2f), 62.0f + 8.0f * static_cast<float>(i % 3) + 5.0f * std::sin(T * 0.6f + f), 1);
         }
 }
 
-// Il cielo e i monti lontani non dipendono da dove si è: si dipingono una volta sola, con un punto per pixel della vista d'inseguimento
-void Costa::dipingi_cielo(const Luce& l) {
-    pano_rampa_.resize(static_cast<std::size_t>(PANO_L) * PANO_H), pano_monte_.assign(pano_rampa_.size(), 0), pano_tono_.resize(pano_rampa_.size());
-    const float as = std::atan2(l.sole.y, l.sole.x), es = std::asin(l.sole.z);
-    a_fasce(PANO_H, [&](Fascia f) {
-        for (int y = f.y0; y < f.y1; ++y)
-            for (int x = 0; x < PANO_L; ++x) {
-                const float az = (static_cast<float>(x) + 0.5f) * (2 * PIG / PANO_L) - PIG, el = (static_cast<float>(y) + 0.5f) * (2 * PIG / PANO_L);
-                const auto k = static_cast<std::size_t>(y) * PANO_L + static_cast<std::size_t>(x);
-                const auto [rampa, tono] = cielo(az, el, std::remainder(az - as, 2 * PIG), es);
-                pano_rampa_[k] = rampa, pano_tono_[k] = tono, pano_monte_[k] = rampa == NUVOLE;
-            }
-    });
-    dipingi_nuvole(l);
-}
-
-std::pair<std::uint8_t, float> Costa::cielo(float az, float el, float daz, float es) const {
-    const float gradi = el * 180.0f / PIG;
-    // montagne lontane, solo verso terra: due quinte, ognuna con i versanti in luce e in ombra
-    const float terra = gradino(0.10f, 0.9f, az + 0.35f) * (1.0f - gradino(2.6f, 3.1f, std::abs(az)));
-    const auto quinta = [&](float scala, float da, float base, float alto) {
-        const auto h = [&](float a) { return terra * (base + alto * largo_.morbido(a * scala + 300.0f, da) + 0.5f * largo_.morbido(a * scala * 4.5f + 300.0f, da + 49.0f)); };
-        const float qui = h(az), pendio = h(az + 0.006f) - qui + 0.25f * largo_.morbido(az * 90.0f, gradi * 5.0f);
-        return std::pair{qui, pendio > 0.0f};
-    };
-    const auto [h1, luce1] = quinta(24.0f, 11.0f, 2.1f, 1.7f);
-    if (gradi < h1) return {NUVOLE, h1 - gradi < 0.10f ? 0.0f : luce1 ? 4.2f : 1.6f};
-    const auto [h2, luce2] = quinta(13.0f, 31.0f, 3.2f, 2.4f);
-    if (gradi < h2) return {NUVOLE, luce2 ? 7.8f : 5.8f};
-    const float sole = std::sqrt(daz * daz + (el - es) * (el - es));
-    if (sole < 0.032f) return {PAGLIA, 15.0f};
-    if (sole < 0.044f) return {PAGLIA, 12.6f};
-    return {CIELO, 15.0f - 13.0f * std::pow(std::clamp(gradi / 38.0f, 0.0f, 1.0f), 0.60f)};
-}
-
-// Nuvole disegnate: ognuna è un mucchio di sbuffi con la base piatta. Bianche verso il sole, poi grigio chiaro, azzurro sotto
-void Costa::dipingi_nuvole(const Luce& l) {
-    const float as = std::atan2(l.sole.y, l.sole.x), P = PANO_L / (2 * PIG);
-    for (std::uint32_t k = 900u; k < 900u + N_NUVOLE; ++k) {   // una alla volta: dove si sovrappongono conta l'ordine
-        const float el0 = (2.2f + 24.0f * sorte(k, 1) * sorte(k, 2) + 3.0f * sorte(k, 9)) * PIG / 180.0f, az0 = (static_cast<float>(k - 900u) + 0.8f * sorte(k, 3)) * (2 * PIG / N_NUVOLE) - PIG;
-        const float largo = (0.10f + 0.30f * sorte(k, 4)) * (0.5f + 1.6f * el0), alto = largo * (0.20f + 0.16f * sorte(k, 5));
-        const float verso = std::remainder(as - az0, 2 * PIG) > 0 ? 0.55f : -0.55f;
-        struct Sbuffo { float x, y, r; };
-        std::vector<Sbuffo> sb;
-        const int n = 9 + static_cast<int>(9 * sorte(k, 6));
+void Costa::mare(Tela& t, const Sguardo& g, double tempo) const {
+    const int oriz = static_cast<int>(std::lround(g.orizzonte)), x0 = g.campo.x, x1 = g.campo.x + g.campo.w;
+    const float az = std::remainder(g.dir - SOLE, 2 * PIG) * g.focale, T = static_cast<float>(tempo);
+    const float sole = g.cx + az;
+    for (int y = std::max(oriz, g.campo.y); y < g.campo.y + g.campo.h; ++y) {
+        std::uint8_t* r = t.riga(y);
+        const float giu = static_cast<float>(y - oriz) * (g.campo.w < 300 ? 3.0f : 1.0f);
+        const int fila = y - oriz;
+        // in fondo il mare prende il colore del cielo, poi scende nel blu; fra una fascia e l'altra una riga di scacchiera
+        const float q = 8.6f - 6.0f * std::min(1.0f, giu / 150.0f);
+        const int b = static_cast<int>(q);
+        const bool misto = q - static_cast<float>(b) > 0.72f;
+        for (int x = x0; x < x1; ++x) r[x] = giu < 2 ? I(CIELO, 11) : giu < 5 ? I(MARE, 9) : I(MARE, b + (misto && ((x + y) & 1)));
+        // le onde: trattini che scorrono, più lunghi e più radi da vicino
+        const int n = std::max(3, 26 - static_cast<int>(giu / 9));
         for (int i = 0; i < n; ++i) {
-            const auto ki = static_cast<std::uint32_t>(i);
-            const float q = (static_cast<float>(i) + 0.5f) / static_cast<float>(n) * 2 - 1, cupola = 1.0f - q * q;
-            const float r = alto * (0.26f + 0.50f * cupola * (0.55f + 0.6f * sorte(k, 20 + ki)));
-            sb.push_back({q * largo * 0.86f, r * 0.45f + alto * 0.55f * cupola * sorte(k, 40 + ki), r});
-            for (std::uint32_t j = 0; j < 3; ++j) {   // sbuffi più piccoli sull'orlo di quelli grandi
-                const float a = PIG * (0.12f + 0.76f * sorte(k + j, 60 + ki)), g = r * (0.30f + 0.28f * sorte(k + j, 90 + ki));
-                sb.push_back({sb[sb.size() - 1 - j].x + r * 0.80f * std::cos(a), r * 0.45f + sb[sb.size() - 1 - j].y * 0.5f + r * 0.62f * std::sin(a), g});
+            const float h = sorte(U(fila * 37 + 11), U(i)), lungo = (3.0f + giu * 0.10f) * (0.5f + 1.3f * sorte(U(fila), U(i + 900)));
+            const float giro = std::max(1200.0f, static_cast<float>(g.campo.w) + 240.0f);
+            const float x = std::fmod(h * giro + az + T * (4.0f + giu * 0.10f) * (i & 1 ? 1.0f : -0.6f) + 50 * giro, giro) - 120.0f + static_cast<float>(x0);
+            if (sorte(U(fila), U(i + 300)) < 0.75f) striscia(r, g.campo, x, x + lungo, I(MARE, b + (i % 3 == 0 ? 3 : i % 3 == 1 ? 2 : -1)));
+        }
+        // la scia del sole
+        const float mezza = 26.0f + giu * 0.42f;
+        for (int i = 0; i < 5; ++i) {
+            const float o = sorte(U(fila * 3 + static_cast<int>(T * 7.0f)), U(i + 40)), l = (6.0f + 26.0f * sorte(U(fila * 5 + static_cast<int>(T * 5.0f)), U(i + 60))) * (1.0f - std::min(0.8f, giu / 260.0f));
+            if (g.campo.w < 300 && i > 1) break;
+            const float x = sole + (2 * o - 1) * mezza * (0.4f + 0.6f * o);
+            striscia(r, g.campo, x - l * 0.5f, x + l * 0.5f, giu < 60 ? I(PAGLIA, i < 2 ? 13 : 11) : I(CIELO, i < 2 ? 12 : 9));
+        }
+    }
+}
+
+// ---------------------------------------------------------------- la strada, una riga alla volta
+
+void Costa::riga(Tela& t, const Sguardo& g, int y, float xc, float verso_k, float s, float misura) const {
+    std::uint8_t* r = t.riga(y);
+    const float lontano = g.focale / misura, k = std::abs(verso_k);
+    const auto x = [&](float d) { return xc - verso_k * d; };
+    const auto fra = [&](float d0, float d1, std::uint8_t c) { striscia(r, g.campo, x(d0), x(d1), c); };
+    // le due tinte alternate che dicono la velocità; lontano, dove una striscia è più sottile di due righe, ne resta una
+    const float alto = 6.0f * 2.0f * misura / lontano;   // sei metri visti da due metri d'altezza, in pixel
+    const int alterna = alto > 2.0f ? static_cast<int>(std::floor(s / 6.0f)) & 1 : 0;
+    const int aria = lontano < 70 ? 0 : lontano < 150 ? 1 : lontano < 300 ? 2 : 3;
+    const auto cella = static_cast<std::uint32_t>(static_cast<int>(s * 2.5f));
+    const float frastaglio = misura > 5 ? 0.22f * (sorte(cella, 1) - 0.5f) : 0.0f, frastaglio2 = misura > 5 ? 0.5f * (sorte(cella, 2) - 0.5f) : 0.0f;
+    // terra a sinistra fino in fondo, terra a destra fino al ciglio, ghiaia, asfalto
+    striscia(r, g.campo, x(GHIAIA), verso_k > 0 ? -1e5f : 1e5f, I(TERRA, 3 + alterna + aria));
+    fra(-GHIAIA, CIGLIO + frastaglio2, I(TERRA, 3 + alterna + aria));
+    if (misura > 7) fra(CIGLIO + frastaglio2 + 0.10f, CIGLIO + frastaglio2, I(PAGLIA, 8));
+    fra(GHIAIA + frastaglio2, p_.corsia, I(TERRA, 6 + alterna + aria / 2)), fra(-p_.corsia, -GHIAIA - frastaglio2, I(TERRA, 6 + alterna + aria / 2));
+    const int asfalto = 4 + alterna + aria;
+    fra(p_.corsia + frastaglio, -p_.corsia - frastaglio, I(ASFALTO, asfalto));
+    if (misura > 9) {
+        for (const float d : {-2.45f, -1.00f, 1.00f, 2.45f}) fra(d + 0.24f, d - 0.24f, I(ASFALTO, asfalto - 1));   // dove passano le gomme
+        const int toppa = static_cast<int>(std::floor(s / 21.0f));
+        const float q = s / 21.0f - static_cast<float>(toppa), a = sorte(U(toppa), 5);
+        if (a > 0.55f && q > 0.25f && q < 0.25f + 0.45f * a) {   // rappezzi, più scuri, con il bordo di bitume
+            const float d0 = -3.0f + 4.0f * sorte(U(toppa), 6), d1 = d0 + 1.2f + 1.4f * sorte(U(toppa), 7);
+            const bool capo = q < 0.255f || q > 0.245f + 0.45f * a;
+            fra(d1, d0, I(ASFALTO, capo ? 1 : 2)), fra(d1, d1 - 0.05f, I(ASFALTO, 1)), fra(d0 + 0.05f, d0, I(ASFALTO, 1));
+        }
+    }
+    const float filo = std::max(0.11f, 0.9f / k), doppia = std::max(0.10f, 0.55f / k);
+    const std::uint8_t bianco = I(NEUTRO, aria > 1 ? 9 : 13), giallo = I(PAGLIA, aria > 1 ? 9 : 11);
+    for (const float d : {LINEA, -LINEA}) {
+        fra(d + filo * 0.5f, d - filo * 0.5f, bianco);
+        const auto graffio = U(static_cast<int>(s * 9.0f)) * 2 + (d > 0);   // vernice consumata: qualche scheggia sul bordo, mai un buco
+        if (misura > 16 && sorte(graffio, 3) < 0.13f) fra(d + filo * 0.5f, d + filo * (0.45f - 0.6f * sorte(graffio, 4)), I(NEUTRO, 9));
+    }
+    const bool sorpasso = std::abs(p_.in(s).curva) < 0.0012f;
+    if (misura * 0.3f > 1.5f) {
+        fra(0.18f + doppia * 0.5f, 0.18f - doppia * 0.5f, giallo);
+        if (!sorpasso || static_cast<int>(std::floor(s / 4.0f)) % 3 != 0) fra(-0.18f + doppia * 0.5f, -0.18f - doppia * 0.5f, giallo);
+    } else {
+        fra(0.9f / k, -0.9f / k, giallo);
+    }
+}
+
+// Graffi, sassolini, macchie: trattini fermi sulla strada, che passano sotto l'auto. Solo vicino, dove si leggono
+void Costa::segni(Tela& t, const Sguardo& g, float s, const std::vector<Stazione>& st) const {
+    const float verso = std::cos(p_.in(s).dir - g.dir) < 0 ? -1.0f : 1.0f;
+    for (int i = 52; i >= 0; --i) {
+        const int m = static_cast<int>(std::floor(s)) + static_cast<int>(verso) * i;
+        if (m < 0 || static_cast<float>(m) >= p_.lunghezza()) continue;
+        for (int j = 0; j < 22; ++j) {
+            const auto a = U(m), b = U(j * 7 + 100);
+            const float d = -7.0f + 14.6f * sorte(a, b), ss = static_cast<float>(m) + sorte(a, b + 1);
+            V3 p = p_.punto_a(ss, d);
+            p.z = p_.in(ss).p.z;
+            const auto q = g.proietta(p);
+            if (q.lontano < 2.0f || q.lontano > 50.0f) continue;
+            const float largo = (0.08f + 0.42f * sorte(a, b + 2)) * q.misura, y = q.y;
+            const int alto = std::max(1, static_cast<int>(0.05f * q.misura * (g.pos.z - p.z) / q.lontano));
+            if (largo < 1.5f) continue;
+            int fondo = 1 << 20;
+            for (const Stazione& z : st) if (verso * (z.s - ss) <= 0) fondo = z.fondo; else break;
+            const bool strada = std::abs(d) < p_.corsia - 0.1f, terra = std::abs(d) > GHIAIA;
+            const float chi = sorte(a, b + 3);
+            const std::uint8_t c = strada ? I(ASFALTO, chi < 0.5f ? 2 : chi < 0.85f ? 7 : 8) : terra ? (chi < 0.4f ? I(TERRA, 1) : chi < 0.7f ? I(TERRA, 6) : I(PAGLIA, 7)) : I(TERRA, chi < 0.5f ? 4 : 9);
+            for (int r = 0; r < alto; ++r) {
+                const int yy = static_cast<int>(y) + r;
+                if (yy < std::max(g.campo.y, static_cast<int>(g.orizzonte)) || yy >= std::min(g.campo.y + g.campo.h, fondo)) continue;
+                striscia(t.riga(yy), g.campo, q.x - largo * 0.5f, q.x + largo * (r % 2 ? 0.36f : 0.5f), c);
             }
         }
-        std::sort(sb.begin(), sb.end(), [](const Sbuffo& a, const Sbuffo& b) { return a.y - 0.4f * a.r > b.y - 0.4f * b.r; });   // i più bassi stanno davanti
-        const int y0 = std::max(0, static_cast<int>(el0 * P)), y1 = std::min(PANO_H - 1, static_cast<int>((el0 + 2 * alto) * P));
-        a_fasce(std::max(0, y1 - y0 + 1), [&](Fascia fa) {
-        for (int y = y0 + fa.y0; y < y0 + fa.y1; ++y)
-            for (int x = static_cast<int>(-1.3f * largo * P); x <= static_cast<int>(1.3f * largo * P); ++x) {
-                const float px = static_cast<float>(x) / P, py = static_cast<float>(y) / P - el0;
-                float cima = -1, nx = 0, ny = 0;
-                for (const Sbuffo& q : sb) {
-                    const float dx = (px - q.x) / q.r, dy = (py - q.y) / q.r, r2 = dx * dx + dy * dy;
-                    if (r2 < 1) cima = 1, nx = dx, ny = dy;   // si dipinge da dietro in avanti: gli orli restano tondi
-                }
-                if (cima < 0 || py < alto * (0.05f + 0.05f * fine_.morbido(px * 60.0f, static_cast<float>(k)))) continue;
-                const int xx = ((static_cast<int>((az0 + PIG) * P) + x) % PANO_L + PANO_L) % PANO_L;
-                const auto i = static_cast<std::size_t>(y) * PANO_L + static_cast<std::size_t>(xx);
-                if (pano_rampa_[i] != CIELO && (pano_rampa_[i] != NUVOLE || pano_monte_[i])) continue;   // dietro ai monti
-                const float nl = 0.75f * ny + verso * nx, fondo = py / alto;
-                pano_rampa_[i] = NUVOLE, pano_tono_[i] = std::min(15.0f, (nl > -0.12f ? 15.0f : nl > -0.52f ? 13.0f : 11.0f) - (fondo < 0.34f ? 5.0f * (0.34f - fondo) / 0.34f : 0.0f));
-            }
-        });
     }
+}
+
+// Un pezzo di guardrail fra due punti della strada: paletti, poi la lamiera ondulata colonna per colonna
+void Costa::fascia(Tela& t, const Sguardo& g, float s0, float s1, int fondo) const {
+    if (s0 > s1) std::swap(s0, s1);
+    const auto tr = std::upper_bound(guardrail_.begin(), guardrail_.end(), s1, [](float s, const Tratta& q) { return s < q.a; });
+    if (tr == guardrail_.end() || tr->a <= s0 || tr->da >= s1) return;
+    s0 = std::max(s0, tr->da), s1 = std::min(s1, tr->a);
+    const auto punto_di = [&](float s, float z) { V3 p = p_.punto_a(s, FILO_GUARDRAIL); p.z = p_.in(s).p.z + z; return g.proietta(p); };
+    auto a = punto_di(s0, 0.74f), b = punto_di(s1, 0.74f);
+    if (a.lontano < 0.9f && b.lontano < 0.9f) return;
+    if (a.lontano < 0.9f || b.lontano < 0.9f) {      // taglio davanti agli occhi
+        const float k = (0.9f - a.lontano) / (b.lontano - a.lontano), s = s0 + (s1 - s0) * k;
+        (a.lontano < b.lontano ? a : b) = punto_di(s, 0.74f);
+    }
+    fondo = std::min(fondo, g.campo.y + g.campo.h);
+    for (float s = std::ceil(s0 / 4.0f) * 4.0f; s < s1; s += 4.0f) {
+        const auto q = punto_di(s, 0.72f);
+        if (q.lontano < 1.5f) continue;
+        const int w = std::max(1, static_cast<int>(0.16f * q.misura)), h = static_cast<int>(0.74f * q.misura), x = static_cast<int>(q.x) - w / 2;
+        for (int y = std::max(g.campo.y, static_cast<int>(q.y)); y < std::min(fondo, static_cast<int>(q.y) + h + 1); ++y)
+            for (int xx = std::max(x, g.campo.x); xx < std::min(x + w, g.campo.x + g.campo.w); ++xx) t.riga(y)[xx] = I(TERRA, xx > x + w * 2 / 3 && w > 2 ? 7 : 1);
+        if (static_cast<int>(s) % 12 == 0 && w > 1)
+            for (int y = std::max(g.campo.y, static_cast<int>(q.y) - w); y < std::min(fondo, static_cast<int>(q.y)); ++y) striscia(t.riga(y), g.campo, static_cast<float>(x), static_cast<float>(x + w), I(LUCI, 8));
+    }
+    if (a.x > b.x) std::swap(a, b);
+    const int xa = std::max(g.campo.x, static_cast<int>(std::lround(a.x))), xb = std::min(g.campo.x + g.campo.w, std::max(static_cast<int>(std::lround(a.x)) + 1, static_cast<int>(std::lround(b.x))));
+    // dall'alto: filo in luce, onda, solco, onda, ombra. È in controluce: solo il bordo prende il tramonto
+    static constexpr int TONO[10] = {13, 9, 7, 6, 3, 8, 7, 6, 4, 2};
+    for (int x = xa; x < xb; ++x) {
+        const float k = b.x - a.x > 0.5f ? std::clamp((static_cast<float>(x) + 0.5f - a.x) / (b.x - a.x), 0.0f, 1.0f) : 0.0f, y0 = mescola(a.y, b.y, k), h = 0.32f * mescola(a.misura, b.misura, k);
+        const int ya = static_cast<int>(std::lround(y0)), n = std::max(1, static_cast<int>(std::lround(h)));
+        for (int i = 0; i < n; ++i) {
+            const int y = ya + i;
+            if (y < g.campo.y || y >= fondo) continue;
+            const int f = n < 3 ? (i == 0 ? 0 : 6) : i * 10 / n;
+            t.riga(y)[x] = f == 0 ? I(PAGLIA, 12) : I(CROMO, TONO[f]);
+        }
+    }
+}
+
+// I fili del telefono, da un palo all'altro
+void Costa::fili(Tela& t, const Sguardo& g, float s, float verso) const {
+    const auto cima = [&](float sp, float d, float z) { V3 p = p_.punto_a(sp, 9.4f + d); p.z = p_.in(sp).p.z + 1.6f + z; return p; };
+    for (std::size_t i = 0; i + 1 < pali_.size(); ++i) {
+        const float a = pali_[i], b = pali_[i + 1];
+        if (verso * (std::max(verso * a, verso * b) * verso - s) < 2 || std::abs(a - s) > 330) continue;
+        for (const auto& [d, z] : {std::pair{-1.35f, 8.95f}, std::pair{1.35f, 8.95f}, std::pair{-1.1f, 8.15f}, std::pair{1.1f, 8.15f}}) {
+            const V3 p = cima(a, d, z), q = cima(b, d, z);
+            Sguardo::Punto prima = g.proietta(p);
+            for (int j = 1; j <= 10; ++j) {
+                const float k = static_cast<float>(j) / 10;
+                V3 r = mescola(p, q, k);
+                r.z -= 3.0f * k * (1 - k);
+                const auto ora = g.proietta(r);
+                if (prima.lontano > 2 && ora.lontano > 2 && std::abs(ora.x) < 4000 && std::abs(prima.x) < 4000 && std::abs(ora.y) < 4000 && std::abs(prima.y) < 4000)
+                    t.linea(static_cast<int>(prima.x), static_cast<int>(prima.y), static_cast<int>(ora.x), static_cast<int>(ora.y), I(ora.lontano > 120 ? NUVOLE : ASFALTO, 1));
+                prima = ora;
+            }
+        }
+    }
+}
+
+void Costa::disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tinte& ombra, std::vector<Comparsa> scena) const {
+    const Rettangolo prima = t.ritaglio();
+    t.imposta_ritaglio(g.campo);
+    cielo(t, g, tempo, ombra), mare(t, g, tempo);
+    const bool piccolo = g.campo.w < 300;
+    const float verso = std::cos(p_.in(s).dir - g.dir) < 0 ? -1.0f : 1.0f, L = p_.lunghezza() - 0.01f, vista = piccolo ? 380.0f : 900.0f;
+
+    // le sezioni della strada, dal più vicino: ognuna copre le righe che le precedenti hanno lasciato libere
+    std::vector<Stazione> st;
+    int libero = g.campo.y + g.campo.h;                  // la riga più alta già dipinta
+    float ss = std::floor((s - verso * 4.0f) / 2.0f) * 2.0f;
+    Stazione dietro{};
+    bool c_e = false;
+    V3 pp{};
+    for (float percorsi = 0; percorsi < vista;) {
+        if (ss < 0 || ss > L) { if ((verso > 0 && ss > L) || (verso < 0 && ss < 0)) break; ss += verso * 2, percorsi += 2; continue; }
+        const auto q = p_.in(ss);
+        const float cosi = std::max(0.30f, std::abs(std::cos(q.dir - g.dir)));
+        auto z = g.proietta(q.p);
+        if (z.lontano > 1.0f) {
+            Stazione ora{ss, z.x, z.y, z.misura, verso * z.misura / cosi, libero};
+            if (!c_e && pp.x != 0) {                     // il primo pezzo comincia davanti agli occhi, non dietro
+                const auto w = g.proietta(pp);
+                const float k = (1.0f - w.lontano) / std::max(0.01f, z.lontano - w.lontano);
+                const auto v = g.proietta(mescola(pp, q.p, std::clamp(k, 0.0f, 1.0f)));
+                dietro = {ss - verso * 2 * (1 - k), v.x, v.y, v.misura, verso * v.misura / cosi, libero}, c_e = true;
+            }
+            if (c_e) {
+                const int alto = std::max(g.campo.y, static_cast<int>(std::ceil(ora.y - 0.5f)));
+                if (dietro.y - ora.y > 1e-3f)
+                    for (int y = libero - 1; y >= alto; --y) {
+                        const float k = std::clamp((dietro.y - (static_cast<float>(y) + 0.5f)) / (dietro.y - ora.y), 0.0f, 1.0f), m = mescola(dietro.misura, ora.misura, k);
+                        const float sp = mescola(dietro.s * dietro.misura, ora.s * ora.misura, k) / std::max(m, 1e-3f);   // corretta in prospettiva
+                        riga(t, g, y, mescola(dietro.x, ora.x, k), mescola(dietro.k, ora.k, k), sp, m);
+                    }
+                libero = std::min(libero, alto);
+            }
+            dietro = ora, c_e = true;
+            st.push_back(ora);
+        }
+        pp = q.p;
+        const float passo = z.lontano < 90 ? 2.0f : z.lontano < 220 ? 4.0f : z.lontano < 460 ? 8.0f : 16.0f, nuovo = std::floor(ss / passo) * passo + verso * passo;
+        percorsi += std::abs(nuovo - ss), ss = nuovo;
+    }
+    if (st.empty()) { t.imposta_ritaglio(prima); return; }
+    for (int y = std::max(g.campo.y, static_cast<int>(std::lround(g.orizzonte))); y < libero; ++y)   // oltre l'ultima sezione, dal lato del monte, è terra e non mare
+        striscia(t.riga(y), g.campo, verso > 0 ? -1e5f : st.back().x, verso > 0 ? st.back().x : 1e5f, I(TERRA, 6));
+    if (!piccolo) segni(t, g, s, st);
+
+    // gli sprite, dal più lontano. Le auto entrano al loro posto
+    std::sort(scena.begin(), scena.end(), [&](const Comparsa& a, const Comparsa& b) { return verso * a.s > verso * b.s; });
+    std::size_t prossima = 0;
+    if (!piccolo) fili(t, g, s, verso);
+    const auto per_s = [](const Cosa& c, float x) { return c.s < x; };
+    for (std::size_t i = st.size(); i-- > 0;) {
+        const float qui = st[i].s, oltre = i + 1 < st.size() ? st[i + 1].s : qui + verso * 16, da = std::min(qui, oltre), a = std::max(qui, oltre);
+        const auto c0 = std::lower_bound(cose_.begin(), cose_.end(), da, per_s), c1 = std::lower_bound(c0, cose_.end(), a, per_s);
+        while (prossima < scena.size() && verso * scena[prossima].s >= verso * oltre) scena[prossima++].incolla(t, st[i].fondo);
+        const auto qui_dentro = [&](const Cosa& c) {
+            while (prossima < scena.size() && verso * scena[prossima].s >= verso * c.s) scena[prossima++].incolla(t, st[i].fondo);
+            metti(t, c, g, st[i].fondo, ombra);
+        };
+        fascia(t, g, da, a, st[i].fondo);
+        if (verso > 0) for (auto c = c1; c != c0;) qui_dentro(*--c);
+        else for (auto c = c0; c != c1; ++c) qui_dentro(*c);
+        while (prossima < scena.size() && verso * scena[prossima].s >= verso * qui) scena[prossima++].incolla(t, st[i].fondo);
+    }
+    while (prossima < scena.size()) scena[prossima++].incolla(t, 1 << 20);
+    t.imposta_ritaglio(prima);
+}
+
+// Di fianco. Dal monte si ha il mare davanti e si va verso sinistra; dal mare si hanno davanti le rocce e si va verso destra, e la ringhiera è alle spalle.
+// Ogni riga di terra è a una distanza sola, quindi ha un colore solo
+void Costa::disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, double tempo, const Tinte& ombra, std::vector<Comparsa> scena) const {
+    const Rettangolo prima = t.ritaglio();
+    t.imposta_ritaglio(g.campo);
+    cielo(t, g, tempo, ombra), mare(t, g, tempo);
+    const float h = g.pos.z - p_.in(s).p.z;
+    const float lato = d_occhio > 0 ? 1.0f : -1.0f;
+    const auto x_di = [&](float ss, float misura) { return g.cx - lato * (ss - s) * misura; };
+    for (int y = g.campo.y + g.campo.h - 1; y > static_cast<int>(g.orizzonte); --y) {
+        const float misura = (static_cast<float>(y) + 0.5f - g.orizzonte) / h, d = d_occhio - lato * g.focale / misura;
+        if (d < CIGLIO) break;
+        std::uint8_t* r = t.riga(y);
+        const float a = std::abs(d), filo = 0.075f + 0.5f / misura;
+        const bool strada = a < p_.corsia;
+        std::uint8_t c = strada ? I(ASFALTO, std::abs(a - 1.0f) < 0.25f || std::abs(a - 2.45f) < 0.25f ? 3 : 4) : a < GHIAIA ? I(TERRA, 6) : I(TERRA, 3);
+        if (std::abs(a - LINEA) < filo) c = I(NEUTRO, 13);
+        if (std::abs(a - 0.18f) < filo) c = I(PAGLIA, 11);
+        striscia(r, g.campo, 0, 1e5f, c);
+        for (int m = static_cast<int>(s - 480 / misura) - 1; m < static_cast<int>(s + 480 / misura) + 2; ++m)   // trattini fermi a terra, una manciata per metro e per riga
+            for (int j = 0; j < 2; ++j) {
+                const float q = sorte(U(m), U(y * 5 + j)), lungo = (0.10f + 0.5f * sorte(U(m), U(y * 5 + j + 2000))) * misura;
+                if (q > (strada ? 0.10f : 0.22f)) continue;
+                const float x = x_di(static_cast<float>(m) + q * 9, misura);
+                striscia(r, g.campo, x, x + lungo, strada ? I(ASFALTO, j ? 2 : 6) : a < GHIAIA ? I(TERRA, j ? 4 : 9) : j ? I(TERRA, 1) : I(PAGLIA, 7));
+            }
+    }
+    const auto al = [&](float ss, float d) { const float z = lato * (d_occhio - d), m = g.focale / z; return Sguardo::Punto{x_di(ss, m), g.orizzonte + h * m, m, z}; };
+    static const Tinte UGUALI = tinte_uguali();
+    const auto incolla_cosa = [&](const Cosa& c) {
+        const auto q = al(c.s, c.d);
+        if (std::abs(q.x - g.cx) < 480 + 30 * q.misura) foglio_.incolla(t, c.id, q.misura, {q.x, q.y - c.z * q.misura, 1, 0, 1 << 20, c.specchiata}, UGUALI, ombra);
+    };
+    if (lato < 0) {                                      // il lato del monte, dal più lontano
+        std::vector<const Cosa*> v;
+        for (const Cosa& c : cose_)
+            if (c.d > 5 && std::abs(c.s - s) < 130 && c.nome[0] != 'f') v.push_back(&c);     // le frecce di curva si leggono solo dalla strada
+        std::stable_sort(v.begin(), v.end(), [](const Cosa* a, const Cosa* b) { return a->d > b->d; });
+        for (const Cosa* c : v) incolla_cosa(*c);
+        for (Comparsa& c : scena) c.incolla(t, 1 << 20);
+        t.imposta_ritaglio(prima);
+        return;
+    }
+    const auto da = [&](float limite, bool oltre) {      // le cose sul lato del mare, prima quelle oltre il guardrail
+        for (const Cosa& c : cose_)
+            if (c.d < -5.0f && (c.d < FILO_GUARDRAIL - 0.1f) == oltre && std::abs(c.s - s) < limite && c.nome[0] != 'c' && c.nome[0] != 'f' && c.nome[0] != 'd') incolla_cosa(c);
+    };
+    da(40, true);
+    const float m = g.focale / (d_occhio - FILO_GUARDRAIL), y0 = g.orizzonte + (h - 0.74f) * m;
+    for (float p = std::floor((s - 480 / m) / 4) * 4; p < s + 480 / m; p += 4) {
+        const bool chiuso = std::any_of(guardrail_.begin(), guardrail_.end(), [&](const Tratta& q) { return p >= q.da && p + 4 <= q.a + 0.1f; });
+        if (!chiuso) continue;
+        const float x = x_di(p, m), xb = x_di(p + 4, m);
+        for (int y = static_cast<int>(y0); y < static_cast<int>(y0 + 0.74f * m); ++y) striscia(t.riga(y), g.campo, x - 0.16f * m, x, I(TERRA, 1));
+        static constexpr int TONO[10] = {13, 9, 7, 6, 3, 8, 7, 6, 4, 2};
+        const int n = std::max(3, static_cast<int>(0.32f * m));
+        for (int i = 0; i < n; ++i) striscia(t.riga(static_cast<int>(y0) + i), g.campo, xb, x, i == 0 ? I(PAGLIA, 12) : I(CROMO, TONO[i * 10 / n]));
+    }
+    da(40, false);
+    for (Comparsa& c : scena) c.incolla(t, 1 << 20);
+    t.imposta_ritaglio(prima);
 }
 
 }  // namespace octane

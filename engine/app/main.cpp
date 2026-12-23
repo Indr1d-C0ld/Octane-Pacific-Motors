@@ -1,7 +1,7 @@
 // OCTANE, simulatore. Guida libera sulla Litoranea.
-//   octane [--auto id] [--colore nome] [--rivale id|nessuno] [--da m]
+//   octane [--auto id] [--colore nome] [--rivale id|nessuno] [--da m] [--vista nome]
 //   octane --foto cartella [...]    senza finestra: guida da solo e scrive un'immagine a ogni istante chiesto con --a 5,12,20 (s)
-//                                   [--vista abitacolo|inseguimento|bassa|laterale|elicottero|muso|tutte] [--velocita km/h] [--lancio km/h] [--pulita]
+//                                   [--vista inseguimento|abitacolo|fianco|tutte] [--velocita km/h] [--lancio km/h] [--pulita]
 
 #include <SDL3/SDL.h>
 
@@ -93,7 +93,7 @@ int gioca(Guida& g) {
 }  // namespace
 
 int main(int argc, char** argv) try {
-    std::string auto_id = "ford_mustang_fastback_1965", colore, foto, vista = "abitacolo", istanti = "8", rivale = "dodge_charger_daytona_1969";
+    std::string auto_id = "ford_mustang_fastback_1965", colore, foto, vista = "inseguimento", istanti = "8", rivale = "dodge_charger_daytona_1969";
     float da = 12.0f;
     double velocita = 100, lancio = 0;
     bool pulita = false;
@@ -112,11 +112,15 @@ int main(int argc, char** argv) try {
         else if (a == "--pulita") pulita = true;
         else throw std::runtime_error("opzione sconosciuta " + a);
     }
+    if (vista != "inseguimento" && vista != "abitacolo" && vista != "fianco" && vista != "tutte") throw std::runtime_error("vista sconosciuta " + vista);
     Guida g(auto_id, colore, "litoranea", da, lancio / 3.6, rivale == "nessuno" ? "" : rivale);
-    if (foto.empty()) return gioca(g);
+    if (foto.empty()) {
+        if (vista != "tutte") g.inquadra(vista == "abitacolo" ? Inquadratura::abitacolo : vista == "fianco" ? Inquadratura::fianco : Inquadratura::inseguimento);
+        return gioca(g);
+    }
 
     std::filesystem::create_directories(foto);
-    const std::vector<std::string> nomi{"abitacolo", "inseguimento", "bassa", "laterale", "elicottero", "muso"};
+    const std::vector<std::string> nomi{"inseguimento", "abitacolo", "fianco"};
     Tela t;
     double tempo = 0;
     std::stringstream ss(istanti);

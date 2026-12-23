@@ -62,6 +62,7 @@ public:
     Stile_ruota ruota;
     std::vector<std::pair<std::string, Rgb>> colori;
     std::string colore;                     // quello di listino con cui si presenta
+    std::string targa = "OCT 965";
     Rgb seconda{26, 26, 30};                // fasce, tetto o parafanghi
 
     // Pose predefinite: ferma, dritta, all'assetto di progetto
@@ -75,18 +76,20 @@ public:
         Posa inversa_ombra;
         V3 occhio;                          // la camera nel riferimento della cassa
         V3 sole, su;
+        float grana = 1.0f;                 // pixel del quadro per ogni pixel dello sprite: le linee sottili si allargano di conseguenza
         bool dall_interno = false;          // dal posto di guida: solo cofano, parafanghi e ruote davanti
     };
     static constexpr int LATO_OMBRA = 160;
     static constexpr float CAMPO_OMBRA = 9.0f;   // m
 
     void prepara(Vista& v, const AspettoAuto& a, const Camera& c, const Luce& l) const;
-    void disegna(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const;
+    void disegna_scocca(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const;
+    void disegna_ruote(Quadro& q, Fascia f, const Vista& v, const Camera& c, const Luce& l, std::uint8_t oggetto) const;
     // Quanto è in ombra il punto del suolo p (mondo), 0..1
     static float ombra_al_suolo(const Vista& v, V3 p);
 
     // Scocca, paraurti e ruote: da dove a dove, m. A destra non ci sono retrovisori, quindi la larghezza si misura di là
-    struct Ingombro { float lungo, largo; };
+    struct Ingombro { float lungo, largo, centro; };   // centro: x a metà della lunghezza
     Ingombro ingombro() const;
 
     V3 occhio_guida() const { return occhio_; }     // gli occhi di chi guida, nel riferimento della cassa

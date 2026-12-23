@@ -49,31 +49,48 @@ Palette Palette::carica(const std::string& percorso) {
 }
 
 void Palette::vernicia(Rampa banco, Rgb colore) {
-    // Come le campiture degli originali: inchiostro al tono 0, un'ombra ancora satura al 4, il colore pieno all'8, poi la luce
-    const Lab base = oklab(colore), ink{0.10, base.a * 0.25, base.b * 0.25}, ombra{base.l * 0.62, base.a * 0.86, base.b * 0.86};
-    const Lab chiaro{base.l + 0.52 * (0.97 - base.l), base.a * 0.72, base.b * 0.72}, lampo{0.985, base.a * 0.12, base.b * 0.12};
+    // Le vernici di gioco/: l'ombra scivola nel prugna, la luce nell'arancio e nella crema del tramonto. Il colore pieno sta al tono 6
+    // Nero, bianco e grigio non prendono il prugna né la brace: restano freddi, come l'asfalto
+    const Lab base = oklab(colore);
+    const double viva = std::clamp(std::hypot(base.a, base.b) / 0.07, 0.0, 1.0), alto = std::max(base.l * 1.10, 0.27);
+    const Lab prugna = mescola(oklab({12, 12, 24}), oklab({30, 12, 36}), viva), crema = oklab({255, 246, 226}), brace = mescola(oklab({168, 178, 204}), oklab({255, 160, 90}), viva);
+    const Lab pieno{std::min(alto, 0.90), base.a * 1.16, base.b * 1.16}, ombra = mescola({pieno.l * 0.60, pieno.a * 0.80, pieno.b * 0.80}, prugna, 0.28);
+    const Lab chiaro = mescola({pieno.l + 0.36 * (0.97 - pieno.l), pieno.a * 0.90, pieno.b * 0.90}, brace, 0.24), caldo = mescola(chiaro, crema, 0.62);
     for (int i = 0; i < 16; ++i)
-        imposta(banco * 16 + i, da_oklab(i <= 4 ? mescola(ink, ombra, i / 4.0) : i <= 8 ? mescola(ombra, base, (i - 4) / 4.0) : i <= 12 ? mescola(base, chiaro, (i - 8) / 4.0) : mescola(chiaro, lampo, (i - 12) / 3.0)));
+        imposta(banco * 16 + i, da_oklab(i <= 2 ? mescola(prugna, ombra, i / 2.0) : i <= 6 ? mescola(ombra, pieno, (i - 2) / 4.0) : i <= 11 ? mescola(pieno, chiaro, (i - 6) / 5.0)
+                                                                                                    : i <= 13 ? mescola(chiaro, caldo, (i - 11) / 2.0) : mescola(caldo, crema, (i - 13) / 2.0)));
 }
 
-void Foschia::calcola(const Palette& p, Rgb orizzonte) {
-    std::array<Lab, 256> voci;
-    for (int i = 0; i < 256; ++i) voci[static_cast<std::size_t>(i)] = oklab(p.rgb(i));
-    const Lab velo = oklab(orizzonte);
-    for (int lv = 0; lv < LIVELLI; ++lv) {
-        for (int i = 0; i < 256; ++i) {
-            const auto k = static_cast<std::size_t>(lv) * 256 + static_cast<std::size_t>(i);
-            if (lv == 0) { dati_[k] = static_cast<std::uint8_t>(i); continue; }
-            const Lab c = mescola(voci[static_cast<std::size_t>(i)], velo, static_cast<double>(lv) / (LIVELLI - 1));
-            double migliore = 1e9;
-            for (int j = 16; j < 256; ++j) {   // mai i colori dell'interfaccia né le vernici, che cambiano con le auto
-                if ((j / 16 >= VERNICE_A && j / 16 <= VERNICE_C && j / 16 != i / 16) || j / 16 == LUCI) continue;
-                const Lab& v = voci[static_cast<std::size_t>(j)];
-                const double d = 1.3 * (v.l - c.l) * (v.l - c.l) + (v.a - c.a) * (v.a - c.a) + (v.b - c.b) * (v.b - c.b);
-                if (d < migliore) migliore = d, dati_[k] = static_cast<std::uint8_t>(j);
-            }
-        }
+namespace {
+// Il colore fisso più vicino: mai l'interfaccia, le vernici (cambiano con le auto) o i fanali
+std::uint8_t vicino(const Palette& p, Lab c) {
+    double migliore = 1e9;
+    int u = 16;
+    for (int j = 16; j < 256; ++j) {
+        if (j / 16 >= VERNICE_A) continue;
+        const Lab v = oklab(p.rgb(j));
+        const double d = 1.3 * (v.l - c.l) * (v.l - c.l) + (v.a - c.a) * (v.a - c.a) + (v.b - c.b) * (v.b - c.b);
+        if (d < migliore) migliore = d, u = j;
     }
+    return static_cast<std::uint8_t>(u);
+}
+}  // namespace
+
+void Palette::ritingi(Tinte& t, Rampa da, Rgb colore) const {
+    Palette p = *this;
+    p.vernicia(da, colore);
+    for (int i = 0; i < 16; ++i) t[static_cast<std::size_t>(da * 16 + i)] = vicino(*this, oklab(p.rgb(da * 16 + i)));
+}
+
+Tinte Palette::ombra(double quanto) const {
+    Tinte t{};
+    const Lab sera = oklab({12, 12, 30});
+    for (int i = 0; i < 256; ++i) {
+        const int r = i / 16;
+        t[static_cast<std::size_t>(i)] = r == SISTEMA || r == LUCI ? vicino(*this, mescola(oklab(rgb(i)), sera, quanto))
+                                                                 : static_cast<std::uint8_t>(r * 16 + static_cast<int>((i % 16) * (1.0 - quanto)));   // la stessa materia, più in basso nella sua rampa
+    }
+    return t;
 }
 
 }  // namespace octane

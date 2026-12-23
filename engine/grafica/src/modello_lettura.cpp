@@ -40,6 +40,7 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
     ModelloAuto m;
     m.nome = t["nome"].value_or(std::string{});
     m.colore = t["colore"].value_or(std::string{});
+    m.targa = t["targa"].value_or(m.targa);
     m.passo = num(t, "passo", 0);
     if (m.passo <= 0) errore(percorso, "manca il passo");
     m.muso_ = num(t, "bombatura_muso", 0.04), m.coda_ = num(t, "bombatura_coda", 0.03);

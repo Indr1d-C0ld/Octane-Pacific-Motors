@@ -12,6 +12,7 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 | `passo`, `carreggiata = [ant, post]` | come nella scheda |
 | `arco = [[raggio, rialzo], [raggio, rialzo]]` | passaruota anteriore e posteriore; raggio 0 se i parafanghi sono pezzi a sé |
 | `bombatura_muso`, `bombatura_coda` | quanto il centro sporge rispetto ai lati, visto dall'alto |
+| `targa` | testo scritto sulla targa negli sprite: lettere maiuscole, cifre e spazi, al massimo sette caratteri |
 | `seconda_tinta` | fasce, parafanghi, tetto: materia `vernice2` |
 | `[ruota]` | `raggio`, `larghezza`, `cerchio`, `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `verniciata` |
 | `[colori]` | nome = [rosso, verde, blu]. I nomi sono quelli dei listini dell'epoca, i valori sono stime a occhio: grado C |
@@ -43,6 +44,14 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 
 ## Controllo
 
+La maquette non si vede in gioco: serve all'officina per scattare le fotografie da cui nascono gli sprite. Una tavola di prova:
+
 ```bash
-engine/build/app/fotografo data/modelli/<id>.toml /tmp/<id>.bmp --tavola
+python3 tools/stile/fogli.py --prova <id> /tmp/<id>.png 0,20,-35,90 1,3,5 alta
+```
+
+Per rifare tutti i fogli di un'auto, dopo averne cambiato la forma:
+
+```bash
+python3 tools/stile/fogli.py <id>
 ```

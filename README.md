@@ -136,7 +136,7 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione** e una prima **guida libera** sulla Litoranea, senza gare, traffico né suono. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
-![Il posto di guida della Mustang Fastback 1965 sulla Litoranea, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
+![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
 Il nucleo:
 
@@ -149,17 +149,21 @@ Il nucleo:
 
 Le schede sono sei su sessanta: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
-La grafica è un tributo a Street Rod e Street Rod II, con le regole scritte in [02_STILE.md](docs/02_STILE.md):
+La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'ambiente è quello della versione Python, portato a 960 × 540. Le regole sono in [02_STILE.md](docs/02_STILE.md):
 
-- si guida dall'abitacolo, diverso per ogni auto, con lo specchietto che mostra davvero chi sta dietro. Un file per auto in [`data/abitacoli/`](data/abitacoli/FORMATO.md);
-- campiture piatte, contorni neri e scacchiera al posto delle sfumature, dentro una tavolozza di 16 rampe da 16 toni;
-- mondo e auto in tre dimensioni, disegnati dal programma pixel per pixel;
+- **niente poligoni a schermo**: fondale che scorre, mare a righe, strada a strisce e sprite dal più lontano al più vicino;
+- **1.428 vedute per auto**: 84 angolazioni, più misure e due altezze d'occhio. L'auto gira, si allontana e si inclina cambiando disegno;
+- **vernici e luci dei freni** scambiando gli indici della tavolozza;
+- fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP: [formato](data/sprite/FORMATO.md);
+- tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
 - un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Per ora accompagna e non sa scansarsi: non c'è ancora una gara;
-- carrozzerie descritte da poche linee e da segni in metri, un file per auto in [`data/modelli/`](data/modelli/FORMATO.md). Sono tre: Mustang Fastback 1965, Charger Daytona 1969 e Ford V8 Tudor 1932. Una prova confronta le misure con la scheda tecnica;
-- assetto, ruote, sterzo, luci dei freni e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
-- dopo un urto la riga in basso ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
+- tre auto pronte: Mustang Fastback 1965, Charger Daytona 1969 e Ford V8 Tudor 1932. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
+- assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
+- dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
 
-![Gli abitacoli di Mustang, Charger Daytona e Ford V8 1932, e la vista da dietro](docs/img/simulatore_abitacoli.png)
+![La stessa auto vista da tante angolazioni](docs/img/simulatore_vedute.png)
+
+![I tre posti di guida e la vista di fianco](docs/img/simulatore_abitacoli.png)
 
 Progetto e tappe sono in [00_VISIONE.md](docs/00_VISIONE.md), il censimento di luoghi e attività in [01_LUOGHI_E_ATTIVITA.md](docs/01_LUOGHI_E_ATTIVITA.md).
 
@@ -177,20 +181,20 @@ engine/build/collaudo
 engine/build/app/octane --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
 ```
 
-Con `--rivale nessuno` si guida da soli.
+Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista.
 
 | Tasto | Effetto |
 |---|---|
 | Frecce o WASD | gas, freno e sterzo |
 | Q, E | marcia sotto, marcia sopra |
 | Spazio, Maiusc | freno a mano, frizione |
-| V | cambia inquadratura |
+| V | cambia vista: da dietro, abitacolo, di fianco |
 | G | guida automatica |
 | R | rimette l'auto in corsia, riparata e con almeno dieci litri di benzina |
 | F1 | aiuti: Turismo, Sportivo, Esperto |
 | F2, F11, P | strumenti, schermo intero, pausa |
 
-Il disegno usa solo il processore: circa 115 ms di calcolo a quadro dall'abitacolo, divisi fra i core disponibili. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro ha richiesto in media fra 44 e 85 ms secondo il carico, cioè 12–22 quadri al secondo. La fluidità su una macchina scarica è da misurare.
+Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede in media 6 ms da dietro, 5 ms di fianco e 15 ms dall'abitacolo; con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
 
 ## Sviluppo e test
 
