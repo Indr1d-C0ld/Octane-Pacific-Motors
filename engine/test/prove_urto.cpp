@@ -213,6 +213,67 @@ TEST_CASE("danni: restano, fanno tirare l'auto, e la riparazione li toglie") {
     CHECK(v.stato().urto.ammaccatura[MUSO_S] == 0.0);
 }
 
+TEST_CASE("danni salvati: un'auto nuova riparte ammaccata e storta come l'altra") {
+    const Scheda& s = auto_(MUSTANG);
+    const Barriera b = di_traverso(TipoBarriera::muro, 30, 15);
+    Comandi c;
+    c.marcia = 0;
+    Veicolo rotta(s);
+    rotta.lancia(25, 3);
+    for (int i = 0; i < 480; ++i) rotta.passo(c, {}, {&b, 1});
+    const StatoUrto prima = rotta.stato().urto;
+    REQUIRE(prima.storta[0] > 0);
+
+    Veicolo nuova(s);
+    nuova.danni(prima.ammaccatura, prima.storta);
+    CHECK(nuova.stato().urto.ammaccatura == prima.ammaccatura);
+    CHECK(nuova.stato().urto.storta == prima.storta);
+    CHECK(nuova.stato().urto.urti == 0);
+    CHECK(nuova.stato().urto.forza == 0.0);
+    CHECK(nuova.stato().urto.sfondata == -1);
+    for (const PuntoUrto& p : nuova.stato().urto.punti) CHECK_FALSE(p.attivo);
+
+    // Tira dalla stessa parte e quanto quella che ha preso il colpo; i danni non svaniscono guidando
+    const auto deriva = [&](Veicolo& v) {
+        v.lancia(20, 3);
+        const double da = v.stato().imbardata;
+        for (int i = 0; i < 480; ++i) v.passo(c);
+        return v.stato().imbardata - da;
+    };
+    const double sua = deriva(nuova);
+    CHECK(std::abs(sua) > 0.02);
+    CHECK(sua == doctest::Approx(deriva(rotta)).epsilon(0.1));
+    CHECK(nuova.stato().urto.storta == prima.storta);
+
+    // Un altro colpo si somma a quelli di prima
+    Veicolo ancora(s);
+    ancora.danni(prima.ammaccatura, prima.storta);
+    ancora.lancia(25, 3);
+    for (int i = 0; i < 480; ++i) ancora.passo(c, {}, {&b, 1});
+    CHECK(ancora.stato().urto.urti > 0);
+    CHECK(ancora.stato().urto.ammaccatura[MUSO_S] > prima.ammaccatura[MUSO_S]);
+
+    // Con i propri danni non cambia niente, con zero torna sana
+    ancora.danni(ancora.stato().urto.ammaccatura, ancora.stato().urto.storta);
+    CHECK(ancora.stato().urto.ammaccatura[MUSO_S] > prima.ammaccatura[MUSO_S]);
+    ancora.danni({}, {});
+    CHECK(ancora.stato().urto.ammaccatura[MUSO_S] == 0.0);
+    CHECK(ancora.stato().urto.storta[0] == 0.0);
+}
+
+TEST_CASE("danni salvati: un salvataggio guasto non fa un'auto impossibile") {
+    Veicolo v(auto_(MUSTANG));
+    const double nan = std::nan(""), inf = INFINITY;
+    v.danni({9.0, -1.0, 9.0, nan, inf, 0.1, 0.1, -inf}, {5.0, nan});
+    const StatoUrto& u = v.stato().urto;
+    CHECK(u.ammaccatura == std::array<double, SPIGOLI>{0.80, 0.0, 0.40, 0.0, 0.40, 0.1, 0.1, 0.0});
+    CHECK(u.storta[0] == doctest::Approx(3.0 * PI / 180.0));
+    CHECK(u.storta[1] == 0.0);
+    v.lancia(20, 3);
+    for (int i = 0; i < 480; ++i) v.passo({});
+    CHECK(std::isfinite(v.stato().x));
+}
+
 TEST_CASE("recinto: comandi a caso fra quattro muri, nessuna auto esce o esplode") {
     std::vector<std::future<std::string>> f;
     for (const Scheda& s : catalogo())

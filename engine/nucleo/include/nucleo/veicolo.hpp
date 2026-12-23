@@ -82,6 +82,8 @@ public:
     void lancia(double velocita, int marcia);                // in moto rettilineo, tutto già in rotazione
 
     void ripara() { st_.urto = {}; }                         // toglie ammaccature e ruote storte
+    // I danni di un'altra copia della stessa auto o di un salvataggio, riportati nei limiti degli urti veri. Nessun contatto in corso
+    void danni(const std::array<double, SPIGOLI>& ammaccatura, const std::array<double, 2>& storta);
     double rifornisci(double litri);                         // restituisce quanti ce ne stanno
     void raffredda(double ambiente);                         // motore spento da una notte; la benzina non cambia
     void liquidi(const StatoLiquidi& s) { st_.liquidi = s; }   // da un'altra copia della stessa auto o da un salvataggio

@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 
+#include "lamiera.hpp"
+
 namespace octane {
 
 namespace {
@@ -35,6 +37,15 @@ Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(
     st_.liquidi = liquidi_.a_regime();
     st_.omega_motore = s_.motore.omega_minimo;
     for (int i = 0; i < 4; ++i) st_.ruote[i].carico = statico_[i];
+}
+
+void Veicolo::danni(const std::array<double, SPIGOLI>& ammaccatura, const std::array<double, 2>& storta) {
+    StatoUrto nuovo;   // a parte: gli argomenti possono essere quelli di questa stessa auto
+    for (int i = 0; i < SPIGOLI; ++i)
+        if (ammaccatura[i] > 0.0) nuovo.ammaccatura[i] = std::min(ammaccatura[i], limite(i));
+    for (int i = 0; i < 2; ++i)
+        if (std::isfinite(storta[i])) nuovo.storta[i] = std::clamp(storta[i], -STORTA_MASSIMA, STORTA_MASSIMA);
+    st_.urto = nuovo;
 }
 
 double Veicolo::rifornisci(double litri) {
