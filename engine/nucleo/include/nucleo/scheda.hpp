@@ -98,6 +98,18 @@ struct DatiSterzo {
     double angolo_massimo = 0.58;   // rad alla ruota
 };
 
+// Quello che leggono gli strumenti. Se la scheda non lo dice valgono questi numeri, buoni per una V8 degli anni Sessanta
+struct DatiLiquidi {
+    double serbatoio = 64.0;        // litri
+    double acqua = 15.0;            // litri nel circuito
+    double termostato = 82.0;       // °C a cui comincia ad aprirsi; zero: non c'è
+    double ebollizione = 120.0;     // °C con il suo tappo; 100 senza pressione
+    double calore_acqua = 0.24;     // quota del calore della benzina che finisce nell'acqua
+    double radiatore = 1.0;         // 1: a piena potenza e 60 miglia/h tiene l'acqua 75 gradi sopra l'aria
+    double olio_minimo = 1.3;       // bar al minimo, a motore caldo
+    double olio_valvola = 3.8;      // bar a cui taglia la valvola
+};
+
 // Le riviste non misuravano tutte lo stesso numero: una prova è un intervallo fra la migliore e la peggiore pubblicate
 struct Intervallo {
     double minimo = 0.0, massimo = 0.0;
@@ -131,6 +143,7 @@ struct Scheda {
     DatiFreni freni;
     DatiAero aero;
     DatiSterzo sterzo;
+    DatiLiquidi liquidi;
     ProveEpoca prove;
     std::map<std::string, Fonte> fonti;   // «sezione» o «sezione.campo»
 

@@ -95,6 +95,12 @@ portanza_post = 0.06
 rapporto = 15.7
 angolo_massimo_gradi = 36
 
+[liquidi]
+serbatoio_l = 87.0
+acqua_l = 16.0
+olio_minimo_bar = 1.5
+olio_valvola_bar = 4.4
+
 [prove]
 da_0_a_60_s = 10.0
 quarto_miglio_s = 17.0
@@ -123,3 +129,6 @@ prove = "A Car Life, luglio 1961; la velocità massima è una stima della rivist
 "aerodinamica.cx" = "C dalle 175 libbre di resistenza totale a 60 miglia/h di Car Life"
 "aerodinamica.portanza_ant" = "C stima"
 "aerodinamica.portanza_post" = "C stima"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "C 23 galloni, a memoria, da confermare"
+"liquidi.olio_valvola_bar" = "C come il 440 della stessa famiglia"

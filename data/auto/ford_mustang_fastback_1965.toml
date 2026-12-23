@@ -94,6 +94,12 @@ portanza_post = 0.08
 rapporto = 21.7
 angolo_massimo_gradi = 34
 
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 14.2
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.8
+
 [prove]
 da_0_a_60_s = [7.5, 9.0]
 quarto_miglio_s = [15.7, 17.0]
@@ -128,3 +134,7 @@ prove = "B 225 CV: 9,0 s; 16,5 s a 80; 110 miglia/h, da theshelbycars.com senza 
 "sospensioni_post.estensione_ns_m" = "C stima"
 "sospensioni_post.sterzata_rollio" = "C stima"
 "telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 16 galloni: The Henry Ford, 1965 Mustang"
+"liquidi.olio_valvola_bar" = "B 35-55 libbre a caldo, 35-60 secondo altre tabelle: carmemories.com, 289 Engine Specifications"
+"liquidi.ebollizione_c" = "C tappo da 13 libbre, stang-parts.de"

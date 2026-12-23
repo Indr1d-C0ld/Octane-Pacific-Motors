@@ -7,6 +7,7 @@
 
 #include "nucleo/freni.hpp"
 #include "nucleo/gomma.hpp"
+#include "nucleo/liquidi.hpp"
 #include "nucleo/motore.hpp"
 #include "nucleo/scheda.hpp"
 #include "nucleo/trasmissione.hpp"
@@ -66,8 +67,12 @@ struct StatoVeicolo {
     double rapporto_da = 0.0;                           // automatico: rapporto di partenza della cambiata
     double coppia_albero = 0.0;                         // Nm all'uscita del cambio
     double carburante = 0.0;                            // litri consumati
+    StatoLiquidi liquidi;
     StatoUrto urto;
 };
+
+struct PostoAuto;
+struct ContattoAuto;
 
 class Veicolo {
 public:
@@ -77,6 +82,9 @@ public:
     void lancia(double velocita, int marcia);                // in moto rettilineo, tutto già in rotazione
 
     void ripara() { st_.urto = {}; }                         // toglie ammaccature e ruote storte
+    double rifornisci(double litri);                         // restituisce quanti ce ne stanno
+    void raffredda(double ambiente);                         // motore spento da una notte; la benzina non cambia
+    void liquidi(const StatoLiquidi& s) { st_.liquidi = s; }   // da un'altra copia della stessa auto o da un salvataggio
 
     const Scheda& scheda() const { return s_; }
     const Sagoma& sagoma() const { return sagoma_; }
@@ -91,11 +99,14 @@ public:
     double braccio_post() const { return b_; }
 
 private:
+    friend void scontra(Veicolo& a, const PostoAuto& pa, Veicolo& b, const PostoAuto& pb, ContattoAuto& c);
+    void colpisci(const ForzaUrto& f, double h);             // una spinta esterna che dura h
     void sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h);
     double coppia_motrice(const Comandi& c, const std::array<double, 4>& resistente, double h);
 
     Scheda s_;
     Motore motore_;
+    Liquidi liquidi_;
     std::optional<Convertitore> convertitore_;
     Sagoma sagoma_;
     StatoVeicolo st_;

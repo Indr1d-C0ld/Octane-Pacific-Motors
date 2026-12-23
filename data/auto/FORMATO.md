@@ -27,6 +27,7 @@ Un file per auto, `data/auto/<id>.toml`, con `id` nella forma `marca_modello_ann
 | `[freni]` | `ant`, `post` (`tamburo`, `tamburo_servo`, `disco`), `decelerazione_g` a pedale pieno e freni freddi, `ripartizione_ant`, `massa_ant_kg`, `massa_post_kg` |
 | `[aerodinamica]` | `cx`, `area_m2`, `portanza_ant`, `portanza_post` (positiva se alleggerisce) |
 | `[sterzo]` | `rapporto`, `angolo_massimo_gradi` |
+| `[liquidi]` (facoltativa) | `serbatoio_l`, `acqua_l`, `termostato_c` (0 se non c'è), `ebollizione_c` con il suo tappo, `calore_acqua` (quota del calore della benzina), `radiatore` (1 = a piena potenza e 60 miglia/h tiene l'acqua 75 °C sopra l'aria), `olio_minimo_bar` al minimo a caldo, `olio_valvola_bar` |
 | `[prove]` | `da_0_a_60_s`, `quarto_miglio_s`, `quarto_miglio_mph`, `massima_mph`, `frenata_60_piedi`, e i tempi parziali di una prova sola: `tempi_mph`, `tempi_s` |
 
 La curva di coppia non si scrive: passa per la coppia massima (dove la pendenza è zero) e per la potenza massima (dove la pendenza vale −coppia/regime), che la fissano nel tratto che conta.
@@ -55,6 +56,32 @@ Contro guardrail, scarpate e muri la sagoma dell'auto è un rettangolo con gli a
 | Scarpata a 80 km/h e 12°: velocità dopo un secondo | 59 km/h | 59 km/h | 62 km/h |
 
 La rigidezza del guardrail è tarata sulla piega di circa 3 piedi indicata da una nota della FHWA del 18/5/1989 per una berlina di 4.500 libbre a 60 miglia/h: riguarda pali d'acciaio e l'ho letta solo nel riassunto di una ricerca, quindi è da ricontrollare (grado C). Attriti, terra della scarpata e piega oltre cui il guardrail si apre (1,35 m) sono stime (grado C).
+
+Fra due auto (`nucleo/scontro.hpp`) si schiacciano entrambe le carrozzerie, in proporzione a quanto sono cedevoli, e la spinta è uguale e contraria. In folle, un secondo dopo il contatto:
+
+| Prova | Prima auto | Seconda auto |
+|---|---|---|
+| Frontale a 40 km/h ciascuna, Imperial contro Ford 1932 | continua a 10 km/h, muso −0,27 m, 17 g | respinta a 17 km/h, muso −0,52 m, 34 g |
+| Tamponamento a 50 km/h, Mustang su Mustang ferma | 22 km/h, muso −0,19 m | 27 km/h, coda −0,22 m |
+| Colpo sul fianco a 50 km/h, 1,2 m davanti al baricentro, Mustang su Mustang ferma | 23 km/h, muso −0,16 m | 18 km/h, fianco −0,24 m, gira su sé stessa |
+| Sportellata a 90 km/h e 4°, Imperial contro Mustang | 89 km/h, nessun segno | 88 km/h, nessun segno |
+
+L'attrito fra le lamiere (0,45) e la rigidezza di fianchi e coda sono stime (grado C).
+
+## Liquidi
+
+Benzina, acqua e olio servono agli strumenti e non cambiano le prestazioni. Fa eccezione il serbatoio vuoto, che spegne il motore. Valori calcolati a regime:
+
+| Auto | In viaggio a 88 km/h, 20 °C: acqua, olio, pressione, consumo | A tutto gas e 97 km/h per mezz'ora, 35 °C: acqua, olio |
+|---|---|---|
+| Ford V8 1932 | 66 °C, 67 °C, 2,1 bar, 11,0 l/h | **bolle a 100 °C**, 101 °C |
+| Valiant 1961 | 84 °C, 80 °C, 3,9 bar, 9,6 l/h | 102 °C, 105 °C |
+| Imperial 1961 | 83 °C, 83 °C, 4,3 bar, 15,9 l/h | 103 °C, 128 °C |
+| Corvette 1963 | 82 °C, 84 °C, 3,8 bar, 17,1 l/h | 104 °C, 140 °C |
+| Mustang 1965 | 83 °C, 81 °C, 3,7 bar, 13,2 l/h | 103 °C, 119 °C |
+| Daytona 1969 | 83 °C, 86 °C, 4,3 bar, 21,7 l/h | 103 °C, 130 °C |
+
+Hanno una fonte i serbatoi (tranne quello dell'Imperial, a memoria), l'acqua di Ford 1932 e Corvette e la pressione dell'olio della Mustang. Radiatori, termostati, scambi di calore e il resto sono stime (grado C). Il consumo al minimo, fra 0,6 e 1,8 l/h, è probabilmente basso.
 
 ## Controllo
 

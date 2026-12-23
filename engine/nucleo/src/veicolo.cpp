@@ -11,7 +11,7 @@ bool davanti(int i) { return i == AS || i == AD; }
 bool sinistra(int i) { return i == AS || i == PS; }
 }  // namespace
 
-Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(s_.motore) {
+Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(s_.motore), liquidi_(s_.liquidi, motore_) {
     const DatiTelaio& t = s_.telaio;
     massa_ = t.massa + carico;
     // Le persone siedono circa a metà passo
@@ -32,8 +32,23 @@ Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(
     for (int i = 0; i < 4; ++i) statico_[i] = massa_ * GRAVITA * (davanti(i) ? b_ : a_) / t.passo / 2.0;
     if (s_.trasmissione.tipo == TipoCambio::automatico)
         convertitore_.emplace(s_.trasmissione.omega_stallo, motore_.coppia_piena(s_.trasmissione.omega_stallo), s_.trasmissione.moltiplicazione);
+    st_.liquidi = liquidi_.a_regime();
     st_.omega_motore = s_.motore.omega_minimo;
     for (int i = 0; i < 4; ++i) st_.ruote[i].carico = statico_[i];
+}
+
+double Veicolo::rifornisci(double litri) {
+    const double entrano = std::clamp(litri, 0.0, std::max(0.0, s_.liquidi.serbatoio - st_.liquidi.benzina));
+    st_.liquidi.benzina += entrano;
+    return entrano;
+}
+
+void Veicolo::raffredda(double ambiente) {
+    const double benzina = st_.liquidi.benzina;
+    st_.liquidi = liquidi_.a_freddo(ambiente);
+    st_.liquidi.benzina = benzina;
+    st_.acceso = false;
+    st_.omega_motore = 0.0;
 }
 
 double Veicolo::giri() const { return st_.omega_motore * 60.0 / (2.0 * PI); }
@@ -66,11 +81,14 @@ void Veicolo::passo(const Comandi& c, const Fondo& f, std::span<const Barriera> 
         st_.marcia = marcia;
         st_.cambiata = t.tempo_cambiata;
     }
-    if (c.avviamento && !st_.acceso) {
+    if (c.avviamento && !st_.acceso && st_.liquidi.benzina > 0.0) {
         st_.acceso = true;
         st_.omega_motore = std::max(st_.omega_motore, s_.motore.omega_minimo);
     }
+    const double consumati = st_.carburante;
     for (int i = 0; i < SOTTOPASSI; ++i) sottopasso(c, f, barriere, PASSO / SOTTOPASSI);
+    liquidi_.avanza(st_.liquidi, {st_.omega_motore, st_.carburante - consumati, st_.u, f.ambiente}, motore_, PASSO);
+    if (st_.liquidi.benzina <= 0.0) st_.acceso = false;
     st_.tempo += PASSO;
     st_.cambiata = std::max(0.0, st_.cambiata - PASSO);
 }
@@ -118,6 +136,16 @@ double Veicolo::coppia_motrice(const Comandi& c, const std::array<double, 4>& re
     st_.coppia_albero = uscita / t.ponte;
     // Il rendimento toglie in tiro e in rilascio
     return uscita >= 0.0 ? uscita * t.rendimento : uscita / t.rendimento;
+}
+
+void Veicolo::colpisci(const ForzaUrto& f, double h) {
+    st_.ax += f.fx / massa_;
+    st_.ay += f.fy / massa_;
+    st_.u += h * f.fx / massa_;
+    st_.v += h * f.fy / massa_;
+    st_.r += h * f.mz / jz_;
+    st_.vrollio += h * f.mx / jx_;
+    st_.vbeccheggio += h * f.my / jy_;
 }
 
 void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h) {

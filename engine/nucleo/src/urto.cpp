@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 
+#include "lamiera.hpp"
+
 namespace octane {
 
 namespace {
@@ -27,39 +29,7 @@ constexpr Materiale materiale(TipoBarriera t) {
     }
 }
 
-constexpr double ELASTICO = 0.09;      // m di lamiera e paraurti che tornano a posto: circa 8 km/h contro un muro
-constexpr double INGRESSO = 0.35;      // m: più in là vuol dire che l'auto era già dietro la barriera
-constexpr double SCARICA = 500.0;      // N: sotto, l'auto sfiora e basta
 constexpr double SOLCO = 2.0;          // m di strisciata dopo i quali la barriera davanti è di nuovo intatta
-
-double restituzione(double affondamento) {   // 0,45 nei contatti leggeri, 0,12 quando la lamiera si accartoccia
-    return 0.45 - 0.33 * std::clamp((affondamento / ELASTICO - 1.0) / 2.0, 0.0, 1.0);
-}
-
-// Quanto è rigido ogni spigolo rispetto a uno del muso
-double quota(int i) { return i <= MUSO_D ? 1.0 : i <= FIANCO_PD ? 0.75 : 0.9; }
-
-// I danni crescono mentre il colpo cresce, senza aspettare che l'auto si stacchi
-double accartocciata(double lamiera) { return std::max(0.0, lamiera - ELASTICO); }
-double colpo_ruota(double picco) { return 0.5 * PI / 180.0 * std::clamp(picco / 60e3 - 1.0, 0.0, 4.0); }
-
-void segna(StatoUrto& st, int i, double lamiera, double forza) {
-    PuntoUrto& p = st.punti[i];
-    if (lamiera > p.lamiera) {
-        const double limite = i <= MUSO_D || i >= CODA_S ? 0.80 : 0.40;
-        st.ammaccatura[i] = std::min(limite, st.ammaccatura[i] + accartocciata(lamiera) - accartocciata(p.lamiera));
-        p.lamiera = lamiera;
-    }
-    if (forza > p.picco) {
-        if (i <= FIANCO_AD) {   // un colpo forte vicino alla ruota la storce, e l'auto tira
-            const bool sinistra = i % 2 == 0;
-            double& a = st.storta[sinistra ? 0 : 1];
-            const double limite = 3.0 * PI / 180.0;
-            a = std::clamp(a + (sinistra ? 1.0 : -1.0) * (colpo_ruota(forza) - colpo_ruota(p.picco)), -limite, limite);
-        }
-        p.picco = forza;
-    }
-}
 
 }  // namespace
 
@@ -128,15 +98,8 @@ ForzaUrto avanza_urto(StatoUrto& st, const Sagoma& s, std::span<const Barriera> 
             // Strisciando, lo spigolo trova barriera ancora diritta: l'impronta vecchia resta indietro
             p.massima += (dentro - p.massima) * (1.0 - parte) * std::min(1.0, std::abs(lungo) * h / SOLCO);
         }
-        if (forza > SCARICA) {
-            if (st.libera > 0.3) {
-                ++st.urti;
-                st.velocita = std::max(0.0, verso);
-                st.energia = st.piega = st.picco_g = 0.0;
-            }
-            st.libera = 0.0;
-        }
-        segna(st, i, p.massima * parte, forza);
+        conta(st, forza, verso);
+        segna(st, p, i, p.massima * parte, forza);
         st.piega = std::max(st.piega, p.massima * (1.0 - parte));
         if (p.massima * (1.0 - parte) > m.cedimento) cede = b->id;
         const double striscia = -m.attrito * forza * lungo / (std::abs(lungo) + 0.5);

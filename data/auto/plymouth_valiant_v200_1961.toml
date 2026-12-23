@@ -91,6 +91,12 @@ portanza_post = 0.08
 rapporto = 20
 angolo_massimo_gradi = 34
 
+[liquidi]
+serbatoio_l = 53.0
+acqua_l = 11.5
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.9
+
 [prove]
 da_0_a_60_s = [13.9, 18.0]
 massima_mph = 98
@@ -115,3 +121,7 @@ freni = "C tamburi da 9 pollici a memoria, da verificare; forza stimata"
 aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx stimato"
 sterzo = "B 20:1, Wikipedia; angolo stimato"
 prove = "B 0-60 da 13,9 s (Road & Track, da un riassunto) a 17-18 s (Curbside Classic); massima di circa 98 miglia/h, Motor Sport, novembre 1960"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 14 galloni, valiant.org, letto nel riassunto di una ricerca; l'anno non è scritto, ma il passo di 106,5 pollici è quello del 1960-62"
+"liquidi.olio_minimo_bar" = "C il manuale citato su slantsix.org chiede almeno 8 libbre al minimo"
+"liquidi.olio_valvola_bar" = "C 30-70 libbre a 2.000 giri, manuale citato su slantsix.org"

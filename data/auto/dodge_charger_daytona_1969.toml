@@ -94,6 +94,12 @@ portanza_post = -0.20
 rapporto = 18.8
 angolo_massimo_gradi = 34
 
+[liquidi]
+serbatoio_l = 72.0
+acqua_l = 16.1
+olio_minimo_bar = 1.6
+olio_valvola_bar = 4.5
+
 [prove]
 da_0_a_60_s = [6.0, 7.2]
 quarto_miglio_s = [13.9, 14.5]
@@ -121,3 +127,7 @@ aerodinamica = "C portanza stimata; area dalle misure esterne (0,81 per larghezz
 sterzo = "C stima"
 prove = "B quarto di miglio e 60-0 da Road Test 12/69, citata da FastestLaps e musclecarfacts.com; estremi dalla Charger R/T 440 di Motor Trend (6,1 s; 13,9 s a 101,4) e di Car Life (7,2 s)"
 "telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 19 galloni: ultimatespecs.com, Charger 1969 con il 440"
+"liquidi.acqua_l" = "C valore del 7,2 litri su Challenger, auto-data.net"
+"liquidi.olio_valvola_bar" = "C pompa ad alta pressione, 45-65 libbre a 2.000 giri sul 440 del 1967, forabodiesonly.com"

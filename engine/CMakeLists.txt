@@ -30,7 +30,9 @@ add_library(nucleo STATIC
   nucleo/src/motore.cpp
   nucleo/src/trasmissione.cpp
   nucleo/src/freni.cpp
+  nucleo/src/liquidi.cpp
   nucleo/src/urto.cpp
+  nucleo/src/scontro.cpp
   nucleo/src/veicolo.cpp
   nucleo/src/aiuti.cpp
   nucleo/src/collaudo.cpp)
@@ -55,7 +57,7 @@ enable_testing()
 # doctest si compila una volta sola, i programmi di prova lo riusano
 add_library(doctest_main OBJECT test/doctest_main.cpp)
 target_include_directories(doctest_main SYSTEM PRIVATE terzi)
-foreach(prova nucleo schede collaudo urto)
+foreach(prova nucleo schede collaudo urto scontro liquidi)
   add_executable(prove_${prova} test/prove_${prova}.cpp $<TARGET_OBJECTS:doctest_main>)
   target_include_directories(prove_${prova} SYSTEM PRIVATE terzi)
   target_link_libraries(prove_${prova} PRIVATE nucleo Threads::Threads)
@@ -64,6 +66,8 @@ endforeach()
 add_test(NAME nucleo COMMAND prove_nucleo)
 add_test(NAME schede COMMAND prove_schede)
 add_test(NAME urto COMMAND prove_urto)
+add_test(NAME scontro COMMAND prove_scontro)
+add_test(NAME liquidi COMMAND prove_liquidi)
 # I casi del collaudo sono lunghi: ctest li lancia insieme. I primi tre usano le stesse misure e stanno in un processo solo
 add_test(NAME collaudo_auto COMMAND prove_collaudo "--test-case=epoca:*,carattere:*,curva:*")
 foreach(gruppo determinismo stabilità ferma carichi aiuti freni motore)

@@ -133,7 +133,7 @@ Scheda Scheda::carica(const std::string& percorso) {
     }
     const std::string file = std::filesystem::path(percorso).filename().string();
     static const std::set<std::string> sezioni{"auto", "motore", "trasmissione", "telaio", "sospensioni_ant", "sospensioni_post", "gomme",
-                                               "freni", "aerodinamica", "sterzo", "prove", "fonti"};
+                                               "freni", "aerodinamica", "sterzo", "liquidi", "prove", "fonti"};
     for (const auto& [k, v] : t)
         if (!sezioni.count(std::string(k.str()))) throw std::runtime_error(file + ": sezione sconosciuta [" + std::string(k.str()) + "]");
 
@@ -262,6 +262,21 @@ Scheda Scheda::carica(const std::string& percorso) {
         v.chiudi();
     }
     {
+        Sezione q(t, file, "liquidi", false);
+        DatiLiquidi& d = s.liquidi;
+        d.serbatoio = q.numero("serbatoio_l", 20, 160, d.serbatoio);
+        d.acqua = q.numero("acqua_l", 5, 35, d.acqua);
+        d.termostato = q.numero("termostato_c", 0, 100, d.termostato);
+        d.ebollizione = q.numero("ebollizione_c", 98, 135, d.ebollizione);
+        d.calore_acqua = q.numero("calore_acqua", 0.10, 0.45, d.calore_acqua);
+        d.radiatore = q.numero("radiatore", 0.4, 2.0, d.radiatore);
+        d.olio_minimo = q.numero("olio_minimo_bar", 0.2, 3.0, d.olio_minimo);
+        d.olio_valvola = q.numero("olio_valvola_bar", 1.0, 7.0, d.olio_valvola);
+        q.chiudi();
+        if (d.termostato + 10.0 > d.ebollizione) q.errore("termostato_c", "deve aprirsi del tutto prima dell'ebollizione");
+        if (d.olio_minimo >= d.olio_valvola) q.errore("olio_minimo_bar", "deve stare sotto olio_valvola_bar");
+    }
+    {
         Sezione p(t, file, "prove", false);
         s.prove.t_0_60 = p.intervallo("da_0_a_60_s", 2, 60, 1.0);
         s.prove.t_quarto = p.intervallo("quarto_miglio_s", 8, 40, 1.0);
@@ -284,7 +299,7 @@ Scheda Scheda::carica(const std::string& percorso) {
         s.fonti[std::string(k.str())] = {(*riga)[0], riga->substr(2)};
     }
     for (const std::string& sezione : sezioni)
-        if (sezione != "auto" && sezione != "fonti" && !s.fonti.count(sezione))
+        if (sezione != "auto" && sezione != "fonti" && (sezione != "liquidi" || t.contains("liquidi")) && !s.fonti.count(sezione))
             throw std::runtime_error(file + ": [fonti] manca la voce «" + sezione + "»");
     return s;
 }

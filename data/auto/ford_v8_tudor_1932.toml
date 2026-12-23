@@ -91,6 +91,16 @@ portanza_post = 0.05
 rapporto = 13
 angolo_massimo_gradi = 30
 
+[liquidi]
+serbatoio_l = 53.0
+acqua_l = 20.8
+termostato_c = 0
+ebollizione_c = 100
+calore_acqua = 0.33
+radiatore = 0.65
+olio_minimo_bar = 0.6
+olio_valvola_bar = 2.1
+
 [prove]
 massima_mph = [76, 80]
 da_0_a_60_s = 16.8
@@ -117,3 +127,9 @@ aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono
 sterzo = "A 13:1 dal Ford V8 Instruction Book 1932; angolo dal diametro di volta di 39 piedi"
 prove = "B The Motor, carrozzeria Victoria: 16,8 s e 76 miglia/h, da un riassunto; The Autocar, cabriolet, quasi 80. Una roadster provata da V-8 Times impiegava 23 s da 10 a 60"
 "telaio.sbalzo_ant_mm" = "C stima, con il paraurti"
+liquidi = "A serbatoio 14 galloni e acqua 22 quarti: libretto, Henry Ford Museum, ophelia.sdsu.edu, 1932/specs.html"
+"liquidi.termostato_c" = "C circolazione a termosifone aiutata da pompe, senza termostato; tappo senza pressione"
+"liquidi.calore_acqua" = "C stima: gli scarichi attraversano il blocco e scaldano l'acqua più che negli altri motori"
+"liquidi.radiatore" = "C stima, dai surriscaldamenti noti dei primi V8"
+"liquidi.olio_minimo_bar" = "C circa 10 libbre a motore caldo, da racconti di proprietari su fordbarn.com"
+"liquidi.olio_valvola_bar" = "C 25-30 libbre a 30 miglia/h, da manuali citati su fordbarn.com"

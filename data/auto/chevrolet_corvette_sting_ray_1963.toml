@@ -93,6 +93,12 @@ portanza_post = 0.05
 rapporto = 16
 angolo_massimo_gradi = 34
 
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 14.7
+olio_minimo_bar = 1.4
+olio_valvola_bar = 4.0
+
 [prove]
 da_0_a_60_s = [5.8, 6.0]
 quarto_miglio_s = [14.0, 14.9]
@@ -127,3 +133,6 @@ freni = "C forza stimata; ripartizione dalle superfici dei tamburi, 116 e 84 pol
 aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx a memoria, da verificare"
 sterzo = "A 16:1, Motor Sport, aprile 1964; angolo stimato"
 prove = "A Motor Sport, aprile 1964 (6,0 s, 14,0 s a 98 miglia/h); Road & Track, ottobre 1962, citata da Autotrader (5,9 s, 14,9 s a 95 miglia/h, 142 miglia/h)"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 20 galloni, 36 con N03, corvsport.com, 1963-corvette-specifications"
+"liquidi.acqua_l" = "B 15,5 quarti senza riscaldamento, corvsport.com, stessa pagina"
