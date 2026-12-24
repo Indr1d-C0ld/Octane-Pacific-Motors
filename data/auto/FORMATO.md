@@ -18,9 +18,9 @@ Un file per auto, `data/auto/<id>.toml`, con `id` nella forma `marca_modello_ann
 
 | Sezione | Campi |
 |---|---|
-| `[auto]` | `nome`, `marca`, `allestimento`, `anno`, `indice` (posto nel catalogo dei 60) |
-| `[motore]` | `sigla`, `cilindrata_cc`, `cilindri`, `compressione`, `potenza_hp`, `potenza_giri`, `coppia_lbft`, `coppia_giri` (lordi, come pubblicati), `resa` (dal lordo al volano con gli accessori), `inerzia_kgm2`, `minimo_giri`, `massimo_giri`; se qualcosa soffia nel motore: `soffio` (`turbo`, `centrifugo`), `sovrapressione_bar` a tutto gas e, solo per il turbo, `soffio_giri` (sotto non spinge) e `ritardo_soffio_s` |
-| `[trasmissione]` | `tipo` (`manuale`, `automatico`), `rapporti`, `retromarcia`, `ponte`, `rendimento`, `tempo_cambiata_s`; manuale: `frizione_nm`; automatico: `stallo_giri`, `moltiplicazione`, `cambiate_giri` (facoltativo, a tutto gas); `trazione` (`posteriore` se manca, `anteriore`, `integrale`), con l'integrale anche `ridotte` (rapporto del riduttore, 1 se non c'è); `autobloccante`, `precarico_nm`, `rampa` (facoltativi) |
+| `[auto]` | `nome`, `marca`, `allestimento`, `anno`, `indice` (posto nel catalogo, diverso per ogni auto) |
+| `[motore]` | `sigla`, `cilindrata_cc`, `cilindri`, `compressione`, `potenza_hp`, `potenza_giri`, `coppia_lbft`, `coppia_giri` (lordi, come pubblicati), `resa` (dal lordo al volano con gli accessori), `inerzia_kgm2`, `minimo_giri`, `massimo_giri`; se qualcosa soffia nel motore: `soffio` (`turbo`, `centrifugo`), `sovrapressione_bar` a tutto gas e, solo per il turbo, `soffio_giri` (sotto non spinge) e `ritardo_soffio_s`; solo per il centrifugo, facoltativo, `soffio_pieno_giri` (da lì il regolatore tiene ferma la pressione; se manca, al regime di potenza) |
+| `[trasmissione]` | `tipo` (`manuale`, `automatico`), `rapporti`, `retromarcia`, `ponte`, `rendimento`, `tempo_cambiata_s`; manuale: `frizione_nm`; automatico: `stallo_giri`, `moltiplicazione`, `cambiate_giri` (facoltativo, a tutto gas), `parte_in` (facoltativo: 2 se a gas parziale si muove in seconda); `trazione` (`posteriore` se manca, `anteriore`, `integrale`), con l'integrale anche `ridotte` (rapporto del riduttore, 1 se non c'è); `autobloccante`, `precarico_nm`, `rampa` (facoltativi) |
 | `[telaio]` | `massa_kg` in ordine di marcia, `carico_prova_kg` (facoltativo, 150), `ripartizione_ant`, `passo_mm`, `carreggiata_ant_mm`, `carreggiata_post_mm`, `baricentro_mm`, `lunghezza_mm`, `larghezza_mm`, `altezza_mm`, `sbalzo_ant_mm` (facoltativo, dall'asse anteriore alla punta del muso; se manca, il 43% di quanto l'auto sporge dal passo), `inerzia_imbardata_kgm2` (facoltativo, se manca si stima) |
 | `[sospensioni_ant]`, `[sospensioni_post]` | `schema` (`rigido`, `indipendente`, dietro anche `oscillante`), `molla_n_mm` **alla ruota**, `barra_n_mm`, `compressione_ns_m`, `estensione_ns_m`, `corsa_mm`, `centro_rollio_mm`, `antiaffondamento`, `sterzata_rollio`, `cedevolezza_gradi_kn`; con `oscillante`: `semiasse_mm` dal giunto alla ruota e `campanatura_gradi` (facoltativo, positiva se la ruota è aperta in alto), ma niente `centro_rollio_mm`, che segue dalla geometria |
 | `[gomme]` | `misura`, `tipo`, `raggio_mm` sotto carico, `carico_nominale_n`, `aderenza`, `quota_laterale`, `coda`, `deriva_picco_gradi`, `scorrimento_picco`, `sensibilita_carico`, `rotolamento`, `rigidezza_n_mm`, `massa_ruota_kg` |
@@ -44,7 +44,8 @@ Potenza e coppia pubblicate comprendono già turbo o compressore: la scheda dice
 - **Integrale inseribile.** Due comandi, `integrale` e `ridotte`. Senza differenziale centrale i due assi girano uguali per forza. Le ridotte entrano ed escono solo sotto 1,5 m/s e portano con sé le quattro ruote motrici. Le prove su strada si fanno con due ruote motrici.
 - **Semiassi oscillanti.** In curva la ruota esterna spinge la cassa verso l'alto lungo il suo semiasse; la cassa sale, le ruote si coricano dalla parte sbagliata e la coda perde presa. Si sente soprattutto chiudendo il gas.
 - **Turbo.** La pressione segue i gas di scarico con un ritardo, più lungo ai bassi giri. Se il motore vuole la miscela e questa finisce, resta con 0,07 bar. Si riempie con `Veicolo::rabbocca(litri)`.
-- **Compressore centrifugo.** Legato ai giri dalla cinghia: nessun ritardo, e pressione che va con il loro quadrato.
+- **Compressore centrifugo.** Legato ai giri dalla cinghia: nessun ritardo, e pressione che va con il loro quadrato. I McCulloch degli anni Cinquanta avevano un regolatore: il VS57 arrivava a 10 giri per ogni giro del motore, restava sotto i 30.000 e non passava le 5 libbre (0,34 bar), quindi la pressione è piena già verso i 3.000 giri. Si scrive con `soffio_pieno_giri`. Il VR57 delle Ford del 1957 regolava il rapporto nel riduttore a sfere invece che nella puleggia; la sua pressione non l'ho trovata.
+- **Partenza in seconda** (Ford-O-Matic a tre rapporti, 1951–57). Con `parte_in = 2` la prima entra solo con il pedale oltre il 90%, e alzando il piede si torna in seconda. Le prove su strada sono a gas a fondo e non cambiano.
 - **Giunto idraulico** (Hydra-Matic): è un automatico con `moltiplicazione = 1`.
 - **Raffreddamento ad aria.** `stato().liquidi.acqua` diventa la temperatura delle teste. L'aria la fa la ventola, quindi contano i giri più della velocità, e anche l'olio si raffredda lì.
 
@@ -60,9 +61,9 @@ Le prove usano sette auto campione in `engine/test/campioni/` e, per il giunto i
 | Ford Bronco 1966 | integrale e ridotte | 10,1 | – | 75 | – | 103 | – |
 | Oldsmobile Jetfire 1962 | turbo con miscela | 9,0 | 9,0 | 86 | – | 109 | 110 |
 | Chevrolet Corvair Corsa 1965 | turbo, motore dietro, aria | 10,2 | 10,2–10,9 | 79 | 79 (tarata) | 109 | 114 |
-| Studebaker Avanti R2 1963 | compressore centrifugo | 8,6 | 7,3 | 93 | 88 | 106 | – |
+| Studebaker Avanti R2 1963 | compressore centrifugo | 8,6 | 7,3–7,9 | 93 | 88–93 | 116 | – |
 
-Non tornano l'Avanti (0–60 più lento del 18% e uscita più veloce del 6%: sbagliano in due sensi, e la sola potenza non basta a spiegarlo) e i quarti di miglio di Toronado e Corvair, che la simulazione fa più svelti del 4–6%.
+L'Avanti ora torna sul quarto (16,0 s contro 16,1–16,2) e sull'uscita. La scheda si fermava a 5.400 giri, ma la linea rossa era a 6.000: le serviva un cambio marcia in più prima delle 60 miglia/h. Resta indietro del 9% sullo 0–60, tutto nei primi metri: da 70 a 90 miglia/h lo scarto è entro quattro decimi. Non tornano i quarti di miglio di Toronado e Corvair, che la simulazione fa più svelti del 4–6%.
 
 ## Valori comuni quando manca il dato (grado C)
 
@@ -127,7 +128,7 @@ Il primo comando compila e lancia le prove; il secondo rifà le prove su strada 
 
 ## Che cosa torna e che cosa no
 
-Aggiornato al 24/12/2026, diciotto schede.
+Aggiornato al 24/12/2026, ventiquattro schede.
 
 | Auto | 0–60 (s) | epoca | quarto di miglio (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|---|
@@ -149,6 +150,12 @@ Aggiornato al 24/12/2026, diciotto schede.
 | Ford Falcon Futura 1963 | 16,0 | 16,1–17,5 | 20,2 | – | 67 | 65 | 92 | 85 |
 | Chevrolet Chevelle SS 396 1968 | 6,4 | 6,6 | 14,8 | 14,8 | 98 | 99 | 138 | 120 |
 | Shelby GT500 1969 | 6,9 | 5,5–6,9 | 14,7 | 13,9–14,6 | 98 | 100–103 | 133 | 115–130 |
+| Mercury Monterey Special Custom Coupe 1954 | 12,0 | – | 18,5 | – | 73 | – | 103 | – |
+| Dodge Polara 500 1962 | 7,8 | 7,7–8,1 | 15,6 | 15,4–16,5 | 92 | 91 | 130 | – |
+| Ford Fairlane 500 Club Victoria 1957 | 11,1 | 11,1 | 17,9 | – | 79 | – | 114 | – |
+| Ford Thunderbird 1957 | 9,0 | – | 16,6 | – | 83 | – | 112 | – |
+| Chevrolet Camaro SS 350 Sport Coupe 1967 | 8,3 | 7,8–8,0 | 15,9 | 15,4–16,1 | 90 | 87–90 | 116 | 120 |
+| Mercury Cougar XR-7 GT 1967 | 7,9 | 7,7–8,1 | 15,8 | 15,4–16,0 | 91 | 89–91 | 124 | 115–123 |
 
 Tempi parziali, in secondi da fermo:
 
@@ -160,17 +167,25 @@ Tempi parziali, in secondi da fermo:
 | Imperial, simulazione | 4,2 | 5,8 | 7,5 | 10,3 | 13,4 | 17,0 | 22,6 | 29,8 |
 | Corvette 1956, *Road & Track* 7/1956 | 2,7 | 3,9 | 5,3 | 7,3 | 9,8 | 12,4 | 16,0 | 20,7 |
 | Corvette 1956, simulazione | 3,4 | 4,5 | 5,8 | 7,6 | 10,4 | 12,9 | 16,0 | 21,3 |
+| Camaro, *Car and Driver* 11/1966 | 2,8 | 4,1 | 5,9 | 7,8 | 10,4 | 13,3 | 17,6 | 23,0 |
+| Camaro, simulazione | 3,3 | 4,4 | 6,2 | 8,3 | 10,2 | 13,4 | 16,3 | 20,0 |
+| Cougar GT automatica, *Car Life* 7/1967 | 3,3 | 4,5 | 5,8 | 7,7 | 9,8 | 12,7 | 16,3 | 21,2 |
+| Cougar GT automatica, simulazione a parte | 3,5 | 4,7 | 6,0 | 7,9 | 10,1 | 12,7 | 16,3 | 20,8 |
 
 Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (Mustang da 210 e 271 CV, Charger R/T), perché non ho trovato una prova completa dell'auto esatta. Quelli della Shelby sono di due sorelle con lo stesso 428: la Mach 1 automatica, più leggera e con il ponte corto, e la GT500 KR 1968 a quattro marce. Quelli della Falcon vengono da due 170 diverse. Per la Styleline non c'è nessuna prova d'epoca, solo stime in rete, scritte nella scheda; peso, motore, cambio e sterzo vengono invece dai fogli di fabbrica.
 
-**Tarati:** la `resa` dell'Imperial e quella del Charger 1966 sulla velocità d'uscita di *Car Life*, quella dell'Impala sull'uscita di una Impala 1961 con lo stesso motore, il Cx della Ford sulla velocità massima, la `resa` della Corvette 1956 sull'uscita delle due riviste, `resa` e `rendimento` della Oldsmobile 88, insieme, sullo 0–60 e sulla massima. Il questionario di fabbrica darebbe una `resa` di 0,955 (129 cavalli con gli accessori su 135) e il cambio renderebbe 0,85; si usano 0,88 e 0,92, che alle ruote danno quasi lo stesso, perché altrimenti gli scarichi d'officina non cambierebbero niente. Il limite di giri della Chevelle (6.800) è una stima che decide se le 60 miglia/h si raggiungono in prima: con 6.500 lo 0–60 passa da 6,4 a 7,0 s, quindi neanche il suo 0–60 conta. Per tutte queste voci lo scarto non è una verifica.
+**Tarati:** la `resa` dell'Imperial e quella del Charger 1966 sulla velocità d'uscita di *Car Life*, quella dell'Impala sull'uscita di una Impala 1961 con lo stesso motore, il Cx della Ford sulla velocità massima, la `resa` della Corvette 1956 sull'uscita delle due riviste, quella della Camaro sull'uscita di *Motor Trend* 5/1967, quella della Cougar sull'uscita di tre sorelle con lo stesso 390 (una tre marce e due automatiche), quella della Thunderbird, 0,66, su una sorella automatica da 245 CV (e la Fairlane prende la stessa, perché ha lo stesso 312), i freni del Monterey sui 190 piedi di *Car Life*, `resa` e `rendimento` della Oldsmobile 88, insieme, sullo 0–60 e sulla massima. Il questionario di fabbrica darebbe una `resa` di 0,955 (129 cavalli con gli accessori su 135) e il cambio renderebbe 0,85; si usano 0,88 e 0,92, che alle ruote danno quasi lo stesso, perché altrimenti gli scarichi d'officina non cambierebbero niente. Il limite di giri della Chevelle (6.800) è una stima che decide se le 60 miglia/h si raggiungono in prima: con 6.500 lo 0–60 passa da 6,4 a 7,0 s, quindi neanche il suo 0–60 conta. Per tutte queste voci lo scarto non è una verifica.
 
 **Eccezione alla potenza pubblicata.** `potenza_hp` è quella lorda dichiarata dalla casa, tranne che per la Shelby GT500: la Ford dichiarava 335 cavalli, notoriamente pochi, e la scheda usa i 410 stimati da Roger Huntington e da Bill Barr, con `resa` 0,82 (grado B). Con 335 e una `resa` di 0,90 i tempi sono quasi gli stessi.
 
 **Non torna, e resta scritto:**
 - **Ford 1932, 0–60.** *The Motor* dà 16,8 s, letto in un riassunto; la simulazione ne impiega molti di più. Con 65 CV e circa 1.275 kg in prova quel tempo non sembra possibile, e una roadster provata da *V-8 Times*, più leggera, impiegava 23 s da 10 a 60 miglia/h. Serve la prova originale.
 - **Charger 1966, velocità massima.** Esce più alta del 7% di quella pubblicata.
-- **I primi metri.** La Corvette 1956 arriva a 30 miglia/h sette decimi dopo quella di *Road & Track*, e fino a 80 resta indietro fra tre e sei decimi. Meno marcato, vale anche per Charger, Impala e Corvette 1963. Far spendere al collaudatore i giri del volano cambia meno di un decimo: la causa non l'ho trovata.
+- **I primi metri.** Quasi tutte le auto arrivano a 30 miglia/h da tre a sette decimi dopo le riviste; la più lontana è la Corvette 1956, che fino a 80 resta indietro fra tre e sei decimi. Le cause sono due, e diverse da un'auto all'altra. La Corvette ha il gas tutto aperto e non arriva al limite delle gomme: le manca coppia, perché `resa` toglie la stessa quota a ogni regime. Charger 1966, Camaro e Polara invece sono ferme al limite delle gomme. Provate tutte e due le correzioni su ventidue auto, e nessuna adottata: togliere meno coppia ai bassi regimi avvicina Corvette e Impala ma allontana Imperial e Falcon, e lo scarto medio su 0–60, quarto e uscita peggiora; l'8% di aderenza in più avvicina la Charger ma porta la Chevelle il 10% sotto il suo 0–60. Nelle prove queste auto hanno una tolleranza dichiarata, `partenza_lenta()`.
+- **Camaro, oltre le 80 miglia/h.** Va più forte della prova di *Car and Driver*: 100 miglia/h in 20,0 s contro 23,0. Quell'auto pesava in prova 134 libbre più della nostra.
+- **Cougar, velocità massima.** Della quattro marce con il 390 non c'è una prova d'epoca. Simulata a parte com'era la GT automatica di *Car Life* 7/1967 (3.920 libbre in prova, ponte 3,25, cambiate a 4.900 e 4.700 giri), torna da ferma a 100 miglia/h entro quattro decimi, ma tocca le 122 contro le 115 della rivista, che corrispondono al regime di potenza.
+- **Thunderbird, sorella automatica.** Da 0 a 60 la simulazione impiega 10,0 s contro gli 11,2 di *Sports Cars Illustrated*, mentre il quarto torna. L'uscita vera è incerta: 80 miglia/h nella tabella della rivista, circa 73 nel suo grafico.
+- **Monterey.** Nessuna prova d'epoca con la sovramarcia. La berlina automatica di *Car Life* torna sullo 0–60 (12,8 s contro 13,2), ma a 30 miglia/h la simulazione arriva un secondo prima.
 - **Chevelle, velocità massima.** Esce più alta del 15%. Con il ponte 3,55 le 120 miglia/h di *Car Life* cadono sui 5.600 giri, il regime di potenza: sembrano calcolate, non misurate.
 - **Falcon, velocità massima.** Esce più alta dell'8% di quella di una cabriolet 170 con cambio non detto. Anche una Falcon 144 Fordomatic del 1960, simulata per confronto, è più svelta di quella vera (0–60 in 18,0 s contro 25,1), mentre la stessa auto con il cambio a mano torna entro il 6%: il Fordomatic vero perdeva più del mio.
 - **Mustang, velocità massima.** La fonte dà 110 miglia/h senza dire chi le misurò.

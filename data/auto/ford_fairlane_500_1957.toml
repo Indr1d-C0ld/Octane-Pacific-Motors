@@ -1,0 +1,140 @@
+[auto]
+nome = "Fairlane 500 Club Victoria"
+marca = "Ford"
+allestimento = "312 Thunderbird Special da 245 CV, un quadricorpo, Ford-O-Matic, ponte 3,10"
+anno = 1957
+indice = 74
+
+[motore]
+sigla = "312 Thunderbird Special"
+cilindrata_cc = 5113
+cilindri = 8
+compressione = 9.7
+potenza_hp = 245
+potenza_giri = 4500
+coppia_lbft = 332
+coppia_giri = 3200
+resa = 0.66
+inerzia_kgm2 = 0.28
+minimo_giri = 485
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.40, 1.46, 1.00]
+retromarcia = 2.00
+ponte = 3.10
+rendimento = 0.90
+tempo_cambiata_s = 0.65
+stallo_giri = 1710
+moltiplicazione = 2.1
+cambiate_giri = [4300, 4200]
+parte_in = 2
+
+[telaio]
+massa_kg = 1690
+ripartizione_ant = 0.56
+passo_mm = 2997
+carreggiata_ant_mm = 1499
+carreggiata_post_mm = 1433
+baricentro_mm = 560
+lunghezza_mm = 5276
+larghezza_mm = 1956
+altezza_mm = 1427
+sbalzo_ant_mm = 890
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.0
+barra_n_mm = 3.0
+compressione_ns_m = 1050
+estensione_ns_m = 2450
+corsa_mm = 95
+centro_rollio_mm = 40
+antiaffondamento = 0.10
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.0
+compressione_ns_m = 950
+estensione_ns_m = 2300
+corsa_mm = 105
+centro_rollio_mm = 290
+antiaffondamento = 0.30
+sterzata_rollio = 0.06
+
+[gomme]
+misura = "8.00-14"
+tipo = "tele incrociate"
+raggio_mm = 333
+carico_nominale_n = 5200
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 22
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.86
+ripartizione_ant = 0.55
+massa_ant_kg = 10
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.47
+area_m2 = 2.26
+portanza_ant = 0.15
+portanza_post = 0.07
+
+[sterzo]
+rapporto = 23
+angolo_massimo_gradi = 37
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 19.9
+termostato_c = 71
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.1
+
+[prove]
+da_0_a_60_s = 11.1
+
+[fonti]
+motore = "B 245 CV a 4500, 332 libbre-piede a 3200, 9,7:1, 3,80 per 3,44 pollici, un quadricorpo Holley: https://over-drive-magazine.com/2025/06/01/1957-ford-cars-fact-sheet/ . Alesaggio, corsa, compressione e ordine d'accensione 1-5-4-8-6-3-7-2 (1-4 a destra) sono A: questionario AMA della Ford per la Thunderbird 1957, che ha lo stesso motore, pp. 2 e 9, https://over-drive-magazine.com/wp-content/uploads/2024/10/1957-Ford-Thunderbird-AMA-1-25.pdf"
+"motore.cilindrata_cc" = "B calcolata da alesaggio e corsa: 312,1 pollici cubi, 5114 cc"
+"motore.resa" = "C la stessa della Thunderbird 1957, che ha lo stesso 312: è uno 0,66 tarato sulla sua sorella da 245 CV. Qui dà 11,1 s da 0 a 60, come Motor Trend. Verifica fatta con 0,67 su tre auto simulate a parte: 312 automatica quattro porte 11,1 s contro 11,1; 312 a tre marce a mano 79 miglia/h di uscita contro 76 e 110 di punta contro 111; 272 da 176 CV con il Ford-O-Matic 14,3 s contro 15,1 e 19,6 contro 20,0"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore; il solo albero pesa 50,4 libbre (A, AMA Thunderbird 1957, p. 3)"
+"motore.minimo_giri" = "A 475-500 giri: AMA Thunderbird 1957, p. 2"
+"motore.massimo_giri" = "C stima; punterie meccaniche, gioco 0,019 a caldo (A, AMA Thunderbird 1957, p. 4), e valvole che galleggiano poco sopra i cinquemila"
+trasmissione = "A Ford-O-Matic: 2,40 in Low, 1,46 e 1,00 in Drive, retromarcia 2,00, ponte 3,10, convertitore 2,1:1 con stallo fra 1610 e 1810 giri: AMA Thunderbird 1957, pp. 13-15. Rapporti e ponte sono gli stessi sulla Fairlane V8 (B, https://over-drive-magazine.com/2025/06/01/1957-ford-cars-fact-sheet/ , che scrive 1,47). In Drive si muove in seconda; con il gas a fondo da ferma scala in prima e poi sale 1-2-3 (B, https://en.wikipedia.org/wiki/Ford-O-Matic e https://fordsix.com/threads/1957-ford-automatic-transmission-question-s.41821); da qui parte_in = 2. Le prove sono a tavoletta e usano tutte e tre le marce"
+"trasmissione.cambiate_giri" = "C ricavato: la terza scala in seconda fino a 67 miglia/h (A, AMA Thunderbird 1957, p. 13), cioè circa 3900 giri; a gas aperto la salita è poco sopra"
+"trasmissione.rendimento" = "C stima, come gli altri automatici"
+"trasmissione.tempo_cambiata_s" = "C stima: cambiate morbide, da berlina"
+telaio = "B passo 118,0, lunghezza 207,7, altezza 56,2, carreggiate 59,0 e 56,4 pollici: https://over-drive-magazine.com/2025/06/01/1957-ford-cars-fact-sheet/"
+"telaio.larghezza_mm" = "B 77,0 pollici: https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm e il riassunto di classics.autotrader.com; Over-Drive e oldride.com scrivono 79,0"
+"telaio.massa_kg" = "C fra le 3731 libbre in ordine di marcia della Fairlane 500 V8 automatica di https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm e le 3442 di spedizione della Club Victoria del progetto, più pieni e cambio automatico"
+"telaio.ripartizione_ant" = "B 56,1% davanti, Fairlane 500 V8 con il Ford-O-Matic: https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm"
+"telaio.baricentro_mm" = "C stima: due centimetri sotto le berline di prima, perché il pavimento sta fra i longheroni"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C snodi a sfera, molle elicoidali e barra stabilizzatrice (B, https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm); rigidezze stimate, più morbide di Belvedere e Impala"
+sospensioni_post = "C balestre longitudinali; rigidezze stimate"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 8.00 x 14 sulle V8: https://over-drive-magazine.com/2025/06/01/1957-ford-cars-fact-sheet/"
+"gomme.raggio_mm" = "B lo stesso della Belvedere 1958, stessa misura: 20,9 miglia/h ogni 1000 giri con ponte 3,73, Sports Cars Illustrated, marzo 1958"
+"gomme.carico_nominale_n" = "C come la 8.00-14 della Belvedere"
+freni = "C forza stimata; tamburi da 11 pollici, autofrenanti a perno unico, ceppi da 2,50 davanti e 2,00 dietro (A sulla Thunderbird, AMA 1957, pp. 15-16; B gli 11 pollici sulla Fairlane, https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm)"
+"freni.ripartizione_ant" = "A 45% dietro: AMA Thunderbird 1957, p. 15; stessi tamburi"
+aerodinamica = "C Cx stimato come le altre berline; area dalla regola comune 0,81 x larghezza x altezza. https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm dà circa 26 piedi quadrati, 2,41 metri"
+sterzo = "A 23:1 totale con il servosterzo Master-Guide: AMA Thunderbird 1957, p. 17; torna con i 4 giri e tre quarti della Fairlane (B, https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm)"
+"sterzo.angolo_massimo_gradi" = "C ricavato dai giri di volante e dai 40 piedi di diametro di volta (B, https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm)"
+liquidi = "B 21 quarti con il riscaldamento, termostato da 157-162 gradi Fahrenheit, tappo da 12-15 libbre, 45 libbre d'olio a 2000 giri: AMA Thunderbird 1957, pp. 6-7, stesso motore. Il resto sono stime comuni (C)"
+"liquidi.serbatoio_l" = "B 76 litri, 20 galloni: https://www.flickr.com/photos/photiste/24103458305 (Custom 300 del 1957)"
+prove = "B 11,1 s: Motor Trend 1957, Fairlane 500 quattro porte con lo stesso 312 da 245 CV e il Ford-O-Matic, riportata da https://auto.howstuffworks.com/1957-1959-ford-styling.htm (letta nel riassunto di una ricerca, non sull'originale). Non messe fra le prove perché di un altro allestimento: 312 a tre marce a mano, Motor Trend 2/1957, 9,5 s, 18,9 s a 76 miglia/h, 111 di punta (B, classics.autotrader.com, stesso limite); 272 da 176 CV automatica, 15,1 s e 20,0 s (B, https://www.uniquecarsandparts.com/ford_fairlane_500_technical_specifications.htm)"

@@ -177,6 +177,8 @@ Scheda Scheda::carica(const std::string& percorso) {
                 d.omega_soffio = m.numero("soffio_giri", 500, 4000) * GIRI;
                 d.ritardo_soffio = m.numero("ritardo_soffio_s", 0.05, 3.0);
                 if (d.omega_soffio >= d.omega_coppia) m.errore("soffio_giri", "deve stare sotto coppia_giri");
+            } else {
+                d.omega_soffio_pieno = m.numero("soffio_pieno_giri", 1000, 7000, d.omega_potenza / GIRI) * GIRI;
             }
         }
         m.chiudi();
@@ -207,6 +209,8 @@ Scheda Scheda::carica(const std::string& percorso) {
         } else {
             d.omega_stallo = r.numero("stallo_giri", 1000, 3500) * GIRI;
             d.moltiplicazione = r.numero("moltiplicazione", 1.0, 4.0);
+            d.parte_in = static_cast<int>(r.numero("parte_in", 1, 2, 1));
+            if (d.parte_in >= static_cast<int>(d.rapporti.size()) && d.parte_in > 1) r.errore("parte_in", "serve almeno una marcia più alta");
         }
         if (r.presente("cambiate_giri")) {
             d.cambiate = r.elenco("cambiate_giri", 1500, 8000);

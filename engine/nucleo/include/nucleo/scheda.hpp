@@ -30,6 +30,7 @@ struct DatiMotore {
     Soffio soffio = Soffio::nessuno;
     double sovrapressione = 0.0;    // bar sopra l'atmosfera, a tutto gas
     double omega_soffio = 0.0;      // turbo, rad/s: sotto questo regime la turbina non spinge
+    double omega_soffio_pieno = 0.0;   // centrifugo, rad/s: da qui il regolatore tiene ferma la pressione; se manca, al regime di potenza
     double ritardo_soffio = 0.0;    // turbo, s: quanto ci mette ad arrivare in pressione al regime di coppia
 };
 
@@ -47,6 +48,7 @@ struct DatiTrasmissione {
     std::vector<double> cambiate;   // automatico, rad/s a tutto gas: a che regime lascia ogni marcia; vuoto: le migliori
     double coppia_frizione = 0.0;   // Nm
     double omega_stallo = 0.0, moltiplicazione = 2.0;   // convertitore: regime di stallo a piena coppia, rapporto di coppia; 1 è un giunto idraulico
+    int parte_in = 1;               // automatico: marcia con cui si muove a gas parziale; a gas a fondo parte sempre in prima
     bool autobloccante = false;
     double precarico = 30.0, rampa = 0.05;              // Nm e quota della coppia al ponte
 };

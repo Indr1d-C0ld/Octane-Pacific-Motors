@@ -303,7 +303,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         if (a.contagiri()) CHECK(diversi() > 20);
         else CHECK(diversi() == 0);
         static const std::set<std::string> A_ORECCHIO{"plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
-                                                       "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963"};
+                                                       "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963", "mercury_monterey_1954", "ford_fairlane_500_1957",
+                                                       "dodge_polara_1962"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
@@ -546,6 +547,42 @@ TEST_CASE("pezzi: gli effetti vanno nel verso che la descrizione promette") {
         m[static_cast<std::size_t>(c.trova("assetto"))] = 1;
         CHECK(ribasso(c, m)[0] > 0.005);
     }
+}
+
+TEST_CASE("pezzi: un compressore centrifugo spinge con i giri, e un cambio nuovo parte in prima") {
+    const Partita p = tutte();
+    int soffiate = 0, cambi = 0;
+    for (const Esemplare& e : p.rimessa) {
+        CAPTURE(e.tipo->id);
+        const Catalogo& c = e.tipo->catalogo;
+        for (std::size_t i = 0; i < c.pezzi.size(); ++i)
+            for (std::size_t k = 1; k < c.pezzi[i].scelte.size(); ++k) {
+                const auto& v = c.pezzi[i].scelte[k];
+                const auto tocca = [&](const char* campo) { return std::any_of(v.cambia.begin(), v.cambia.end(), [&](const Modifica& m) { return m.campo == campo; }); };
+                if (!tocca("motore.soffio") && !tocca("trasmissione.tipo") && !tocca("trasmissione.rapporti")) continue;
+                CAPTURE(v.nome);
+                Montaggio m = c.di_serie();
+                c.monta(m, i, static_cast<int>(k));
+                Scheda s = e.scheda(m);
+                if (tocca("motore.soffio")) {
+                    ++soffiate;
+                    CHECK(v.soffia);
+                    REQUIRE(s.motore.soffio == Soffio::centrifugo);
+                    const Motore soffiato(s.motore);
+                    const double basso = 1300 * PI / 30, alto = s.motore.omega_potenza;
+                    CHECK(soffiato.sovrapressione(alto) == doctest::Approx(s.motore.sovrapressione));
+                    CHECK(soffiato.sovrapressione(basso) < 0.3 * s.motore.sovrapressione);
+                    s.motore.soffio = Soffio::nessuno;   // la stessa curva senza cinghia: in basso ne avrebbe di più, in alto uguale
+                    CHECK(soffiato.coppia_piena(basso) < 0.95 * Motore(s.motore).coppia_piena(basso));
+                    CHECK(soffiato.coppia_piena(alto) == doctest::Approx(Motore(s.motore).coppia_piena(alto)));
+                } else {
+                    ++cambi;
+                    CHECK(s.trasmissione.parte_in == (tocca("trasmissione.parte_in") ? 2 : 1));   // solo Ford-O-Matic e Merc-O-Matic si muovono in seconda
+                }
+            }
+    }
+    CHECK(soffiate >= 8);
+    CHECK(cambi >= 12);
 }
 
 TEST_CASE("partita: soldi, scorte, danni e benzina") {

@@ -18,17 +18,17 @@ compressione = 7.5
 hp = 161
 hp_giri = 4400
 lbft = 238
-lbft_giri = 2200
+lbft_giri = 2500
 alimentazione = "un quadricorpo Holley 2140"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.63, 1.63, 1.0]
+rapporti = [2.63, 1.63, 1.0, 0.7]
 ponte = 4.09
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3525
+massa_lb = 3715
 passo_in = 118.0
 lunghezza_in = 203.7
 larghezza_in = 74.4
@@ -91,7 +91,7 @@ testo = "Percorri 40 miglia di costa senza scendere sotto le 55 mph dopo il lanc
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2025/12/31/1954-mercury-fact-sheet/", "https://www.conceptcarz.com/s14691/sales/view/view/f1/races.aspx"]
-note = "Nessuna prova d'epoca leggibile. Massa e prezzo da conceptcarz (3525 lb, $2450; altrove 3736 lb). La produzione è quella dell'hardtop secondo Over-Drive. Volt e tarature da memoria."
+note = "In gioco con il questionario AMA della casa, dicembre 1953 (A). Nessuna prova trovata con la sovramarcia: Car Life, aprile 1954, provò la berlina con il Merc-O-Matic, 13,2 s da 0 a 60. Prezzo e peso di spedizione da conceptcarz (3525 lb, $2450). La produzione è quella dell'hardtop secondo Over-Drive. Volt e tarature da memoria."
 
 [[auto]]
 id = "chevrolet_bel_air_1955"
@@ -1098,15 +1098,15 @@ alimentazione = "un quadricorpo Holley"
 
 [auto.trasmissione]
 tipo = "automatico"
-rapporti = [2.4, 1.47, 1.0]
+rapporti = [2.4, 1.46, 1.0]
 ponte = 3.1
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3442
+massa_lb = 3726
 passo_in = 118.0
 lunghezza_in = 207.7
-larghezza_in = 79.0
+larghezza_in = 77.0
 altezza_in = 56.2
 carreggiata_ant_in = 59.0
 carreggiata_post_in = 56.4
@@ -1160,7 +1160,7 @@ testo = "Percorri tre volte il viale con quattro passeggeri senza far toccare la
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2025/06/01/1957-ford-cars-fact-sheet/", "https://www.oldride.com/library/1957_ford_fairlane.html"]
-note = "Massa di spedizione. La produzione 183202 è data per l'hardtop due porte; conceptcarz riporta numeri diversi per V8 e sei cilindri."
+note = "In gioco: seconda 1,46 dal questionario AMA (A), 3726 lb in ordine di marcia, 11,1 s da 0 a 60 per Motor Trend (B, una quattro porte). Larghezza: due fonti danno 77 pollici, due 79. La produzione 183202 è data per l'hardtop due porte; conceptcarz riporta numeri diversi per V8 e sei cilindri."
 
 [[auto]]
 id = "ford_thunderbird_1957"
@@ -1178,7 +1178,7 @@ cc = 5113
 cilindri = 8
 compressione = 9.7
 hp = 270
-hp_giri = 4500
+hp_giri = 4800
 lbft = 336
 lbft_giri = 3400
 alimentazione = "due quadricorpi Holley 4000"
@@ -1186,7 +1186,7 @@ alimentazione = "due quadricorpi Holley 4000"
 [auto.trasmissione]
 tipo = "manuale"
 rapporti = [2.4, 1.49, 1.0]
-ponte = 3.7
+ponte = 3.56
 trazione = "posteriore"
 
 [auto.misure]
@@ -1247,7 +1247,7 @@ testo = "Vinci sul lungomare senza mai scendere sotto le 40 mph nelle curve."
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2024/10/09/1957-ford-thunderbird-fact-sheet/", "https://www.supercars.net/blog/1957-ford-thunderbird"]
-note = "Massa fra 3132 (spedizione) e 3308 lb. Produzione totale 1957: con codice E circa 1500. Il cambio 'da corsa' dell'annuncio DOS è reso col tre marce manuale."
+note = "In gioco: ponte 3,56 dal questionario AMA (A), 3307 lb in ordine di marcia. Nessuna prova trovata del codice E con il cambio a mano. Massa fra 3132 (spedizione) e 3308 lb. Produzione totale 1957: con codice E circa 1500. Il cambio 'da corsa' dell'annuncio DOS è reso col tre marce manuale."
 
 [[auto]]
 id = "chevrolet_bel_air_1957"

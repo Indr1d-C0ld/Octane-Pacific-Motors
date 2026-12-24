@@ -1,0 +1,100 @@
+# Posto di guida della Mercury Monterey 1954. Misure in pixel della tela, 960 × 540. Dalle fotografie del catalogo Mercury 1954; quote a occhio: grado C.
+# Parabrezza curvo in una lastra sola, plancia di lamiera nel colore dell'auto e, davanti a chi guida, un quadro incappucciato d'alluminio:
+# sopra il nastro del tachimetro con i numeri in fila, sotto le finestrelle con quattro strumenti veri (amperometro, e acqua, olio e benzina elettrici:
+# A, questionario AMA, pagina 10). Niente contagiri: non c'era.
+# Le quattro leve sotto il quadro sono la cosa di cui la Mercury andava più fiera: riscaldamento, aria, sbrinatore, ventola, copiate da un cruscotto d'aereo.
+# Qui sono quattro tasti d'avorio con il loro nome, due per parte del piantone, perché il formato non ha una leva piccola.
+# In mezzo l'orologio fra le manopole, con la radio sotto. Volante chiaro a due razze con il mezzo anello del clacson; leva del cambio al piantone.
+sguardo = [440, 194, 612]
+occhio = [0.00, 0.0, 0.02]
+specchio = [590, 66, 170, 40]
+plancia = "vernice"
+sopra = 350
+sotto = 482
+gruppo = [250, 354, 310, 66]
+gruppo_materia = "alluminio"
+cassetto = [800, 384, 150, 80]
+scritta = "MERCURY"
+radio = [650, 428, 124, 42]
+leva = [622, 420]
+statuina_x = 850
+
+[volante]
+x = 405
+y = 518
+r = 208
+spessore = 9
+corona = "bianco"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "bianco"
+clacson = true
+stemma = "1954"
+
+[[vetro]]   # parabrezza, un pezzo solo, con gli angoli tondi
+punti = [[214, 56, 44], [1000, 44], [1000, 346], [176, 348, 26]]
+cornice = "cromo"
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[88, 112, 12], [142, 78, 18], [130, 342, 14], [76, 366, 8]]
+spessore = 6
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 60], [76, 66, 10], [62, 372, 8], [-20, 402]]
+spessore = 6
+
+[[cupola]]  # la palpebra del quadro
+punti = [[232, 360], [244, 340], [282, 330], [340, 325], [405, 323], [470, 325], [528, 330], [566, 340], [578, 360]]
+
+[[strumento]]   # il nastro del tachimetro
+tipo = "velocita"
+x = 405
+y = 374
+r = 15
+largo = 126
+massimo = 110
+fondo = "nero"
+
+[[strumento]]
+tipo = "benzina"
+x = 284
+y = 405
+r = 9
+largo = 28
+
+[[strumento]]
+tipo = "acqua"
+x = 345
+y = 405
+r = 9
+largo = 28
+
+[[strumento]]
+tipo = "olio"
+x = 466
+y = 405
+r = 9
+largo = 28
+
+[[strumento]]
+tipo = "ampere"
+x = 527
+y = 405
+r = 9
+largo = 28
+
+[[strumento]]   # l'orologio, in mezzo alla plancia
+tipo = "orologio"
+x = 712
+y = 398
+r = 21
+incassato = true
+
+[[tastiera]]   # le leve di sinistra: riscaldamento e aria di fuori
+posto = [236, 428, 46, 36]
+tasti = ["HEAT", "AIR"]
+
+[[tastiera]]   # quelle di destra: sbrinatore e ventola
+posto = [528, 428, 46, 36]
+tasti = ["DEF", "FAN"]

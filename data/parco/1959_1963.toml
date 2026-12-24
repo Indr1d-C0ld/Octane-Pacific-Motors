@@ -631,9 +631,9 @@ dos = [{ gioco = 1, pilota = "CHARLIE", annuncio_usd = 2050 }]
 [auto.motore]
 sigla = "V8 361 Polara"
 schema = "V8 a valvole in testa con camere a cuneo (serie B)"
-cc = 5916
+cc = 5912
 cilindri = 8
-compressione = 10.0
+compressione = 9.0
 hp = 305
 hp_giri = 4800
 lbft = 395
@@ -647,7 +647,7 @@ ponte = 3.23
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3360
+massa_lb = 3450
 passo_in = 116.0
 lunghezza_in = 202.0
 larghezza_in = 76.6
@@ -691,7 +691,7 @@ costo_usd = 30
 
 [auto.rivale]
 nome = "CHARLIE"
-chi = "MECCANICO DI AUTOBUS"
+chi = "MECCANICA DEGLI AUTOBUS"
 sfida = "Ti sfida a una partenza da fermo dietro il deposito: dice che il suo Polara è brutto apposta, per non far sospettare nessuno."
 frase = "Ridi pure. Ridevano tutti, fino al verde."
 
@@ -703,7 +703,7 @@ testo = "Vinci tre quarti di miglio di fila contro tre rivali diversi nella stes
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2023/10/11/1962-dodge-mid-size-cars-fact-sheet/", "https://auto.howstuffworks.com/1962-1964-dodge-standard.htm", "https://www.conceptcarz.com/vehicle/s25141/view/carType.aspx?catID=2"]
-note = "DOS: annuncio a $2050. Massa 3360 lb da conceptcarz. Produzione di tutte le Polara 500. Listino dell'anno non confermato."
+note = "In gioco: compressione 9,0 dal prospetto, massa stimata (C). I tempi vengono dalla Sport Fury con la stessa meccanica (Motor Trend, aprile 1962): 7,7 s e 16,5 s a 90,5 mph. DOS: annuncio a $2050. Produzione di tutte le Polara 500. Listino dell'anno non confermato."
 
 [[auto]]
 id = "plymouth_savoy_1962"

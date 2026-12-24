@@ -1,0 +1,140 @@
+[auto]
+nome = "Cougar XR-7 GT"
+marca = "Mercury"
+allestimento = "390 GT quadricorpo, 4 marce, ponte 3,25, dischi davanti, pacchetto XR-7"
+anno = 1967
+indice = 78
+
+[motore]
+sigla = "V8 390 Marauder GT"
+cilindrata_cc = 6391
+cilindri = 8
+compressione = 10.5
+potenza_hp = 320
+potenza_giri = 4800
+coppia_lbft = 427
+coppia_giri = 3200
+resa = 0.68
+inerzia_kgm2 = 0.30
+minimo_giri = 625
+massimo_giri = 5500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.00]
+retromarcia = 2.32
+ponte = 3.25
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 760
+
+[telaio]
+massa_kg = 1583
+ripartizione_ant = 0.60
+passo_mm = 2819
+carreggiata_ant_mm = 1476
+carreggiata_post_mm = 1476
+baricentro_mm = 527
+lunghezza_mm = 4834
+larghezza_mm = 1808
+altezza_mm = 1316
+sbalzo_ant_mm = 905
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.5
+barra_n_mm = 5.5
+compressione_ns_m = 1200
+estensione_ns_m = 2700
+corsa_mm = 84
+centro_rollio_mm = 52
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 21.0
+barra_n_mm = 3.0
+compressione_ns_m = 980
+estensione_ns_m = 2250
+corsa_mm = 98
+centro_rollio_mm = 240
+antiaffondamento = 0.36
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "F70-14"
+tipo = "tele incrociate a sezione larga, serie 70, Firestone Wide Oval"
+raggio_mm = 322
+carico_nominale_n = 6200
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "disco"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.67
+massa_ant_kg = 9.5
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.48
+area_m2 = 1.93
+portanza_ant = 0.20
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 20.3
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 64.4
+acqua_l = 19.4
+radiatore = 0.90
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.8
+
+[prove]
+da_0_a_60_s = [7.7, 8.1]
+quarto_miglio_s = [15.4, 16.0]
+quarto_miglio_mph = [89, 91]
+massima_mph = [115, 123]
+
+[fonti]
+motore = "B 390 quadricorpo codice S: 320 CV a 4.800 giri, 427 libbre-piede a 3.200, 10,5:1, alesaggio 4,05 e corsa 3,78 pollici: https://over-drive-magazine.com/2024/11/01/1967-mercury-cougar-fact-sheet/ ; gli stessi numeri in https://news.classicindustries.com/1967-mercury-cougar-specs"
+"motore.resa" = "C tarata sulla velocità d'uscita di tre sorelle con lo stesso 390, simulate ognuna con il suo cambio: GT automatica con il 3,25 di Car Life 7/67, 89,1 miglia/h vere e 90,0 simulate; automatica con il 3,00 di Motor Trend 1967, 89 e 90,2; tre marce a mano da 335 CV di Motor Trend 1968, 91 e 89,7. Pesi e rapporti delle due Motor Trend sono stimati. La quattro marce non serve a tarare: cambia rapporto sul traguardo e la sua uscita quasi non dipende dalla resa. Con la regola comune, 0,80, l'automatica di Car Life usciva a 94,9. L'unico banco trovato dà di più: un 390 GT rifatto, compressione scesa a 9,0:1 e collettori di ghisa, 265 CV a 4.800 giri, 0,83 dei 320 pubblicati (http://www.carobu.com/ford-390-gt , letto nel riassunto di una ricerca)"
+"motore.inerzia_kgm2" = "C stima, un pelo sotto il 428: stessa famiglia, corsa più corta"
+"motore.minimo_giri" = "C a memoria, 625 giri con il cambio manuale"
+"motore.massimo_giri" = "C stima: punterie idrauliche, potenza a 4.800"
+trasmissione = "B quattro marce pesante 2,32 / 1,69 / 1,29 / 1, retromarcia 2,32: over-drive-magazine.com e classicindustries.com"
+"trasmissione.ponte" = "B con il 390 il ponte di serie era 3,00 e il 3,25 a richiesta, con qualunque cambio: over-drive-magazine.com. Qui c'è quello a richiesta, lo stesso della GT provata da Car Life nel luglio 1967 (https://over-drive-magazine.com/wp-content/uploads/2024/11/1967-07-CL-1967-Mercury-Cougar-GT-Test-1-5.pdf)"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima comune"
+"trasmissione.frizione_nm" = "C stima, disco da 11 pollici e mezzo della famiglia FE"
+telaio = "B passo 111,0, lunghezza 190,3, larghezza 71,2, altezza 51,8 e carreggiate 58,1 pollici: over-drive-magazine.com; le stesse in https://www.motor-car.net/mercury/item/13342-cougar-1st-gen-1967-70"
+"telaio.massa_kg" = "B 3.490 libbre, pesata di un proprietario: Cougar 1967 con il 390, tutti gli accessori tranne il regolatore di velocità, mezzo serbatoio (https://forum.classiccougarcommunity.com/t/1968-cougar-weight/14994). Le 2.988 delle schede sono della 289 base senza niente; le 3.395 di automobile-catalog.com un peso di listino, letto nel riassunto di una ricerca. Non è detto se chi pesava fosse sceso. Torna con Car Life 7/67 (A): 3.530 libbre in ordine di marcia la GT automatica con il condizionatore"
+"telaio.ripartizione_ant" = "A 59,7% davanti con il guidatore, Car Life 7/67 (https://over-drive-magazine.com/wp-content/uploads/2024/11/1967-07-CL-1967-Mercury-Cougar-GT-Test-1-5.pdf); 60,3% sulla Mustang GT con lo stesso 390, https://www.stangbangers.com/home/2018/3/10/1967-ford-mustang-gt-automatic"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza come sulla Mustang 1965"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "B pacchetto GT da Car Life 7/67 (A): molle da 320 libbre per pollice contro 245, barra da 0,84 pollici contro 0,72, ammortizzatori Gabriel da 1,187. Alla ruota la molla si vede per un terzo, perché lavora sul braccio superiore: il rapporto è una stima, C, come gli ammortizzatori"
+sospensioni_post = "A balestre da 120 libbre per pollice, contro le 85 delle Cougar con il 289: Car Life 7/67. La barra è la torsione delle balestre, C, e sono stimati anche gli ammortizzatori"
+gomme = "C coefficienti comuni alle tele incrociate sportive (0,92 / 0,88): le Wide Oval erano di nailon, basse e larghe, ma senza cintura"
+"gomme.misura" = "B Firestone Wide Oval F70-14 su cerchi da 6 pollici, dalla prova di Car and Driver dell'ottobre 1966: https://fordmercurycougarxr7.com/cougar_road_tests_1967 ; comprese nel pacchetto GT (over-drive-magazine.com)"
+"gomme.raggio_mm" = "B come le F70-14 della Chevelle 1968: 791 giri al miglio, scheda AMA Chevrolet"
+freni = "B dischi davanti da 11,38 pollici e servofreno, compresi nel pacchetto GT, tamburi dietro: motor-car.net e over-drive-magazine.com; ripartizione e masse stimate, C"
+"freni.decelerazione_g" = "B 0,90, la media di una frenata: Car Life 7/67 misura un massimo di 31 piedi al secondo quadrato, 0,96 g, da 80 miglia/h. Alla seconda frenata ne restano 21 e alla terza 15"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza); Cx e portanza stimati: muso piatto e tetto a gradino, peggio della fastback"
+sterzo = "A 20,3:1 in tutto e 3,73 giri fra i fermi con il servosterzo, Car Life 7/67; servosterzo a richiesta, $95 (over-drive-magazine.com). Senza, 4,64 giri (motor-car.net). Angolo stimato, C"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "A 17 galloni: Car Life 7/67"
+"liquidi.acqua_l" = "A 20 quarti e mezzo: Car Life 7/67"
+"liquidi.radiatore" = "C stima: il 390 riempie il vano fra le torri e d'estate la lancetta sale prima che sulle altre"
+prove = "B nessuna prova con le quattro marce trovata: l'intervallo viene da tre sorelle 390. Motor Trend 1967, automatica con ponte 3,00: 8,1 s, 16,0 a 89 miglia/h. Car Life 7/67, GT automatica con ponte 3,25: 7,7 s, 15,9 a 89. Motor Trend 1968, tre marce a mano con ponte 3,25 e 335 CV dichiarati: 8,0 s, 15,4 a 91. Elenchi delle prove di Motor Trend: https://www.speed-talk.com/forum/viewtopic.php?t=54050 e https://www.musclecarfacts.com/classic-car-articles/96-cougar-statistics/ . Car Life è la prova originale (A, https://over-drive-magazine.com/wp-content/uploads/2024/11/1967-07-CL-1967-Mercury-Cougar-GT-Test-1-5.pdf), con i parziali: 0-30 in 3,3 s, 0-50 in 5,8, 0-80 in 12,7, 0-100 in 21,2; pesava 3.920 libbre con due persone, condizionatore e pieno"
+"prove.massima_mph" = "B due fonti che non vanno d'accordo: 115 miglia/h (185 km/h) la GT automatica di Car Life 7/67, prova originale, e 123 per il 390 in un'altra tabella (motor-car.net)"

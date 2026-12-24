@@ -1,0 +1,86 @@
+# Posto di guida della Ford Thunderbird 1957. Misure in pixel della tela, 960 × 540.
+# Il volante sta quasi in braccio: per questo la casa lo fece telescopico. Dietro la corona c'è una mezzaluna d'alluminio tornito con cinque strumenti:
+# contamiglia in alto al centro, benzina e temperatura ai lati, e sotto il contagiri da 5.000 a sinistra e l'orologio a destra. Nella fotografia stanno più in fuori, dietro l'anello del clacson:
+# qui sono spostati verso il mozzo di una quindicina di pixel, fra la razza e l'anello, perché chi guida li legga.
+# Olio e dinamo hanno soltanto una spia: di manometri e amperometri nemmeno l'ombra. A destra una striscia dello stesso alluminio con radio e riscaldamento.
+# Posizioni ricavate da una fotografia frontale della casa (grado B), tinte a occhio (C). La cupola trasparente sul contamiglia era del 1955-56: qui non c'è più.
+sguardo = [440, 204, 630]
+occhio = [0.05, 0.0, 0.05]
+esterno = [52, 304, 20]
+specchio = [626, 50, 148, 44]
+plancia = "alluminio"
+sopra = 374
+sotto = 456
+gruppo = [260, 370, 264, 154]
+gruppo_materia = "alluminio"
+radio = [580, 404, 122, 46]
+leva = [668, 504]
+statuina_x = 610
+
+[volante]          # diciassette pollici, tre razze cromate, l'anello del clacson e la corona nella tinta dell'auto
+x = 392
+y = 512
+r = 184
+spessore = 9
+corona = "vernice"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+clacson = true
+stemma = "V"
+
+[[vetro]]          # parabrezza panoramico: il montante in basso va in fuori
+punti = [[188, 50, 40], [1010, 40], [1010, 350], [116, 358, 26]]
+spessore = 8
+
+[[vetro]]          # cristallo della porta, senza deflettore
+punti = [[8, 58, 12], [146, 64, 14], [76, 370, 14], [8, 410, 8]]
+spessore = 6
+
+[[cupola]]         # l'imbottitura: il pezzo a sinistra
+punti = [[166, 398], [172, 366, 14], [266, 344, 20], [266, 398]]
+[[cupola]]         # l'arco sopra la mezzaluna degli strumenti
+punti = [[250, 380], [278, 332, 50], [506, 332, 50], [534, 380], [508, 372, 8], [392, 368], [276, 372, 8]]
+[[cupola]]         # e quella lunga davanti a chi viaggia accanto
+punti = [[518, 398], [520, 346, 12], [760, 340], [1010, 346], [1010, 398]]
+
+[[tastiera]]       # il riscaldamento
+posto = [726, 407, 40, 38]
+tasti = ["HEAT", "TEMP", "DEF"]
+
+[[strumento]]
+tipo = "velocita"
+x = 392
+y = 422
+r = 45
+massimo = 140
+fondo = "cono"
+
+[[strumento]]
+tipo = "benzina"
+x = 312
+y = 430
+r = 21
+fondo = "cono"
+
+[[strumento]]
+tipo = "acqua"
+x = 472
+y = 430
+r = 21
+fondo = "cono"
+
+[[strumento]]      # di serie, e finisce a cinquemila
+tipo = "giri"
+x = 318
+y = 502
+r = 20
+massimo = 5000
+fondo = "cono"
+
+[[strumento]]      # il Motochron: carica elettrica, in ritardo per tradizione
+tipo = "orologio"
+x = 466
+y = 502
+r = 20
+fondo = "cono"

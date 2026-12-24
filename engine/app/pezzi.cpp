@@ -21,7 +21,8 @@ const Campo CAMPI[] = {
     CAMPO("motore.potenza_hp", motore.potenza, CAVALLI), CAMPO("motore.potenza_giri", motore.omega_potenza, GIRI), CAMPO("motore.coppia_lbft", motore.coppia, LBFT),
     CAMPO("motore.coppia_giri", motore.omega_coppia, GIRI), CAMPO("motore.compressione", motore.compressione, 1), CAMPO("motore.resa", motore.resa, 1), CAMPO("motore.cilindrata_cc", motore.cilindrata, KG_CM2),
     CAMPO("motore.inerzia_kgm2", motore.inerzia, 1), CAMPO("motore.minimo_giri", motore.omega_minimo, GIRI), CAMPO("motore.massimo_giri", motore.omega_massimo, GIRI), CAMPO("motore.ritardo_gas_s", motore.ritardo_gas, 1),
-    CAMPO("trasmissione.ponte", trasmissione.ponte, 1), CAMPO("trasmissione.rendimento", trasmissione.rendimento, 1), CAMPO("trasmissione.tempo_cambiata_s", trasmissione.tempo_cambiata, 1),
+    CAMPO("motore.sovrapressione_bar", motore.sovrapressione, 1), CAMPO("motore.soffio_pieno_giri", motore.omega_soffio_pieno, GIRI),
+    CAMPO("trasmissione.ponte", trasmissione.ponte, 1), CAMPO("trasmissione.retromarcia", trasmissione.retromarcia, 1), CAMPO("trasmissione.rendimento", trasmissione.rendimento, 1), CAMPO("trasmissione.tempo_cambiata_s", trasmissione.tempo_cambiata, 1),
     CAMPO("trasmissione.frizione_nm", trasmissione.coppia_frizione, 1), CAMPO("trasmissione.stallo_giri", trasmissione.omega_stallo, GIRI), CAMPO("trasmissione.moltiplicazione", trasmissione.moltiplicazione, 1),
     CAMPO("trasmissione.precarico_nm", trasmissione.precarico, 1), CAMPO("trasmissione.rampa", trasmissione.rampa, 1),
     CAMPO("telaio.massa_kg", telaio.massa, 1), CAMPO("telaio.ripartizione_ant", telaio.ripartizione, 1), CAMPO("telaio.baricentro_mm", telaio.baricentro, MM),
@@ -56,6 +57,12 @@ std::vector<double> numeri(const std::string& t) {
     return v;
 }
 
+Soffio soffio(const std::string& t) {   // il turbo vuole anche i suoi tempi, e finora non si monta in officina
+    if (t == "nessuno") return Soffio::nessuno;
+    if (t == "centrifugo") return Soffio::centrifugo;
+    throw std::runtime_error("soffio sconosciuto «" + t + "»");
+}
+
 TipoFreno freno(const std::string& t) {
     if (t == "tamburo") return TipoFreno::tamburo_semplice;
     if (t == "tamburo_servo") return TipoFreno::tamburo_servo;
@@ -82,8 +89,11 @@ void applica(Scheda& s, const Modifica& m, Tornata giro, double quanto = 1) {
     if (assoluta != (giro == Tornata::assoluti)) return;
     if (m.campo == "motore.sigla") { s.motore.sigla = m.testo; return; }
     if (m.campo == "gomme.misura") { s.gomme.misura = m.testo; return; }
-    if (m.campo == "trasmissione.rapporti") { s.trasmissione.rapporti = numeri(m.testo), s.trasmissione.cambiate.clear(); return; }
-    if (m.campo == "trasmissione.tipo") { s.trasmissione.tipo = m.testo == "automatico" ? TipoCambio::automatico : TipoCambio::manuale, s.trasmissione.cambiate.clear(); return; }
+    if (m.campo == "motore.soffio") { s.motore.soffio = soffio(m.testo); return; }
+    // un altro cambio ha i suoi regimi, e parte in prima: a muoversi in seconda erano solo il Ford-O-Matic e il Merc-O-Matic
+    if (m.campo == "trasmissione.rapporti") { s.trasmissione.rapporti = numeri(m.testo), s.trasmissione.cambiate.clear(), s.trasmissione.parte_in = 1; return; }
+    if (m.campo == "trasmissione.tipo") { s.trasmissione.tipo = m.testo == "automatico" ? TipoCambio::automatico : TipoCambio::manuale, s.trasmissione.cambiate.clear(), s.trasmissione.parte_in = 1; return; }
+    if (m.campo == "trasmissione.parte_in") { s.trasmissione.parte_in = std::clamp(static_cast<int>(m.valore), 1, 2); return; }   // va scritto dopo il tipo e i rapporti
     if (m.campo == "trasmissione.autobloccante") { s.trasmissione.autobloccante = m.testo == "si", s.trasmissione.precarico = 80, s.trasmissione.rampa = 0.25; return; }   // gli stessi valori comuni delle schede
     if (m.campo == "freni.ant") { s.freni.ant = freno(m.testo); return; }
     if (m.campo == "freni.post") { s.freni.post = freno(m.testo); return; }

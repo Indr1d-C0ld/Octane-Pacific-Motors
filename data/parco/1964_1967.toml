@@ -1890,7 +1890,7 @@ ponte = 3.25
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3600
+massa_lb = 3490
 passo_in = 111.0
 lunghezza_in = 190.3
 larghezza_in = 71.2
@@ -1902,10 +1902,10 @@ freni = "dischi davanti, tamburi dietro, servofreno"
 sospensioni = "ruote indipendenti davanti con molle sopra il braccio, assale rigido a balestre dietro"
 
 [auto.prove]
-da_0_a_60_s = 8.1
-quarto_miglio_s = 16.0
-quarto_miglio_mph = 89
-prova_di = "Motor Trend, 1967"
+da_0_a_60_s = 8.0
+quarto_miglio_s = 15.4
+quarto_miglio_mph = 91
+prova_di = "Motor Trend, 1968: sorella 390 a tre marce, ponte 3,25"
 
 [auto.mercato]
 prezzo_nuovo_usd = 3304
@@ -1943,8 +1943,8 @@ costo_usd = 130
 
 [auto.rivale]
 nome = "JOHNNY"
-chi = "BARBIERE CON IL CIUFFO PERFETTO"
-sfida = "Dice che è una macchina fortissima e che la gara va fatta davanti al suo negozio, dove c'è pubblico."
+chi = "DISC JOCKEY DELLA NOTTE"
+sfida = "Dice che è una macchina fortissima, e lo dice alla radio: la gara va fatta la sera, così il giorno dopo la racconta lui."
 frase = "Bella, eh? Guardala bene: fra poco vedi solo dietro."
 
 [auto.impresa]
@@ -1954,8 +1954,8 @@ testo = "Vinci una gara e subito dopo presentati al ballo senza aver graffiato n
 [auto.fonti]
 tecnica = "B"
 prove = "B"
-link = ["https://over-drive-magazine.com/2024/11/01/1967-mercury-cougar-fact-sheet/", "https://www.hagerty.com/media/?p=608"]
-note = "La scheda dà 2988 lb per la Cougar base: la massa 3600 della GT 390 è stimata (C). Produzione XR-7 GT non nota."
+link = ["https://over-drive-magazine.com/2024/11/01/1967-mercury-cougar-fact-sheet/", "https://over-drive-magazine.com/wp-content/uploads/2024/11/1967-07-CL-1967-Mercury-Cougar-GT-Test-1-5.pdf", "https://www.hagerty.com/media/?p=608"]
+note = "In gioco con 3490 lb, la pesata di un proprietario (B). Le prove trovate sono di tre sorelle 390, nessuna con le quattro marce: da 7,7 a 8,1 s, da 15,4 a 16,0 s. Car Life, luglio 1967, letta in originale (A): automatica, ponte 3,25, 3530 lb, 7,7 s, 15,9 s a 89 mph, 115 mph di massima. Produzione XR-7 GT non nota."
 
 [[auto]]
 id = "chevrolet_camaro_1967"
@@ -1969,7 +1969,7 @@ dos = [{ gioco = 2, pilota = "LAWRENCE", annuncio_usd = 2500 }]
 [auto.motore]
 sigla = "V8 350 L48"
 schema = "V8 a valvole in testa"
-cc = 5735
+cc = 5733
 cilindri = 8
 compressione = 10.25
 hp = 295
@@ -1985,7 +1985,7 @@ ponte = 3.31
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3300
+massa_lb = 3135
 passo_in = 108.0
 lunghezza_in = 184.7
 larghezza_in = 72.5
@@ -2050,7 +2050,7 @@ testo = "Vinci tre gare consecutive mantenendo la carrozzeria al cento per cento
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2024/03/22/1967-chevrolet-camaro-fact-sheet/", "https://www.curbsideclassic.com/vintage-reviews/vintage-cl-road-test-1967-camaro-two-camaros-plenty-of-choices", "https://stevescamaroparts.blogspot.com/2012/10/steves-camaro-parts-1967-camaro-ss-350.html"]
-note = "Massa e freni stimati (C). La prova fu fatta a oltre 3500 lb con due persone. Produzione: 34411 SS in tutto, 396 compresi, quindi omessa."
+note = "In gioco: massa dalle schede AMA (A). Car and Driver, novembre 1966: 7,8 s, e 16,1 s a 86,5 mph. Freni stimati (C). La prova di Motor Trend fu fatta a oltre 3500 lb con due persone. Produzione: 34411 SS in tutto, 396 compresi, quindi omessa."
 
 [[auto]]
 id = "chevrolet_corvette_427_1967"

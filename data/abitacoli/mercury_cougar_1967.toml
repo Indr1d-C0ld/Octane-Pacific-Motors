@@ -1,0 +1,118 @@
+# Posto di guida della Mercury Cougar XR-7 1967. Misure in pixel della tela, 960 × 540.
+# Il finto noce attraversa tutta la plancia. Tachimetro e contagiri ai lati del piantone; sopra, in fila, amperometro, benzina e temperatura;
+# il manometro dell'olio sta da solo in fondo a destra, davanti al passeggero. In mezzo la fila di levette delle luci, sotto l'autoradio e,
+# nella consolle, l'orologio. Sul tetto, ai lati dello specchio, le spie: riserva, cinture, porta aperta, freno a mano.
+# Quali strumenti e dove: grado B (Hemmings, ottobre 2013; fordmercurycougarxr7.com per le scale 120 e 6000). Disposizione al pixel, a occhio: grado C.
+sguardo = [434, 202, 612]
+occhio = [0.08, 0.0, 0.07]
+esterno = [52, 306, 21]
+specchio = [692, 54, 192, 48]
+plancia = "legno"
+sopra = 340
+sotto = 474
+gruppo = [214, 368, 384, 102]
+gruppo_materia = "legno"
+cassetto = [786, 392, 112, 66]
+scritta = "XR-7"
+radio = [630, 420, 124, 44]
+leva = [772, 490]
+statuina_x = 840
+
+[volante]           # tre razze lisce, corona sottile
+x = 405
+y = 506
+r = 181
+spessore = 10
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 2
+stemma = "390"
+
+[[vetro]]   # parabrezza
+punti = [[178, 50, 56], [1010, 42], [1010, 336], [220, 342, 24]]
+spessore = 7
+
+[[vetro]]   # deflettore
+punti = [[72, 88, 8], [122, 112, 26], [152, 328, 24], [84, 350, 6]]
+spessore = 5
+
+[[vetro]]   # finestrino della porta
+punti = [[-8, 40], [60, 82, 10], [72, 358, 8], [-8, 424]]
+spessore = 6
+
+[[cupola]]   # la palpebra imbottita sopra gli strumenti, larga e con le estremità tonde
+punti = [[196, 366], [206, 326, 26], [404, 312, 80], [598, 324, 26], [612, 366]]
+
+[[strumento]]
+tipo = "velocita"
+x = 304
+y = 420
+r = 38
+massimo = 120
+
+[[strumento]]
+tipo = "giri"
+x = 506
+y = 420
+r = 38
+massimo = 6000
+
+[[strumento]]
+tipo = "ampere"
+x = 361
+y = 387
+r = 18
+
+[[strumento]]
+tipo = "benzina"
+x = 405
+y = 387
+r = 18
+
+[[strumento]]
+tipo = "acqua"
+x = 449
+y = 387
+r = 18
+
+[[strumento]]   # da solo, in fondo a destra: lo legge il passeggero
+tipo = "olio"
+x = 930
+y = 424
+r = 20
+incassato = true
+
+[[strumento]]   # nella consolle a richiesta, sotto l'autoradio
+tipo = "orologio"
+x = 692
+y = 499
+r = 19
+incassato = true
+
+[[tastiera]]   # le quattro levette: luce carte a sinistra e a destra, cortesia dietro, plancia
+posto = [634, 380, 24, 18]
+tasti = ["MAP"]
+[[tastiera]]
+posto = [666, 380, 24, 18]
+tasti = ["MAP"]
+[[tastiera]]
+posto = [698, 380, 24, 18]
+tasti = ["CTY"]
+[[tastiera]]
+posto = [730, 380, 24, 18]
+tasti = ["PNL"]
+
+[[tastiera]]   # le spie della consolle sul tetto
+posto = [694, 9, 32, 16]
+tasti = ["FUEL"]
+[[tastiera]]
+posto = [738, 9, 32, 16]
+tasti = ["BELT"]
+[[tastiera]]
+posto = [806, 9, 32, 16]
+tasti = ["DOOR"]
+[[tastiera]]
+posto = [850, 9, 32, 16]
+tasti = ["PARK"]

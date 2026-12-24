@@ -1,0 +1,88 @@
+# Posto di guida della Chevrolet Camaro SS 350 del 1967. Misure in pixel della tela, 960 × 540.
+# Due pozzi tondi e profondi davanti al volante, niente altro; in mezzo una colonna con bocchette, comandi dell'aria e radio, che scende nella consolle.
+# Disposizione presa dalla fotografia dall'alto di Car and Driver, novembre 1966 (A); posizioni al pixel a occhio: grado C.
+# Il contagiri era a richiesta. Questo esemplare ha il pacchetto strumenti U17 da 79 dollari, come le auto provate da Car and Driver e da Hot Rod: contagiri nel pozzo di destra
+# (dove di serie c'era la benzina), e gli altri strumenti sulla consolle insieme all'orologio (A, Car and Driver 11/66 e 3/67).
+# Sulla consolle vera i quadranti sono tre: due doppi, con una scala sopra e una sotto, e l'orologio in mezzo. Il gioco non ha strumenti doppi: qui ogni coppia è divisa in due tondi piccoli.
+sguardo = [440, 208, 616]
+occhio = [0.09, 0.0, 0.06]
+esterno = [68, 302, 21]
+specchio = [656, 58, 190, 48]
+plancia = "nero"
+sopra = 348
+sotto = 466
+gruppo = [270, 356, 266, 100]
+gruppo_materia = "nero"
+cassetto = [752, 384, 196, 70]
+radio = [606, 404, 122, 46]
+leva = [636, 490]
+statuina_x = 664
+
+[volante]           # tre razze lucide con l'asola lunga, come nella fotografia; il mozzo è liscio, con lo stemma
+x = 402
+y = 510
+r = 190
+spessore = 10
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 1
+stemma = "SS"
+
+[[vetro]]   # parabrezza, basso e largo
+punti = [[174, 52, 58], [1010, 46], [1010, 342], [224, 350, 28]]
+spessore = 7
+
+[[vetro]]   # deflettore e porta
+punti = [[14, 52, 14], [104, 104, 32], [150, 330, 30], [14, 424, 10]]
+spessore = 6
+
+[[strumento]]   # il pozzo di sinistra
+tipo = "velocita"
+x = 345
+y = 406
+r = 45
+massimo = 120
+
+[[strumento]]   # quello di destra: rosso da 5.500
+tipo = "giri"
+x = 460
+y = 406
+r = 45
+massimo = 7000
+
+[[strumento]]   # la consolle: acqua e olio, orologio, corrente e benzina. In fila, perché due sopra e due sotto finivano dietro la barra in fondo allo schermo
+tipo = "acqua"
+x = 680
+y = 495
+r = 20
+incassato = true
+
+[[strumento]]
+tipo = "olio"
+x = 723
+y = 495
+r = 20
+incassato = true
+
+[[strumento]]
+tipo = "orologio"
+x = 769
+y = 495
+r = 24
+incassato = true
+
+[[strumento]]
+tipo = "ampere"
+x = 815
+y = 495
+r = 20
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 858
+y = 495
+r = 20
+incassato = true

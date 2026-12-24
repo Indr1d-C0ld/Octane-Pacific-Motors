@@ -3538,7 +3538,7 @@ NOTTI = {(n, g): q for n, v in {"corvette_sebring": ("marche", "marche", "notte"
                               "imperial_km": ("alba",) * 4}.items() for g, q in enumerate(v)}
 
 # le icone dell'usato e della seconda ondata stanno in moduli loro, che prendono gli attrezzi da questo: li devono trovare sotto «traguardi» anche quando questo file è lanciato da solo
-MODULI = ("traguardi_usato", "traguardi_ondata2")
+MODULI = ("traguardi_usato", "traguardi_ondata2", "traguardi_ondata3")
 sys.modules.setdefault("traguardi", sys.modules[__name__])
 for modulo in map(__import__, MODULI):
     for nome in ("FORMA", "SMALTO", "FONDO", "PROPRI", "NOTTI"):

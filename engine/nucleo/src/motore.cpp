@@ -39,8 +39,8 @@ double Motore::coppia_piena(double omega) const {
 
 double Motore::sovrapressione(double omega) const {
     if (d_.soffio == Soffio::nessuno) return 0.0;
-    if (d_.soffio == Soffio::centrifugo) {   // la cinghia lo lega ai giri, e la pressione va con il loro quadrato
-        const double q = std::clamp(omega / d_.omega_potenza, 0.0, 1.0);
+    if (d_.soffio == Soffio::centrifugo) {   // la cinghia lo lega ai giri, e la pressione va con il loro quadrato finché un regolatore non la ferma
+        const double q = std::clamp(omega / (d_.omega_soffio_pieno > 0.0 ? d_.omega_soffio_pieno : d_.omega_potenza), 0.0, 1.0);
         return d_.sovrapressione * q * q;
     }
     const double q = std::clamp((omega - d_.omega_soffio) / (d_.omega_coppia - d_.omega_soffio), 0.0, 1.0);

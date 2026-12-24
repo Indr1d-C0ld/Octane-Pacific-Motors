@@ -59,18 +59,27 @@ TEST_CASE("epoca: scatto e quarto di miglio entro il 5% dalle riviste") {
     }
 }
 
-TEST_CASE("epoca: i tempi parziali seguono quelli misurati") {
-    for (const char* id : {CORVETTE, IMPERIAL, CORVETTE_56}) {
-        const Scheda& s = auto_(id);
-        const auto& t = prove().at(id).scatto.tempi;
+// Le auto che nella simulazione partono più lente che sulle riviste, dichiarate in FORMATO.md: secondi in più concessi sotto le 55 miglia/h
+double partenza_lenta(const std::string& id) {
+    static const std::map<std::string, double> note{{CORVETTE_56, 0.75}, {"chevrolet_impala_1958", 0.75}, {"dodge_charger_1966", 0.60},
+                                                    {"chevrolet_camaro_1967", 0.60}, {"dodge_polara_1962", 0.60}};
+    const auto n = note.find(id);
+    return n == note.end() ? 0.35 : n->second;
+}
+
+TEST_CASE("epoca: i tempi parziali seguono quelli misurati, per ogni auto che li ha") {
+    int con_tempi = 0;
+    for (const Scheda& s : catalogo()) {
+        const auto& t = prove().at(s.id).scatto.tempi;
         REQUIRE(t.size() == s.prove.tempi.size());
-        for (std::size_t i = 0; i + 1 < t.size(); ++i) {   // fino a 90 miglia/h
-            INFO(id << " a " << s.prove.tempi[i].first / MIGLIA_H);
-            // La Corvette del 1956 perde sette decimi nei primi metri: vedi FORMATO.md
-            const double partenza = id == CORVETTE_56 && s.prove.tempi[i].first < 55 * MIGLIA_H ? 0.75 : 0.35;
+        con_tempi += !t.empty();
+        for (std::size_t i = 0; i < t.size() && s.prove.tempi[i].first < 95 * MIGLIA_H; ++i) {
+            INFO(s.id << " a " << s.prove.tempi[i].first / MIGLIA_H << ": " << t[i] << " contro " << s.prove.tempi[i].second);
+            const double partenza = s.prove.tempi[i].first < 55 * MIGLIA_H ? partenza_lenta(s.id) : 0.35;
             CHECK(std::abs(t[i] - s.prove.tempi[i].second) < std::max(partenza, 0.08 * s.prove.tempi[i].second));
         }
     }
+    CHECK(con_tempi >= 6);
 }
 
 TEST_CASE("carattere: ogni auto è diversa come lo era davvero") {
@@ -116,6 +125,20 @@ TEST_CASE("preparate: con una seconda cortissima la tenuta è quella delle gomme
         prova_curva(s, 60.0, tenuta, sottosterzo);
         CHECK(tenuta == doctest::Approx(prove().at(id).tenuta).epsilon(0.02));
     }
+}
+
+TEST_CASE("preparate: con il ponte lungo e il minimo alto la prova di tenuta non si ferma da sola") {
+    // Vista in officina: la Chevelle con 427 ZL1, camme a rullini e ponte 3,07 partiva in seconda sotto il minimo, si spegneva e dava 0,02 g
+    for (const char* id : {CORVETTE, CORVETTE_56, "ford_deuce_coupe_1932"})
+        for (double raggio : {30.0, 60.0}) {
+            Scheda s = auto_(id);
+            s.trasmissione.ponte = 2.73;
+            s.motore.omega_minimo += 500 * 2 * PI / 60;
+            INFO(id, " raggio ", raggio);
+            double tenuta = 0, sottosterzo = 0;
+            prova_curva(s, raggio, tenuta, sottosterzo);
+            CHECK(tenuta == doctest::Approx(prove().at(id).tenuta).epsilon(0.08));
+        }
 }
 
 TEST_CASE("preparate: un'automatica a quattro marce con motore forte e ponte corto esce dalla prima") {

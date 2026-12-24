@@ -1,0 +1,135 @@
+[auto]
+nome = "Thunderbird"
+marca = "Ford"
+allestimento = "312 codice E con due quadricorpi, 3 marce a pavimento, ponte 3,56, tetto rigido con l'oblò"
+anno = 1957
+indice = 75
+
+[motore]
+sigla = "V8 312, codice E"
+cilindrata_cc = 5113
+cilindri = 8
+compressione = 9.7
+potenza_hp = 270
+potenza_giri = 4800
+coppia_lbft = 336
+coppia_giri = 3400
+resa = 0.66
+inerzia_kgm2 = 0.24
+minimo_giri = 500
+massimo_giri = 5300
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.40, 1.49, 1.00]
+retromarcia = 2.86
+ponte = 3.56
+rendimento = 0.93
+tempo_cambiata_s = 0.55
+frizione_nm = 540
+
+[telaio]
+massa_kg = 1500
+ripartizione_ant = 0.50
+passo_mm = 2591
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 545
+lunghezza_mm = 4608
+larghezza_mm = 1849
+altezza_mm = 1311
+sbalzo_ant_mm = 719
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 12.7
+barra_n_mm = 4.6
+compressione_ns_m = 850
+estensione_ns_m = 1900
+corsa_mm = 90
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.36
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.4
+compressione_ns_m = 780
+estensione_ns_m = 1700
+corsa_mm = 95
+centro_rollio_mm = 265
+antiaffondamento = 0.30
+sterzata_rollio = 0.08
+
+[gomme]
+misura = "7.50-14"
+tipo = "tele incrociate"
+raggio_mm = 331
+carico_nominale_n = 5600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.67
+ripartizione_ant = 0.55
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.51
+area_m2 = 1.96
+portanza_ant = 0.20
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 23
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 19.9
+termostato_c = 71
+ebollizione_c = 119
+olio_minimo_bar = 0.9
+olio_valvola_bar = 3.1
+
+[fonti]
+motore = "B 270 CV a 4.800 giri, 336 libbre-piede a 3.400, due quadricorpi: https://www.musclecarfacts.com/?p=317 (dallo Standard Catalog). https://over-drive-magazine.com/2024/10/09/1957-ford-thunderbird-fact-sheet/ dà gli stessi cavalli a 4.500 giri: tenuti i 4.800, che si accordano con i 260 a 4.800 del doppio quadricorpo del 1956 e con i 285 a 5.200 del kit da corsa. Compressione 9,7, alesaggio e corsa 3,80 x 3,44 pollici: questionario AMA della casa, pagina 2 (A), https://over-drive-magazine.com/wp-content/uploads/2024/10/1957-Ford-Thunderbird-AMA-1-25.pdf"
+"motore.resa" = "C tarata su un'auto sorella, perché del codice E con il cambio a mano non esiste una prova d'epoca. La Thunderbird 1957 di Sports Cars Illustrated (245 CV, Fordomatic, ponte 3,10) fece il quarto di miglio in 17,0 s con uscita a 80 miglia/h: rifatta nel simulatore con questa resa e il rendimento comune degli automatici esce a 82,5 in 17,0 s, e tocca 114 miglia/h contro 111,1-112,5; i tecnici della Ford stimavano 116. Lo 0-60 resta più svelto di oltre un secondo: fino a 40 miglia/h i tempi coincidono, poi la rivista cambiava a mano, con la leva da L a D, a 4.000 giri, e fermava il cronometro partito insieme all'acceleratore. Il suo grafico mette il quarto di miglio intorno alle 73 miglia/h, non a 80: l'uscita è incerta. https://over-drive-magazine.com/wp-content/uploads/2024/10/1958-01-SCI-1957-Ford-Thunderbird-Road-Test.pdf"
+"motore.inerzia_kgm2" = "C stima: albero in ghisa da 50 libbre (AMA, pagina 3) e volano grande"
+"motore.minimo_giri" = "A da 475 a 500 giri in folle, AMA, pagina 2; Sports Cars Illustrated scrive 500 nella tabella e 600 nel testo"
+"motore.massimo_giri" = "C stima: il contagiri finisce a 5.000 e le riviste cambiavano fra 4.000 e 4.600, ma il kit da corsa dava la potenza a 5.200 con lo stesso manovellismo. Punterie meccaniche, AMA, pagina 4"
+trasmissione = "A 2,40 / 1,49 / 1, retromarcia 2,86, ponte 3,56 con il cambio normale (3,70 era quello dell'overdrive): AMA, pagine 12 e 15"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima: leva a pavimento di serie, ma corsa lunga e prima non sincronizzata (AMA, pagina 12: sincronizzate soltanto seconda e terza)"
+"trasmissione.frizione_nm" = "C calcolata: disco da 11 pollici con 1.395 libbre di molle (AMA, pagina 12), attrito 0,30, più un quarto per i pesi centrifughi della Long semicentrifuga"
+telaio = "A passo 102,0 pollici, carreggiate 56,0 e 56,0, lunghezza 181,4, larghezza 72,8, altezza 51,6 con il tetto rigido, sbalzo davanti 28,3: AMA, pagine 20-22"
+"telaio.massa_kg" = "B 3.308 libbre in ordine di marcia: https://www.supercars.net/blog/1957-ford-thunderbird e https://www.conceptcarz.com/s1639/news.aspx. Di spedizione 3.134. Sports Cars Illustrated scrive 3.230 per l'auto in prova con la capote, ma le sue 13,5 libbre per cavallo fanno 3.307"
+"telaio.ripartizione_ant" = "C dedotta: la Thunderbird 1956 di Road & Track, agosto 1956, aveva 60 libbre in più dietro che davanti, a serbatoio pieno (https://simanaitissays.com/2018/11/14/ford-thunderbird-1956/), cioè il 49% davanti; nel 1957 la scorta rientra dal paraurti nel baule"
+"telaio.baricentro_mm" = "C stima: quattro centimetri sopra la Corvette 1956, che ha la carrozzeria di vetroresina e il tetto più basso"
+sospensioni_ant = "A molle da 290 libbre per pollice e 1.540 libbre di carico, barra collegata al telaio, bracci di lunghezza diversa con snodi sferici: AMA, pagina 17"
+"sospensioni_ant.molla_n_mm" = "C calcolata: il carico della molla è il doppio di quello della ruota, quindi il rapporto di leva è 0,5 e alla ruota restano 72 libbre per pollice"
+"sospensioni_ant.barra_n_mm" = "C stima, come ammortizzatori, corsa, centro di rollio e cedevolezza"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima alta: Sports Cars Illustrated trovò sottosterzo in grande quantità e un volante da girare parecchio per tenere la traiettoria"
+sospensioni_post = "A balestre a cinque foglie da 105 libbre per pollice, senza barra: AMA, pagina 18. Il resto stimato"
+"sospensioni_post.sterzata_rollio" = "C stima alta: Motor Trend, gennaio 1957, scrisse che in curva la coda non cercava più di passare davanti come nel 1956, con un'ombra di sottosterzo. https://over-drive-magazine.com/wp-content/uploads/2024/10/1957-01-MT-1957-Thunderbird-Intro-1-2.pdf"
+gomme = "C coefficienti comuni alle tele incrociate (0,85 / 0,87)"
+"gomme.misura" = "A 7.50 x 14 su cerchi da cinque pollici, 22 libbre: AMA, pagina 15"
+"gomme.raggio_mm" = "A dai 773 giri per miglio a 35 miglia/h: AMA, pagina 15"
+freni = "A tamburi autoavvolgenti da 11 pollici, 45% dell'effetto dietro: AMA, pagine 15 e 16. Masse stimate"
+"freni.decelerazione_g" = "C stima fra due valori: 0,81, che è quello che gli stessi tamburi della Corvette 1956 danno su 1.500 chili, e lo 0,55 misurato da Sports Cars Illustrated appena sotto il bloccaggio, sceso a 0,40 alla decima frenata"
+aerodinamica = "C area 0,81 per larghezza per altezza; portanza stimata"
+"aerodinamica.cx" = "C stima: con questo valore la Thunderbird automatica di Sports Cars Illustrated tocca 114 miglia/h contro le 111,1-112,5 misurate"
+sterzo = "A 23 a 1 in tutto, tre giri e mezzo da un estremo all'altro, 35 piedi di diametro fra i marciapiedi: AMA, pagina 17"
+liquidi = "A serbatoio 20 galloni, acqua 21 quarti con il riscaldamento, termostato fra 157 e 162 gradi Fahrenheit, 45 libbre d'olio a 2.000 giri: AMA, pagine 6 e 7"
+"liquidi.ebollizione_c" = "C calcolata dal tappo, tarato fra 12 e 15 libbre: AMA, pagina 7"
+"liquidi.olio_minimo_bar" = "C stima"
+prove = "C del codice E con il cambio a mano non ho trovato nessuna prova d'epoca, quindi nessuna sezione [prove]. Le prove di sorelle con il Fordomatic: 1957 da 245 CV, 11,2 s, 17,0 s, 80 miglia/h, massima 111,1-112,5 (Sports Cars Illustrated, A) e da 10,4 a 11,6 s sullo 0-60 (Motor Trend, gennaio 1957, A); 1956 da 225 CV, 8,6 s e 17,21 s (Speed Age, luglio 1956, A, https://1956goldenhawk.com/Magazine-Stories/Speed%20Age%201956-07.pdf), 9,3 s e 113,9 miglia/h (Road & Track, agosto 1956, B). I collaudatori della Ford, con la frizione vera, si avvicinavano ai 10 s: lo riporta Sports Cars Illustrated"

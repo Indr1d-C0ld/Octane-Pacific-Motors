@@ -5,6 +5,10 @@
 
 namespace octane {
 
+namespace {
+constexpr double GAS_A_FONDO = 0.90;   // oltre, il pedale preme lo scatto in basso dell'automatico
+}
+
 double omega_cambiata(const Veicolo& v, int marcia) {
     const Motore& m = v.motore();
     const double limite = 0.97 * m.dati().omega_massimo;
@@ -67,10 +71,15 @@ int Pilota::marcia(const ComandiGiocatore& g, const Veicolo& auto_, double dt) {
     // Il regime si legge dalla velocità dell'auto: una pattinata non fa cambiare
     const double w = std::max(0.0, st.u) / s.gomme.raggio;
     const double carico = 0.42 + 0.58 * std::clamp(g.gas, 0.0, 1.0);
-    if (marcia_ < ultima && w * auto_.rapporto(marcia_) > cambiate_[marcia_ - 1] * carico) {
+    // Certi automatici si muovono in seconda, e la prima la danno solo con il pedale a fondo
+    const int bassa = s.trasmissione.tipo == TipoCambio::automatico && g.gas < GAS_A_FONDO ? std::min(s.trasmissione.parte_in, ultima) : 1;
+    if (marcia_ < bassa) {
+        marcia_ = bassa;
+        attesa_ = 0.35;
+    } else if (marcia_ < ultima && w * auto_.rapporto(marcia_) > cambiate_[marcia_ - 1] * carico) {
         ++marcia_;
         attesa_ = 0.35;
-    } else if (marcia_ > 1 && w * auto_.rapporto(marcia_ - 1) < cambiate_[marcia_ - 2] * carico * 0.80) {
+    } else if (marcia_ > bassa && w * auto_.rapporto(marcia_ - 1) < cambiate_[marcia_ - 2] * carico * 0.80) {
         --marcia_;
         attesa_ = 0.35;
     }

@@ -1,0 +1,174 @@
+# La Thunderbird del 1957 di seconda mano, nel 1969: dodici anni, tre soli di produzione prima che la casa ci mettesse il divano dietro, e un club di proprietari che comincia a contarle.
+# Fascia, marcio, acqua dal cruscotto e carburatori che ingolfano: progetto del parco (C). Punterie meccaniche, spie al posto delle lancette, orologio e volante: questionario AMA della casa (A).
+# Bilancieri che restano a secco: ford-trucks.com, fordbarn.com (B). Codice F, circa duecento esemplari: le pagine citate in officina (B). Il resto è conoscenza generale del modello: grado C.
+versione = 1
+fascia = [1300, 2800]
+rarita = 4
+km = [52000, 140000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "marcio"
+nome = "SOTTOPORTA DI STUCCO"
+zona = "fuori"
+segno = "Dietro la ruota davanti, in basso, le nocche fanno un rumore di legno, mentre un palmo più su è campana."
+testo = "La lamiera se n'è andata da dentro e qualcuno l'ha rifatta con la spatola. Si taglia, si salda, si piange un po'."
+costo = 180
+attrezzo = "calamita"
+cambia = ["sospensioni_post.sterzata_rollio + 0.015"]
+
+[[difetto]]
+id = "teiere"
+nome = "HOLLEY CHE TRAFILANO"
+zona = "cofano"
+segno = "Spenta da cinque minuti, sotto il filtro si sente ancora gorgogliare, e il collettore è umido da una parte."
+testo = "Le vaschette stanno sopra le farfalle: guarnizioni secche e la benzina scende da sola. A caldo riparte al terzo tentativo."
+costo = 65
+cambia = ["motore.resa * 0.94", "motore.ritardo_gas_s * 1.35"]
+
+[[difetto]]
+id = "secco"
+nome = "BILANCIERI SENZA OLIO"
+zona = "cofano"
+segno = "Dal tappo di riempimento si vede metallo asciutto e bruno, come una padella dimenticata sul fuoco."
+testo = "Il passaggio nel cuscinetto dell'albero a camme si è chiuso. Asse nuovo e tubicino esterno, prima che si mangi le aste."
+costo = 85
+cambia = ["motore.resa * 0.95", "motore.massimo_giri * 0.92"]
+
+[[difetto]]
+id = "testa"
+nome = "GUARNIZIONE BRUCIATA"
+zona = "cofano"
+segno = "I due cilindri di mezzo, a destra, danno settanta libbre tutti e due. Gli altri sei stanno sopra le centocinquanta."
+testo = "Quando sono bassi in due, e vicini, il passaggio è fra loro. Si leva una testa sola e si controlla che sia dritta."
+costo = 75
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.91"]
+
+[[difetto]]
+id = "bracci"
+nome = "BOCCOLE FINITE"
+zona = "sotto"
+segno = "Con una leva sotto il braccio davanti, la ruota si sposta e si sente ferro contro ferro."
+testo = "La gomma dei perni è diventata polvere. In frenata ogni ruota sceglie una direzione, e non sempre la stessa."
+costo = 60
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.7", "freni.decelerazione_g * 0.96"]
+
+[[difetto]]
+id = "cruscotto"
+nome = "PRESA D'ARIA OTTURATA"
+zona = "dentro"
+segno = "I tappeti ai piedi sono gonfi lungo il bordo alto, e sotto la plancia corre una riga color tè."
+testo = "Le foglie tappano gli scoli davanti al parabrezza, e la pioggia trova un'altra strada. Mezza plancia da smontare."
+costo = 70
+
+[[difetto]]
+id = "seconda"
+nome = "SINCRONIZZATORE STANCO"
+zona = "prova"
+segno = "Scalando dalla terza, dalla leva sale una grattata corta, sempre sopra le trentacinque miglia."
+testo = "L'anello della seconda non frena più l'ingranaggio. Con tutta quella coppia l'hanno scalata troppe volte per farsi sentire."
+costo = 90
+cambia = ["trasmissione.tempo_cambiata_s * 1.30", "trasmissione.rendimento * 0.985"]
+
+[[difetto]]
+id = "acqua"
+nome = "RADIATORE INCROSTATO"
+zona = "prova"
+segno = "Al secondo semaforo la lancetta dell'acqua è già in alto, e quando la strada si apre scende a fatica."
+testo = "Dodici anni di acqua di rubinetto: metà dei canali è pietra. Si dissalda, si passa l'asta, si richiude."
+costo = 55
+cambia = ["liquidi.radiatore * 0.70"]
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "Fra il tetto e la carrozzeria corre una fessura larga quanto una matita, da una porta all'altra."
+testo = "Il tetto rigido si toglie: appoggia sulla guarnizione e non deve toccare la lamiera. Guarda che sia uguale dai due lati."
+
+[[normale]]
+zona = "fuori"
+segno = "Le due estremità del paraurti posteriore sono annerite, e una ha i bordi un po' più opachi dell'altra."
+testo = "Gli scarichi escono proprio lì, dentro il paraurti. Si lucida il sabato, e il lunedì è di nuovo così."
+
+[[normale]]
+zona = "cofano"
+segno = "A motore caldo, sotto i coperchi, un ticchettio fitto e uguale che non cambia mai di tono."
+testo = "Il 312 ha le punterie meccaniche, diciannove millesimi a caldo. Preoccupati quando una smette, non quando tutte parlano."
+
+[[normale]]
+zona = "sotto"
+segno = "Dopo una notte ferma, sotto la campana del cambio c'è una macchia d'olio grande come un mezzo dollaro."
+testo = "Dietro l'albero c'è una tenuta a treccia, e la treccia suda. Un mezzo dollaro va bene, un piatto no."
+
+[[normale]]
+zona = "dentro"
+segno = "Per l'olio e per la dinamo ci sono due lampadine rosse e nessuna lancetta, in mezzo a tanti strumenti."
+testo = "Di fabbrica è così: contagiri e orologio sì, pressione no. Chi ci tiene aggiunge un manometro sotto la plancia."
+
+[[normale]]
+zona = "dentro"
+segno = "Allentato un anello sotto il mozzo, tutto il volante scivola verso la plancia di tre pollici."
+testo = "È il piantone telescopico, di serie. Serve a chi ha le braccia lunghe, e a scendere con un po' di dignità."
+
+[[normale]]
+zona = "prova"
+segno = "La prima non entra se le ruote girano, nemmeno a passo d'uomo: protesta e torna in folle."
+testo = "Non è sincronizzata, su nessuna. Ci si ferma del tutto, oppure si impara la doppietta."
+
+[[normale]]
+zona = "prova"
+segno = "Sui giunti di cemento qualcosa scricchiola sopra la testa, vicino ai montanti del parabrezza."
+testo = "Il tetto rigido si appoggia su guarnizioni e quattro ganci, e si lamenta. Un velo di talco e parla più piano."
+
+# ================================================================= annunci
+[[annuncio]]          # l'esemplare di Street Rod: al prezzo di quell'annuncio, che per una codice F con il compressore di fabbrica è quasi un affare
+chi = "concessionaria"
+testo = "THUNDERBIRD '57 CODICE F, compressore montato in fabbrica. Una delle duecento, e la lettera è sul telaio. $3350, visitabile su appuntamento."
+stato = [0.86, 0.97]
+storia = "Ordinata nel '57 da chi voleva i 300 cavalli e non ne parlò in casa. Due proprietari, tutti e due reticenti."
+colore = "nero_raven"
+pezzi = { aspirazione = "MCCULLOCH VR57", accensione = "SPINTEROGENO DEL F", ruote = "KELSEY-HAYES" }
+stile = { interni = "ROSSO FIAMMA", volante = "AVORIO" }
+prezzo = 3350
+
+[[annuncio]]
+chi = "maestra"
+testo = "Thunderbird 1957, azzurra, tetto con l'oblò. Usata per andare a scuola, undici isolati. Cambio a mano. Chiedo una persona paziente."
+stato = [0.68, 0.90]
+storia = "Undici isolati al giorno per undici anni. Sul sedile accanto, sempre una pila di compiti."
+colore = "azzurro_starmist"
+stile = { tetto = "BIANCO COLONIAL", ninnoli = "CAGNOLINO" }
+
+[[annuncio]]
+chi = "piazzista"
+testo = "T-BIRD! T-BIRD! La stessa dei film! Oggi sul lotto, domani in garage di qualcun altro. Anticipo minimo, sorriso compreso!"
+stato = [0.40, 0.72]
+storia = "Comparsa sul lotto un lunedì, riverniciata la domenica. Il contachilometri ha un'aria riposata."
+colore = "corallo_coral_sand"
+stile = { bicolore = "BIANCO COLONIAL", fascia = "FASCIA AZZURRA", ninnoli = "DADI ROSSI" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "'57 T-BIRD 348, porte d'alluminio, un posto solo. Quasi una Battlebird: manca Daytona. Astenersi chi chiede dov'è la radio."
+stato = [0.45, 0.75]
+storia = "Costruita in un garage di Bakersfield guardando tre fotografie. L'albero a corsa lunga l'ha tornito uno zio."
+colore = "bianco_colonial"
+pezzi = { monoblocco = "348 BATTLEBIRD", peso = "PELLE DA BATTLEBIRD", ruote = "MAGNESIO BATTLEBIRD", ponte = "4,27" }
+stile = { cuneo = "NERO DAYTONA", oblo = "TAPPATO, BIANCO", volante = "DUE RAZZE, ROSSO" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Automobile Ford del '57 a due posti, grigia. Da quando sono sola uno avanza. Coperta tutti gli inverni con un lenzuolo buono."
+stato = [0.60, 0.86]
+storia = "Un proprietario solo e un lenzuolo ricamato. La capote di tela è ancora nella sua scatola, mai aperta."
+colore = "grigio_gunmetal"
+pezzi = { cambio = "FORD-O-MATIC", ponte = "3,10", sterzo = "MASTER-GUIDE", gonne = "GONNE CROMATE" }
+stile = { tetto = "BIANCO COLONIAL", interni = "BIANCO E AZZURRO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "T-Bird '57, metà davanti buona, metà dietro anche, in mezzo si discute. Il tetto da solo vale la telefonata. La portate via voi."
+stato = [0.10, 0.34]
+storia = "Ripescata da un canale d'irrigazione vicino a Fresno. Asciugata in fretta, non dappertutto."
+colore = "grigio_primer"

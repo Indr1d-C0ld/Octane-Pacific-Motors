@@ -56,6 +56,29 @@ ha_la_tua = "Va benissimo, la tua. La rivuoi? Vieni a prenderla."
 rivuole = "Questa l'ho tirata fuori da un pollaio. Non ho altro da giocarmi."
 
 [[pilota]]
+id = "ralph"
+nome = "RALPH"
+detto = "CARROZZIERE DI PERIFERIA"
+auto = "mercury_monterey_1954"
+colore = "granata_mohawk"
+pezzi = { olio = "TUBO ESTERNO", ponte = "3,54", assetto = "A PANCIA A TERRA", ammortizzatori = "GABRIEL SILVER E", freni = "TAMBURI LINCOLN", sterzo = "SERVOSTERZO BENDIX", sotto = "PIASTRE DA STRISCIO" }
+a_punto = false
+stile = { fiamme = "BIANCO PERLA", denti = "DENTI DESOTO", tubi = "CROMATI", cromature = "FARI ALLA FRANCESE", ruote = "ROVESCIATE E OGIVE", interni = "ROTOLI BIANCHI" }
+riserva = { auto = "chevrolet_styleline_1949", colore = "grigio_primer", pezzi = { assetto = "SPIRE TAGLIATE", piombo = "FUGHE CHIUSE A PIOMBO" } }
+stacco_s = 0.28
+incerto_s = 0.06
+giri = 0.80
+piede = 0.86
+borsa = 55
+sfida = "Di stucco ce n'è poco. Il resto è piombo. Quindi parti pure prima, ti prendo in fondo."
+vince = "Il piombo pesa, sì. Ma quando si muove, chi lo ferma?"
+perde = "Va bene. Tu hai visto i miei fanali, io la tua saldatura. Quella dietro è storta."
+prende = "Bella base. Il paraurti va via, le maniglie anche. Poi si comincia."
+cede = "Tieni. Non lavarla con la spugna gialla, non appoggiarci i gomiti. E passa a salutarla."
+ha_la_tua = "La tua è sul cavalletto, senza porte. Se la rivuoi com'era, devi correre in fretta."
+rivuole = "Questa è ancora in fondo antiruggine. Quella che hai tu, invece, l'ho accarezzata due anni."
+
+[[pilota]]
 id = "robert"
 nome = "ROBERT"
 detto = "CONTABILE, NON ALZA LA VOCE"
@@ -100,6 +123,29 @@ prende = "Firma qui, qui e qui. Tre copie. Adesso la tua auto è in forza alla c
 cede = "Il selettore non ha il Park: lasciala in retromarcia. Non è un consiglio, è un ordine."
 ha_la_tua = "La tua è nell'hangar, sotto il telo. Se la vuoi indietro, c'è una sola procedura."
 rivuole = "Questa me l'ha prestata la fureria. La Rocket la rivoglio prima che finisca la licenza."
+
+[[pilota]]
+id = "eddie"
+nome = "EDDIE"
+detto = "BARBIERE DEL CENTRO"
+auto = "ford_fairlane_500_1957"
+colore = "nero_raven"
+pezzi = { olio = "TUBO DI FUORI", scarico = "GLASSPACK", cambio = "MOLLE E TRE QUARTI", assetto = "TAGLIATA E BLOCCHETTI", cofano = "SOCCHIUSO DIETRO" }
+a_punto = false
+stile = { due_tinte = "IN TINTA", cerchi = "LUNE", interni = "ROSSO DA BARBIERE", volante = "AVORIO", ninnoli = "DADI BIANCHI" }
+riserva = { auto = "ford_falcon_1963", colore = "bianco_corinthian", pezzi = { scarico = "MARMITTA PASSANTE" }, stile = { interni = "ROSSI", specchietto = "ALBERELLO" } }
+stacco_s = 0.26
+incerto_s = 0.05
+giri = 0.90
+piede = 0.90
+borsa = 70
+sfida = "Una corsa sola, che alle quattro ho una barba. E i finestrini restano su, per via del ciuffo."
+vince = "Neanche un capello fuori posto. A lei, invece, una spuntatina la farei."
+perde = "Mi è entrato il vento dal deflettore. Il ciuffo prima di tutto, la corsa dopo."
+prende = "La metto davanti alla vetrina, sotto il palo a strisce. Chi aspetta avrà dove specchiarsi."
+cede = "Nel cassetto c'è un pettine di riserva. Quello resta con la macchina, ci è affezionata."
+ha_la_tua = "La sua è davanti al negozio, lucida. Se la rivuole, si accomodi: è il suo turno."
+rivuole = "Con questa ci vado a prendere gli asciugamani. La nera, per favore: ha già la riga dalla parte giusta."
 
 [[pilota]]
 id = "dora"
@@ -217,6 +263,29 @@ ha_la_tua = "È in hangar. Asciutta. Se la vuoi, corri."
 rivuole = "Sempre pulsanti. Meno cilindri. Rivoglio la mia."
 
 [[pilota]]
+id = "bill"
+nome = "BILL"
+detto = "VENDE PISCINE A RATE"
+auto = "ford_thunderbird_1957"
+colore = "rosso_flame"
+pezzi = { monoblocco = "KIT DA 285 CAVALLI", aspirazione = "TEIERE RIFATTE", testate = "VALVOLE DA CAMION", scarico = "COLLETTORI A CORNO", radiatore = "VENTOLA A SEI PALE", olio = "TUBICINO ESTERNO", ruote = "KELSEY-HAYES", sterzo = "MASTER-GUIDE", coda = "NEL GARAGE DI CASA" }
+a_punto = true
+stile = { tetto = "BIANCO COLONIAL", vetri = "BLU PISCINA", interni = "BIANCO E AZZURRO", volante = "AVORIO", ninnoli = "TIKI DEL LUAU" }
+riserva = { auto = "chevrolet_impala_1958", colore = "turchese_tropic", pezzi = { gonne = "KIT CONTINENTAL", ammortizzatori = "MONROE LOAD-LEVELER" }, stile = { tetto = "BIANCO SNOWCREST", interni = "TURCHESE E ALLUMINIO", specchietto = "DADI AZZURRI", statuina = "PALMA" } }
+stacco_s = 0.19
+incerto_s = 0.05
+giri = 0.92
+piede = 0.90
+borsa = 120
+sfida = "Due quadricorpi. Uno per gamba. Intanto che scaldo: lei ce l'ha, un giardino?"
+vince = "Visto? Fresca, limpida, e in fondo non si tocca. Le lascio il dépliant."
+perde = "Capita. Anche le migliori, ogni tanto, perdono un po' d'acqua."
+prende = "La parcheggio accanto al modello a fagiolo. Fa salire le vendite, un'auto così."
+cede = "Ecco il libretto. Il tetto si leva in due, e l'altro di solito sono io."
+ha_la_tua = "La sua è a bordo vasca, all'ombra. Ventiquattro comode rate, oppure una corsa."
+rivuole = "Questa ci porta le scalette e i salvagenti. Mi ridia quella con l'oblò, su."
+
+[[pilota]]
 id = "axel"
 nome = "AXEL"
 detto = "IN CONGEDO DALLA MARINA"
@@ -263,6 +332,29 @@ ha_la_tua = "La tua l'ho trovata finita. Non so più che cosa fare la sera."
 rivuole = "Ho un esame lunedì. Facciamo in fretta."
 
 [[pilota]]
+id = "johnny"
+nome = "JOHNNY"
+detto = "DISC JOCKEY DELLA NOTTE"
+auto = "mercury_cougar_1967"
+colore = "blu_nordic"
+pezzi = { aspirazione = "TRE DOPPIO CORPO", testate = "GOLE RACCORDATE", accensione = "RUTTORE DOPPIO MALLORY", scarico = "GHISE LUNGHE DEL 428", radiatore = "CONVOGLIATORE E GIUNTO", differenziale = "EQUA-LOCK", gomme = "TIGER PAW CINTURATE", rollio = "TRACTION MASTER", depressione = "SECONDO BARATTOLO" }
+a_punto = true
+stile = { tetto = "BLU NOTTE", filetti = "ORO", interni = "SALA DI REGISTRAZIONE", volante = "NOCE VERO", pomello = "CROMATO" }
+riserva = { auto = "ford_mustang_fastback_1965", colore = "blu_caspian", pezzi = { scarico = "DOPPIO GT", ponte = "3,25" }, stile = { tetto = "VINILE NERO", volante = "LEGNO SHELBY" } }
+stacco_s = 0.20
+incerto_s = 0.05
+giri = 0.95
+piede = 0.92
+borsa = 145
+sfida = "Abbassa la voce: qui si corre a luci spente. La prossima la dedico a te."
+vince = "Quindici secondi scarsi, senza pubblicità in mezzo. Buonanotte a chi insegue."
+perde = "Tre secondi di silenzio in onda. Non mi era mai successo."
+prende = "Questa la metto in scaletta dopo mezzanotte. Con il tuo nome, se vuoi."
+cede = "Trattala come un disco: si tiene dai bordi, e non si presta."
+ha_la_tua = "La tua dorme sotto l'antenna. Con la luna giusta prende anche Tijuana."
+rivuole = "Passo la stessa canzone da tre notti. Rivoglio la mia Cougar, e cambio disco."
+
+[[pilota]]
 id = "clyde"
 nome = "CLYDE"
 detto = "MECCANICO DELL'AEROPORTO"
@@ -307,6 +399,29 @@ prende = "La tavola ci sta di traverso, ma ci sta. Grazie."
 cede = "Ogni scallop, due sere di nastro. E toglile il sale, promettimelo."
 ha_la_tua = "In spiaggia chiedono di chi è quella nuova. Dico: di uno lento."
 rivuole = "Questa è di mio padre. Un graffio, e dormo in spiaggia."
+
+[[pilota]]
+id = "lawrence"
+nome = "LAWRENCE"
+detto = "FIGLIO DEL CONCESSIONARIO"
+auto = "chevrolet_camaro_1967"
+colore = "nero_tuxedo"
+pezzi = { testate = "2,02 DEL 302", camme = "L79 DELLA CORVETTE", aspirazione = "ALTO Z/28, HOLLEY 780", scarico = "TUBOLARI NEL BAULE", leva = "HURST COMPETITION", differenziale = "POSITRACTION", monofoglia = "FOGLIE '68 E SFALSATI", gomme = "E70-15 POLYGLAS GT", freni = "DISCHI J52", ruote = "RALLY DEI DISCHI" }
+a_punto = true
+stile = { interni = "TUTTO BIANCO SU MISURA", volante = "CORONA BIANCA", pomello = "SFERA CROMATA", vetri = "SOFT-RAY" }
+riserva = { auto = "chevrolet_corvette_1956", colore = "bianco_polo", pezzi = { scarico = "MARMITTE STEEL PACK", gomme = "PIRELLI CINTURATO" }, stile = { interni = "ROSSO DI FABBRICA", tetto = "BIANCO POLO" } }
+stacco_s = 0.17
+incerto_s = 0.05
+giri = 0.95
+piede = 0.94
+borsa = 158
+sfida = "Non toccare. Ha la cera fresca. E parcheggia più in là, che lo sportello si apre."
+vince = "Tutto secondo il modulo d'ordine. Adesso scusa, c'è un moscerino sul cofano."
+perde = "Quel sassolino. L'hai sentito? Lato destro, vicino alla ruota. Io ho alzato il piede per lui."
+prende = "La mettiamo in fondo al piazzale, fra le permute. Senza offesa: è il posto all'ombra."
+cede = "Acqua tiepida, sapone neutro, e si asciuga dall'alto. Te lo scrivo. No: te lo firmo."
+ha_la_tua = "Il listino dice che vale meno di quanto credi. L'ho lavata lo stesso, tre volte."
+rivuole = "Questa l'ho tolta dalla vetrina. Il prezzo è ancora sul parabrezza: guardalo e basta."
 
 [[pilota]]
 id = "chris"
@@ -376,6 +491,30 @@ prende = "Firma qui. E qui. Grazie. Vuoi un passaggio?"
 cede = "Non è successo. Se qualcuno chiede, te l'ho prestata."
 ha_la_tua = "La tua auto in mano mia va più forte. Fatti una domanda."
 rivuole = "Questa è comoda. Io preferivo l'altra."
+
+[[pilota]]
+id = "charlie"
+nome = "CHARLIE"
+detto = "MECCANICA DEGLI AUTOBUS"
+auto = "dodge_polara_1962"
+colore = "beige_shell"
+pezzi = { monoblocco = "413 RAMCHARGER", testate = "CONDOTTI RAMCHARGER", camme = "292 A PUNTERIE PIENE", accensione = "CHAMPION FREDDE E RAME", scarico = "GHISA E TAPPI", radiatore = "MASSA DA AUTOBUS", pulegge = "GOLA PROFONDA", cambio = "CORPO VALVOLE B&M", frizione = "UN POLLICE IN MENO", pulsantiera = "CAVO REGISTRATO", ponte = "3,55", differenziale = "SURE-GRIP", gomme = "BUCRON 9.00-14", ruote = "COPPETTE DA 2 DOLLARI", freni = "UNDICI DELLA POLIZIA", batteria = "BAULE, LATO DESTRO" }
+a_punto = true
+stile = { cerchi = "COME LA CARROZZERIA", fascia = "TUTTE NERE", inserto = "IN TINTA", interni = "CUOIO DA AUTOBUS" }
+riserva = { auto = "plymouth_belvedere_1958", colore = "azzurro_bluebonnet", pezzi = { scarico = "SENZA RISONATORI", pulsantiera = "CAVO DELLA '62", radiatore = "MASSA DA TAXI", freni = "TAMBURI DA 12" }, stile = { fascia = "NERI", interni = "CUOIO DA SELLA" } }
+stacco_s = 0.13
+incerto_s = 0.04
+giri = 1.0
+piede = 0.92
+borsa = 230
+servono = 2
+sfida = "Ridi pure. Ridevano tutti, fino al verde."
+vince = "In orario. Al deposito ci tengono."
+perde = "Hai guardato il semaforo e non la faccia. Sei fra i primi."
+prende = "La metto in linea domattina. Prima le controllo i freni: ho visto come ti fermi."
+cede = "Il libretto è sotto il sedile, in una busta della mensa. Non la giudicare dal davanti, che ci resta male."
+ha_la_tua = "La tua dorme fra il 14 e il 22. Le ho cambiato l'olio: era una vergogna."
+rivuole = "Questa la guardano tutti e non dice niente a nessuno. Rivoglio la mia."
 
 [[pilota]]
 id = "jill"

@@ -1,0 +1,155 @@
+# Dodge Polara 500 1962, 361 quadricorpo e TorqueFlite a pulsanti. Fascia: grado B, dal progetto del parco.
+# Difetti: grado C, tre dal progetto del parco. Stranezze: dadi, barra, sterzo, cofano, spia dell'olio e freno di stazionamento dalle schede AMA e dal prospetto del 1962 (A); il resto C.
+versione = 1
+fascia = [350, 1000]
+rarita = 3
+km = [70000, 170000]
+
+[[difetto]]
+id = "longheroni_coda"
+nome = "LONGHERONI MARCI DIETRO"
+zona = "sotto"
+segno = "Attorno all'attacco delle balestre il ferro si sfoglia, e da una scaglia parte una crepa lunga un dito."
+testo = "Lì l'acqua entra e non esce, e la scocca portante regge tutto. Si taglia, si salda e si rimette la balestra dov'era."
+costo = 110
+cambia = ["sospensioni_post.molla_n_mm * 0.90", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "tasto_folle"
+nome = "PULSANTIERA SGANCIATA"
+zona = "dentro"
+segno = "Si preme R da fermi e l'auto resta dov'è. Alla seconda pressione, più decisa, si muove."
+testo = "Il cavo dietro i tasti è uscito dalla sua asola: la marcia entra a metà, e a metà si consuma."
+costo = 40
+cambia = ["trasmissione.rendimento * 0.96", "trasmissione.tempo_cambiata_s * 1.22"]
+
+[[difetto]]
+id = "barra_ceduta"
+nome = "BARRA DI TORSIONE STANCA"
+zona = "fuori"
+segno = "Il muso pende dalla parte di chi guida, anche quando chi guida è sceso."
+testo = "Da un lato la molla ha ceduto e il registro è già in fondo. Si cambiano tutte e due, o pende dall'altra."
+costo = 30
+cambia = ["sospensioni_ant.molla_n_mm * 0.89", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "cinghia_puleggia"
+nome = "PULEGGIA STORTA"
+zona = "cofano"
+segno = "Polvere nera di gomma a ventaglio sul radiatore, e sulla ventola una riga lucida appena fatta."
+testo = "La cinghia salta quando il motore sale, e una volta ha battuto. Senza, l'acqua si ferma e la batteria pure."
+costo = 26
+cambia = ["liquidi.radiatore * 0.84", "motore.massimo_giri * 0.93"]
+
+[[difetto]]
+id = "parafanghi_dentro"
+nome = "PARAFANGHI RIFATTI"
+zona = "fuori"
+segno = "Dietro i fari la lamiera è liscia e tiepida al tatto, mentre il cofano accanto è freddo."
+testo = "Il fango si ferma sopra la ruota e mangia da dentro. Qualcuno ha riempito, lisciato e verniciato."
+costo = 85
+attrezzo = "calamita"
+
+[[difetto]]
+id = "valvole_scarico"
+nome = "SEDI DI SCARICO BRUCIATE"
+zona = "cofano"
+segno = "Dai due terminali escono due voci: a sinistra un mormorio, a destra un colpo di tosse ogni quattro."
+testo = "Un cilindro non tiene più: carburazione magra e viaggi lunghi. Si smonta una testa, e si guarda anche l'altra."
+costo = 92
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.93"]
+attrezzo = "compressimetro"
+
+[[difetto]]
+id = "giunto_albero"
+nome = "CARDANO CON GIOCO"
+zona = "prova"
+segno = "Passando da N a D si sente un rintocco da sotto il pavimento, e un altro quando si lascia il gas."
+testo = "Trecentonovantacinque libbre-piede su due crocette grandi come noci. Quella dietro è secca da anni."
+costo = 22
+cambia = ["trasmissione.rendimento * 0.965"]
+
+[[difetto]]
+id = "tamburi_cotti"
+nome = "FRENI COTTI IN DISCESA"
+zona = "prova"
+segno = "Il pedale è alto e duro, ma al terzo stop l'auto si ferma una macchina più avanti del primo."
+testo = "Tamburi da dieci pollici su una tonnellata e mezza: si sono induriti, e adesso scivolano come vetro."
+costo = 34
+cambia = ["freni.decelerazione_g * 0.88"]
+
+[[normale]]
+zona = "fuori"
+segno = "I fari non sono alla stessa altezza: quelli dentro la calandra stanno più in alto di quelli fuori."
+testo = "Non è una botta. L'hanno disegnata così, approvata così e venduta così. Poca."
+
+[[normale]]
+zona = "fuori"
+segno = "Sul lato sinistro i dadi delle ruote non si svitano: più si forza e più stringono."
+testo = "A sinistra la Chrysler usa il filetto al contrario. C'è una L stampata sulla colonnetta, e molta gente che l'ha spezzata."
+
+[[normale]]
+zona = "cofano"
+segno = "Dall'abitacolo non c'è verso di aprire il motore: nessuna leva, nessun cavo, da nessuna parte."
+testo = "Il gancio è davanti, sotto il labbro del cofano. La chiave basta per il baule."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra una ruota davanti e l'altra non passa nessuna barra trasversale, e non ci sono nemmeno i fori."
+testo = "Non l'ha rubata nessuno: la fabbrica non la montava. Sulla scheda, alla voce, c'è scritto «nessuna»."
+
+[[normale]]
+zona = "sotto"
+segno = "Le due balestre non sono uguali: davanti all'asse sono corte e rigide, dietro lunghe e molli."
+testo = "L'asse sta apposta più avanti del centro: la parte corta fa da puntone quando si parte forte."
+
+[[normale]]
+zona = "dentro"
+segno = "Dell'olio, sulla plancia, non c'è lancetta né numero: solo una lucina rossa, e adesso è spenta."
+testo = "Quattro strumenti e nemmeno uno per la pressione. Se la lucina si accende, il resto lo sai già."
+
+[[normale]]
+zona = "dentro"
+segno = "Un pedale piccolo, tutto a sinistra, scende con uno scricchiolio e non torna su da solo."
+testo = "È il freno di stazionamento, e lavora sulle ruote dietro. Si libera con la maniglia sotto la plancia."
+
+[[normale]]
+zona = "prova"
+segno = "Con due dita si gira tutto lo sterzo da fermi, e la mano non sente niente. Ma proprio niente."
+testo = "Servosterzo a tutta forza: la ruota potrebbe essere sul ghiaccio o sul velluto. Si guarda fuori e ci si fida."
+
+[[annuncio]]
+chi = "maestra"
+testo = "DODGE Polara 500 del 1962, marrone, pulita. I bambini le fanno le smorfie; lei le fa a tutti. Solo a chi la tiene bene."
+stato = [0.60, 0.88]
+storia = "Sette anni nel parcheggio della stessa scuola elementare. Sul baule, il disegno di una papera a gesso."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Linea UNICA! Dodge Polara '62, 305 cavalli, bottoni al posto della leva! Nessuno ne ha una uguale! Ci sarà un perché!"
+stato = [0.25, 0.60]
+storia = "Undici mesi sul piazzale, sempre in seconda fila. Il cartello del prezzo è stato corretto quattro volte."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Dodge '62, 413 a due quadricorpi incrociati, tasti, coda alta. Dodici e qualcosa? Vieni a vedere. No perditempo, sì contanti."
+stato = [0.74, 0.94]
+storia = "Correva il mercoledì a Lions con le strisce rosse. Il proprietario si sposa, e la sposa ha visto i conti."
+colore = "bianco_polar"
+pezzi = { monoblocco = "413 RAMCHARGER", scarico = "GHISA E TAPPI", pulegge = "GOLA PROFONDA", cambio = "CORPO VALVOLE B&M", frizione = "UN POLLICE IN MENO", ponte = "3,91", differenziale = "SURE-GRIP", gomme = "BUCRON 9.00-14", ruote = "ACCIAIO DA SEI POLLICI", freni = "UNDICI DELLA POLIZIA", assetto = "CODA ALTA", batteria = "BAULE, LATO DESTRO" }
+stile = { caramella = "ROSSE", inserto = "ROSSO", interni = "ROSSO CLUB" }
+prezzo = 2050
+
+[[annuncio]]
+chi = "dottore"
+testo = "Dodge Polara 500 coupé, 1962. Acquistata per il motore, su consiglio di un paziente. Tenuta in garage, per discrezione."
+stato = [0.70, 0.92]
+storia = "Tagliandi in ordine e chilometri quasi tutti di notte. Di giorno il dottore prendeva il taxi."
+colore = "nero_onyx"
+stile = { cromature = "NERE", vetri = "AZZURRATI" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "Dodge del 62. Brutta. Tira il carro del fieno meglio del trattore. Gancio compreso, galline escluse."
+stato = [0.20, 0.50]
+storia = "Quattro estati di stoppie e due inverni sotto una tettoia. Dal cruscotto è uscito un nido, vuoto."

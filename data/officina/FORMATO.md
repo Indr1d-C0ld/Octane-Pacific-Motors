@@ -22,7 +22,7 @@ nome = "ASPIRAZIONE"                # facoltativo, come `icona` e `alzata` (pixe
 scelte = [
   { nome = "AUTOLITE 480", era = ["DI SERIE"], testo = "…" },
   { nome = "PAXTON CENTRIFUGO", prezzo = 670, figura = 7, soffia = true, testo = "…",
-    sposta = { getti = 5, anticipo = -4 }, logora = { candele = 1.5 }, cambia = ["motore.potenza_hp * 1.40"] },
+    sposta = { getti = 5, anticipo = -4 }, logora = { candele = 1.5 }, cambia = ["motore.soffio = centrifugo", "motore.sovrapressione_bar = 0.41", "motore.soffio_pieno_giri = 4200", "motore.potenza_hp * 1.40"] },
 ]
 ```
 
@@ -41,11 +41,12 @@ scelte = [
 - `era = [...]`: come si chiamava nei salvataggi di prima.
 - `ribasso = [davanti, dietro]`: millimetri di cui scende la cassa. Si vede in garage e in strada; un numero negativo la alza.
 - `ruote = n`: il disegno del cerchio, fra le `[[altra_ruota]]` della [carrozzeria](../modelli/FORMATO.md).
-- `soffia = true`: un compressore, che si sente.
+- `soffia = true`: un compressore, che si sente. Se è un centrifugo la scheda deve saperlo, perché a bassi giri non spinge: `cambia` comincia con `"motore.soffio = centrifugo"`, `"motore.sovrapressione_bar = 0.34"` e `"motore.soffio_pieno_giri = 3000"`, il regime da cui la pressione è piena. Con la puleggia variabile dei McCulloch sono circa 3.000 giri, con quella fissa dei Paxton circa 4.000.
+- Un pezzo che cambia `trasmissione.tipo` o `trasmissione.rapporti` riporta la partenza in prima. Se il cambio nuovo si muove in seconda, come il Ford-O-Matic, si aggiunge in fondo `"trasmissione.parte_in = 2"`.
 - `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie. Se accende in un altro ordine, o ha un altro numero di cilindri, `scoppi` lo dice: cambia la voce.
 - `figura`: il disegno sul motore del banco prova. Anche la scelta di serie può averne uno.
   - Scarichi: 0 di serie, 1 doppio, 2 tubolare. Per le camme, 0–2 dicono quanto zoppica il minimo.
-  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile)
+  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile), 21 quadricorpo a teiera con il filtro a vassoio (Mercury 256), 22 padella dorata con il becco (Ford 312), 23 due teiere sotto un filtro basso a costole (312 codice E), 24 McCulloch con la puleggia a diametro variabile (312 codice F), 25 due Carter con i condotti corti incrociati (Max Wedge), 26 coperchio cromato con l'elemento aperto (Chevrolet SS 350), 27 padella blu con due prese a coda di pesce (Mercury 390 GT)
 
 ### Tarature
 
@@ -130,9 +131,9 @@ Un campo, un pezzo, una zona o una voce d'arredo sconosciuti fermano il programm
 | Mustang 1965 | GT350: 306 CV, Holley 715, Tri-Y, bracci spostati; Paxton, potenza e prezzo (B) | [Shelby Mustang](https://en.wikipedia.org/wiki/Shelby_Mustang), [Silodrome](https://silodrome.com/), [RM Sotheby's](https://rmsothebys.com/) |
 | Daytona 1969 | 440 Magnum 375 CV, Hemi 425 CV, 503 esemplari, Dana 60 con ponte 4,10 (B) | [Dodge Charger Daytona](https://en.wikipedia.org/wiki/Dodge_Charger_Daytona), [Muscle Car Club](https://musclecarclub.com/) |
 | Deuce Coupe 1932 | Olds 303, Chevrolet 283 e 327 (B, Wikipedia); potenza e prezzo delle teste Ardun, prezzo del S.Co.T. (B) | [Wikipedia](https://en.wikipedia.org/), [Undiscovered Classics](https://undiscoveredclassics.com/), [TorqTalk](https://torqtalk.com/) |
-| Bel Air 1955 | potenze e regimi di 265, 283 e 327 (B) | [Over-Drive](https://over-drive-magazine.com/) |
-| Impala 1958 | 348 da 250, 280 e 315 CV, 409, optional del 1958 (A e B) | Hot Rod, dicembre 1957, e Motor Life, gennaio 1958, su [Over-Drive](https://over-drive-magazine.com/document/1958-chevrolet-348-road-test-hot-rod-magazine/) e [55-57chevys](https://www.55-57chevys.com/articles/580/58sty1.html) |
-| Belvedere 1958 | 350 Golden Commando, iniezione Bendix, 361, 383, 413 e 426 (B) | [Over-Drive](https://over-drive-magazine.com/2026/02/04/1958-plymouth-fact-sheet/); le altre sono accanto ai pezzi |
+| Bel Air 1955 | 146 → 530 | 1500 → 1333 | 11,6 → 4,6 | 17,55 → 11,97 | 126 → 199 | 176 → 241 | 50,0 → 39,2 | 0,68 → 0,84 |
+| Impala 1958 | 172 → 575 | 1711 → 1574 | 11,3 → 5,0 | 17,66 → 12,33 | 128 → 193 | 178 → 282 | 49,6 → 41,2 | 0,67 → 0,82 |
+| Belvedere 1958 | 247 → 552 | 1751 → 1550 | 8,5 → 5,1 | 16,01 → 12,62 | 140 → 193 | 196 → 290 | 53,0 → 41,4 | 0,66 → 0,86 |
 | GTO 1966 | 389 Tri-Power, 421 HO da 376 CV, rapporti, ponti e prezzi degli optional (B) | [Over-Drive](https://over-drive-magazine.com/2023/02/17/1966-pontiac-mid-size-cars-fact-sheet), musclecarfacts.com |
 | Charger 1966 | prezzi di Sure-Grip, dischi, cerchi e vetri; rapporti dell'A-833, ponti del Dana 60, 383 (B) | [Over-Drive](https://over-drive-magazine.com/2024/07/18/1966-dodge-mid-size-cars-fact-sheet/), [Ate Up With Motor](https://ateupwithmotor.com/model-histories/dodge-charger-1966-1967/) |
 
@@ -145,7 +146,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le diciotto auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le ventiquattro auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -153,7 +154,7 @@ Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le diciott
 | Plymouth Valiant 1961 | 82 → 275 | 1247 → 1143 | 17,1 → 5,7 | 19,89 → 13,53 | 108 → 168 | 150 → 205 | 51,2 → 45,0 | 0,69 → 0,85 |
 | Imperial Crown 1961 | 231 → 576 | 2318 → 2006 | 10,9 → 5,2 | 17,31 → 12,66 | 132 → 190 | 197 → 275 | 50,9 → 41,9 | 0,67 → 0,85 |
 | Corvette Sting Ray 1963 | 292 → 559 | 1476 → 1345 | 6,6 → 4,0 | 14,22 → 11,40 | 162 → 205 | 220 → 220 | 42,7 → 38,5 | 0,78 → 0,94 |
-| Mustang Fastback 1965 | 182 → 610 | 1361 → 1187 | 8,5 → 4,5 | 16,02 → 11,65 | 144 → 212 | 202 → 322 | 50,9 → 41,7 | 0,69 → 0,89 |
+| Mustang Fastback 1965 | 182 → 604 | 1361 → 1196 | 8,5 → 4,4 | 16,02 → 11,56 | 144 → 211 | 202 → 320 | 50,9 → 41,8 | 0,69 → 0,88 |
 | Charger Daytona 1969 | 304 → 728 | 1850 → 1758 | 7,4 → 5,0 | 14,87 → 12,04 | 158 → 212 | 208 → 326 | 45,6 → 39,1 | 0,77 → 0,98 |
 | Deuce Coupe 1932, highboy | 146 → 512 | 1050 → 1005 | 8,9 → 4,5 | 16,34 → 11,97 | 132 → 203 | 173 → 275 | 50,3 → 47,3 | 0,69 → 0,89 |
 | Bel Air 1955 | 146 → 530 | 1500 → 1333 | 11,6 → 4,6 | 17,55 → 11,97 | 126 → 199 | 176 → 241 | 50,0 → 39,2 | 0,68 → 0,86 |
@@ -161,12 +162,18 @@ Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le diciott
 | Belvedere 1958 | 247 → 552 | 1751 → 1550 | 8,5 → 5,1 | 16,01 → 12,62 | 140 → 193 | 196 → 290 | 53,0 → 41,4 | 0,66 → 0,86 |
 | GTO 1966 | 292 → 590 | 1651 → 1538 | 7,9 → 4,4 | 15,21 → 11,80 | 153 → 201 | 194 → 292 | 48,2 → 41,1 | 0,75 → 0,86 |
 | Charger Hemi 1966 | 328 → 718 | 1887 → 1613 | 7,0 → 4,3 | 14,62 → 11,56 | 161 → 210 | 230 → 283 | 48,5 → 37,3 | 0,73 → 0,93 |
-| Styleline De Luxe 1949 | 84 → 471 | 1465 → 1417 | 19,6 → 5,6 | 20,84 → 13,11 | 104 → 184 | 130 → 201 | 55,1 → 50,5 | 0,65 → 0,80 |
+| Styleline De Luxe 1949 | 84 → 467 | 1465 → 1366 | 19,6 → 5,6 | 20,84 → 13,05 | 104 → 185 | 130 → 200 | 55,1 → 50,3 | 0,65 → 0,81 |
 | Oldsmobile 88 1949 | 120 → 572 | 1674 → 1458 | 13,3 → 5,2 | 18,46 → 12,70 | 117 → 190 | 156 → 278 | 55,3 → 46,3 | 0,64 → 0,82 |
-| Corvette 1956 | 192 → 465 | 1352 → 1211 | 8,6 → 4,2 | 15,82 → 11,86 | 146 → 197 | 203 → 277 | 52,1 → 38,7 | 0,70 → 0,89 |
-| Falcon Futura 1963 | 82 → 482 | 1160 → 1123 | 17,3 → 5,1 | 20,18 → 12,31 | 108 → 196 | 148 → 273 | 48,2 → 45,6 | 0,69 → 0,86 |
-| Chevelle SS 396 1968 | 304 → 643 | 1699 → 1458 | 7,3 → 4,2 | 14,77 → 11,45 | 158 → 206 | 222 → 305 | 50,3 → 46,9 | 0,75 → 0,02 |
-| Shelby GT500 1969 | 341 → 787 | 1746 → 1743 | 7,2 → 4,5 | 14,71 → 11,69 | 158 → 205 | 214 → 329 | 44,0 → 41,3 | 0,76 → 0,77 |
+| Corvette 1956 | 192 → 500 | 1352 → 1229 | 8,6 → 4,3 | 15,82 → 11,82 | 146 → 198 | 203 → 292 | 52,1 → 39,2 | 0,70 → 0,88 |
+| Falcon Futura 1963 | 82 → 482 | 1160 → 1128 | 17,3 → 5,0 | 20,18 → 12,31 | 108 → 201 | 148 → 273 | 48,2 → 45,6 | 0,69 → 0,86 |
+| Chevelle SS 396 1968 | 304 → 643 | 1699 → 1458 | 7,3 → 4,2 | 14,77 → 11,45 | 158 → 206 | 222 → 305 | 50,3 → 46,9 | 0,75 → 0,94 |
+| Shelby GT500 1969 | 341 → 783 | 1746 → 1628 | 7,2 → 4,6 | 14,71 → 11,62 | 158 → 214 | 214 → 322 | 44,0 → 40,9 | 0,76 → 0,79 |
+| Monterey 1954 | 131 → 515 | 1685 → 1653 | 12,8 → 5,7 | 18,54 → 13,05 | 117 → 185 | 166 → 250 | 57,8 → 56,3 | 0,67 → 0,83 |
+| Fairlane 500 1957 | 164 → 491 | 1690 → 1484 | 11,7 → 5,2 | 17,86 → 12,79 | 126 → 184 | 183 → 276 | 57,2 → 46,8 | 0,66 → 0,86 |
+| Thunderbird 1957 | 181 → 472 | 1500 → 1339 | 9,5 → 4,3 | 16,61 → 11,99 | 134 → 192 | 180 → 287 | 55,4 → 54,1 | 0,69 → 0,88 |
+| Polara 500 1962 | 247 → 619 | 1565 → 1394 | 8,2 → 4,8 | 15,55 → 12,10 | 149 → 202 | 209 → 299 | 53,7 → 43,2 | 0,64 → 0,78 |
+| Camaro SS 350 1967 | 215 → 646 | 1422 → 1436 | 8,7 → 4,7 | 15,91 → 11,87 | 145 → 207 | 187 → 320 | 48,6 → 47,0 | 0,74 → 0,93 |
+| Cougar XR-7 GT 1967 | 221 → 497 | 1583 → 1355 | 8,3 → 4,7 | 15,80 → 12,25 | 146 → 191 | 199 → 288 | 46,6 → 41,3 | 0,74 → 0,84 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

@@ -6,7 +6,7 @@ Censimento di OCTANE 0.1.0, letto in `gioco/` e nel [manuale](MANUALE.md) il 22/
 
 | Luogo | Oggi | Nel simulatore |
 |---|---|---|
-| Pacific Dragstrip | 402 m, due corsie, verde e falsa partenza | **c'è**: quarto di miglio vero con zona di rallentamento, albero a cinque gialle, diciannove rivali, posta in dollari o libretto, cronometro. Mancano gomma a terra e temperatura della pista |
+| Pacific Dragstrip | 402 m, due corsie, verde e falsa partenza | **c'è**: quarto di miglio vero con zona di rallentamento, albero a cinque gialle, venticinque rivali, posta in dollari o libretto, cronometro. Mancano gomma a terra e temperatura della pista |
 | Collina | 805 m, dosso a 500 m da passare sotto i 120 km/h | dosso vero: le ruote si scaricano perché la strada scende, non per una regola |
 | Passo | 1.350 m, curve diverse ogni giorno, da 3 a 6 barili, guardrail, contatti | tornanti con pendenza e inclinazione, stesso sorteggio per giorno |
 | Litoranea | 1.200 m, arrivo entro il tempo | strada sull'oceano, guida libera; il tratto a tempo è una parte |
@@ -41,7 +41,7 @@ Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $
 - **Meteo**: sereno, pioggia, brezza.
 - **Persone**: legami con i piloti, inviti durante i viaggi, preparatori con quattro proposte di assetto, giacche e colori del personaggio.
 - **Meccanica**: scarico, camme, pastiglie, frizione, cofano, radiatore, dischi, pressione e mescola delle gomme, benzina Regular o High Octane, dieci interventi di riparazione, usura e danni per zona.
-- **Memoria** (nel simulatore: 547 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
+- **Memoria** (nel simulatore: 631 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
 - **Comandi** (nel simulatore: **ci sono**, con profili, taratura e tasti da scegliere): tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
 
 ## Il parco auto

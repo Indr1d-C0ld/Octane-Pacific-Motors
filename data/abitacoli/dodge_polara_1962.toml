@@ -1,0 +1,108 @@
+# Posto di guida della Dodge Polara 500 1962. Misure in pixel della tela, 960 × 540.
+# Una gobba a trapezio davanti a chi guida e basta: nero lucido, tachimetro a nastro da 0 a 120 in alto, una fila di quadranti tondi sotto, e in fondo una striscia chiara con i pulsanti
+# del TorqueFlite a sinistra e quelli del riscaldamento a destra. Il resto della plancia e' imbottito a coste, con la radio in basso in mezzo e il cassetto sotto.
+# Fonti: prospetto Dodge 81-205-2015 (A) e fotografie dell'auto vera (Wikimedia Commons, «1962 Dodge Polara 500»); posizioni a occhio: grado C.
+# Il contagiri non c'era, ne' di serie ne' in listino. L'olio aveva solo la spia (Motor Trend, gennaio e aprile 1962): e' il tasto OIL a destra.
+# In mezzo l'auto vera aveva un disco con il triangolo della Dodge; l'orologio elettrico era a richiesta (16 dollari), e il posto e' un'ipotesi: grado C.
+sguardo = [440, 198, 620]
+occhio = [0.06, 0.0, 0.05]
+esterno = [60, 304, 22]
+specchio = [664, 56, 204, 48]
+plancia = "trapuntato"
+sopra = 344
+sotto = 476
+gruppo = [232, 344, 348, 122]
+gruppo_materia = "nero"
+cassetto = [738, 420, 206, 50]
+scritta = "POLARA 500"
+radio = [604, 414, 114, 46]
+statuina_x = 660
+
+[volante]
+x = 406
+y = 512
+r = 194
+spessore = 11
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+clacson = true
+stemma = "500"
+
+[[vetro]]   # parabrezza
+punti = [[158, 42, 54], [1010, 34], [1010, 338], [212, 346, 28]]
+spessore = 8
+
+[[vetro]]   # deflettore e porta, senza montante dietro
+punti = [[12, 42, 14], [96, 90, 30], [138, 324, 30], [12, 416, 10]]
+spessore = 7
+
+[[cupola]]  # la gobba: spigoli tondi, dritta in alto
+punti = [[212, 348], [228, 326, 20], [276, 311, 24], [522, 308, 24], [580, 325, 20], [600, 348]]
+
+[[tastiera]]   # TorqueFlite, cinque pulsanti in riga
+posto = [264, 444, 24, 18]
+tasti = ["R"]
+cambio = true
+[[tastiera]]
+posto = [290, 444, 24, 18]
+tasti = ["N"]
+cambio = true
+[[tastiera]]
+posto = [316, 444, 24, 18]
+tasti = ["D"]
+cambio = true
+[[tastiera]]
+posto = [342, 444, 24, 18]
+tasti = ["2"]
+cambio = true
+[[tastiera]]
+posto = [368, 444, 24, 18]
+tasti = ["1"]
+cambio = true
+
+[[tastiera]]   # riscaldamento
+posto = [436, 444, 32, 18]
+tasti = ["OFF"]
+[[tastiera]]
+posto = [470, 444, 32, 18]
+tasti = ["HEAT"]
+[[tastiera]]
+posto = [516, 444, 32, 18]
+tasti = ["DEF"]
+[[tastiera]]   # la spia dell'olio
+posto = [499, 408, 34, 20]
+tasti = ["OIL"]
+
+[[strumento]]
+tipo = "velocita"
+x = 406
+y = 374
+r = 20
+largo = 106
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 296
+y = 418
+r = 21
+
+[[strumento]]
+tipo = "acqua"
+x = 351
+y = 418
+r = 21
+
+[[strumento]]
+tipo = "orologio"
+x = 406
+y = 418
+r = 21
+
+[[strumento]]
+tipo = "ampere"
+x = 461
+y = 418
+r = 21

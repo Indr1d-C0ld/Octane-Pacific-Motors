@@ -1,0 +1,171 @@
+[auto]
+nome = "Camaro SS 350 Sport Coupe"
+marca = "Chevrolet"
+allestimento = "350 L48 da 295 CV, Muncie M20 a 4 marce, ponte 3,31, strumentazione U17, sterzo rapido N44"
+anno = 1967
+indice = 77
+
+[motore]
+sigla = "V8 350 Turbo-Fire L48"
+cilindrata_cc = 5733
+cilindri = 8
+compressione = 10.25
+potenza_hp = 295
+potenza_giri = 4800
+coppia_lbft = 380
+coppia_giri = 3200
+resa = 0.72
+inerzia_kgm2 = 0.24
+minimo_giri = 600
+massimo_giri = 5500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.00]
+retromarcia = 2.59
+ponte = 3.31
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 680
+
+[telaio]
+massa_kg = 1422
+carico_prova_kg = 202
+ripartizione_ant = 0.57
+passo_mm = 2743
+carreggiata_ant_mm = 1499
+carreggiata_post_mm = 1496
+baricentro_mm = 510
+lunghezza_mm = 4691
+larghezza_mm = 1842
+altezza_mm = 1306
+sbalzo_ant_mm = 932
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20.7
+barra_n_mm = 2.6
+compressione_ns_m = 1100
+estensione_ns_m = 2450
+corsa_mm = 80
+centro_rollio_mm = 48
+cedevolezza_gradi_kn = 0.23
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 21.2
+barra_n_mm = 1.4
+compressione_ns_m = 850
+estensione_ns_m = 1850
+corsa_mm = 85
+centro_rollio_mm = 245
+antiaffondamento = 0.28
+sterzata_rollio = 0.06
+
+[gomme]
+misura = "D70-14"
+tipo = "Firestone Wide Oval a tele incrociate, fascia rossa"
+raggio_mm = 298
+carico_nominale_n = 4980
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.76
+deriva_picco_gradi = 11
+scorrimento_picco = 0.13
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 19.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.78
+ripartizione_ant = 0.623
+massa_ant_kg = 7.5
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.47
+area_m2 = 1.90
+portanza_ant = 0.22
+portanza_post = 0.06
+
+[sterzo]
+rapporto = 21.6
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 70.0
+acqua_l = 16.1
+termostato_c = 82
+ebollizione_c = 121
+radiatore = 1.0
+olio_minimo_bar = 1.1
+olio_valvola_bar = 3.1
+
+[prove]
+da_0_a_60_s = [7.8, 8.0]
+quarto_miglio_s = [15.4, 16.1]
+quarto_miglio_mph = [86.5, 90]
+massima_mph = 120
+frenata_60_piedi = 156
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.8, 4.1, 5.9, 7.8, 10.4, 13.3, 17.6, 23.0]
+
+[fonti]
+motore = "B 295 CV a 4.800 giri, 380 libbre-piede a 3.200, 10,25:1, un Quadrajet, punterie idrauliche: https://over-drive-magazine.com/2024/03/22/1967-chevrolet-camaro-fact-sheet/ ; potenza e coppia sono anche nella prova di Car and Driver, novembre 1966 (A)"
+"motore.cilindrata_cc" = "B alesaggio 4,00 e corsa 3,48 pollici, cioè 349,8 pollici cubi: Over-Drive, stessa scheda, e Car and Driver 11/66"
+"motore.compressione" = "B 10,25:1, Over-Drive; Car and Driver e Hot Rod scrivono 10,5"
+"motore.resa" = "C tarata sulla velocità d'uscita di Motor Trend, maggio 1967 (90 miglia/h, stesse quattro marce, due persone): con la regola comune, 0,80, usciva a 93,3, più svelta anche della SS 350 con il 3,55 consegnata a Hot Rod (91). Fa 212 CV netti; per lo stesso L48 del 1971, con 270 CV lordi, la Chevrolet ne dichiarò 210 netti: https://corvetteactioncenter.com/specs/c3/c3power.html (B)"
+"motore.inerzia_kgm2" = "C stima: albero e volano di un V8 piccolo con la frizione da 11 pollici"
+"motore.minimo_giri" = "C stima, poco sopra i 500 giri del 327 nella scheda di fabbrica per l'AMA"
+"motore.massimo_giri" = "A 5.500 giri, il massimo consigliato: Car and Driver, novembre 1966"
+trasmissione = "B Muncie M20 2,52 / 1,88 / 1,46 / 1: Over-Drive, stessa scheda. Le fonti non concordano: Hot Rod scrive 2,52 / 1,80 / 1,44, Car and Driver 2,54 / 1,80 / 1,44, che nella scheda AMA è il quattro marce del 327"
+"trasmissione.retromarcia" = "C a memoria, quella dell'M20"
+"trasmissione.ponte" = "B il 3,31 era di serie con il 350 a tre e quattro marce: Over-Drive; è anche quello dell'auto provata da Car and Driver"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima: Hot Rod trova la leva Muncie poco scorrevole anche dopo averla registrata"
+"trasmissione.frizione_nm" = "C stima, dal disco da 11 pollici (A, Car and Driver 11/66)"
+telaio = "A passo 108,0, lunghezza 184,7, larghezza 72,5, altezza 51,4, carreggiate 59,0 e 58,9 pollici: scheda di fabbrica per l'AMA, 22/12/1966, https://over-drive-magazine.com/wp-content/uploads/2024/03/1967-CHEVROLET-Camaro-396-CID-375-HP-1-26.pdf"
+"telaio.massa_kg" = "A dalla scheda AMA del 7/10/1966: 3.070 libbre in ordine di marcia la coupé con il V8 di base, più 7 del quattro marce, 38 del doppio scarico e 8 della radio; altre 12 per console e strumenti sono una stima (C). Fanno 3.135. Quella di Car and Driver, con dischi, servosterzo e vetri elettrici, ne pesava 3.269: https://over-drive-magazine.com/wp-content/uploads/2024/03/1967-CHEVROLET_Camaro-I-6_230-CID-V-8-327-CID-210-HP-1-26.pdf"
+"telaio.carico_prova_kg" = "A 445 libbre fra persone e strumenti, da 3.269 a 3.714: Car and Driver, novembre 1966"
+"telaio.ripartizione_ant" = "A 57,0 e 43,0%, misurati da Car and Driver, novembre 1966, su un'auto con dischi e servosterzo"
+"telaio.baricentro_mm" = "C stima: due dita più in basso della Mustang"
+"telaio.sbalzo_ant_mm" = "C ricavato dal disegno in scala di Car and Driver, novembre 1966, pagina 33"
+sospensioni_ant = "C 118 libbre/pollice alla ruota, fra le 112 del 327 e le 136 del 396 (A, schede AMA)"
+"sospensioni_ant.barra_n_mm" = "C calcolo dalla barra da 0,6875 pollici (A, scheda AMA), con bracci e gommini stimati"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima: sottotelaio su tamponi di gomma"
+sospensioni_post = "A una balestra a foglia sola per lato, 121 libbre/pollice alla ruota: scheda AMA"
+"sospensioni_post.barra_n_mm" = "C nessuna barra dietro (A, scheda AMA): è la torsione della foglia unica, stimata molto sotto quella della Mustang"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima, scarsa: Car Life, aprile 1967, sulla Dana 427, giudica debole il freno in estensione anche con gli ammortizzatori rinforzati"
+"sospensioni_post.corsa_mm" = "C stima: Motor Trend, maggio 1967, nota che la coda va presto a fondo corsa"
+"sospensioni_post.centro_rollio_mm" = "C stima dall'altezza delle balestre"
+"sospensioni_post.antiaffondamento" = "C stima, più basso della Mustang: la foglia unica si torce a S sotto la coppia"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle tele incrociate sportive (0,92 / 0,88). Nel cerchio Car and Driver, novembre 1966, misurò 0,65 g a sinistra e 0,78 a destra (A)"
+"gomme.misura" = "A Firestone D70-14 Super Sports Wide Oval su cerchi da 6 pollici, Car and Driver, novembre 1966; di serie sulla SS (B, https://camaros.org/pdf/options.pdf )"
+"gomme.raggio_mm" = "A 855 giri al miglio a 50 miglia/h, cioè 300 mm di rotolamento: scheda AMA; un paio di millimetri in meno da ferma sono una stima"
+"gomme.carico_nominale_n" = "A 1.120 libbre a 24 psi: Car and Driver, novembre 1966"
+"gomme.coda" = "C stima, un gradino sotto le altre (0,76 contro 0,80): quando la gomma pattina il ponte saltella e la presa crolla. Car and Driver dice impossibili le partenze da accelerazione, con l'auto che salta di lato; Motor Trend e Hot Rod confermano il saltello"
+freni = "C decelerazione dai 156 piedi da 60 miglia/h di Motor Trend, maggio 1967, che non dice che freni avesse l'auto; masse stimate"
+"freni.ant" = "A tamburi da 9,5 x 2,5 pollici, doppio servo, autoregolanti: scheda AMA"
+"freni.post" = "A tamburi da 9,5 x 2,0 pollici: scheda AMA"
+"freni.ripartizione_ant" = "A 62,3% davanti: scheda AMA"
+aerodinamica = "C Cx e portanze stimati"
+"aerodinamica.area_m2" = "A 20,5 piedi quadrati: Car Life, aprile 1967, https://over-drive-magazine.com/wp-content/uploads/2024/02/1967-04-CL-1967-Dana-427-Camaro-Road-Test-1-5.pdf"
+sterzo = "A manuale rapido, 21,6:1 in tutto contro i 28:1 di serie: scheda AMA; è l'accessorio N44 da 15 dollari. L'angolo massimo è una stima"
+liquidi = "C stime comuni agli anni Sessanta"
+"liquidi.serbatoio_l" = "A 18,5 galloni: Car and Driver, novembre 1966, e Car Life, aprile 1967"
+"liquidi.acqua_l" = "A 17 quarti con il riscaldamento, sul V8 di base: scheda AMA"
+"liquidi.termostato_c" = "A apre fra 177 e 183 gradi Fahrenheit: scheda AMA"
+"liquidi.ebollizione_c" = "C ricavato dal tappo da 15 libbre della scheda AMA"
+"liquidi.olio_valvola_bar" = "A da 30 a 45 libbre a 1.500 giri: scheda AMA"
+prove = "A Car and Driver, novembre 1966, ponte 3,31: 7,8 s; 16,1 s a 86,5 miglia/h (81 nel testo dell'articolo); tempi parziali, con 134 libbre più della nostra in prova e il ponte che saltellava in partenza: https://over-drive-magazine.com/wp-content/uploads/2024/03/1966-11-CD-1967-Chevrolet-Camaro-SS-350-Test-1-8.pdf . Motor Trend, maggio 1967, quattro marce e due persone: 8,0 s; 15,4 s a 90: https://over-drive-magazine.com/wp-content/uploads/2023/05/1967-05-MT-Mustang-Camaro-Barracuda-Test-1-8.pdf . Fuori dall'intervallo Hot Rod, gennaio 1967, con il ponte 3,55: 15,05 s a 91 come arrivata e 14,85 a 95,65 messa a punto"
+"prove.massima_mph" = "A stimata, non misurata: Car and Driver, novembre 1966"
+"prove.frenata_60_piedi" = "A Motor Trend, maggio 1967: da 139 a 156 piedi per le Camaro provate, i 156 sono della 295 CV secondo https://stevescamaroparts.blogspot.com/2012/10/steves-camaro-parts-1967-camaro-ss-350.html (B)"

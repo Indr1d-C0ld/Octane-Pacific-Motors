@@ -1,0 +1,163 @@
+# Chevrolet Camaro SS 350 1967. Fascia: grado B (listino 1967 con gli accessori, meno due anni) e C (progetto del parco); difetti e stranezze: grado C.
+# Salto di lato in partenza e strumenti sulla consolle: A, Car and Driver, novembre 1966.
+versione = 1
+fascia = [1600, 2600]
+rarita = 2
+km = [16000, 68000]
+
+[[difetto]]
+id = "foglie_sedute"
+nome = "MONOFOGLIA SNERVATA"
+zona = "sotto"
+segno = "Vuota e in piano, la coda sta due dita più giù da un lato, e i biscottini puntano verso il parafango."
+testo = "L'acciaio ha preso la piega di troppe partenze: molla meno, si torce di più e il ponte balla il doppio."
+costo = 70
+cambia = ["sospensioni_post.molla_n_mm * 0.88", "sospensioni_post.antiaffondamento * 0.70", "gomme.coda * 0.93", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "urto_nascosto"
+nome = "MUSATA SOTTO LO STUCCO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sul parafango sinistro la piega del fianco si perde per una spanna, poi riprende un filo più in alto."
+testo = "Sotto la fascia del muso c'è un dito di stucco. Bella vernice, bel lavoro, e un palo che nessuno ha nominato."
+costo = 180
+
+[[difetto]]
+id = "vasca_scorta"
+nome = "ACQUA DAL LUNOTTO"
+zona = "dentro"
+attrezzo = "torcia"
+segno = "Alzando la ruota di scorta la lamiera è color cannella, e il tappetino ha un orlo bianco come una marea."
+testo = "La guarnizione del vetro dietro si è ritirata: piove nel baule, e la vasca della scorta fa da acquario."
+costo = 75
+
+[[difetto]]
+id = "tamponi_telaio"
+nome = "TAMPONI SCHIACCIATI"
+zona = "fuori"
+segno = "Fra cofano e parafanghi la fessura è larga un dito da una parte e quasi chiusa dall'altra."
+testo = "Il sottotelaio davanti è avvitato alla scocca con la gomma in mezzo. Qui la gomma è finita, e il muso va per conto suo."
+costo = 50
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.35", "sterzo.rapporto * 1.06"]
+
+[[difetto]]
+id = "denti_nylon"
+nome = "DENTI DI NYLON PERSI"
+zona = "cofano"
+segno = "Sotto la lampada la tacca della puleggia non sta ferma: va avanti e indietro come se cercasse posto."
+testo = "La ruota della distribuzione ha i denti di plastica, e metà sono nella coppa. La catena lasca fa il resto."
+costo = 65
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.95", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "vaschetta_vuota"
+nome = "TAPPI DEL QUADRAJET"
+zona = "prova"
+segno = "Dopo una notte ferma vuole mezzo minuto di motorino, e a ogni affondo c'è un attimo di vuoto."
+testo = "Sotto la vaschetta due tappi perdono: la benzina scende nel collettore e al mattino il carburatore è asciutto."
+costo = 26
+cambia = ["motore.resa * 0.95", "motore.ritardo_gas_s * 1.20"]
+
+[[difetto]]
+id = "rinvii_leva"
+nome = "RINVII DEL MUNCIE"
+zona = "dentro"
+segno = "In folle la leva dondola di una spanna, e in terza sfiora il coperchio della consolle."
+testo = "Le boccole delle aste sono ovali: la marcia c'è, ma ogni volta bisogna andare a cercarla."
+costo = 38
+cambia = ["trasmissione.tempo_cambiata_s * 1.18"]
+
+[[difetto]]
+id = "tamburi_ovali"
+nome = "TAMBURI OVALI"
+zona = "prova"
+segno = "Fermandosi dalle sessanta miglia il pedale spinge a colpetti contro la scarpa, al passo delle ruote."
+testo = "Scaldati e parcheggiati con il freno tirato, si sono deformati. Al tornio, finché c'è spessore da togliere."
+costo = 48
+cambia = ["freni.decelerazione_g * 0.89"]
+
+[[normale]]
+zona = "fuori"
+segno = "Davanti al finestrino c'è un vetrino triangolare con la sua levetta: sulle Camaro più nuove non si vede."
+testo = "Solo il '67 ha il deflettore. L'anno dopo arrivarono le bocchette in plancia, e il vetrino andò in pensione."
+
+[[normale]]
+zona = "cofano"
+segno = "Il filtro dice 350, ma il blocco porta la stessa fusione e gli stessi attacchi di un 327."
+testo = "È proprio quello, con l'albero dalla corsa più lunga. Nessuno l'ha scambiato: è nato così, per lei."
+
+[[normale]]
+zona = "cofano"
+segno = "A motore freddo, con il gas tutto premuto, le due farfalle dietro non si muovono."
+testo = "Il Quadrajet le tiene chiuse a chiave finché lavora lo starter. Due isolati, e si sbloccano da sole."
+
+[[normale]]
+zona = "sotto"
+segno = "Il telaio finisce sotto i sedili: davanti due longheroni avvitati con quattro bulloni, dietro soltanto lamiera."
+testo = "Metà telaio e metà scocca: il muso sta su un sottotelaio che si smonta intero. Non manca nessun pezzo."
+
+[[normale]]
+zona = "dentro"
+segno = "Nel quadrante grande di destra la benzina non c'è: l'ago è giù, davanti alla leva, piccolo come un orologio da polso."
+testo = "È il pacchetto strumenti U17: il contagiri si prende il posto buono e gli altri traslocano sulla consolle."
+
+[[normale]]
+zona = "dentro"
+segno = "Per parcheggiare servono tutte e due le braccia, e tre giri di volante bastano appena."
+testo = "Sterzo rapido N44 senza servo. Pesante da ferma, svelta in curva: chi l'ha ordinato lo sapeva."
+
+[[normale]]
+zona = "prova"
+segno = "Stacco deciso in prima: il cruscotto trema per due secondi e la macchina si sposta di mezzo passo di lato."
+testo = "Una foglia sola per parte: saltella anche appena uscita dal salone. Lo scrissero le riviste, con meno garbo."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "CAMARO SS 350 '67, personale del titolare. Interno bianco su misura, cerata ogni domenica. Non si prova se piove."
+stato = [0.86, 0.98]
+storia = "Immatricolata a nome del salone, guidata dal figlio, asciugata a mano. Nel cassetto ci sono dodici panni di camoscio."
+colore = "granata_madeira"
+pezzi = { leva = "HURST COMPETITION", freni = "DISCHI J52", ruote = "CRAGAR S/S", monofoglia = "PUNTONE DI FABBRICA", scarico = "A CAMERE, NC8" }
+stile = { interni = "TUTTO BIANCO SU MISURA", volante = "CORONA BIANCA", vetri = "FUMO DI LONDRA" }
+prezzo = 2500
+
+[[annuncio]]
+chi = "aviere"
+testo = "CAMARO SS, 350, quattro marce. Martedì parto per Guam e lei non entra nello zaino. Chiedere di Duane, hangar 6."
+stato = [0.55, 0.80]
+storia = "Due anni al sole sul piazzale della base. Il lato sud è mezzo tono più chiaro del lato nord."
+colore = "blu_marina"
+
+[[annuncio]]
+chi = "dottore"
+testo = "Chevrolet Camaro 1967 oro, tetto nero. Acquistata contro il parere di mia moglie, ceduta su consiglio della mia schiena."
+stato = [0.74, 0.94]
+storia = "Tagliandi in ordine alfabetico in una cartella clinica. Alla voce prognosi: cambiare proprietario."
+colore = "oro_granada"
+pezzi = { sterzo = "SERVO RAPIDO N40" }
+stile = { calabrone = "NERA", tetto = "NERO", vetri = "SOFT-RAY" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "SS 350 che non ha più un 350. Cinque litri, punterie rumorose, ponte 4,10. Chi chiede la coppia ha sbagliato numero."
+stato = [0.58, 0.84]
+storia = "Il motore viene da una Z/28 girata sul tetto a Willow Springs. La ricevuta dice «pezzi vari»."
+colore = "bianco_ermine"
+pezzi = { monoblocco = "302 DELLA Z/28", aspirazione = "ALTO Z/28, HOLLEY 780", ponte = "4,10", differenziale = "POSITRACTION", monofoglia = "BARRE BILL THOMAS", ruote = "TORQ-THRUST D" }
+stile = { calabrone = "NERA", strisce_z = "NERE", fascia = "TUTTE NERE" }
+
+[[annuncio]]
+chi = "padre"
+testo = "Vendo Camaro rossa di mia figlia. Tre multe in un mese, una da ferma. Perfetta, a parte l'abitudine."
+stato = [0.62, 0.88]
+storia = "Regalo per il diploma, con la promessa di andarci solo al college. Il college era a Tijuana, pare."
+colore = "rosso_bolero"
+stile = { interni = "PERGAMENA", portafortuna = "DADI AZZURRI" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CAMARO '67, davanti buono, dietro da vedere. Il resto lo tiene insieme la ruggine, e ci tiene parecchio."
+stato = [0.15, 0.42]
+storia = "Ferma da otto mesi fra due Rambler. Qualcuno le ha già preso i cappucci e una freccia."
+colore = "grigio_primer"

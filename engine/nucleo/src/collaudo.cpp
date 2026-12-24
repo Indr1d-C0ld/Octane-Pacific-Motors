@@ -121,9 +121,12 @@ void prova_curva(const Scheda& s, double raggio, double& tenuta, double& sottost
     // In seconda, come sempre; ma se le gomme cedono solo oltre il fuorigiri si misurerebbe il limitatore, e allora si sale di marcia
     const int ultima = static_cast<int>(s.trasmissione.rapporti.size());
     const double al_limite = std::sqrt(s.gomme.aderenza * s.gomme.laterale * GRAVITA * raggio) / s.gomme.raggio;   // rad/s della ruota
+    const double u_piano = 8.5 * std::sqrt(raggio / 60.0);   // 0,12 g, sotto gli 0,15 da cui si misura il sottosterzo
     int marcia = std::min(2, ultima);
+    if (u_piano * v.rapporto(marcia) < s.motore.omega_minimo * s.gomme.raggio) marcia = 1;
     while (marcia < ultima && al_limite * v.rapporto(marcia) > 0.95 * s.motore.omega_massimo) ++marcia;
-    double u_meta = 5.0;
+    // Si parte piano, ma con il motore sopra il minimo: con un ponte lungo e camme da corsa sotto non tira, e l'auto si fermerebbe da sola
+    double u_meta = std::clamp(1.15 * s.motore.omega_minimo * s.gomme.raggio / v.rapporto(marcia), 5.0, std::max(5.0, u_piano));
     v.lancia(u_meta, marcia);
     double integrale = 0.0, ay = 0.0, d_basso = 0.0, d_alto = 0.0, a_basso = 0.0, a_alto = 0.0;
     tenuta = 0.0;

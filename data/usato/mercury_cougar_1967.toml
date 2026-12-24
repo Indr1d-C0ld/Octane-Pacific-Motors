@@ -1,0 +1,166 @@
+# Mercury Cougar XR-7 GT 1967, 390 e quattro marce. Da nuova $3.304 e fascia del 1969: grado B del progetto del parco.
+# Fari a depressione, giunti alti, vano stretto e lamiera marcia sotto il parabrezza: dal progetto del parco; frecce in fila, strumenti e consolle sul tetto: B
+# (Hemmings, ottobre 2013). Il sottosterzo lo notò Popular Mechanics, marzo 1967 (B). Tutto il resto: grado C.
+versione = 1
+fascia = [1900, 2900]
+rarita = 2
+km = [16000, 78000]
+
+[[difetto]]
+id = "vuoto"
+nome = "VUOTO CHE SCAPPA"
+zona = "fuori"
+segno = "Dopo una notte ferma, uno sportello della calandra è già su e l'altro ancora giù."
+testo = "Le membrane dei fari sono screpolate, e il motore respira da lì. Tubicini e capsule nuovi, poi si torna a dormire."
+costo = 45
+cambia = ["motore.coppia_lbft * 0.95", "motore.potenza_hp * 0.97"]
+
+[[difetto]]
+id = "giunti_alti"
+nome = "GIUNTI ALTI SECCHI"
+zona = "sotto"
+segno = "Premendo sul muso con tutto il peso si sente un gemito da cantina, e una gomma è liscia soltanto all'interno."
+testo = "L'ingrassatore è coperto dalla torre, e nessuno l'ha mai cercato. Bracci e snodi nuovi, poi la convergenza."
+costo = 120
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.quota_laterale * 0.95", "sospensioni_ant.estensione_ns_m * 0.88"]
+
+[[difetto]]
+id = "scalda"
+nome = "RADIATORE OTTURATO"
+zona = "cofano"
+segno = "Ferma con il motore acceso, dopo dieci minuti la lancetta TEMP è oltre la metà e non ha finito di salire."
+testo = "Il 390 riempie tutto il vano e la massa è piena di calcare. Si stura, e si rimette l'imbuto che qualcuno ha buttato."
+costo = 70
+cambia = ["liquidi.radiatore * 0.68", "motore.potenza_hp * 0.97"]
+
+[[difetto]]
+id = "acqua_ai_piedi"
+nome = "LAMIERA BUCATA AL VETRO"
+zona = "dentro"
+segno = "Il tappeto dalla parte dei pedali è bagnato, e non piove da nove giorni."
+testo = "La presa d'aria davanti al parabrezza raccoglie foglie, le foglie tengono l'acqua. Si smonta mezzo muso e si salda."
+costo = 130
+
+[[difetto]]
+id = "ghisa_aperta"
+nome = "COLLETTORE CREPATO"
+zona = "prova"
+segno = "Da fredda fa un tic-tic svelto a sinistra, che dopo due isolati si addormenta."
+testo = "La ghisa di scarico si apre all'ultimo cilindro, e da calda si richiude. I bulloni si spezzano solo a guardarli."
+costo = 85
+cambia = ["motore.resa * 0.95", "motore.coppia_lbft * 0.97"]
+
+[[difetto]]
+id = "boccole_dietro"
+nome = "BOCCOLE DIETRO FINITE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Con la luce da vicino, il perno delle balestre non sta in mezzo al suo anello di gomma: tocca in basso."
+testo = "Quattrocentoventisette libbre-piede passano tutte da lì. In uscita di curva l'asse sterza per conto suo."
+costo = 55
+cambia = ["sospensioni_post.sterzata_rollio + 0.03", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "anca_finta"
+nome = "FIANCO RIFATTO A STUCCO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sopra la ruota di dietro, a destra, la calamita scivola via come su un tavolo da cucina."
+testo = "Lo spigolo sull'anca è stato scolpito a mano, bene, dopo un palo. Il palo ha vinto. Si batte e si rivernicia."
+costo = 140
+
+[[difetto]]
+id = "polmone"
+nome = "SERVOFRENO SFIATATO"
+zona = "prova"
+segno = "Il pedale di mezzo è duro come un gradino, e finché lo premi il minimo sale da solo."
+testo = "La membrana del polmone è rotta: niente aiuto, e aria in più al motore. I dischi ci sono, manca chi li spinge."
+costo = 75
+cambia = ["freni.decelerazione_g * 0.82"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le frecce di dietro si accendono a tre a tre dal centro verso fuori, e dal baule arriva un ronzio."
+testo = "Sono così di fabbrica: un motorino con le camme chiude i contatti in fila. Se ronza, è in salute."
+
+[[normale]]
+zona = "fuori"
+segno = "Girando intorno al muso i fari non si trovano: ci sono solo lame verticali, da un lato all'altro."
+testo = "Stanno dietro due sportelli. Si tira il pomello, passa un secondo, e la Cougar apre gli occhi."
+
+[[normale]]
+zona = "cofano"
+segno = "Sotto un parafango c'è un barattolo nero con dei tubicini colorati. A scuoterlo è vuoto."
+testo = "Deve esserlo: tiene da parte la depressione del motore, per aprire i fari anche quando è spento."
+
+[[normale]]
+zona = "cofano"
+segno = "Fra il motore e le torri non passa una mano, e una delle candele non si vede proprio."
+testo = "Un FE in un vano pensato per il 289. Alla candela nascosta si arriva da sotto, con due prolunghe e pazienza."
+
+[[normale]]
+zona = "sotto"
+segno = "Dopo le due marmitte ce n'è un'altra messa di traverso, che pare aggiunta in un secondo momento."
+testo = "È il silenziatore di coda: la Mercury voleva una GT che non svegliasse i vicini. Chi lo toglie lo fa apposta."
+
+[[normale]]
+zona = "dentro"
+segno = "Uno strumento tondo sta da solo in fondo alla plancia, davanti a chi non guida."
+testo = "È l'olio: sulla XR-7 è finito là per lasciare il posto al contagiri. Serve un passeggero che sappia leggere."
+
+[[normale]]
+zona = "dentro"
+segno = "Sul tetto, vicino allo specchio, ci sono quattro spie e due luci tonde, come in un aeroplano."
+testo = "La consolle alta della XR-7: benzina, cinture, porte, freno a mano, e una lucina a testa per leggere la carta."
+
+[[normale]]
+zona = "prova"
+segno = "In curva allarga con il muso molto prima che la coda dia segno di vita."
+testo = "Sei decimi del peso stanno davanti: lo scrisse anche Popular Mechanics. Non è rotta, è educata."
+
+[[annuncio]]
+chi = "maestra"
+testo = "MERCURY COUGAR XR-7 del 1967. Usata per andare a scuola e tornare. I ragazzi dicono che è una GT: io la trovo comoda."
+stato = [0.70, 0.95]
+storia = "Terza elementare, Santa Paula. Nel cassetto ci sono i gessetti, sul libretto tutte le crocette."
+colore = "verde_inverness"
+
+[[annuncio]]
+chi = "vedova"
+testo = "Cougar '67 del mio povero marito. L'idraulico dice che le mancano i fari. Io non guido, ma lui di notte ci andava."
+stato = [0.60, 0.90]
+storia = "Un proprietario solo, socio del circolo della vela. Gli interni sanno ancora di tabacco da pipa."
+colore = "argento_sheffield"
+stile = { tetto = "VINILE NERO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "XR-7 con il 289: il 390 l'ho venduto a parte, e meglio di lei. Va piano dritta, ma in curva ride. 1.900, non trattate."
+stato = [0.50, 0.80]
+storia = "Il motore grosso è finito in una barca, a Long Beach. Lei è rimasta con quello di una Mustang bocciata."
+colore = "bianco_polar"
+pezzi = { monoblocco = "289 QUADRICORPO", torri = "FORI ALLA SHELBY", rollio = "BARRA ANCHE IN CODA" }
+stile = { lancia = "NERA", filetti = "NERI", fascia = "GIRATE IN DENTRO" }
+prezzo = 1900
+
+[[annuncio]]
+chi = "aviere"
+testo = "COUGAR GT, 390 e quattro marce, autobloccante. Parto per Guam il giorno 3. La chiave ce l'ha il barista della base."
+stato = [0.45, 0.80]
+storia = "Due anni a March Field, tutte le licenze a Las Vegas. Il cruscotto ha visto più albe del cappellano."
+colore = "rosso_cardinal"
+pezzi = { differenziale = "EQUA-LOCK" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "LINCOLN-MERCURY, usato scelto. Cougar XR-7 GT, noce, pelle, servosterzo. Auto dell'anno 1967. Lo dice la rivista, non noi."
+stato = [0.75, 0.96]
+storia = "Resa in permuta per una Marquis. Il venditore l'ha guidata due domeniche, e adesso la vende malvolentieri."
+colore = "bronzo_cinnamon"
+
+[[annuncio]]
+chi = "demolitore"
+testo = "COUGAR 67, 390. Davanti pesa, dietro arrugginisce, in mezzo è un salotto. Se non va via entro sabato la faccio a pezzi."
+stato = [0.20, 0.50]
+storia = "Arrivata sul carro con un pieno di benzina e un biglietto: «Scusate». I pezzi valgono più di lei."
+colore = "blu_trafalgar"

@@ -1,0 +1,155 @@
+[auto]
+nome = "Polara 500"
+marca = "Dodge"
+allestimento = "hardtop due porte, V8 361 quadricorpo, TorqueFlite a pulsanti, ponte 3,23 a richiesta, sedili separati"
+anno = 1962
+indice = 76
+
+[motore]
+sigla = "V8 361 quadricorpo"
+cilindrata_cc = 5912
+cilindri = 8
+compressione = 9.0
+potenza_hp = 305
+potenza_giri = 4800
+coppia_lbft = 395
+coppia_giri = 3000
+resa = 0.80
+inerzia_kgm2 = 0.27
+minimo_giri = 550
+massimo_giri = 6000
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.23
+rendimento = 0.90
+tempo_cambiata_s = 0.50
+stallo_giri = 2050
+moltiplicazione = 2.2
+cambiate_giri = [4500, 4500]
+
+[telaio]
+massa_kg = 1565
+ripartizione_ant = 0.565
+passo_mm = 2946
+carreggiata_ant_mm = 1509
+carreggiata_post_mm = 1460
+baricentro_mm = 550
+lunghezza_mm = 5131
+larghezza_mm = 1943
+altezza_mm = 1372
+sbalzo_ant_mm = 860
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.3
+compressione_ns_m = 1050
+estensione_ns_m = 2500
+corsa_mm = 90
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.17
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 26.3
+compressione_ns_m = 1000
+estensione_ns_m = 2500
+corsa_mm = 100
+centro_rollio_mm = 280
+antiaffondamento = 0.40
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "7.00-14"
+tipo = "tele incrociate"
+raggio_mm = 323
+carico_nominale_n = 4800
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.86
+ripartizione_ant = 0.60
+massa_ant_kg = 9
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.49
+area_m2 = 2.137
+portanza_ant = 0.14
+portanza_post = 0.07
+
+[sterzo]
+rapporto = 18.8
+angolo_massimo_gradi = 37
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 16.1
+olio_minimo_bar = 1.4
+olio_valvola_bar = 4.1
+
+[prove]
+da_0_a_60_s = [7.7, 8.1]
+quarto_miglio_s = [15.4, 16.5]
+quarto_miglio_mph = 90.5
+frenata_60_piedi = [167, 179]
+tempi_mph = [30, 45, 60]
+tempi_s = [3.2, 5.1, 7.7]
+
+[fonti]
+motore = "A prospetto Dodge Polara 500, dicembre 1961, stampato 81-205-2015 (305 CV a 4800, 395 libbre-piede a 3000, 9 a 1, doppio scarico di serie): https://over-drive-magazine.com/wp-content/uploads/2023/10/1962-Dodge-Polara-500-Brochure-1-8C.pdf"
+"motore.cilindrata_cc" = "A 4,12 x 3,38 pollici, 361 pollici cubi (Motor Trend, aprile 1962): calcolati con 4,125 x 3,375"
+"motore.compressione" = "A 9 a 1 nel prospetto Dodge e in Motor Trend, aprile 1962. Over-Drive scrive 10,0 (B): è il valore del 1961"
+"motore.resa" = "C valore comune degli anni Sessanta, non tarato"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore, come il 350 della stessa famiglia"
+"motore.minimo_giri" = "C stima"
+"motore.massimo_giri" = "A linea rossa consigliata di Motor Trend, aprile 1962, stesso motore"
+trasmissione = "A rapporti dal prospetto Dodge 1962: TorqueFlite a pulsanti, a richiesta (di serie un manuale a tre marce)"
+"trasmissione.ponte" = "A 3,23 «performance», a richiesta con il TorqueFlite; di serie era 2,76. È il ponte dell'auto provata da Motor Trend"
+"trasmissione.rendimento" = "C stima comune"
+"trasmissione.tempo_cambiata_s" = "C stima comune"
+"trasmissione.stallo_giri" = "C stima"
+"trasmissione.moltiplicazione" = "C come l'Imperial 1961"
+"trasmissione.cambiate_giri" = "A in Drive sale a 4500 sia in seconda sia in terza (Motor Trend, aprile 1962)"
+telaio = "A passo, carreggiate, lunghezza e larghezza dal prospetto Dodge 1962"
+"telaio.massa_kg" = "C stima con i pieni, 3450 libbre: sta fra le 3335 di una Savoy 318 e le 3540 di una Dart 413 pesate da Car Life. Con due a bordo fa le 3800 circa di Motor Trend. Conceptcarz scrive 3360 senza dire come"
+"telaio.ripartizione_ant" = "A 56,5 su 43,5 la Dart 330 hardtop di Car Life, marzo 1962, che ha il 413; 56 su 44 la Savoy 318, novembre 1961"
+"telaio.altezza_mm" = "A 54,0 pollici, Car Life, marzo 1962: https://over-drive-magazine.com/wp-content/uploads/2022/11/1962-03-CL-1962-Dodge-Dart-413-Test-1-5.pdf"
+"telaio.sbalzo_ant_mm" = "C misurato su fotografie di fianco"
+"telaio.baricentro_mm" = "C stima: come il tetto, più bassa delle berline del 1961"
+sospensioni_ant = "C ammortizzatori, corsa e cedevolezze stimati"
+"sospensioni_ant.molla_n_mm" = "A 110 libbre per pollice alla ruota, barre di torsione da 41,0 x 0,88 pollici, nessuna barra antirollio: scheda AMA Plymouth 1962, stessa scocca, https://over-drive-magazine.com/wp-content/uploads/2023/10/1962-Plymouth-AMA-1-41.pdf"
+sospensioni_post = "C ammortizzatori e centro di rollio stimati"
+"sospensioni_post.molla_n_mm" = "A 150 libbre per pollice alla ruota, balestre a sei foglie: scheda AMA Plymouth 1962; che col 361 fossero sei lo dice Motor Trend, aprile 1962"
+gomme = "C coefficienti stimati, comuni alle tele incrociate"
+"gomme.misura" = "A prospetto Dodge 1962"
+"gomme.raggio_mm" = "A 803 giri al miglio a 30 miglia/h nella scheda AMA (319 mm), 777 nei conti di Car Life (330 mm): via di mezzo verso la prima"
+freni = "A tamburi da 10 x 2,5 pollici autoregistranti, 195,2 pollici quadrati di guarnizioni (prospetto Dodge e scheda AMA)"
+"freni.decelerazione_g" = "A dai 35 piedi da 30 miglia/h di Motor Trend, aprile 1962"
+"freni.ripartizione_ant" = "A 60 per cento davanti, scheda AMA Plymouth 1962"
+"freni.massa_ant_kg" = "C stima"
+"freni.massa_post_kg" = "C stima"
+aerodinamica = "C portanze stimate"
+"aerodinamica.area_m2" = "A 23,0 piedi quadrati, Car Life, marzo 1962"
+"aerodinamica.cx" = "C dalle 147 e 160 libbre di resistenza totale a 60 miglia/h di Car Life, tolto il rotolamento"
+sterzo = "A 18,8 totale con il servosterzo, tre giri e mezzo di volante: Car Life, marzo 1962, e scheda AMA"
+"sterzo.angolo_massimo_gradi" = "C calcolato dai 40,3 piedi di diametro del prospetto"
+liquidi = "C stime comuni: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "A 20 galloni, prospetto Dodge 1962"
+"liquidi.acqua_l" = "A 16 quarti nel prospetto, più uno per il riscaldamento"
+prove = "A Motor Trend, aprile 1962, Plymouth Sport Fury cabriolet con stesso motore, TorqueFlite e 3,23, due a bordo: 7,7 s, 16,5 s a 90,5: https://over-drive-magazine.com/wp-content/uploads/2023/10/1962-04-MT-1962-Plymouth-Sport-Fury-Test-1-6.pdf"
+"prove.da_0_a_60_s" = "A 7,7 Motor Trend sulla gemella; 8,1 nel prospetto Dodge, che cita un campo prova indipendente senza dire quale"
+"prove.quarto_miglio_s" = "A 15,4 nel prospetto Dodge; 16,5 Motor Trend, che però esce a 90,5: tempo e velocità non vanno d'accordo fra loro"
+"prove.frenata_60_piedi" = "A 179 la Sport Fury di aprile 1962, 167 la Dart 440 cabriolet di gennaio 1962, entrambe Motor Trend"

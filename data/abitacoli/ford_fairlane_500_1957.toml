@@ -1,0 +1,75 @@
+# Posto di guida della Ford Fairlane 500 Club Victoria 1957. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera nel colore dell'auto con il bordo imbottito, e sopra il volante una cappa ad arco che esce verso chi guida: sotto ci stanno
+# il tachimetro fino a 120, la benzina a sinistra e la temperatura a destra. Olio e dinamo hanno solo una spia. La finestrella P-R-N-DR-LO sta
+# sotto l'arco; radio subito a destra della cappa, poi l'orologio in uno sportellino quadrato, poi il cassetto.
+# Volante grande a tre razze con l'anello del clacson. Disposizione da una fotografia di una Fairlane 500 del 1957 (Wikimedia Commons): grado B;
+# misure a occhio: grado C. Sull'auto vera la scala del tachimetro è un arco e l'indice del cambio è orizzontale: qui sono un quadrante tondo,
+# coperto in basso dal mozzo, e una colonnina fra volante e radio, perché il gioco disegna così.
+sguardo = [436, 198, 622]
+occhio = [0.05, 0.0, 0.05]
+esterno = [54, 304, 23]
+specchio = [610, 56, 210, 46]
+plancia = "vernice"
+sopra = 348
+sotto = 478
+gruppo = [262, 360, 296, 104]
+gruppo_materia = "vernice"
+cassetto = [812, 392, 138, 74]
+scritta = "FAIRLANE"
+radio = [634, 392, 112, 52]
+statuina_x = 700
+
+[volante]
+x = 410
+y = 514
+r = 192
+spessore = 10
+corona = "vernice"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+clacson = true
+stemma = "FORD"
+
+[[vetro]]   # parabrezza che gira attorno agli angoli, con il montante che piega indietro
+punti = [[146, 42, 74], [1010, 30], [1010, 344], [210, 352, 34], [164, 312, 40]]
+spessore = 9
+
+[[vetro]]   # deflettore e finestrino
+punti = [[8, 42, 14], [86, 78, 28], [112, 300, 40], [150, 340, 18], [8, 416, 10]]
+spessore = 7.5
+
+[[cupola]]  # la cappa ad arco sul quadro
+punti = [[238, 372], [252, 346], [284, 326], [330, 313], [380, 307], [440, 307], [490, 313], [536, 326], [568, 346], [582, 372]]
+
+[[strumento]]
+tipo = "velocita"
+x = 410
+y = 416
+r = 50
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 316
+y = 404
+r = 26
+
+[[strumento]]
+tipo = "acqua"
+x = 504
+y = 404
+r = 26
+
+[[strumento]]   # l'orologio elettrico, nello sportellino a destra della radio
+tipo = "orologio"
+x = 779
+y = 418
+r = 24
+fondo = "chiaro"
+incassato = true
+
+[[tastiera]]   # indice del Ford-O-Matic
+posto = [606, 384, 18, 76]
+tasti = ["P", "R", "N", "D", "L"]
+cambio = true

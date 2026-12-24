@@ -1,0 +1,141 @@
+[auto]
+nome = "Monterey Special Custom Coupe"
+marca = "Mercury"
+allestimento = "256 V8 da 161 CV, 3 marce al piantone con overdrive Touch-O-Matic, ponte 4,09"
+anno = 1954
+indice = 73
+
+[motore]
+sigla = "V8 256 Y-block V-161"
+cilindrata_cc = 4194
+cilindri = 8
+compressione = 7.5
+potenza_hp = 161
+potenza_giri = 4400
+coppia_lbft = 238
+coppia_giri = 2500
+resa = 0.80
+inerzia_kgm2 = 0.22
+minimo_giri = 485
+massimo_giri = 5500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.63, 1.63, 1.00, 0.70]
+retromarcia = 3.25
+ponte = 4.09
+rendimento = 0.93
+tempo_cambiata_s = 0.65
+frizione_nm = 435
+
+[telaio]
+massa_kg = 1685
+ripartizione_ant = 0.56
+passo_mm = 2997
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1422
+baricentro_mm = 585
+lunghezza_mm = 5174
+larghezza_mm = 1890
+altezza_mm = 1580
+sbalzo_ant_mm = 930
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.3
+barra_n_mm = 3.0
+compressione_ns_m = 1000
+estensione_ns_m = 2250
+corsa_mm = 92
+centro_rollio_mm = 45
+antiaffondamento = 0.12
+cedevolezza_gradi_kn = 0.22
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.3
+compressione_ns_m = 900
+estensione_ns_m = 2050
+corsa_mm = 104
+centro_rollio_mm = 290
+antiaffondamento = 0.32
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.10-15"
+tipo = "tele incrociate"
+raggio_mm = 348
+carico_nominale_n = 5700
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.63
+ripartizione_ant = 0.59
+massa_ant_kg = 8.5
+massa_post_kg = 7.5
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.33
+portanza_ant = 0.14
+portanza_post = 0.09
+
+[sterzo]
+rapporto = 25.4
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 71.9
+acqua_l = 18.9
+termostato_c = 71
+ebollizione_c = 118
+olio_minimo_bar = 0.8
+olio_valvola_bar = 3.4
+
+[prove]
+frenata_60_piedi = 190
+
+[fonti]
+motore = "A 256 pollici cubi, 3,62 x 3,10, 7,5:1, 161 CV a 4.400 giri: questionario AMA della casa, 18/12/1953, https://over-drive-magazine.com/wp-content/uploads/2025/12/1954-Mercury-AMA-1-23.pdf"
+"motore.coppia_lbft" = "A 238 libbre-piede fra 2.200 e 2.800 giri, questionario AMA"
+"motore.coppia_giri" = "C la metà del tratto piatto dichiarato, 2.200-2.800"
+"motore.resa" = "C regola comune: 0,80 dal valore lordo al volano con gli accessori. Non tarata su questa auto"
+"motore.inerzia_kgm2" = "C stima: l'albero di ghisa pesa 48,5 libbre (A, questionario AMA) e il volano porta una frizione da 10 pollici e un quarto"
+"motore.minimo_giri" = "A 475-500 giri con il cambio a mano, questionario AMA"
+"motore.massimo_giri" = "A i progettisti garantivano le valvole senza sfarfallio fino a 5.500 giri: Car Life, aprile 1954, https://over-drive-magazine.com/wp-content/uploads/2025/12/1954-04-CL-Mercury-Road-Test-1-5.pdf"
+trasmissione = "A tre marce 2,63 / 1,63 / 1, retromarcia 3,25, sovramarcia 0,70 inseribile da 27 miglia/h: questionario AMA"
+"trasmissione.ponte" = "A 4,09 di serie con la sovramarcia, 3,91 a richiesta (e 3,91 di serie senza): questionario AMA"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima: leva al piantone con i rinvii lunghi"
+"trasmissione.frizione_nm" = "C calcolata: molle da 1.535 libbre su un disco da 10 pollici e un quarto (A, questionario AMA) e attrito 0,30"
+telaio = "A passo 118 pollici, carreggiate 58 e 56, lunghezza 203,7 senza i rostri a richiesta (206,2 con), larghezza 74,4: questionario AMA"
+"telaio.massa_kg" = "C somma: 3.525 libbre dell'hardtop (B, https://www.conceptcarz.com/s14691/mercury-monterey.aspx , quasi certamente di spedizione) più benzina, acqua e sovramarcia, circa 3.715. La berlina provata da Car Life ne pesava 3.696 in ordine di marcia"
+"telaio.altezza_mm" = "A 62,2 pollici a carico, questionario AMA, che si riferisce alla berlina. Per l'hardtop non ho trovato una misura separata: potrebbe essere più basso di un dito"
+"telaio.ripartizione_ant" = "C stima: V8 e cambio di ghisa davanti, baule lungo dietro"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "A giunti sferici, bracci trasversali, molle elicoidali, 110 libbre per pollice alla ruota: questionario AMA. Ammortizzatori, corse e rollio stimati (C)"
+"sospensioni_ant.barra_n_mm" = "C la barra c'è (A, questionario AMA), la rigidezza è una stima"
+sospensioni_post = "A balestre a otto foglie da 53 x 2 pollici, 110 libbre per pollice alla ruota, nessuna barra: questionario AMA. Il resto stimato (C)"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Cinquanta"
+"gomme.misura" = "A 7.10-15 a quattro tele senza camera d'aria, cerchi 15 x 5 1/2 K: questionario AMA"
+"gomme.raggio_mm" = "A 736 giri per miglio, questionario AMA: fanno 348 mm di raggio di rotolamento"
+freni = "A tamburi autoavvolgenti da 11 pollici, ceppi da 2 davanti e 1 3/4 dietro, 41% dietro: questionario AMA"
+"freni.decelerazione_g" = "C ricavata dai 190 piedi da 60 miglia/h di Car Life, aprile 1954 (A), con l'auto che tirava da un lato: con 0,63 la simulazione si ferma in 190. Essendo ricavata da lì, la frenata non conta come verifica"
+aerodinamica = "C area 0,78 per larghezza per altezza; Cx e portanza stimati"
+sterzo = "A 25,4:1 in tutto, cinque giri e un quarto da fermo a fermo, volta di 41 piedi: questionario AMA (a pagina 1 lo stesso documento scrive 26,1). Angolo ricavato dalla volta (C)"
+liquidi = "A 19 galloni di benzina, 20 quarti d'acqua con il riscaldamento, termostato da 157-162 gradi Fahrenheit, tappo da 12-15 libbre: questionario AMA"
+"liquidi.ebollizione_c" = "C calcolata dal tappo"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "A 50 libbre a 35 miglia/h, questionario AMA"
+prove = "A Car Life, aprile 1954, pagine 18-21 e 65, https://over-drive-magazine.com/wp-content/uploads/2025/12/1954-04-CL-Mercury-Road-Test-1-5.pdf . Con la sovramarcia non ho trovato nessuna prova, quindi i tempi non stanno in [prove]: quelli della rivista sono della berlina Custom con il Merc-O-Matic e il ponte 3,54, 3.696 libbre in ordine di marcia, e fanno 5,6 s a 30 miglia/h, 8,0 a 40, 13,2 a 60, 18,0 a 70, 22,8 a 80. La simulazione di quell'auto, con la stessa resa e il passaggio in presa diretta a 62 miglia/h dichiarato dalla casa, ne fa 4,6, 6,4, 12,8, 18,0 e 25,3: meno 2,9 per cento sullo 0-60. Quarto di miglio e massima non pubblicati"

@@ -1,0 +1,161 @@
+# Ford Fairlane 500 Club Victoria 1957 di seconda mano, nel 1969: dodici anni, 183.202 esemplari come questo e il modello più venduto della casa, quindi ce n'è una
+# in ogni cortile e quasi tutte con la ruggine. Fascia, bilancieri a secco, occhi dei fari e fondi marci, Ford-O-Matic stanco: progetto del parco (B e C).
+# Partenza in seconda, spie, punterie meccaniche, radiatorino del cambio nella vaschetta bassa: questionario AMA della casa e pagine citate nella scheda (A e B).
+# Il resto è conoscenza generale del modello: grado C.
+versione = 1
+fascia = [150, 600]
+rarita = 1
+km = [85000, 210000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "occhi"
+nome = "NIDO DI RUGGINE"
+zona = "fuori"
+segno = "Sopra il faro sinistro la vernice fa le bolle, e sotto il dito la palpebra scricchiola come un cracker."
+testo = "Il fango si infila fra il parafango e il suo rinforzo, e ci resta dodici anni. Da dentro non c'è più niente da salvare."
+costo = 80
+
+[[difetto]]
+id = "fondi"
+nome = "PAVIMENTO SFONDATO"
+zona = "sotto"
+segno = "Fra il longherone e i piedi del passeggero c'è una lattina d'olio aperta, spianata e fermata con sei viti."
+testo = "Il telaio gira largo e lascia la lamiera da sola a tenere i sedili. L'acqua la mangia, e la porta comincia a cadere."
+costo = 95
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.35", "sospensioni_post.sterzata_rollio + 0.02"]
+
+[[difetto]]
+id = "secchi"
+nome = "BILANCIERI A SECCO"
+zona = "cofano"
+segno = "Un ticchettio fitto che non sparisce a caldo, e sul coperchio destro una mano di vernice più fresca dell'altra."
+testo = "L'olio non sale più in testa: il cuscinetto in mezzo all'albero a camme ha girato. Ci vuole il tubo esterno, e un asse nuovo."
+costo = 70
+cambia = ["motore.resa * 0.94", "motore.massimo_giri * 0.90"]
+
+[[difetto]]
+id = "fascia"
+nome = "FORD-O-MATIC STANCO"
+zona = "prova"
+segno = "A mezzo gas i giri salgono, la macchina ci pensa su, poi arriva una spinta sola e nessun'altra."
+testo = "La fascia della marcia bassa è lucida come una moneta. Finché è tiepido si nasconde, quando scalda pattina."
+costo = 85
+cambia = ["trasmissione.rendimento * 0.93", "trasmissione.tempo_cambiata_s * 1.35"]
+
+[[difetto]]
+id = "serpentina"
+nome = "ACQUA NEL CAMBIO"
+zona = "cofano"
+segno = "L'astina in fondo al vano, quella lunga, esce rosa e schiumosa come un frappè alla fragola."
+testo = "La serpentina nella vaschetta bassa del radiatore si è bucata e i due liquidi si sono conosciuti. Va lavato tutto."
+costo = 75
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.20", "liquidi.radiatore * 0.85"]
+
+[[difetto]]
+id = "guarnizione"
+nome = "TESTA CHE SOFFIA"
+zona = "cofano"
+segno = "A sinistra, in mezzo, due cilindri vicini danno ottanta libbre. Gli altri sei ne danno centocinquanta."
+testo = "Quando calano in due, uno accanto all'altro, la guarnizione è andata proprio lì. Si leva un coperchio solo, con pazienza."
+costo = 70
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.91"]
+
+[[difetto]]
+id = "snodo"
+nome = "SNODO CONSUMATO"
+zona = "prova"
+segno = "Sulle traversine il muso scarta di un palmo per conto suo, e il volante arriva a spiegare quando è già tornato."
+testo = "La testa sferica del braccio di sotto balla nella sua sede. Costa poco: meno di quello che c'è oltre la mezzeria."
+costo = 40
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.6", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "stucco"
+nome = "CODA RIFATTA"
+zona = "fuori"
+segno = "La pinna destra è liscia come una guancia, quella sinistra ha tutte le sue ammaccature di dodici estati."
+testo = "Un tamponamento, due chili di stucco e una mano di carta vetrata. Al primo gelo si apre come una pagnotta."
+costo = 60
+attrezzo = "calamita"
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "cofano"
+segno = "Il cofano si alza dalla parte del parabrezza e resta impuntato sul muso, come montato al contrario."
+testo = "Le cerniere sono davanti, di fabbrica. Così, se il gancio cede in corsa, è il vento a richiuderlo."
+
+[[normale]]
+zona = "prova"
+segno = "Da ferma, con la leva su D, si muove piano piano, come se avesse saltato una marcia."
+testo = "L'ha saltata: il Ford-O-Matic si avvia in seconda. La prima entra con il pedale a fondo, oppure mettendo la leva su L."
+
+[[normale]]
+zona = "prova"
+segno = "Appena avviato, il motore fa un tic tic di macchina da cucire, regolare, da tutte e due le parti."
+testo = "Punterie meccaniche: un po' di gioco ci deve essere. Preoccupano quelle che non si sentono."
+
+[[normale]]
+zona = "dentro"
+segno = "Entrando, il piede cade un palmo più in basso della soglia, come se mancasse un gradino."
+testo = "I longheroni passano di lato e il pavimento sta in mezzo a loro. È il motivo per cui il tetto è così basso."
+
+[[normale]]
+zona = "dentro"
+segno = "Sotto l'arco del tachimetro ci sono solo benzina e temperatura: di pressione e corrente nessuna notizia."
+testo = "Ci pensano due spie rosse. Se restano spente è tutto a posto, dicevano a Dearborn, e di solito era vero."
+
+[[normale]]
+zona = "fuori"
+segno = "Le code sono storte: tutte e due pendono in fuori, e viste da dietro non stanno dritte neanche a piangere."
+testo = "Sono disegnate così, inclinate come le ali di un aliante. Se una fosse dritta, quella sì che sarebbe rifatta."
+
+[[normale]]
+zona = "sotto"
+segno = "Il telaio fa una pancia: parte stretto, si allarga fin quasi alle soglie e poi si stringe di nuovo."
+testo = "Gira attorno ai passeggeri per tenerli più bassi. Nessun incidente: è la grande novità del 1957."
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote sembrano prese da un'auto più piccola, un pollice abbondante in meno del solito."
+testo = "Quattordici pollici: nel '57 la Ford abbandonò i quindici per abbassare tutto. Le gomme, in cambio, sono più grasse."
+
+# ================================================================= annunci
+[[annuncio]]   # il prezzo dell'annuncio DOS, con i pezzi che lo spiegano
+chi = "smanettone"
+testo = "FORD Fairlane 500 del '57, nera. Codice E, glasspack, abbassata il giusto. Interni rossi rifatti. Non la presto, la vendo: $640."
+stato = [0.74, 0.92]
+storia = "Lucidata ogni sera davanti a una vetrina di barbiere, finché il proprietario non ha visto la sorella dell'anno dopo."
+colore = "nero_raven"
+prezzo = 640
+pezzi = { aspirazione = "CODICE E, DUE HOLLEY", scarico = "GLASSPACK", assetto = "TAGLIATA E BLOCCHETTI", cambio = "MOLLE E TRE QUARTI" }
+stile = { interni = "ROSSO DA BARBIERE", cerchi = "LUNE" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Ford 1957, gialla e bianca, due porte. Ci andavamo al lago. È grande per una persona sola. Astenersi ragazzi."
+stato = [0.55, 0.84]
+storia = "Un solo proprietario. Nel baule ci sono ancora il plaid a quadri e una mappa piegata dalla parte del lago."
+colore = "giallo_inca"
+
+[[annuncio]]
+chi = "padre"
+testo = "FAIRLANE '57 hardtop, automatica. Quattro figli cresciuti sul divano dietro, si vede. Il motore sta meglio di me."
+stato = [0.30, 0.62]
+storia = "Dodici vacanze in dodici anni. Sotto il sedile: undici biglie, un dente da latte, un biglietto per lo zoo."
+colore = "azzurro_starmist"
+
+[[annuncio]]
+chi = "aviere"
+testo = "Ford '57 312 cu.in., tenuta secondo tabella. Partenza lunedì, destinazione che non posso dire. Prima offerta seria."
+stato = [0.60, 0.86]
+storia = "Tagliandi scritti a macchina su moduli dell'Aeronautica, in triplice copia. La terza è ancora nel cassetto."
+colore = "grigio_gunmetal"
+
+[[annuncio]]
+chi = "contadino"
+testo = "Vendo Ford grande con le pinne. Ha portato galline, ma lavata. Anche il torello, una volta. Trattabile."
+stato = [0.12, 0.40]
+storia = "Cinque anni sotto una tettoia di Fresno, con il muso a nord e le uova sul sedile del passeggero."
+colore = "verde_willow"

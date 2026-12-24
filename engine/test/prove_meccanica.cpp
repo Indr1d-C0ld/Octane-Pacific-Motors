@@ -117,6 +117,10 @@ TEST_CASE("campioni: contro le prove d'epoca") {
     CHECK(vicino(auto_(JETFIRE).prove.v_massima, j.v_massima, 0.05));
     CHECK(vicino(auto_(CORVAIR).prove.t_0_60, c.scatto.t_0_60, 0.05));      // la resa è tarata sulla sola velocità d'uscita
     CHECK(vicino(auto_(CORVAIR).prove.v_massima, c.v_massima, 0.05));
+    const Accelerazione a = prova_scatto(auto_(AVANTI));   // lo 0–60 no: come le altre parte tardi nei primi metri
+    CHECK(vicino(auto_(AVANTI).prove.t_quarto, a.t_quarto, 0.03));
+    CHECK(vicino(auto_(AVANTI).prove.v_quarto, a.v_quarto, 0.03));
+    CHECK(vicino(auto_(AVANTI).prove.t_0_60, a.t_0_60, 0.12));
     CHECK(vicino(auto_(ROCKET).prove.t_0_60, r.scatto.t_0_60, 0.05));
     CHECK(vicino(auto_(ROCKET).prove.v_massima, r.v_massima, 0.05));
     CHECK(vicino(auto_(MAGGIOLINO).prove.v_massima, v.v_massima, 0.05));
@@ -265,9 +269,54 @@ TEST_CASE("turbo: la spinta arriva dopo, e prima ai giri alti che ai bassi") {
         CHECK(pressione(id, 3000, 3.0) > 0.85 * piena);
         CHECK(pressione(id, 1500, 0.5) < 0.15 * piena);
     }
-    // Il compressore a cinghia non aspetta: dopo un decimo la pressione è già quella del regime
+    // Il compressore a cinghia non aspetta: dopo un quarto di secondo la pressione è già quella del regime
     const Scheda& s = auto_(AVANTI);
-    CHECK(pressione(AVANTI, 3200, 0.25) > 0.9 * s.motore.sovrapressione * std::pow(3300.0 / 4800.0, 2.0));
+    CHECK(pressione(AVANTI, 3200, 0.25) > 0.9 * Motore(s.motore).sovrapressione(3200 * PI / 30));
+}
+
+TEST_CASE("centrifugo: con il regolatore la pressione sale con il quadrato dei giri e poi si ferma, e i valori pubblicati restano") {
+    const Scheda& s = auto_(AVANTI);
+    DatiMotore libero = s.motore;
+    libero.omega_soffio_pieno = 0.0;   // senza il campo cresce fino al regime di potenza
+    const Motore con(s.motore), senza(libero);
+    const double pieno = s.motore.omega_soffio_pieno, bar = s.motore.sovrapressione;
+    CHECK(con.sovrapressione(0.5 * pieno) == doctest::Approx(0.25 * bar));
+    CHECK(con.sovrapressione(pieno) == doctest::Approx(bar));
+    CHECK(con.sovrapressione(1.4 * pieno) == doctest::Approx(bar));
+    CHECK(senza.sovrapressione(pieno) < 0.6 * bar);
+    CHECK(senza.sovrapressione(s.motore.omega_potenza) == doctest::Approx(bar));
+    for (const Motore* m : {&con, &senza}) {
+        CHECK(m->coppia_piena(s.motore.omega_coppia) == doctest::Approx(s.motore.coppia * s.motore.resa));
+        CHECK(m->potenza_massima() == doctest::Approx(s.motore.potenza * s.motore.resa).epsilon(0.01));
+    }
+}
+
+TEST_CASE("automatico che parte in seconda: con poco gas la prima non entra, con il pedale a fondo sì") {
+    Scheda s = auto_(TORONADO);
+    const auto guida = [](const Scheda& x, std::initializer_list<std::pair<double, double>> gas) {   // gas e secondi
+        Veicolo v(x);
+        Pilota p(Aiuti::turismo());
+        ComandiGiocatore g;
+        std::vector<int> marce;
+        for (const auto& [quanto, secondi] : gas) {
+            g.gas = quanto;
+            int piu_bassa = 9;
+            for (int i = 0; i < static_cast<int>(secondi * 240); ++i) {
+                v.passo(p.traduci(g, v, PASSO));
+                if (i > 120) piu_bassa = std::min(piu_bassa, v.stato().marcia);
+            }
+            marce.push_back(piu_bassa);
+        }
+        CHECK(v.stato().u > 3.0);
+        return marce;
+    };
+    CHECK(guida(s, {{0.3, 2.0}}) == std::vector<int>{1});       // di serie parte in prima
+    s.trasmissione.parte_in = 2;
+    CHECK(guida(s, {{0.3, 3.0}}) == std::vector<int>{2});
+    CHECK(guida(s, {{1.0, 1.5}}) == std::vector<int>{1});
+    CHECK(guida(s, {{0.2, 1.5}, {1.0, 1.0}, {0.3, 2.0}}) == std::vector<int>{2, 1, 2});   // schiacci, scala; alzi, torna in seconda
+    // Le prove su strada sono a gas a fondo: non cambiano
+    CHECK(prova_scatto(s).t_quarto == prova_scatto(auto_(TORONADO)).t_quarto);
 }
 
 TEST_CASE("turbo: il ritardo costa tempo, e la potenza a regime resta quella pubblicata") {
@@ -459,6 +508,11 @@ TEST_CASE("schede: i campi nuovi si controllano come gli altri") {
     CHECK(errore_con(JETFIRE, "soffio = \"turbo\"", "soffio = \"mantice\"").find("soffio") != std::string::npos);
     CHECK(errore_con(JETFIRE, "soffio_giri = 1000", "soffio_giri = 3500").find("soffio_giri") != std::string::npos);
     CHECK(errore_con(AVANTI, "soffio = \"centrifugo\"", "soffio = \"centrifugo\"\nsoffio_giri = 1500").find("sconosciuto") != std::string::npos);
+    CHECK(errore_con(AVANTI, "soffio_pieno_giri = 3500", "soffio_pieno_giri = 300").find("soffio_pieno_giri") != std::string::npos);
+    CHECK(errore_con(JETFIRE, "soffio_giri = 1000", "soffio_giri = 1000\nsoffio_pieno_giri = 3000").find("sconosciuto") != std::string::npos);
+    CHECK(errore_con(TORONADO, "tipo = \"automatico\"", "tipo = \"automatico\"\nparte_in = 2").empty());
+    CHECK(errore_con(TORONADO, "tipo = \"automatico\"", "tipo = \"automatico\"\nparte_in = 3").find("parte_in") != std::string::npos);
+    CHECK(errore_con(MINI, "tipo = \"manuale\"", "tipo = \"manuale\"\nparte_in = 2").find("sconosciuto") != std::string::npos);
     CHECK(errore_con(MAGGIOLINO, "semiasse_mm = 560", "semiasse_mm = 700").find("semiasse_mm") != std::string::npos);
     CHECK(errore_con(MAGGIOLINO, "semiasse_mm = 560", "semiasse_mm = 560\ncentro_rollio_mm = 300").find("centro_rollio_mm") != std::string::npos);
     CHECK(errore_con(CORVAIR, "acqua_l = 0", "acqua_l = 1").find("acqua_l") != std::string::npos);

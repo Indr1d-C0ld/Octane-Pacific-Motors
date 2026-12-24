@@ -12,14 +12,15 @@ cilindri = 8
 compressione = 9
 potenza_hp = 289
 potenza_giri = 4800
-coppia_lbft = 330
-coppia_giri = 3600
+coppia_lbft = 333
+coppia_giri = 3200
 resa = 0.8
 inerzia_kgm2 = 0.22
 minimo_giri = 650
-massimo_giri = 5400
+massimo_giri = 6000
 soffio = "centrifugo"
 sovrapressione_bar = 0.34
+soffio_pieno_giri = 3500
 
 [trasmissione]
 tipo = "manuale"
@@ -32,7 +33,7 @@ frizione_nm = 620
 
 [telaio]
 massa_kg = 1427
-ripartizione_ant = 0.58
+ripartizione_ant = 0.59
 passo_mm = 2769
 carreggiata_ant_mm = 1458
 carreggiata_post_mm = 1438
@@ -102,14 +103,16 @@ olio_minimo_bar = 1.3
 olio_valvola_bar = 4
 
 [prove]
-da_0_a_60_s = 7.3
-quarto_miglio_s = 16.2
-quarto_miglio_mph = 88
+da_0_a_60_s = [7.3, 7.9]
+quarto_miglio_s = [16.1, 16.2]
+quarto_miglio_mph = [88, 93]
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.9, 3.5, 5.1, 7.9, 10.3, 12.8, 15.4, 18.9]
 
 [fonti]
-motore = "B potenza dal piano del parco; coppia mai pubblicata, stimata; 5 libbre di sovrapressione a memoria"
+motore = "B potenza dal piano del parco, linea rossa a 6000 e 5 libbre di pressione da theavanti.com e Motor Trend, luglio 1962; coppia mai pubblicata: vale quella della Golden Hawk 1957, stesso 289 e compressore della stessa famiglia, 333 lb-ft a 3200; regime in cui il regolatore ferma la pressione stimato dal VS57 (10 giri per ogni giro del motore, limite sotto 30.000)"
 trasmissione = "B rapporti e ponte dal piano del parco; tempi e frizione stimati"
-telaio = "B misure e massa dal piano del parco; ripartizione e baricentro stimati"
+telaio = "B misure e massa dal piano del parco; 59% davanti da Road & Track, ottobre 1962, su simanaitissays.com; baricentro stimato"
 sospensioni_ant = "C rigidezze stimate"
 sospensioni_post = "C rigidezze e geometria stimate"
 gomme = "C coefficienti comuni alle gomme dell'epoca"
@@ -117,4 +120,4 @@ freni = "C forza stimata"
 aerodinamica = "C area dalle misure esterne, Cx stimato"
 sterzo = "C stima"
 liquidi = "C stima"
-prove = "B Road & Track, ottobre 1962, da fonte secondaria"
+prove = "B due prove da fonti secondarie: Road & Track, ottobre 1962, 4 marce e ponte 4,09 (7,3 s, 16,2 s a 88) su simanaitissays.com; tabella di theavanti.com, ponte non detto (7,9 s, 16,1 s a 93), da cui vengono i tempi parziali. La massima di 135 miglia/h non si usa: con il 4,09 i giri non bastano"

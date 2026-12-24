@@ -1,0 +1,169 @@
+# Mercury Monterey hardtop 1954, Y-block 256 e overdrive. Fascia: grado B e C, dal progetto del parco, alzata in cima perché l'hardtop sano è la base
+# preferita dei carrozzieri. Difetti: B quello dei bilancieri (https://en.wikipedia.org/wiki/Ford_Y-block_engine), gli altri C.
+# Stranezze: A, dal questionario AMA della casa (scarico incrociato, positivo a massa, chiave, gioco punterie, ruota libera) e dal catalogo 1954 (gonne, bocchettone).
+# L'annuncio da 900 dollari è l'esemplare di Street Rod: lo spiegano fiamme, tubi, denti e meccanica. Il testo è nostro.
+versione = 1
+fascia = [160, 720]
+rarita = 2
+km = [85000, 195000]
+
+[[difetto]]
+id = "bilancieri_secchi"
+nome = "BILANCIERI SENZA OLIO"
+zona = "cofano"
+segno = "Svitando il tappo sul coperchio di destra, sotto è tutto asciutto e nero, come il fondo di una caffettiera."
+testo = "Il foro che porta l'olio in testa si è chiuso di morchia: gli alberini si scavano. Si puliscono, o si mette il tubo di fuori."
+costo = 45
+cambia = ["motore.potenza_hp * 0.94", "motore.massimo_giri * 0.90", "liquidi.olio_minimo_bar * 0.92"]
+
+[[difetto]]
+id = "sottoporta"
+nome = "SOTTOPORTA MARCI"
+zona = "fuori"
+segno = "Sopra la modanatura larga, vicino alla ruota di coda, la vernice fa tre bollicine che scricchiolano sotto il pollice."
+testo = "L'acqua entra dalle guide dei vetri e resta lì sotto. Il predecessore ha messo stucco e speranza: ci vuole lamiera."
+costo = 90
+attrezzo = "calamita"
+
+[[difetto]]
+id = "giunti_lenti"
+nome = "GIUNTI SFERICI LENTI"
+zona = "sotto"
+segno = "Con un palanchino sotto la gomma davanti, la ruota sale di un dito prima che si muova tutto il resto."
+testo = "Quindici anni e forse due ingrassaggi. In appoggio la ruota va per conto suo, e la strada arriva in ritardo al volante."
+costo = 48
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 2.2", "gomme.aderenza * 0.97", "sterzo.rapporto * 1.06"]
+
+[[difetto]]
+id = "overdrive_slitta"
+nome = "SOLENOIDE CHE MOLLA"
+zona = "prova"
+segno = "A quaranta alzi il piede e si sente il clac; riapri il gas, e dopo un attimo il clac si sente di nuovo."
+testo = "La sovramarcia entra e scappa: solenoide debole e nottolino mangiato. Finché sta così, ogni passaggio perde un pezzo."
+costo = 55
+cambia = ["trasmissione.rendimento * 0.955", "trasmissione.tempo_cambiata_s * 1.30"]
+
+[[difetto]]
+id = "membrana_forata"
+nome = "ANTICIPO CHE NON ARRIVA"
+zona = "prova"
+segno = "In partenza prende fiato, tossisce una volta, e la spinta vera si fa viva solo in fondo al rettilineo."
+testo = "La membrana dello spinterogeno è bucata. Lì non ci sono masse a rimediare: senza depressione resta a tre gradi."
+costo = 22
+cambia = ["motore.resa * 0.93", "motore.coppia_lbft * 0.94"]
+
+[[difetto]]
+id = "valvola_bruciata"
+nome = "VALVOLA BRUCIATA"
+zona = "cofano"
+segno = "Al minimo, con una mano davanti al tubo di scarico, si sente uno sbuffo più corto ogni otto."
+testo = "Uno scarico bruciato sulla bancata sinistra, quella con il giro più lungo. Testa giù, sede nuova, e i cilindri tornano otto."
+costo = 78
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.93"]
+
+[[difetto]]
+id = "ceppi_unti"
+nome = "PARAOLIO DEL SEMIASSE"
+zona = "sotto"
+segno = "All'interno di una ruota di coda il cerchio è lucido e scuro, e la polvere della strada ci resta appiccicata."
+testo = "L'olio del ponte scende nel tamburo: da quel lato i ceppi scivolano invece di frenare. Paraolio e guarnizioni nuove."
+costo = 36
+cambia = ["freni.decelerazione_g * 0.87"]
+
+[[difetto]]
+id = "cavi_stanchi"
+nome = "CAVI SOTTILI DA 12 VOLT"
+zona = "dentro"
+segno = "Girando la chiave a motore caldo, la luce sul soffitto quasi si spegne e l'avviamento conta i denti uno per uno."
+testo = "Qualcuno ha rifatto i cavi con quelli di un'auto moderna: a sei volt ci vogliono grossi il doppio. Costano poco, si sudano."
+costo = 24
+cambia = ["motore.potenza_hp * 0.975", "motore.massimo_giri * 0.97"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote di coda spariscono per metà dentro la fiancata: di gomma se ne vede appena una fetta."
+testo = "Sulla Monterey le coperture dei passaruota erano di serie. Per cambiare una gomma si solleva la scocca e ci si inginocchia."
+
+[[normale]]
+zona = "fuori"
+segno = "Fra il paraurti e il baule, girando tutto intorno, non c'è traccia dello sportellino della benzina."
+testo = "Sta dietro la targa, che si ribalta. A ogni pieno il benzinaio nuovo fa un giro completo dell'auto."
+
+[[normale]]
+zona = "cofano"
+segno = "Aprendo il gas a mano da fermi, due farfalle del carburatore si muovono e le altre due restano chiuse."
+testo = "I corpi dietro dell'Holley si aprono con la depressione, sopra le sessanta miglia: con la mano non si svegliano."
+
+[[normale]]
+zona = "cofano"
+segno = "Il cavo del più della batteria finisce avvitato alla carrozzeria, e quello del meno va al motorino."
+testo = "Positivo a massa: la Mercury usciva così. Chi li scambia per aggiustarla si ritrova la dinamo da ricomprare."
+
+[[normale]]
+zona = "sotto"
+segno = "Un tubo caldo passa davanti al motore da un lato all'altro, e in coda si vede un'uscita sola."
+testo = "Lo scarico della casa: la bancata sinistra attraversa e si unisce alla destra. Sdoppiarlo è la prima cosa che fanno tutti."
+
+[[normale]]
+zona = "dentro"
+segno = "La chiave gira anche verso sinistra: la radio si accende e il motore non dà segno di vita."
+testo = "È la posizione degli accessori, per ascoltare la partita al parcheggio. A sei volt, meglio solo il primo tempo."
+
+[[normale]]
+zona = "prova"
+segno = "Sopra le trenta miglia, togliendo il gas, corre via leggera come se il motore si fosse staccato."
+testo = "È la ruota libera dell'overdrive: con la maniglia dentro il motore non frena. Tirandola fuori, torna tutto normale."
+
+[[normale]]
+zona = "prova"
+segno = "Un ticchettio fitto e leggero sotto i coperchi, uguale da fredda e da calda, che segue i giri."
+testo = "Punterie meccaniche con diciannove millesimi di gioco: devono sentirsi. Se tacciono, qualcuno le ha strette troppo."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "MERCURY '54 Monterey, bassa, fiammata, tre carburatori, denti DeSoto, rotoli bianchi. Due anni di sere. 900, e piango io."
+stato = [0.74, 0.94]
+storia = "Finita la notte prima del raduno di Long Beach, dove arrivò seconda per una coppa ruota."
+colore = "nero_india"
+pezzi = { aspirazione = "TRE STROMBERG", accensione = "SPINTEROGENO DEL '57", scarico = "SDOPPIATO SMITHY", olio = "TUBO ESTERNO", assetto = "SPIRE E BLOCCHETTI", sotto = "PIASTRE DA STRISCIO" }
+stile = { fiamme = "ARANCIO E BASTA", tubi = "CROMATI", denti = "DENTI DESOTO", ruote = "OLDS FIESTA", interni = "ROTOLI BIANCHI" }
+prezzo = 900
+
+[[annuncio]]
+chi = "vedova"
+testo = "Mercury Monterey gialla con il tetto nero, 1954. Mio marito la chiamava la barca. Io non so nuotare. Solo contanti."
+stato = [0.56, 0.86]
+storia = "Comprata nuova a Glendale con l'overdrive, perché consumava meno. Il conto non tornò mai, ma non se ne parlò."
+colore = "giallo_yosemite"
+stile = { tetto = "NERO INDIA" }
+
+[[annuncio]]
+chi = "studente"
+testo = "MERCURY '54 due porte da finire. Primer già dato, il più è fatto. Vendo perché chiamano la mia classe. Fate voi."
+stato = [0.26, 0.58]
+storia = "Quattro proprietari, tutti sotto i vent'anni. Ognuno ha cominciato qualcosa."
+colore = "primer_ossido"
+pezzi = { assetto = "SPIRE E BLOCCHETTI", scarico = "SDOPPIATO SMITHY" }
+stile = { fascia = "NERI" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Monterey 1954 verde chiaro, seconda proprietaria, sempre ingrassata a scadenza. Non è stata modificata e non deve esserlo."
+stato = [0.60, 0.88]
+storia = "Undici anni di casa e scuola a Pasadena. Nel cassetto c'è un registro con ogni litro di benzina."
+colore = "verde_parklane"
+stile = { tetto = "BIANCO ARCTIC" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "MERCURY MONTEREY '54, si muove da sola. Oggi intera, da lunedì a pezzi. I tamburi li ho già promessi. Portare cavi."
+stato = [0.12, 0.40]
+storia = "Ritirata da un cortile di Compton insieme a un pollaio. Il pollaio era in condizioni migliori."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Mercury hardtop, la Lincoln di chi sa contare! Coppe cromate, orologio che funziona, solo per questa settimana."
+stato = [0.36, 0.66]
+storia = "Riverniciata sul piazzale fra un cliente e l'altro. Una formica è rimasta sotto lo smalto."
+colore = "corallo_bittersweet"
