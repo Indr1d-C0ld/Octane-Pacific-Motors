@@ -39,7 +39,7 @@ public:
 private:
     enum class Tipo : std::uint8_t { velocita, giri, benzina, acqua, olio, ampere, orologio };
     // `largo` maggiore di zero: non è tondo, è un nastro largo due volte tanto. `fondo`: nero, chiaro, cono (nero con il centro d'argento)
-    struct Strumento { Tipo tipo; int x, y, r; double massimo; int largo = 0; std::string fondo = "nero"; };
+    struct Strumento { Tipo tipo; int x, y, r; double massimo; int largo = 0; std::string fondo = "nero"; bool incassato = false; };
     struct Tastiera { Rettangolo r; std::vector<std::string> tasti; bool cambio; };   // una colonna di pulsanti; quella del cambio accende la marcia
     struct Vetro { std::vector<Punto2> contorno; std::string cornice; float spessore; };
 
@@ -64,7 +64,7 @@ private:
     Punto2 leva_{0, 0};
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
     std::string dadi_, pomello_ = "bianco", statuina_;   // appesi, in cima alla leva, sulla plancia; vuoto: niente
-    bool clacson_ = false;
+    bool clacson_ = false, specchio_in_piedi_ = false;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;
     std::vector<std::uint8_t> maschera_;

@@ -1,0 +1,148 @@
+[auto]
+nome = "Falcon Futura"
+marca = "Ford"
+allestimento = "hardtop due porte, sei cilindri 170 da 101 CV, Fordomatic a due marce, ponte 3,20"
+anno = 1963
+indice = 70
+
+[motore]
+sigla = "Special Six 170"
+cilindrata_cc = 2781
+cilindri = 6
+compressione = 8.7
+potenza_hp = 101
+potenza_giri = 4400
+coppia_lbft = 156
+coppia_giri = 2400
+resa = 0.8
+inerzia_kgm2 = 0.18
+minimo_giri = 520
+massimo_giri = 4900
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [1.82, 1.00]
+retromarcia = 1.73
+ponte = 3.20
+rendimento = 0.90
+tempo_cambiata_s = 0.60
+stallo_giri = 1700
+moltiplicazione = 2.4
+cambiate_giri = [4200]
+
+[telaio]
+massa_kg = 1160
+ripartizione_ant = 0.545
+passo_mm = 2781
+carreggiata_ant_mm = 1397
+carreggiata_post_mm = 1384
+baricentro_mm = 530
+lunghezza_mm = 4600
+larghezza_mm = 1793
+altezza_mm = 1351
+sbalzo_ant_mm = 790
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 14.0
+barra_n_mm = 2.5
+compressione_ns_m = 850
+estensione_ns_m = 1950
+corsa_mm = 85
+centro_rollio_mm = 64
+cedevolezza_gradi_kn = 0.30
+antiaffondamento = 0.35
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 15.8
+compressione_ns_m = 800
+estensione_ns_m = 1850
+corsa_mm = 95
+centro_rollio_mm = 240
+antiaffondamento = 0.35
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "6.00-13"
+tipo = "tele incrociate"
+raggio_mm = 286
+carico_nominale_n = 4200
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 172
+massa_ruota_kg = 14.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.8
+ripartizione_ant = 0.63
+massa_ant_kg = 5
+massa_post_kg = 4.5
+
+[aerodinamica]
+cx = 0.52
+area_m2 = 1.96
+portanza_ant = 0.15
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 27
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 53.0
+acqua_l = 9.0
+olio_minimo_bar = 1.1
+olio_valvola_bar = 3.4
+
+[prove]
+da_0_a_60_s = [16.1, 17.5]
+quarto_miglio_mph = 64.5
+massima_mph = 85
+
+[fonti]
+motore = "B potenza, coppia, giri, compressione, alesaggio 3,50 e corsa 2,94 pollici: https://over-drive-magazine.com/2026/03/30/1963-ford-falcon-fact-sheet/ ; stessi numeri in decodifiche di telaio di decodethis.com"
+"motore.cilindrata_cc" = "B dal calcolo di alesaggio e corsa; la Ford scriveva 170 pollici cubi"
+"motore.resa" = "C valore comune degli anni Sessanta"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore"
+"motore.minimo_giri" = "B 520 giri sulla 144 del 1960: Sports Cars Illustrated, novembre 1959"
+"motore.massimo_giri" = "C stima, punterie idrauliche"
+trasmissione = "B 1,82 in ridotta, retromarcia 1,73, ponte 3,20 di serie sulle berline 170 con l'automatico, 3,50 a richiesta: Over-Drive, scheda 1963. Sul Falcon australiano dello stesso anno uniquecarsandparts.com.au scrive 1,75"
+"trasmissione.stallo_giri" = "C stima"
+"trasmissione.moltiplicazione" = "A convertitore da 2,40: Road & Track, novembre 1959, https://over-drive-magazine.com/wp-content/uploads/2026/11/1959-11-RT-1960-Ford-Falcon-Test-1-4.pdf , e Sports Cars Illustrated dello stesso mese. È quello del 1960"
+"trasmissione.rendimento" = "C stima, come gli altri automatici"
+"trasmissione.tempo_cambiata_s" = "C stima"
+telaio = "B passo 109,5, lunghezza 181,1, larghezza 70,6, altezza della hardtop 53,2, carreggiate 55,0 e 54,5 pollici: Over-Drive, scheda 1963"
+"telaio.massa_kg" = "B 2.535 libbre in ordine di marcia: encycarpedia.com, Falcon Futura 170 coupe, letto nel riassunto di una ricerca; torna con le 2.438 di spedizione della hardtop 63B (B, https://archive.falconclub.com/?p=468) più il pieno. I 10 kg in più del Fordomatic sono C"
+"telaio.ripartizione_ant" = "C stima"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C molla elicoidale sopra il braccio superiore, puntone e barretta stabilizzatrice; rigidezze stimate"
+sospensioni_post = "C balestre longitudinali; rigidezze stimate"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 6.00 x 13 a due tele sulle sei cilindri: Over-Drive e conceptcarz.com"
+"gomme.raggio_mm" = "A ricavato dalle 21,6 miglia/h per 1.000 giri con il ponte 3,10, stessa misura: Road & Track e Sports Cars Illustrated 11/59"
+"gomme.carico_nominale_n" = "C in proporzione alla 6.50-13 della Valiant"
+freni = "C tamburi da 9 pollici a memoria; superficie totale di 157,5 pollici quadrati (B, motor-car.net); forza stimata"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx stimato come le altre compatte"
+sterzo = "B 27:1 a circolazione di sfere sul Falcon australiano del 1960-62, uguale al nostro (uniquecarsandparts.com.au); 4,6 giri da un fermo all'altro, motor-car.net; l'angolo viene dai due numeri"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 14 galloni: encycarpedia.com e decodethis.com"
+"liquidi.acqua_l" = "C 9,5 quarti, a memoria"
+"liquidi.olio_valvola_bar" = "C 35-60 libbre a caldo, a memoria"
+prove = "B nessuna prova della 1963 letta. 17,5 s e uscita a 64,5: Car Life 1962, Futura 170 Fordomatic, dai commenti di https://www.curbsideclassic.com/vintage-reviews/vintage-car-life-road-test-1962-ford-falcon-four-versions-tested-144-170-engines-manual-automatic/ . 16,1 s e 85 miglia/h: Mechanix Illustrated, ottobre 1962, Futura cabriolet 170 con cambio non detto. Tutte lette nel riassunto di una ricerca"
+"trasmissione.cambiate_giri" = "C ricavato: Sports Cars Illustrated dà 51 miglia/h alla cambiata, il 96% del regime di potenza della 144"
+"sospensioni_ant.molla_n_mm" = "A 80 libbre/pollice alla ruota, centro di rollio a 2,5 pollici, 35% di antiaffondamento e barra stabilizzatrice, sulla 1960: Road & Track 11/59"
+"sospensioni_ant.centro_rollio_mm" = "A 80 libbre/pollice alla ruota, centro di rollio a 2,5 pollici, 35% di antiaffondamento e barra stabilizzatrice, sulla 1960: Road & Track 11/59"
+"sospensioni_ant.antiaffondamento" = "A 80 libbre/pollice alla ruota, centro di rollio a 2,5 pollici, 35% di antiaffondamento e barra stabilizzatrice, sulla 1960: Road & Track 11/59"
+"sospensioni_post.molla_n_mm" = "A 90 libbre/pollice alla ruota, balestre, sulla 1960: Road & Track 11/59"
+"freni.decelerazione_g" = "A otto decimi di g nelle prime tre frenate su dieci: Sports Cars Illustrated 11/59"
+"freni.ripartizione_ant" = "A 63% davanti, Sports Cars Illustrated 11/59"
+"aerodinamica.cx" = "A ricavato dalle 135 libbre di resistenza totale a 60 miglia/h della berlina 1960, Road & Track 11/59, togliendo il rotolamento comune"

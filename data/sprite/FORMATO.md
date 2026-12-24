@@ -2,6 +2,8 @@
 
 PNG a 256 colori con accanto un elenco di testo dello stesso nome, `.fgl`. Si aprono e si ritoccano con Aseprite, GIMP o Krita, **senza cambiare la tavolozza**: contano gli indici, non i colori.
 
+Solo i fogli delle auto stanno in un formato nostro, il foglio stretto `.fgs`: gli stessi pixel e lo stesso elenco in meno di un terzo dello spazio.
+
 | Indice | Significato |
 |---|---|
 | 0 | trasparente |
@@ -17,14 +19,35 @@ PNG a 256 colori con accanto un elenco di testo dello stesso nome, `.fgl`. Si ap
 
 - `alta_1` … `alta_6`: viste da 2,35 m, per la vista da dietro. `bassa_0` … `bassa_10`: viste da 1,15 m, per abitacolo, specchietto e vista di fianco.
 - Il numero è il gradino di misura: 133 pixel per metro divisi per √2 a ogni passo.
+- Ogni foglio è un `.fgs`. **Se accanto c'è il `.png` con il suo `.fgl`, il gioco usa quelli**: valgono per i ritocchi a mano e per le mod.
 - `cofano.png`: quello che si vede dal posto di guida, grande come lo schermo.
-- Ogni riga di `.fgl`: `angolo strato x y larghezza altezza ancora_x ancora_y`. Angolo 0 = da dietro, positivo = muso a sinistra. Le righe con lo stesso strato sono ritagli della stessa cosa: di solito le ruote davanti e quelle dietro.
+- Ogni riga dell'elenco: `angolo strato x y larghezza altezza ancora_x ancora_y`. Angolo 0 = da dietro, positivo = muso a sinistra. Le righe con lo stesso strato sono ritagli della stessa cosa: di solito le ruote davanti e quelle dietro.
 - Strati: `scocca`; `ombra` e `gomme`, uguali per ogni cerchio; poi di ogni cerchio **solo i pixel suoi**, fermo (`ruote`, `ruote1`, `ruote2`, `ruote3`) e in corsa (`ruote_mosse`, `ruote1_mosse`…). Il disegno intero è ombra + gomme + cerchio. Salvarli interi raddoppiava la memoria.
 - L'ancora è il punto a terra sotto il centro dell'auto, contato dal bordo del ritaglio.
 
 Le misure sono definite in `engine/grafica/include/grafica/scala_sprite.hpp`.
 
-Un'auto intera occupa circa 125 MB in memoria. In garage il gioco legge solo le pagine che mostra (`FoglioAuto::apri`); per guidare le legge tutte insieme, in meno di mezzo secondo, e tiene pronte le ultime due auto (`fogli_interi`).
+Un'auto intera occupa circa 125 MB in memoria e meno di 2 MB su disco. In garage il gioco legge solo le pagine che mostra (`FoglioAuto::apri`); per guidare le legge tutte insieme, su più thread, in circa un secondo a macchina carica, e tiene pronte le ultime due auto (`fogli_interi`).
+
+### Ritoccare un foglio a mano
+
+Aprirlo in PNG:
+
+```bash
+python3 tools/stile/fogli.py --apri <id> bassa_0
+```
+
+Dopo il ritocco, stringerlo di nuovo. Il PNG si toglie da solo, ma soltanto se il foglio stretto, riletto, è identico:
+
+```bash
+python3 tools/stile/fogli.py --chiudi <id>
+```
+
+Senza il nome del foglio valgono tutti. Serve il simulatore compilato.
+
+### Com'è fatto un foglio stretto
+
+Una codifica aritmetica che indovina ogni pixel da quelli già letti: i vicini, la stessa vista dall'altro lato, lo stesso cerchio da fermo. Dove indovina, il pixel non costa quasi niente. Lavora a blocchi, che si leggono in parallelo, e ogni blocco ha la sua impronta: un file rovinato viene rifiutato, mai disegnato storto. Il codice è in `engine/grafica/src/strizza.cpp`.
 
 ## Paesaggio
 
@@ -37,10 +60,16 @@ Un'auto intera occupa circa 125 MB in memoria. In garage il gioco legge solo le 
 - I nomi che finiscono in `_0` e `_1` sono i due disegni di una cosa che si muove. `scorcio_…` è la tribuna vista da dietro l'auto, `tribuna_…` quella vista di fianco.
 - `pista_cielo.png`: il fondale, con le stesse regole di quello della Litoranea.
 
-## Piloti
+## Volti: piloti e venditori
 
-- `piloti.png` e `.fgl`: `<id>_<umore>`, con umore `serio`, `ride`, `storto`, `chiusi` o `parla`. 168 × 164 pixel, misura 1.
-- L'`id` è quello di `data/piloti.toml`.
+- `piloti.png` e `.fgl`: `<id>_<umore>`, con umore `serio`, `ride`, `storto`, `chiusi` o `parla`. 168 × 164 pixel, misura 1. `<id>_fondo` è il posto dove sta, 168 × 166.
+- L'`id` è quello di `data/piloti.toml` per i rivali e di `data/venditori.toml` per chi vende. Chi non ha un ritratto si presenta con il solo nome.
+
+## Usato
+
+- `usato/<luogo>.png`: `vialetto`, `lotto`, `fienile`, `demolitore`, `vetrina`, 960 × 364, con l'orizzonte alla riga 214: l'auto in vendita si appoggia lì davanti. Il nome è il `luogo` di `data/venditori.toml`.
+- `usato/giornale.png`: la pagina degli annunci sul tavolo, con le colonne vuote.
+- Le dipinge `tools/stile/luoghi_usato.py`, nessuna usa le rampe di vernice.
 
 ## Officina
 
@@ -66,6 +95,10 @@ python3 tools/stile/paesaggio.py
 
 ```bash
 python3 tools/stile/pista.py
+```
+
+```bash
+python3 tools/stile/luoghi_usato.py
 ```
 
 ```bash

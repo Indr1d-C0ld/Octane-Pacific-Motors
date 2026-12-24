@@ -963,7 +963,7 @@ compressione = 6.6
 hp = 90
 hp_giri = 3300
 lbft = 174
-lbft_giri = 1200
+lbft_giri = 1600
 alimentazione = "un monocorpo Carter"
 
 [auto.trasmissione]
@@ -973,7 +973,7 @@ ponte = 4.11
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3075
+massa_lb = 3230
 passo_in = 115.0
 lunghezza_in = 197.0
 larghezza_in = 73.9
@@ -1029,7 +1029,7 @@ testo = "Con la Styleline ancora col 216 batti tre rivali di fila e non spendere
 [auto.fonti]
 tecnica = "C"
 link = ["https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "https://macsmotorcitygarage.com/chevrolets-first-new-postwar-cars-1949-fleetline-and-styleline/", "https://www.hagerty.com/apps/valuationtools/1949-chevrolet-styleline-deluxe"]
-note = "Passo 115 (Mac's scrive 114). Peso, lunghezza, prezzo e produzione visti nel sommario di ricerca. Rapporti, ponte, coppia, larghezza e colori in parte da memoria. Annuncio DOS $475."
+note = "In gioco con i dati del foglio di fabbrica del 29 aprile 1949 (A): coppia piana da 1200 a 2000 giri, 3230 lb in ordine di marcia. Nessuna prova d'epoca trovata. Passo 115 (Mac's scrive 114). Peso, lunghezza, prezzo e produzione visti nel sommario di ricerca. Rapporti, ponte, coppia, larghezza e colori in parte da memoria. Annuncio DOS $475."
 
 [[auto]]
 id = "oldsmobile_88_1949"
@@ -1043,7 +1043,7 @@ dos = [{ gioco = 1, pilota = "JOHN", annuncio_usd = 1850 }]
 [auto.motore]
 sigla = "Rocket 303"
 schema = "V8 a valvole in testa"
-cc = 4974
+cc = 4977
 cilindri = 8
 compressione = 7.25
 hp = 135
@@ -1059,10 +1059,10 @@ ponte = 3.23
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3580
+massa_lb = 3690
 passo_in = 119.5
 lunghezza_in = 202.0
-larghezza_in = 73.2
+larghezza_in = 75.2
 altezza_in = 63.6
 carreggiata_ant_in = 57.0
 carreggiata_post_in = 59.0
@@ -1074,7 +1074,7 @@ sospensioni = "quadrilateri e molle davanti, ponte rigido con molle elicoidali d
 da_0_a_60_s = 12.2
 quarto_miglio_s = 19.9
 massima_mph = 97
-prova_di = "dati citati da Hagerty e Gold Eagle; la stampa del 1949-50 dava 12-13 s"
+prova_di = "stampa del 1949-50, riportata da fonti secondarie: 12-13 s e 18-19,9 s"
 
 [auto.mercato]
 prodotte = 11561
@@ -1124,7 +1124,7 @@ testo = "Vinci tre gare di fila con la 88 senza aprire il motore."
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2024/06/29/1949-oldsmobile-fact-sheet/", "https://www.conceptcarz.com/s2096/Oldsmobile-Rocket-88.aspx", "https://www.hagerty.com/valuation-tools/oldsmobile/futuramic_88/1949"]
-note = "Peso 3580 lb di serie (conceptcarz), non del solo coupé. Produzione: conceptcarz 11.561 club coupé, over-drive 28.707 (probabilmente con le berline club). Ponte 3,23 da over-drive. Prezzo omesso (fonti discordi). Annuncio DOS $1850."
+note = "In gioco con il questionario AMA della casa, settembre 1948 (A); 3690 lb in ordine di marcia. Peso 3580 lb di serie (conceptcarz), non del solo coupé. Produzione: conceptcarz 11.561 club coupé, over-drive 28.707 (probabilmente con le berline club). Ponte 3,23 da over-drive. Prezzo omesso (fonti discordi). Annuncio DOS $1850."
 
 [[auto]]
 id = "mercury_eight_1949"

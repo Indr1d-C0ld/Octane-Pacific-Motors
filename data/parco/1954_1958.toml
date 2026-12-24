@@ -731,7 +731,7 @@ note = "Massa da Automuseum, prezzo da conceptcarz. Nessuna prova d'epoca leggib
 id = "chevrolet_corvette_1956"
 nome = "CHEVROLET CORVETTE 1956"
 anno = 1956
-allestimento = "265 con due quadricorpi da 225 hp, motore rifatto, 4 marce montato dopo"
+allestimento = "265 con due quadricorpi da 225 hp, tetto rigido, tre marce ravvicinate"
 classe = "sportiva"
 carattere = "Corta, bassa e di vetroresina: il posteriore si muove presto e il muso segue ogni idea del volante. La prima Corvette che va davvero."
 dos = [{ gioco = 1, pilota = "CLYDE", annuncio_usd = 1450 }]
@@ -750,8 +750,8 @@ alimentazione = "due quadricorpi Carter WCFB"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.2, 1.66, 1.31, 1.0]
-ponte = 3.7
+rapporti = [2.2, 1.31, 1.0]
+ponte = 3.55
 trazione = "posteriore"
 
 [auto.misure]
@@ -768,9 +768,9 @@ sospensioni = "ruote indipendenti davanti, assale rigido a balestre dietro"
 
 [auto.prove]
 da_0_a_60_s = 7.3
-quarto_miglio_s = 15.9
-quarto_miglio_mph = 88
-prova_di = "dati d'epoca citati, versione da 225 hp"
+quarto_miglio_s = 15.8
+quarto_miglio_mph = 91
+prova_di = "Road & Track, luglio 1956; Sports Cars Illustrated, maggio 1956, dà 7,5 s"
 
 [auto.mercato]
 prezzo_nuovo_usd = 3120
@@ -819,7 +819,7 @@ testo = "Chiudi la strada del canyon sotto il tempo di riferimento senza uscire 
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2022/09/02/1956-corvette-fact-sheet", "https://corvetteactioncenter.com/specs/c1/1956/56specs.html", "https://uniquecarsandparts.com.au/chevy_corvette_1956_technical_specifications"]
-note = "Il quattro marce non era di listino nel 1956 (segue l'annuncio DOS; rapporti del T-10 del 1957, C). Massa data fra 2730 e 3020 lb."
+note = "In gioco con il tre marce di serie: il quattro marce si monta in officina. Il quattro marce non era di listino nel 1956 (segue l'annuncio DOS; rapporti del T-10 del 1957, C). Massa data fra 2730 e 3020 lb."
 
 [[auto]]
 id = "mercury_custom_1956"

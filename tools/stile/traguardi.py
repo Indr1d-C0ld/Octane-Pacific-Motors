@@ -4,7 +4,7 @@
   OMP_NUM_THREADS=1 python3 tools/stile/traguardi.py                     rifà data/sprite/traguardi.png e .fgl
   OMP_NUM_THREADS=1 python3 tools/stile/traguardi.py --prova file.png [inizio di id ...]     una tavola ingrandita due volte su fondo scuro, tutte o solo quelle
 
-La forma della cornice dice la categoria (scudo stradale, pneumatico, gagliardetto, coccarda, dado, etichetta, moneta, rimessa, stop, targa; il sole per le
+La forma della cornice dice la categoria (scudo stradale, pneumatico, gagliardetto, coccarda, dado, etichetta, moneta, rimessa, stop, targa, portachiavi; il sole per le
 imprese), il metallo dice il grado. Dentro una serie il soggetto resta lo stesso e a ogni grado si arricchisce. Il metodo viene dai traguardi di Aether:
 forme semplici che diventano pixel interi, prendono volume dalla distanza dal bordo e pescano sette toni da una materia. Qui però ogni materia è un elenco
 di indici della tavolozza: non c'è mai un colore di passaggio. Luce in alto a sinistra, contorno scuro di un pixel attorno a ogni oggetto.
@@ -3537,6 +3537,14 @@ PROPRI = {"ford_sale": "sale", "imperial_poltrona": "salotto", "corvette_razza":
 NOTTI = {(n, g): q for n, v in {"corvette_sebring": ("marche", "marche", "notte", "notte"), "mustang_lemans": ("alba", "alba", "notte", "notte"), "daytona_velocita": ("alba", "alba", "marche", "marche"), "ford_km": ("alba",) * 4, "valiant_km": ("alba",) * 4,
                               "imperial_km": ("alba",) * 4}.items() for g, q in enumerate(v)}
 
+# le icone dell'usato e della seconda ondata stanno in moduli loro, che prendono gli attrezzi da questo: li devono trovare sotto «traguardi» anche quando questo file è lanciato da solo
+MODULI = ("traguardi_usato", "traguardi_ondata2")
+sys.modules.setdefault("traguardi", sys.modules[__name__])
+for modulo in map(__import__, MODULI):
+    for nome in ("FORMA", "SMALTO", "FONDO", "PROPRI", "NOTTI"):
+        globals()[nome].update(getattr(modulo, nome, {}))
+    globals().update({n: f for n, f in vars(modulo).items() if n in getattr(modulo, "DISEGNI", ()) or n.startswith("usato_")})
+
 
 def spegni(ic):
     """La stessa medaglia di ferro, senza colori: ogni pixel prende il cromo o l'asfalto di pari luce."""
@@ -3577,7 +3585,7 @@ def controlla_nomi(fare):
     """Ogni obiettivo ha un disegno, ogni nome è uno solo."""
     nomi = [v[0] for v in fare]
     guai = [f"nome ripetuto: {n}" for n in sorted({n for n in nomi if nomi.count(n) > 1})]
-    guai += [f"manca il disegno di {f}" for f in sorted({v[1] for v in fare}) if getattr(globals().get(f), "__module__", None) != __name__]
+    guai += [f"manca il disegno di {f}" for f in sorted({v[1] for v in fare}) if getattr(globals().get(f), "__module__", None) not in (__name__, *MODULI)]
     guai += [f"categoria senza cornice: {k}" for k in sorted({v[2] for v in fare}) if k not in FORMA]
     if guai:
         sys.exit("\n".join(guai))

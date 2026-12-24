@@ -392,6 +392,8 @@ int main(int argc, char** argv) try {
     float da = 12.0f;
     double velocita = 100, lancio = 0;
     bool pulita = false, subito = false, in_pista = false, scontrino = false, libretto = false, sua_partita = false, ignoto = false, in_pausa = false;
+    int giorno = 0, cassa = -1;
+    std::string tasti;
     int pagina = 0, riga = 0;
     float gradi = 90;
     double giri = 0;
@@ -424,6 +426,9 @@ int main(int argc, char** argv) try {
         else if (a == "--pad") preset = prossimo();
         else if (a == "--dita") dita = prossimo();
         else if (a == "--ignoto") ignoto = true;
+        else if (a == "--giorno") giorno = std::max(1, std::stoi(prossimo()));
+        else if (a == "--cassa") cassa = std::max(0, std::stoi(prossimo()));
+        else if (a == "--tasti") tasti = prossimo();
         else if (a == "--copione") copione = prossimo();
         else if (a == "--clic") clic = prossimo();
         else if (a == "--pausa") in_pausa = true;
@@ -431,7 +436,7 @@ int main(int argc, char** argv) try {
         else if (a == "--giri") giri = std::stod(prossimo());
         else throw std::runtime_error("opzione sconosciuta " + a);
     }
-    const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario"}, nomi{"inseguimento", "abitacolo", "fianco"};
+    const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario", "usato"}, nomi{"inseguimento", "abitacolo", "fianco"};
     const auto stanza = std::find(stanze.begin(), stanze.end(), vista);
     if (vista != "tutte" && vista != "comandi" && std::find(nomi.begin(), nomi.end(), vista) == nomi.end() && stanza == stanze.end()) throw std::runtime_error("vista sconosciuta " + vista);
     if (foto.empty() && !subito && wav.empty()) return garage(salvataggio);
@@ -490,11 +495,19 @@ int main(int argc, char** argv) try {
         if (foto.empty()) throw std::runtime_error("--strada non va in " + vista);
         Partita p = sua_partita ? Partita::carica(salvataggio) : Partita::nuova();
         if (!sua_partita) vestita(p);
+        if (giorno > 0) p.giorno = giorno;
+        if (cassa >= 0) p.cassa = cassa;
         if (libretto) p.battuti.push_back(chi);     // chi non ha mai perso non si gioca l'auto
         Garage g(p);
         g.legenda(finto.legenda), g.vai(static_cast<Garage::Stanza>(stanza - stanze.begin())), g.gira(gradi);
         if (vista == "diario") g.sfoglia(pagina, riga);
         if (!pezzo.empty()) { const auto [nome, k] = pezzo_scritto(pezzo); g.scegli(nome, k); }
+        for (const char c : tasti) {                // una lettera per tasto: s su, g giù, l sinistra, r destra, c conferma, i indietro, q ed e girano
+            const auto q = std::string_view("sglrciqe").find(c);
+            if (q == std::string_view::npos) throw std::runtime_error("--tasti: lettera sconosciuta");
+            static constexpr Garage::Tasto T[] = {Garage::Tasto::su, Garage::Tasto::giu, Garage::Tasto::sinistra, Garage::Tasto::destra, Garage::Tasto::conferma, Garage::Tasto::indietro, Garage::Tasto::gira_a_sinistra, Garage::Tasto::gira_a_destra};
+            g.premi(T[q]), g.avanza(1.0 / 60);
+        }
         g.avanza(1.0 / 60);
         if (giri > 0) g.tira(giri);
         if (!chi.empty()) g.sfida(chi);

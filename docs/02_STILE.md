@@ -20,7 +20,7 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 
 ## 2. Le auto
 
-![Le dodici auto alla stessa scala](img/simulatore_auto.png)
+![Le diciotto auto alla stessa scala](img/simulatore_auto.png)
 
 ![La stessa auto da più angolazioni](img/simulatore_vedute.png)
 
@@ -31,7 +31,7 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 - **Vernici**: si cambia colore scambiando gli indici della tavolozza, come nel 1991. Allo stesso modo si accendono i freni.
 - **Vesti**: tetto, livrea, fianchi, vetri, cerchi, borchie, fascia delle gomme e sedili hanno ciascuno una rampa sua nel foglio. In officina si ritingono senza un disegno in più.
 
-I fogli stanno in `data/sprite/`: PNG a 256 colori con accanto un elenco di testo (`.fgl`) che dice dove sta ogni disegno. Si aprono e si ritoccano con Aseprite, GIMP o Krita. Due indici sono riservati: 0 è trasparente, 1 è ombra.
+I fogli stanno in `data/sprite/`: PNG a 256 colori con accanto un elenco di testo (`.fgl`) che dice dove sta ogni disegno. Si aprono e si ritoccano con Aseprite, GIMP o Krita. Quelli delle auto sono in un formato più stretto, `.fgs`: `fogli.py --apri` li riporta a PNG e `--chiudi` li richiude ([come si fa](../data/sprite/FORMATO.md)). Due indici sono riservati: 0 è trasparente, 1 è ombra.
 
 Per rifarli:
 
@@ -71,9 +71,9 @@ Sedici rampe da sedici toni: sistema, asfalto, neutro, terra, paglia, verde, cip
 
 Si cambiano con il tasto V.
 
-![I sei posti di guida](img/simulatore_abitacoli.png)
+![I diciotto posti di guida](img/simulatore_abitacoli.png)
 
-Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Valiant e Imperial non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
+Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Valiant, Imperial, Bel Air, Impala, Belvedere, Styleline, Oldsmobile e Falcon non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
 
 ## 6. Il garage
 
@@ -106,11 +106,11 @@ La Pacific Dragstrip ha lo stesso tramonto della Litoranea, con la città al pos
 
 ## 8. I volti
 
-![I tredici rivali, dal più lento al più veloce; Vega anche senza occhiali](img/piloti.png)
+![I diciannove rivali, dal più lento al più veloce; Vega anche senza occhiali](img/piloti.png)
 
 ![La schermata della sfida](img/pista_sfida.png)
 
-Busti di 168 × 164 pixel, tredici piloti con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto (`tools/stile/sfondi.py`): la lavanderia di William, l'hangar di Frank, la lavagna di Andy. Le facce sono inventate: quelle degli originali non entrano nel repo.
+Busti di 168 × 164 pixel, diciannove piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
 ## 9. I libretti
 
@@ -137,5 +137,4 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 ## 12. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
-- I fogli pesano da 5,5 a 7,5 MB per auto, e un'auto aperta occupa circa 90 MB di memoria. Con 120 auto servirà ridurli, per esempio specchiando le vedute simmetriche: va fatto prima della seconda ondata del [parco auto](03_PARCO_AUTO.md).
 - Esiste solo il tramonto.

@@ -1,0 +1,91 @@
+# Posto di guida della Shelby GT500 Fastback 1969. Misure in pixel della tela, 960 × 540.
+# Plancia a doppio scudo del 1969 con il finto legno Shelby: quattro strumenti in fila davanti a chi guida,
+# olio e amperometro inclinati nella consolle sotto la radio, volante con corona di legno che suona se la stringi (Rim-Blow).
+# L'orologio tondo sta nello scudo del passeggero, accanto al cassetto.
+# Strumenti, legno, consolle e volante: grado B (musclecarreunion.com). Disposizione al pixel ricavata a occhio: grado C.
+sguardo = [436, 200, 600]
+occhio = [0.12, 0.0, 0.06]
+esterno = [62, 306, 23]
+specchio = [702, 48, 186, 46]
+plancia = "nero"
+sopra = 350
+sotto = 472
+gruppo = [212, 371, 386, 88]
+gruppo_materia = "legno"
+cassetto = [832, 404, 120, 60]
+scritta = "SHELBY"
+radio = [617, 400, 100, 46]
+leva = [748, 492]
+
+[volante]
+x = 405
+y = 510
+r = 180
+spessore = 12
+corona = "legno"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 0
+stemma = "428"
+
+[[vetro]]   # parabrezza: più basso e più largo di quello del '65
+punti = [[186, 58, 62], [1012, 44], [1012, 340], [214, 350, 24]]
+spessore = 7
+
+[[vetro]]   # porta senza deflettore: un vetro solo
+punti = [[8, 50, 16], [108, 88, 44], [156, 334, 26], [8, 430, 10]]
+spessore = 6
+
+[[cupola]]   # lo scudo di chi guida
+punti = [[190, 373], [204, 332, 30], [392, 314, 60], [588, 328, 30], [612, 373]]
+
+[[cupola]]   # lo scudo del passeggero
+punti = [[722, 396], [738, 338, 30], [900, 320, 60], [1010, 324, 10], [1010, 396]]
+
+[[strumento]]   # l'orologio, nello scudo del passeggero
+tipo = "orologio"
+x = 788
+y = 433
+r = 28
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 285
+y = 416
+r = 22
+
+[[strumento]]
+tipo = "velocita"
+x = 352
+y = 413
+r = 40
+massimo = 140
+
+[[strumento]]
+tipo = "giri"
+x = 458
+y = 413
+r = 40
+massimo = 8000
+
+[[strumento]]
+tipo = "acqua"
+x = 525
+y = 416
+r = 22
+
+[[strumento]]   # consolle, sotto la radio
+tipo = "olio"
+x = 642
+y = 484
+r = 21
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "ampere"
+x = 692
+y = 484
+r = 21
+fondo = "chiaro"

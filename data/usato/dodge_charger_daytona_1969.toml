@@ -1,0 +1,115 @@
+# Dodge Charger Daytona 1969, 440 Magnum. È un'auto dell'anno: usata vuol dire pochi mesi. Fascia e difetti: grado C.
+versione = 1
+fascia = [3000, 4300]
+rarita = 5
+km = [500, 22000]
+
+[[difetto]]
+id = "cono_storto"
+nome = "MUSO FUORI ASSE"
+zona = "fuori"
+segno = "Vista da davanti, la punta guarda un po' a sinistra, come chi ascolta un pettegolezzo."
+testo = "Quasi mezzo metro di naso davanti ai parafanghi: basta un parcheggio. La lamiera sotto è piegata."
+costo = 160
+cambia = ["aerodinamica.cx * 1.06", "aerodinamica.portanza_ant + 0.03"]
+
+[[difetto]]
+id = "faro_basculante"
+nome = "DEPRESSIONE DEI FARI"
+zona = "fuori"
+segno = "Le due palpebre sul naso si alzano una alla volta, e la seconda ci pensa parecchio."
+testo = "Il comando è a depressione e un tubo è bucato. Fa entrare aria anche nel motore."
+costo = 42
+cambia = ["motore.potenza_hp * 0.98"]
+
+[[difetto]]
+id = "caldo_in_citta"
+nome = "CONVOGLIATORE ROTTO"
+zona = "prova"
+segno = "Fermi in coda la lancetta sale un quarto d'ora alla volta, e in marcia non scende quanto dovrebbe."
+testo = "La presa sotto il naso è piccola e qui il convogliatore è rotto. Sopra i cento respira, in città bolle."
+costo = 55
+cambia = ["liquidi.radiatore * 0.70"]
+
+[[difetto]]
+id = "attacchi_ala"
+nome = "PIASTRE DELL'ALA LENTE"
+zona = "dentro"
+attrezzo = "torcia"
+segno = "Nel bagagliaio, sotto le guide verticali, ci sono due segni lucidi dove il metallo si muove."
+testo = "L'ala si appoggia su rinforzi nel baule. Sono allentati, e a duecento all'ora l'ala lavora da sola."
+costo = 75
+cambia = ["aerodinamica.portanza_post + 0.05"]
+
+[[difetto]]
+id = "scarico_440"
+nome = "VALVOLE BRUCIATE"
+zona = "prova"
+segno = "Con una mano davanti al tubo di scarico si sente un soffio che ogni tanto risucchia."
+testo = "Una valvola di scarico non chiude più. Colpa dell'anticipo girato da qualcuno con le orecchie tappate."
+costo = 105
+cambia = ["motore.potenza_hp * 0.91", "motore.coppia_lbft * 0.93"]
+
+[[difetto]]
+id = "raschiata_sotto"
+nome = "COPPA AMMACCATA"
+zona = "sotto"
+segno = "Sotto il motore c'è una piega lunga e lucida, con dentro ghiaia di un colore che qui non c'è."
+testo = "Ha toccato una cunetta. Il pescante dell'olio è a un dito dal fondo, e in curva resta a secco."
+costo = 50
+cambia = ["liquidi.olio_minimo_bar * 0.70"]
+
+[[normale]]
+zona = "fuori"
+segno = "L'ala dietro è alta quasi sessanta centimetri. Sembra montata per scommessa."
+testo = "A quell'altezza prende aria pulita. E poi così si riesce ad aprire il baule."
+
+[[normale]]
+zona = "fuori"
+segno = "Sui parafanghi, sopra le ruote davanti, ci sono due gobbe rivolte all'indietro."
+testo = "In corsa lasciano spazio alle gomme e fanno uscire l'aria. Su strada fanno scena, e basta."
+
+[[normale]]
+zona = "cofano"
+segno = "Aperto il cofano, davanti al radiatore c'è un corridoio vuoto lungo mezzo metro."
+testo = "È il naso. Vuoto per davvero: serve all'aria, non a chi cerca posto per la valigia."
+
+[[normale]]
+zona = "sotto"
+segno = "Sotto la punta c'è una lama che sporge e raschia a ogni rampa di garage."
+testo = "È lo spoiler anteriore. A Daytona non ci sono rampe di garage."
+
+[[normale]]
+zona = "dentro"
+segno = "Il vetro posteriore è quasi verticale, a filo, e si vede che non è quello del Charger."
+testo = "L'originale era incassato e creava vortici. Creative Industries l'ha chiuso con un tappo di lamiera."
+
+[[normale]]
+zona = "prova"
+segno = "In parcheggio non si capisce dove finisce l'auto. Non si capisce proprio."
+testo = "Finisce molto più avanti di quello che si pensa. I venditori lo dicono sempre dopo."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Dodge Charger Daytona 1969. In salone da agosto. Occupa due posti e il direttore ne rivorrebbe uno."
+stato = [0.90, 1.00]
+storia = "Mai targata. Usata una volta per aprire la parata del Quattro Luglio."
+
+[[annuncio]]
+chi = "padre"
+testo = "Una cosa con un'ala. Dodge. Era il regalo per la laurea, e nella mia rimessa non si chiude il portone."
+stato = [0.75, 0.96]
+storia = "Quattro mesi di vita. La rimessa della villetta era lunga cinque metri e venti."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "DAYTONA, 440 Six Pack, Dana 4,10. I bambini chiedono se vola. Io rispondo: quasi. Vendo per la patente."
+stato = [0.65, 0.90]
+storia = "Fermata a duecentododici all'ora vicino a Barstow. L'agente ha voluto fare una foto."
+pezzi = { monoblocco = "440 SIX PACK", ponte = "4,10 DANA 60", differenziale = "SURE-GRIP" }
+
+[[annuncio]]
+chi = "piazzista"
+testo = "L'auto del futuro! Ala VERA! Naso VERO! Praticamente un aereo, ma senza dover chiedere il permesso alla torre!"
+stato = [0.50, 0.80]
+storia = "Resa dal primo proprietario dopo undici giorni. Motivo scritto sulla carta: «i vicini»."

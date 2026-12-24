@@ -1,0 +1,148 @@
+[auto]
+nome = "Futuramic 88 Club Coupe"
+marca = "Oldsmobile"
+allestimento = "Rocket 303, Hydra-Matic a quattro rapporti, ponte 3,23"
+anno = 1949
+indice = 68
+
+[motore]
+sigla = "V8 303 Rocket"
+cilindrata_cc = 4977
+cilindri = 8
+compressione = 7.25
+potenza_hp = 135
+potenza_giri = 3600
+coppia_lbft = 263
+coppia_giri = 1800
+resa = 0.88
+inerzia_kgm2 = 0.30
+minimo_giri = 425
+massimo_giri = 4400
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [3.8195, 2.6341, 1.45, 1.0]
+retromarcia = 4.3045
+ponte = 3.23
+rendimento = 0.92
+tempo_cambiata_s = 0.55
+stallo_giri = 1600
+moltiplicazione = 1
+cambiate_giri = [4000, 4000, 4000]
+
+[telaio]
+massa_kg = 1674
+ripartizione_ant = 0.54
+passo_mm = 3035
+carreggiata_ant_mm = 1448
+carreggiata_post_mm = 1499
+baricentro_mm = 605
+lunghezza_mm = 5131
+larghezza_mm = 1910
+altezza_mm = 1615
+sbalzo_ant_mm = 880
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.5
+barra_n_mm = 2.5
+compressione_ns_m = 1000
+estensione_ns_m = 2250
+corsa_mm = 92
+centro_rollio_mm = 45
+antiaffondamento = 0.10
+cedevolezza_gradi_kn = 0.28
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 17.5
+barra_n_mm = 1.5
+compressione_ns_m = 850
+estensione_ns_m = 1950
+corsa_mm = 104
+centro_rollio_mm = 300
+antiaffondamento = 0.25
+sterzata_rollio = 0.03
+
+[gomme]
+misura = "7.60-15"
+tipo = "tele incrociate"
+raggio_mm = 345
+carico_nominale_n = 6100
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 180
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.82
+ripartizione_ant = 0.58
+massa_ant_kg = 8.5
+massa_post_kg = 7.5
+
+[aerodinamica]
+cx = 0.52
+area_m2 = 2.41
+portanza_ant = 0.12
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 23.2
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 68.1
+acqua_l = 20.3
+termostato_c = 74
+ebollizione_c = 108
+olio_minimo_bar = 0.9
+olio_valvola_bar = 2.8
+
+[prove]
+da_0_a_60_s = [12.0, 13.0]
+quarto_miglio_s = [18.0, 19.9]
+quarto_miglio_mph = 70
+massima_mph = 97
+
+[fonti]
+motore = "B 135 CV a 3600, 263 libbre-piede a 1800, 7,25:1, 3,75 x 3,4375 pollici, un Carter WGD a due corpi: https://over-drive-magazine.com/2024/06/29/1949-oldsmobile-fact-sheet/ . Sulla coppia le fonti non concordano: 253 su Wikipedia, 283 su https://ateupwithmotor.com/model-histories/oldsmobile-rocket-88/"
+"motore.resa" = "C TARATA sullo 0–60 e sulla velocità massima, insieme al rendimento del cambio. Il questionario AMA della casa (14/9/1948, https://over-drive-magazine.com) dà 129 cavalli con ventola, dinamo, filtro, marmitta e pompe su 135, cioè 0,955: con quel valore il cambio dovrebbe rendere 0,85, e agli scarichi liberi non resterebbe niente da guadagnare"
+"motore.inerzia_kgm2" = "C stima: albero a cinque supporti in un motore da 745 libbre, più il guscio del giunto idraulico"
+"motore.minimo_giri" = "C a memoria, regolazione da manuale con la leva in Drive"
+"motore.massimo_giri" = "C stima: punterie idrauliche, 0,366 pollici di alzata e molle morbide"
+trasmissione = "B Hydra-Matic 3,8195 / 2,6341 / 1,45 / 1, retromarcia 4,3045, ponte 3,23: https://over-drive-magazine.com/2024/06/29/1949-oldsmobile-fact-sheet/ . Di serie su tutte le V8 del 1949"
+"trasmissione.moltiplicazione" = "B giunto idraulico, non convertitore: https://ateupwithmotor.com/terms-technology-definitions/hydramatic-history-part-1/3/"
+"trasmissione.rendimento" = "C stima, due punti sopra gli altri automatici: in terza e quarta dal giunto passa solo il 40% della coppia e in quarta slitta il 3% o meno (B, stessa pagina di Ate Up With Motor); la simulazione fa passare tutto dal giunto"
+"trasmissione.tempo_cambiata_s" = "C stima: tre passaggi che si sentono, il secondo più degli altri"
+"trasmissione.stallo_giri" = "C stima"
+telaio = "B passo 119,5, lunghezza 202, altezza 63,6, carreggiate 57 e 59 pollici: https://over-drive-magazine.com/2024/06/29/1949-oldsmobile-fact-sheet/"
+"telaio.larghezza_mm" = "B 75 e 3/16 pollici: https://www1.classiccardatabase.com/specs.php?model=27711&series=4753&year=1949 (la 76, stessa carrozzeria) e https://ateupwithmotor.com/model-histories/oldsmobile-rocket-88/ . Over-Drive scrive 73 e 3/16: con ogni probabilità un refuso"
+"telaio.massa_kg" = "A 3.534 libbre di spedizione della club coupe più le 157 che separano spedizione e ordine di marcia sulla berlina (3.615 e 3.772): questionario AMA"
+"telaio.ripartizione_ant" = "C stima: motore e cambio di ghisa, baule lungo"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C ruote indipendenti e molle elicoidali (B, classiccardatabase.com); barra, rigidezze, smorzatori e corse stimati"
+sospensioni_post = "C ponte rigido su molle elicoidali anche dietro (B, classiccardatabase.com e hankscars.com/1949-oldsmobile); bracci lunghi e barra, a memoria; tutti i numeri stimati"
+gomme = "C coefficienti fra quelli degli anni Trenta e quelli degli anni Sessanta: 0,80 a metà strada fra 0,70 e 0,85"
+"gomme.misura" = "B 7.60 x 15 di serie, nessuna alternativa a listino: https://over-drive-magazine.com/2024/06/29/1949-oldsmobile-fact-sheet/"
+"gomme.raggio_mm" = "C calcolato dalla misura, sotto carico"
+freni = "C tamburi da 11 pollici davanti e dietro (B, https://www.hankscars.com/1949-oldsmobile/ e classiccardatabase.com); ceppi autoavvolgenti a memoria, forza e ripartizione stimate"
+aerodinamica = "C area 0,78 per larghezza per altezza, fra lo 0,70 degli anni Trenta e lo 0,81 degli anni Sessanta; Cx e portanza stimati"
+sterzo = "C ricavato: 4 1/4 giri da un estremo all'altro (questionario AMA, scatola 19:1) e angolo dal diametro di volta di 40 piedi"
+liquidi = "C stime comuni: termostato, tappo a pressione, pressioni dell'olio"
+"liquidi.serbatoio_l" = "B 18 galloni: https://www.hankscars.com/1949-oldsmobile/"
+"liquidi.acqua_l" = "B 21,5 quarti: https://www.hankscars.com/1949-oldsmobile/ ; altri 18,5, ma per la 76 a sei cilindri"
+prove = "B poco più di 12 s e 97 miglia/h in https://ateupwithmotor.com/model-histories/oldsmobile-rocket-88/view-all/ , 13 s e 97 in https://www.goldeagle.com/?p=20490 ; nessuna dice chi misurò. Quarto di miglio: circa 18 s a 70 miglia/h in https://www.topspeed.com//cars/oldsmobile/1949-1960-oldsmobile-rocket-88-ar109431.html , 19,9 nei dati del piano del parco"
+"motore.cilindrata_cc" = "A alesaggio 3 3/4, corsa 3 7/16 (303,73 pollici cubi), compressione, 135 cavalli a 3.600 giri, 263 libbre-piede a 1.800, punterie idrauliche: questionario AMA della casa, 14/9/1948, https://over-drive-magazine.com/wp-content/uploads/2024/06/1949-Oldsmobile-88-AMA-1-10.pdf"
+"trasmissione.rapporti" = "A quattro rapporti, retromarcia e ponte 42/13, nessun altro ponte offerto: questionario AMA del 14/9/1948, che dà la Hydra-Matic di serie su tutte le 88"
+"trasmissione.retromarcia" = "A quattro rapporti, retromarcia e ponte 42/13, nessun altro ponte offerto: questionario AMA del 14/9/1948, che dà la Hydra-Matic di serie su tutte le 88"
+"trasmissione.cambiate_giri" = "C ricavato: sulla Hydra-Matic a doppia gamma, dal 1952, la quarta entrava a tutto gas fra 65 e 72 miglia/h (stesso sito, pagina 4), qui 69"
+"sospensioni_post.molla_n_mm" = "A ponte rigido con bracci, molle elicoidali da 100 libbre/pollice e barra stabilizzatrice: questionario AMA"
+"freni.ripartizione_ant" = "A 42% dietro, questionario AMA"

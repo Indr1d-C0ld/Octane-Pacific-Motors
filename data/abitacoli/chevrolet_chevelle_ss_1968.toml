@@ -1,0 +1,85 @@
+# Posto di guida della Chevrolet Chevelle SS 396 del 1968. Misure in pixel della tela, 960 × 540.
+# Due finestre incassate con in mezzo una finestrella: a sinistra il tachimetro, a destra l'orologio circondato da quattro strumenti piccoli, al centro il contagiri.
+# Questo esemplare ha la strumentazione speciale U14: senza, restavano tachimetro, benzina e due file di spie. Foto a colori del dépliant Chevrolet 1968 e di Car Life 7/68 (A).
+# Il contagiri della U14 è una finestrella quadrata sopra il piantone, con la scala su un rullo e il rosso da 6.000 (B, https://www.chevellestuff.net/1968/68ss.htm ):
+# Car Life lo trovò illeggibile. Qui la scala corre in orizzontale, perché il gioco non ha nastri verticali.
+# L'ordine dei quattro strumenti piccoli non si vede tutto in nessuna foto: grado C. Il volante vero ha tre razze a T: si disegnano le due orizzontali, la terza sta sotto il bordo dello schermo.
+sguardo = [440, 212, 612]
+occhio = [0.08, 0.0, 0.07]
+esterno = [70, 302, 21]
+specchio = [676, 56, 192, 48]
+plancia = "nero"
+sopra = 346
+sotto = 474
+gruppo = [214, 358, 362, 102]
+gruppo_materia = "nero"
+cassetto = [740, 376, 206, 78]
+scritta = "CHEVELLE"
+radio = [606, 410, 116, 44]
+leva = [704, 486]
+statuina_x = 660
+
+[volante]           # quello di serie, imbottito: due razze larghe come assi e la gamba in giù
+x = 402
+y = 516
+r = 194
+spessore = 11
+corona = "nero"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "nero"
+fori = 0
+stemma = "SS"
+
+[[vetro]]   # parabrezza, basso e molto inclinato
+punti = [[176, 52, 60], [1010, 46], [1010, 340], [226, 348, 28]]
+spessore = 7
+
+[[vetro]]   # deflettore e porta
+punti = [[14, 52, 14], [104, 104, 32], [150, 328, 30], [14, 424, 10]]
+spessore = 6
+
+[[strumento]]   # la finestra di sinistra
+tipo = "velocita"
+x = 292
+y = 410
+r = 43
+massimo = 120
+
+[[strumento]]   # la finestrella in mezzo: il contagiri a rullo della U14
+tipo = "giri"
+x = 396
+y = 391
+r = 21
+largo = 46
+massimo = 8000
+
+[[strumento]]   # la finestra di destra, con l'orologio al centro
+tipo = "orologio"
+x = 507
+y = 410
+r = 20
+
+[[strumento]]
+tipo = "acqua"
+x = 471
+y = 385
+r = 18
+
+[[strumento]]
+tipo = "ampere"
+x = 543
+y = 385
+r = 18
+
+[[strumento]]
+tipo = "benzina"
+x = 471
+y = 435
+r = 18
+
+[[strumento]]
+tipo = "olio"
+x = 543
+y = 435
+r = 18

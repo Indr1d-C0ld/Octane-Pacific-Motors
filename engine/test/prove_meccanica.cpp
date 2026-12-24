@@ -26,9 +26,15 @@ const std::vector<Scheda>& campioni() {
     static const std::vector<Scheda> c = carica_catalogo(OCTANE_CAMPIONI);
     return c;
 }
+const std::vector<Scheda>& catalogo() {
+    static const std::vector<Scheda> c = carica_catalogo(OCTANE_DATI "/auto");
+    return c;
+}
+// Prima i campioni, poi le auto del gioco: quando di un campione arriva la scheda vera, il campione si toglie
 const Scheda& auto_(const char* id) {
-    for (const Scheda& s : campioni())
-        if (s.id == id) return s;
+    for (const auto* elenco : {&campioni(), &catalogo()})
+        for (const Scheda& s : *elenco)
+            if (s.id == id) return s;
     throw std::runtime_error(std::string("manca ") + id);
 }
 Collaudo prova(const char* id) { return collauda(auto_(id)); }

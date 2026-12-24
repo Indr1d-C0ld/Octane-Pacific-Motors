@@ -1,0 +1,115 @@
+# Chevrolet Impala 1958, 348 Turbo-Thrust. Fascia: grado B; difetti: grado C.
+versione = 1
+fascia = [350, 1100]
+rarita = 2
+km = [80000, 190000]
+
+[[difetto]]
+id = "telaio_x"
+nome = "CROCIERA MANGIATA DENTRO"
+zona = "sotto"
+segno = "Battendo sul telaio, dai fori scendono scaglie marroni grandi come foglie di tè."
+testo = "Il telaio a X è una scatola chiusa: l'acqua entra e non esce. Marcisce da dentro, dove nessuno guarda."
+costo = 150
+cambia = ["gomme.aderenza * 0.95", "sospensioni_post.cedevolezza_gradi_kn + 0.05"]
+
+[[difetto]]
+id = "powerglide_perde"
+nome = "PARAOLIO DEL POWERGLIDE"
+zona = "sotto"
+segno = "Per terra, sotto la campana, ci sono gocce rosse e fresche."
+testo = "L'automatico perde fluido dal davanti. Quando manca, slitta, e slittando si brucia."
+costo = 65
+cambia = ["trasmissione.rendimento * 0.95"]
+
+[[difetto]]
+id = "camme_348"
+nome = "UNA CAMMA CONSUMATA"
+zona = "prova"
+segno = "Al minimo si sente un respiro in meno ogni due giri, sempre dallo stesso lato."
+testo = "Un lobo si è mangiato la sua punteria. Quella valvola si apre la metà delle altre."
+costo = 95
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "molle_sedute"
+nome = "SPIRALI CEDUTE"
+zona = "fuori"
+segno = "Vista da dietro pende verso il lato di chi guida, anche quando non c'è nessuno."
+testo = "Dieci anni con un conducente robusto. Le molle da quel lato non tornano più su."
+costo = 48
+cambia = ["sospensioni_post.molla_n_mm * 0.85", "gomme.aderenza * 0.98"]
+
+[[difetto]]
+id = "pinne_marce"
+nome = "BAULE BUCATO"
+zona = "dentro"
+segno = "Alzando il tappeto del bagagliaio si vede il prato."
+testo = "L'acqua scende dalle ali posteriori e si ferma nel pozzetto. Una toppa grande, o un baule nuovo."
+costo = 70
+
+[[difetto]]
+id = "acceleratore_348"
+nome = "SECONDARI INCOLLATI"
+zona = "cofano"
+segno = "Aprendo a mano tutto il gas, due delle quattro farfalle restano ferme."
+testo = "La seconda metà del carburatore non si apre: vernice di benzina secca. Metà dei cavalli resta a casa."
+costo = 26
+cambia = ["motore.potenza_hp * 0.87"]
+
+[[normale]]
+zona = "fuori"
+segno = "Sul tetto, sopra il lunotto, c'è una presa d'aria che non porta aria da nessuna parte."
+testo = "È finta, ed è uno dei segni dell'Impala del '58. Se manca, è una Bel Air travestita."
+
+[[normale]]
+zona = "fuori"
+segno = "Ha sei fanalini tondi dietro, tre per parte, e quello di mezzo è diverso."
+testo = "Quello di mezzo è la retromarcia. Le altre Chevrolet del '58 ne hanno quattro in tutto."
+
+[[normale]]
+zona = "cofano"
+segno = "I coperchi delle valvole hanno una forma a zeta, e le candele spuntano da posti strani."
+testo = "Nel 348 la camera di scoppio è nel cilindro, e la testa è piatta. È un W, non un errore di montaggio."
+
+[[normale]]
+zona = "sotto"
+segno = "Sotto le portiere non c'è nessun longherone: il telaio passa solo in mezzo."
+testo = "È il telaio a X: basso, largo, e senza niente di lato. Bella idea finché non ti prendono di fianco."
+
+[[normale]]
+zona = "dentro"
+segno = "La leva del cambio ha solo due posizioni in avanti."
+testo = "Il Powerglide ha due marce. La prima arriva oltre i novanta, poi per tutto il resto c'è l'altra."
+
+[[normale]]
+zona = "prova"
+segno = "Sulle gobbe continua a dondolare ancora un paio di volte dopo che la strada è tornata piana."
+testo = "Molle morbide davanti e dietro: nel 1958 si vendeva il divano, non la strada."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "IMPALA '58 lowrider: spirali tagliate, 348 da 315, Smithy. La domenica sul boulevard si fermano i taxi."
+stato = [0.55, 0.85]
+storia = "Tre anni di sabati a East L.A., un pannello alla volta."
+pezzi = { monoblocco = "348 DA 315 CAVALLI", aspirazione = "SUPER TURBO-THRUST", assetto = "SPIRALI TAGLIATE", scarico = "SMITHY A PAGLIETTA" }
+stile = { cerchi = "CINQUE RAZZE", specchietto = "DADI BIANCHI" }
+prezzo = 1260
+
+[[annuncio]]
+chi = "maestra"
+testo = "Chevrolet Impala 1958. È grande come la mia aula e più silenziosa. Cerco qualcosa che stia nel parcheggio."
+stato = [0.60, 0.88]
+storia = "Ereditata da una zia di Fresno, che la guidava con un cuscino sotto."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "IMPALA '58! Sei fanali! SEI! Le altre ne hanno quattro! Condizioni da vetrina, se la vetrina è buia!"
+stato = [0.20, 0.55]
+storia = "Usata in un film da drive-in. Era quella che finiva in piscina."
+
+[[annuncio]]
+chi = "vedova"
+testo = "Impala del 1958, di mio marito. Diceva che era un investimento. Vediamo se aveva ragione."
+stato = [0.55, 0.82]
+storia = "Comprata nuova a Glendale, contro il parere di tutta la famiglia."

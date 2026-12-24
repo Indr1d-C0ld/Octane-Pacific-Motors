@@ -52,6 +52,8 @@
 !/data/parco/
 !/data/piloti.toml
 !/data/sprite/
+!/data/usato/
+!/data/venditori.toml
 !/tools/
 /tools/*
 !/tools/stile/

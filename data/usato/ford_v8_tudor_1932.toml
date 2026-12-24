@@ -1,0 +1,113 @@
+# Ford V8 Tudor 1932, quasi di serie. Fascia e difetti: grado C.
+versione = 1
+fascia = [250, 1100]
+rarita = 3
+km = [60000, 220000]
+
+[[difetto]]
+id = "pistoni_primi"
+nome = "PISTONI PRIMA SERIE"
+zona = "prova"
+segno = "A freddo si sente uno schiocco che va a tempo con i giri, e scaldandosi non se ne va del tutto."
+testo = "I primi V8 del '32 consumavano pistoni e olio. La Ford li cambiava gratis, ma ha smesso da un pezzo."
+costo = 85
+cambia = ["motore.potenza_hp * 0.92", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "pompa_benzina"
+nome = "MEMBRANA SCREPOLATA"
+zona = "cofano"
+segno = "Dietro il carburatore c'è un odore forte, e la vaschetta di vetro ha sempre una bolla d'aria."
+testo = "La pompa della benzina aspira aria. In salita o a tutto gas il motore resta senza niente da bere."
+costo = 18
+cambia = ["motore.potenza_hp * 0.94"]
+
+[[difetto]]
+id = "aste_piegate"
+nome = "ASTE DEI FRENI PIEGATE"
+zona = "sotto"
+segno = "Una delle quattro aste che vanno alle ruote fa una curva, le altre tre sono dritte."
+testo = "Qualcuno ci ha appoggiato il cric. Quella ruota frena quando ne ha voglia."
+costo = 24
+cambia = ["freni.decelerazione_g * 0.84"]
+
+[[difetto]]
+id = "tetto_aperto"
+nome = "TELA DEL TETTO SPACCATA"
+zona = "dentro"
+segno = "Il rivestimento sopra la testa ha una carta geografica di macchie marroni."
+testo = "Il centro del tetto è di tela catramata, non di lamiera. Questa lascia entrare tutto, tranne il sole."
+costo = 40
+
+[[difetto]]
+id = "perni_fuso"
+nome = "PERNI FUSI CONSUMATI"
+zona = "sotto"
+segno = "Con l'auto sollevata, la ruota davanti dondola come un dente da latte."
+testo = "Bastava un colpo d'ingrassatore ogni mille miglia. Adesso serve una serie di boccole nuove."
+costo = 36
+cambia = ["gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "dinamo"
+nome = "DINAMO CHE NON CARICA"
+zona = "dentro"
+segno = "Accendendo i fari l'ago dell'amperometro va dalla parte sbagliata e ci resta."
+testo = "La batteria si scarica viaggiando. Di giorno non ci si accorge di niente, e poi viene sera."
+costo = 22
+cambia = ["motore.potenza_hp * 0.98"]
+
+[[normale]]
+zona = "fuori"
+segno = "I parafanghi sono neri anche se la carrozzeria è di un altro colore."
+testo = "Uscivano tutti neri, smaltati a parte. Averli in tinta voleva dire pagare di più, o ridipingerli."
+
+[[normale]]
+zona = "cofano"
+segno = "Sotto il motore c'è sempre una goccia d'olio, larga come una moneta, sempre nello stesso posto."
+testo = "Il paraolio posteriore è di corda. Un flathead che non lascia la goccia ha finito l'olio."
+
+[[normale]]
+zona = "sotto"
+segno = "La ruota di scorta sta appesa fuori, dietro, e l'attacco si muove di un dito."
+testo = "È un braccio con un perno solo. Si muoveva anche in vetrina."
+
+[[normale]]
+zona = "dentro"
+segno = "Il volante ha due levette sotto, e una sembra non fare assolutamente niente."
+testo = "Una comanda le luci. L'altra era il gas a mano: chi l'ha staccata ci teneva alla pelle."
+
+[[normale]]
+zona = "prova"
+segno = "Prima di partire in seconda bisogna aspettare un attimo, se no il cambio si lamenta."
+testo = "Seconda e terza hanno i sincronizzatori, ma sono del 1932. Apprezzano l'educazione."
+
+[[normale]]
+zona = "prova"
+segno = "A sessanta all'ora l'auto ondeggia piano, come una barca ancorata."
+testo = "Balestre di traverso e un metro e settanta d'altezza. Non è storta, è alta."
+
+[[annuncio]]
+chi = "contadino"
+testo = "FORD V8 due porte, 1932. Portava mio padre in chiesa e il maiale al mercato. Mai nello stesso viaggio."
+stato = [0.20, 0.55]
+storia = "Comprata nuova nel '32 con il raccolto di albicocche. Mai uscita dalla contea."
+
+[[annuncio]]
+chi = "dottore"
+testo = "Ford Model 18 Tudor, 1932, conservata. Ruote d'epoca, orologio funzionante. Solo appassionati, per cortesia."
+stato = [0.78, 0.98]
+storia = "Apparteneva a un medico condotto. Ha fatto più visite notturne di un prete."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "TUDOR '32 con Mercury 255, tre Stromberg, scatola del '39. Sembra della nonna, corre come la nonna no."
+stato = [0.45, 0.78]
+storia = "Ha girato sul lago salato di El Mirage nel 1951, con il numero 88 sulle porte."
+pezzi = { monoblocco = "MERCURY 255", aspirazione = "TRE 97", cambio = "SCATOLA DEL '39" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "'32 FORD. Intera, che è già una notizia. Se non la vuole nessuno, venerdì passa sotto la pressa."
+stato = [0.05, 0.35]
+storia = "Arrivata sul carro attrezzi senza targa e senza spiegazioni."

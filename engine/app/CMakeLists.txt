@@ -1,6 +1,6 @@
 # I programmi: octane (il gioco) e officina (le fotografie da cui nascono gli sprite)
 find_package(Threads REQUIRED)
-add_library(scene STATIC guida.cpp strumenti.cpp pezzi.cpp partita.cpp banco.cpp garage.cpp garage_officina.cpp garage_diario.cpp garage_pista.cpp gara.cpp piloti.cpp suono.cpp diario.cpp telemetria.cpp notifiche.cpp comandi.cpp legenda.cpp comandi_schermo.cpp)
+add_library(scene STATIC guida.cpp strumenti.cpp pezzi.cpp partita.cpp usato.cpp banco.cpp garage.cpp garage_usato.cpp garage_officina.cpp garage_diario.cpp garage_pista.cpp gara.cpp piloti.cpp suono.cpp diario.cpp telemetria.cpp notifiche.cpp comandi.cpp legenda.cpp comandi_schermo.cpp)
 target_link_libraries(scene PUBLIC nucleo grafica Threads::Threads)
 target_include_directories(scene SYSTEM PRIVATE ../terzi/tomlplusplus)
 target_include_directories(scene PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ../piattaforma/include)   # di là usa solo ingressi.hpp, che non conosce SDL
@@ -28,7 +28,7 @@ add_executable(prove_grafica ../test/prove_grafica.cpp $<TARGET_OBJECTS:doctest_
 target_include_directories(prove_grafica SYSTEM PRIVATE ../terzi)
 target_link_libraries(prove_grafica PRIVATE scene)
 target_compile_definitions(prove_grafica PRIVATE OCTANE_SORGENTI="${CMAKE_CURRENT_SOURCE_DIR}")
-foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi pezzi officina diario obiettivi telemetria partita gara piloti garage libretto suono comandi)
+foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi pezzi officina diario obiettivi telemetria partita gara piloti garage libretto usato suono comandi)
   add_test(NAME grafica_${gruppo} COMMAND prove_grafica "--test-case=${gruppo}:*")
   set_tests_properties(grafica_${gruppo} PROPERTIES FAIL_REGULAR_EXPRESSION "test cases: +0 ")   # un gruppo vuoto non è un gruppo riuscito
 endforeach()
@@ -66,4 +66,6 @@ endif()
 find_program(PYTHON3 python3)
 if(PYTHON3)
   add_test(NAME parco COMMAND ${PYTHON3} ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/stile/parco.py --controlla)
+  # L'usato: ogni segno, difetto e annuncio rimanda a cose che esistono, e i testi stanno nelle righe
+  add_test(NAME mercatino COMMAND ${PYTHON3} ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/stile/usato_controlla.py)
 endif()

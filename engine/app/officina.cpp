@@ -2,7 +2,9 @@
 //   officina <id> <uscita.grezzo> [--angoli 0,15,90] [--gradini 1,2] [--quote alta|bassa]
 //   officina <id> <uscita.grezzo> --cofano 1       una vista sola: quello che si vede oltre il parabrezza dal posto di guida, a tutto schermo
 // Scrive campioni grezzi, più fitti dello sprite (GRANA volte per lato): rampa, tono e pezzo. tools/stile/fogli.py li riduce a pixel, li ripulisce e
-// li impagina in PNG. Il gioco non usa niente di tutto questo: legge solo i PNG.
+// li impagina. Il gioco non usa niente di tutto questo: legge solo i fogli finiti.
+//   officina --strizza <base> <uscita.fgs>          base.png e base.fgl in un foglio stretto, riletto e confrontato prima di scriverlo
+//   officina --distendi <foglio.fgs> <uscita>       il contrario: larghezza, altezza e indici in <uscita>, l'elenco a schermo
 
 #include <cstring>
 #include <fstream>
@@ -14,6 +16,7 @@
 #include "grafica/caratteri.hpp"
 #include "grafica/modello_auto.hpp"
 #include "grafica/scala_sprite.hpp"
+#include "grafica/strizza.hpp"
 
 using namespace octane;
 
@@ -64,11 +67,49 @@ void cofano(const std::string& id, const ModelloAuto& m, std::ofstream& f) {
     for (const auto& s : strati) f.write(reinterpret_cast<const char*>(s.data()), static_cast<std::streamsize>(s.size()));
 }
 
+// Due fogli mostrano la stessa cosa se ogni ritaglio ha gli stessi pixel: dove sta sul foglio non conta
+bool uguali(const FoglioDisteso& a, const FoglioDisteso& b) {
+    if (a.disegni.size() != b.disegni.size()) return false;
+    for (std::size_t i = 0; i < a.disegni.size(); ++i) {
+        const Disegno &p = a.disegni[i], &q = b.disegni[i];
+        if (p.angolo != q.angolo || p.strato != q.strato || p.v.w != q.v.w || p.v.h != q.v.h || p.v.ax != q.v.ax || p.v.ay != q.v.ay) return false;
+        for (int y = 0; y < p.v.h; ++y)
+            if (std::memcmp(a.im.riga(p.v.y + y) + p.v.x, b.im.riga(q.v.y + y) + q.v.x, static_cast<std::size_t>(p.v.w)) != 0) return false;
+    }
+    return true;
+}
+
+void strizza_foglio(const std::string& base, const std::string& uscita) {
+    const FoglioDisteso prima = leggi_disteso(base);
+    const std::vector<std::uint8_t> z = strizza(prima);
+    FoglioStretto dopo(z);
+    leggi_insieme(dopo.blocchi(), [&](int k) { dopo.distendi(k); });
+    if (!uguali(prima, dopo.foglio())) throw std::runtime_error(base + ": il foglio stretto non torna uguale");
+    std::ofstream f(uscita, std::ios::binary);
+    f.write(reinterpret_cast<const char*>(z.data()), static_cast<std::streamsize>(z.size())).flush();
+    if (!f) throw std::runtime_error("impossibile scrivere " + uscita);
+    std::cout << z.size() << '\n';
+}
+
+void distendi_foglio(const std::string& da, const std::string& uscita) {
+    const FoglioDisteso d = leggi_stretto(da);
+    std::ofstream f(uscita, std::ios::binary);
+    scrivi(f, d.im.w), scrivi(f, d.im.h);
+    f.write(reinterpret_cast<const char*>(d.im.px.data()), static_cast<std::streamsize>(d.im.px.size())).flush();
+    if (!f) throw std::runtime_error("impossibile scrivere " + uscita);
+    for (const Disegno& q : d.disegni) std::cout << q.angolo << ' ' << q.strato << ' ' << q.v.x << ' ' << q.v.y << ' ' << q.v.w << ' ' << q.v.h << ' ' << q.v.ax << ' ' << q.v.ay << '\n';
+}
+
 }  // namespace
 
 int main(int argc, char** argv) try {
     if (argc < 3) { std::cerr << "uso: officina <id> <uscita.grezzo> [--angoli ...] [--gradini ...] [--quote alta|bassa]\n"; return 2; }
     const std::string id = argv[1];
+    if (id == "--strizza" || id == "--distendi") {
+        if (argc != 4) { std::cerr << "uso: officina --strizza <base> <uscita.fgs>, officina --distendi <foglio.fgs> <uscita>\n"; return 2; }
+        id == "--strizza" ? strizza_foglio(argv[2], argv[3]) : distendi_foglio(argv[2], argv[3]);
+        return 0;
+    }
     const ModelloAuto m = ModelloAuto::carica(std::string(OCTANE_DATI) + "/modelli/" + id + ".toml");
     std::vector<float> angoli, gradini;
     std::string quote;

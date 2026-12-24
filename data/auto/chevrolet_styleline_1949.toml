@@ -1,0 +1,134 @@
+[auto]
+nome = "Styleline De Luxe 2-Door Sedan"
+marca = "Chevrolet"
+allestimento = "216 Thrift-Master, tre marce al piantone, ponte 4,11"
+anno = 1949
+indice = 67
+
+[motore]
+sigla = "Sei in linea 216 Thrift-Master"
+cilindrata_cc = 3548
+cilindri = 6
+compressione = 6.6
+potenza_hp = 90
+potenza_giri = 3300
+coppia_lbft = 174
+coppia_giri = 1600
+resa = 0.92
+inerzia_kgm2 = 0.30
+minimo_giri = 475
+massimo_giri = 4200
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.00]
+retromarcia = 2.94
+ponte = 4.11
+rendimento = 0.90
+tempo_cambiata_s = 0.75
+frizione_nm = 271
+
+[telaio]
+massa_kg = 1465
+ripartizione_ant = 0.542
+passo_mm = 2921
+carreggiata_ant_mm = 1448
+carreggiata_post_mm = 1492
+baricentro_mm = 600
+lunghezza_mm = 5002
+larghezza_mm = 1878
+altezza_mm = 1616
+sbalzo_ant_mm = 865
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21.9
+barra_n_mm = 4
+compressione_ns_m = 850
+estensione_ns_m = 1750
+corsa_mm = 92
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.35
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.9
+compressione_ns_m = 750
+estensione_ns_m = 1650
+corsa_mm = 105
+centro_rollio_mm = 300
+antiaffondamento = 0.30
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate a bassa pressione"
+raggio_mm = 342
+carico_nominale_n = 5500
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 180
+massa_ruota_kg = 19
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.80
+ripartizione_ant = 0.577
+massa_ant_kg = 8
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.53
+area_m2 = 2.32
+portanza_ant = 0.12
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 19.5
+angolo_massimo_gradi = 38
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 14.2
+termostato_c = 62
+ebollizione_c = 100
+olio_minimo_bar = 0.35
+olio_valvola_bar = 1.0
+
+[fonti]
+motore = "A Chevrolet 1949 Specifications, 29/4/1949, fogli 26-28: 90 CV lordi a 3.300 giri, 174 libbre-piede da 1.200 a 2.000, compressione 6,6, 3 1/2 x 3 3/4 pollici: https://oldcarbrochures.org/United%20States/Chevrolet/1949-Chevrolet/1949-Chevrolet-Spec-Sheets/"
+"motore.coppia_giri" = "A la fabbrica dà la coppia massima piatta da 1.200 a 2.000 giri (foglio 26); la scheda vuole un numero solo e prende il centro"
+"motore.resa" = "A 83 CV netti a 3.200 giri con marmitta, ventola e dinamo in carica (foglio 26), divisi per i 90 lordi: 0,92. Non tarata sui tempi"
+"motore.inerzia_kgm2" = "C calcolata: volano da 30 libbre con la corona e albero da 70 (fogli 28 e 34, A), più lo spingidisco; i raggi d'inerzia sono stimati"
+"motore.minimo_giri" = "A da 450 a 500 giri (foglio 26)"
+"motore.massimo_giri" = "A la curva di fabbrica finisce a 4.200 giri (foglio 27); oltre, le bielle lubrificate a cucchiaio non promettono niente"
+trasmissione = "A tre marce 2,94 / 1,68 / 1, retromarcia 2,94, seconda e terza sincronizzate, leva sul piantone, ponte 4,11 di serie e 3,73 a richiesta (fogli 24 e 35): https://oldcarbrochures.org/United%20States/Chevrolet/1949-Chevrolet/1949-Chevrolet-Spec-Sheets/"
+"trasmissione.rendimento" = "A 0,90 in presa diretta e 0,85 nelle altre: è il conto della fabbrica per la coppia ai semiassi (foglio 24)"
+"trasmissione.tempo_cambiata_s" = "C stima: leveraggio al piantone, senza più il servocomando a depressione tolto nel 1949 (https://macsmotorcitygarage.com/chevrolets-first-new-postwar-cars-1949-fleetline-and-styleline/)"
+"trasmissione.frizione_nm" = "A 200 libbre-piede dichiarate, disco da 9 1/8 con molla a diaframma (foglio 34)"
+telaio = "A foglio 10: passo 115, carreggiate 57 e 58 3/4, lunghezza 196 15/16, larghezza 73 15/16 pollici: https://oldcarbrochures.org/United%20States/Chevrolet/1949-Chevrolet/1949-Chevrolet-Spec-Sheets/"
+"telaio.massa_kg" = "A 3.230 libbre in ordine di marcia, modello 2102 (foglio 9)"
+"telaio.ripartizione_ant" = "A 1.750 libbre davanti su 3.230 (foglio 9)"
+"telaio.altezza_mm" = "A 63 5/8 pollici a carico di progetto; vuota è 65 3/4 (foglio 10)"
+"telaio.sbalzo_ant_mm" = "A dalla ruota alla calandra 27 9/16 pollici, più 6 1/2 di paraurti (foglio 10)"
+"telaio.baricentro_mm" = "C stima: più alto della Bel Air del 1955, che è bassa di undici centimetri in più"
+sospensioni_ant = "A 125 libbre per pollice alla ruota e 3 5/8 pollici di escursione in su (foglio 21); barra antirollio di serie, senza misura (foglio 22). Barra, smorzatori e centro di rollio stimati, C"
+sospensioni_post = "A balestre da 108 libbre per pollice, sette foglie, 49 pollici (foglio 23). Smorzatori, corsa e centro di rollio stimati, C"
+"sospensioni_post.antiaffondamento" = "C stima: la coppia la regge il tubo di spinta, la spinta passa dalle balestre (foglio 24)"
+gomme = "C coefficienti fra quelli comuni degli anni Trenta e quelli degli anni Sessanta: aderenza 0,80, rotolamento 0,013"
+"gomme.misura" = "A 6.70-15 a quattro tele, 24 libbre di pressione (foglio 36)"
+"gomme.raggio_mm" = "A 13,48 pollici sotto carico e 748 giri per miglio (foglio 36)"
+freni = "C decelerazione e masse stimate; tamburi da 11 pollici senza servo, ceppi a doppio snodo (foglio 25, A)"
+"freni.ripartizione_ant" = "A 57,7% davanti (foglio 25)"
+aerodinamica = "C area 0,765 per larghezza per altezza, a metà fra le regole degli anni Trenta e Sessanta; Cx e portanza stimati"
+sterzo = "A scatola da 17,4 a 1, 4,11 giri di volante e 38 gradi dal centro al fermo (fogli 21 e 36): complessivo 19,5"
+liquidi = "A foglio 31 e 32: impianto non in pressione, termostato che comincia ad aprire a 140-147 gradi Fahrenheit, 15 quarti d'acqua, 16 galloni di benzina"
+"liquidi.olio_minimo_bar" = "C da 5 a 8 libbre al minimo a caldo, dai racconti dei proprietari su stovebolt.com"
+"liquidi.olio_valvola_bar" = "A pressione normale 14 libbre a 2.000 giri, cioè 0,97 bar (foglio 31): è un impianto misto, le bielle pescano l'olio con il cucchiaio"
+prove = "C nessuna prova d'epoca trovata, quindi nessuna sezione [prove]. Per confronto, senza fonte dichiarata: 0-60 in 20-22 s, quarto di miglio in un tempo simile con uscita di 60 miglia/h o poco più, massima di 80-85 (https://www.slashgear.com/2231159/what-makes-classic-chevy-sedan-a-fleetside-distinguishing-features/); 21,3 s sullo 0-60 è una simulazione di automobile-catalog.com per la Sport Coupe"

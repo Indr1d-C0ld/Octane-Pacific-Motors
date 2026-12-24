@@ -1,0 +1,170 @@
+# Quello che può capitare a qualunque auto usata del 1969, e quello che sembra un guasto su qualunque auto e non lo è.
+versione = 1
+
+[[difetto]]
+id = "contachilometri"
+nome = "CONTACHILOMETRI SCALATO"
+zona = "dentro"
+segno = "I pedali sono consumati fino al ferro, il volante è liscio dove si appoggiano le mani."
+testo = "La strada fatta è molta di più di quella che si legge. Qualcuno ha girato indietro i numeri con un trapano."
+costo = 12
+
+[[difetto]]
+id = "gomme_rigenerate"
+nome = "PNEUMATICI RIGENERATI"
+zona = "fuori"
+segno = "Il battistrada è nuovo, ma dove finisce c'è una riga netta tutto intorno al fianco."
+testo = "Battistrada nuovo incollato su carcasse vecchie. Tiene meno, e d'estate si stacca."
+costo = 60
+cambia = ["gomme.aderenza * 0.92"]
+
+[[difetto]]
+id = "marmitta_tappata"
+nome = "SCARICO TAPPATO DI PASTA"
+zona = "sotto"
+segno = "Il silenziatore ha una crosta grigia e liscia, più chiara del resto."
+testo = "Pasta refrattaria su un buco grande come un pugno. Dentro i setti sono crollati e il motore respira male."
+costo = 28
+cambia = ["motore.potenza_hp * 0.96"]
+
+[[difetto]]
+id = "candela_sporca"
+nome = "UN CILINDRO SENZA FUOCO"
+zona = "prova"
+segno = "Al minimo la carrozzeria trema con un ritmo zoppo, e dallo scarico arriva uno sbuffo ogni tanto."
+testo = "Un cavo secco e una candela annegata. Finché non si cambiano, si viaggia con un cilindro in meno."
+costo = 9
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90"]
+
+[[difetto]]
+id = "urto_vecchio"
+nome = "INCIDENTE NASCOSTO"
+zona = "fuori"
+segno = "Lo spazio fra portiera e parafango è più largo in basso che in alto, e solo da una parte."
+testo = "Ha preso una botta forte e l'hanno raddrizzata a occhio. Va, ma non proprio dritta."
+costo = 95
+cambia = ["gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "freno_aria"
+nome = "ARIA NEI TUBI DEI FRENI"
+zona = "prova"
+segno = "Il pedale di mezzo va giù morbido la prima volta, e la seconda si ferma più in alto."
+testo = "Hanno cambiato un cilindretto e non hanno spurgato. Un'ora di lavoro, ma è l'ora più importante."
+costo = 8
+cambia = ["freni.decelerazione_g * 0.90"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le guarnizioni delle portiere sono dure e lucide, e a chiuderle serve un colpo deciso."
+testo = "È gomma degli anni Cinquanta e Sessanta: indurisce al sole. Non lascia passare acqua finché non si spacca."
+
+[[normale]]
+zona = "cofano"
+segno = "La batteria ha un velo bianco e polveroso intorno ai morsetti."
+testo = "Solfato. Un cucchiaio di bicarbonato, acqua calda, e torna come nuova."
+
+[[normale]]
+zona = "cofano"
+segno = "Il coperchio del radiatore, da freddo, fa uno schiocco quando lo si preme."
+testo = "È la molla della valvola che lavora. Preoccupa quella che non fa nessun rumore."
+
+[[normale]]
+zona = "sotto"
+segno = "Da un buco in fondo alla portiera cade qualche goccia d'acqua."
+testo = "È lo scolo: la pioggia entra dal vetro ed esce di lì. Se fosse asciutto, sarebbe tappato."
+
+[[normale]]
+zona = "sotto"
+segno = "Il fondo è coperto di una pasta nera spessa, con dentro sabbia e foglie."
+testo = "Antirombo della concessionaria. Brutto da vedere, ma la lamiera sotto è rimasta al buio."
+
+[[normale]]
+zona = "dentro"
+segno = "L'orologio sulla plancia è fermo alle quattro e venti."
+testo = "Nessun orologio di plancia ha mai funzionato oltre il secondo anno. È quasi un certificato d'origine."
+
+[[normale]]
+zona = "dentro"
+segno = "La radio impiega mezzo minuto a farsi sentire, poi parte forte."
+testo = "Ha le valvole: devono scaldarsi. Quella a transistor è un lusso da auto nuova."
+
+[[normale]]
+zona = "prova"
+segno = "Al primo avviamento esce una nuvola bianca, che dopo due minuti non c'è più."
+testo = "È umidità della notte che esce dallo scarico. Conta quella che resta, non quella che se ne va."
+
+[[normale]]
+zona = "prova"
+segno = "A motore spento, per qualche minuto, si sente ticchettare."
+testo = "È il metallo che si raffredda e si ritira. Lo fanno tutte, dal primo giorno."
+
+[[normale]]
+zona = "fuori"
+segno = "Sul tetto la vernice è più opaca che sui fianchi."
+testo = "È il sole, che lavora sempre dallo stesso lato. Una mano di cera e un pomeriggio, e il tetto fa pace col resto."
+
+[[normale]]
+zona = "fuori"
+segno = "I tergicristalli, a riposo, non si fermano alla stessa altezza."
+testo = "Leveraggi con un po' di gioco, su tutte e da sempre. Piove, e nessuno se ne è mai accorto."
+
+[[normale]]
+zona = "fuori"
+segno = "Il cromo, visto controluce, ha un velo color arcobaleno."
+testo = "È la cera asciugata male. Uno straccio pulito e sparisce: la ruggine, invece, sullo straccio resta."
+
+[[normale]]
+zona = "cofano"
+segno = "Appena spento il motore sale un forte odore di benzina."
+testo = "Il calore fa evaporare quella rimasta nei condotti. Preoccupa se si sente la mattina, da fredda."
+
+[[normale]]
+zona = "cofano"
+segno = "La cinghia fischia per due secondi appena si mette in moto, poi tace."
+testo = "È fredda, e slitta finché non si scalda. Quando fischia sempre, allora sì che va tirata."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore è verniciato, e sono verniciati anche i bulloni."
+testo = "In fabbrica lo spruzzavano già montato. I bulloni puliti vogliono dire che qualcuno ci ha messo le mani."
+
+[[normale]]
+zona = "sotto"
+segno = "Qualche bullone ha un tratto di vernice gialla sulla testa."
+testo = "Lo segnava chi l'aveva stretto, in catena di montaggio. Se c'è ancora, nessuno l'ha più toccato."
+
+[[normale]]
+zona = "sotto"
+segno = "Il tubo di scarico è marrone per tutta la sua lunghezza."
+testo = "È ruggine di superficie, e arriva in una settimana. Conta soltanto se ci passa il dito."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta della benzina si muove a ogni curva."
+testo = "Il galleggiante segue la benzina che si sposta nel serbatoio. Si legge in piano, e da fermi."
+
+[[normale]]
+zona = "dentro"
+segno = "La corona del volante è piena di crepe sottili, tutte intorno."
+testo = "Plastica dura e sole della California. Non si rompe: invecchia, come chi la tiene in mano."
+
+[[normale]]
+zona = "dentro"
+segno = "La chiave si sfila anche a motore acceso."
+testo = "Serrature consumate da migliaia di mattine. C'è chi l'ha fatto per scommessa, e il motore non si è offeso."
+
+[[normale]]
+zona = "prova"
+segno = "Nei primi metri le ruote stridono frenando, poi smettono."
+testo = "È il velo di ruggine della notte sui tamburi. La prima frenata lo porta via."
+
+[[normale]]
+zona = "prova"
+segno = "Uscendo dalle curve il volante torna dritto da solo, e tira un poco le mani."
+testo = "È la geometria dell'avantreno, ed è voluta. Preoccupa quello che resta dove lo si lascia."
+
+[[normale]]
+zona = "prova"
+segno = "A finestrino aperto si sente un soffio che cresce con la velocità."
+testo = "È l'aria, e i gocciolatoi sul tetto. Le auto silenziose le fanno per chi ha qualcosa da nascondere."

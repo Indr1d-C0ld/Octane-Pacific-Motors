@@ -1,0 +1,300 @@
+# Chi vende le auto usate. Lo legge Venditore::carica (engine/app/usato.cpp); i ritratti stanno in data/sprite/piloti, le scene in data/sprite/usato.
+#   luogo     vialetto, lotto, fienile, demolitore, vetrina
+#   ricarico  quanto chiede rispetto a quello che crede che l'auto valga
+#   margine   fin dove scende da solo, in parte del prezzo chiesto
+#   occhio    quanto se ne intende, da 0 a 1: chi non se ne intende sbaglia il prezzo, in su o in giù
+#   onesta    quanto di un difetto vero, messo sul tavolo, toglie dal prezzo
+#   pazienza  quante mosse sbagliate sopporta
+#   fretta    di quanto cala il prezzo ogni giorno che passa
+#   permuta   quanto riconosce per un'auto data in cambio, in parte del suo valore; 0: non ne vuole
+# Le frasi: al massimo 110 caratteri. {n} diventa il prezzo.
+
+versione = 1
+
+[[venditore]]
+id = "vedova"
+nome = "LA SIGNORA HARGROVE"
+luogo = "vialetto"
+ricarico = 1.05
+margine = 0.12
+occhio = 0.15
+onesta = 0.95
+pazienza = 4
+fretta = 0.01
+permuta = 0
+saluto = [
+  "Venga, venga. Era di mio marito. Io non guido, mi sono sempre fatta portare.",
+  "Entri pure. Vuole una limonata? L'auto non scappa, sono anni che non scappa.",
+  "Il mio Harold le parlava. Io l'ho sentito, dalla finestra, più di una volta.",
+]
+basso = "Harold, per quella cifra, non le avrebbe venduto nemmeno la gomma di scorta."
+contro = "Facciamo {n}. E una fetta di torta, che è appena uscita dal forno."
+affare = "Affare fatto. La tratti bene. Il sabato era abituata a essere lavata."
+basta = "Credo che adesso lei debba andare. Buona sera."
+ammette = "Oh. Harold diceva che l'avrebbe sistemato lui. Allora scendiamo, è giusto."
+spiega = "Ma no, si figuri. Quello lo faceva già da nuova, me lo ricordo benissimo."
+niente_permuta = "Un'altra automobile? E chi la guida, il gatto?"
+
+[[venditore]]
+id = "piazzista"
+nome = "HONEST AL BRANNIGAN"
+luogo = "lotto"
+ricarico = 1.38
+margine = 0.30
+occhio = 0.85
+onesta = 0.45
+pazienza = 6
+fretta = 0.015
+permuta = 0.60
+saluto = [
+  "Amico mio! Ha occhio, si vede. Questa stamattina la volevano già in due.",
+  "Eccolo! Un intenditore! Gliel'ho appena detto, a quel signore: questa la tengo per un intenditore!",
+  "Si accomodi, tocchi, annusi! Quell'odore è nuovo! Be', è lo spray, ma è nuovo anche lui!",
+]
+basso = "Ahia. Mi ha preso qui, nel cuore. Ho due figli e un'insegna da pagare."
+contro = "Per lei, solo per lei, solo oggi: {n}. Non lo dica in giro."
+affare = "Venduta! Firmi qui, qui e qui. La garanzia arriva fino al cancello."
+basta = "Senta, ho gente che aspetta. Magari torni con un amico più ricco."
+ammette = "Questa è una sorpresa anche per me. Una sorpresa piccola. Tolgo qualcosina."
+spiega = "Quello? È una caratteristica del modello. Si paga a parte, di solito."
+niente_permuta = "Quella lì no, mi rovina la vista del lotto."
+
+[[venditore]]
+id = "aviere"
+nome = "TOMMY RUIZ, U.S. AIR FORCE"
+luogo = "vialetto"
+ricarico = 0.96
+margine = 0.18
+occhio = 0.55
+onesta = 0.80
+pazienza = 4
+fretta = 0.045
+permuta = 0
+saluto = [
+  "Parto lunedì. Oltremare, non dicono dove. Non me la posso portare dietro.",
+  "Salve. Il camion per la base passa alle sei. Diciamo che ho una certa fretta.",
+  "L'ho lavata io ieri sera. Volevo che facesse bella figura almeno l'ultima volta.",
+]
+basso = "Ho fretta, non sono scemo. Riprovi."
+contro = "Ci mettiamo d'accordo a {n} e io stanotte dormo."
+affare = "Bene così. Se torno, mi fa fare un giro. Promesso?"
+basta = "Lasciamo perdere. La do a mio cugino e non se ne parla più."
+ammette = "Sì, è vero. Volevo metterci mano io, poi è arrivata la cartolina."
+spiega = "No no, quello è normale, ho chiesto al capo meccanico della base."
+niente_permuta = "E che me ne faccio di un'altra? Parto lunedì."
+
+[[venditore]]
+id = "contadino"
+nome = "ELMER TIBBETS"
+luogo = "fienile"
+ricarico = 1.02
+margine = 0.10
+occhio = 0.40
+onesta = 0.90
+pazienza = 5
+fretta = 0.005
+permuta = 0.70
+saluto = [
+  "È sotto il telo. Le galline le ho mandate via stamattina.",
+  "Buongiorno. Se cerca quella che non parte, è l'altra. Questa parte.",
+  "La batteria l'ho presa dal trattore. Dopo me la ridà, il trattore serve.",
+]
+basso = "Con quei soldi le vendo una capra. Buona, eh, ma è una capra."
+contro = "{n}. È quello che ho pagato il fieno quest'anno, così siamo pari."
+affare = "Qua la mano. Le carte le firma mia moglie, che ha studiato."
+basta = "Si fa buio e ho da mungere. Il cancello lo chiuda lei."
+ammette = "Eh. Se lo dice, sarà. Io ci portavo il mangime e andava. Togliamo il giusto."
+spiega = "Quello lo fa da quando c'era Truman. Si preoccupi quando smette."
+niente_permuta = "Quella non passa dal guado. No, grazie."
+
+[[venditore]]
+id = "studente"
+nome = "NOAH FELDMAN"
+luogo = "vialetto"
+ricarico = 0.92
+margine = 0.25
+occhio = 0.20
+onesta = 0.70
+pazienza = 5
+fretta = 0.03
+permuta = 0.75
+saluto = [
+  "Ciao. Vado a vivere a nord con degli amici. L'auto è l'ultima cosa che mi lega.",
+  "Pace. Scusa il disordine: quello lì dietro è Bruno, dorme, non fa parte dell'affare.",
+  "Io credo che un'auto non si possa possedere davvero. Però il prezzo è quello.",
+]
+basso = "Dai, il denaro è un'invenzione, però l'affitto è vero."
+contro = "Facciamo {n} e ti lascio anche i dischi che ho nel baule."
+affare = "Ti sta bene addosso, sai? Trattala con amore."
+basta = "Sento una brutta energia. Meglio se ci fermiamo qui."
+ammette = "Ah, ecco cos'era. Io alzavo la radio. Ti vengo incontro."
+spiega = "Ma quello lo fanno tutte, l'ho letto sul libretto. L'unica pagina che ho letto."
+niente_permuta = "No, davvero, voglio possedere meno cose, non altre."
+
+[[venditore]]
+id = "meccanico"
+nome = "WALT KOWALCZYK"
+luogo = "vialetto"
+ricarico = 1.10
+margine = 0.08
+occhio = 1.0
+onesta = 1.0
+pazienza = 3
+fretta = 0.0
+permuta = 0.80
+saluto = [
+  "Guardi dove vuole. Le chiavi sono dentro. Se ha domande, che siano buone.",
+  "Buonasera. L'olio l'ho cambiato ieri, il filtro pure. Il resto lo vede da sé.",
+  "Mi pulisco le mani e sono da lei. Intanto apra il cofano: quello che c'è, si vede.",
+]
+basso = "Ci ho messo le mani io, quarant'anni di mani. Quella cifra non copre i guanti."
+contro = "{n}. L'ho calcolato, non l'ho inventato."
+affare = "Presa bene. Olio ogni tremila chilometri, e lasci stare quello che funziona."
+basta = "Abbiamo finito. Buon lavoro."
+ammette = "Bravo chi l'ha visto. È vero, e costa esattamente quello che le tolgo."
+spiega = "No. Quella macchina esce così dalla fabbrica. Si studi il manuale."
+niente_permuta = "Quella l'ho già aggiustata abbastanza volte a suo zio. No."
+
+[[venditore]]
+id = "demolitore"
+nome = "BIG ROY McGRAW"
+luogo = "demolitore"
+ricarico = 1.08
+margine = 0.22
+occhio = 0.75
+onesta = 0.75
+pazienza = 6
+fretta = 0.02
+permuta = 0.65
+saluto = [
+  "Occhio al cane. Quella in fondo cammina ancora, le altre no.",
+  "Se la cerca intera è fortunato. Domani mattina avevo la pressa libera.",
+  "Non si appoggi a quella pila. E nemmeno a quell'altra.",
+]
+basso = "A peso ci prendo di più, e non devo nemmeno sorridere."
+contro = "{n} e te la porti via oggi, che mi serve il posto."
+affare = "Tua. Se perdi pezzi per strada, sai da chi tornare."
+basta = "Ho finito la voglia. Rex, accompagna fuori il cliente."
+ammette = "L'hai trovato, eh? Vabbè. Scendo."
+spiega = "Quello è di serie, campione. Ne ho aperte trecento, fidati."
+niente_permuta = "Portala qui solo quando non cammina più."
+
+[[venditore]]
+id = "padre"
+nome = "MR. LINDQVIST"
+luogo = "vialetto"
+ricarico = 0.98
+margine = 0.15
+occhio = 0.45
+onesta = 0.85
+pazienza = 4
+fretta = 0.025
+permuta = 0
+saluto = [
+  "È di mio figlio. Ha preso tre multe in un mese, quindi adesso è in vendita.",
+  "Lo vede quel prato? Prima c'era l'erba. Poi mio figlio ha imparato a fare le partenze.",
+  "Mia moglie dice che dovrei tenerla io. Ecco perché ho fretta.",
+]
+basso = "Ho detto che la vendo per punizione, non per beneficenza."
+contro = "{n}. Lui dice che vale il doppio, ma lui non ha più voce in capitolo."
+affare = "Bene. Se un ragazzo biondo si offre di ricomprarla, lei non mi conosce."
+basta = "Credo che ne riparlerò in famiglia. Arrivederci."
+ammette = "Questo non me l'aveva detto. Aggiungo una settimana di castigo e tolgo dal prezzo."
+spiega = "Mi sono informato: è il funzionamento normale. Gliel'ho fatto scrivere sul quaderno."
+niente_permuta = "Un'altra auto in casa? Con lui? Assolutamente no."
+
+[[venditore]]
+id = "concessionaria"
+nome = "MISS DELACROIX, HARBOR MOTORS"
+luogo = "vetrina"
+ricarico = 1.22
+margine = 0.10
+occhio = 0.95
+onesta = 0.90
+pazienza = 4
+fretta = 0.005
+permuta = 0.70
+saluto = [
+  "Buonasera. È stata controllata dalla nostra officina. Può toccare, se si pulisce le mani.",
+  "Benvenuto. Il caffè è offerto dalla casa, purché resti a due metri dalla carrozzeria.",
+  "Buonasera. Le mostro volentieri il certificato, la garanzia e, se insiste, l'auto.",
+]
+basso = "Il caffè è gratuito. L'automobile, no."
+contro = "Posso arrivare a {n}. Il direttore farà quella faccia, ma ci sono abituata."
+affare = "Congratulazioni. Le faccio preparare le targhe e un pieno di cortesia."
+basta = "La ringrazio della visita. L'uscita è accanto alla palma."
+ammette = "Ha ragione, e la scheda dell'officina non lo dice. Correggo il prezzo."
+spiega = "È una caratteristica prevista dal costruttore. Se vuole, le mostro il bollettino."
+niente_permuta = "Quella non saprei proprio dove esporla."
+
+[[venditore]]
+id = "smanettone"
+nome = "SKEETER DOYLE"
+luogo = "vialetto"
+ricarico = 1.16
+margine = 0.20
+occhio = 0.70
+onesta = 0.65
+pazienza = 5
+fretta = 0.02
+permuta = 0.85
+saluto = [
+  "Senti qua! No, aspetta che si scalda. Senti qua! Eh? EH?",
+  "Arrivi giusto! Tieni la torcia, no, più su. Fatto! Allora, quanto mi dai?",
+  "Il vicino ha chiamato gli sbirri solo due volte questa settimana. Vuol dire che è a punto.",
+]
+basso = "Solo i pezzi valgono di più! E le ore? E le nocche che ci ho lasciato?"
+contro = "{n}, ma mi racconti come va contro quello con la GTO."
+affare = "Vai! E se la porti in pista chiamami, che vengo a vedere."
+basta = "Lascia stare, non la capisci. Me la tengo."
+ammette = "Uh. Quello lo dovevo finire sabato. Ok, ok, tolgo."
+spiega = "Ma no, quello è il bello! Fa così quando sta bene."
+niente_permuta = "Ne ho già tre smontate in garage. Mia madre mi ammazza."
+
+[[venditore]]
+id = "dottore"
+nome = "DR. AUGUST PEMBERTON"
+luogo = "vialetto"
+ricarico = 1.12
+margine = 0.12
+occhio = 0.60
+onesta = 0.95
+pazienza = 3
+fretta = 0.01
+permuta = 0
+saluto = [
+  "Le ho fatto un controllo ogni sei mesi, come ai pazienti. Ho tutte le ricevute.",
+  "Si accomodi. La paziente è in ottima salute, ma abbiamo deciso di separarci.",
+  "Le confesso che la ascolto con lo stetoscopio. Il cilindro tre ha un timbro bellissimo.",
+]
+basso = "Temo che lei abbia la febbre. Si sieda e riformuli."
+contro = "Le prescrivo {n}. Una volta sola, a stomaco pieno."
+affare = "Eccellente. Nel cassetto trova la cartella clinica dell'automobile."
+basta = "La visita è terminata. Mi stia bene."
+ammette = "Diagnosi corretta, collega. Riduco l'onorario in proporzione."
+spiega = "È fisiologico. Un tratto di famiglia, non una malattia."
+niente_permuta = "Non accetto pazienti già curati da altri."
+
+[[venditore]]
+id = "maestra"
+nome = "MISS OKAFOR"
+luogo = "vialetto"
+ricarico = 0.97
+margine = 0.10
+occhio = 0.35
+onesta = 1.0
+pazienza = 5
+fretta = 0.015
+permuta = 0.75
+saluto = [
+  "Buon pomeriggio. L'ho usata per andare a scuola e tornare. Ho scritto tutto su questo foglio.",
+  "Puntuale, molto bene. Le ho preparato i tagliandi in ordine alfabetico.",
+  "Prego, faccia pure tutte le domande. Non esistono domande sciocche. Quasi.",
+]
+basso = "Riprovi. E questa volta mostri i passaggi."
+contro = "Direi {n}. Le ho anche scritto il conto, così controlla."
+affare = "Molto bene. Voto: ottimo. Le chiavi sono quelle con la mela."
+basta = "Per oggi basta così. Può andare."
+ammette = "Questo non l'avevo scritto, e me ne scuso. Correggiamo il prezzo insieme."
+spiega = "Osservazione attenta, ma no: ho chiesto, ed è fatta proprio così."
+niente_permuta = "Quella fa troppo rumore per il cortile della scuola."

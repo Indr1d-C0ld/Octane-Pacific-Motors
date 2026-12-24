@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Fogli di sprite delle auto: dalle fotografie fitte dell'officina ai pixel veri, ripuliti e impaginati.
 
-  python3 tools/stile/fogli.py [id ...]                 rifà data/sprite/auto/<id>/<quota>_<gradino>.png e .fgl (tutte le auto se non se ne dice una)
+  python3 tools/stile/fogli.py [id ...]                 rifà data/sprite/auto/<id>/<quota>_<gradino>.fgs (tutte le auto se non se ne dice una)
   python3 tools/stile/fogli.py --cofano id ...          solo il cofano visto dal posto di guida
+  python3 tools/stile/fogli.py --apri id [foglio ...]   dai fogli stretti a .png e .fgl, per ritoccarli a mano: finché ci sono, il gioco usa quelli
+  python3 tools/stile/fogli.py --chiudi id [foglio ...] il contrario: stringe i .png con il loro .fgl e li toglie
   python3 tools/stile/fogli.py --prova id file.png [angoli gradini alta|bassa "tetto=r,g,b;livrea=r,g,b" ruota]      una tavola sola, per guardare la mano
 
 Serve engine/build/app/officina (engine/costruisci.sh). Ogni pixel dello sprite nasce da 4×4 campioni: vince il pezzo che ne copre di più, il tono si
@@ -285,11 +287,49 @@ def impagina(pezzi):
     return foglio, posti
 
 
-def salva(foglio, pal, percorso):
+def salva(foglio, pal, percorso, stretto=True):
     from PIL import Image
-    im = Image.fromarray(foglio, "P")
+    im = Image.fromarray(foglio)
     im.putpalette(pal.tobytes())
-    im.save(percorso, optimize=True, transparency=0)
+    im.save(percorso, transparency=0, **({"optimize": True} if stretto else {"compress_level": 1}))
+
+
+def stringi(base):
+    """Da <base>.png e .fgl a <base>.fgs. L'officina rilegge e confronta ogni ritaglio prima di scrivere: solo dopo si tolgono gli originali."""
+    base = Path(base)
+    nuovo = base.parent / f"{base.name}.fgs.nuovo"
+    chiama("--strizza", base, nuovo)
+    nuovo.replace(base.parent / f"{base.name}.fgs")
+    for tipo in ("png", "fgl"):
+        (base.parent / f"{base.name}.{tipo}").unlink()
+    return (base.parent / f"{base.name}.fgs").stat().st_size
+
+
+def fogli_di(id_, quali, tipo):
+    cartella = USCITA / id_
+    nomi = quali or sorted(p.stem for p in cartella.glob(f"*_*.{tipo}"))
+    if not nomi:
+        sys.exit(f"{cartella}: nessun foglio .{tipo}")
+    return [cartella / n for n in nomi]
+
+
+def apri(id_, *quali):
+    pal = tavolozza(scheda(id_))
+    for base in fogli_di(id_, quali, "fgs"):
+        with tempfile.TemporaryDirectory() as d:
+            righe = chiama("--distendi", f"{base}.fgs", f"{d}/x")
+            grezzo = Path(f"{d}/x").read_bytes()
+        w, h = struct.unpack_from("<ii", grezzo)
+        Path(f"{base}.fgl").write_text("# angolo strato  x y larghezza altezza  ancora_x ancora_y (dal bordo del ritaglio)\n" + righe + "\n")
+        salva(np.frombuffer(grezzo, np.uint8, w * h, 8).reshape(h, w), pal, f"{base}.png")
+        print(f"{base}.png")
+
+
+def chiudi(id_, *quali):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        basi = fogli_di(id_, quali, "png")
+        print(f"{id_}: {len(basi)} fogli, {sum(ex.map(stringi, basi)) / 1e6:.2f} MB")
 
 
 def lotto(lavoro):
@@ -361,12 +401,12 @@ def fogli_auto(id_, processi=8):
         mie = [v for v in viste if v[:2] == (quota, gradino)]
         foglio, posti = impagina([a for v in mie for _, a, _, _ in v[5]])
         nome = USCITA / id_ / f"{'alta' if quota else 'bassa'}_{gradino}"
-        salva(foglio, pal, f"{nome}.png")
+        salva(foglio, pal, f"{nome}.png", False)
         righe = ["# angolo strato  x y larghezza altezza  ancora_x ancora_y (dal bordo del ritaglio)"]
         for k, (v, (strato, a, x, y)) in enumerate((v, s) for v in mie for s in v[5]):
             righe.append(f"{v[2]:g} {strato} {posti[k][0]} {posti[k][1]} {a.shape[1]} {a.shape[0]} {v[3] - x} {v[4] - y}")
         Path(f"{nome}.fgl").write_text("\n".join(righe) + "\n")
-        peso += Path(f"{nome}.png").stat().st_size
+        peso += stringi(nome)
     print(f"{id_}: {len(viste)} viste, {peso / 1e6:.2f} MB")
 
 
@@ -378,6 +418,10 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["--cofano"]:
         for id_ in sys.argv[2:]:
             cofano(id_)
+    elif sys.argv[1:2] == ["--apri"]:
+        apri(*sys.argv[2:])
+    elif sys.argv[1:2] == ["--chiudi"]:
+        chiudi(*sys.argv[2:])
     else:
         for id_ in sys.argv[1:] or sorted(p.stem for p in (DATI / "modelli").glob("*.toml")):
             cofano(id_)

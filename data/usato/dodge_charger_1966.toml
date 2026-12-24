@@ -1,0 +1,114 @@
+# Dodge Charger 1966, 426 Street Hemi. Fascia: grado B; difetti: grado C.
+versione = 1
+fascia = [2400, 4200]
+rarita = 4
+km = [12000, 80000]
+
+[[difetto]]
+id = "punterie_hemi"
+nome = "GIOCHI MAI REGISTRATI"
+zona = "cofano"
+segno = "Un ticchettio forte, da sartoria, viene da tutti e due i coperchi, e uno dei due è unto."
+testo = "Le punterie dell'Hemi sono meccaniche e vanno registrate. Qui nessuno l'ha fatto dal primo tagliando."
+costo = 60
+cambia = ["motore.potenza_hp * 0.94", "motore.massimo_giri * 0.96"]
+
+[[difetto]]
+id = "pozzetti_olio"
+nome = "POZZETTI CHE PERDONO"
+zona = "cofano"
+segno = "Tirando via un cavo, la candela esce lucida e bagnata fino al filetto."
+testo = "Le candele dell'Hemi passano attraverso i coperchi. Le guarnizioni dei tubi si seccano e l'olio scende."
+costo = 45
+cambia = ["motore.potenza_hp * 0.93"]
+
+[[difetto]]
+id = "balestra_seduta"
+nome = "BALESTRA SFIANCATA"
+zona = "fuori"
+segno = "In piano, la coda è più bassa a destra di tre dita."
+testo = "Ogni partenza a tavoletta carica la destra. Dopo cento, la balestra resta giù e la trazione se ne va."
+costo = 70
+cambia = ["gomme.aderenza * 0.96", "sospensioni_post.molla_n_mm * 0.90"]
+
+[[difetto]]
+id = "faro_girato"
+nome = "MOTORINO DELLA CALANDRA"
+zona = "fuori"
+segno = "Accendendo le luci, da una parte si gira un faro, dall'altra resta la griglia."
+testo = "I fari del Charger ruotano con due motorini. Uno ha smesso, e il pezzo costa come una cena per sei."
+costo = 55
+
+[[difetto]]
+id = "quadri_inerti"
+nome = "CARBURATORE DIETRO MAGRO"
+zona = "prova"
+segno = "A tutto gas parte bene, poi a metà strada fa un vuoto lungo un respiro."
+testo = "Dei due Carter uno ha i getti intasati. L'altro fa quello che può, ma da solo non basta a un Hemi."
+costo = 48
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.94"]
+
+[[difetto]]
+id = "crociera_hemi"
+nome = "CROCIERA CON GIOCO"
+zona = "sotto"
+segno = "Girando l'albero a mano si sente un clac, e sul giunto c'è polvere rossa come paprika."
+testo = "I rullini della crociera sono asciutti. Con quella coppia può finire l'albero sull'asfalto."
+costo = 38
+cambia = ["trasmissione.rendimento * 0.975"]
+
+[[normale]]
+zona = "fuori"
+segno = "Davanti non si vedono fari. Nemmeno cercandoli."
+testo = "Sono girati dietro la calandra: di giorno c'è una griglia sola da un parafango all'altro."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore riempie il vano da un lato all'altro, e per arrivare alle candele bisogna togliere mezzo mondo."
+testo = "Le teste emisferiche sono larghe così. È il prezzo di quattrocentoventicinque cavalli dichiarati."
+
+[[normale]]
+zona = "cofano"
+segno = "Da fermo, al minimo, odora di benzina e borbotta come se avesse fame."
+testo = "Ha sempre fame. Camma lunga e due quadricorpi: al minimo un Hemi non è mai stato educato."
+
+[[normale]]
+zona = "sotto"
+segno = "Le due balestre dietro non sono uguali: una ha più foglie dell'altra."
+testo = "È voluto. La destra è più rigida per non far torcere il ponte in partenza."
+
+[[normale]]
+zona = "dentro"
+segno = "Ci sono quattro sedili separati e un tunnel che va da davanti fino al lunotto."
+testo = "Quello dietro sono due poltroncine che si ribaltano. Era un salotto con duecentoquaranta all'ora sul tachimetro."
+
+[[normale]]
+zona = "prova"
+segno = "In curva lenta il muso va largo e bisogna aspettarlo."
+testo = "Mezzo quintale di ghisa in più, tutto davanti. Non è storta: è un Hemi."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Dodge Charger 1966 con motore Hemi. Quattrocentosessantotto esemplari. Le chiedo di non far rombare il motore in sala."
+stato = [0.85, 1.00]
+storia = "Ordinata da un avvocato che voleva un'auto discreta. Non aveva letto bene il listino."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "CHARGER HEMI, molle nel cambio, ponte Dana 3,54. Undici e qualcosa? Forse. Dodici sicuro. Con testimoni."
+stato = [0.45, 0.78]
+storia = "Due estati a Lions Drag Strip, sempre con la stessa camicia portafortuna."
+pezzi = { cambio = "MOLLE E PISTONCINI", ponte = "DANA CON IL 3,54", balestre = "TAMPONE DEL PIGNONE" }
+prezzo = 4200
+
+[[annuncio]]
+chi = "padre"
+testo = "DODGE Charger. La scritta sul parafango dice HEMI, mio figlio diceva «è il modello base». In vendita da oggi."
+stato = [0.50, 0.82]
+storia = "Firmata dal padre senza leggere. Il venditore, pare, sorrideva."
+
+[[annuncio]]
+chi = "aviere"
+testo = "CHARGER '66, 426. Bevuta la paga di due anni in benzina. Cedo a chi ha un pozzo di petrolio."
+stato = [0.45, 0.80]
+storia = "Ha attraversato il deserto del Mojave centoquaranta volte, sempre di venerdì."

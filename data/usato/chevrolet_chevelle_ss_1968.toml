@@ -1,0 +1,152 @@
+# Chevrolet Chevelle SS 396 1968, L78 da 375 CV. Fascia: grado B (listino 1968 con gli accessori, meno un anno); difetti e stranezze: grado C.
+versione = 1
+fascia = [2300, 3000]
+rarita = 3
+km = [9000, 48000]
+
+[[difetto]]
+id = "supporto_sinistro"
+nome = "GOMMA DEL SUPPORTO ROTTA"
+zona = "cofano"
+segno = "Sul rovescio del cofano c'è una mezzaluna lucida, proprio sopra il dado del filtro."
+testo = "Il 396 tira verso l'alto e la gomma di sinistra ha ceduto: a ogni partenza si alza e bussa alla lamiera."
+costo = 45
+cambia = ["trasmissione.tempo_cambiata_s * 1.12", "motore.ritardo_gas_s * 1.10"]
+
+[[difetto]]
+id = "telaio_dietro"
+nome = "TELAIO PIEGATO DIETRO"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Vicino agli attacchi dei bracci alti la vernice nera è screpolata a ventaglio, solo da un lato."
+testo = "Troppe partenze con l'asse che saltella. La traversa si è mossa di mezzo dito: si raddrizza al banco."
+costo = 160
+cambia = ["gomme.aderenza * 0.96", "sospensioni_post.sterzata_rollio * 1.10"]
+
+[[difetto]]
+id = "lunotto_passaruota"
+nome = "RUGGINE NELLA CODA"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sull'arco posteriore destro la mano sente un gradino, e il colore lì è appena più giallo."
+testo = "Stucco. L'acqua entra dalla cornice del lunotto, scende nel parafango e ci passa l'inverno."
+costo = 130
+
+[[difetto]]
+id = "sincro_seconda"
+nome = "SINCRO DELLA SECONDA"
+zona = "prova"
+segno = "Passando in fretta dalla prima alla marcia dopo si sente una grattata breve, come una zip."
+testo = "L'anello di bronzo della seconda è finito. Con calma entra ancora: il guaio è che nessuno la compra per la calma."
+costo = 95
+cambia = ["trasmissione.tempo_cambiata_s * 1.12"]
+
+[[difetto]]
+id = "valvole_strette"
+nome = "GIOCHI MAI REGISTRATI"
+zona = "cofano"
+segno = "A caldo il motore è silenzioso come una berlina, e al minimo uno scarico su due sbuffa."
+testo = "Le punterie rigide devono sentirsi. Qui il gioco è sparito, e due valvole di scarico non chiudono più del tutto."
+costo = 85
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "secondari_incollati"
+nome = "HOLLEY PIGRO"
+zona = "prova"
+segno = "Affondando in terza sale regolare fino in fondo, senza mai cambiare voce."
+testo = "La membrana della depressione è bucata: le due gole dietro restano chiuse, e si guida con mezzo carburatore."
+costo = 28
+cambia = ["motore.potenza_hp * 0.89", "motore.ritardo_gas_s * 1.10"]
+
+[[difetto]]
+id = "tamburi_vetrificati"
+nome = "CEPPI VETRIFICATI"
+zona = "prova"
+segno = "Alla terza fermata di fila il pedale resta alto e duro, ma la macchina ci pensa un po'."
+testo = "Le guarnizioni si sono cotte e scivolano sulla ghisa. Con la SS e i tamburi capita a chi scende dalle montagne."
+costo = 48
+cambia = ["freni.decelerazione_g * 0.89"]
+
+[[normale]]
+zona = "fuori"
+segno = "Sotto la modanatura bassa la carrozzeria è nera, e il nero continua dietro, fra i fanali."
+testo = "Nasce così: fondo e pannello di coda neri sono il vestito della SS. Mancano solo sulle vernici più scure."
+
+[[normale]]
+zona = "cofano"
+segno = "Le due griglie cromate sulle gobbe non lasciano passare nemmeno un filo di luce."
+testo = "Sono finte dalla fabbrica: sotto c'è lamiera intera. Chi le trova aperte ha comprato un seghetto, non un'opzione."
+
+[[normale]]
+zona = "cofano"
+segno = "Con l'aria fredda, al minimo, si sente ticchettare da tutti e due i lati, sempre uguale."
+testo = "L'L78 ha le punterie meccaniche: un poco di gioco è obbligatorio. Preoccupa quando smette."
+
+[[normale]]
+zona = "sotto"
+segno = "Il coperchio del ponte ha dodici bulloni, e un'etichetta di carta con due lettere mezze cancellate."
+testo = "Con il motore grosso davano il ponte robusto. Le due lettere dicono il rapporto, a chi ha l'elenco."
+
+[[normale]]
+zona = "dentro"
+segno = "Il contagiri è un occhiolino in mezzo agli altri due strumenti, e la razza del volante lo copre."
+testo = "Accessorio U14, novantaquattro dollari e ottanta. Si legge benissimo dal sedile del passeggero."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla targhetta delle portate non c'è scritto da nessuna parte quale motore monta."
+testo = "Nel '68 la fabbrica non lo stampava: si guarda la sigla sul blocco, davanti alla testata destra."
+
+[[normale]]
+zona = "prova"
+segno = "Partendo di scatto la coda batte tre o quattro colpi rapidi, poi si calma."
+testo = "È l'asse che saltella sui quattro bracci: lo fanno tutte, anche nuove. Si cura con gommini duri o piede leggero."
+
+[[annuncio]]
+chi = "studente"
+testo = "CHEVELLE SS 396, 375 CV, quattro marce. L'assicurazione costa più della retta: ho scelto la laurea. Forse."
+stato = [0.55, 0.82]
+storia = "Ordinata con i soldi di due estati in conserviera. Il modulo d'ordine è ancora nel cassetto."
+colore = "blu_fathom"
+stile = { tetto = "BIANCO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "SS 396 del '68 da 14 e 2, scontrini alla mano. Hurst, tubolari, gomme da gara. Non rispondo a chi chiede i consumi."
+stato = [0.60, 0.85]
+storia = "Quattro scontrini di Fremont nel portaguanti. Il quinto, a sentire chi vende, l'ha portato via il vento."
+colore = "nero_tuxedo"
+pezzi = { leva = "HURST, ASTE PIENE", scarico = "TUBOLARI HEDMAN", ponte = "3,73", differenziale = "POSITRACTION G80", saltello = "GOMMINI DURI", gomme = "CHEATER M&H", ruote = "ANSEN SPRINT" }
+stile = { corsie = "ROSSO MATADOR", pomello = "T CROMATA", fascia = "NESSUNA" }
+prezzo = 2750
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Chevelle SS 1968, permuta di zona, revisionata dalla nostra officina. Rate comode, motore meno."
+stato = [0.70, 0.92]
+storia = "Tornata dal concessionario dopo undici mesi: il cliente aveva chiesto una macchina per la spesa."
+colore = "oro_ash"
+stile = { tetto = "NERO", vetri = "SOFT-RAY A01" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendo Chevrolet Chevelle del 1968, turchese. Bella, ma in seconda fa ridere tutta la classe. No perditempo."
+stato = [0.72, 0.95]
+storia = "Scelta dal catalogo per il colore. La sigla L78 credeva fosse il numero del turchese."
+colore = "turchese_tripoli"
+
+[[annuncio]]
+chi = "demolitore"
+testo = "396 e quattro marce, attorno c'è anche la macchina. Cammina. Portarsi una batteria e poche domande."
+stato = [0.18, 0.45]
+storia = "Arrivata sul carro attrezzi con la coda ammaccata e un biglietto della pista di Lions sul parabrezza."
+colore = "grigio_primer"
+
+[[annuncio]]
+chi = "contadino"
+testo = "Chevrolet di mio figlio, partito militare. Io ho provato ad attaccarci il rimorchio: tira anche troppo."
+stato = [0.45, 0.75]
+storia = "Due inverni sotto la tettoia del fieno. Sul sedile dietro c'è ancora una cassetta di albicocche."
+colore = "verde_sequoia"
+pezzi = { ammortizzatori = "DIETRO AD ARIA, G66" }

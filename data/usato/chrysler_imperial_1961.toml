@@ -1,0 +1,120 @@
+# Imperial Crown 1961, 413. Fascia e difetti: grado C.
+versione = 1
+fascia = [400, 1300]
+rarita = 3
+km = [70000, 170000]
+
+[[difetto]]
+id = "condizionatore"
+nome = "COMPRESSORE GRIPPATO"
+zona = "cofano"
+segno = "Una delle quattro cinghie è lucida e nera, e la sua puleggia scotta."
+testo = "Il compressore del condizionatore è bloccato a metà. Non fa freddo, e intanto ruba cavalli."
+costo = 90
+cambia = ["motore.potenza_hp * 0.95", "liquidi.radiatore * 0.90"]
+
+[[difetto]]
+id = "servosterzo"
+nome = "SERVO CHE PERDE"
+zona = "prova"
+segno = "A ruote tutte girate si sente un ululato, che smette appena si torna dritti."
+testo = "La pompa del servosterzo gira a secco. Una mattina il volante peserà quanto l'auto."
+costo = 58
+cambia = ["sterzo.rapporto * 1.08"]
+
+[[difetto]]
+id = "fondo_marcio"
+nome = "TELAIO AI PASSARUOTA"
+zona = "sotto"
+segno = "Dietro le ruote posteriori il cacciavite entra fino al manico."
+testo = "L'Imperial ha ancora un telaio vero, separato. Dove prende il sale, però, si comporta come tutti."
+costo = 130
+cambia = ["gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "vetri_elettrici"
+nome = "ALZAVETRI BRUCIATI"
+zona = "dentro"
+segno = "Dei quattro interruttori sulla portiera, due fanno un ronzio e basta."
+testo = "I motorini dei finestrini sono andati. In agosto, senza condizionatore, è un problema serio."
+costo = 44
+
+[[difetto]]
+id = "torque_slitta"
+nome = "FASCE DEL CAMBIO LISCE"
+zona = "prova"
+segno = "Tra la seconda e la terza i giri salgono un momento, come se qualcuno avesse messo il folle."
+testo = "Le fasce del TorqueFlite sono consumate dal peso: due tonnellate e un quarto a ogni partenza."
+costo = 115
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.50"]
+
+[[difetto]]
+id = "candele_dietro"
+nome = "DUE CANDELE MAI CAMBIATE"
+zona = "cofano"
+segno = "Sei cavi sono nuovi. I due in fondo, contro la paratia, hanno la polvere del 1961."
+testo = "Quelle ultime due non le cambia mai nessuno, perché non ci si arriva. Il motore se n'è accorto."
+costo = 14
+cambia = ["motore.potenza_hp * 0.95"]
+
+[[normale]]
+zona = "fuori"
+segno = "I fari davanti stanno per aria, ciascuno sul suo piedino, staccati dalla carrozzeria."
+testo = "È il disegno del '61: fari liberi, come sulle auto degli anni Trenta. Un pensiero nostalgico da due quintali."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore, in quel vano, sembra una scatola da scarpe in un salotto."
+testo = "È un 413, quasi sette litri. È il salotto che è grande."
+
+[[normale]]
+zona = "sotto"
+segno = "Tra carrozzeria e telaio ci sono delle grosse gomme schiacciate."
+testo = "Sono i tasselli: l'Imperial è rimasta con il telaio separato quando le altre Chrysler l'hanno tolto."
+
+[[normale]]
+zona = "dentro"
+segno = "Il volante non è tondo."
+testo = "È schiacciato sopra e sotto, per vedere gli strumenti e far passare le gambe. Dopo un giorno non ci si pensa."
+
+[[normale]]
+zona = "dentro"
+segno = "Di notte il cruscotto si illumina di verde, ma non si vede nessuna lampadina."
+testo = "Pannelli elettroluminescenti: la luce la fa la vernice, a corrente alternata. Il ronzio leggero è il loro."
+
+[[normale]]
+zona = "prova"
+segno = "Lasciando il freno si muove da sola, piano, e non smette finché non la si ferma."
+testo = "È il convertitore dell'automatico che trascina. Vuole andare a cena, tutto qui."
+
+[[annuncio]]
+chi = "dottore"
+testo = "IMPERIAL Crown 1961. La uso solo per i congressi. Cedo per mancanza di congressi."
+stato = [0.75, 0.96]
+storia = "Manutenzione annotata a penna stilografica dal primo giorno."
+
+[[annuncio]]
+chi = "vedova"
+testo = "Imperial del 1961, nera, molto lunga. Mio marito aveva un'impresa di pompe funebri. È comodissima."
+stato = [0.60, 0.88]
+storia = "Quattrocento viaggi in prima fila, tutti a trenta all'ora."
+colore = "nero_formal"
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Imperial Crown Coupé 1961, un'automobile per chi non ha bisogno di arrivare primo, perché lo aspettano."
+stato = [0.82, 0.98]
+storia = "Rientrata in permuta da uno studio cinematografico di Culver City."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "IMPERIAL con due AFB in linea e scarichi liberi. Tua zia non capirà, il tipo in Corvette nemmeno."
+stato = [0.45, 0.75]
+storia = "Una scommessa vinta: due tonnellate sotto i sedici secondi. Quasi."
+pezzi = { aspirazione = "DUE AFB IN LINEA", monoblocco = "413 DELLA 300-G", scarico = "DOPPIO LIBERO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "IMPERIAL '61. Al derby non la vogliono perché rompe le altre. Fate voi."
+stato = [0.08, 0.40]
+storia = "Bandita da due arene per la demolizione. Non è una leggenda: c'è il cartello."

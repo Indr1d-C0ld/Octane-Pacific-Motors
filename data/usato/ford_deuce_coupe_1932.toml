@@ -1,0 +1,117 @@
+# Ford coupé 1932 già elaborata. Fascia: grado B; difetti: grado C.
+versione = 1
+fascia = [600, 1900]
+rarita = 3
+km = [30000, 140000]
+
+[[difetto]]
+id = "blocco_incrinato"
+nome = "GHISA INCRINATA"
+zona = "cofano"
+segno = "Tra due valvole si vede una fila di puntini lucidi, e sotto il tappo c'è una crema color caffelatte."
+testo = "Il blocco è crepato fra valvola e cilindro, riparato a punti di ghisa. L'acqua passa nell'olio."
+costo = 160
+cambia = ["motore.potenza_hp * 0.88", "liquidi.radiatore * 0.75"]
+
+[[difetto]]
+id = "telaio_crepato"
+nome = "LONGHERONE CREPATO"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Dietro il supporto anteriore c'è una linea sottile che continua anche sotto la vernice fresca."
+testo = "Il telaio del '32 è bello e sottile. Con più cavalli si apre dove si appoggia il motore."
+costo = 120
+cambia = ["gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn + 0.05"]
+
+[[difetto]]
+id = "legno_marcio"
+nome = "OSSATURA DI LEGNO MARCIA"
+zona = "dentro"
+segno = "Spingendo il montante con il pollice si sente cedere, e cade una polverina chiara."
+testo = "Sotto la lamiera c'è un'intelaiatura di legno. Questa l'hanno abitata prima le termiti."
+costo = 110
+
+[[difetto]]
+id = "freni_sregolati"
+nome = "TIRANTI SBILANCIATI"
+zona = "prova"
+segno = "Fermandosi l'auto va verso destra, e la volta dopo verso sinistra."
+testo = "I freni sono ancora ad aste, e ogni ruota fa di testa sua. Vanno registrati tutti insieme, con pazienza."
+costo = 30
+cambia = ["freni.decelerazione_g * 0.80"]
+
+[[difetto]]
+id = "vapore"
+nome = "CANALI DELL'ACQUA CHIUSI"
+zona = "prova"
+segno = "Dopo dieci minuti fermi al sole, dal tappo sul muso sale un filo di vapore."
+testo = "Nel flathead gli scarichi attraversano il blocco e scaldano l'acqua. Se i canali sono incrostati, bolle."
+costo = 45
+cambia = ["liquidi.radiatore * 0.60"]
+
+[[difetto]]
+id = "impianto_posticcio"
+nome = "FILI A CASACCIO"
+zona = "dentro"
+segno = "Sotto la plancia pende un nodo di fili tutti dello stesso rosso, uniti con il nastro da idraulico."
+testo = "Chi ha fatto l'impianto aveva un colore solo. Un giorno o l'altro si spegne tutto insieme."
+costo = 35
+cambia = ["motore.potenza_hp * 0.98"]
+
+[[normale]]
+zona = "fuori"
+segno = "Il parabrezza si muove: con due levette si apre in avanti, tutto intero."
+testo = "Nel 1932 l'aria condizionata era quella. Aperto di due dita rinfresca, aperto del tutto porta gli insetti."
+
+[[normale]]
+zona = "cofano"
+segno = "Le candele stanno sopra, in mezzo a due coperchi piatti, e le valvole non si trovano da nessuna parte."
+testo = "Sono nel blocco, di fianco ai cilindri. È un flathead: la testa è solo un coperchio."
+
+[[normale]]
+zona = "cofano"
+segno = "Due pompe dell'acqua, due manicotti sopra, due sotto. Sembra il doppio del necessario."
+testo = "Ogni bancata ha la sua. Con quel motore è appena il necessario."
+
+[[normale]]
+zona = "sotto"
+segno = "C'è una sola molla davanti, messa di traverso, e tutte e due le ruote ci si appoggiano."
+testo = "È la balestra trasversale di Henry Ford. L'ha difesa fino al 1948, contro tutti."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta della benzina non c'è: al suo posto si vede salire e scendere un liquido rosso."
+testo = "Era il misuratore idrostatico King-Seeley. Quando funziona, è più preciso di quelli moderni."
+
+[[normale]]
+zona = "prova"
+segno = "La prima fischia come una sirena, le altre marce no."
+testo = "La prima ha i denti dritti, che gridano. Le altre due li hanno inclinati e stanno zitte."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "DEUCE COUPÉ con Olds Rocket e quattro marce. Fatta in tre anni, venduta in un giorno: aspetto un figlio."
+stato = [0.60, 0.88]
+storia = "Costruita in un garage di Burbank a partire da una carcassa pagata venti dollari."
+pezzi = { monoblocco = "OLDS ROCKET 303", longheroni = "SCATOLATI", freni = "BENDIX DA DODICI" }
+prezzo = 1700
+
+[[annuncio]]
+chi = "studente"
+testo = "Ford '32, mezza finita. L'altra metà è in quattro scatole, etichettate con affetto."
+stato = [0.15, 0.50]
+storia = "Terza persona che la comincia. Nessuna delle tre aveva finito quello della precedente."
+
+[[annuncio]]
+chi = "contadino"
+testo = "FORD coupé 1932. Era nel fienile quando ho comprato il fienile. I topi sono compresi."
+stato = [0.10, 0.40]
+storia = "Ferma dal 1941 sotto il fieno. L'ultimo bollo è ancora attaccato."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Ford V8 Coupé 1932, esemplare da concorso. Visibile su appuntamento. Si prega di non fumare nelle vicinanze."
+stato = [0.85, 1.00]
+storia = "Due copertine di rivista e una coppa a Pomona nel 1964."
+colore = "nero_ford"
+stile = { filetti = "ROSSO ONE SHOT", cerchi = "ROSSO POMPIERE" }

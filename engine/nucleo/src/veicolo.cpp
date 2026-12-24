@@ -181,8 +181,9 @@ double Veicolo::coppia_motrice(const Comandi& c, const std::array<double, 4>& re
             tot = st_.rapporto_da + (tot - st_.rapporto_da) * dolce;
         }
         if (tot != 0.0) {
-            const double wt = wr * std::abs(tot) * segno(tot);
-            const ConvertitoreIstante k = convertitore_->istante(wm, std::max(0.0, wt));
+            const double wt = wr * tot, iw = quante * inerzia_ruota_;
+            const ConvertitoreIstante k = convertitore_->passo(wm, std::max(0.0, wt), te / m.inerzia, -tot * frena / iw,
+                                                               1.0 / m.inerzia, tot * tot * t.rendimento / iw, h);
             ingresso = k.coppia_pompa;
             uscita = k.coppia_turbina * tot;
         }

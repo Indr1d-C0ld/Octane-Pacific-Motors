@@ -127,7 +127,7 @@ ponte = 3.55
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3800
+massa_lb = 3745
 passo_in = 112.0
 lunghezza_in = 197.1
 larghezza_in = 76.0
@@ -196,7 +196,7 @@ testo = "Vincere tre gare sul quarto in una sera senza far slittare la frizione 
 tecnica = "C"
 prove = "B"
 link = ["https://www.chevellestuff.net/1968/engines/index.htm", "https://www.supercars.net/blog/?p=171369", "https://www.wikipedia.com/wiki/Chevrolet_L78"]
-note = "Peso: fonti fra 3350 e 4160 lb, scelta una stima 3800 (C). Listino 2899, misure, coppia, compressione e rapporti a memoria. Il peso di prova di Car Life riportato è 4530 lb con equipaggio. prodotte = L78."
+note = "In gioco: 3745 lb in ordine di marcia. Peso: fonti fra 3350 e 4160 lb, scelta una stima 3800 (C). Listino 2899, misure, coppia, compressione e rapporti a memoria. Il peso di prova di Car Life riportato è 4530 lb con equipaggio. prodotte = L78."
 
 [[auto]]
 id = "ford_torino_1968"
@@ -589,8 +589,8 @@ schema = "V8 a valvole in testa, famiglia FE"
 cc = 7014
 cilindri = 8
 compressione = 10.6
-hp = 335
-hp_giri = 5200
+hp = 410
+hp_giri = 5600
 lbft = 440
 lbft_giri = 3400
 alimentazione = "un quadricorpo Holley da 735 con presa Ram Air"
@@ -665,7 +665,7 @@ testo = "Battere JILL tre volte di fila, due sul quarto e una sulla strada, senz
 tecnica = "C"
 prove = "C"
 link = ["https://carmemories.com/shelby-mustang-articles/specifications/1969-70-shelby-mustang.html", "https://www.encycarpedia.com/us/ford/69-shelby-gt500-fastback", "https://musclecarclub.com/shelby-gt500-history-and-specs/", "https://jalopnik.com/2099986/every-car-powered-by-ford-cobra-jet-v8/"]
-note = "Nessuna prova d'epoca letta: omessa (schede moderne danno 0-60 in 6,0 e quarto fra 16 e 17 s). Potenza a 5200 giri, rapporti, ponte, misure e gomme a memoria. prodotte = 1157 fastback indicate per il modello 1969."
+note = "I 335 hp erano dichiarati per l'assicurazione: in gioco 410 lordi, la stima di Roger Huntington; con la Mach 1 dello stesso motore le riviste danno 5,5-6,9 s e 13,9-14,6 s. Nessuna prova d'epoca letta: omessa (schede moderne danno 0-60 in 6,0 e quarto fra 16 e 17 s). Potenza a 5200 giri, rapporti, ponte, misure e gomme a memoria. prodotte = 1157 fastback indicate per il modello 1969."
 
 [[auto]]
 id = "pontiac_firebird_1969"

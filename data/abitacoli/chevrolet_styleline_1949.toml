@@ -1,0 +1,89 @@
+# Posto di guida della Chevrolet Styleline De Luxe 1949. Misure in pixel della tela, 960 × 540.
+# Parabrezza in due pezzi con il montante in mezzo, plancia di lamiera, due quadranti tondi davanti a chi guida: a sinistra il tachimetro,
+# a destra i quattro strumenti in uno (olio, dinamo, acqua, benzina). Nel 1949 il manometro dell'olio era di serie: su questo motore serve.
+# Griglia della radio cromata, volante a due razze con l'anello del clacson (A, Chevrolet 1949 Specifications, foglio 17).
+# L'orologio a carica sullo sportello del cassetto era di serie (A, stesso foglio).
+# Niente contagiri: non c'era. Niente specchietto sulla porta: era un accessorio. Disposizione e proporzioni a occhio: grado C.
+# La leva vera sta sul piantone: qui il pomello esce accanto alla corona, come sulla Bel Air.
+sguardo = [440, 194, 610]
+occhio = [0.00, 0.0, 0.02]
+specchio = [566, 74, 148, 38]
+plancia = "vernice"
+sopra = 348
+sotto = 486
+gruppo = [262, 358, 290, 92]
+gruppo_materia = "vernice"
+cassetto = [786, 368, 174, 74]
+scritta = "CHEVROLET"
+radio = [622, 376, 146, 56]
+leva = [610, 416]
+statuina_x = 720
+
+[volante]
+x = 404
+y = 506
+r = 206
+spessore = 8
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 10
+razze_materia = "avorio"
+clacson = true
+stemma = "1949"
+
+[[vetro]]   # parabrezza, metà sinistra
+punti = [[214, 64, 30], [622, 56, 6], [628, 338, 6], [176, 344, 26]]
+cornice = "cromo"
+spessore = 7
+
+[[vetro]]   # metà destra
+punti = [[652, 56, 6], [990, 62], [990, 340], [658, 338, 6]]
+cornice = "cromo"
+spessore = 7
+
+[[vetro]]   # deflettore
+punti = [[92, 116, 12], [136, 88, 16], [128, 340, 14], [80, 366, 8]]
+spessore = 5
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 70], [80, 74, 10], [66, 372, 8], [-20, 402]]
+spessore = 5
+
+[[strumento]]   # l'orologio nello sportello del cassetto
+tipo = "orologio"
+x = 873
+y = 392
+r = 17
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 332
+y = 404
+r = 40
+massimo = 100
+fondo = "nero"
+
+[[strumento]]
+tipo = "olio"
+x = 455
+y = 383
+r = 19
+
+[[strumento]]
+tipo = "ampere"
+x = 498
+y = 383
+r = 19
+
+[[strumento]]
+tipo = "acqua"
+x = 455
+y = 425
+r = 19
+
+[[strumento]]
+tipo = "benzina"
+x = 498
+y = 425
+r = 19

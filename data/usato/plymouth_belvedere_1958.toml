@@ -1,0 +1,112 @@
+# Plymouth Belvedere 1958, 350 Golden Commando. Fascia: grado B; difetti: grado C.
+versione = 1
+fascia = [250, 900]
+rarita = 3
+km = [75000, 180000]
+
+[[difetto]]
+id = "pinne_bucate"
+nome = "PINNE MANGIATE"
+zona = "fuori"
+segno = "Il bordo alto dei fianchi, dietro, è un pizzo: ci si vede il cielo attraverso."
+testo = "Le Plymouth di quegli anni arrugginivano già dal concessionario. Le code sono le prime ad andare."
+costo = 100
+
+[[difetto]]
+id = "ancora_barra"
+nome = "ATTACCO DELLA TORSIONE"
+zona = "sotto"
+segno = "Una ruota davanti sta due dita più dentro il parafango dell'altra."
+testo = "La traversa che tiene la barra di torsione sta cedendo. Quando molla, molla con un colpo di cannone."
+costo = 105
+cambia = ["sospensioni_ant.molla_n_mm * 0.88", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "parabrezza_acqua"
+nome = "INFILTRAZIONI D'ACQUA"
+zona = "dentro"
+segno = "Il tappeto fa cic ciac sotto le scarpe, e l'ultima pioggia è stata martedì."
+testo = "La guarnizione del parabrezza panoramico non ha mai tenuto. Sotto il tappeto, il fondo se ne sta andando."
+costo = 45
+
+[[difetto]]
+id = "pulsanti_cavo"
+nome = "CAVO DEI PULSANTI TESO"
+zona = "dentro"
+segno = "Per avere la marcia avanti bisogna premere due volte, la seconda con il pollice."
+testo = "Il cavo della pulsantiera si è allungato e il cambio non entra fino in fondo. Prima o poi si brucia."
+costo = 34
+cambia = ["trasmissione.rendimento * 0.96", "trasmissione.tempo_cambiata_s * 1.20"]
+
+[[difetto]]
+id = "doppi_quadri"
+nome = "QUADRICORPO MORTO"
+zona = "cofano"
+segno = "Sotto due carburatori uguali, uno è tiepido e bagnato, l'altro asciutto e pieno di polvere."
+testo = "Quello davanti non ha mai lavorato: tiranteria staccata per risparmiare benzina, e ormai è incollato."
+costo = 40
+cambia = ["motore.potenza_hp * 0.86"]
+
+[[difetto]]
+id = "tamburi_center"
+nome = "CEPPI SPOSTATI"
+zona = "prova"
+segno = "Alla prima fermata della mattina tira forte da una parte, poi si raddrizza."
+testo = "I freni a due cilindretti vanno centrati con un attrezzo apposta. Nessuno ce l'ha, e nessuno lo dice."
+costo = 28
+cambia = ["freni.decelerazione_g * 0.87"]
+
+[[normale]]
+zona = "fuori"
+segno = "I vetri delle portiere non hanno nessuna cornice, e a finestrino giù resta tutto aperto."
+testo = "È un hardtop: niente montante in mezzo. A cento all'ora fischia, ma con stile."
+
+[[normale]]
+zona = "cofano"
+segno = "I due filtri dell'aria sono messi di traverso, uno più avanti e uno più indietro."
+testo = "Collettore doppio della casa: messi in fila non ci stavano. Sotto, funziona tutto."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti non c'è nessuna molla. Neanche una."
+testo = "Ci sono due barre lunghe un metro che si torcono. È il Torsion-Aire, e nel 1958 era il futuro."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla plancia, a sinistra, ci sono dei bottoni al posto della leva del cambio."
+testo = "TorqueFlite a pulsanti. Non c'è quello del parcheggio: si tira il freno a mano, e si spera."
+
+[[normale]]
+zona = "dentro"
+segno = "Lo specchietto è avvitato sulla plancia e trema come una foglia."
+testo = "Quell'anno lo mettevano lì. Quando trema vuol dire che il motore è acceso."
+
+[[normale]]
+zona = "prova"
+segno = "L'avviamento fa un verso come una gallina spaventata."
+testo = "È il motorino con riduttore della Chrysler. Quando si sente quel verso, il motore sta per partire."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "PLYMOUTH '58, rossa e bianca. Va da sola. Nel senso buono. Nessuno mi crede, quindi il prezzo è questo."
+stato = [0.25, 0.60]
+storia = "Ripescata dal fondo del piazzale. Il giorno dopo era girata dall'altra parte."
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Plymouth Belvedere 1958, 383, teste Max Wedge, quattro marce. Montate da me, garantite da me. Il prezzo comprende le ore."
+stato = [0.78, 0.96]
+storia = "Quattro inverni sul ponte di un'officina di San Pedro, fra un cliente e l'altro."
+pezzi = { monoblocco = "383 ADVENTURER", testate = "TESTE MAX WEDGE", scarico = "GHISA LUNGA DEL '62", cambio = "4 MARCE A-833", frizione = "DISCO DA AUTOCARRO", freni = "TAMBURI DA 12" }
+
+[[annuncio]]
+chi = "padre"
+testo = "PLYMOUTH Belvedere del '58. Il ragazzo le parla. Preferiamo che trovi un'altra compagnia."
+stato = [0.45, 0.75]
+storia = "Il figlio l'ha comprata senza dirlo a nessuno, da un signore che aveva molta fretta."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Pinne così non ne fanno più! Plymouth '58, automatica a bottoni, un'astronave! Portata a casa: gratis!"
+stato = [0.20, 0.55]
+storia = "Quattro proprietari in quattro anni. Il lotto preferisce non commentare."

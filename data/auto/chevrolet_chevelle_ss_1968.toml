@@ -1,0 +1,161 @@
+[auto]
+nome = "Chevelle SS 396 Sport Coupe"
+marca = "Chevrolet"
+allestimento = "396 L78 da 375 CV, Muncie M21 ravvicinato, ponte 3,55, strumentazione speciale"
+anno = 1968
+indice = 71
+
+[motore]
+sigla = "V8 396 Turbo-Jet L78"
+cilindrata_cc = 6489
+cilindri = 8
+compressione = 11.0
+potenza_hp = 375
+potenza_giri = 5600
+coppia_lbft = 415
+coppia_giri = 3600
+resa = 0.80
+inerzia_kgm2 = 0.30
+minimo_giri = 750
+massimo_giri = 6800
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.64, 1.27, 1.00]
+retromarcia = 2.26
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 800
+
+[telaio]
+massa_kg = 1699
+ripartizione_ant = 0.56
+passo_mm = 2845
+carreggiata_ant_mm = 1499
+carreggiata_post_mm = 1499
+baricentro_mm = 540
+lunghezza_mm = 5006
+larghezza_mm = 1923
+altezza_mm = 1339
+sbalzo_ant_mm = 953
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20.5
+barra_n_mm = 8.0
+compressione_ns_m = 1250
+estensione_ns_m = 2800
+corsa_mm = 85
+centro_rollio_mm = 45
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 22.1
+barra_n_mm = 1.0
+compressione_ns_m = 1050
+estensione_ns_m = 2350
+corsa_mm = 95
+centro_rollio_mm = 320
+antiaffondamento = 0.55
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "F70-14"
+tipo = "tele incrociate sportive a sezione larga, fascia rossa"
+raggio_mm = 322
+carico_nominale_n = 6200
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.78
+ripartizione_ant = 0.59
+massa_ant_kg = 8.5
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.11
+portanza_ant = 0.24
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 28
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 22.7
+termostato_c = 91
+ebollizione_c = 121
+radiatore = 0.95
+olio_minimo_bar = 1.2
+olio_valvola_bar = 4.3
+
+[prove]
+da_0_a_60_s = 6.6
+quarto_miglio_s = 14.8
+quarto_miglio_mph = 98.8
+massima_mph = 120
+
+[fonti]
+motore = "B L78: 375 CV a 5.600 giri, 415 libbre-piede a 3.600, 11,0:1, Holley a quattro corpi, punterie meccaniche: https://over-drive-magazine.com/2023/12/26/1968-chevrolet-mid-size-cars-fact-sheet/"
+"motore.cilindrata_cc" = "A alesaggio 4,094 e corsa 3,76 pollici, 396 pollici cubi: scheda di fabbrica per l'AMA, 15/10/1967, https://over-drive-magazine.com/wp-content/uploads/2023/12/1968-Chevrolet-Chevelle-327-and-396-CID-V-8-AMA-1-28.pdf"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta, 0,80: non è stata tarata"
+"motore.inerzia_kgm2" = "C stima: albero forgiato e volano di un V8 grande"
+"motore.minimo_giri" = "A 750 giri, foglio AMA"
+"motore.massimo_giri" = "C stima. La zona rossa del contagiri di serie comincia a 6.000 (B, https://www.chevellestuff.net/1968/68ss.htm ), ma il 427 a punterie meccaniche di Baldwin-Motion, stessa corsa e stessa distribuzione, aveva il rosso a 6.800 (A, Cars 12/67, https://over-drive-magazine.com/wp-content/uploads/2023/12/1967-12-HPC-1968-L-88-427-Chevelle-Expo-1-4.pdf ). Conta: le 60 miglia/h cadono in fondo alla prima, e con 6.500 lo 0-60 simulato passa da 6,4 a 7,0 s. Quindi lo 0-60 qui non vale come verifica"
+trasmissione = "B Muncie M21 a rapporti ravvicinati 2,20 / 1,64 / 1,27 / 1 e retromarcia 2,26: Over-Drive, stessa scheda 1968; i rapporti in avanti sono anche nella scheda AMA (A)"
+"trasmissione.ponte" = "B con l'L78 il 3,55 era di serie: Over-Drive, stessa scheda; è anche quello dell'auto provata da Car Life"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima: la leva Muncie di serie è più molle di una Hurst"
+"trasmissione.frizione_nm" = "C stima, dal disco da 11 pollici e dalle 2.450-2.750 libbre dello spingidisco (A, scheda AMA)"
+telaio = "A passo 112,0, lunghezza 197,1, larghezza 75,7, altezza 52,7, carreggiate 59,0 e 59,0, sbalzo anteriore 37,5 pollici: scheda AMA"
+"telaio.massa_kg" = "A scheda AMA: 3.725 libbre in ordine di marcia per la SS 396 Sport Coupe, più 10 del quattro marce e 11 del motore a richiesta (quello dell'L34: l'L78 non è in tabella). Fanno 3.746. Chi scrive 4.160 conta equipaggio e strumenti"
+"telaio.ripartizione_ant" = "A 2.085 libbre davanti e 1.640 dietro: scheda AMA"
+"telaio.baricentro_mm" = "C stima"
+sospensioni_ant = "A 117 libbre/pollice alla ruota: scheda AMA"
+"sospensioni_ant.barra_n_mm" = "C calcolo dalla barra da 0,937 pollici (A, scheda AMA), con bracci e gommini stimati"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+sospensioni_post = "A 126 libbre/pollice alla ruota: scheda AMA"
+"sospensioni_post.barra_n_mm" = "C nessuna barra dietro (A, scheda AMA): è la torsione dei quattro bracci sui loro gommini, stimata"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima dai bracci superiori obliqui"
+"sospensioni_post.antiaffondamento" = "C stima dai quattro bracci corti"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle tele incrociate sportive (0,92 / 0,88): le F70-14 del 1968 erano ancora a tele incrociate, solo più larghe"
+"gomme.misura" = "A F70 x 14 a quattro tele nominali su cerchi 14 x 6 JK: scheda AMA"
+"gomme.raggio_mm" = "A 791 giri al miglio a 50 miglia/h, cioè 324 mm di rotolamento: scheda AMA; un paio di millimetri in meno da ferma sono una stima"
+freni = "C forza stimata, un po' sopra i soliti tamburi: davanti sono alettati, solo sulla SS 396"
+"freni.ant" = "A tamburi autoregolanti da 9,5 x 2,5 pollici, alettati: scheda AMA"
+"freni.post" = "A tamburi da 9,5 x 2,0 pollici: scheda AMA"
+"freni.ripartizione_ant" = "A 59% davanti: scheda AMA"
+aerodinamica = "C Cx e portanze stimati"
+"aerodinamica.area_m2" = "A 22,7 piedi quadrati, misurati da Car Life, luglio 1968, su una El Camino SS 396, che davanti è la stessa: https://over-drive-magazine.com/wp-content/uploads/2023/12/1968-07-CL-1968-SS-396-El-Camino-Test-1-4.pdf"
+sterzo = "A manuale, 28:1 in tutto e cinque giri e mezzo di volante: scheda AMA; l'angolo massimo è una stima"
+liquidi = "C stime comuni agli anni Sessanta"
+"liquidi.termostato_c" = "A apre fra 192 e 198 gradi Fahrenheit, foglio AMA"
+"liquidi.ebollizione_c" = "C ricavato dal tappo da 15 libbre, foglio AMA"
+"liquidi.serbatoio_l" = "A 20 galloni: Car Life, luglio 1968"
+"liquidi.acqua_l" = "A 24 quarti: Car Life, luglio 1968"
+"liquidi.radiatore" = "C stima: il motore grande riempie il vano, e d'estate in coda si vede"
+"liquidi.olio_valvola_bar" = "A da 50 a 75 libbre a 2.000 giri al banco, foglio AMA"
+prove = "A 14,8 s e 120 miglia/h, quattro marce e ponte 3,55, prova dell'aprile 1968: tabella di Car Life, luglio 1969, https://over-drive-magazine.com/wp-content/uploads/2024/02/1969-07-CL-Road-Test-Comparator.pdf . A 120 miglia/h con questo ponte il motore è a 5.600 giri, il regime di potenza: sa di massima calcolata, non misurata. Da 0 a 60 e uscita vengono dal piano del parco, che cita la stessa prova (grado B)"
+"freni.decelerazione_g" = "A 25 piedi/s² da 80 miglia/h nella tabella delle prove di Car Life, luglio 1969, https://over-drive-magazine.com/wp-content/uploads/2024/02/1969-07-CL-Road-Test-Comparator.pdf ; che freni avesse quell'auto non è detto"

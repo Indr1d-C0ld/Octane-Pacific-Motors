@@ -27,8 +27,17 @@ std::string durata(double s) {
 
 struct Misura { const char *nome, *conta, *unita; double fattore = 1; int decimali = 0; };
 struct Gruppo { const char* nome; std::vector<Misura> misure; };
-const std::vector<std::vector<Gruppo>>& colonne() {
-    static const std::vector<std::vector<Gruppo>> C{
+std::vector<Misura> da_chi() {                  // una riga per venditore, dai dati
+    static std::vector<std::string> conti;
+    const auto& v = Venditore::tutti();
+    std::vector<Misura> m;
+    conti.reserve(v.size());                    // i puntatori restano buoni
+    for (const Venditore& x : v) conti.push_back("comprata_da:" + x.id), m.push_back({x.nome.c_str(), conti.back().c_str(), ""});
+    return m;
+}
+using Facciata = std::vector<std::vector<Gruppo>>;   // tre colonne
+const std::vector<Facciata>& facciate() {       // la prima: guidare e lavorare; la seconda: comprare e vendere
+    static const Facciata STRADA{
         {{"SULLA STRADA", {{"CHILOMETRI", "km", "km", 1, 1}, {"SULLA LITORANEA", "km_litoranea", "km", 1, 1}, {"CON GLI OCCHI DEL PILOTA", "km_abitacolo", "km", 1, 1}, {"SENZA AIUTI", "km_esperto", "km", 1, 1}, {"TEMPO AL VOLANTE", "secondi", "t"}, {"OLTRE I 160", "km_oltre_160", "km", 1, 1},
                            {"USCITE IN STRADA", "uscite_strada", ""}, {"USCITA PIÙ LUNGA", "uscita_max", "km", 1, 1}, {"SULLO STERRATO", "sterrato_m", "m"}, {"SORPASSI", "sorpassi", ""}, {"SOCCORSI CHIAMATI", "soccorsi", ""}}},
          {"PRIMATI", {{"VELOCITÀ", "kmh_max", "km/h", 1, 1}, {"GIRI DEL MOTORE", "giri_max", ""}, {"IN CURVA", "g_curva_max", "g", 1, 2}, {"IN FRENATA", "g_frenata_max", "g", 1, 2}, {"IN PARTENZA", "g_scatto_max", "g", 1, 2}, {"DERAPATA PIÙ LUNGA", "derapata_max", "m"},
@@ -40,6 +49,15 @@ const std::vector<std::vector<Gruppo>>& colonne() {
                           {"POTENZA AL BANCO", "banco_cv_max", "CV"}, {"VERNICIATURE", "verniciature", ""}, {"LAVORI DI STILE", "stili", ""}}},
          {"SOLDI", {{"PAGHE", "paghe", "$"}, {"INCASSATI IN PISTA", "incassi", "$"}, {"BORSA PIÙ RICCA", "borsa_max", "$"}, {"CASSA PIÙ PIENA", "cassa_max", "$"}, {"SPESI IN PEZZI", "spesa_pezzi", "$"}, {"IN OFFICINA", "spesa_officina", "$"}, {"IN STILE", "spesa_stile", "$"}, {"IN BENZINA", "spesa_benzina", "$"},
                     {"LITRI DI BENZINA", "litri_comprati", "l"}, {"GIORNI DI LAVORO", "giorni_lavoro", ""}}}}};
+    static const Facciata USATO{
+        {{"ANNUNCI E VISITE", {{"AUTO VISTE", "visite", ""}, {"DIFETTI MESSI SUL TAVOLO", "segni_giusti", ""}, {"SCAMBIATI PER DIFETTI", "segni_sbagliati", ""}, {"VISITE CON DORA", "amico", ""}, {"ATTREZZI COMPRATI", "attrezzi", ""},
+                               {"OFFERTE FATTE", "offerte", ""}, {"MANDATO VIA", "trattative_rotte", ""}}},
+         {"COMPRATE", {{"AUTO", "comprate", ""}, {"SPESI IN AUTO", "spesa_auto", "$"}, {"RISPARMIATI TRATTANDO", "risparmiati", "$"}, {"AFFARONI", "affaroni", ""}, {"DATE IN CAMBIO", "permute", ""}, {"IN RIMESSA, AL MASSIMO", "rimessa_max", ""}}}},
+        {{"VENDUTE", {{"INSERZIONI", "inserzioni", ""}, {"AUTO", "vendute", ""}, {"INCASSATI", "incasso_auto", "$"}, {"GUADAGNATI", "guadagno_auto", "$"}, {"GUADAGNO PIÙ GROSSO", "guadagno_max", "$"}, {"DICENDO TUTTO", "vendite_oneste", ""},
+                      {"TACENDO QUALCOSA", "vendite_furbe", ""}, {"COMPRATORI TORNATI", "compratori_tornati", ""}}},
+         {"DIFETTI", {{"REVISIONI", "revisioni", ""}, {"SCOPERTI", "difetti_scoperti", ""}, {"RIPARATI", "difetti_riparati", ""}}}},
+        {{"COMPRATE DA", da_chi()}}};
+    static const std::vector<Facciata> C{STRADA, USATO};
     return C;
 }
 }  // namespace
@@ -65,7 +83,7 @@ void Garage::premi_diario(Tasto t) {
     if (t == Tasto::indietro) { vai(Stanza::piazzale); return; }
     if (t == Tasto::gira_a_destra || t == Tasto::gira_a_sinistra) return gira(pagina_, t == Tasto::gira_a_destra ? 1 : -1, PAGINE);
     switch (pagina_) {
-        case STATISTICHE: gira(colonna_[p], oriz + vert, static_cast<int>(partita_.rimessa.size()) + 1); break;
+        case STATISTICHE: gira(colonna_[p], oriz, static_cast<int>(partita_.rimessa.size()) + 1), gira(riga_[p], vert, static_cast<int>(facciate().size())); break;
         case SCHEDA_AUTO: gira(colonna_[p], oriz + vert, static_cast<int>(partita_.rimessa.size())); break;
         case REGISTRO: ferma(riga_[p], vert + oriz * 20, static_cast<int>(partita_.diario.note.size())); break;
         case TELEMETRIA: gira(riga_[p], vert, static_cast<int>(partita_.tracce.tracce().size())), ferma(colonna_[p], oriz * 2, 101); break;
@@ -115,7 +133,7 @@ void Garage::pagina_statistiche(Tela& t) {
     doppio_.disegna(t, SINISTRA + 24, CIMA + 8, quale ? grande_scritto(partita_.rimessa[static_cast<std::size_t>(quale - 1)].tipo->modello.nome) : "TUTTA LA PARTITA", CORREZIONE);
     piccolo_.disegna(t, DESTRA - 24, CIMA + 12, std::to_string(quale + 1) + " DI " + std::to_string(partita_.rimessa.size() + 1), MATITA, Allinea::destra);
     int x = SINISTRA + 24;
-    for (const auto& colonna : colonne()) {
+    for (const auto& colonna : facciate()[static_cast<std::size_t>(riga_[STATISTICHE])]) {
         int y = CIMA + 24 + 2 * RIGA - 10;
         for (const Gruppo& g : colonna) {
             piccolo_.disegna(t, x, y, g.nome, BLU), t.linea_orizzontale(x, x + 270, y + 9, BLU), y += RIGA;
@@ -132,7 +150,7 @@ void Garage::pagina_statistiche(Tela& t) {
         }
         x += 304;
     }
-    aiuto(t, "{sinistra}{destra} AUTO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
+    aiuto(t, "{sinistra}{destra} AUTO   {su}{giu} STRADA E OFFICINA, COMPRAVENDITA   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- la scheda di un'auto

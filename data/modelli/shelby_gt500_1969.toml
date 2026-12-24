@@ -1,0 +1,417 @@
+# Shelby GT500 Fastback, 1969. Quote in metri: x indietro dall'asse anteriore, y dal centro, z da terra.
+# Passo 108, lunghezza 190,62, larghezza 71,9, altezza 50,6, carreggiate 58,5 pollici (grado B, musclecarreunion.com). Le linee sono ricavate a occhio dalle proporzioni: grado C.
+# È la SportsRoof del '69 con il muso allungato in vetroresina: cofano lunghissimo, una bocca sola larga quanto l'auto, tetto che cade dritto sul codino.
+nome = "Shelby GT500 Fastback 1969"
+colore = "blu_grabber"
+targa = "JLL 428"
+passo = 2.743
+carreggiata = [1.486, 1.486]
+arco = [[0.385, 0.012], [0.380, 0.004]]
+bombatura_muso = 0.050
+bombatura_coda = 0.030
+seconda_tinta = [238, 236, 226]
+tetto = [[0.690, 0.932], [1.050, 1.360], [2.150, 1.360], [3.330, 1.040], [3.270, 0.985], [2.700, 0.992], [2.250, 0.962], [1.300, 0.926]]
+
+# I cerchi Shelby sono il disegno 1, non lo 0: con le razze «verniciate» su un'auto che di base ha i cerchi cromati escono di alluminio satinato, com'erano,
+# mentre il cromo pieno di profilo diventa nero. Li monta la prima scelta di «ruote» nel catalogo.
+[ruota]             # 0: Magnum 500 del listino Ford, cinque razze di acciaio cromato, sottili
+raggio = 0.337
+larghezza = 0.205
+cerchio = 0.204
+fascia = "nera"
+fascia_bianca = [0.262, 0.274]
+fessure = 5
+fessure_raggi = [0.066, 0.176]
+fessure_larghezza = 0.60
+borchia = 0.036
+dadi = 5
+dadi_raggio = 0.054
+
+[[altra_ruota]]     # 1: Shelby da 15 x 7, di serie. Cinque razze larghe di alluminio nel canale cromato
+fessure = 5
+fessure_raggi = [0.082, 0.172]
+fessure_larghezza = 0.46
+borchia = 0.046
+dadi = 5
+dadi_raggio = 0.064
+verniciata = true
+
+[[altra_ruota]]     # 2: Minilite di magnesio, otto razze corte
+cerchio = 0.206
+fessure = 8
+fessure_raggi = [0.080, 0.178]
+fessure_larghezza = 0.58
+borchia = 0.036
+dadi = 5
+dadi_raggio = 0.056
+verniciata = true
+
+[[altra_ruota]]     # 3: acciaio largo da corsa con la coppetta, fori tondi e niente vanità
+cerchio = 0.202
+fessure = 12
+fessure_raggi = [0.128, 0.160]
+fessure_larghezza = 0.44
+borchia = 0.070
+dadi = 0
+verniciata = true
+
+[colori]            # listino Shelby 1969 (Classic Industries); gli ultimi tre sono da officina
+giallo_grabber = [238, 186, 36]
+blu_grabber = [40, 118, 188]
+arancio_grabber = [226, 92, 30]
+verde_grabber = [58, 150, 74]
+rosso_candyapple = [172, 18, 26]
+bordeaux_royal = [92, 22, 34]
+verde_black_jade = [22, 50, 42]
+blu_acapulco = [24, 66, 124]
+azzurro_gulfstream = [36, 128, 132]
+argento_silver_jade = [146, 164, 148]
+grigio_pastel = [178, 180, 172]
+candy_mandarino = [206, 66, 12]
+metalflake_ciliegia = [142, 14, 62]
+grigio_primer = [112, 114, 112]
+
+[[linea]]
+nome = "fondo"
+punti = [[-0.860, 0.600, 0.300], [-0.450, 0.700, 0.250], [0.000, 0.740, 0.225], [0.500, 0.790, 0.200], [2.100, 0.790, 0.200], [2.750, 0.740, 0.230], [3.680, 0.640, 0.350]]
+[[linea]]
+nome = "soglia"
+spigolo = false
+punti = [[-0.900, 0.750, 0.410], [-0.450, 0.812, 0.370], [0.000, 0.838, 0.335], [0.500, 0.846, 0.295], [2.200, 0.850, 0.295], [2.743, 0.858, 0.335], [3.735, 0.765, 0.450]]
+[[linea]]
+nome = "spigolo"
+spigolo = false
+punti = [[-0.948, 0.812, 0.560], [-0.450, 0.868, 0.640], [0.000, 0.886, 0.670], [0.600, 0.880, 0.668], [1.200, 0.872, 0.664], [1.900, 0.876, 0.670], [2.300, 0.896, 0.690], [2.750, 0.913, 0.706], [3.300, 0.902, 0.706], [3.780, 0.852, 0.690]]
+[[linea]]
+nome = "cresta"
+punti = [[-0.984, 0.812, 0.776], [-0.450, 0.844, 0.822], [0.000, 0.854, 0.846], [0.600, 0.844, 0.862], [1.200, 0.832, 0.866], [1.850, 0.834, 0.878], [2.180, 0.852, 0.914], [2.550, 0.876, 0.950], [2.950, 0.878, 0.954], [3.400, 0.856, 0.944], [3.795, 0.824, 0.954]]
+[[linea]]
+nome = "cintura"
+punti = [[-0.987, 0.756, 0.798], [-0.450, 0.774, 0.846], [0.000, 0.778, 0.872], [0.500, 0.778, 0.888], [0.800, 0.774, 0.902], [1.300, 0.768, 0.908], [1.900, 0.765, 0.916], [2.200, 0.768, 0.942], [2.600, 0.768, 0.972], [3.000, 0.764, 0.974], [3.420, 0.754, 0.966], [3.640, 0.746, 0.976], [3.815, 0.740, 1.016]]
+[[linea]]
+nome = "gronda"
+punti = [[-0.988, 0.694, 0.806], [-0.450, 0.698, 0.854], [0.300, 0.704, 0.898], [0.800, 0.716, 0.920, 1], [1.350, 0.590, 1.192, 1], [1.700, 0.596, 1.228], [2.050, 0.606, 1.214], [2.450, 0.628, 1.146], [2.900, 0.660, 1.052], [3.300, 0.684, 0.982], [3.470, 0.690, 0.966], [3.640, 0.692, 0.982], [3.820, 0.692, 1.030]]
+[[linea]]
+nome = "colmo"
+punti = [[-0.990, 0.0, 0.820], [-0.450, 0.0, 0.872], [0.200, 0.0, 0.918], [0.620, 0.0, 0.940, 1], [1.270, 0.0, 1.244, 1], [1.650, 0.0, 1.285], [2.000, 0.0, 1.272], [2.400, 0.0, 1.206], [2.900, 0.0, 1.096], [3.300, 0.0, 1.002], [3.470, 0.0, 0.976], [3.640, 0.0, 0.990], [3.822, 0.0, 1.036]]
+
+# ---- zone che si ridipingono
+[[segno]]   # cofano: la freccia nera da drag che prende tutte e cinque le bocche
+vista = "sopra"
+materia = "livrea"
+poligono = [[-1.000, -0.300], [-1.000, 0.230], [-0.300, 0.560], [0.560, 0.600], [0.560, -0.300]]
+[[segno]]   # e il codino, da spigolo a spigolo
+vista = "sopra"
+materia = "livrea"
+poligono = [[3.420, -0.300], [3.500, 0.750], [3.900, 0.750], [3.900, -0.300]]
+[[segno]]
+vista = "retro"
+materia = "livrea"
+poligono = [[-0.900, 0.906], [0.900, 0.906], [0.900, 1.100], [-0.900, 1.100]]
+[[segno]]   # minigonna: bassa dietro la ruota davanti, sale a mazza da hockey verso la presa del fianco
+materia = "fianchi"
+poligono = [[0.300, 0.150], [0.300, 0.395], [1.700, 0.430], [2.020, 0.560], [2.160, 0.790], [2.300, 0.790], [2.360, 0.680], [2.520, 0.660], [2.520, 0.150]]
+
+# ---- fiancata
+[[segno]]   # la fascia riflettente, da un capo all'altro, con i due filetti
+materia = "vernice2"
+poligono = [[-0.930, 0.734], [-0.450, 0.734], [0.000, 0.734], [1.200, 0.734], [2.150, 0.740], [2.750, 0.752], [3.720, 0.756], [3.720, 0.672], [2.750, 0.668], [2.150, 0.656], [1.200, 0.648], [0.000, 0.644], [-0.450, 0.614], [-0.930, 0.612]]
+[[segno]]
+materia = "vernice2"
+linea = [[-0.930, 0.757], [0.000, 0.757], [1.200, 0.757], [2.150, 0.763], [2.750, 0.775], [3.720, 0.779]]
+spessore = 0.012
+[[segno]]
+materia = "vernice2"
+linea = [[-0.930, 0.590], [-0.450, 0.592], [0.000, 0.621], [1.200, 0.625], [2.150, 0.633], [2.750, 0.645], [3.720, 0.649]]
+spessore = 0.012
+# GT 500: la lamiera che si vede sotto la fascia
+[[segno]]
+materia = "vernice"
+linea = [[-0.810, 0.716], [-0.868, 0.716], [-0.868, 0.632], [-0.810, 0.632], [-0.810, 0.674], [-0.839, 0.674]]
+spessore = 0.015
+parola = [-0.880, -0.430]
+[[segno]]
+materia = "vernice"
+linea = [[-0.780, 0.716], [-0.722, 0.716]]
+spessore = 0.015
+parola = [-0.880, -0.430]
+[[segno]]
+materia = "vernice"
+linea = [[-0.751, 0.716], [-0.751, 0.632]]
+spessore = 0.015
+parola = [-0.880, -0.430]
+[[segno]]
+materia = "vernice"
+linea = [[-0.618, 0.716], [-0.676, 0.716], [-0.676, 0.678], [-0.618, 0.678], [-0.618, 0.632], [-0.676, 0.632]]
+spessore = 0.015
+parola = [-0.880, -0.430]
+[[segno]]
+materia = "vernice"
+linea = [[-0.590, 0.632], [-0.532, 0.632], [-0.532, 0.716], [-0.590, 0.716], [-0.590, 0.632]]
+spessore = 0.015
+parola = [-0.880, -0.430]
+[[segno]]
+materia = "vernice"
+linea = [[-0.504, 0.632], [-0.446, 0.632], [-0.446, 0.716], [-0.504, 0.716], [-0.504, 0.632]]
+spessore = 0.015
+parola = [-0.880, -0.430]
+[[segno]]   # vetro della porta, senza deflettore
+materia = "vetro"
+poligono = [[0.960, 0.932], [1.390, 1.168], [1.700, 1.196], [2.060, 1.188], [2.110, 0.944]]
+bordo = 0.012
+[[segno]]   # il vetrino a triangolo
+materia = "vetro"
+poligono = [[2.150, 0.956], [2.105, 1.180], [2.270, 1.152], [2.470, 1.080], [2.590, 1.010], [2.540, 0.984]]
+bordo = 0.012
+[[segno]]   # porta
+linea = [[0.745, 0.902], [0.725, 0.600], [0.765, 0.285], [2.000, 0.280], [2.105, 0.480], [2.135, 0.700], [2.130, 0.928]]
+spessore = 0.014
+[[segno]]   # maniglia a filo
+materia = "cromo"
+linea = [[1.900, 0.818], [2.040, 0.822]]
+spessore = 0.022
+[[segno]]   # spigolo del parafango davanti
+materia = "piega"
+linea = [[-0.970, 0.784], [-0.450, 0.828], [0.000, 0.852], [0.600, 0.868], [1.200, 0.872], [1.900, 0.886]]
+spessore = 0.014
+tono = 2.6
+[[segno]]   # presa dei freni davanti: la conca corre fino al passaruota
+materia = "piega"
+poligono = [[-0.640, 0.572], [-0.400, 0.566], [-0.370, 0.520], [-0.400, 0.476], [-0.640, 0.470]]
+tono = -2.6
+[[segno]]
+materia = "nero"
+poligono = [[-0.655, 0.570], [-0.560, 0.568], [-0.575, 0.474], [-0.655, 0.470]]
+[[segno]]
+materia = "piega"
+linea = [[-0.655, 0.460], [-0.400, 0.466]]
+spessore = 0.013
+tono = 3.4
+[[segno]]   # la presa del fianco, dove le altre SportsRoof hanno la finta: qui porta aria ai freni
+materia = "piega"
+poligono = [[2.240, 0.900], [2.560, 0.906], [2.800, 0.912], [2.560, 0.856], [2.240, 0.812]]
+tono = -3.0
+[[segno]]
+materia = "nero"
+poligono = [[2.180, 0.900], [2.330, 0.902], [2.290, 0.812], [2.180, 0.808]]
+[[segno]]
+materia = "piega"
+linea = [[2.180, 0.800], [2.330, 0.808], [2.560, 0.846], [2.800, 0.902]]
+spessore = 0.014
+tono = 3.6
+[[segno]]   # la gobba sopra la ruota dietro
+materia = "piega"
+linea = [[2.200, 0.916], [2.550, 0.948], [2.950, 0.952], [3.400, 0.942], [3.790, 0.950]]
+spessore = 0.016
+tono = 2.8
+[[segno]]   # la piega bassa del fianco
+materia = "piega"
+linea = [[0.420, 0.470], [1.200, 0.452], [2.100, 0.470], [2.330, 0.520]]
+spessore = 0.016
+tono = -1.8
+[[segno]]   # labbro del brancardo
+materia = "retromarcia"
+linea = [[0.430, 0.240], [2.330, 0.238]]
+spessore = 0.014
+
+# ---- cofano, vetri, coda
+[[segno]]   # parabrezza
+vista = "sopra"
+materia = "vetro"
+poligono = [[0.625, -0.300], [0.660, 0.400], [0.760, 0.640], [0.860, 0.690], [1.340, 0.560], [1.285, 0.350], [1.262, -0.300]]
+bordo = 0.014
+[[segno]]   # lunotto
+vista = "sopra"
+materia = "vetro"
+poligono = [[2.240, -0.300], [2.255, 0.480], [2.300, 0.520], [3.040, 0.575], [3.110, 0.480], [3.130, -0.300]]
+bordo = 0.016
+[[segno]]   # cofano di vetroresina
+vista = "sopra"
+linea = [[-0.960, 0.610], [0.480, 0.640], [0.560, 0.600]]
+spessore = 0.020
+[[segno]]   # griglia dell'aria davanti al parabrezza
+vista = "sopra"
+materia = "nero"
+poligono = [[0.560, -0.300], [0.560, 0.600], [0.610, 0.600], [0.640, 0.400], [0.612, 0.000], [0.612, -0.300]]
+[[segno]]   # cinque bocche NACA. La centrale soffia nel quadricorpo
+vista = "sopra"
+materia = "piega"
+poligono = [[-0.850, 0.000], [-0.643, 0.068], [-0.515, 0.150], [-0.515, -0.150], [-0.643, -0.068]]
+tono = -4.0
+[[segno]]
+vista = "sopra"
+materia = "nero"
+poligono = [[-0.515, -0.150], [-0.515, 0.150], [-0.390, 0.150], [-0.390, -0.150]]
+[[segno]]
+vista = "sopra"
+materia = "piega"
+linea = [[-0.378, -0.150], [-0.378, 0.150]]
+spessore = 0.030
+tono = 4.0
+[[segno]]   # le due davanti portano aria al motore
+vista = "sopra"
+materia = "piega"
+poligono = [[-0.420, 0.400], [-0.240, 0.447], [-0.145, 0.505], [-0.145, 0.295], [-0.240, 0.353]]
+tono = -4.0
+[[segno]]
+vista = "sopra"
+materia = "nero"
+poligono = [[-0.145, 0.295], [-0.145, 0.505], [-0.020, 0.505], [-0.020, 0.295]]
+[[segno]]
+vista = "sopra"
+materia = "piega"
+linea = [[-0.008, 0.295], [-0.008, 0.505]]
+spessore = 0.030
+tono = 4.0
+[[segno]]   # le due dietro sono rovesciate: da lì il calore esce
+vista = "sopra"
+materia = "piega"
+poligono = [[0.460, 0.400], [0.280, 0.447], [0.185, 0.505], [0.185, 0.295], [0.280, 0.353]]
+tono = -4.0
+[[segno]]
+vista = "sopra"
+materia = "nero"
+poligono = [[0.185, 0.295], [0.185, 0.505], [0.060, 0.505], [0.060, 0.295]]
+[[segno]]
+vista = "sopra"
+materia = "piega"
+linea = [[0.048, 0.295], [0.048, 0.505]]
+spessore = 0.030
+tono = 4.0
+[[segno]]   # giunto del baule
+vista = "sopra"
+linea = [[3.230, 0.000], [3.240, 0.560], [3.300, 0.610], [3.810, 0.600]]
+spessore = 0.020
+[[segno]]   # il labbro del codino prende luce
+vista = "sopra"
+materia = "piega"
+linea = [[3.780, 0.000], [3.780, 0.740]]
+spessore = 0.050
+tono = 2.8
+
+# ---- frontale
+[[segno]]   # la bocca
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.300, 0.782], [0.752, 0.764], [0.790, 0.730], [0.784, 0.604], [0.744, 0.570], [-0.300, 0.570]]
+bordo = 0.018
+[[segno]]   # la rete
+vista = "fronte"
+materia = "griglia"
+poligono = [[-0.300, 0.758], [0.520, 0.750], [0.520, 0.592], [-0.300, 0.592]]
+passo = 0.012
+[[segno]]   # presa sotto il paraurti
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.300, 0.440], [0.420, 0.440], [0.400, 0.360], [-0.300, 0.360]]
+[[segno]]   # fendinebbia Lucas, rettangolari
+vista = "fronte"
+materia = "faro"
+poligono = [[0.460, 0.345], [0.640, 0.350], [0.640, 0.435], [0.460, 0.435]]
+bordo = 0.010
+[[segno]]   # frecce
+vista = "fronte"
+materia = "ambra"
+poligono = [[0.675, 0.390], [0.740, 0.395], [0.740, 0.430], [0.675, 0.430]]
+
+# ---- coda
+[[segno]]   # pannello nero fra le luci
+vista = "retro"
+materia = "nero"
+poligono = [[-0.300, 0.888], [0.796, 0.882], [0.806, 0.752], [-0.300, 0.752]]
+[[segno]]   # luci della Thunderbird: lunghe, orizzontali, tre celle che si accendono in fila
+vista = "retro"
+materia = "rosso"
+poligono = [[0.350, 0.770], [0.774, 0.770], [0.766, 0.866], [0.350, 0.870]]
+bordo = 0.014
+[[segno]]
+vista = "retro"
+materia = "retromarcia"
+linea = [[0.490, 0.772], [0.490, 0.866]]
+spessore = 0.012
+[[segno]]
+vista = "retro"
+materia = "retromarcia"
+linea = [[0.630, 0.772], [0.630, 0.866]]
+spessore = 0.012
+[[segno]]   # SHELBY
+vista = "retro"
+materia = "retromarcia"
+poligono = [[-0.310, 0.778], [0.310, 0.778], [0.310, 0.862], [-0.310, 0.862]]
+testo = "SHELBY"
+[[segno]]   # targa: dietro c'è il bocchettone
+vista = "retro"
+materia = "targa"
+poligono = [[-0.155, 0.600], [0.155, 0.600], [0.155, 0.708], [-0.155, 0.708]]
+bordo = 0.006
+[[segno]]   # retromarcia
+vista = "retro"
+materia = "retromarcia"
+poligono = [[0.400, 0.400], [0.540, 0.402], [0.540, 0.445], [0.400, 0.443]]
+bordo = 0.007
+[[segno]]   # l'incavo dello scarico
+vista = "retro"
+materia = "nero"
+poligono = [[-0.200, 0.455], [0.200, 0.455], [0.180, 0.340], [-0.180, 0.340]]
+
+# ---- pezzi in rilievo
+[[tubo]]   # fari
+asse = [[-1.010, 0.645, 0.668], [-0.930, 0.645, 0.668]]
+specchio = true
+uovo = true
+alto = 0.090
+largo = 0.090
+[[tubo]]
+asse = [[-1.024, 0.645, 0.668], [-0.940, 0.645, 0.668]]
+specchio = true
+uovo = true
+alto = 0.074
+largo = 0.074
+materia = "faro"
+[[tubo]]   # la cornice della bocca, tutta un pezzo
+asse = [[-1.034, 0.0, 0.786], [-1.022, 0.400, 0.782], [-1.004, 0.720, 0.772], [-0.990, 0.790, 0.738], [-0.970, 0.790, 0.610], [-0.976, 0.744, 0.570], [-1.004, 0.400, 0.566], [-1.014, 0.0, 0.566]]
+specchio = true
+alto = 0.022
+largo = 0.022
+[[tubo]]   # il cobra nella calandra, solo a sinistra
+asse = [[-1.030, 0.320, 0.615], [-1.034, 0.290, 0.645], [-1.036, 0.330, 0.690], [-1.036, 0.295, 0.725]]
+alto = 0.014
+largo = 0.014
+materia = "retromarcia"
+[[tubo]]   # paraurti anteriore
+asse = [[-0.680, 0.888, 0.510], [-0.850, 0.862, 0.508], [-0.975, 0.770, 0.506], [-1.016, 0.500, 0.505], [-1.030, 0.250, 0.505], [-1.034, 0.0, 0.505]]
+chiudi_a_specchio = true
+alto = 0.034
+largo = 0.026
+[[tubo]]   # il labbro della presa sul fianco: sporge due dita
+asse = [[2.250, 0.872, 0.905], [2.400, 0.886, 0.908], [2.580, 0.888, 0.914], [2.780, 0.880, 0.924]]
+specchio = true
+alto = 0.022
+largo = 0.030
+materia = "vernice"
+[[tubo]]   # paraurti posteriore
+asse = [[3.360, 0.905, 0.535], [3.600, 0.880, 0.530], [3.770, 0.800, 0.526], [3.812, 0.500, 0.524], [3.822, 0.250, 0.524], [3.824, 0.0, 0.524]]
+chiudi_a_specchio = true
+alto = 0.034
+largo = 0.026
+[[tubo]]   # scarico centrale a due bocche
+asse = [[3.640, 0.070, 0.398], [3.830, 0.070, 0.398]]
+specchio = true
+alto = 0.036
+largo = 0.056
+[[tubo]]
+asse = [[3.822, 0.070, 0.398], [3.836, 0.070, 0.398]]
+specchio = true
+alto = 0.024
+largo = 0.042
+materia = "nero"
+[[tubo]]   # retrovisore da corsa, in tinta
+asse = [[1.030, 0.790, 0.900], [1.010, 0.880, 0.955]]
+alto = 0.014
+largo = 0.014
+materia = "vernice"
+[[tubo]]
+asse = [[0.930, 0.892, 0.972], [1.060, 0.896, 0.972]]
+alto = 0.042
+largo = 0.048
+materia = "vernice"

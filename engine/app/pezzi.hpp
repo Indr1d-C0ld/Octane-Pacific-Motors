@@ -24,6 +24,7 @@ struct Scelta {
     int figura = 0;                             // quale disegno sul motore in sezione; per le camme, quanto zoppica il minimo
     std::string motore;                         // se la scelta è un altro motore: il suo disegno in sezione
     int presa = -1;                             // e la presa d'aria che ha di serie
+    std::string scoppi;                         // e il suo ordine d'accensione, se non è quello del motore di fabbrica: cambia la voce
     int ruote = -1;                             // il disegno del cerchio che monta (data/modelli: 0 di fabbrica, poi le altre ruote)
     bool soffia = false;                        // un compressore: si sente
     std::array<double, 2> ribasso{0, 0};        // m, davanti e dietro: positivo se la cassa scende
@@ -125,7 +126,8 @@ struct Catalogo {
 };
 
 // La scheda dell'auto montata così. Prima i valori assoluti, poi fattori e aggiunte, poi tarature e usura: l'ordine dei pezzi non conta
-Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m);
+Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, const std::vector<const std::vector<Modifica>*>& guasti = {});   // i guasti pesano per ultimi
+Modifica leggi_guasto(const std::string& riga);   // «motore.potenza_hp * 0.93»: solo * + -; lancia std::runtime_error se il campo non c'è
 std::array<double, 2> ribasso(const Catalogo& c, const Montaggio& m);
 Voce voce(const Catalogo& c, const Montaggio& m, const Scheda& s);   // come suona
 struct Figure { std::string motore; int presa = 0, scarico = 0; };

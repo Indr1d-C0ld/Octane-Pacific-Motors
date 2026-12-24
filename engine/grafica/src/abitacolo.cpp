@@ -241,6 +241,11 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
         const bool chiara = plancia_ == "bianco" || plancia_ == "trapuntato_bianco";
         piccolo.doppio().disegna(strato_, cassetto_.x + cassetto_.w / 2, cassetto_.y + cassetto_.h - 27, scritta_, chiara ? std::uint8_t{VETRO * 16 + 2} : std::uint8_t{CROMO * 16 + 14}, Allinea::centro, chiara ? std::uint8_t{NEUTRO * 16 + 10} : std::uint8_t{0});   // una targhetta cromata, non la mascherina delle casse
     }
+    if (gruppo_.w) {
+        const auto c = tondo(gruppo_, static_cast<float>(std::min(gruppo_.h / 2 - 1, 26)));
+        mano.campitura(c, [&](Punto2 p) { return superficie(gruppo_materia_, p, static_cast<float>(gruppo_.y), static_cast<float>(gruppo_.y + gruppo_.h)); });
+        mano.tondino(c, 3.0f, true, "cromo");
+    }
     if (radio_.w) {   // autoradio: scala, due manopole, cinque tasti
         mano.campitura(tondo(radio_, 5), [&](Punto2 p) { return Tinta{CROMO, p.y < static_cast<float>(radio_.y + 3) ? 15.0f : std::fmod(p.y, 4.0f) < 1.0f ? 8.0f : 11.0f}; });
         const bool ritta = radio_.h > radio_.w;   // nella Sting Ray l'autoradio sta in piedi: scala verticale, manopole sotto
@@ -257,13 +262,8 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
         for (const int x : {radio_.x + 12, radio_.x + radio_.w - 12}) mano.sfera(static_cast<float>(x), static_cast<float>(ritta ? radio_.y + radio_.h - 14 : radio_.y + 16), 7, "cromo");
         for (int i = 0; i < 5 && !ritta; ++i) mano.campitura(tondo({v.x + 1 + i * (v.w / 5), radio_.y + radio_.h - 14, v.w / 5 - 3, 8}, 2), [&](Punto2 p) { return Tinta{NEUTRO, p.y < static_cast<float>(radio_.y + radio_.h - 11) ? 15.0f : 9.0f}; });
     }
-    if (gruppo_.w) {
-        const auto c = tondo(gruppo_, static_cast<float>(std::min(gruppo_.h / 2 - 1, 26)));
-        mano.campitura(c, [&](Punto2 p) { return superficie(gruppo_materia_, p, static_cast<float>(gruppo_.y), static_cast<float>(gruppo_.y + gruppo_.h)); });
-        mano.tondino(c, 3.0f, true, "cromo");
-    }
-    // gli strumenti aggiunti sulla colonna hanno il loro sostegno, dietro a tutti gli altri, e il loro guscio
-    const auto fuori = [&](const Strumento& s) { return gruppo_.w == 0 || s.y < gruppo_.y || s.x < gruppo_.x || s.x > gruppo_.x + gruppo_.w; };
+    // gli strumenti aggiunti sulla colonna hanno il loro sostegno, dietro a tutti gli altri, e il loro guscio; quelli incassati nella plancia no
+    const auto fuori = [&](const Strumento& s) { return s.incassato ? false : gruppo_.w == 0 || s.y < gruppo_.y || s.x < gruppo_.x || s.x > gruppo_.x + gruppo_.w; };
     for (const Strumento& s : strumenti_)
         if (fuori(s)) mano.tondino({{static_cast<float>(s.x), static_cast<float>(s.y + s.r)}, {static_cast<float>(s.x + volante_x_) * 0.5f, static_cast<float>(s.y + s.r + 44)}}, 7, false, "cromo");
     for (const Strumento& s : strumenti_) {
@@ -317,7 +317,11 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     // specchietto
     const Rettangolo& s = specchio;
     const float sx = static_cast<float>(s.x) + static_cast<float>(s.w) * 0.5f;
-    mano.tondino({{sx, -8}, {sx, static_cast<float>(s.y) - 4}}, 5, false, "cromo"), mano.sfera(sx, static_cast<float>(s.y) - 9, 8, "cromo");
+    if (specchio_in_piedi_) {   // poggia sulla plancia: gambo corto e piede tondo
+        const float base = static_cast<float>(sopra_) + 5;
+        mano.tondino({{sx, static_cast<float>(s.y + s.h) + 3}, {sx, base}}, 5, false, "cromo"), mano.sfera(sx, base - 1, 10, "cromo");
+    } else
+        mano.tondino({{sx, -8}, {sx, static_cast<float>(s.y) - 4}}, 5, false, "cromo"), mano.sfera(sx, static_cast<float>(s.y) - 9, 8, "cromo");
     mano.campitura(tondo({s.x - 5, s.y - 5, s.w + 10, s.h + 10}, 8), [](Punto2) { return Tinta{VETRO, 0.0f}; });
     mano.tondino(tondo({s.x - 3, s.y - 3, s.w + 6, s.h + 6}, 7), 3.2f, true, "cromo");
     // la riga di stato in fondo, della stessa mano delle fasce delle viste esterne
@@ -537,7 +541,7 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                 const float luce = u + v > 11 ? -1.0f : u + v < -13 ? 1.0f : 0.0f;
                 if (dadi_ == "rossi") mano.punto(x, y, punto ? Tinta{SISTEMA, 0} : Tinta{LUCI, luce < 0 ? 2.0f : luce > 0 ? 5.0f : 3.0f});
                 else if (dadi_ == "bianchi") mano.punto(x, y, punto ? Tinta{SISTEMA, 0} : Tinta{NEUTRO, 12.0f + 2.5f * luce});
-                else if (dadi_ == "azzurri") mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{CIELO, 7.0f + 3.0f * luce});
+                else if (dadi_ == "azzurri") mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{MARE, 11.0f + 2.5f * luce});
                 else if (dadi_ == "verdi") mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{CIPRESSO, 7.0f + 3.0f * luce});
                 else mano.punto(x, y, punto ? Tinta{NEUTRO, 15.0f} : Tinta{VETRO, 3.0f + 2.0f * luce});
             });

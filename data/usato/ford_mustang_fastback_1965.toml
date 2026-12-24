@@ -1,0 +1,120 @@
+# Ford Mustang Fastback 1965, 289 codice A. Fascia e difetti: grado C.
+versione = 1
+fascia = [800, 1800]
+rarita = 1
+km = [40000, 130000]
+
+[[difetto]]
+id = "torri_crepate"
+nome = "TORRI DELLE MOLLE APERTE"
+zona = "cofano"
+segno = "Dove le sospensioni si attaccano al vano motore la vernice è spaccata in una riga che gira intorno."
+testo = "Le torri anteriori cedono e si avvicinano fra loro. Con quelle, si muove tutto l'avantreno."
+costo = 110
+cambia = ["gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn + 0.06"]
+
+[[difetto]]
+id = "cowl_acqua"
+nome = "PRESA D'ARIA MARCIA"
+zona = "dentro"
+segno = "Dopo la pioggia, il tappeto dalla parte del passeggero è bagnato e quello del guidatore no."
+testo = "L'acqua entra dalla griglia sotto il parabrezza e buca il fondo. Per arrivarci si smonta mezza auto."
+costo = 90
+
+[[difetto]]
+id = "pavimento"
+nome = "FONDO RATTOPPATO"
+zona = "sotto"
+segno = "Un pezzo di targa dell'Oregon è rivettato dove dovrebbe esserci la scocca."
+testo = "La toppa tiene i piedi all'asciutto, non la carrozzeria insieme."
+costo = 65
+cambia = ["gomme.aderenza * 0.98"]
+
+[[difetto]]
+id = "rinvio_sterzo"
+nome = "STERZO CON IL GIOCO"
+zona = "prova"
+segno = "Il volante si muove per tre dita prima che la strada se ne accorga."
+testo = "Boccola del rinvio finita e scatola lenta. Dritta ci va, ma ogni tanto bisogna ricordarglielo."
+costo = 44
+cambia = ["sterzo.rapporto * 1.10", "gomme.aderenza * 0.98"]
+
+[[difetto]]
+id = "carburatore_autolite"
+nome = "GALLEGGIANTE BUCATO"
+zona = "cofano"
+segno = "Spegnendo e guardando dentro la gola, continua a gocciolare anche quando dovrebbe avere smesso."
+testo = "Il galleggiante si è riempito e il livello è troppo alto. Il motore nuota nella benzina."
+costo = 16
+cambia = ["motore.potenza_hp * 0.94", "motore.ritardo_gas_s * 1.30"]
+
+[[difetto]]
+id = "tamburi_vetrificati"
+nome = "FERODI VETRIFICATI"
+zona = "prova"
+segno = "Alla seconda frenata forte il pedale è duro, ma l'auto continua a pensare ad altro."
+testo = "I tamburi da dieci pollici si sono scaldati troppo e i ceppi sono lucidi come uno specchio."
+costo = 36
+cambia = ["freni.decelerazione_g * 0.83"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le tre feritoie dietro la porta si aprono e si chiudono davvero, con una levetta."
+testo = "Sul fastback sono prese d'aria vere. Sulle altre Mustang al loro posto c'è un vetro."
+
+[[normale]]
+zona = "fuori"
+segno = "La presa d'aria sul fianco, davanti alla ruota dietro, è chiusa."
+testo = "È finta su tutte. Dalla fabbrica usciva solo il disegno: quelle aperte le faceva Shelby."
+
+[[normale]]
+zona = "cofano"
+segno = "Una barra di ferro va da una torre all'altra passando sopra il motore, e intralcia tutto."
+testo = "È il rinforzo di fabbrica, e deve restare lì. Chi l'ha tolto per comodità se n'è pentito."
+
+[[normale]]
+zona = "sotto"
+segno = "Le molle davanti stanno sopra il braccio, non sotto, e puntano contro il cofano."
+testo = "Viene dalla Falcon: il braccio di sotto è sottile e a reggere è quello di sopra."
+
+[[normale]]
+zona = "dentro"
+segno = "Il tachimetro è una striscia orizzontale, come quello di una berlina qualsiasi."
+testo = "Nel '65 quasi tutte avevano il quadro della Falcon. I cinque strumenti tondi erano della GT."
+
+[[normale]]
+zona = "prova"
+segno = "Passando sui binari dietro si sente un salto secco, tutto in un pezzo."
+testo = "Ponte rigido e balestre corte. Ci si abitua, e i passeggeri imparano a tenersi."
+
+[[annuncio]]
+chi = "studente"
+testo = "MUSTANG '65 fastback. Mi ha portato al mare e a molte manifestazioni. È pronta per una vita nuova."
+stato = [0.35, 0.70]
+storia = "Il baule sa di patchouli. Il sedile dietro, di patchouli e cane."
+
+[[annuncio]]
+chi = "maestra"
+testo = "Ford Mustang 1965, tenuta con cura. I miei alunni la votano come seconda macchina più bella del parcheggio."
+stato = [0.65, 0.90]
+storia = "Comprata con il primo anno di stipendi. Mai parcheggiata sotto un albero di mirtilli."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "La MUSTANG! Quella vera! Un milione di americani non può sbagliarsi! Lei vuole essere il milionesimo e uno?"
+stato = [0.25, 0.60]
+storia = "Ex noleggio dell'aeroporto. Quattordici guidatori diversi alla settimana, tutti in ritardo."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "FASTBACK '65, Hi-Po codice K, Hurst, assetto GT. Prende le Corvette di sorpresa. La sorpresa è metà del lavoro."
+stato = [0.50, 0.80]
+storia = "Assemblata con i pezzi di due Mustang e la pazienza di una fidanzata, ormai ex."
+pezzi = { monoblocco = "289 HI-PO, CODICE K", leva = "HURST", assetto = "GT" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Ford sportiva del 1965, rossa. Harold l'ha comprata a sessantun anni. Non ne abbiamo mai parlato davvero."
+stato = [0.70, 0.94]
+storia = "Un solo proprietario, che la chiamava per nome quando credeva di essere solo."
+colore = "rosso_rangoon"

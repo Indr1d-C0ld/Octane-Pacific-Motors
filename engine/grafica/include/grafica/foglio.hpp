@@ -1,5 +1,6 @@
 #pragma once
 // I fogli di sprite: PNG a 256 colori con accanto un elenco di testo (.fgl) che dice dove sta ogni disegno e dov'è la sua ancora, il punto che tocca terra.
+// Quelli delle auto sono tanti e grandi: stanno in fogli stretti (.fgs, grafica/strizza.hpp). Se accanto c'è il PNG, vale il PNG: così si ritoccano a mano.
 // Ogni oggetto è disegnato a molte misure, e le auto anche da molte angolazioni: in gioco si sceglie la più vicina e si incolla.
 
 #include <algorithm>
@@ -36,8 +37,8 @@ void incolla(Tela& t, const Immagine& foglio, const std::vector<Vignetta>& strat
 
 class FoglioAuto {
 public:
-    // Un'auto intera sono 120 MB e un secondo di lettura. Chi la guida la vuole tutta subito; chi la guarda da fermo legge solo le pagine che gli servono
-    static FoglioAuto carica(const std::string& cartella);   // alta_1 … bassa_10, ognuno .png e .fgl: tutte, più di una alla volta
+    // Un'auto intera sono 120 MB. Chi la guida la vuole tutta subito; chi la guarda da fermo legge solo le pagine che gli servono
+    static FoglioAuto carica(const std::string& cartella);   // alta_1 … bassa_10, ognuna .fgs, oppure .png e .fgl: tutte, più di una alla volta
     static FoglioAuto apri(const std::string& cartella);     // ogni pagina quando la si chiede; se ne manca una lo dice adesso
     struct Vista {
         Vignetta scocca;
@@ -50,8 +51,7 @@ public:
     std::size_t viste() const;                               // quelle già in memoria
 
 private:
-    struct Pagina { std::string nome; std::once_flag letta; Immagine foglio; std::vector<Vista> viste; };
-    static void leggi(Pagina& p);
+    struct Pagina;
     const Pagina& pagina(bool alta, int gradino) const;
     std::array<std::array<std::shared_ptr<Pagina>, scala_sprite::GRADINI>, 2> pagine_;     // bassa, alta
 };

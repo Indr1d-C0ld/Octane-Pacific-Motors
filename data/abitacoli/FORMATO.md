@@ -7,6 +7,7 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `sguardo = [x, y, focale]` | dove cade l'orizzonte e quanto si vede; una focale più grande avvicina |
 | `occhio = [avanti, sinistra, alto]` | metri, spostamento rispetto agli occhi calcolati dalla sagoma dell'auto |
 | `specchio = [x, y, w, h]` | il vetro dello specchietto interno |
+| `specchio_in_piedi` | facoltativo, `true`: non pende dal tetto, sta su un gambo che poggia sulla plancia (Corvette 1956) |
 | `esterno = [x, y, raggio]` | specchietto tondo sulla porta; se manca non c'è |
 | `plancia` | `nero` (vinile a buccia) o `vernice` (lamiera del colore dell'auto) |
 | `sopra`, `sotto` | bordo alto della plancia e bordo basso della sua fascia |
@@ -29,7 +30,7 @@ Una voce o un valore sconosciuti fermano il caricamento del catalogo.
 
 `[[vetro]]`: `punti`, ciascuno `[x, y]` o `[x, y, raggio]` per smussare l'angolo, `cornice` (`cromo`, `nero`, `vernice`), `spessore`. Dai vetri si vede il mondo. Almeno uno.
 
-`[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri. `fondo` è `nero`, `chiaro` o `cono` (nero con il centro d'argento). Con `largo` lo strumento non è tondo: è un nastro orizzontale, largo due volte tanto. Il contagiri si mette solo se quell'auto l'aveva.
+`[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri, come un contagiri aggiunto; con `incassato = true` no: è l'orologio nel cassetto o nello scudo del passeggero. `fondo` è `nero`, `chiaro` o `cono` (nero con il centro d'argento). Con `largo` lo strumento non è tondo: è un nastro orizzontale, largo due volte tanto. Il contagiri si mette solo se quell'auto l'aveva.
 
 `[[tastiera]]`: `posto = [x, y, w, h]` e `tasti`, una colonna di pulsanti. Con `cambio = true` si accende il tasto della marcia: è la leva delle Chrysler a pulsanti.
 

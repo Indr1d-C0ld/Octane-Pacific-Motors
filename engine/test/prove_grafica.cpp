@@ -14,6 +14,7 @@
 #include "gara.hpp"
 #include "garage.hpp"
 #include "grafica/costa.hpp"
+#include "grafica/strizza.hpp"
 #include "guida.hpp"
 #include "notifiche.hpp"
 #include "nucleo/collaudo.hpp"
@@ -22,6 +23,7 @@
 #include "scritte.hpp"
 #include "suono.hpp"
 #include "telemetria.hpp"
+#include "usato.hpp"
 
 using namespace octane;
 
@@ -158,6 +160,54 @@ TEST_CASE("sprite: chi guarda da fermo legge solo le pagine che gli servono") {
     CHECK_THROWS_AS(FoglioAuto::apri(DATI + "/sprite/auto/trabant"), std::runtime_error);
 }
 
+TEST_CASE("sprite: un foglio stretto torna uguale, pixel per pixel") {
+    FoglioDisteso f;   // un foglio finto con quello che mette in difficoltà: viste gemelle, strati simili, doppi, un pixel solo, rumore, tutti i 256 indici
+    std::mt19937 caso(1932);
+    f.im.w = 300, f.im.h = 420, f.im.px.assign(300 * 420, 0);
+    const auto metti = [&](float angolo, const char* strato, int x, int y, int w, int h, auto colore) {
+        for (int j = 0; j < h; ++j)
+            for (int i = 0; i < w; ++i) f.im.px[static_cast<std::size_t>((y + j) * 300 + x + i)] = static_cast<std::uint8_t>(colore(i, j));
+        f.disegni.push_back({angolo, strato, {x, y, w, h, w / 2, h - 3}});
+    };
+    const auto lamiera = [](int i, int j) { return (i - 60) * (i - 60) + (j - 40) * (j - 40) < 1500 ? 192 + (i / 9 + ((i + j) & 1)) % 16 : 0; };
+    metti(0, "scocca", 0, 0, 120, 80, lamiera);
+    metti(20, "scocca", 120, 0, 120, 80, lamiera);
+    metti(-20, "scocca", 0, 80, 120, 80, [&](int i, int j) { return i > 70 && j > 30 && i < 80 ? 7 : lamiera(119 - i, j); });
+    metti(20, "ruote", 120, 80, 50, 50, [](int i, int j) { return 112 + (i * j) % 16; });
+    metti(20, "ruote_mosse", 170, 80, 50, 50, [](int i, int j) { return 112 + (i * j) % 16 * (j > 20); });
+    metti(20, "ruote1", 220, 80, 50, 50, [&](int, int) { return static_cast<int>(caso() & 255); });
+    metti(180, "ombra", 299, 419, 1, 1, [](int, int) { return 1; });
+    metti(-180, "gomme", 0, 200, 256, 200, [](int i, int j) { return j == 100 ? i : 0; });
+    f.disegni.push_back({-20, "ruote", f.disegni[3].v});
+    std::vector<std::uint8_t> z = strizza(f);
+    CHECK(z.size() < 6000);   // il rumore da solo ne vuole 2500
+    const auto torna = [&](const std::vector<std::uint8_t>& dati) {
+        FoglioStretto s(dati);
+        for (int k = s.blocchi() - 1; k >= 0; --k) s.distendi(k);
+        const FoglioDisteso& g = s.foglio();
+        REQUIRE(g.disegni.size() == f.disegni.size());
+        for (std::size_t i = 0; i < f.disegni.size(); ++i) {
+            const Disegno &p = f.disegni[i], &q = g.disegni[i];
+            CHECK((p.angolo == q.angolo && p.strato == q.strato && p.v.w == q.v.w && p.v.h == q.v.h && p.v.ax == q.v.ax && p.v.ay == q.v.ay));
+            for (int y = 0; y < p.v.h; ++y) CHECK(std::equal(f.im.riga(p.v.y + y) + p.v.x, f.im.riga(p.v.y + y) + p.v.x + p.v.w, g.im.riga(q.v.y + y) + q.v.x));
+        }
+    };
+    torna(z);
+    CHECK(z == strizza(f));   // e lo stesso foglio dà sempre lo stesso file
+    // un file rovinato si riconosce, in qualunque punto: mai un disegno sbagliato, mai un accesso fuori posto
+    int presi = 0, provati = 0;
+    for (std::size_t i = 0; i < z.size(); i += 7, ++provati) {
+        auto rotto = z;
+        rotto[i] ^= static_cast<std::uint8_t>(1 + (caso() & 127));
+        try {
+            FoglioStretto s(rotto);
+            for (int k = 0; k < s.blocchi(); ++k) s.distendi(k);
+        } catch (const std::runtime_error&) { ++presi; }
+    }
+    CHECK(presi >= provati - 2);   // gli ultimi byte della codifica possono non contare niente
+    for (const std::size_t n : {std::size_t{0}, std::size_t{3}, std::size_t{11}, z.size() / 2, z.size() - 1}) CHECK_THROWS_AS(FoglioStretto(std::vector(z.begin(), z.begin() + static_cast<std::ptrdiff_t>(n))), std::runtime_error);
+}
+
 TEST_CASE("sprite: due vedute vicine non sono la stessa") {   // l'auto gira davvero: fra un angolo e il prossimo il disegno cambia
     const FoglioAuto f = FoglioAuto::carica(DATI + "/sprite/auto/ford_mustang_fastback_1965");
     auto angoli = scala_sprite::angoli();
@@ -252,7 +302,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         l.mph = 0, l.giri = 3000;
         if (a.contagiri()) CHECK(diversi() > 20);
         else CHECK(diversi() == 0);
-        static const std::set<std::string> A_ORECCHIO{"plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958"};
+        static const std::set<std::string> A_ORECCHIO{"plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
+                                                       "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
@@ -608,7 +659,8 @@ TEST_CASE("partita: quello che si monta arriva in strada, e quello che si rompe 
 
 TEST_CASE("partita: il libretto passa di mano, si salva e si può riprendere") {
     const auto v = carica_piloti(DATI + "/piloti.toml");
-    const Rivale &milo = v[0], &dora = v[1];
+    const auto uno = [&](const char* id) -> const Rivale& { return *std::find_if(v.begin(), v.end(), [&](const Rivale& r) { return r.id == id; }); };
+    const Rivale &milo = uno("milo"), &dora = uno("dora");
     const auto dir = std::filesystem::temp_directory_path() / ("octane_libretti_" + solo_mio());
     const std::string f = (dir / "partita.toml").string();
     Partita p = Partita::carica(f);
@@ -700,9 +752,9 @@ TEST_CASE("garage: dai tasti alla partita") {
     CHECK(g.alzata() > 100);
     g.premi(T::indietro);
     CHECK(g.stanza() == Garage::Stanza::piazzale);
-    // con il mouse: il quarto pulsante porta in strada, l'ultimo paga la giornata
+    // con il mouse: il quarto pulsante porta in strada, il sesto paga la giornata
     g.disegna(prima);
-    g.clicca(749, 480);
+    g.clicca(690, 480);
     CHECK(p.cassa == Partita::CASSA_INIZIALE - 160 + Partita::PAGA);
     CHECK(g.uscita() == Garage::Uscita::resta);
     g.clicca(488, 480);
@@ -831,7 +883,7 @@ TEST_CASE("gara: la leva del cambio è di chi guida, negli altri livelli d'aiuto
 
 TEST_CASE("piloti: ognuno più forte del precedente, e tutti battibili") {
     const auto v = carica_piloti(DATI + "/piloti.toml");
-    REQUIRE(v.size() == 13);
+    REQUIRE(v.size() >= 13);
     const FoglioCose volti = FoglioCose::carica(DATI + "/sprite/piloti");
     const Carattere largo = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt").doppio();
     Banco banco;
@@ -938,10 +990,10 @@ TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontri
     g.disegna(a), g.clicca(359, 480);
     REQUIRE(g.stanza() == Garage::Stanza::pista);
     REQUIRE(g.sfidante());
-    CHECK(g.sfidante()->id == "milo");
+    CHECK(g.sfidante()->id == carica_piloti(DATI + "/piloti.toml").front().id);   // si comincia dal più lento
     g.assesta();
     g.premi(T::su);
-    CHECK(g.posta() == 0);                                   // Milo non scommette contro una Mustang
+    CHECK(g.posta() == 0);                                   // e il più lento non scommette contro una Mustang
     g.sfida("vega"), g.assesta(), g.premi(T::conferma);
     CHECK(g.uscita() == Garage::Uscita::resta);              // prima ne vanno battuti sei
     {
@@ -1152,6 +1204,324 @@ TEST_CASE("stile: si vede in tutte le viste e non cambia un numero") {
             }
         }
     }
+}
+
+// ---------------------------------------------------------------- l'usato
+
+namespace {
+std::string impronta_annuncio(const Annuncio& a) {   // tutto quello che deve restare fermo finché l'annuncio dura
+    std::ostringstream o;
+    o << a.chiave << '|' << a.chi->id << '|' << a.testo << '|' << a.storia << '|' << a.prezzo << '|' << a.minimo << '|' << a.esce << '|' << a.scade << '|' << a.auto_.colore << '|' << a.auto_.km << '|' << a.auto_.scalati << '|' << a.auto_.benzina;
+    for (const double x : a.auto_.montati.usura) o << '|' << x;
+    for (const int x : a.auto_.montati.pezzi) o << '|' << x;
+    for (const Guasto& g : a.auto_.guasti) o << '|' << g.id << g.si_scopre;
+    for (const Indizio& s : a.segni) o << '|' << s.testo;
+    return o.str();
+}
+std::vector<double> impronta_scheda(const Scheda& s) {   // tutti i numeri che un difetto può toccare
+    std::vector<double> v{s.motore.potenza, s.motore.omega_potenza, s.motore.coppia, s.motore.omega_coppia, s.motore.resa, s.motore.inerzia, s.motore.omega_minimo, s.motore.omega_massimo, s.motore.ritardo_gas,
+        s.trasmissione.ponte, s.trasmissione.rendimento, s.trasmissione.tempo_cambiata, s.trasmissione.coppia_frizione, s.trasmissione.omega_stallo, s.trasmissione.moltiplicazione, s.trasmissione.precarico, s.trasmissione.rampa,
+        s.telaio.massa, s.telaio.ripartizione, s.telaio.baricentro, s.gomme.aderenza, s.gomme.laterale, s.gomme.coda, s.gomme.rotolamento, s.gomme.rigidezza, s.gomme.deriva_picco, s.gomme.massa_ruota,
+        s.freni.decelerazione, s.freni.ripartizione, s.freni.massa_ant, s.freni.massa_post, s.aero.cx, s.aero.cz_ant, s.aero.cz_post, s.sterzo.rapporto, s.sterzo.angolo_massimo,
+        s.liquidi.acqua, s.liquidi.termostato, s.liquidi.ebollizione, s.liquidi.radiatore, s.liquidi.olio_minimo, s.liquidi.olio_valvola};
+    for (const DatiAsse* a : {&s.ant, &s.post}) for (const double x : {a->molla, a->barra, a->smorz_compressione, a->smorz_estensione, a->corsa, a->sterzata_rollio, a->cedevolezza}) v.push_back(x);
+    return v;
+}
+}  // namespace
+
+TEST_CASE("usato: il giornale esce due volte la settimana ed è lo stesso ogni volta che lo si apre") {
+    CHECK(primo_giorno(edizione(1)) == 1);
+    CHECK(std::string(nome_giorno(1)) == "LUNEDÌ");
+    for (int g = 1; g < 60; ++g) {
+        const int e = edizione(g);
+        CHECK(primo_giorno(e) <= g);
+        CHECK(primo_giorno(e + 1) > g);
+        const std::string n = nome_giorno(primo_giorno(e));
+        CHECK((n == "LUNEDÌ" || n == "GIOVEDÌ"));
+    }
+    std::map<std::string, std::string> visti;
+    std::map<std::string, std::pair<int, int>> durata;
+    for (int g = 1; g <= 40; ++g) {
+        const auto v = annunci(77, g);
+        CHECK(v.size() >= 4);
+        std::set<std::string> modelli;
+        for (std::size_t i = 0; i < v.size(); ++i) {
+            const Annuncio& a = v[i];
+            CHECK(a.esce <= g);
+            CHECK(a.scade >= g);
+            if (i) CHECK(v[i - 1].esce >= a.esce);
+            CHECK_MESSAGE(modelli.insert(a.auto_.tipo->id).second, "due " << a.auto_.tipo->id << " sul giornale del giorno " << g);
+            const std::string s = impronta_annuncio(a);
+            if (const auto [q, nuovo] = visti.emplace(a.chiave, s); !nuovo) CHECK(q->second == s);
+            CHECK(chiesto_oggi(a, g) <= a.prezzo);
+        }
+    }
+    CHECK(impronta_annuncio(annunci(77, 9)[0]) != impronta_annuncio(annunci(78, 9)[0]));
+}
+
+TEST_CASE("usato: ogni annuncio di ogni auto si può comporre, e i conti tornano") {
+    std::set<std::string> attesi, visti;
+    for (const std::string& id : Usato::modelli())
+        for (const Proposta& p : Usato::di(id).proposte) attesi.insert(id + "/" + p.chi);
+    CHECK(Usato::modelli().size() == modelli().size());   // chi si guida si compra e si vende
+    int affari = 0, bidoni = 0, quanti = 0, guasti = 0;
+    std::map<std::string, std::array<int, 2>> prezzi;
+    for (std::uint64_t seme = 1; seme < 400 && visti.size() < attesi.size(); ++seme)
+        for (int g = 1; g <= 60; g += 7)
+            for (const Annuncio& a : annunci(seme, g)) {
+                const Esemplare& e = a.auto_;
+                visti.insert(e.tipo->id + "/" + a.chi->id), ++quanti;
+                CHECK(a.minimo > 0);
+                CHECK(a.minimo <= a.prezzo);
+                CHECK(e.km >= 0);
+                CHECK(e.benzina > 0);
+                std::array<int, ZONE> per_zona{};
+                for (const Indizio& s : a.segni) { ++per_zona[static_cast<std::size_t>(s.zona)]; CHECK(!s.spiega.empty()); }
+                for (const int n : per_zona) { CHECK(n >= 2); CHECK(n <= 5); }
+                for (const Guasto& x : e.guasti) {
+                    ++guasti;
+                    CHECK(!x.noto);
+                    REQUIRE(Usato::di(e.tipo->id).trova(x.id));
+                    CHECK(std::count_if(a.segni.begin(), a.segni.end(), [&](const Indizio& s) { return s.difetto == x.id; }) == 1);
+                }
+                const int vero = valore(e, true);
+                CHECK(vero <= valore(e) + 5);
+                Trattativa t = apri(a, a.esce, 0);                 // chi trova tutti i difetti e li mette sul tavolo
+                for (int i = 0; i < static_cast<int>(a.segni.size()); ++i) if (!a.segni[static_cast<std::size_t>(i)].difetto.empty()) contesta(a, t, i);
+                affari += t.minimo < 0.9 * vero, bidoni += a.prezzo > 1.1 * vero;
+                auto& p = prezzi.try_emplace(e.tipo->id, std::array<int, 2>{1 << 30, 0}).first->second;
+                p[0] = std::min(p[0], a.prezzo), p[1] = std::max(p[1], a.prezzo);
+            }
+    for (const auto& [id, p] : prezzi) MESSAGE(id << ": da $" << p[0] << " a $" << p[1] << ", fascia $" << Usato::di(id).fascia[0] << "-" << Usato::di(id).fascia[1]);
+    MESSAGE(quanti << " annunci, " << guasti << " difetti, affari " << affari * 100 / quanti << "%, care " << bidoni * 100 / quanti << "%");
+    CHECK(visti == attesi);
+    CHECK(affari * 100 > quanti * 20);          // chi sa guardare fa un affare ogni tre o quattro auto
+    CHECK(affari * 100 < quanti * 60);
+    CHECK(bidoni * 100 > quanti * 45);          // chi paga quello che gli chiedono di solito ci rimette
+    CHECK(bidoni * 100 < quanti * 90);
+}
+
+TEST_CASE("usato: ogni difetto peggiora l'auto, e ripararlo la rimette com'era") {
+    for (const std::string& id : Usato::modelli()) {
+        const Usato& u = Usato::di(id);
+        const Esemplare sana = Esemplare::nuovo(id);
+        for (const Difetto& d : u.difetti) {
+            Esemplare e = sana;
+            e.guasti.push_back({d.id, false, 1e9});
+            CHECK_MESSAGE(e.chiave(e.montati) != sana.chiave(sana.montati), id << ": " << d.id << " non cambia la chiave");
+            const Scheda s = e.scheda(e.montati);          // lancia se il campo non c'è
+            const Scheda b = sana.scheda(sana.montati);
+            if (!d.cambia.empty()) CHECK_MESSAGE(impronta_scheda(s) != impronta_scheda(b), id << ": " << d.id << " non cambia niente");
+            CHECK(s.motore.potenza <= b.motore.potenza);
+            CHECK(valore(e, true) <= valore(e));
+            e.guasti.clear();
+            CHECK(impronta_scheda(e.scheda(e.montati)) == impronta_scheda(b));
+        }
+    }
+}
+
+TEST_CASE("usato: un segno giusto abbassa il prezzo, uno sbagliato costa pazienza, e chi mente si scopre dopo") {
+    bool giusto = false, sbagliato = false, negato = false;
+    for (std::uint64_t seme = 1; seme < 60 && !(giusto && sbagliato && negato); ++seme)
+        for (const Annuncio& a : annunci(seme, 12)) {
+            for (int i = 0; i < static_cast<int>(a.segni.size()); ++i) {
+                Trattativa t = apri(a, 12, 0);
+                const Trattativa prima = t;
+                const Mossa m = contesta(a, t, i);
+                CHECK(!m.dice.empty());
+                CHECK(!m.nota.empty());
+                CHECK(t.minimo <= t.chiede);
+                CHECK(t.minimo > 0);
+                const bool vero = !a.segni[static_cast<std::size_t>(i)].difetto.empty();
+                if (m.colpo) { CHECK(vero); CHECK(t.chiede <= prima.chiede); CHECK(t.pazienza == prima.pazienza); giusto = true; }
+                else if (!vero) { CHECK(t.chiede == prima.chiede); CHECK(t.pazienza == prima.pazienza - 1); sbagliato = true; }
+                else {                          // l'ha negato: il prezzo non cambia, e comprandola il difetto resta ignoto
+                    negato = true;
+                    CHECK(nega(a, i));
+                    CHECK(t.chiede == prima.chiede);
+                    Partita p = Partita::nuova();
+                    p.seme = seme, p.giorno = 12, p.cassa = 100000;
+                    contesta(a, p.tratta(a), i);
+                    REQUIRE(p.compra(a, a.prezzo, -1) == Conto::fatto);
+                    for (const Guasto& g : p.attiva().guasti) if (g.id == a.segni[static_cast<std::size_t>(i)].difetto) CHECK(!g.noto);
+                    CHECK(p.revisione() == Conto::fatto);
+                    CHECK(p.attiva().guasti_noti() == static_cast<int>(p.attiva().guasti.size()));
+                }
+            }
+            // a forza di offerte ridicole ci si fa cacciare; a forza di offerte vicine ci si incontra
+            Trattativa t = apri(a, 12, 0);
+            Mossa m;
+            int mosse = 0;
+            while (m.esito == Mossa::Esito::risponde && mosse < 40) m = offri(a, t, 1), ++mosse;
+            CHECK(m.esito == Mossa::Esito::basta);
+            CHECK(t.stato == Trattativa::Stato::rotta);
+            t = apri(a, 12, 0);
+            CHECK(offri(a, t, t.chiede).esito == Mossa::Esito::affare);
+        }
+    CHECK(giusto);
+    CHECK(sbagliato);
+    CHECK(negato);
+}
+
+TEST_CASE("usato: comprare, dare in cambio, riparare, vendere") {
+    Partita p = Partita::nuova();
+    p.cassa = 100000;
+    const auto auto_prima = p.rimessa.size();
+    const auto v = annunci(p.seme, p.giorno);
+    REQUIRE(v.size() == 4);
+    const Annuncio& a = v[0];
+    CHECK(p.compra(a, a.prezzo, -1) == Conto::fatto);
+    CHECK(p.rimessa.size() == auto_prima + 1);
+    CHECK(p.cassa == 100000 - a.prezzo);
+    CHECK(p.attiva().tipo->id == a.auto_.tipo->id);
+    CHECK(p.attiva().pagata == a.prezzo);
+    CHECK(p.attiva().storia.size() == 2);
+    CHECK(p.compra(a, a.prezzo, -1) == Conto::non_va);   // è già tua
+    CHECK(p.diario.di("", "comprate") == 1);
+    // con la permuta l'auto vecchia se ne va e si paga la differenza
+    const Annuncio* b = nullptr;
+    for (const Annuncio& x : v) if (&x != &a && permuta(x, p.rimessa[0]) > 0) b = &x;
+    if (b) {
+        const int cassa = p.cassa, cambio = permuta(*b, p.rimessa[0]);
+        CHECK(p.compra(*b, b->prezzo, 0) == Conto::fatto);
+        CHECK(p.rimessa.size() == auto_prima + 1);
+        CHECK(p.cassa == cassa - std::max(0, b->prezzo - cambio));
+        CHECK(p.attiva().tipo->id == b->auto_.tipo->id);
+    }
+    // senza soldi non si compra niente, e non succede niente
+    Partita povero = Partita::nuova();
+    povero.cassa = 1;
+    CHECK(povero.compra(a, a.prezzo, -1) == Conto::pochi_soldi);
+    CHECK(povero.rimessa.size() == auto_prima);
+    CHECK(povero.cassa == 1);
+    // riparare: solo quello che si conosce
+    Esemplare& e = p.attiva();
+    e.guasti.assign(1, {Usato::di(e.tipo->id).difetti[0].id, false, 1e9});
+    CHECK(p.aggiusta(e.guasti[0].id) == Conto::gia_cosi);
+    CHECK(p.revisione() == Conto::fatto);
+    CHECK(e.guasti_noti() == 1);
+    CHECK(p.aggiusta(e.guasti[0].id) == Conto::fatto);
+    CHECK(e.guasti.empty());
+    // vendere: l'annuncio costa, a prezzo giusto qualcuno arriva, e l'ultima auto non si vende
+    const std::size_t quale = p.scelta;
+    const int cassa = p.cassa, vale = valore(p.rimessa[quale]);
+    CHECK(p.metti_in_vendita(quale, vale, true) == Conto::fatto);
+    CHECK(p.cassa == cassa - Partita::INSERZIONE);
+    CHECK(!p.vendi(quale, false));              // nessuno ha ancora chiamato
+    int giorni = 0;
+    while (p.rimessa[quale].vendita.chi.empty() && giorni < 60) p.passa_giorno(), ++giorni;
+    MESSAGE("offerta dopo " << giorni << " giorni: $" << p.rimessa[quale].vendita.offerta << " su $" << vale);
+    CHECK(giorni < 30);
+    CHECK(!p.novita.empty());
+    const int offerta = p.rimessa[quale].vendita.offerta, prima = p.cassa;
+    CHECK(p.vendi(quale, false));
+    CHECK(p.cassa == prima + offerta);
+    while (p.rimessa.size() > 1) REQUIRE(p.vendi(0, true));
+    CHECK(!p.vendi(0, true));
+    CHECK(p.scelta == 0);
+}
+
+TEST_CASE("usato: chi tace un difetto se lo vede tornare, chi lo dice si fa un nome") {
+    int tornati = 0, vendite = 0;
+    for (std::uint64_t seme = 1; seme <= 30; ++seme) {
+        Partita p = Partita::nuova();
+        p.seme = seme, p.cassa = 5000;
+        Esemplare& e = p.rimessa[0];
+        e.guasti.push_back({Usato::di(e.tipo->id).difetti[0].id, true, 0});
+        REQUIRE(p.metti_in_vendita(0, valore(e), seme % 2 == 0) == Conto::fatto);
+        for (int i = 0; i < 40 && p.rimessa[0].vendita.chi.empty(); ++i) p.passa_giorno();
+        if (p.rimessa[0].vendita.chi.empty()) continue;
+        REQUIRE(p.vendi(0, false));
+        const int fama = p.fama;
+        for (int i = 0; i < 12; ++i) p.passa_giorno();
+        if (seme % 2 == 0) { CHECK(fama == 1); CHECK(p.fama == 1); CHECK(p.diario.di("", "compratori_tornati") == 0); }
+        else ++vendite, tornati += p.fama < fama;
+    }
+    MESSAGE(tornati << " tornati su " << vendite);
+    CHECK(tornati > 0);
+    CHECK(tornati < vendite);
+}
+
+TEST_CASE("usato: un difetto nascosto si fa sentire per strada") {
+    Partita p = Partita::nuova();
+    Esemplare& e = p.attiva();
+    const Difetto& d = Usato::di(e.tipo->id).difetti[0];
+    e.guasti.push_back({d.id, false, e.km + 5});
+    CHECK(e.scopri().empty());
+    e.km += 6;
+    CHECK(!e.scopri().empty());
+    CHECK(e.guasti_noti() == 1);
+    CHECK(e.scopri().empty());                  // una volta sola
+}
+
+TEST_CASE("usato: la partita con auto comprate, trattative e annunci si rilegge uguale") {
+    const auto dir = std::filesystem::temp_directory_path() / ("octane_usato_" + solo_mio());
+    const std::string f = (dir / "partita.toml").string();
+    Partita p = Partita::carica(f);
+    p.cassa = 100000, p.giorno = 12;
+    const auto v = annunci(p.seme, p.giorno);
+    REQUIRE(v.size() > 5);
+    p.tratta(v[1]).segnati = {0, 2}, contesta(v[1], p.tratta(v[1]), 0), offri(v[1], p.tratta(v[1]), p.tratta(v[1]).chiede - 10);
+    CHECK(p.prendi_attrezzo("torcia") == Conto::fatto);
+    CHECK(p.prendi_attrezzo("torcia") == Conto::gia_cosi);
+    CHECK(p.chiama_amico(v[2]) == Conto::fatto);
+    REQUIRE(p.compra(v[0], v[0].prezzo, -1) == Conto::fatto);
+    CHECK(p.metti_in_vendita(0, 700, false) == Conto::fatto);
+    p.rimessa[0].vendita.chi = "SKEETER DOYLE", p.rimessa[0].vendita.offerta = 640, p.rimessa[0].vendita.fino = 14;
+    p.ritorni.push_back({15, 60, "TORNA QUALCUNO «ARRABBIATO»"}), p.fama = -2;
+    p.salva();
+    Partita q = Partita::carica(f);
+    CHECK(q.seme == p.seme);
+    CHECK(q.fama == -2);
+    CHECK(q.attrezzi == p.attrezzi);
+    REQUIRE(q.ritorni.size() == 1);
+    CHECK(q.ritorni[0].testo == p.ritorni[0].testo);
+    CHECK(q.trattative.size() == p.trattative.size());
+    for (const auto& [k, t] : p.trattative) {
+        const Trattativa& u = q.trattative.at(k);
+        CHECK(u.chiede == t.chiede); CHECK(u.minimo == t.minimo); CHECK(u.pazienza == t.pazienza); CHECK(u.viste == t.viste); CHECK(u.amico == t.amico); CHECK(u.stato == t.stato);
+        CHECK(u.segnati == t.segnati); CHECK(u.sul_tavolo == t.sul_tavolo);
+    }
+    REQUIRE(q.rimessa.size() == p.rimessa.size());
+    for (std::size_t i = 0; i < p.rimessa.size(); ++i) {
+        const Esemplare &x = p.rimessa[i], &y = q.rimessa[i];
+        CHECK(x.montati == y.montati); CHECK(x.pagata == y.pagata); CHECK(x.scalati == doctest::Approx(y.scalati)); CHECK(x.km == doctest::Approx(y.km));
+        CHECK(x.vendita.chiede == y.vendita.chiede); CHECK(x.vendita.dichiara == y.vendita.dichiara); CHECK(x.vendita.chi == y.vendita.chi); CHECK(x.vendita.offerta == y.vendita.offerta); CHECK(x.vendita.fino == y.vendita.fino);
+        REQUIRE(x.guasti.size() == y.guasti.size()); REQUIRE(x.storia.size() == y.storia.size());
+        for (std::size_t k = 0; k < x.guasti.size(); ++k) { CHECK(x.guasti[k].id == y.guasti[k].id); CHECK(x.guasti[k].noto == y.guasti[k].noto); CHECK(x.guasti[k].si_scopre == doctest::Approx(y.guasti[k].si_scopre)); }
+        for (std::size_t k = 0; k < x.storia.size(); ++k) { CHECK(x.storia[k].giorno == y.storia[k].giorno); CHECK(x.storia[k].testo == y.storia[k].testo); }
+    }
+    std::filesystem::remove_all(dir);
+}
+
+TEST_CASE("garage: dal giornale alla rimessa, solo con i tasti") {
+    using T = Garage::Tasto;
+    Partita p = Partita::nuova();
+    p.cassa = 100000, p.giorno = 9;
+    Garage g(p);
+    Tela t;
+    const auto prima = p.rimessa.size();
+    g.vai(Garage::Stanza::usato), g.disegna(t);
+    g.premi(T::giu), g.premi(T::su), g.premi(T::conferma), g.disegna(t);
+    for (int z = 0; z < 5; ++z) {               // guarda dappertutto e annota il primo segno di ogni zona
+        g.premi(T::conferma), g.assesta(), g.disegna(t);
+        g.premi(T::destra);
+    }
+    g.disegna(t), g.premi(T::conferma), g.disegna(t);   // chi accompagna indica una cosa e porta lì
+    CHECK(p.cassa <= 100000 - Partita::AMICO);
+    for (int i = 0; i < 7 && p.rimessa.size() == prima; ++i) {   // fino alla linguetta del prezzo, poi si offre quello che chiede
+        g.premi(T::destra), g.disegna(t);
+    }
+    REQUIRE(p.trattative.size() == 1);
+    CHECK(p.trattative.begin()->second.segnati.size() >= 4);
+    CHECK(p.trattative.begin()->second.viste == 31);
+    // le altre schermate si disegnano, e uscendo si torna alla propria auto
+    g.premi(T::indietro);
+    for (int i = 0; i < 3; ++i) { g.premi(T::gira_a_destra); for (const T x : {T::giu, T::destra, T::giu, T::su, T::sinistra}) g.premi(x), g.disegna(t); }
+    g.premi(T::indietro);
+    CHECK(g.stanza() == Garage::Stanza::piazzale);
+    CHECK(p.rimessa.size() == prima);
+    g.disegna(t);
 }
 
 TEST_CASE("diario: somme, primati, conti per modello") {
@@ -1750,7 +2120,7 @@ TEST_CASE("comandi: con il pad dal gioco non si esce per sbaglio") {
     CHECK(g.uscita() == Garage::Uscita::comandi);
     // le righe di aiuto più lunghe stanno nello schermo, da tastiera e con ogni pad
     std::vector<std::string> righe;
-    for (const char* f : {"garage.cpp", "garage_diario.cpp", "garage_officina.cpp", "garage_pista.cpp", "strumenti.cpp", "gara.cpp", "comandi_schermo.cpp"}) {
+    for (const char* f : {"garage.cpp", "garage_diario.cpp", "garage_officina.cpp", "garage_pista.cpp", "garage_usato.cpp", "strumenti.cpp", "gara.cpp", "comandi_schermo.cpp"}) {
         std::ifstream in(std::string(OCTANE_SORGENTI) + "/" + f);
         REQUIRE(in);
         for (std::string r; std::getline(in, r);)

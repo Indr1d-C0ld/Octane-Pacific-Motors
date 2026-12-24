@@ -1,0 +1,145 @@
+[auto]
+nome = "Corvette"
+marca = "Chevrolet"
+allestimento = "265 con due quadricorpi, 3 marce ravvicinate, tetto rigido, ponte 3,55"
+anno = 1956
+indice = 69
+
+[motore]
+sigla = "V8 265 a due Carter WCFB, RPO 469"
+cilindrata_cc = 4344
+cilindri = 8
+compressione = 9.25
+potenza_hp = 225
+potenza_giri = 5200
+coppia_lbft = 270
+coppia_giri = 3600
+resa = 0.84
+inerzia_kgm2 = 0.18
+minimo_giri = 600
+massimo_giri = 6100
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.31, 1.00]
+retromarcia = 2.21
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 490
+
+[telaio]
+massa_kg = 1352
+ripartizione_ant = 0.51
+passo_mm = 2591
+carreggiata_ant_mm = 1448
+carreggiata_post_mm = 1499
+baricentro_mm = 503
+lunghezza_mm = 4267
+larghezza_mm = 1790
+altezza_mm = 1298
+sbalzo_ant_mm = 760
+carico_prova_kg = 159
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 15.7
+barra_n_mm = 3.0
+compressione_ns_m = 950
+estensione_ns_m = 2150
+corsa_mm = 80
+centro_rollio_mm = 50
+antiaffondamento = 0.10
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.3
+compressione_ns_m = 850
+estensione_ns_m = 1900
+corsa_mm = 85
+centro_rollio_mm = 270
+antiaffondamento = 0.35
+sterzata_rollio = 0.02
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate"
+raggio_mm = 340
+carico_nominale_n = 5400
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 19
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.54
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.49
+area_m2 = 1.88
+portanza_ant = 0.20
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 19
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 62.1
+acqua_l = 16.1
+termostato_c = 71
+ebollizione_c = 111
+olio_minimo_bar = 0.8
+olio_valvola_bar = 2.8
+
+[prove]
+da_0_a_60_s = [7.3, 7.5]
+quarto_miglio_s = [15.8, 15.9]
+quarto_miglio_mph = [88, 91]
+massima_mph = [120, 129.1]
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.7, 3.9, 5.3, 7.3, 9.8, 12.4, 16.0, 20.7]
+
+[fonti]
+motore = "B 225 CV a 5.200 giri, 270 libbre-piede a 3.600, compressione 9,25, alesaggio e corsa 3,75 x 3,00 pollici, due Carter WCFB: https://over-drive-magazine.com/2022/09/02/1956-corvette-fact-sheet. https://www.corvsport.com/1956-corvette-specifications scrive 5.600 giri, https://corvette-mag.com/issues/58/articles/the-real-mccoy dà la coppia a 3.000: tenuti i valori concordi con la scheda"
+"motore.resa" = "C tarata sull'uscita dal quarto di miglio delle due riviste: con il ponte 3,27 di Sports Cars Illustrated escono 90,5 miglia/h contro 91, con il 3,55 di Road & Track 90,6 contro le 88 o 89 lette sul grafico"
+"motore.inerzia_kgm2" = "C stima: volano e albero del 265, poco sotto la Bel Air per il volano più leggero"
+"motore.minimo_giri" = "A 600 giri a caldo: Sports Cars Illustrated, maggio 1956, https://over-drive-magazine.com/wp-content/uploads/2022/09/1956-05-SCI-1956-Corvette-Test-1-5.pdf"
+"motore.massimo_giri" = "A tira liscio fin quasi a 6.000; 5.900 in prima, cioè 60 miglia/h, e 5.800 in seconda: Road & Track 7/56. Chi cambia si ferma al 97% di questo valore"
+trasmissione = "A tre marce ravvicinate, 7,81 / 4,65 / 3,55 al ponte, che è 3,55: Road & Track 7/56. La scheda di Over-Drive dà di serie 2,94 / 1,68 / 1 e ponte 3,70; le due auto delle riviste avevano queste. Le quattro marce arrivarono nel 1957"
+"trasmissione.retromarcia" = "A 7,84 al ponte: Sports Cars Illustrated 5/56"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima: leva corta a pavimento, ma prima non sincronizzata e una sola marcia da saltare per volta"
+"trasmissione.frizione_nm" = "C stima: 1,34 volte la coppia lorda"
+telaio = "B passo 102 pollici, carreggiate 57 e 59, lunghezza 168,0, larghezza 70,5, altezza 51,1: https://over-drive-magazine.com/2022/09/02/1956-corvette-fact-sheet e https://corvettestory.com/specs/1956-Corvette-specs-options.php. https://www.corvsport.com/1956-corvette-specifications dà 56,7 e 58,8 di carreggiata"
+"telaio.massa_kg" = "A 2.980 libbre in ordine di marcia, Road & Track 7/56 e Sports Cars Illustrated 5/56"
+"telaio.ripartizione_ant" = "A 51/49 in Road & Track 7/56, 52/48 in Sports Cars Illustrated 5/56"
+"telaio.baricentro_mm" = "C dedotto da due valori A: 16,5 pollici della Sting Ray del 1963 più i 3,3 di cui Motor Sport la dice più bassa del modello del 1962 (https://www.motorsportmagazine.com/archive/article/april-1964/32/the-evolution-of-the-chevrolet-corvette/), che ha lo stesso telaio di questa"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio sulle fotografie di Wikimedia Commons"
+sospensioni_ant = "C molla da 300 libbre per pollice, dal catalogo di un ricambista (https://www.musclecarsandclassics.ca/suspension/springs/coil-springs/corvette-front-spring-standard-300-lb-1953-1962), ridotta alla ruota con lo stesso rapporto della Bel Air; barra, ammortizzatori, corse e centro di rollio stimati"
+sospensioni_post = "C balestre a quattro foglie da 110 libbre per pollice, ricambio (https://www.generalspringkc.com/1953-1962-corvette-rear-leaf-spring-measures-24-x-27-4-leaves-2-wide/), letto nel riassunto di una ricerca; il resto stimato"
+"sospensioni_post.sterzata_rollio" = "C stima bassa: nel 1956 gli attacchi davanti delle balestre furono alzati per togliere sottosterzo di rollio (https://corvette-mag.com/issues/58/articles/the-real-mccoy), ed è una delle ragioni per cui la coda si muove presto"
+gomme = "C coefficienti comuni alle tele incrociate (0,85 / 0,87): di serie montava le stesse 6.70-15 delle berline, non gomme sportive"
+"gomme.misura" = "B 6.70 x 15 senza camera d'aria: https://over-drive-magazine.com/2022/09/02/1956-corvette-fact-sheet; cerchi da 5 pollici: https://www.corvsport.com/1956-corvette-specifications"
+"gomme.raggio_mm" = "A ricavato dalle 22,5 miglia/h per 1.000 giri in terza, Road & Track 7/56 (341), e dalle 100 miglia/h a 5.800 in seconda (342), meno il poco che la gomma cresce in velocità"
+freni = "C tamburi da 11 pollici autoavvolgenti, decelerazione stimata come per la Bel Air. Ripartizione dalle superfici dei tamburi del 1962, 84 e 73 pollici quadrati (A, https://www.motorsportmagazine.com/archive/article/april-1964/32/the-evolution-of-the-chevrolet-corvette/): quasi pari, e dietro si blocca presto"
+aerodinamica = "C area 0,81 per larghezza per altezza; Cx e portanza stimati"
+sterzo = "C ricavato da 3,6 giri da un estremo all'altro (Sports Cars Illustrated 5/56) con l'angolo comune"
+liquidi = "B serbatoio 16,4 galloni, acqua 17 quarti con il riscaldamento, termostato da 160 gradi Fahrenheit: https://corvettestory.com/specs/1956-Corvette-specs-options.php"
+"liquidi.ebollizione_c" = "C stima: tappo da sette libbre"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "C stima"
+prove = "A tempi parziali, 7,3 s, 15,8 s e 129,1 miglia/h: Road & Track, luglio 1956, ponte 3,55, due persone. 7,5 s, 15,9 s a 91 miglia/h e 120: Sports Cars Illustrated, maggio 1956, stessa meccanica con il ponte 3,27. L'uscita a 88 è letta sul grafico di Road & Track"
+"telaio.carico_prova_kg" = "A 3.330 libbre in prova, Road & Track 7/56"
+"aerodinamica.cx" = "A ricavato dalle 132 libbre di resistenza totale a 60 miglia/h, misurate da Road & Track 7/56, togliendo il rotolamento comune"

@@ -1,0 +1,155 @@
+# Shelby GT500 Fastback 1969, 428 Cobra Jet. Listino da nuova $4.709 (B: musclecarreunion.com); fascia dell'usato: grado B del progetto del parco.
+# Richiami veri del 1969 (A: NHTSA 69V-089, cerchi con il centro di alluminio e dadi che si allentano; 69V-131, vapori dal tappo della benzina accanto allo scarico).
+# Gli altri difetti: grado C.
+versione = 1
+fascia = [3900, 4700]
+rarita = 4
+km = [2500, 32000]
+
+[[difetto]]
+id = "muso_crepato"
+nome = "VETRORESINA FESSURATA"
+zona = "fuori"
+segno = "Ai due angoli della bocca, vicino ai fari, la tinta ha una ragnatela fitta di capelli."
+testo = "Il muso è avvitato con troppa forza, o ha già baciato un paracarro. Si stucca da dietro con la stuoia, poi si rivernicia."
+costo = 120
+cambia = ["aerodinamica.cx * 1.05"]
+
+[[difetto]]
+id = "dadi_lenti"
+nome = "CERCHI DA RICHIAMO"
+zona = "fuori"
+segno = "Intorno ai cinque fori di una ruota c'è un anello lucido, come se qualcosa ci avesse girato contro."
+testo = "Lo smusso è sbagliato e i dadi si allentano da soli: a giugno la Ford li ha richiamati. Questa non ci è mai tornata."
+costo = 65
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.quota_laterale * 0.96"]
+
+[[difetto]]
+id = "vapore"
+nome = "VAPORE NELLA BENZINA"
+zona = "prova"
+segno = "Dopo due isolati e una sosta riparte al terzo tentativo, e per un minuto affonda e si riprende."
+testo = "Il tubo passa a un dito dal collettore e la benzina bolle prima della vaschetta. Si sposta e si fascia."
+costo = 50
+cambia = ["motore.potenza_hp * 0.94", "motore.ritardo_gas_s * 1.30"]
+
+[[difetto]]
+id = "disco_bruciato"
+nome = "FRIZIONE FINITA"
+zona = "prova"
+segno = "In quarta, a tavoletta, l'ago dei giri scatta avanti e quello della velocità resta a guardare."
+testo = "Undici pollici e mezzo, e chi l'aveva prima la mollava a quattromila. Restano i ribattini, e il volano rigato."
+costo = 110
+cambia = ["trasmissione.frizione_nm * 0.72", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[difetto]]
+id = "bronzine_a_secco"
+nome = "BANCO SENZA OLIO"
+zona = "dentro"
+segno = "Nella consolle, girando a lungo dalla stessa parte, la lancetta di sinistra cade a zero e poi torna."
+testo = "La coppa da cinque quarti si svuota di lato e la pompa beve aria: le bronzine se ne sono già accorte."
+costo = 220
+cambia = ["liquidi.olio_minimo_bar * 0.60", "motore.potenza_hp * 0.95", "motore.massimo_giri * 0.94"]
+
+[[difetto]]
+id = "torri_crepate"
+nome = "TORRI DELLE MOLLE APERTE"
+zona = "cofano"
+attrezzo = "torcia"
+segno = "Con la luce di taglio, sotto l'attacco del braccio alto, si vede una stella di righe scure nella lamiera."
+testo = "Tutto il peso del 428 passa da lì. La lamiera cede, la campanatura scappa. Si salda, e si mette la barra."
+costo = 95
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.quota_laterale * 0.95"]
+
+[[difetto]]
+id = "scarico_al_centro"
+nome = "CODA BRUCIACCHIATA"
+zona = "sotto"
+segno = "Sopra le due bocche di mezzo la tinta ha le bolle, e il guscio di alluminio è annerito da una parte sola."
+testo = "Vapori dal tappo dietro la targa, accesi dallo scarico. C'è un richiamo: sfiato nuovo, tappo chiuso, e una mano di vernice."
+costo = 80
+
+[[normale]]
+zona = "fuori"
+segno = "Sulla porta c'è una targhetta Shelby, ma il telaio porta un numero che comincia come quello di una Mustang."
+testo = "Nasce Mustang a Dearborn e diventa Shelby in Michigan. Nove, effe, zero due, erre, quarantotto: è giusto così."
+
+[[normale]]
+zona = "fuori"
+segno = "Il tappo della benzina non si trova da nessuna parte."
+testo = "È dietro la targa, che si abbassa con una molla. Il benzinaio lo impara alla seconda volta."
+
+[[normale]]
+zona = "fuori"
+segno = "Le luci di dietro, girando, si accendono una dopo l'altra come un'insegna."
+testo = "Vengono dalla Thunderbird del '65, con il motorino nel baule. Se si sente ronzare, sta lavorando."
+
+[[normale]]
+zona = "cofano"
+segno = "Sul carburatore c'è un catino di lamiera con un bordo di spugna, schiacciato e un po' unto."
+testo = "È la tenuta del Ram Air contro il cofano. Se è schiacciata tutto intorno, tiene."
+
+[[normale]]
+zona = "sotto"
+segno = "I due ammortizzatori di dietro non sono messi uguali: uno guarda avanti, l'altro indietro."
+testo = "Con il 428 e le quattro marce la Ford li sfalsa apposta, perché il ponte non saltelli in partenza."
+
+[[normale]]
+zona = "dentro"
+segno = "Stringendo la corona per una manovra il clacson suona da solo."
+testo = "È il volante Rim-Blow: si suona premendo il bordo di legno. Con il freddo la gomma si ritira, e diventa permaloso."
+
+[[normale]]
+zona = "dentro"
+segno = "Sotto l'autoradio ci sono due levette senza scritte: una sembra non fare niente."
+testo = "Una accende i fendinebbia Lucas, l'altra le lucine delle porte. Di giorno, in effetti, non fa niente."
+
+[[normale]]
+zona = "prova"
+segno = "Al minimo tutta la macchina dondola piano, da una parte, come una barca all'ormeggio."
+testo = "Sette litri a settecentoventicinque giri: è la coppia che la inclina. Se sta ferma, qualcuno ha alzato il minimo."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "SHELBY GT500 '69, auto da esposizione. Quattro marce, 428. Pochissime miglia, tutte fatte dai nostri venditori."
+stato = [0.70, 0.95]
+storia = "Sei mesi in vetrina a Pasadena, con le prove su strada segnate sul calendario. Sono parecchie."
+colore = "rosso_candyapple"
+
+[[annuncio]]
+chi = "dottore"
+testo = "GT500 fastback 1969, telefonare in studio. La consorte non riesce a premere la frizione, e il sottoscritto nemmeno più."
+stato = [0.82, 0.98]
+storia = "Ortopedico di Glendale. Ha tenuto anche lo scontrino del benzinaio, dal primo pieno."
+colore = "verde_black_jade"
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Shelby 428 preparata, 3,91 e Traction-Lok, gomme Polyglas. Tredici basso a Irwindale, con testimoni. Niente permute."
+stato = [0.60, 0.85]
+storia = "Due stagioni di mercoledì sera alla dragstrip. Il numero sul finestrino è venuto via, l'ombra no."
+colore = "giallo_grabber"
+pezzi = { ponte = "3,91", differenziale = "TRACTION-LOK", gomme = "F60-15 POLYGLAS GT", scarico = "TUBO A H", torri = "BARRA MONTE CARLO" }
+stile = { striscia = "NERA", cofano = "NERO OPACO", fascia = "BIANCA", pomello = "TESTA A T" }
+prezzo = 4600
+
+[[annuncio]]
+chi = "padre"
+testo = "SHELBY quasi nuova. Mio figlio ha ricevuto la lettera dal governo e non so mettere la seconda. Vendo a chi la usa."
+stato = [0.55, 0.88]
+storia = "Comprata in contanti a marzo, ferma da agosto. Sul sedile c'è ancora una giacca di pelle."
+colore = "blu_acapulco"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "GT500, ritirata per lavori mai pagati. Il motore canta, il muso è stato rifatto da me. Si vede? Appunto."
+stato = [0.35, 0.65]
+storia = "Entrata in officina sul carro attrezzi. Chi la guidava ha lasciato le chiavi e un numero di Tijuana."
+colore = "arancio_grabber"
+
+[[annuncio]]
+chi = "piazzista"
+testo = "COBRA! SHELBY! CINQUE PRESE D'ARIA! Costava 4.709 dollari, oggi meno! Portate la moglie, facciamo parlare lei!"
+stato = [0.35, 0.70]
+storia = "Terzo padrone in otto mesi, tutti e tre con la stessa finanziaria."
+stile = { minigonna = "NERA", specchietto = "DADI BIANCHI" }

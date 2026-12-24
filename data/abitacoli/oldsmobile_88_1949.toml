@@ -1,0 +1,80 @@
+# Posto di guida della Oldsmobile Futuramic 88 Club Coupe 1949. Misure in pixel della tela, 960 × 540.
+# Parabrezza in due lastre con il montante in mezzo; plancia di lamiera nel colore dell'auto, senza un filo di imbottitura.
+# Gli strumenti stanno raccolti in un arco davanti al volante: tachimetro grande a 110 e quattro lancette vere, due per parte. Niente contagiri: con la Hydra-Matic
+# nessuno pensava che servisse. L'indice N-D-L-R è sul piantone e non ha il Park: ferma, si lascia in retromarcia a motore spento (B, ateupwithmotor.com).
+# Radio al centro, cassetto a destra; l'orologio da quindici dollari questa non l'ha preso. Disposizione a memoria: grado C.
+sguardo = [440, 196, 612]
+occhio = [0.02, 0.0, 0.03]
+esterno = [52, 312, 21]
+specchio = [596, 62, 190, 44]
+plancia = "vernice"
+sopra = 348
+sotto = 470
+gruppo = [250, 372, 300, 88]
+gruppo_materia = "vernice"
+cassetto = [790, 388, 150, 74]
+scritta = "FUTURAMIC"
+radio = [656, 390, 108, 62]
+statuina_x = 830
+
+[volante]          # grande, sottile, chiaro: due razze e il mezzo anello del clacson
+x = 400
+y = 508
+r = 208
+spessore = 10
+corona = "bianco"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "bianco"
+clacson = true
+stemma = "88"
+
+[[vetro]]   # la lastra di chi guida
+punti = [[196, 48, 40], [686, 42, 6], [686, 344, 6], [168, 350, 18]]
+spessore = 9
+[[vetro]]   # l'altra: finisce fuori dal quadro
+punti = [[706, 42, 6], [1010, 48], [1010, 350], [706, 344, 6]]
+spessore = 9
+[[vetro]]   # deflettore e finestrino
+punti = [[-20, 56], [96, 60, 22], [128, 300, 24], [118, 352, 12], [-20, 398]]
+spessore = 8
+
+[[cupola]]  # l'arco che raccoglie gli strumenti
+punti = [[232, 374], [246, 352], [286, 336], [340, 326], [400, 322], [460, 326], [514, 336], [554, 352], [568, 374]]
+
+[[tastiera]]   # l'indice della Hydra-Matic
+posto = [616, 384, 20, 76]
+tasti = ["N", "D", "L", "R"]
+cambio = true
+
+[[strumento]]
+tipo = "velocita"
+x = 400
+y = 417
+r = 40
+massimo = 110
+fondo = "chiaro"
+[[strumento]]
+tipo = "benzina"
+x = 276
+y = 426
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "ampere"
+x = 328
+y = 418
+r = 21
+fondo = "chiaro"
+[[strumento]]
+tipo = "olio"
+x = 472
+y = 418
+r = 21
+fondo = "chiaro"
+[[strumento]]
+tipo = "acqua"
+x = 524
+y = 426
+r = 20
+fondo = "chiaro"

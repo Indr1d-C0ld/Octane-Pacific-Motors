@@ -1,0 +1,120 @@
+# Plymouth Valiant V-200 1961, sei cilindri inclinato 170. Fascia e difetti: grado C.
+versione = 1
+fascia = [200, 650]
+rarita = 1
+km = [80000, 230000]
+
+[[difetto]]
+id = "testata_170"
+nome = "GUARNIZIONE DELLA TESTA"
+zona = "cofano"
+segno = "Il tubo del riscaldamento gorgoglia, e l'acqua cala di un bicchiere alla settimana senza lasciare macchie."
+testo = "L'acqua passa in un cilindro e se ne va dallo scarico. Il sei inclinato perdona, ma non per sempre."
+costo = 50
+cambia = ["motore.potenza_hp * 0.92", "liquidi.radiatore * 0.80"]
+
+[[difetto]]
+id = "zoccoli_barre"
+nome = "BARRE DI TORSIONE BASSE"
+zona = "fuori"
+segno = "Il muso è seduto, e fra gomma e parafango davanti passa appena un dito."
+testo = "Qualcuno ha svitato le barre per farla sembrare sportiva. Tocca a ogni buca, e consuma gli snodi."
+costo = 20
+cambia = ["sospensioni_ant.corsa_mm * 0.70", "gomme.aderenza * 0.98"]
+
+[[difetto]]
+id = "alternatore"
+nome = "DIODO DELL'ALTERNATORE"
+zona = "dentro"
+segno = "La radio fischia, e il fischio sale e scende con i giri."
+testo = "La Valiant è stata la prima ad avere l'alternatore di serie. Uno dei diodi è andato, e carica a metà."
+costo = 28
+cambia = ["motore.potenza_hp * 0.98"]
+
+[[difetto]]
+id = "longheroni_val"
+nome = "SCOCCA STANCA"
+zona = "sotto"
+segno = "Alzandola da un lato, la portiera dall'altro lato non si apre più."
+testo = "Carrozzeria portante: quando i longheroni marciscono, non c'è un telaio che tenga su il resto."
+costo = 95
+cambia = ["gomme.aderenza * 0.94"]
+
+[[difetto]]
+id = "cambio_tre"
+nome = "RINVII DEL CAMBIO STORTI"
+zona = "prova"
+segno = "Fra prima e seconda la leva si impunta, e bisogna aprire il cofano e tirare un'asta con le dita."
+testo = "Le aste del cambio sono consumate e si accavallano. Succede sempre al semaforo, mai in garage."
+costo = 24
+cambia = ["trasmissione.tempo_cambiata_s * 1.35"]
+
+[[difetto]]
+id = "monocorpo_lento"
+nome = "ALBERINO DEL CARBURATORE"
+zona = "cofano"
+segno = "Spruzzando un po' d'acqua sulla base, dove gira la farfalla, il minimo cambia di colpo."
+testo = "L'alberino ha scavato la sede ed entra aria falsa. Non c'è regolazione che tenga."
+costo = 19
+cambia = ["motore.potenza_hp * 0.94", "motore.coppia_lbft * 0.95"]
+
+[[normale]]
+zona = "fuori"
+segno = "Sul baule c'è disegnata una ruota di scorta, ma la ruota non c'è."
+testo = "È stampata nella lamiera, per bellezza. Qualcuno la chiama coperchio del gabinetto, e non ha torto."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore è storto. Tutto da una parte, di parecchio."
+testo = "È inclinato di trenta gradi apposta: così il cofano resta basso e il collettore ha i tubi lunghi."
+
+[[normale]]
+zona = "cofano"
+segno = "I tubi di aspirazione sono lunghi come braccia, e ognuno ha una curva diversa."
+testo = "È il segreto di quel motore: tubi lunghi, coppia in basso. Da lì è nato l'Hyper Pak."
+
+[[normale]]
+zona = "sotto"
+segno = "Non c'è nessun telaio, da nessuna parte. Solo lamiera piegata."
+testo = "È monoscocca, come un aereo. Le prime Plymouth fatte così avevano fama di essere molto silenziose."
+
+[[normale]]
+zona = "dentro"
+segno = "La leva del cambio esce dal pavimento anche se è un'auto da famiglia."
+testo = "Nel '60 e '61 il tre marce della Valiant era a terra. Poi l'hanno rimesso al volante, e si è divertito meno."
+
+[[normale]]
+zona = "prova"
+segno = "Le punterie si sentono sempre, tic tic tic, come una sveglia in un cassetto."
+testo = "Sono meccaniche. Si registrano a motore acceso ogni tanto, e poi andrebbe avanti altri vent'anni."
+
+[[annuncio]]
+chi = "maestra"
+testo = "Plymouth Valiant 1961. Otto anni di scuola senza un'assenza. Ho allegato le medie dei consumi, divise per mese."
+stato = [0.60, 0.88]
+storia = "Otto anni scolastici, otto pagelle dal meccanico. Un solo quattro, in tergicristalli."
+
+[[annuncio]]
+chi = "contadino"
+testo = "VALIANT. Parte sempre. Parte anche quando non dovrebbe. Colore: polvere."
+stato = [0.15, 0.50]
+storia = "Usata per controllare i recinti. Ha guadato il torrente più volte del trattore."
+
+[[annuncio]]
+chi = "padre"
+testo = "Plymouth Valiant 1961, sei cilindri. L'auto ideale per un figlio: non fa in tempo a prendere una multa."
+stato = [0.50, 0.80]
+storia = "Usata per tre esami di guida. Due superati."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "VALIANT con HYPER PAK originale. Sembra un tostapane, morde come una vipera. Ridono sempre solo al via."
+stato = [0.50, 0.82]
+storia = "Preparata sulla ricetta delle Valiant che a Daytona, nel 1960, arrivarono tutte davanti."
+pezzi = { aspirazione = "HYPER PAK", camme = "HYPER PAK 276", scarico = "GHISA SDOPPIATA" }
+
+[[annuncio]]
+chi = "studente"
+testo = "Auto. Cammina. Beve poco. Dentro ci ho dormito per un semestre, si sta bene. Trattabile o baratto con chitarra."
+stato = [0.20, 0.55]
+storia = "Cinque studenti in quattro anni. Il posacenere racconta il resto."

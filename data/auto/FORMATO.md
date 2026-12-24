@@ -11,7 +11,7 @@ Un file per auto, `data/auto/<id>.toml`, con `id` nella forma `marca_modello_ann
 
    Un campo con una fonte diversa dal resto della sezione ha la sua riga: `"telaio.massa_kg" = "B …"`.
 2. **Le prove non si aggiustano.** `[prove]` riporta quello che le riviste misurarono. Se le fonti non concordano si scrive l'intervallo `[minimo, massimo]`.
-3. **Una taratura si dichiara, e la prova usata per tarare non conta come verifica.** L'unico campo da tarare è `resa`, e solo sulla velocità d'uscita del quarto di miglio.
+3. **Una taratura si dichiara, e la prova usata per tarare non conta come verifica.** Il campo da tarare è `resa`, e solo sulla velocità d'uscita del quarto di miglio. Se serve altro si scrive qui sotto, fra i tarati, con il motivo.
 4. **Le regole comuni restano comuni.** Se manca il dato si usa il valore della tabella qui sotto, non uno scelto perché il tempo torni.
 
 ## Campi
@@ -50,7 +50,7 @@ Potenza e coppia pubblicate comprendono già turbo o compressore: la scheda dice
 
 Sono stime (grado C): forma del ritardo del turbo, miscela consumata (un litro ogni dieci di benzina, quando spinge), effetto della campanatura sulle gomme, scambi di calore ad aria.
 
-Le prove usano otto auto campione in `engine/test/campioni/`. **Non sono schede del gioco**: hanno i dati tecnici del piano del parco e il resto stimato, e servono a controllare la fisica prima che arrivino le auto vere.
+Le prove usano sette auto campione in `engine/test/campioni/` e, per il giunto idraulico, la Oldsmobile 88 del gioco. **Non sono schede del gioco**: hanno i dati tecnici del piano del parco e il resto stimato, e servono a controllare la fisica prima che arrivino le auto vere.
 
 | Campione | Che cosa prova | 0–60 (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|
@@ -61,19 +61,18 @@ Le prove usano otto auto campione in `engine/test/campioni/`. **Non sono schede 
 | Oldsmobile Jetfire 1962 | turbo con miscela | 9,0 | 9,0 | 86 | – | 109 | 110 |
 | Chevrolet Corvair Corsa 1965 | turbo, motore dietro, aria | 10,2 | 10,2–10,9 | 79 | 79 (tarata) | 109 | 114 |
 | Studebaker Avanti R2 1963 | compressore centrifugo | 8,6 | 7,3 | 93 | 88 | 106 | – |
-| Oldsmobile 88 1949 | giunto idraulico, quattro marce | 12,9 | 12,0–13,0 | 72 | – | 95 | 97 |
 
-Non tornano l'Avanti (0–60 più lento del 18% e uscita più veloce del 6%: sbagliano in due sensi, e la sola potenza non basta a spiegarlo) e i quarti di miglio di Toronado, Corvair e 88, che la simulazione fa più svelti del 4–6%.
+Non tornano l'Avanti (0–60 più lento del 18% e uscita più veloce del 6%: sbagliano in due sensi, e la sola potenza non basta a spiegarlo) e i quarti di miglio di Toronado e Corvair, che la simulazione fa più svelti del 4–6%.
 
 ## Valori comuni quando manca il dato (grado C)
 
-| Campo | Anni Trenta | Anni Sessanta |
-|---|---|---|
-| `resa` | 0,90 | 0,80; 0,65 su un'auto di lusso piena di accessori (ricavata dall'Imperial) |
-| `aderenza` / `quota_laterale` | 0,70 / 0,88 | tele incrociate 0,85 / 0,87; sportive 0,92 / 0,88; cinturate serie 70 0,95 / 0,87 |
-| `rotolamento` | 0,014 | 0,0125 |
-| area frontale | 0,70 × larghezza × altezza | 0,81 × larghezza × altezza |
-| `ripartizione_ant` dei freni | 0,50 | 0,60 |
+| Campo | Anni Trenta | Fine anni Quaranta | Anni Sessanta |
+|---|---|---|---|
+| `resa` | 0,90 | dai cavalli netti pubblicati (0,92 sulla Styleline; per la 88 vedi i tarati) | 0,80; 0,65 su un'auto di lusso piena di accessori (ricavata dall'Imperial) |
+| `aderenza` / `quota_laterale` | 0,70 / 0,88 | 0,80 / 0,87 | tele incrociate 0,85 / 0,87; sportive 0,92 / 0,88; cinturate serie 70 0,95 / 0,87 |
+| `rotolamento` | 0,014 | 0,013 | 0,0125 |
+| area frontale | 0,70 × larghezza × altezza | da 0,765 a 0,78 × larghezza × altezza | 0,81 × larghezza × altezza |
+| `ripartizione_ant` dei freni | 0,50 | 0,55 | 0,60 |
 
 ## Urti
 
@@ -128,7 +127,7 @@ Il primo comando compila e lancia le prove; il secondo rifà le prove su strada 
 
 ## Che cosa torna e che cosa no
 
-Aggiornato al 24/12/2026, dodici schede.
+Aggiornato al 24/12/2026, diciotto schede.
 
 | Auto | 0–60 (s) | epoca | quarto di miglio (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|---|
@@ -144,6 +143,12 @@ Aggiornato al 24/12/2026, dodici schede.
 | Plymouth Belvedere 1958 | 8,0 | 7,7 | 16,0 | 16,1 | 87 | 87 | 122 | 114–121 |
 | Pontiac GTO 1966 | 7,1 | 6,8 | 15,2 | 15,5 | 95 | 93 | 121 | – |
 | Dodge Charger 426 Hemi 1966 | 6,6 | 6,4 | 14,6 | 14,2 | 100 | 96 | 143 | 134 |
+| Chevrolet Styleline De Luxe 1949 | 18,2 | – | 20,8 | – | 65 | – | 81 | – |
+| Oldsmobile 88 1949 | 12,4 | 12,0–13,0 | 18,5 | 18,0–19,9 | 73 | 70 | 97 | 97 |
+| Chevrolet Corvette 1956 | 7,6 | 7,3–7,5 | 15,8 | 15,8–15,9 | 91 | 88–91 | 126 | 120–129 |
+| Ford Falcon Futura 1963 | 16,0 | 16,1–17,5 | 20,2 | – | 67 | 65 | 92 | 85 |
+| Chevrolet Chevelle SS 396 1968 | 6,4 | 6,6 | 14,8 | 14,8 | 98 | 99 | 138 | 120 |
+| Shelby GT500 1969 | 6,9 | 5,5–6,9 | 14,7 | 13,9–14,6 | 98 | 100–103 | 133 | 115–130 |
 
 Tempi parziali, in secondi da fermo:
 
@@ -153,14 +158,21 @@ Tempi parziali, in secondi da fermo:
 | Corvette, simulazione | 2,8 | 3,7 | 4,7 | 5,8 | 7,7 | 9,4 | 11,8 | 14,3 |
 | Imperial, *Car Life* 1961 | 4,0 | 5,6 | 7,5 | 10,0 | 12,5 | 16,6 | 22,7 | 35,0 |
 | Imperial, simulazione | 4,2 | 5,8 | 7,5 | 10,3 | 13,4 | 17,0 | 22,6 | 29,8 |
+| Corvette 1956, *Road & Track* 7/1956 | 2,7 | 3,9 | 5,3 | 7,3 | 9,8 | 12,4 | 16,0 | 20,7 |
+| Corvette 1956, simulazione | 3,4 | 4,5 | 5,8 | 7,6 | 10,4 | 12,9 | 16,0 | 21,3 |
 
-Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (Mustang da 210 e 271 CV, Charger R/T), perché non ho trovato una prova completa dell'auto esatta.
+Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (Mustang da 210 e 271 CV, Charger R/T), perché non ho trovato una prova completa dell'auto esatta. Quelli della Shelby sono di due sorelle con lo stesso 428: la Mach 1 automatica, più leggera e con il ponte corto, e la GT500 KR 1968 a quattro marce. Quelli della Falcon vengono da due 170 diverse. Per la Styleline non c'è nessuna prova d'epoca, solo stime in rete, scritte nella scheda; peso, motore, cambio e sterzo vengono invece dai fogli di fabbrica.
 
-**Tarati:** la `resa` dell'Imperial e quella del Charger 1966 sulla velocità d'uscita di *Car Life*, quella dell'Impala sull'uscita di una Impala 1961 con lo stesso motore, il Cx della Ford sulla velocità massima. Per queste voci lo scarto non è una verifica.
+**Tarati:** la `resa` dell'Imperial e quella del Charger 1966 sulla velocità d'uscita di *Car Life*, quella dell'Impala sull'uscita di una Impala 1961 con lo stesso motore, il Cx della Ford sulla velocità massima, la `resa` della Corvette 1956 sull'uscita delle due riviste, `resa` e `rendimento` della Oldsmobile 88, insieme, sullo 0–60 e sulla massima. Il questionario di fabbrica darebbe una `resa` di 0,955 (129 cavalli con gli accessori su 135) e il cambio renderebbe 0,85; si usano 0,88 e 0,92, che alle ruote danno quasi lo stesso, perché altrimenti gli scarichi d'officina non cambierebbero niente. Il limite di giri della Chevelle (6.800) è una stima che decide se le 60 miglia/h si raggiungono in prima: con 6.500 lo 0–60 passa da 6,4 a 7,0 s, quindi neanche il suo 0–60 conta. Per tutte queste voci lo scarto non è una verifica.
+
+**Eccezione alla potenza pubblicata.** `potenza_hp` è quella lorda dichiarata dalla casa, tranne che per la Shelby GT500: la Ford dichiarava 335 cavalli, notoriamente pochi, e la scheda usa i 410 stimati da Roger Huntington e da Bill Barr, con `resa` 0,82 (grado B). Con 335 e una `resa` di 0,90 i tempi sono quasi gli stessi.
 
 **Non torna, e resta scritto:**
 - **Ford 1932, 0–60.** *The Motor* dà 16,8 s, letto in un riassunto; la simulazione ne impiega molti di più. Con 65 CV e circa 1.275 kg in prova quel tempo non sembra possibile, e una roadster provata da *V-8 Times*, più leggera, impiegava 23 s da 10 a 60 miglia/h. Serve la prova originale.
 - **Charger 1966, velocità massima.** Esce più alta del 7% di quella pubblicata.
+- **I primi metri.** La Corvette 1956 arriva a 30 miglia/h sette decimi dopo quella di *Road & Track*, e fino a 80 resta indietro fra tre e sei decimi. Meno marcato, vale anche per Charger, Impala e Corvette 1963. Far spendere al collaudatore i giri del volano cambia meno di un decimo: la causa non l'ho trovata.
+- **Chevelle, velocità massima.** Esce più alta del 15%. Con il ponte 3,55 le 120 miglia/h di *Car Life* cadono sui 5.600 giri, il regime di potenza: sembrano calcolate, non misurate.
+- **Falcon, velocità massima.** Esce più alta dell'8% di quella di una cabriolet 170 con cambio non detto. Anche una Falcon 144 Fordomatic del 1960, simulata per confronto, è più svelta di quella vera (0–60 in 18,0 s contro 25,1), mentre la stessa auto con il cambio a mano torna entro il 6%: il Fordomatic vero perdeva più del mio.
 - **Mustang, velocità massima.** La fonte dà 110 miglia/h senza dire chi le misurò.
 - **Tenuta in curva e sottosterzo.** Nessuna misura d'epoca trovata: i valori nascono dalle regole comuni sulle gomme.
 - **Molle, smorzatori, baricentro e freni** sono in gran parte stime. Le eccezioni sono la Corvette (*Motor Sport*, 1964) e in parte la Mustang (*Car Life*, 1965).

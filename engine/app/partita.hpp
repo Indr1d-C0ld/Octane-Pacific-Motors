@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>
@@ -23,6 +24,15 @@ struct Tipo {                                   // quello che vale per ogni esem
     ModelloAuto modello;
 };
 
+struct Guasto { std::string id; bool noto = false; double si_scopre = 0; };   // un difetto di data/usato; finché non è noto si scopre da solo a quel chilometraggio
+struct Passaggio { int giorno = 0; std::string testo; };                      // una riga del passaporto dell'auto
+struct Vendita {                                // l'annuncio di chi gioca
+    int chiede = 0;                             // dollari; zero se non è in vendita
+    bool dichiara = true;                       // dice i difetti che conosce
+    std::string chi;                            // chi ha fatto un'offerta, e quanto; vuoto se nessuno
+    int offerta = 0, fino = 0;                  // fino a che giorno vale
+};
+
 struct Esemplare {
     std::shared_ptr<const Tipo> tipo;
     std::string colore;
@@ -33,10 +43,17 @@ struct Esemplare {
     double benzina = 0, km = 0;
     std::array<double, SPIGOLI> ammaccatura{};
     std::array<double, 2> storta{};
+    std::vector<Guasto> guasti;                 // quelli che ha, scoperti o no: pesano sulla scheda comunque
+    std::vector<Passaggio> storia;              // da dove viene
+    Vendita vendita;
+    double scalati = 0;                         // i chilometri che il contachilometri non dice
+    int pagata = 0;                             // dollari
     double record = 0, record_kmh = 0;          // il miglior tempo sul quarto di miglio, s, e la velocità d'uscita di quella volta; zero se non ha mai corso
 
     static Esemplare nuovo(const std::string& id);   // di serie, con mezzo serbatoio
-    Scheda scheda(const Montaggio& m) const { return monta(tipo->scheda, tipo->catalogo, m); }
+    Scheda scheda(const Montaggio& m) const;    // con quei pezzi, e con i guasti che ha
+    Esemplare senza(const std::string& difetto = {}) const;   // la stessa auto senza quel difetto; senza nome: sana del tutto, per confrontarla con com'era in fabbrica
+    int guasti_noti() const { return static_cast<int>(std::count_if(guasti.begin(), guasti.end(), [](const Guasto& g) { return g.noto; })); }
     std::string chiave(const Montaggio& m) const;   // la stessa per la stessa auto con gli stessi pezzi, le stesse tarature e, a passi di un decimo, la stessa usura
     double serbatoio() const { return scheda(montati).liquidi.serbatoio; }
     std::vector<Veste> veste(const std::vector<int>& scelte) const;
@@ -47,7 +64,19 @@ struct Esemplare {
     bool danneggiata() const;
     double usura_massima() const;               // del ricambio messo peggio
     void segna(const Veicolo& v, const Fatica& f);   // torna dalla strada: benzina e danni sono quelli di v, e quello che ha lavorato si è consumato
+    std::vector<std::string> scopri();          // i guasti che a questo punto si sono fatti sentire: diventano noti, e ne dà i nomi
 };
+
+// Una trattativa aperta con chi vende: quello che si è guardato, quello che si è detto
+struct Trattativa {
+    int chiede = 0, minimo = 0, pazienza = 0;   // adesso
+    int viste = 0;                              // le zone guardate, un bit per una
+    std::vector<int> segnati, sul_tavolo;       // i segni annotati sul taccuino, e quelli già detti
+    enum class Stato { aperta, comprata, rotta } stato = Stato::aperta;
+    int amico = -1;                             // il segno che ha trovato chi ti ha accompagnato
+};
+struct Annuncio;
+struct Ritorno { int giorno = 0, quanto = 0; std::string testo; };   // un compratore che si è accorto di qualcosa
 
 // Chi ha il libretto di che cosa, fra chi gioca e un rivale
 struct Libretti {
@@ -62,12 +91,15 @@ struct Incasso {
     int totale() const { return borsa + posta; }
 };
 
+struct Difetto;
 enum class Conto { fatto, gia_cosi, pochi_soldi, non_va };   // non_va: manca un altro pezzo
 
 class Partita {
 public:
     static constexpr int CASSA_INIZIALE = 950, PAGA = 50, VERNICIATURA = 35;   // le cifre di gioco/
     static constexpr int PRESENZA = 10;         // a chi arriva secondo
+    static constexpr int REVISIONE = 15, INSERZIONE = 5, AMICO = 10;           // chi la guarda a fondo, tre righe sul giornale, chi ti accompagna a vedere un'auto
+    static constexpr double AL_LOTTO = 0.55;    // il lotto compra subito, a poco più di metà
     static constexpr double AL_GALLONE = 0.299, GALLONE = 3.785411784;         // il prezzo sull'insegna
 
     static Partita nuova();
@@ -92,6 +124,17 @@ public:
     Conto ripara();
     Conto rifornisci(double litri);             // non oltre il pieno: paga solo quello che entra
     void lavora();
+    void passa_giorno();                        // ++giorno, e nel frattempo qualcuno legge gli annunci: le novità restano in `novita`
+    // L'usato. Le auto comprate entrano in rimessa e diventano l'attiva
+    Trattativa& tratta(const Annuncio& a);      // quella aperta con quell'annuncio; se non c'è si apre adesso
+    Conto compra(const Annuncio& a, int dollari, int in_cambio = -1);   // in_cambio: l'auto della rimessa che si lascia lì, già contata nel prezzo
+    Conto chiama_amico(const Annuncio& a);      // trova un difetto vero, se ce n'è uno che non si è ancora annotato
+    Conto prendi_attrezzo(const std::string& id);
+    bool ha(const std::string& attrezzo) const { return std::find(attrezzi.begin(), attrezzi.end(), attrezzo) != attrezzi.end(); }
+    Conto revisione();                          // dell'auto attiva: vengono fuori tutti i difetti
+    Conto aggiusta(const std::string& guasto);  // uno di quelli noti, sull'auto attiva
+    Conto metti_in_vendita(std::size_t quale, int dollari, bool dichiara);   // zero dollari: si toglie l'annuncio, gratis
+    bool vendi(std::size_t quale, bool al_lotto);   // a chi ha fatto l'offerta, o subito al lotto. Falso se non si può: l'ultima auto non si vende
     void torna(const Guida& g);                 // dalla strada: benzina, chilometri e danni restano
     // Dopo una gara contro `rivale`: il giorno passa, la posta cambia tasca. tempo in s, zero se non è arrivata
     Incasso corsa(const std::string& rivale, int borsa, int posta, bool vinta, double tempo, double kmh);
@@ -115,6 +158,12 @@ public:
     int vinte = 0, perse = 0, serie = 0;        // serie: vittorie di fila
     std::vector<Esemplare> rimessa;             // non è mai vuota
     std::map<std::string, Libretti> libretti;   // per rivale; chi manca non ha mai corso per il libretto
+    std::uint64_t seme = 1969;                  // da qui nasce il giornale: ogni partita ha il suo
+    std::map<std::string, Trattativa> trattative;   // per annuncio, finché dura
+    std::vector<std::string> attrezzi;
+    std::vector<Ritorno> ritorni;
+    std::vector<std::string> novita;            // quello che è successo nei giorni passati, da dire a chi gioca
+    int fama = 0;                               // da -3 a 3: come se ne parla fra chi compra e chi vende
 
 private:
     bool paga(int quanto);

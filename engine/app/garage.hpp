@@ -18,12 +18,13 @@
 #include "legenda.hpp"
 #include "partita.hpp"
 #include "piloti.hpp"
+#include "usato.hpp"
 
 namespace octane {
 
 class Garage {
 public:
-    enum class Stanza { piazzale, officina, banco, pista, diario };
+    enum class Stanza { piazzale, officina, banco, pista, diario, usato };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
     enum class Uscita { resta, da_solo, con_rivale, gara, comandi, chiudi };
 
@@ -51,6 +52,7 @@ public:
     void sfoglia(int pagina, int riga = 0, int colonna = 0) { vai(Stanza::diario), pagina_ = pagina, riga_[static_cast<std::size_t>(pagina)] = riga, colonna_[static_cast<std::size_t>(pagina)] = colonna; }
     void sfida(const std::string& chi);         // un pilota per nome, o «cronometro»
     void punta(int quale) { posta_ = quale; }   // una casella della posta; LIBRETTO è l'ultima
+    void apri_usato(int foglio);                // il giornale, le proprie auto, il ferramenta
     static constexpr int LIBRETTO = 5;
     void scegli(const std::string& pezzo, int variante);
     void gira(float gradi) { angolo_ = gradi; }
@@ -65,13 +67,13 @@ public:
 
 private:
     // Quello che si può fare in officina su quest'auto: i pezzi, le tarature, i ricambi, lo stile e i servizi, raccolti per linguetta
-    enum class Genere { pezzo, taratura, punto, ricambio, vernice, stile, ripara, benzina };
+    enum class Genere { pezzo, taratura, punto, ricambio, vernice, stile, ripara, revisione, guasto, benzina };
     enum Linguetta { MOTORE, TRASMISSIONE, TELAIO, CARROZZERIA, TARATURE, RICAMBI, STILE, SERVIZI, LINGUETTE };
     struct Voce_officina { Genere genere; int indice; Linguetta linguetta; std::string nome, id, icona; int alzata = 0; };
     void elenca();                              // rifà voci_ per l'auto attiva
     const Voce_officina& qui() const { return voci_[static_cast<std::size_t>(voce_)]; }
     bool guarda(Genere g) const { return !voci_.empty() && qui().genere == g; }
-    const Esemplare& auto_() const { return partita_.attiva(); }
+    const Esemplare& auto_() const { return ospite_ ? *ospite_ : partita_.attiva(); }   // quella che si guarda: di solito la propria
     int varianti() const;
     int montata() const;                        // la variante che l'auto ha già
     Montaggio visto() const;                    // com'è montata più quello che si sta guardando
@@ -106,11 +108,35 @@ private:
     void sfondo(Tela& t, const Immagine& i, const Tinte* tinte = nullptr) const;
     void disegna_piazzale(Tela& t);
     void disegna_officina(Tela& t);
-    void posto_di_guida(Tela& t);               // lo stile degli interni si guarda da seduti
+    void posto_di_guida(Tela& t, const Immagine& fuori);   // lo stile degli interni si guarda da seduti; fuori: quello che si vede dal parabrezza
+    Esemplare riparata() const { return stanza_ == Stanza::officina && !voci_.empty() && qui().genere == Genere::guasto ? auto_().senza(qui().id) : auto_(); }   // senza il difetto che si sta guardando
+    void linguetta(Tela& t, int x, int largo, const std::string& nome, bool questa, std::uint8_t segno) const;
     void cursore(Tela& t, const Taratura& x, int scatto, int sinistra, int destra, int y) const;   // la scala graduata di una taratura
     std::string lettura(const Taratura& r, const Montaggio& m, int scatto, std::uint8_t& tono) const;
     void consumo(Tela& t, double usura, int x, int y, int largo) const;
     void disegna_banco(Tela& t);
+    // L'usato (garage_usato.cpp)
+    enum Foglio { ANNUNCI, MIE_AUTO, FERRAMENTA, FOGLI };
+    void sfoglia_giornale();                    // gli annunci di oggi
+    void guarda_mia(int quale);
+    bool visita(int quale);                     // falso se chi vende non ne vuole più sapere, o se è già stata comprata
+    const Immagine& luogo(const std::string& nome);
+    std::vector<int> segni_in(int zona) const;
+    std::vector<int> ancora_da_dire() const;    // annotati, e non ancora messi sul tavolo
+    int credito() const;
+    void premi_usato(Tasto t);
+    void premi_usato_zona(int z) { zona_ = z, segno_ = 0; if (z < ZONE) partita_.tratta(annunci_[static_cast<std::size_t>(annuncio_)]).viste |= 1 << z; }
+    void premi_mie(int oriz, int vert, Tasto t);
+    void premi_visita(int lato, int oriz, int vert, Tasto t);
+    void premi_tratta(int oriz, int vert, Tasto t);
+    void disegna_usato(Tela& t);
+    void disegna_giornale(Tela& t);
+    void disegna_mie(Tela& t);
+    void disegna_ferramenta(Tela& t);
+    void disegna_visita(Tela& t);
+    void quadro_visita(Tela& t, const Annuncio& a, const Trattativa& q);
+    void quadro_tratta(Tela& t, const Annuncio& a, const Trattativa& q);
+    void volto(Tela& t, const std::string& chi, const std::string& umore, int x, int y);
     void disegna_pista(Tela& t);
     void premi_pista(Tasto t);
     const Esemplare& sua() const { return auto_di(piloti_[chi_], partita_); }   // l'auto con cui si presenta chi si sfida
@@ -162,6 +188,15 @@ private:
         Esemplare mia, sua;                     // le auto che hanno corso: dopo il libretto non sono più quelle di adesso
     };
     std::optional<Scontrino> scontrino_;
+
+    std::optional<Esemplare> ospite_;           // l'auto che si guarda quando non è quella attiva
+    std::vector<Annuncio> annunci_;
+    std::uint64_t annunci_seme_ = 0;
+    int annunci_giorno_ = 0, foglio_ = 0, annuncio_ = 0, mia_ = 0, voce_mia_ = 0, chiedo_ = 0, attrezzo_ = 0;
+    int zona_ = 0, segno_ = 0, voce_tratta_ = 0, offerta_ = 0, permuta_ = -1;   // permuta: quale auto della rimessa si lascia in cambio
+    bool visita_ = false, tratta_ = false, dichiaro_ = true, nota_buona_ = false;
+    std::string dice_, nota_;                   // l'ultima frase di chi vende, e la spiegazione
+    std::map<std::string, Immagine> luoghi_;
 
     Stanza stanza_ = Stanza::piazzale;
     Uscita uscita_ = Uscita::resta;

@@ -1,0 +1,150 @@
+# Ford Falcon Futura Hardtop 1963½, sei cilindri 170 e Fordomatic. Torri, automatico e fondo: punti deboli noti del modello; fascia, costi e perdite: grado C.
+versione = 1
+fascia = [250, 750]
+rarita = 1
+km = [60000, 210000]
+
+[[difetto]]
+id = "torri_molle"
+nome = "TORRI CHE SI CHIUDONO"
+zona = "cofano"
+segno = "Le fessure fra il cofano e i parafanghi sono larghe davanti e spariscono verso il parabrezza."
+testo = "Le molle spingono sulle due torri di lamiera, e la lamiera cede. Si raddrizzano con un martinetto, e poi si saldano."
+costo = 70
+cambia = ["gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn * 1.12"]
+
+[[difetto]]
+id = "nastro_alta"
+nome = "FORDOMATIC CHE STRAPPA"
+zona = "prova"
+segno = "Verso le quaranta miglia il motore sale da solo, ci ripensa, e poi arriva un calcio nella schiena."
+testo = "La fascia della marcia bassa è finita e i dischi dell'alta slittano. L'olio, invece che rosso, è marrone."
+costo = 60
+cambia = ["trasmissione.tempo_cambiata_s * 1.12", "trasmissione.rendimento * 0.93"]
+
+[[difetto]]
+id = "fondo_acqua"
+nome = "PAVIMENTO MARCIO"
+zona = "dentro"
+segno = "Il tappetino davanti è bagnato anche se non piove da un mese, e sotto il tallone qualcosa scricchiola."
+testo = "L'acqua entra dalle prese d'aria sotto il parabrezza e si ferma lì. Il buco è coperto con un cartello stradale."
+costo = 45
+cambia = ["gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "snodi_secchi"
+nome = "GIUNTI A SFERA ANDATI"
+zona = "sotto"
+segno = "Con la ruota alzata da terra, tirando in alto e in basso si sente un colpo sordo."
+testo = "Gli ingrassatori sono coperti di vernice: non li ha mai cercati nessuno. A cinquantacinque miglia trema tutto."
+costo = 34
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "coppa_valvole"
+nome = "VALVOLA BRUCIATA"
+zona = "cofano"
+segno = "Al minimo batte cinque colpi regolari, poi una pausa, poi altri cinque."
+testo = "Una sede di scarico è andata. Con la benzina economica capita prima, e qui dentro non è mai entrato altro."
+costo = 48
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.92"]
+
+[[difetto]]
+id = "cilindretti"
+nome = "CILINDRETTI CHE PERDONO"
+zona = "sotto"
+segno = "All'interno di una gomma dietro c'è una riga lucida che scende fino a terra."
+testo = "Olio dei freni sui ceppi: frena da una parte sola, e di solito è quella del fosso."
+costo = 26
+cambia = ["freni.decelerazione_g * 0.90"]
+
+[[difetto]]
+id = "stucco_archi"
+nome = "PARAFANGHI DI STUCCO"
+zona = "fuori"
+segno = "Dietro la ruota la curva è un po' troppo morbida, e battendo con le nocche suona come una zucca."
+testo = "Due chili di stucco su una rete da pollaio. Tiene bene, finché qualcuno non chiude la portiera."
+costo = 40
+attrezzo = "calamita"
+cambia = ["telaio.massa_kg * 1.01"]
+
+[[normale]]
+zona = "fuori"
+segno = "Fra il vetro davanti e quello dietro non c'è niente, e la portiera chiusa balla di un millimetro."
+testo = "È un tetto rigido senza montante: di serie è così. Se il vetro tocca bene la guarnizione, va tutto a posto."
+
+[[normale]]
+zona = "cofano"
+segno = "Il collettore di aspirazione non si riesce a smontare. Non ci sono i bulloni."
+testo = "È fuso tutt'uno con la testa. Costava meno, e per anni nessuno se n'è lamentato."
+
+[[normale]]
+zona = "cofano"
+segno = "Intorno al sei cilindri avanza tanto posto che ci si potrebbe sedere."
+testo = "Il vano è largo perché la stessa scocca prende anche il V8. Molti lo scoprono guardando lì dentro."
+
+[[normale]]
+zona = "sotto"
+segno = "Le ruote hanno solo quattro dadi."
+testo = "Con il sei cilindri è giusto così. Le V8 ne hanno cinque, ed è il modo più rapido per smascherare una finta Sprint."
+
+[[normale]]
+zona = "dentro"
+segno = "Sul quadrante ci sono due lancette e due spie, e nessun contagiri."
+testo = "Benzina, acqua, e luci per dinamo e olio. Il contagiri lo davano solo con la Sprint."
+
+[[normale]]
+zona = "prova"
+segno = "In partenza c'è un ululato lungo, poi un solo cambio di marcia, e basta."
+testo = "Il Fordomatic ha due rapporti. La prima dura molto, e la seconda dura per sempre."
+
+[[normale]]
+zona = "prova"
+segno = "Per fare un'inversione il volante gira, gira, e gira ancora."
+testo = "Quattro giri e mezzo abbondanti da un lato all'altro. Non è rotto: è economico."
+
+[[annuncio]]   # quello del banco DOS: Falcon a 550 dollari
+chi = "smanettone"
+prezzo = 550
+testo = "FALCON FUTURA '63, tetto rigido, tre carburatori, cambio rivisto. Bianca con la fascia rossa. $550, e ho gli scontrini."
+stato = [0.68, 0.86]
+storia = "Preparata un sabato al mese per tre anni, con i pezzi comprati solo quando erano in offerta."
+colore = "bianco_corinthian"
+pezzi = { aspirazione = "TRE HOLLEY OFFENHAUSER", scarico = "MARMITTA PASSANTE", cambio = "FORDOMATIC RIVISTO", assetto = "MOLLE DELLA SPRINT" }
+stile = { freccia = "ROSSA", cerchi = "RAGGI DELLA SPRINT" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Ford Falcon verde, automatica. Mio marito annotava ogni gallone. Il quaderno è compreso, lui purtroppo no."
+stato = [0.66, 0.92]
+storia = "Sei anni di rifornimenti scritti a matita, con la media in fondo a ogni pagina."
+colore = "verde_ming"
+
+[[annuncio]]
+chi = "studente"
+testo = "FALCON. Due marce, tre gomme buone. La quarta si gonfia ogni mattina, è diventata una specie di amicizia."
+stato = [0.15, 0.46]
+storia = "Ha attraversato quattro stati per un concerto, ed è arrivata il giorno dopo."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FORD FALCON FUTURA HARDTOP. Linea italiana, consumi scozzesi. Vieni a provarla: il caffè lo offriamo noi!"
+stato = [0.45, 0.78]
+storia = "Ritirata in permuta contro una Mustang, che sotto è quasi la stessa macchina. Al cliente non l'hanno detto."
+stile = { tetto = "BIANCO", fascia = "FASCIA BIANCA" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Falcon '63 con cinque dadi per ruota e il ponte della Sprint. Manca solo il V8. Mi è finito prima il garage."
+stato = [0.52, 0.80]
+storia = "Comincia sempre così: prima i mozzi, poi il ponte, poi una moglie che chiede quando finisce."
+colore = "grigio_primer"
+pezzi = { mozzi = "CINQUE, DAL V8", freni = "TAMBURI DA 10 DEL V8", differenziale = "OTTO POLLICI SPRINT" }
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Falcon Futura, sei cilindri. Trentamila miglia l'anno di campionari. Non mi ha mai fatto perdere un appuntamento."
+stato = [0.30, 0.62]
+storia = "Quattro anni di spazzole porta a porta: il sedile di destra è nuovo, quello di sinistra ha la forma di qualcuno."
+stile = { cerchi = "ACCIAIO NERO" }

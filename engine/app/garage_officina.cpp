@@ -40,10 +40,13 @@ void Garage::elenca() {
     tutte(c.tarature, Genere::taratura, [](const Taratura&) { return TARATURE; }), tutte(c.ricambi, Genere::ricambio, [](const Ricambio&) { return RICAMBI; });
     voci_.push_back({Genere::vernice, 0, STILE, "VERNICE", "vernice", "icona_vernice"});
     tutte(c.stili, Genere::stile, [](const Stile&) { return STILE; });
-    voci_.push_back({Genere::ripara, 0, SERVIZI, "RIPARAZIONI", "ripara", "icona_ripara"}), voci_.push_back({Genere::benzina, 0, SERVIZI, "BENZINA", "benzina", "icona_benzina"});
+    voci_.push_back({Genere::ripara, 0, SERVIZI, "RIPARAZIONI", "ripara", "icona_ripara"}), voci_.push_back({Genere::revisione, 0, SERVIZI, "REVISIONE", "revisione", "icona_revisione"});
+    for (std::size_t i = 0; i < auto_().guasti.size(); ++i)   // i difetti che si conoscono: ognuno è un lavoro
+        if (const Difetto* d = auto_().guasti[i].noto ? Usato::di(auto_().tipo->id).trova(auto_().guasti[i].id) : nullptr) voci_.push_back({Genere::guasto, static_cast<int>(i), SERVIZI, d->nome, d->id, "icona_guasto", d->zona == Zona::sotto ? 104 : 0});
+    voci_.push_back({Genere::benzina, 0, SERVIZI, "BENZINA", "benzina", "icona_benzina"});
     for (Voce_officina& v : voci_) {
         const auto i = static_cast<std::size_t>(v.indice);
-        v.alzata = v.genere == Genere::pezzo ? c.pezzi[i].alzata : v.genere == Genere::taratura ? c.tarature[i].alzata : v.genere == Genere::ricambio ? c.ricambi[i].alzata : 0;
+        v.alzata = v.genere == Genere::pezzo ? c.pezzi[i].alzata : v.genere == Genere::taratura ? c.tarature[i].alzata : v.genere == Genere::ricambio ? c.ricambi[i].alzata : v.alzata;
     }
 }
 
@@ -172,6 +175,14 @@ void Garage::compra() {
         case Genere::vernice: e = partita_.vernicia(auto_().tipo->modello.colori[static_cast<std::size_t>(variante_)].first), fatto = "VERNICIATA"; break;
         case Genere::stile: e = partita_.vesti(i, variante_), fatto = "FATTO"; break;
         case Genere::ripara: e = partita_.ripara(), fatto = "COME NUOVA"; break;
+        case Genere::revisione: {
+            const int noti = auto_().guasti_noti();
+            e = partita_.revisione();
+            const int trovati = auto_().guasti_noti() - noti;
+            fatto = trovati == 0 ? "TUTTO IN ORDINE" : trovati == 1 ? "TROVATO UN DIFETTO" : "TROVATI " + std::to_string(trovati) + " DIFETTI";
+            break;
+        }
+        case Genere::guasto: e = partita_.aggiusta(qui().id), fatto = "RIPARATO"; break;
         case Genere::benzina: e = partita_.rifornisci(variante_ == 0 ? 20.0 : 1e3), fatto = "RIFORNITA"; break;
     }
     if (e == Conto::pochi_soldi) return avvisa("NON BASTANO I SOLDI: DAL PIAZZALE SI PUÒ LAVORARE", true);
@@ -179,21 +190,22 @@ void Garage::compra() {
     if (e == Conto::gia_cosi)
         return avvisa(guarda(Genere::ripara) ? "NON C'È NIENTE DA RIPARARE" : guarda(Genere::benzina) ? "IL SERBATOIO È PIENO" : guarda(Genere::punto) ? "È GIÀ A PUNTO" : guarda(Genere::ricambio) ? "È ANCORA NUOVO" : "È GIÀ COSÌ", false);
     avvisa(gratis ? fatto : prima == partita_.cassa ? fatto + ", DALLO SCAFFALE" : fatto + ": $" + std::to_string(prima - partita_.cassa), false);
+    if (guarda(Genere::revisione) || guarda(Genere::guasto)) elenca(), voce_ = std::min(voce_, quante_voci() - 1), variante_ = std::max(0, montata());   // l'elenco dei lavori è cambiato
     prendi_motore(), rivernicia(), partita_.salva();
 }
 
 // ---------------------------------------------------------------- disegno
 
 // Il posto di guida come lo si vede da seduti, in mezzo all'officina
-void Garage::posto_di_guida(Tela& t) {
+void Garage::posto_di_guida(Tela& t, const Immagine& fuori) {
     const Esemplare& e = auto_();
     const auto arredo = e.arredo(stile_visto());
     std::string chiave = e.tipo->id;
     for (const auto& [k, v] : arredo) chiave += "|" + k + "=" + v;
     if (abitacolo_di_ != chiave) abitacolo_ = std::make_unique<Abitacolo>(Abitacolo::carica(DATI + "/abitacoli/" + e.tipo->id + ".toml", piccolo_, medio_, arredo)), abitacolo_di_ = chiave;
     velo_.riempi(tinta::INCHIOSTRO);
-    for (int y = 0; y < interno_.h; ++y) {      // fuori dal parabrezza c'è l'officina, in penombra
-        const std::uint8_t* da = interno_.riga(y);
+    for (int y = 0; y < fuori.h; ++y) {         // fuori dal parabrezza il posto dove si è, in penombra
+        const std::uint8_t* da = fuori.riga(y);
         std::uint8_t* a = velo_.riga(y + 40);
         for (int x = 0; x < W; ++x) a[x] = buio_[da[x]];
     }
@@ -241,7 +253,7 @@ void Garage::disegna_officina(Tela& t) {
     const Tipo& tipo = *e.tipo;
     const Catalogo& c = tipo.catalogo;
     fascia(t, "OFFICINA");
-    if (dentro()) posto_di_guida(t);
+    if (dentro()) posto_di_guida(t, interno_);
     else {
         sfondo(t, interno_);
         lavagna(t);
@@ -269,8 +281,9 @@ void Garage::disegna_officina(Tela& t) {
             case Genere::ricambio: return e.montati.usura[i] > DA_CAMBIARE ? tinta::ROSSO : 0;
             case Genere::stile: return e.stile[i] ? tinta::TURCHESE : 0;
             case Genere::ripara: return e.danneggiata() ? tinta::ROSSO : 0;
+            case Genere::guasto: return tinta::ROSSO;
             case Genere::benzina: return e.benzina < 8 ? tinta::ARANCIO : 0;
-            case Genere::vernice: return 0;
+            case Genere::revisione: case Genere::vernice: return 0;
         }
         return 0;
     };
@@ -281,13 +294,7 @@ void Garage::disegna_officina(Tela& t) {
         std::uint8_t segno = 0;
         for (const Voce_officina& v : voci_) if (v.linguetta == l) if (const std::uint8_t q = punto(v); q != 0 && q != tinta::TURCHESE && segno != tinta::ROSSO) segno = q;
         const int largo = piccolo_.misura(NOMI[l]) + 44;
-        const bool questa = l == qui().linguetta;
-        t.rettangolo_pieno(lx - 4, 383, largo + 8, QUADRO - 383, tinta::INCHIOSTRO);
-        t.rettangolo_pieno(lx, 384, largo, QUADRO - 384, questa ? tinta::BOTTIGLIA : tinta::NOTTE);
-        t.linea_orizzontale(lx + 2, lx + largo - 3, 383, questa ? tinta::TURCHESE : tinta::FUMO), t.linea_verticale(lx, 385, QUADRO - 1, questa ? tinta::TURCHESE : tinta::FUMO), t.linea_verticale(lx + largo - 1, 385, QUADRO - 1, questa ? tinta::TURCHESE : tinta::FUMO);
-        if (questa) t.rettangolo_pieno(lx + 1, QUADRO, largo - 2, 2, tinta::BOTTIGLIA);
-        piccolo_.disegna(t, lx + largo / 2, 389, NOMI[l], questa ? tinta::AVORIO : tinta::GRIGIO, Allinea::centro);
-        if (segno) t.rettangolo_pieno(lx + largo - 11, 390, 5, 5, segno);
+        linguetta(t, lx, largo, NOMI[l], l == qui().linguetta, segno);
         zona({lx, 383, largo, 17}, [this, l] { if (l != qui().linguetta) cambia_linguetta(l - qui().linguetta); });
         lx += largo + 4;
     }
@@ -364,6 +371,13 @@ void Garage::disegna_officina(Tela& t) {
             if (e.danneggiata()) costa(partita_.prezzo_riparazione());
             break;
         }
+        case Genere::revisione:
+            scelta = "DA CIMA A FONDO", testo = "Un'ora sul ponte con la lampada, il compressimetro e uno che non ha interesse a vendertela. Se c'è un difetto nascosto, viene fuori.";
+            costa(Partita::REVISIONE);
+            break;
+        case Genere::guasto:
+            if (const Difetto* d = Usato::di(tipo.id).trova(qui().id)) scelta = "DA RIPARARE", testo = d->testo, costa(d->costo);
+            break;
         case Genere::benzina:
             scelta = variante_ == 0 ? "20 LITRI" : "IL PIENO";
             testo = "Nel serbatoio ci sono " + numero(e.benzina, 1) + " litri su " + numero(e.serbatoio()) + ". Costa 29,9 centesimi al gallone, come dice l'insegna.";
@@ -401,12 +415,14 @@ void Garage::disegna_officina(Tela& t) {
 void Garage::lavagna(Tela& t) {
     const Esemplare& e = auto_();
     const Montaggio nuovo = visto(), serie = e.tipo->catalogo.di_serie();
-    const bool confronto = nuovo != e.montati;   // altrimenti si confronta con come è uscita dalla fabbrica
+    const Esemplare dopo = riparata();
+    const bool ripara = dopo.guasti.size() != e.guasti.size(), confronto = nuovo != e.montati || ripara;   // altrimenti si confronta con come è uscita dalla fabbrica
     const Montaggio &a = confronto ? e.montati : serie, &b = confronto ? nuovo : e.montati;
-    const Numeri na = banco_.chiedi(e.chiave(a), e.scheda(a));
+    const Esemplare prima = confronto ? e : e.senza();   // dalla fabbrica è uscita senza difetti: se ne ha, anche nascosti, qui si vede
+    const Numeri na = banco_.chiedi(prima.chiave(a), prima.scheda(a));
     // le prove della variante partono quando la scelta sta ferma un momento, se no ogni tasto ne lancerebbe quattro
-    const bool aspetta = confronto && fermo_da_ < 0.25 && !banco_.pronti(e.chiave(b));
-    const Numeri nb = aspetta ? Numeri{} : banco_.chiedi(e.chiave(b), e.scheda(b));
+    const bool aspetta = confronto && fermo_da_ < 0.25 && !banco_.pronti(dopo.chiave(b));
+    const Numeri nb = aspetta ? Numeri{} : banco_.chiedi(dopo.chiave(b), dopo.scheda(b));
     const int x = 716, y = SCENA + 44;
     const auto gesso = [&](int px, int py, const std::string& s, std::uint8_t c, Allinea al = Allinea::sinistra) { piccolo_.disegna(t, px, py, s, c, al); };
     gesso(x + 14, y + 10, "PROVA SU STRADA", tinta::SABBIA);

@@ -1,0 +1,121 @@
+# Pontiac GTO 1966, 389 a tre carburatori. Fascia: grado B; difetti: grado C.
+versione = 1
+fascia = [1500, 2600]
+rarita = 2
+km = [15000, 90000]
+
+[[difetto]]
+id = "cambio_maltrattato"
+nome = "SECONDA CHE SALTA FUORI"
+zona = "prova"
+segno = "Lasciando il gas in discesa la leva torna in folle da sola, con uno scatto."
+testo = "I denti dell'innesto sono arrotondati: anni di partenze a tavoletta. Si tiene la leva con la mano, o si rifà."
+costo = 110
+cambia = ["trasmissione.tempo_cambiata_s * 1.25"]
+
+[[difetto]]
+id = "lunotto_marcio"
+nome = "RUGGINE SOTTO IL LUNOTTO"
+zona = "fuori"
+segno = "Intorno alla cornice del vetro posteriore la tinta fa le onde, e nel baule c'è un dito d'acqua."
+testo = "L'acqua si ferma sotto la cornice e scende nel baule. È la malattia di tutte le A-body."
+costo = 95
+
+[[difetto]]
+id = "laterali_storti"
+nome = "TIRANTI LATERALI LENTI"
+zona = "cofano"
+segno = "Al minimo il motore gira alto, e premendo con un dito le farfalle esterne scende di trecento giri."
+testo = "I due carburatori di fuori non chiudono del tutto. Beve, scalda, e a fondo gas arriva tardi."
+costo = 38
+cambia = ["motore.potenza_hp * 0.95", "motore.ritardo_gas_s * 1.40"]
+
+[[difetto]]
+id = "tamburi_ovali"
+nome = "FRENI DAVANTI OVALI"
+zona = "prova"
+segno = "Rallentando da cento all'ora il volante trema fra le dita, e smette appena si lascia il pedale."
+testo = "I tamburi si sono scaldati troppo e non sono più tondi. Con millesettecento chili dietro non è uno scherzo."
+costo = 60
+cambia = ["freni.decelerazione_g * 0.86"]
+
+[[difetto]]
+id = "bracci_spaccati"
+nome = "TELAIO CREPATO AL PONTE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Con la luce radente, vicino ai bracci di dietro, si vede una riga sottile color arancio."
+testo = "La coppia del 389 strappa gli attacchi superiori dal telaio. Si salda, e poi si rinforza."
+costo = 85
+cambia = ["sospensioni_post.cedevolezza_gradi_kn + 0.05", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "catena_nylon"
+nome = "DISTRIBUZIONE ALLUNGATA"
+zona = "cofano"
+segno = "Con la chiave sull'albero, girando avanti e indietro, lo spinterogeno aspetta un po' prima di muoversi."
+testo = "L'ingranaggio ha i denti di nylon, che si sbriciola. La fasatura è in ritardo, e i pezzetti sono nella coppa."
+costo = 70
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.96"]
+
+[[normale]]
+zona = "fuori"
+segno = "La sigla sui parafanghi è GTO, ma sul libretto c'è scritto Tempest."
+testo = "Prima del 1966 era un pacchetto della Tempest. Qualche ufficio ha continuato a scrivere così."
+
+[[normale]]
+zona = "cofano"
+segno = "A velocità normale lavora solo il carburatore di mezzo: gli altri due restano chiusi."
+testo = "È il Tri-Power. I laterali si aprono quando si affonda, e allora ci si accorge che c'erano."
+
+[[normale]]
+zona = "cofano"
+segno = "Sotto il coperchio delle valvole si sente una pioggerella di ticchettii, tutti uguali."
+testo = "Punterie idrauliche con i bilancieri Pontiac: a caldo cantano un poco. Uno solo più forte sarebbe un'altra cosa."
+
+[[normale]]
+zona = "sotto"
+segno = "Un braccio del ponte ha una fascetta gialla di vernice con una lettera."
+testo = "È il segno di controllo della fabbrica, per la rapportatura. A trovarlo c'è da essere contenti."
+
+[[normale]]
+zona = "dentro"
+segno = "Il contagiri è piccolo, in fondo a destra, e con la mano sul volante non si vede."
+testo = "La Pontiac l'ha messo dove avanzava posto. Per questo dall'anno dopo l'hanno messo sul cofano."
+
+[[normale]]
+zona = "prova"
+segno = "La frizione è dura come la porta di una banca."
+testo = "Deve tenere più di cinquecento newton metro. Quella morbida è quella che slitta."
+
+[[annuncio]]
+chi = "aviere"
+testo = "GTO '66, 389 con i tre carburatori, quattro marce. Mi imbarco lunedì. Prima offerta seria se la porta via."
+stato = [0.55, 0.85]
+storia = "Comprata con la paga di due anni alla base di Vandenberg. Ha visto più deserto che città."
+
+[[annuncio]]
+chi = "padre"
+testo = "PONTIAC GTO 1966. Motivo della vendita: la polizia ormai la riconosce dal rumore. Solo adulti, per favore."
+stato = [0.45, 0.80]
+storia = "Regalo per il diploma. Tre multe in un mese, l'ultima davanti alla scuola."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "TIGRE vera: Bobcat fatto, ghisa a rami lunghi, ponte 3,90. Mangia le Mustang a colazione. Astenersi curiosi."
+stato = [0.40, 0.75]
+storia = "Preparata un pezzo per volta il venerdì notte, con il kit arrivato per posta da Royal Oak."
+pezzi = { bobcat = "IL KIT PER POSTA", scarico = "GHISA A RAMI LUNGHI", ponte = "3,90" }
+prezzo = 2600
+
+[[annuncio]]
+chi = "piazzista"
+testo = "GTO '66! La regina del semaforo! Un proprietario, forse due! Finanziamento anche a chi non se lo merita!"
+stato = [0.30, 0.65]
+storia = "Ritirata in permuta a Bakersfield. Il proprietario di prima non ha lasciato il numero."
+
+[[annuncio]]
+chi = "dottore"
+testo = "Pontiac GTO, 1966. Tagliandi semestrali documentati. Venduta per consiglio del mio cardiologo."
+stato = [0.80, 0.98]
+storia = "Undici tagliandi in tre anni, tutti con ricevuta. Guidata con i guanti."

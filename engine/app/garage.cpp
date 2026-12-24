@@ -16,13 +16,14 @@ constexpr int W = LARGHEZZA_TELA, SCENA = 36, QUADRO = 400, PONTE_X = 436;   // 
 constexpr float GIRO = 360.0f;
 
 struct Bottone { const char *icona, *nome, *sotto; int larga; };
-constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 156}, {"icona_camme", "BANCO", "MOTORE", 120}, {"icona_ponte", "PISTA", "LE SFIDE", 120}, {"icona_gomme", "STRADA", "DA SOLI", 130},
-                               {"icona_cambio", "IN DUE", "CON RIVALE", 130}, {"icona_testate", "LAVORA", "$50 AL DÌ", 130}, {"icona_diario", "", "DIARIO", 66}, {"", "", "COMANDI", 66}};   // senza nome: stretto, con la scritta sotto
+constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 150}, {"icona_camme", "BANCO", "MOTORE", 111}, {"icona_ponte", "PISTA", "LE SFIDE", 110}, {"icona_gomme", "STRADA", "DA SOLI", 123},
+                               {"icona_cambio", "IN DUE", "CON RIVALE", 123}, {"icona_testate", "LAVORA", "$50 AL DÌ", 123}, {"icona_giornale", "", "GIORNALE", 58}, {"icona_diario", "", "DIARIO", 58}, {"", "", "COMANDI", 58}};   // senza nome: stretto, con la scritta sotto
 
 }  // namespace
 
 void Garage::vai(Stanza s) {
     stanza_ = s;
+    if (s == Stanza::usato) return apri_usato(ANNUNCI);
     if (s != Stanza::pista) return;
     parla_da_ = tempo_, scontrino_.reset();
     if (pista_) return;
@@ -72,7 +73,8 @@ void Garage::rivernicia() {
 
 void Garage::rientra() {
     stanza_ = Stanza::piazzale, variante_ = std::max(0, montata());
-    if (auto_().danneggiata()) avvisa("L'AUTO HA PRESO COLPI: IN OFFICINA, RIPARAZIONI", true);
+    if (!partita_.novita.empty()) avvisa(partita_.novita.back(), true), partita_.novita.clear();
+    else if (auto_().danneggiata()) avvisa("L'AUTO HA PRESO COLPI: IN OFFICINA, RIPARAZIONI", true);
     rivernicia();
 }
 
@@ -101,6 +103,7 @@ void Garage::premi(Tasto t) {
     if (lato && stanza_ == Stanza::officina) return cambia_linguetta(lato);
     if (lato && stanza_ == Stanza::banco) return cambia_auto(lato);
     if (lato && stanza_ == Stanza::diario) return premi_diario(t);
+    if (lato && stanza_ == Stanza::usato) return premi_usato(t);
     if (lato) return ruota(-5.0 * lato);
     const int oriz = t == Tasto::destra ? 1 : t == Tasto::sinistra ? -1 : 0, vert = t == Tasto::giu ? 1 : t == Tasto::su ? -1 : 0;
     switch (stanza_) {
@@ -120,9 +123,13 @@ void Garage::premi(Tasto t) {
                 else if (bottone_ == 2) vai(Stanza::pista);
                 else uscita_ = bottone_ == 3 ? Uscita::da_solo : Uscita::con_rivale;
             }
-            if (bottone_ == 6) vai(Stanza::diario);
-            if (bottone_ == 7) uscita_ = Uscita::comandi;
-            if (bottone_ == 5) partita_.lavora(), partita_.salva(), avvisa("UN GIORNO DI LAVORO: +$" + std::to_string(Partita::PAGA), false);
+            if (bottone_ == 6) apri_usato(partita_.novita.empty() ? ANNUNCI : MIE_AUTO), partita_.novita.clear();
+            if (bottone_ == 7) vai(Stanza::diario);
+            if (bottone_ == 8) uscita_ = Uscita::comandi;
+            if (bottone_ == 5) {
+                partita_.lavora(), partita_.salva();
+                avvisa("UN GIORNO DI LAVORO: +$" + std::to_string(Partita::PAGA) + (partita_.novita.empty() ? "" : ". " + partita_.novita.back()), false);
+            }
             return;
         }
         case Stanza::officina:
@@ -144,6 +151,7 @@ void Garage::premi(Tasto t) {
             return;
         case Stanza::pista: return premi_pista(t);
         case Stanza::diario: return premi_diario(t);
+        case Stanza::usato: return premi_usato(t);
     }
 }
 
@@ -178,7 +186,10 @@ void Garage::avanza(double dt) {
 void Garage::assesta() {
     alzata_ = quota_ponte(), posa_ = da_che_parte(), sguardo_ = guarda_in_alto() ? 0.0f : 1.0f, fermo_da_ = 1;
     const Esemplare& e = auto_();
-    for (const Montaggio& m : {e.tipo->catalogo.di_serie(), e.montati, visto()}) banco_.attendi(e.chiave(m), e.scheda(m));
+    const Montaggio serie = e.tipo->catalogo.di_serie();
+    const Esemplare sana = e.senza(), dopo = riparata();
+    banco_.attendi(sana.chiave(serie), sana.scheda(serie)), banco_.attendi(dopo.chiave(e.montati), dopo.scheda(e.montati));
+    for (const Montaggio& m : {e.montati, visto()}) banco_.attendi(e.chiave(m), e.scheda(m));
     if (sfidante() && stanza_ == Stanza::pista) banco_.attendi(sua().chiave(sua().montati), sua().scheda(sua().montati));
 }
 
@@ -187,6 +198,16 @@ QuadroSonoro Garage::suono() const {
     q.auto_[0].volume = q.auto_[1].volume = 0;
     if (stanza_ == Stanza::piazzale) q.mare = 1;
     if (stanza_ == Stanza::officina) q.mare = 0.3;
+    if (stanza_ == Stanza::usato) {
+        q.mare = 0.4;
+        if (visita_ && !tratta_ && zona_ == static_cast<int>(Zona::prova)) {   // in moto, al minimo, con una sgasata ogni tanto
+            const Scheda s = auto_().scheda(auto_().montati);
+            SuonoAuto& a = q.auto_[0];
+            const double colpo = std::max(0.0, std::sin(tempo_ * 0.9) - 0.7) / 0.3;
+            a.voce = octane::voce(auto_().tipo->catalogo, auto_().montati, s), a.minimo = s.motore.omega_minimo, a.massimo = s.motore.omega_massimo;
+            a.omega = a.minimo + colpo * 0.45 * (a.massimo - a.minimo), a.acceso = true, a.carico = 0.08 + 0.5 * colpo, a.volume = 0.8;
+        }
+    }
     if (stanza_ == Stanza::pista) q.folla = scontrino_ ? (scontrino_->vinta ? 0.85 : 0.5) : 0.32;
     if (stanza_ != Stanza::banco) return q;
     const Scheda s = auto_().scheda(auto_().montati);
@@ -329,12 +350,12 @@ void Garage::disegna_piazzale(Tela& t) {
         if (qui) t.cornice(b.x + 1, b.y + 1, b.w - 2, b.h - 2, tinta::TURCHESE);
         Posa_sprite p;
         const bool stretto = !*BOTTONI[i].nome;
-        p.x = static_cast<float>(stretto ? b.x + b.w / 2 : b.x + 24), p.y = static_cast<float>(b.y + (stretto ? 25 : 31));
+        p.x = static_cast<float>(stretto ? b.x + b.w / 2 : b.x + 21), p.y = static_cast<float>(b.y + (stretto ? 25 : 31));
         if (*BOTTONI[i].icona) icona(t, BOTTONI[i].icona, p);
         else legenda_->icona(t, b.x + b.w / 2, b.y + 25);
-        doppio_.disegna(t, b.x + 52, b.y + 16, BOTTONI[i].nome, qui ? tinta::AVORIO : tinta::SABBIA);
+        doppio_.disegna(t, b.x + 49, b.y + 16, BOTTONI[i].nome, qui ? tinta::AVORIO : tinta::SABBIA);
         if (stretto) piccolo_.disegna(t, b.x + b.w / 2, b.y + 51, BOTTONI[i].sotto, qui ? tinta::AVORIO : tinta::SABBIA, Allinea::centro);
-        else piccolo_.disegna(t, b.x + 52, b.y + 39, BOTTONI[i].sotto, qui ? tinta::SABBIA : tinta::GRIGIO);
+        else piccolo_.disegna(t, b.x + 49, b.y + 39, BOTTONI[i].sotto, qui ? tinta::SABBIA : tinta::GRIGIO);
         zona(b, [this, i] { bottone_ = i, premi(Tasto::conferma); });
     }
     zona({cx - lunga / 2, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_sinistra); }), zona({cx, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_destra); });
@@ -432,7 +453,7 @@ void Garage::disegna_banco(Tela& t) {
     }
     piccolo_.disegna(t, W - 24, SCENA + 10, grande_scritto(tipo.modello.nome) + "   " + grande_scritto(s.motore.sigla) + "   " + numero(s.motore.cilindrata * 1e6) + " CC   COMPRESSIONE " + numero(s.motore.compressione, 1) + ":1", tinta::SABBIA, Allinea::destra);
     const Montaggio serie = tipo.catalogo.di_serie();
-    const Numeri na = banco_.chiedi(e.chiave(serie), tipo.scheda), nb = banco_.chiedi(e.chiave(e.montati), s);
+    const Numeri na = banco_.chiedi(e.senza().chiave(serie), tipo.scheda), nb = banco_.chiedi(e.chiave(e.montati), s);
     struct Misura { const char *nome, *unita; double a, b; int decimali; bool subito, meno_e_meglio; };
     const Misura voci[] = {{"KG PER CV", "", na.kg / na.cv, nb.kg / nb.cv, 1, true, true}, {"0-100 KM/H", "S", na.t100, nb.t100, 1, false, true}, {"400 METRI", "S", na.t400, nb.t400, 1, false, true},
                          {"USCITA", "KM/H", na.v400, nb.v400, 0, false, false}, {"MASSIMA", "KM/H", na.massima, nb.massima, 0, false, false}, {"FRENATA 97-0", "M", na.frenata, nb.frenata, 1, false, true}, {"CURVA", "G", na.tenuta, nb.tenuta, 2, false, false}};
@@ -458,6 +479,7 @@ void Garage::disegna(Tela& t) {
     else if (stanza_ == Stanza::officina) disegna_officina(t);
     else if (stanza_ == Stanza::pista) disegna_pista(t);
     else if (stanza_ == Stanza::diario) disegna_diario(t);
+    else if (stanza_ == Stanza::usato) disegna_usato(t);
     else disegna_banco(t);
 }
 

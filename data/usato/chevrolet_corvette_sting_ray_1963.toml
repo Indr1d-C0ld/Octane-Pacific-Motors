@@ -1,0 +1,114 @@
+# Corvette Sting Ray coupé 1963, 327 a iniezione. Fascia e difetti: grado C.
+versione = 1
+fascia = [1500, 3000]
+rarita = 4
+km = [30000, 110000]
+
+[[difetto]]
+id = "iniezione_scompensata"
+nome = "INIEZIONE STARATA"
+zona = "cofano"
+segno = "Sul contenitore dell'aria c'è un'impronta nera di fuliggine, proprio sopra il distributore del carburante."
+testo = "L'unità Rochester è fuori taratura e ingrassa. In tutta la contea la sa regolare una persona sola."
+costo = 120
+cambia = ["motore.potenza_hp * 0.89", "motore.ritardo_gas_s * 1.50"]
+
+[[difetto]]
+id = "gabbia_ruggine"
+nome = "GABBIA CORROSA"
+zona = "dentro"
+attrezzo = "torcia"
+segno = "Dietro il pannello laterale, vicino ai piedi, il metallo si sfoglia come un croissant."
+testo = "La carrozzeria è vetroresina e non arrugginisce. La gabbia d'acciaio che c'è dentro invece sì."
+costo = 180
+cambia = ["gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "crepe_raggio"
+nome = "BOTTA SOTTO LA VERNICE"
+zona = "fuori"
+segno = "Sul parafango la tinta ha tante righe sottili che partono da un punto, come una ragnatela."
+testo = "La vetroresina ha preso un colpo ed è stata riparata in fretta. Le crepe torneranno sempre."
+costo = 85
+
+[[difetto]]
+id = "cuscinetti_post"
+nome = "MOZZI POSTERIORI LENTI"
+zona = "sotto"
+segno = "La ruota di dietro, spinta in alto, fa un clic che si sente anche nel gomito."
+testo = "I cuscinetti posteriori della Sting Ray vanno registrati con gli spessori. Nessuno lo fa, e si consumano."
+costo = 95
+cambia = ["gomme.aderenza * 0.95", "sospensioni_post.sterzata_rollio + 0.02"]
+
+[[difetto]]
+id = "frizione_327"
+nome = "DISCO UNTO"
+zona = "prova"
+segno = "In quarta, premendo a fondo, i giri salgono prima dell'auto."
+testo = "Il paraolio ha bagnato la frizione. Slitta quando la coppia arriva davvero, cioè quando servirebbe."
+costo = 62
+cambia = ["trasmissione.frizione_nm * 0.62"]
+
+[[difetto]]
+id = "fari_motorini"
+nome = "FARI MEZZI CHIUSI"
+zona = "fuori"
+segno = "Il muso fa l'occhiolino: da un lato resta un dito di apertura."
+testo = "Il motorino di un faro a scomparsa ha perso i denti. Di notte si vede da un occhio solo."
+costo = 40
+cambia = ["aerodinamica.cx * 1.01"]
+
+[[normale]]
+zona = "fuori"
+segno = "Il lunotto è diviso in due da una costola, e nello specchietto c'è sempre una riga in mezzo."
+testo = "Solo nel 1963. C'è chi l'ha tagliata per vedere meglio, e si è pentito quando è diventata rara."
+
+[[normale]]
+zona = "fuori"
+segno = "Dietro non c'è nessun portellone: la valigia si infila da dentro."
+testo = "Il baule non si apre da fuori su nessuna Sting Ray. Si ribaltano gli schienali e ci si tuffa."
+
+[[normale]]
+zona = "cofano"
+segno = "Non c'è nessun carburatore. C'è una scatola d'alluminio con le alette, grande come una valigia."
+testo = "È l'iniezione Ramjet. Trecentosessanta cavalli: chi la scambia per un guasto non l'ha mai sentita tirare."
+
+[[normale]]
+zona = "sotto"
+segno = "Dietro c'è una sola molla, a balestra, messa per il largo fra una ruota e l'altra."
+testo = "Sospensione indipendente con balestra trasversale. Sembra un carro, tiene come un'auto da corsa."
+
+[[normale]]
+zona = "dentro"
+segno = "Le calamite scivolano via da tutta la carrozzeria, dentro e fuori."
+testo = "È vetroresina, tutta. Su questa la calamita non insegna niente."
+
+[[normale]]
+zona = "prova"
+segno = "Con il cofano caldo ci mette un po' a ripartire, e si tiene il pedale giù finché prende."
+testo = "Il carburante bolle nei tubicini dell'iniezione. Tutto giù e pazienza: c'è scritto anche sul libretto."
+
+[[annuncio]]
+chi = "aviere"
+testo = "CORVETTE '63, iniezione, quattro marce, lunotto diviso. Io vado, lei resta. Mi fa più male del contrario."
+stato = [0.60, 0.88]
+storia = "Comprata usata da un collaudatore di Edwards. Le strisce nere sull'asfalto non sono sue, dice."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Corvette Sting Ray Coupé 1963. Rara, revisionata, con certificato. Il direttore preferirebbe non venderla."
+stato = [0.85, 1.00]
+storia = "Primo proprietario un architetto di Palm Springs. Garage climatizzato per l'auto, non per lui."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "CORVETTE! Basta la parola! E se non basta, 360 CAVALLI! Vetroresina: non arrugginisce MAI! Quasi!"
+stato = [0.30, 0.62]
+storia = "Due proprietari, un guard-rail, una riparazione molto veloce."
+
+[[annuncio]]
+chi = "meccanico"
+testo = "STING RAY 1963, assetto Z06, freni sinterizzati, tubi laterali. Pronta per Riverside. Io sono troppo vecchio."
+stato = [0.75, 0.94]
+storia = "Quattro stagioni a Riverside e Laguna Seca. Sesta assoluta una volta, e aveva piovuto."
+pezzi = { assetto = "PACCHETTO Z06", freni = "J65 SINTERIZZATI", scarico = "TUBI LATERALI" }

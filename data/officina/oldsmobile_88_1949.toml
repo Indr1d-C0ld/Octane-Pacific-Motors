@@ -1,0 +1,529 @@
+# L'officina della Oldsmobile 88 del 1949: il primo V8 a valvole in testa messo in una macchina piccola, la Hydra-Matic a quattro rapporti con il suo giunto
+# idraulico, e le tre strade che prese: gli ovali di terra, la Carrera Panamericana e le strisce della California. Formato e gradi in FORMATO.md
+#
+# Con una fonte (B): 303 del 1952, 324 del 1954, 371 J-2 e 394: potenze, coppie, compressioni e misure dalle schede di over-drive-magazine.com
+# (1952, 1954, 1957 e 1959 Oldsmobile fact sheet). Cambio manuale 2,667-1,661-1 e ponti 3,42, 3,64, 3,90, 4,10 e 4,30 dalle schede 1949 e 1950 dello stesso sito.
+# Filtro dell'olio a 9 dollari, visiera Cadet a 30, anelli delle ruote a 10, coprimozzi DeLuxe a 17, volante DeLuxe a 20, J-2 a 83: stesse schede.
+# Tutto il resto, guadagni di potenza compresi: C, stima.
+# Il giunto idraulico resta lo stesso quando cambia il motore: la sua capacità va con il quadrato dei giri, quindi un motore con più coppia lo fa slittare
+# fino a un regime più alto. Per questo i motori e i compressori alzano `stallo_giri` della radice del loro guadagno di coppia. Il Jetaway ha un giunto un po' più piccolo: stima.
+motore = "oldsmobile_303"
+scoppi = "SDDSDSSD"
+
+# ================================================================= motore
+[[pezzo]]
+id = "monoblocco"
+nome = "V8 ROCKET"
+scelte = [
+  { nome = "303 DEL 1949", testo = "Valvole in testa, cinque supporti e 135 cavalli: nel '49, a parte la Cadillac, gli altri V8 le avevano di lato." },
+  { nome = "303 DEL 1952", prezzo = 90, presa = 0, testo = "Lo stesso blocco tre anni dopo: teste un filo più chiuse e un quadricorpo. Entra senza spostare un tubo.", sposta = { anticipo = 1, getti = 1 }, cambia = ["motore.sigla = V8 ROCKET 303 DEL 1952", "motore.potenza_hp = 160", "motore.potenza_giri = 3600", "motore.coppia_lbft = 283", "motore.coppia_giri = 1800", "motore.compressione = 7.5", "trasmissione.stallo_giri * 1.04"] },
+  { nome = "324 SUPER 88", prezzo = 185, presa = 0, testo = "Il Rocket del '54, alesato di tre millimetri. Da fuori è identico, e questo ai semafori torna utile.", sposta = { anticipo = 1, getti = 1 }, cambia = ["motore.sigla = V8 ROCKET 324 DEL 1954", "motore.cilindrata_cc = 5309", "motore.potenza_hp = 185", "motore.potenza_giri = 4000", "motore.coppia_lbft = 300", "motore.coppia_giri = 2000", "motore.compressione = 8.25", "motore.massimo_giri = 4700", "trasmissione.stallo_giri * 1.06"] },
+  { nome = "371 J-2", prezzo = 390, presa = 16, testo = "Tre carburatori di fabbrica e 300 cavalli, da una Golden Rocket del '57 che ha incontrato un palo.", sposta = { anticipo = 2, getti = 2 }, logora = { bande = 1.2 }, cambia = ["motore.sigla = V8 ROCKET 371 J-2 DEL 1957", "motore.cilindrata_cc = 6075", "motore.potenza_hp = 300", "motore.potenza_giri = 4600", "motore.coppia_lbft = 415", "motore.coppia_giri = 2800", "motore.compressione = 10.0", "motore.massimo_giri = 5200", "telaio.massa_kg + 9", "trasmissione.stallo_giri * 1.26"] },
+  { nome = "394 DEL 1959", prezzo = 460, presa = 0, testo = "Sei litri e mezzo in un cofano pensato per cinque. Il Rocket più grosso: dopo di lui ricominciarono da capo.", sposta = { anticipo = 2, getti = 2 }, logora = { bande = 1.3, supporti = 1.3 }, cambia = ["motore.sigla = V8 ROCKET 394 DEL 1959", "motore.cilindrata_cc = 6460", "motore.potenza_hp = 315", "motore.potenza_giri = 4600", "motore.coppia_lbft = 435", "motore.coppia_giri = 2800", "motore.compressione = 9.75", "motore.massimo_giri = 5100", "telaio.massa_kg + 14", "telaio.ripartizione_ant + 0.002", "trasmissione.stallo_giri * 1.29"] },
+]
+
+[[pezzo]]
+id = "aspirazione"
+scelte = [
+  { nome = "CARTER A DUE CORPI", figura = 20, testo = "Due gole per cinque litri e il filtro verde a bagno d'olio, che pesa quanto un cane di media taglia." },
+  { nome = "QUADRICORPO ROCHESTER", prezzo = 68, figura = 0, testo = "Collettore e carburatore di una Super 88 del '52: le altre due gole dormono finché non le chiami.", sposta = { getti = 1 }, cambia = ["motore.potenza_hp * 1.10", "motore.potenza_giri * 1.04", "motore.coppia_lbft * 1.03", "motore.coppia_giri * 1.05"] },
+  { nome = "EDELBROCK A TRE 97", prezzo = 155, figura = 5, testo = "Tre Stromberg su un collettore con il nome in rilievo. Accordarli è un mestiere, ascoltarli un premio.", sposta = { getti = 2 }, cambia = ["motore.potenza_hp * 1.16", "motore.potenza_giri * 1.07", "motore.coppia_lbft * 1.03", "motore.coppia_giri * 1.10", "motore.ritardo_gas_s * 0.90"] },
+  { nome = "ITALMECCANICA", prezzo = 340, figura = 14, soffia = true, testo = "Il volumetrico torinese che nel '50 si comprava per posta: quattro libbre di pressione e due cinghie nervose.", sposta = { getti = 3, anticipo = -3 }, logora = { candele = 1.3, supporti = 1.2 }, cambia = ["motore.potenza_hp * 1.25", "motore.potenza_giri * 1.03", "motore.coppia_lbft * 1.21", "motore.compressione * 0.97", "telaio.massa_kg + 17", "telaio.ripartizione_ant + 0.003", "liquidi.radiatore * 0.90", "trasmissione.stallo_giri * 1.10"] },
+  { nome = "HILBORN A INIEZIONE", prezzo = 465, figura = 6, testo = "Otto trombe e nessun filtro. Al minimo sputa fiammelle, in pieno prosciuga il serbatoio a sorsate.", sposta = { getti = 3, anticipo = 1 }, logora = { candele = 1.3, olio = 1.3 }, cambia = ["motore.potenza_hp * 1.27", "motore.potenza_giri * 1.14", "motore.coppia_lbft * 1.06", "motore.coppia_giri * 1.20", "motore.massimo_giri + 150", "motore.ritardo_gas_s * 0.60", "telaio.massa_kg - 8"] },
+  { nome = "6-71 SU WEIAND", prezzo = 720, figura = 2, soffia = true, testo = "Sul fianco c'è scritto General Motors, quindi è rimasto in famiglia. Il cofano adesso ha una finestra.", sposta = { getti = 6, anticipo = -5 }, logora = { candele = 1.7, supporti = 1.6 }, cambia = ["motore.potenza_hp * 1.40", "motore.potenza_giri * 1.05", "motore.coppia_lbft * 1.33", "motore.compressione * 0.90", "telaio.massa_kg + 47", "telaio.ripartizione_ant + 0.009", "liquidi.radiatore * 0.79", "trasmissione.stallo_giri * 1.15"] },
+]
+
+[[pezzo]]
+id = "testate"
+scelte = [
+  { nome = "DI SERIE", testo = "Compressione 7,25, per la benzina del '49. Alla General Motors ne avevano provata una da dodici, poi si svegliarono." },
+  { nome = "SPIANATE", prezzo = 40, testo = "Un millimetro e mezzo di ghisa in meno, tolto dal rettificatore dietro la base. Accetta anche sigarette.", sposta = { anticipo = -1 }, cambia = ["motore.potenza_hp * 1.05", "motore.coppia_lbft * 1.04", "motore.compressione + 0.6"] },
+  { nome = "DEL 324", prezzo = 95, testo = "Valvole più larghe e camere migliori: si avvitano sul 303 come se lo aspettassero.", sposta = { getti = 1 }, cambia = ["motore.potenza_hp * 1.10", "motore.potenza_giri * 1.04", "motore.coppia_lbft * 1.04", "motore.coppia_giri * 1.04", "motore.compressione + 0.5"] },
+  { nome = "PORTATE E LUCIDATE", prezzo = 235, testo = "Quaranta ore di fresa e condotti lisci come un lavandino. L'autore le firma dove nessuno guarderà.", sposta = { anticipo = -1, getti = 1 }, cambia = ["motore.potenza_hp * 1.15", "motore.potenza_giri * 1.07", "motore.coppia_lbft * 1.05", "motore.coppia_giri * 1.08", "motore.compressione + 0.7", "motore.massimo_giri + 150"] },
+]
+
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "DI SERIE", testo = "Duecentoquarantaquattro gradi e nessuna fretta. Con il motore al minimo si sente l'orologio da polso." },
+  { nome = "MEZZA CORSA", prezzo = 58, figura = 1, testo = "L'albero vecchio, riprofilato in giornata: lo rendi, te ne danno un altro e il minimo si schiarisce la voce.", sposta = { anticipo = 1 }, cambia = ["motore.potenza_hp * 1.08", "motore.potenza_giri * 1.08", "motore.coppia_giri * 1.08", "motore.massimo_giri + 250", "motore.minimo_giri + 70"] },
+  { nome = "ISKENDERIAN E-2", prezzo = 95, figura = 2, testo = "Ed lo garantisce per la strada, poi chiede quale strada. Il minimo zoppica come un reduce.", sposta = { anticipo = 2, getti = 1 }, logora = { candele = 1.2 }, cambia = ["motore.potenza_hp * 1.15", "motore.potenza_giri * 1.15", "motore.coppia_lbft * 0.99", "motore.coppia_giri * 1.19", "motore.massimo_giri + 550", "motore.minimo_giri + 190"] },
+  { nome = "HERBERT A RULLI", prezzo = 210, figura = 2, testo = "Sedici rulli che salgono rampe verticali: sotto i duemila giri è un trattore, sopra è un motivo di lite.", sposta = { anticipo = 3, getti = 2 }, logora = { candele = 1.3, supporti = 1.2 }, cambia = ["motore.potenza_hp * 1.22", "motore.potenza_giri * 1.22", "motore.coppia_lbft * 1.01", "motore.coppia_giri * 1.27", "motore.massimo_giri + 850", "motore.minimo_giri + 300"] },
+]
+
+[[pezzo]]
+id = "punterie"
+nome = "PUNTERIE E MOLLE"
+reparto = "motore"
+icona = "punterie"
+scelte = [
+  { nome = "IDRAULICHE", testo = "Si registrano da sole e non fanno rumore. A 4.400 giri si gonfiano, e il motore fa finta di niente." },
+  { nome = "MOLLE DOPPIE", prezzo = 32, testo = "Una molla dentro l'altra: le valvole tornano a casa in tempo, per trecento giri ancora.", cambia = ["motore.potenza_hp * 1.01", "motore.potenza_giri * 1.02", "motore.massimo_giri + 300"] },
+  { nome = "MECCANICHE", prezzo = 84, testo = "Bilancieri con la vite, come sulla J-2 da corsa: ticchettano, salgono e la domenica si registrano.", logora = { candele = 1.1 }, cambia = ["motore.potenza_hp * 1.025", "motore.potenza_giri * 1.05", "motore.coppia_giri * 1.03", "motore.massimo_giri + 700"] },
+]
+
+[[pezzo]]
+id = "accensione"
+scelte = [
+  { nome = "DELCO A SEI VOLT", testo = "Sei volt per otto candele. D'inverno, prima di accendersi, ci pensa su." },
+  { nome = "MALLORY", prezzo = 44, testo = "Doppio ruttore e bobina grossa: l'ago dell'amperometro smette di avere le vertigini.", cambia = ["motore.potenza_hp * 1.02", "motore.massimo_giri + 100"] },
+  { nome = "DODICI VOLT", prezzo = 92, testo = "Dinamo, bobina e batteria di una '53. Scintilla blu, fari veri, e la radio che scalda in un attimo.", logora = { candele = 0.65 }, cambia = ["motore.potenza_hp * 1.03", "motore.massimo_giri + 150", "telaio.massa_kg + 4"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [
+  { nome = "UNO SOLO", testo = "Otto cilindri in fila per un tubo solo, con un silenziatore lungo quanto un sottufficiale." },
+  { nome = "DOPPIO CON SMITTYS", prezzo = 52, figura = 1, testo = "Due tubi, due bidoncini di paglietta d'acciaio. Il borbottio che hanno poi messo in tutte le canzoni.", sposta = { getti = 1 }, cambia = ["motore.resa * 1.06", "telaio.massa_kg + 6"] },
+  { nome = "TRONCHI SOTTO LA PORTA", prezzo = 78, figura = 1, testo = "Come sugli ovali: due tubi dritti che finiscono davanti alla ruota. Il vicinato impara presto la tua targa.", sposta = { getti = 1 }, cambia = ["motore.resa * 1.09", "telaio.massa_kg - 11", "telaio.baricentro_mm - 2"] },
+  { nome = "COLLETTORI TUBOLARI", prezzo = 185, figura = 2, testo = "Otto tubi piegati a mano, fatti passare dove la Oldsmobile aveva messo lo sterzo. Quasi tutti ci stanno.", sposta = { getti = 2 }, cambia = ["motore.resa * 1.13", "telaio.massa_kg - 14"] },
+]
+
+[[pezzo]]
+id = "radiatore"
+nome = "RAFFREDDAMENTO"
+scelte = [
+  { nome = "DI SERIE", testo = "Venti litri d'acqua e una ventola a quattro pale: in autostrada bastano, in colonna si prega." },
+  { nome = "CONVOGLIATORE", prezzo = 24, testo = "Un giro di lamiera attorno alla ventola: l'aria smette di scegliere la strada più comoda.", cambia = ["liquidi.radiatore * 1.16"] },
+  { nome = "MASSA DA AMBULANZA", prezzo = 96, testo = "Dalle Olds allungate per i pompieri: nate per stare ferme col motore acceso, a un indirizzo sbagliato.", cambia = ["liquidi.radiatore * 1.44", "liquidi.acqua_l + 4", "liquidi.ebollizione_c + 4", "telaio.massa_kg + 9"] },
+]
+
+[[pezzo]]
+id = "olio"
+nome = "FILTRO E COPPA"
+reparto = "motore"
+icona = "filtro"
+scelte = [
+  { nome = "SENZA FILTRO", testo = "Nel '49 il filtro dell'olio era un accessorio. In officina se lo ricordano tutti, con affetto." },
+  { nome = "FILTRO A RICHIESTA", prezzo = 9, testo = "Nove dollari di listino per non far girare la limatura. Metà dei clienti li giudicò troppi.", logora = { olio = 0.60 }, cambia = ["liquidi.olio_minimo_bar + 0.1", "telaio.massa_kg + 2"] },
+  { nome = "COPPA PROFONDA", prezzo = 88, testo = "Paratie, un paio di litri in più e la pompa a ingranaggi alti: l'olio resta dov'è anche in curva.", logora = { olio = 0.50 }, cambia = ["liquidi.olio_minimo_bar + 0.4", "liquidi.olio_valvola_bar + 0.9", "motore.massimo_giri + 100", "telaio.massa_kg + 4"] },
+]
+
+# ================================================================= trasmissione
+[[pezzo]]
+id = "frizione"
+nome = "GIUNTO"
+scelte = [
+  { nome = "GIUNTO IDRAULICO", testo = "Due mezze ciambelle piene d'olio che si guardano. Non moltiplica niente: per quello ci sono quattro marce." },
+  { nome = "GIUNTO SVUOTATO", prezzo = 64, testo = "Metà delle palette tolte col tornio: slitta fino a 2.100 giri. Ha senso con un motore che tira in alto.", vuole = { cambio = ["HYDRA-MATIC", "HYDRO B&M", "JETAWAY DEL 1956"] }, logora = { bande = 1.3 }, cambia = ["trasmissione.stallo_giri = 2100"] },
+  { nome = "DISCO DA UNDICI", prezzo = 72, testo = "Undici pollici, molle da autocarro e una gamba sinistra che fra un mese non entrerà nei pantaloni.", vuole = { cambio = ["TRE MARCE AL VOLANTE", "LASALLE DEL 1937"] }, logora = { bande = 0.7 }, cambia = ["trasmissione.frizione_nm * 1.45", "trasmissione.tempo_cambiata_s * 0.93"] },
+]
+
+[[pezzo]]
+id = "cambio"
+scelte = [
+  { nome = "HYDRA-MATIC", testo = "Quattro marce e nessun pedale, ed era il 1949. Il passaggio in terza si sente fin nei denti." },
+  { nome = "HYDRO B&M", prezzo = 195, testo = "Da un garage di Van Nuys: frizioni in più, pressione alta, passaggi come porte sbattute.", logora = { bande = 0.65 }, cambia = ["trasmissione.tempo_cambiata_s * 0.45", "trasmissione.rendimento * 1.025", "trasmissione.cambiate * 1.05"] },
+  { nome = "JETAWAY DEL 1956", prezzo = 125, testo = "La Hydra-Matic con un secondo giunto al posto della frizione: finalmente vellutata, e golosa d'olio.", logora = { bande = 1.4 }, cambia = ["trasmissione.rapporti = 3.97 2.55 1.55 1.00", "trasmissione.tempo_cambiata_s = 0.32", "trasmissione.rendimento * 0.985", "telaio.massa_kg - 6", "trasmissione.stallo_giri * 1.06"] },
+  { nome = "TRE MARCE AL VOLANTE", prezzo = 55, testo = "Quello della Serie 76 a sei cilindri: la leva sul piantone, la prima non sincronizzata e quarantacinque chili in meno.", cambia = ["trasmissione.tipo = manuale", "trasmissione.rapporti = 2.667 1.661 1.00", "trasmissione.frizione_nm = 560", "trasmissione.tempo_cambiata_s = 0.60", "trasmissione.rendimento * 1.025", "telaio.massa_kg - 45", "telaio.ripartizione_ant - 0.005"] },
+  { nome = "LASALLE DEL 1937", prezzo = 160, testo = "La scatola che i preparatori cercano nei demolitori da vent'anni. Regge tutto, tranne le chiacchiere.", logora = { bande = 0.8 }, cambia = ["trasmissione.tipo = manuale", "trasmissione.rapporti = 2.39 1.53 1.00", "trasmissione.frizione_nm = 780", "trasmissione.tempo_cambiata_s = 0.44", "trasmissione.rendimento * 1.035", "telaio.massa_kg - 40", "telaio.ripartizione_ant - 0.004"] },
+]
+
+[[pezzo]]
+id = "ponte"
+scelte = [
+  { nome = "3,23", testo = "Con quattro marce davanti si può essere pigri dietro: a sessanta miglia il Rocket gira a duemilaquattro." },
+  { nome = "3,42", prezzo = 45, testo = "Quello che la fabbrica scelse per il 1950, dopo essersi accorta di chi comprava la macchina.", cambia = ["trasmissione.ponte = 3.42"] },
+  { nome = "3,64", prezzo = 45, testo = "Dal foglio degli optional, tre righe sotto lo specchietto. Quasi nessuno arrivava a leggere fin lì.", cambia = ["trasmissione.ponte = 3.64"] },
+  { nome = "3,90", prezzo = 60, testo = "La corona per le strade di montagna: buona anche per quelle piatte, se sono corte.", cambia = ["trasmissione.ponte = 3.90"] },
+  { nome = "4,30", prezzo = 60, testo = "Dalla 76 a sei cilindri, che ne aveva bisogno per muoversi. Qui la prima finisce prima di cominciare.", cambia = ["trasmissione.ponte = 4.30"] },
+]
+
+[[pezzo]]
+id = "differenziale"
+scelte = [
+  { nome = "APERTO", testo = "In prima, sul bagnato, una ruota dietro va in licenza senza avvertire l'altra." },
+  { nome = "NO-SPIN", prezzo = 115, testo = "Denti al posto dei satelliti, da un autocarro dell'esercito. Nei parcheggi schiocca come un fucile.", logora = { gomme = 1.25 }, cambia = ["trasmissione.autobloccante = si", "trasmissione.precarico_nm * 4", "trasmissione.rampa = 0.70", "telaio.massa_kg + 3"] },
+  { nome = "ANTI-SPIN DEL 1959", prezzo = 70, testo = "Il ponte di una 88 di dieci anni dopo: due pacchi di dischetti e una discrezione da maggiordomo.", cambia = ["trasmissione.autobloccante = si", "telaio.massa_kg + 5"] },
+]
+
+# ================================================================= telaio
+[[pezzo]]
+id = "gomme"
+scelte = [
+  { nome = "7.60-15", testo = "Quattro tele di rayon gonfiate a ventiquattro libbre: la strada arriva, ma per sentito dire." },
+  { nome = "8.20-15", prezzo = 74, testo = "Le scarpe della Cadillac: più larghe di un dito, e con abbastanza fianco da pestare i marciapiedi.", cambia = ["gomme.misura = 8.20-15", "gomme.aderenza * 1.035", "gomme.carico_nominale_n * 1.10", "gomme.raggio_mm + 9", "gomme.massa_ruota_kg + 1.6"] },
+  { nome = "DA OVALE", prezzo = 138, testo = "Mescola dura, spalla rinforzata e disegno da camion: tengono duecento giri di terra e nessuna conversazione.", logora = { gomme = 1.3 }, cambia = ["gomme.misura = 8.00-15 RACING", "gomme.aderenza * 1.12", "gomme.carico_nominale_n * 1.08", "gomme.deriva_picco_gradi * 0.78", "gomme.sensibilita_carico * 0.88", "gomme.rotolamento * 1.06", "gomme.massa_ruota_kg + 1.8"] },
+  { nome = "RICOPERTE LISCE", prezzo = 195, testo = "Carcasse vecchie con sopra una striscia di gomma da cancellare. Si appiccicano anche al pensiero.", logora = { gomme = 2.9 }, cambia = ["gomme.misura = 8.20-15 SLICK", "gomme.aderenza * 1.25", "gomme.carico_nominale_n * 1.08", "gomme.deriva_picco_gradi * 0.72", "gomme.coda * 0.96", "gomme.rotolamento * 1.22", "gomme.massa_ruota_kg + 2.4"] },
+]
+
+[[pezzo]]
+id = "ruote"
+nome = "CERCHI"
+reparto = "telaio"
+ponte = "ruote"
+scelte = [
+  { nome = "ACCIAIO E COPPETTA", testo = "Quindici pollici in tinta con la carrozzeria e una coppetta che riflette il benzinaio per intero." },
+  { nome = "COPRIMOZZI DELUXE", ruote = 1, prezzo = 17, testo = "Diciassette dollari di listino per un piatto più grande. Il cerchio, sotto, è rimasto quello.", cambia = ["gomme.massa_ruota_kg + 0.5"] },
+  { nome = "DISCHI LISCI", ruote = 2, prezzo = 48, testo = "Alluminio tornito, come sul lago salato: l'aria ci scivola e i bulloni si nascondono.", cambia = ["aerodinamica.cx * 0.988", "gomme.massa_ruota_kg + 0.4", "freni.massa_ant_kg * 0.92", "freni.massa_post_kg * 0.92"] },
+  { nome = "RINFORZATI DA OVALE", ruote = 3, prezzo = 86, testo = "Centro doppio, saldato due volte. Nel '49 i cerchi di serie si aprivano come lattine alla curva quattro.", cambia = ["gomme.aderenza * 1.02", "gomme.massa_ruota_kg + 1.5", "telaio.carreggiata_ant_mm + 24", "telaio.carreggiata_post_mm + 24", "sospensioni_ant.cedevolezza_gradi_kn * 0.90"] },
+]
+
+[[pezzo]]
+id = "freni"
+scelte = [
+  { nome = "TAMBURI DA UNDICI", testo = "Undici pollici di ghisa per diciassette quintali. La prima frenata è un piacere, la quinta un'opinione." },
+  { nome = "CEPPI DA AUTOBUS", prezzo = 38, testo = "Materiale duro tagliato dal nastro di un Greyhound: a freddo fischiano, a caldo lavorano.", logora = { freni = 0.7 }, cambia = ["freni.decelerazione_g * 1.03", "freni.massa_ant_kg * 1.4", "freni.massa_post_kg * 1.4"] },
+  { nome = "TAMBURI FORATI", prezzo = 94, testo = "Trapano, retina e due tubi da stufa che portano aria. Sulla terra tirano su anche un po' di ghiaia.", logora = { freni = 0.85 }, cambia = ["freni.decelerazione_g * 1.06", "freni.massa_ant_kg * 1.8", "freni.massa_post_kg * 1.7", "aerodinamica.cx * 1.004"] },
+  { nome = "TAMBURI LARGHI E SERVO", prezzo = 215, testo = "Da una 98 del '58, con i fuselli e il polmone a depressione: si frena con la punta della scarpa.", logora = { freni = 0.7 }, cambia = ["freni.decelerazione_g * 1.12", "freni.massa_ant_kg * 1.7", "freni.massa_post_kg * 1.6", "freni.ripartizione_ant = 0.60", "telaio.massa_kg + 12"] },
+]
+
+[[pezzo]]
+id = "assetto"
+nome = "MOLLE"
+scelte = [
+  { nome = "ELICOIDALI", testo = "Spirali anche dietro, quando gli altri mettevano ancora le balestre: la Olds galleggia, e ne va fiera." },
+  { nome = "ACCORCIATE", prezzo = 22, ribasso = [58, 64], testo = "Una spira in meno per angolo, con la mola e senza rimorsi. Il paraurti dietro ora conosce ogni rampa.", cambia = ["sospensioni_ant.molla_n_mm * 1.24", "sospensioni_ant.corsa_mm - 26", "sospensioni_post.molla_n_mm * 1.22", "sospensioni_post.corsa_mm - 32", "telaio.baricentro_mm - 50"] },
+  { nome = "DA OVALE", prezzo = 104, ribasso = [20, 12], testo = "Filo da un pollice, più duro a destra: a sinistra gira volentieri, a destra va convinta con le buone.", cambia = ["sospensioni_ant.molla_n_mm * 1.70", "sospensioni_ant.corsa_mm - 10", "sospensioni_ant.barra_n_mm * 1.50", "sospensioni_post.molla_n_mm * 1.45", "sospensioni_post.corsa_mm - 8", "telaio.baricentro_mm - 14"] },
+  { nome = "DA PANAMERICANA", prezzo = 128, ribasso = [-26, -32], testo = "Alte e lunghe: nel 1950 una 88 attraversò il Messico davanti a tutti, e l'asfalto non c'era ovunque.", cambia = ["sospensioni_ant.molla_n_mm * 1.30", "sospensioni_ant.corsa_mm + 22", "sospensioni_ant.estensione_ns_m * 1.20", "sospensioni_post.molla_n_mm * 1.28", "sospensioni_post.corsa_mm + 26", "sospensioni_post.estensione_ns_m * 1.20", "telaio.baricentro_mm + 28"] },
+]
+
+[[pezzo]]
+id = "ammortizzatori"
+nome = "AMMORTIZZATORI"
+reparto = "telaio"
+scelte = [
+  { nome = "DI SERIE", testo = "Finiscono il lavoro un paio di incroci dopo il dosso." },
+  { nome = "MONROE DA CAMIONCINO", prezzo = 34, testo = "Avvitati al posto dei vecchi in un'ora: la cassa smette di raccontare la strada due volte.", cambia = ["sospensioni_ant.compressione_ns_m * 1.30", "sospensioni_ant.estensione_ns_m * 1.35", "sospensioni_post.compressione_ns_m * 1.35", "sospensioni_post.estensione_ns_m * 1.40"] },
+  { nome = "DUE PER RUOTA", prezzo = 92, testo = "Otto in tutto, come si usava in Carolina: quando il primo bolle, il secondo ha appena cominciato.", cambia = ["sospensioni_ant.compressione_ns_m * 1.70", "sospensioni_ant.estensione_ns_m * 1.75", "sospensioni_post.compressione_ns_m * 1.80", "sospensioni_post.estensione_ns_m * 1.85", "telaio.massa_kg + 9"] },
+]
+
+[[pezzo]]
+id = "bracci"
+nome = "BRACCI DEL PONTE"
+reparto = "telaio"
+icona = "tiranti"
+scelte = [
+  { nome = "DI SERIE", testo = "Due bracci lunghi di lamiera piegata tengono il ponte. Si piegano una seconda volta, se insisti." },
+  { nome = "SCATOLATI", prezzo = 36, testo = "Una piastra saldata sul lato aperto: era un canale, adesso è un trave. La spinta non si perde più per via.", cambia = ["sospensioni_post.sterzata_rollio * 0.72", "sospensioni_post.antiaffondamento + 0.12", "telaio.massa_kg + 5"] },
+  { nome = "SCATOLATI E BARRA", prezzo = 98, testo = "Con una barra di torsione da corriera fra i due: il muso smette di partire per la tangente.", cambia = ["sospensioni_post.sterzata_rollio * 0.45", "sospensioni_post.antiaffondamento + 0.15", "sospensioni_post.barra_n_mm + 4.5", "sospensioni_ant.cedevolezza_gradi_kn * 0.85", "telaio.massa_kg + 14"] },
+]
+
+# ================================================================= carrozzeria
+[[pezzo]]
+id = "peso"
+scelte = [
+  { nome = "DI SERIE", testo = "Pesa un quintale e mezzo meno della 98 e ha lo stesso motore. Tutta la storia comincia da questa riga." },
+  { nome = "ALLA LEGGERA", prezzo = 30, testo = "Fuori riscaldatore, radio, ruota di scorta e una coperta militare che nessuno reclama.", cambia = ["telaio.massa_kg - 68", "telaio.ripartizione_ant + 0.004"] },
+  { nome = "DA CORSA", prezzo = 260, testo = "Un solo sedile, vetri di plexiglas, paraurti lasciati a casa. Per tenere chiuse le porte: una cinghia.", cambia = ["telaio.massa_kg - 187", "telaio.ripartizione_ant - 0.004", "telaio.baricentro_mm - 8"] },
+]
+
+[[pezzo]]
+id = "visiera"
+nome = "VISIERA E NASTRO"
+reparto = "carrozzeria"
+icona = "carena"
+scelte = [
+  { nome = "COM'È", testo = "Un parabrezza in due pezzi e un muso largo come una credenza: l'aria si sposta per educazione." },
+  { nome = "VISIERA CADET", prezzo = 30, testo = "Una tettoia sopra il parabrezza, trenta dollari di listino. Sole negli occhi, mai; vento contro, sempre.", cambia = ["aerodinamica.cx * 1.035", "aerodinamica.portanza_ant + 0.02", "telaio.massa_kg + 5"] },
+  { nome = "NASTRO SULLA BOCCA", prezzo = 18, testo = "Mezza calandra chiusa con la tela adesiva e il fondo tappato con la lamiera. Costa poco e scalda molto.", cambia = ["aerodinamica.cx * 0.945", "liquidi.radiatore * 0.84", "telaio.massa_kg + 8"] },
+]
+
+# ================================================================= tarature
+[[taratura]]
+id = "anticipo"
+nome = "ANTICIPO"
+unita = "°"
+da = 0
+a = 18
+serie = 5
+al_banco = true
+testo = "Si allenta il morsetto e si gira lo spinterogeno a orecchio: quando in salita canta, si torna indietro di un dito."
+curve = [{ campo = "motore.resa", ottimo = 7, perdita = 0.0019 }, { campo = "motore.coppia_lbft", ottimo = 6, perdita = 0.0007 }]
+
+[[taratura]]
+id = "getti"
+nome = "GETTI DEL CARTER"
+icona = "getti"
+da = 0
+a = 16
+serie = 4
+al_banco = true
+testo = "Aste e getti numerati, in una scatola di mentine. La candela color biscotto è un complimento."
+curve = [{ campo = "motore.resa", ottimo = 5, perdita = 0.0018 }]
+
+[[taratura]]
+id = "rinvio"
+nome = "RINVIO DEL GAS"
+icona = "tiranti"
+unita = "GIRI DI FORCELLA"
+da = -5
+a = 5
+serie = 0
+vuole = { cambio = ["HYDRA-MATIC", "HYDRO B&M", "JETAWAY DEL 1956"] }
+testo = "L'asta fra carburatore e cambio decide quando passa: corta dorme, lunga tira. Un giro è un'altra macchina."
+cambia = ["trasmissione.cambiate * 1.018"]
+
+[[taratura]]
+id = "registro_bande"
+nome = "REGISTRO DELLE BANDE"
+icona = "fasce"
+unita = "TACCHE"
+da = -4
+a = 4
+serie = -1
+vuole = { cambio = ["HYDRA-MATIC", "HYDRO B&M"] }
+testo = "Serve un attrezzo che ha solo il concessionario, e un amico dal concessionario. Lente slittano, strette strappano."
+curve = [{ campo = "trasmissione.rendimento", ottimo = 1, perdita = 0.0022 }]
+cambia = ["trasmissione.tempo_cambiata_s * 0.94"]
+
+[[taratura]]
+id = "gioco"
+nome = "GIOCO VALVOLE"
+icona = "punterie"
+unita = "MILLESIMI"
+da = 10
+a = 26
+serie = 18
+vuole = { punterie = ["MECCANICHE"] }
+testo = "Lo spessimetro fra bilanciere e stelo, a motore caldo e dita fredde. Stretto respira, largo ticchetta."
+curve = [{ campo = "motore.potenza_hp", ottimo = 15, perdita = 0.0007 }]
+cambia = ["motore.massimo_giri + 8"]
+
+[[taratura]]
+id = "campanatura"
+nome = "CAMPANATURA"
+unita = "°"
+decimali = 2
+da = -1.75
+a = 1.0
+passo = 0.25
+serie = 0.5
+ponte = "ruote"
+testo = "Nel '49 le ruote davanti si aprivano in alto per alleggerire il volante. In curva è il contrario di quello che serve."
+curve = [{ campo = "gomme.quota_laterale", ottimo = -0.75, perdita = 0.021 }, { campo = "gomme.aderenza", ottimo = 0.0, perdita = 0.009 }]
+
+[[taratura]]
+id = "pressione"
+nome = "PRESSIONE GOMME"
+unita = "BAR"
+decimali = 1
+da = 1.2
+a = 3.0
+passo = 0.1
+serie = 1.7
+ponte = "ruote"
+testo = "Sul libretto c'è scritto quanto basta per non svegliare chi dorme dietro. Oltre i due bar si comincia a guidare."
+curve = [{ campo = "gomme.aderenza", ottimo = 2.0, perdita = 0.055 }]
+cambia = ["gomme.rotolamento * 0.80", "gomme.rigidezza_n_mm * 1.32", "gomme.deriva_picco_gradi * 0.82"]
+
+# ================================================================= ricambi
+[[ricambio]]
+id = "olio"
+nome = "OLIO"
+testo = "Cinque quarti, e senza filtro si cambia il doppio delle volte. Quello che esce sembra caffè della mensa."
+misura = "km"
+prezzo = 5
+durata = 210
+cambia = ["motore.resa * 0.962", "liquidi.olio_minimo_bar * 0.60", "liquidi.olio_valvola_bar * 0.74"]
+
+[[ricambio]]
+id = "candele"
+nome = "CANDELE E PUNTINE"
+testo = "Otto candele a portata di mano, sopra i collettori: chi ha disegnato questo motore cambiava le candele da sé."
+misura = "giri"
+prezzo = 8
+durata = 44
+cambia = ["motore.potenza_hp * 0.94", "motore.coppia_lbft * 0.97", "motore.massimo_giri * 0.95"]
+
+[[ricambio]]
+id = "bande"
+icona = "fasce"
+nome = "BANDE E FRIZIONI"
+testo = "Due bande, due pacchi di dischi e mezza giornata sdraiati. Quando fra seconda e terza il motore canta, è ora."
+misura = "frizione"
+prezzo = 58
+durata = 33
+ponte = "alto"
+cambia = ["trasmissione.tempo_cambiata_s * 1.7", "trasmissione.rendimento * 0.95"]
+
+[[ricambio]]
+id = "gomme"
+nome = "GOMME"
+testo = "Quattro coperture da quindici e quattro camere d'aria. Il gommista della base fa lo sconto a chi racconta qualcosa."
+misura = "gomme"
+prezzo = 70
+durata = 22
+ponte = "ruote"
+pezzo = "gomme"
+cambia = ["gomme.aderenza * 0.88", "gomme.massa_ruota_kg - 2", "gomme.rotolamento * 0.94"]
+
+[[ricambio]]
+id = "freni"
+nome = "CEPPI E TAMBURI"
+testo = "Si tornisce il tamburo finché torna tondo. Alla terza volta non c'è più niente da tornire."
+misura = "freni"
+prezzo = 26
+durata = 105
+ponte = "ruote"
+pezzo = "freni"
+cambia = ["freni.decelerazione_g * 0.79", "freni.massa_ant_kg * 0.88", "freni.massa_post_kg * 0.88"]
+
+[[ricambio]]
+id = "supporti"
+nome = "SUPPORTI MOTORE"
+icona = "gommini"
+testo = "Trecentotrenta chili di Rocket su tre pezzi di gomma del '49. A ogni partenza il filtro saluta il cofano."
+misura = "giri"
+prezzo = 14
+durata = 68
+cambia = ["motore.ritardo_gas_s * 1.6", "trasmissione.rendimento * 0.985", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[ricambio]]
+id = "molle_dietro"
+nome = "MOLLE DI DIETRO"
+icona = "assetto"
+testo = "Vent'anni di bauli pieni le hanno sedute: la coda guarda per terra e in curva arriva in ritardo."
+misura = "km"
+prezzo = 30
+durata = 480
+ponte = "ruote"
+cambia = ["sospensioni_post.molla_n_mm * 0.80", "sospensioni_post.corsa_mm * 0.84", "sospensioni_post.estensione_ns_m * 0.80", "sospensioni_post.sterzata_rollio * 1.7"]
+
+# ================================================================= stile
+[[stile]]
+id = "razzo"
+nome = "IL RAZZO"
+icona = "livrea"
+gradi = 90
+scelte = [
+  { nome = "SOLO SULLO STEMMA", testo = "Il razzo c'è già, piccolo e cromato, in cima al cofano. A quasi tutti basta." },
+  { nome = "CREMA", prezzo = 60, testo = "Ogiva sul parafango, alette sulla porta e la fiammata dietro: dipinto da un armiere in congedo.", veste = { livrea = [236, 226, 192] } },
+  { nome = "ROSSO DI SERVIZIO", prezzo = 60, testo = "La vernice degli estintori della base. Quanta ne sia uscita dal cancello, nessuno l'ha contata.", veste = { livrea = [184, 28, 26] } },
+  { nome = "NERO SEPPIA", prezzo = 60, testo = "L'ombra di un razzo, più che un razzo: si nota al secondo sguardo, e il secondo dura di più.", veste = { livrea = [30, 26, 28] } },
+  { nome = "ARGENTO DA FUSOLIERA", prezzo = 92, testo = "Porporina d'alluminio stesa a spruzzo: manca la fila di rivetti, e c'è chi li ha dipinti.", veste = { livrea = [184, 190, 196] } },
+]
+
+[[stile]]
+id = "numero"
+nome = "NUMERO SULLA PORTA"
+icona = "fianchi"
+gradi = 90
+scelte = [
+  { nome = "NESSUNO", testo = "Porta liscia. Gli altri dovranno chiederti che macchina è, e tu dovrai rispondere." },
+  { nome = "BIANCO", prezzo = 24, testo = "Un ottantotto a pennello, com'era in Carolina nel '49. Si gareggiava con la targa ancora avvitata.", veste = { fianchi = [238, 238, 230] } },
+  { nome = "NERO", prezzo = 24, testo = "Lucido da scarpe, diceva la leggenda. Questo invece non viene via nemmeno con la benzina.", veste = { fianchi = [20, 20, 24] } },
+  { nome = "ROSSO", prezzo = 24, testo = "Lo si legge dalla tribuna, dalla cabina dei cronisti e dalla macchina della polizia.", veste = { fianchi = [190, 30, 28] } },
+  { nome = "GIALLO CROMO", prezzo = 30, testo = "Avanzo delle strisce di una pista d'atterraggio. Al crepuscolo resta acceso da solo.", veste = { fianchi = [226, 180, 40] } },
+]
+
+[[stile]]
+id = "tetto"
+nome = "TETTO"
+icona = "tetto"
+gradi = 35
+scelte = [
+  { nome = "IN TINTA", testo = "Tondo come un elmetto e dello stesso colore del resto: nel '49 il bicolore era una stravaganza." },
+  { nome = "AVORIO CANTO", prezzo = 34, testo = "Il chiaro del listino 1950, sopra la cintura. Sembra che la macchina si sia messa il cappello della domenica.", veste = { tetto = [232, 222, 190] } },
+  { nome = "NERO", prezzo = 34, testo = "Il volume di mezzo sparisce e restano gli altri due, che ne approfittano.", veste = { tetto = [22, 22, 26] } },
+  { nome = "GRIGIO METAL", prezzo = 40, testo = "Una mano di metallizzato fine: da lontano è lamiera nuda, da vicino è una spesa.", veste = { tetto = [98, 104, 110] } },
+  { nome = "GRANATA GARNET", prezzo = 40, testo = "Il rosso scuro della casa, quello delle cravatte dei venditori.", veste = { tetto = [98, 22, 32] } },
+]
+
+[[stile]]
+id = "cerchi"
+nome = "RUOTE"
+icona = "cerchi"
+scelte = [
+  { nome = "COPPETTA E TINTA", testo = "Il cerchio dello stesso colore della porta, con l'anello bianco attorno: sobria come un'uniforme stirata." },
+  { nome = "CERCHI ROSSI", prezzo = 16, testo = "Una bomboletta e quattro fogli di giornale: funziona dal 1932 e nessuno ha trovato di meglio.", veste = { cerchi = [178, 26, 26] } },
+  { nome = "PIATTO DELUXE", prezzo = 22, ruote = 1, testo = "Il coprimozzo da diciassette dollari, più cinque di lucidatura: ci si specchia mezzo distributore." },
+  { nome = "LUNE D'ALLUMINIO", prezzo = 52, ruote = 2, testo = "Quattro lune piene e nessun bullone in vista. A Bonneville servivano, qui stanno solo bene." },
+  { nome = "OVALE, NERI", prezzo = 58, ruote = 3, veste = { cerchi = [30, 30, 34] }, testo = "Otto finestre, dadi grossi e vernice da stufa: dicono che ieri era altrove, e che ha girato a sinistra." },
+]
+
+[[stile]]
+id = "borchie"
+nome = "COPPETTE"
+icona = "borchie"
+scelte = [
+  { nome = "CROMATE", testo = "Lucide abbastanza da rifarsi il nodo della cravatta prima dell'appello." },
+  { nome = "ROSSE", prezzo = 9, testo = "Quattro bottoni rossi: girando diventano quattro ciliegie ferme.", veste = { borchie = [180, 26, 28] } },
+  { nome = "OTTONE", prezzo = 18, testo = "Strofinate col prodotto per le fibbie: chi ha fatto la leva ha già la mano.", veste = { borchie = [196, 158, 74] } },
+  { nome = "NERE", prezzo = 9, testo = "Spente, come se la macchina viaggiasse in oscuramento.", veste = { borchie = [28, 28, 32] } },
+]
+
+[[stile]]
+id = "fascia"
+nome = "FIANCHI GOMME"
+icona = "fascia"
+scelte = [
+  { nome = "FASCIA BIANCA", testo = "Tre dita di bianco: alla prima buca diventano grigie, al primo marciapiede nere." },
+  { nome = "NERI", prezzo = 8, testo = "Come usciva dalla fabbrica se non chiedevi altro. Pochi non chiedevano altro.", veste = { fascia = [26, 26, 30] } },
+  { nome = "CREMA", prezzo = 14, testo = "Bianco invecchiato apposta: così il fango sembra una scelta.", veste = { fascia = [222, 206, 164] } },
+  { nome = "ROSSI", prezzo = 26, testo = "Un anello rosso su una nonna del '49. Lei non se l'è presa.", veste = { fascia = [164, 28, 28] } },
+]
+
+[[stile]]
+id = "vetri"
+nome = "VETRI"
+icona = "vetri"
+scelte = [
+  { nome = "CHIARI", testo = "Due lastre davanti e il montante in mezzo: con un occhio solo si vede tutto, a turno." },
+  { nome = "VERDE BOTTIGLIA", prezzo = 32, testo = "Il cristallo atermico arrivò l'anno dopo. Questo arriva da una vetreria di San Pedro.", veste = { vetri = [88, 128, 98] } },
+  { nome = "BLU NOTTE", prezzo = 46, testo = "Pellicola da finestre d'ospedale: di giorno è sera, di sera si guida a memoria.", veste = { vetri = [40, 56, 104] } },
+  { nome = "FUMO", prezzo = 46, testo = "Chi c'è dentro non si vede. Chi c'è fuori immagina un generale.", veste = { vetri = [26, 26, 30] } },
+]
+
+[[stile]]
+id = "cromature"
+nome = "CROMATURE"
+icona = "cromature"
+gradi = 145
+scelte = [
+  { nome = "CROMO", testo = "Baffo, paraurti, parasassi: di davanti sembra che sorrida, ed è il sorriso di chi ha già il motore acceso." },
+  { nome = "VERNICE D'ALLUMINIO", prezzo = 45, testo = "Passata a pennello su tutto. Non brilla più niente, e niente va più lucidato.", veste = { cromature = [142, 146, 150] } },
+  { nome = "OTTONE ANTICO", prezzo = 160, testo = "Una bocca d'ottone larga un metro e mezzo: mancano solo il trombone e la banda del reggimento.", veste = { cromature = [186, 150, 78] } },
+  { nome = "OSCURAMENTO", prezzo = 110, testo = "Tutto nero opaco, come i fari durante l'allarme aereo. Il sorriso è diventato un ghigno.", veste = { cromature = [40, 40, 46] } },
+]
+
+[[stile]]
+id = "interni"
+nome = "TAPPEZZERIA"
+icona = "sedili"
+scelte = [
+  { nome = "PANNO GRIGIO", testo = "Il broadcloth del 1949, morbido come una giacca buona e altrettanto facile da macchiare." },
+  { nome = "PELLE ROSSA", prezzo = 135, testo = "La pelle si poteva ordinare anche sulla 88, bastava insistere. Rossa, bisognava insistere due volte.", veste = { sedili = [148, 26, 30] }, arredo = { plancia = "pelle" } },
+  { nome = "TELA DA BRANDA", prezzo = 28, testo = "Robusta, verde, con le cuciture doppie e un numero di matricola sullo schienale destro.", veste = { sedili = [84, 90, 58] } },
+  { nome = "ROMBI BIANCHI", prezzo = 165, testo = "Vinile trapuntato a rombi fin sopra la plancia: dentro sembra la scatola di un anello.", veste = { sedili = [236, 234, 224] }, arredo = { plancia = "trapuntato_bianco" } },
+  { nome = "VINILE NERO", prezzo = 70, testo = "Si pulisce con uno straccio. La plancia pure, e il sole non ci rimbalza più negli occhi.", veste = { sedili = [24, 24, 28] }, arredo = { plancia = "nero" } },
+]
+
+[[stile]]
+id = "volante"
+nome = "VOLANTE"
+icona = "volante"
+scelte = [
+  { nome = "AVORIO A DUE RAZZE", testo = "Grande come un vassoio da ufficiali, con l'anello del clacson che suona anche quando non vuoi." },
+  { nome = "NERO", prezzo = 12, testo = "Quello delle Oldsmobile economiche: due razze, zero vanità, e le crepe non si vedono.", arredo = { corona = "nero", razze_materia = "nero" } },
+  { nome = "DELUXE CROMATO", prezzo = 20, testo = "Venti dollari di listino nel 1950: corona chiara, tre razze lucide e un po' di importanza.", arredo = { corona = "bianco", razze = "3", razze_materia = "cromo" } },
+  { nome = "QUATTRO RAZZE A FILO", prezzo = 44, testo = "Da midget: legno chiaro e fili d'acciaio che si flettono prima dei polsi. Il clacson è rimasto a casa.", arredo = { corona = "legno", razze = "4", razze_materia = "cromo", clacson = "no" } },
+  { nome = "ROSSO BACHELITE", prezzo = 34, testo = "Rosso scuro, trasparente ai bordi, con le impronte di chi lo teneva prima.", arredo = { corona = "rosso", razze_materia = "rosso" } },
+]
+
+[[stile]]
+id = "specchietto"
+nome = "ALLO SPECCHIETTO"
+icona = "dadi"
+scelte = [
+  { nome = "NIENTE", testo = "Una vista libera su due mezzi parabrezza e un montante." },
+  { nome = "DADI NERI", prezzo = 5, testo = "Vinti in camerata, a dadi veri. Il pelo è dell'ultima pecora di Fort Ord.", arredo = { dadi = "neri" } },
+  { nome = "DADI VERDI", prezzo = 5, testo = "Verdi come tutto il resto, da queste parti. Portano fortuna solo ai graduati.", arredo = { dadi = "verdi" } },
+  { nome = "ALBERELLO", prezzo = 1, testo = "Il pino di cartone: copre la nafta, il tabacco e i calzini di mezza compagnia.", arredo = { dadi = "alberello" } },
+]
+
+[[stile]]
+id = "statuina"
+nome = "SULLA PLANCIA"
+icona = "statuina"
+scelte = [
+  { nome = "NIENTE", testo = "Lamiera verniciata e il riflesso del cielo." },
+  { nome = "BUSSOLA", prezzo = 6, testo = "Da carro armato, con il liquido dentro: segna il nord, o il blocco motore quando è acceso.", arredo = { statuina = "bussola" } },
+  { nome = "TIKI", prezzo = 7, testo = "Ricordo di una licenza a Honolulu. Di quella licenza è l'unico ricordo raccontabile.", arredo = { statuina = "tiki" } },
+  { nome = "CANE CHE ANNUISCE", prezzo = 4, testo = "Approva ogni passaggio di marcia, uno per uno: con la Hydra-Matic sono tre sì.", arredo = { statuina = "cane" } },
+]
+
+[messa_a_punto]
+chi = "SERGENTE MAGGIORE OTIS BELL, AUTOPARCO DELLA BASE"
+prezzo = 16
+testo = "Stetoscopio dell'infermeria sul coperchio delle valvole, cacciavite in tasca, e le bande registrate a memoria."

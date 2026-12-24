@@ -4,14 +4,14 @@ Progetto del 24/12/2026, chiesto dall'utente: un parco vasto e vario, con tutti 
 
 Siamo in California nel 1969. Le auto vanno dal 1923 al 1969: quelle che allora si trovavano sul giornale, nei campi, nei lotti dell'usato e, le ultime, in vetrina.
 
-**Stato: si guidano dodici auto su 120.** Alle prime sei si è aggiunta il 24/12/2026 la prima ondata: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966, tutte da Street Rod I e II. Questa pagina e le schede dicono che cosa saranno le altre 108.
+**Stato: si guidano diciotto auto su 120.** Alle prime sei si sono aggiunte il 24/12/2026 due ondate, tutte da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969. Questa pagina e le schede dicono che cosa saranno le altre 102.
 
 <!-- numeri -->
 | | |
 |---|--:|
 | Auto previste in tutto | 120 |
-| Si guidano già | 12 |
-| Progettate qui, comprese 6 che si guidano | 114 |
+| Si guidano già | 18 |
+| Progettate qui, comprese 12 che si guidano | 114 |
 | Pezzi di officina (diversi fra loro) | 1100 (912) |
 | Motori e trapianti | 433 |
 | Ricambi | 571 |
@@ -42,15 +42,15 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | I | 1940 Chevrolet Master 85 Business Coupe | – | $400 | [progettata](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) |
 | I | 1940 Chevrolet Special De Luxe Cabriolet | George | $2.865 | [progettata](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) |
 | I | 1940 Ford De Luxe Tudor Sedan | – | $2.450 | [progettata](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) |
-| I | 1949 Chevrolet Styleline De Luxe 2-Door Sedan | Dick | $475 | [progettata](schede/1923_1953.md#chevrolet-styleline-de-luxe-2-door-sedan-1949) |
-| I | 1949 Oldsmobile 88 Club Coupe | John | $1.850 | [progettata](schede/1923_1953.md#oldsmobile-88-club-coupe-1949) |
+| I | 1949 Chevrolet Styleline De Luxe 2-Door Sedan | Dick | $475 | **in gioco**: [progetto](schede/1923_1953.md#chevrolet-styleline-de-luxe-2-door-sedan-1949) |
+| I | 1949 Oldsmobile 88 Club Coupe | John | $1.850 | **in gioco**: [progetto](schede/1923_1953.md#oldsmobile-88-club-coupe-1949) |
 | I | 1950 Pontiac Chieftain Eight Coupe | Wally | $3.100 | [progettata](schede/1923_1953.md#pontiac-chieftain-eight-coupe-1950) |
 | I | 1952 Oldsmobile Super 88 Club Coupe | – | $2.055 | [progettata](schede/1923_1953.md#oldsmobile-super-88-club-coupe-1952) |
 | I | 1954 Mercury Monterey Hardtop | Ralph | $900 | [progettata](schede/1954_1958.md#mercury-monterey-hardtop-1954) |
 | I | 1955 Chevrolet Bel Air Sport Coupe | Butch | $950 | **in gioco**: [progetto](schede/1954_1958.md#chevrolet-bel-air-sport-coupe-1955) |
 | I | 1955 Dodge Custom Royal Lancer | Tom | $625 | [progettata](schede/1954_1958.md#dodge-custom-royal-lancer-1955) |
 | I | 1955 Ford Fairlane Victoria | Erica | $1.950 | [progettata](schede/1954_1958.md#ford-fairlane-victoria-1955) |
-| I | 1956 Chevrolet Corvette | Clyde | $1.450 | [progettata](schede/1954_1958.md#chevrolet-corvette-1956) |
+| I | 1956 Chevrolet Corvette | Clyde | $1.450 | **in gioco**: [progetto](schede/1954_1958.md#chevrolet-corvette-1956) |
 | I | 1956 Mercury Custom Due Porte | Steve | $455 | [progettata](schede/1954_1958.md#mercury-custom-due-porte-1956) |
 | I | 1957 Ford Fairlane 500 Club Victoria | Eddie | $640 | [progettata](schede/1954_1958.md#ford-fairlane-500-club-victoria-1957) |
 | I | 1957 Ford Thunderbird | Bill | $3.350 | [progettata](schede/1954_1958.md#ford-thunderbird-1957) |
@@ -69,7 +69,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | II | 1961 Ford Thunderbird | Juan | $800 | [progettata](schede/1959_1963.md#ford-thunderbird-1961) |
 | II | 1962 Plymouth Fury Hardtop | Mitch | $530 | [progettata](schede/1959_1963.md#plymouth-fury-hardtop-1962) |
 | II | 1963 Corvette | Richard | $1.150 | **in gioco** (Corvette Sting Ray 1963) |
-| II | 1963 Ford Falcon Futura | Robert | $550 | [progettata](schede/1959_1963.md#ford-falcon-futura-1963) |
+| II | 1963 Ford Falcon Futura | Robert | $550 | **in gioco**: [progetto](schede/1959_1963.md#ford-falcon-futura-1963) |
 | II | 1964 Ford Fairlane 500 Sports Coupe | Ron | $1.750 | [progettata](schede/1964_1967.md#ford-fairlane-500-sports-coupe-1964) |
 | II | 1965 Ford Mustang | Tom | $2.000 | **in gioco** (Ford Mustang Fastback 1965) |
 | II | 1966 Dodge Charger 426 Hemi | William | $4.200 | **in gioco**: [progetto](schede/1964_1967.md#dodge-charger-426-hemi-1966) |
@@ -78,12 +78,12 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | II | 1966 Pontiac GTO Hardtop | Andy | $2.600 | **in gioco**: [progetto](schede/1964_1967.md#pontiac-gto-hardtop-1966) |
 | II | 1967 Chevrolet Camaro SS 350 | Lawrence | $2.500 | [progettata](schede/1964_1967.md#chevrolet-camaro-ss-350-1967) |
 | II | 1967 Mercury Cougar XR-7 GT | John | $1.900 | [progettata](schede/1964_1967.md#mercury-cougar-xr-7-gt-1967) |
-| II | 1968 Chevrolet Chevelle SS 396 | Chris | $2.750 | [progettata](schede/1968_1969.md#chevrolet-chevelle-ss-396-1968) |
+| II | 1968 Chevrolet Chevelle SS 396 | Chris | $2.750 | **in gioco**: [progetto](schede/1968_1969.md#chevrolet-chevelle-ss-396-1968) |
 | II | 1968 Chevrolet Corvette Coupe | Patty | $4.500 | [progettata](schede/1968_1969.md#chevrolet-corvette-coupe-1968) |
 | II | 1968 Ford Torino GT Fastback | Sam | $2.950 | [progettata](schede/1968_1969.md#ford-torino-gt-fastback-1968) |
 | II | 1969 Pontiac Firebird 400 | Wendell | $2.300 | [progettata](schede/1968_1969.md#pontiac-firebird-400-1969) |
-| II | 1969 Shelby GT500 Fastback | Jill | $4.600 | [progettata](schede/1968_1969.md#shelby-gt500-fastback-1969) |
-| II | 1969 Shelby GT500 Fastback | The King | – | [progettata](schede/1968_1969.md#shelby-gt500-fastback-1969) |
+| II | 1969 Shelby GT500 Fastback | Jill | $4.600 | **in gioco**: [progetto](schede/1968_1969.md#shelby-gt500-fastback-1969) |
+| II | 1969 Shelby GT500 Fastback | The King | – | **in gioco**: [progetto](schede/1968_1969.md#shelby-gt500-fastback-1969) |
 <!-- /dos -->
 
 ## 2. Il parco intero
@@ -106,8 +106,8 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Lincoln-Zephyr V-12 Coupe 1940](schede/1923_1953.md#lincoln-zephyr-v-12-coupe-1940) | lead sled | V12 a valvole laterali, 4,8 l | 120 | 1 520 | – | $500-$2.600 | 4 | Vivian |
 | [Willys Americar Coupe 1941](schede/1923_1953.md#willys-americar-coupe-1941) | gasser | L4 a valvole laterali, 2,2 l | 63 | 1 045 | – | $600-$3.000 | 4 | Stubby |
 | [Ford Super De Luxe Station Wagon 1948](schede/1923_1953.md#ford-super-de-luxe-station-wagon-1948) | station wagon | V8 a valvole laterali, 3,9 l | 100 | 1 585 | – | $350-$1.800 | 3 | Sunny |
-| [Chevrolet Styleline De Luxe 2-Door Sedan 1949](schede/1923_1953.md#chevrolet-styleline-de-luxe-2-door-sedan-1949) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 90 | 1 395 | – | $150-$700 | 1 | Dick |
-| [Oldsmobile 88 Club Coupe 1949](schede/1923_1953.md#oldsmobile-88-club-coupe-1949) ¹ | muscle | V8 a valvole in testa, 5,0 l | 135 | 1 625 | 19,9 s | $250-$1.300 | 3 | John |
+| [**Chevrolet Styleline De Luxe 2-Door Sedan 1949**](schede/1923_1953.md#chevrolet-styleline-de-luxe-2-door-sedan-1949) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 90 | 1 465 | – | $150-$700 | 1 | Dick |
+| [**Oldsmobile 88 Club Coupe 1949**](schede/1923_1953.md#oldsmobile-88-club-coupe-1949) ¹ | muscle | V8 a valvole in testa, 5,0 l | 135 | 1 675 | 19,9 s | $250-$1.300 | 3 | John |
 | [Mercury Eight Sport Coupe 1949](schede/1923_1953.md#mercury-eight-sport-coupe-1949) | lead sled | V8 a valvole laterali, 4,2 l | 110 | 1 535 | – | $300-$1.800 | 2 | Rico |
 | [Cadillac Series 62 Coupe De Ville 1949](schede/1923_1953.md#cadillac-series-62-coupe-de-ville-1949) | ammiraglia | V8 a valvole in testa, 5,4 l | 160 | 1 830 | – | $500-$2.500 | 4 | Maxwell |
 | [Pontiac Chieftain Eight Coupe 1950](schede/1923_1953.md#pontiac-chieftain-eight-coupe-1950) ¹ | lead sled | L8 a valvole laterali, 4,4 l | 108 | 1 535 | – | $200-$900 | 2 | Wally |
@@ -130,7 +130,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Buick Century Due Porte 1955](schede/1954_1958.md#buick-century-due-porte-1955) | ammiraglia | V8 a valvole in testa, 5,3 l | 236 | 1 725 | – | $150-$600 | 4 | Hollis |
 | [Chrysler C-300 1955](schede/1954_1958.md#chrysler-c-300-1955) | muscle | V8 HEMI, 5,4 l | 300 | 1 965 | 17,6 s | $400-$1.300 | 4 | Sinclair |
 | [Packard Four Hundred 1955](schede/1954_1958.md#packard-four-hundred-1955) | ammiraglia | V8 a valvole in testa, 5,8 l | 260 | 1 930 | – | $200-$750 | 4 | Preston |
-| [Chevrolet Corvette 1956](schede/1954_1958.md#chevrolet-corvette-1956) ¹ | sportiva | V8 a valvole in testa, 4,3 l | 225 | 1 350 | 15,9 s | $900-$1.900 | 3 | Clyde |
+| [**Chevrolet Corvette 1956**](schede/1954_1958.md#chevrolet-corvette-1956) ¹ | sportiva | V8 a valvole in testa, 4,3 l | 225 | 1 350 | 15,8 s | $900-$1.900 | 3 | Clyde |
 | [Mercury Custom Due Porte 1956](schede/1954_1958.md#mercury-custom-due-porte-1956) ¹ | lead sled | V8 a valvole in testa, 5,1 l | 215 | 1 600 | – | $150-$550 | 2 | Steve |
 | [Ford F-100 Pickup 1956](schede/1954_1958.md#ford-f-100-pickup-1956) | furgone | V8 a valvole in testa, 4,5 l | 167 | 1 525 | – | $200-$650 | 2 | Buck |
 | [Nash Metropolitan 1500 1956](schede/1954_1958.md#nash-metropolitan-1500-1956) | utilitaria | L4 a valvole in testa, 1,5 l | 52 | 840 | – | $75-$350 | 3 | Pippa |
@@ -162,7 +162,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Chevrolet Bel Air Sport Coupe 409 1962](schede/1959_1963.md#chevrolet-bel-air-sport-coupe-409-1962) | muscle | V8 a valvole in testa, 6,7 l | 409 | 1 720 | – | $1.000-$2.500 | 4 | Duane |
 | [Oldsmobile F-85 Jetfire 1962](schede/1959_1963.md#oldsmobile-f-85-jetfire-1962) | sportiva | V8 d'alluminio a valvole in testa, 3,5 l | 215 | 1 295 | – | $350-$1.100 | 4 | Fergus |
 | [Plymouth Valiant V100 1963](schede/1959_1963.md#plymouth-valiant-v100-1963) ¹ | utilitaria | L6 a valvole in testa, 3,7 l | 145 | 1 140 | – | $250-$800 | 1 | Spike |
-| [Ford Falcon Futura 1963](schede/1959_1963.md#ford-falcon-futura-1963) ² | utilitaria | L6 a valvole in testa, 2,8 l | 101 | 1 150 | – | $250-$750 | 1 | Robert |
+| [**Ford Falcon Futura 1963**](schede/1959_1963.md#ford-falcon-futura-1963) ² | utilitaria | L6 a valvole in testa, 2,8 l | 101 | 1 150 | – | $250-$750 | 1 | Robert |
 | [Studebaker Avanti R2 1963](schede/1959_1963.md#studebaker-avanti-r2-1963) | sportiva | V8 a valvole in testa con compressore centrifugo, 4,7 l | 289 | 1 425 | 16,2 s | $1.100-$2.500 | 4 | Claudette |
 | [Ford Galaxie 500 427 1963½](schede/1959_1963.md#ford-galaxie-500-427-1963½) | muscle | V8 a valvole in testa (serie FE), 7,0 l | 425 | 1 815 | – | $900-$2.300 | 3 | Dale |
 | [Dodge 330 Max Wedge 1963](schede/1959_1963.md#dodge-330-max-wedge-1963) | factory drag | V8 a valvole in testa con camere a cuneo (serie RB), 7,0 l | 415 | 1 520 | – | $800-$2.000 | 4 | Gus |
@@ -208,12 +208,12 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | Auto | Classe | Motore | hp | kg | Quarto | Usata nel 1969 | Rarità | Rivale |
 |---|---|---|--:|--:|--:|--:|:-:|---|
 | [Chevrolet Corvette Coupe 1968](schede/1968_1969.md#chevrolet-corvette-coupe-1968) ² | sportiva | V8 a valvole in testa, 7,0 l | 435 | 1 480 | 13,8 s | $3.900-$4.800 | 3 | Patty |
-| [Chevrolet Chevelle SS 396 1968](schede/1968_1969.md#chevrolet-chevelle-ss-396-1968) ² | muscle | V8 a valvole in testa, 6,5 l | 375 | 1 725 | 14,8 s | $2.300-$3.000 | 3 | Chris |
+| [**Chevrolet Chevelle SS 396 1968**](schede/1968_1969.md#chevrolet-chevelle-ss-396-1968) ² | muscle | V8 a valvole in testa, 6,5 l | 375 | 1 700 | 14,8 s | $2.300-$3.000 | 3 | Chris |
 | [Ford Torino GT Fastback 1968](schede/1968_1969.md#ford-torino-gt-fastback-1968) ² | muscle | V8 a valvole in testa, 7,0 l | 335 | 1 655 | 14,2 s | $2.300-$3.000 | 3 | Sam |
 | [Dodge Dart GTS 340 1968](schede/1968_1969.md#dodge-dart-gts-340-1968) | compatta sportiva | V8 a valvole in testa, 5,6 l | 275 | 1 440 | 14,4 s | $2.100-$2.800 | 2 | Teddy |
 | [Dodge Charger R/T 1968](schede/1968_1969.md#dodge-charger-rt-1968) | muscle | V8 a valvole in testa, 7,2 l | 375 | 1 805 | 15,0 s | $2.700-$3.500 | 2 | Vince |
 | [Hurst/Olds 1968](schede/1968_1969.md#hurstolds-1968) | muscle | V8 a valvole in testa, 7,5 l | 390 | 1 770 | 13,71 s | $3.600-$4.500 | 4 | Howard |
-| [Shelby GT500 Fastback 1969](schede/1968_1969.md#shelby-gt500-fastback-1969) ² | pony car | V8 a valvole in testa, 7,0 l | 335 | 1 745 | – | $3.900-$4.700 | 4 | Jill |
+| [**Shelby GT500 Fastback 1969**](schede/1968_1969.md#shelby-gt500-fastback-1969) ² | pony car | V8 a valvole in testa, 7,0 l | 410 | 1 745 | – | $3.900-$4.700 | 4 | Jill |
 | [Pontiac Firebird 400 1969](schede/1968_1969.md#pontiac-firebird-400-1969) ² | pony car | V8 a valvole in testa, 6,6 l | 335 | 1 610 | – | $2.300-$3.100 | 2 | Wendell |
 | [AMC AMX 390 1969](schede/1968_1969.md#amc-amx-390-1969) | sportiva | V8 a valvole in testa, 6,4 l | 315 | 1 450 | 14,7 s | $2.400-$3.100 | 3 | Porter |
 | [Ford Mustang Mach 1 1969](schede/1968_1969.md#ford-mustang-mach-1-1969) | pony car | V8 a valvole in testa, 7,0 l | 335 | 1 635 | 14,9 s | $2.900-$3.700 | 3 | Chet |
@@ -233,7 +233,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 ## 3. Che cosa deve avere un'auto per dirsi finita
 
-Le dodici di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
+Le diciotto di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
 
 1. **Scheda tecnica** con fonti, e il collaudo che rifà le prove d'epoca e mostra lo scarto. Dove una prova non esiste, il risultato si confronta con un'auto simile e il grado resta C.
 2. **Carrozzeria** disegnata dalle sue linee, con 1.428 vedute, e i suoi colori di listino.
@@ -248,23 +248,25 @@ Le dodici di adesso sono il metro. Nessuna auto entra in gioco con un pezzo manc
 
 ## 4. L'usato
 
-Comprare è un gioco nel gioco: due auto uguali non lo sono mai.
+Comprare è un gioco nel gioco: due auto uguali non lo sono mai. *In gioco dal 24/12/2026 per tutte le auto che si guidano.* I dati sono in [`data/usato`](../data/usato/FORMATO.md) e in `data/venditori.toml`, la logica in `engine/app/usato.cpp`.
 
-**Dove si cerca.** Ogni voce ha il suo posto: il giornale del giovedì, la bacheca del ricambista, il lotto dell'usato, i fienili fuori città, il demolitore, l'asta della contea, la concessionaria per le auto del 1968 e del 1969. Le comuni si trovano ogni settimana. Una di rarità 5 compare una volta in una stagione, e non aspetta.
+**Dove si cerca.** Il *Pacific Herald* mette gli annunci il lunedì e il giovedì. Chi vende sta in un posto suo: il vialetto di casa, il lotto dell'usato, il fienile, il demolitore, la vetrina della concessionaria. Un annuncio dura qualche giorno, poi l'auto se la prende un altro. Un modello non torna sul giornale per almeno due edizioni. *Mancano la bacheca del ricambista e l'asta della contea.*
 
-**Un esemplare, non un modello.** Ha chilometri, colore, allestimento, pezzi già montati, ricambi consumati, ruggine e da zero a quattro difetti presi dall'elenco del suo modello. Il prezzo parte dalla fascia dell'usato e segue stato, stagione, richiesta e fretta di chi vende.
+**Un esemplare, non un modello.** Ha chilometri, colore, pezzi già montati, ricambi consumati, ammaccature e da zero a quattro difetti presi dall'elenco del suo modello. Il prezzo parte dalla fascia dell'usato e segue lo stato, chi vende e i giorni che passano. Uno degli annunci di ogni auto è quello dei giochi DOS, con il suo prezzo e un testo nostro.
 
-**La visita.** Prima di pagare si guarda, si ascolta, si prova. Ogni difetto ha il suo segno: vapore dal tappo dopo due partenze, una portiera che va sollevata, la seconda che gratta. Il segno si vede o si sente davvero, senza un'icona che lo indichi. Una torcia, un compressimetro o un amico meccanico ne scoprono altri.
+**La visita.** Si gira attorno all'auto, si apre il cofano, si guarda sotto, ci si siede dentro, la si mette in moto. Ogni difetto ha il suo segno: vapore dal tappo, una portiera che va sollevata, la seconda che gratta. Il taccuino li mette in fila con le stranezze normali di quel modello, senza dire quali sono difetti: chi conosce l'auto lo sa, gli altri lo imparano. Torcia, calamita e compressimetro, dal ferramenta, ne mostrano altri. Dora, per dieci dollari, dice che cosa la preoccupa e che cosa no.
 
-**La trattativa.** Un difetto trovato è un argomento. Chi vende ha un carattere, un minimo che non dice e una pazienza. Si possono offrire dollari, un'auto in permuta o una scommessa.
+**La trattativa.** Un difetto messo sul tavolo è un argomento, una stranezza scambiata per difetto fa perdere la pazienza a chi vende. I dodici venditori hanno un carattere, un minimo che non dicono e una voce propria: la vedova di solito ammette, il piazzista nega volentieri. Si paga in dollari o si dà un'auto in cambio. *La scommessa al posto del prezzo non c'è ancora.*
 
-**Il passaporto.** Ogni auto porta con sé proprietari, gare, incidenti e riparazioni. Una storia buona alza il prezzo, un contachilometri tornato indietro lo dimezza, se qualcuno se ne accorge.
+**Dopo.** I difetti non trovati restano, e saltano fuori guidando. In officina si riparano uno per uno, e la lavagna dice quanta strada rendono. Una revisione li scopre tutti.
 
-**Vendere.** Le modifiche non si recuperano tutte. A chi cerca un'auto da pista piacciono, al collezionista no.
+**Il passaporto.** Ogni auto porta con sé chi l'ha avuta, le gare per il libretto e le riparazioni. Il contachilometri può essere tornato indietro: se nessuno se ne accorge, si paga per un'auto che non esiste. *Gli incidenti non si annotano ancora, e in garage le ammaccature si leggono ma non si vedono.*
+
+**Vendere.** Si mette un annuncio al prezzo che si vuole e si aspetta che qualcuno passi, oppure si dà l'auto al lotto, subito e a poco. I difetti si possono dire o tacere: chi li scopre dopo torna, e non per ringraziare. Le modifiche si recuperano solo in parte. *Non c'è ancora differenza fra chi cerca un'auto da pista e il collezionista.*
 
 ## 5. Rivali e sfide
 
-Centoquattordici rivali, uno per auto: sei corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
+Centoquattordici rivali, uno per auto: dodici corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
 
 Non tutti vogliono il quarto di miglio, ed è questo che rende utile un'auto diversa.
 
@@ -285,11 +287,11 @@ Non tutti vogliono il quarto di miglio, ed è questo che rende utile un'auto div
 
 ## 6. Le imprese
 
-Ogni auto ne ha una sua, che chiede di usarla per quello che è: portare le pesche intere al mercato con il pick-up, infilare la Mini in varchi larghi sei piedi, fare cinquanta miglia in Lincoln senza far bollire i dodici cilindri. La prima ondata ha già le sue: in gioco gli obiettivi sono 398, con icona e notifica. Con le serie generali (collezione, epoche, marche, classi, tutte le auto DOS in rimessa) il conto supera i cinquecento.
+Ogni auto ne ha una sua, che chiede di usarla per quello che è: portare le pesche intere al mercato con il pick-up, infilare la Mini in varchi larghi sei piedi, fare cinquanta miglia in Lincoln senza far bollire i dodici cilindri. Le prime due ondate hanno già le loro. Con l'usato e le serie generali (collezione, epoche, marche, classi) in gioco gli obiettivi sono 547, tutti con icona e notifica.
 
 ## 7. La fisica nuova che serve
 
-Il nucleo oggi guida auto a motore anteriore e trazione posteriore, a carburatore o iniezione, con sei o otto cilindri. Queste richieste vanno alla parte che cura `engine/nucleo`.
+Il nucleo oggi guida auto a motore anteriore e trazione posteriore, a carburatore o iniezione, con sei o otto cilindri. Queste richieste vanno alla parte che cura `engine/nucleo`. *Dal 24/12/2026 il nucleo sa già fare trazione anteriore e integrale con le ridotte, motore dietro con i semiassi oscillanti, turbo con ritardo, compressore centrifugo, giunto idraulico e raffreddamento ad aria. Il giunto è in gioco con la Oldsmobile 88; le altre aspettano la loro auto.*
 
 | Che cosa | Per chi |
 |---|---|
@@ -308,23 +310,23 @@ Il nucleo oggi guida auto a motore anteriore e trazione posteriore, a carburator
 
 A ondate di sei auto, ognuna completa in tutto prima di passare alla successiva. In ogni ondata le auto sono lontane fra loro, così il gioco si allarga e non si ripete. Prima quelle dei due giochi DOS.
 
-1. **Si guidano con il nucleo di adesso**: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966, Charger 1966. *Fatta il 24/12/2026: scheda, carrozzeria, posto di guida, motore in sezione, officina, stile, rivale e obiettivi. Restano fuori annunci e difetti, che arrivano con l'usato.*
-2. **I due estremi**: Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon 1963, Chevelle SS 1968, Shelby GT500 1969.
+1. **Si guidano con il nucleo di adesso**: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966, Charger 1966. *Fatta il 24/12/2026: scheda, carrozzeria, posto di guida, motore in sezione, officina, stile, rivale e obiettivi. Annunci e difetti sono arrivati lo stesso giorno, con l'usato.*
+2. **I due estremi**: Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon 1963, Chevelle SS 1968, Shelby GT500 1969. *Fatta il 24/12/2026, completa di usato.*
 3. **Cruiser e pony car**: Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 1962, Camaro 1967, Cougar 1967.
 4. **Il resto dei due giochi**, in quattro ondate.
 5. **Fisica nuova**: Maggiolino, 356, Mini, Toronado, Jetfire, Bronco, una per ogni voce della tabella qui sopra.
 6. **Le altre**, seguendo le classi rimaste corte.
 
-**Prima della seconda ondata vanno alleggeriti i fogli.** Oggi un'auto pesa da 5,2 a 7,5 MB su disco e circa 125 MB in memoria: le dodici di adesso fanno 73 MB su disco, 120 ne farebbero oltre 700. In memoria il problema è già risolto: in garage si leggono solo le pagine che si guardano, e per guidare restano caricate al più due auto. Specchiare le vedute simmetriche può dimezzare i fogli.
+**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 32 MB le diciotto, circa 220 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
 
-L'usato, la visita e la trattativa arrivano con la seconda ondata: con dodici auto il giornale comincia ad avere senso.
+L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con diciotto auto il giornale ha qualcosa da dire.
 
 ## 9. Quanto ci si può fidare di questi numeri
 
 - **74 auto hanno dati tecnici di grado B, 40 di grado C, nessuna di grado A.** Diverse pagine non si lasciavano leggere per intero e molti numeri vengono dai riassunti delle ricerche. Rapporti, ponti, pesi, carreggiate e prezzi dell'usato sono spesso stime.
 - **57 auto non hanno una prova d'epoca.** Alcune delle altre sono di un allestimento vicino, e la scheda lo dice.
 - **Difetti, pezzi e colori** vengono da conoscenza generale del modello: vanno riletti con un manuale o un catalogo quando si disegna l'officina.
-- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
+- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
 
 **Scelte e dubbi.**
 

@@ -1,0 +1,151 @@
+# Oldsmobile Futuramic 88 Club Coupe 1949, Rocket 303 e Hydra-Matic. Fascia: grado B, dal progetto del parco; difetti e stranezze: grado C, salvo dove è scritto.
+# L'annuncio dell'aviere è l'esemplare da 1.850 dollari di Street Rod: qui li spiega con il 371 J-2, la Hydro della B&M e il resto. Il testo è nostro.
+versione = 1
+fascia = [250, 1300]
+rarita = 3
+km = [95000, 210000]
+
+[[difetto]]
+id = "hydra_slitta"
+nome = "SLITTA FRA 2ª E 3ª"
+zona = "prova"
+segno = "Verso le trenta miglia il motore prende giri da solo per un attimo, poi arriva un colpo e si riparte."
+testo = "La banda posteriore molla prima che la frizione prenda. Va smontata la Hydra-Matic: mezza giornata, e un buon amico."
+costo = 150
+cambia = ["trasmissione.tempo_cambiata_s * 1.8", "trasmissione.rendimento * 0.94"]
+
+[[difetto]]
+id = "tamburi_ovali"
+nome = "TAMBURI OVALI"
+zona = "prova"
+segno = "Frenando da cinquanta miglia il pedale batte sotto la scarpa, con un ritmo che rallenta insieme alla macchina."
+testo = "Undici pollici di ghisa scaldati e bagnati troppe volte. Al tornio, finché c'è spessore; poi se ne cercano altri."
+costo = 60
+cambia = ["freni.decelerazione_g * 0.89", "freni.massa_ant_kg * 0.92"]
+
+[[difetto]]
+id = "guide_valvole"
+nome = "GUIDE CONSUMATE"
+zona = "cofano"
+segno = "Riaccesa dopo una sosta, soffia una nuvola azzurra che dura fino al cancello e poi sparisce."
+testo = "L'olio scende lungo gli steli delle valvole mentre è ferma. Teste giù, sedici guide nuove, e si torna a vedere la strada."
+costo = 85
+cambia = ["motore.potenza_hp * 0.94", "motore.compressione * 0.97"]
+
+[[difetto]]
+id = "parafanghi_dietro"
+nome = "RUGGINE SOTTO IL CROMO"
+zona = "fuori"
+segno = "La lama lucida davanti alle ruote di coda è fissata con viti da legno, nuove, e la calamita lì accanto non resta su."
+testo = "Dietro il parasassi c'era un buco, e adesso c'è stucco. Lamiera nuova, due saldature e il pezzo vero al suo posto."
+costo = 75
+attrezzo = "calamita"
+
+[[difetto]]
+id = "bracci_piegati"
+nome = "BRACCIO DEL PONTE STORTO"
+zona = "sotto"
+segno = "A sinistra fra la gomma e il parafango passa un pugno, a destra passano appena due dita."
+testo = "Qualcuno ci ha corso, o ha preso un binario di sbieco. Il ponte lavora per traverso e la coda va dove vuole."
+costo = 55
+cambia = ["sospensioni_post.sterzata_rollio + 0.03", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "punterie_sporche"
+nome = "PUNTERIE INCOLLATE"
+zona = "cofano"
+segno = "Per i primi due minuti ticchetta come una macchina da scrivere, poi quasi smette. Quasi."
+testo = "Senza filtro la morchia ha bloccato tre pistoncini idraulici. In alto quelle valvole restano indietro."
+costo = 48
+cambia = ["motore.potenza_hp * 0.95", "motore.massimo_giri * 0.94"]
+
+[[difetto]]
+id = "massa_intasata"
+nome = "RADIATORE MEZZO CHIUSO"
+zona = "cofano"
+segno = "Passando la mano sulla calandra a motore caldo, un lato scotta e l'altro è tiepido come un piatto dimenticato."
+testo = "Metà dei tubi è piena di fango, e in coda la lancetta sale. Da smontare, bollire e saldare."
+costo = 40
+cambia = ["liquidi.radiatore * 0.70"]
+
+[[difetto]]
+id = "impianto_sei_volt"
+nome = "CAVI COTTI"
+zona = "dentro"
+segno = "Con i fari accesi la radio si abbassa, e da sotto la plancia viene un odore di stoffa bruciata."
+testo = "L'isolante di cotone è diventato cenere. A sei volt la corrente è il doppio, e i vent'anni si sentono tutti."
+costo = 38
+cambia = ["motore.potenza_hp * 0.97"]
+
+[[normale]]
+zona = "dentro"
+segno = "Sul selettore ci sono quattro posizioni, e in nessuna c'è scritto come lasciarla parcheggiata."
+testo = "Sulla Hydra-Matic il Park non c'è: si spegne il motore e si mette la retromarcia, che blocca le ruote."
+
+[[normale]]
+zona = "prova"
+segno = "Il secondo passaggio di marcia dà uno strappo che gli altri due non danno."
+testo = "Fra seconda e terza cambiano insieme due bande e due frizioni. Da nuove facevano già così: finché è uno solo, va bene."
+
+[[normale]]
+zona = "prova"
+segno = "Ferma al semaforo con la marcia inserita, resta ferma anche senza tenere il freno."
+testo = "Il giunto idraulico al minimo non trascina quasi niente. Chi viene da una Powerglide pensa che si sia rotta."
+
+[[normale]]
+zona = "cofano"
+segno = "Per quanto si cerchi attorno al motore, la cartuccia dell'olio non si trova."
+testo = "Nel 1949 il filtro era un optional da nove dollari. Quasi nessuno lo prese: contano di più le fatture dell'olio."
+
+[[normale]]
+zona = "cofano"
+segno = "Sulla batteria ci sono solo tre tappi."
+testo = "Tre elementi, sei volt: era lo standard. Gira piano all'avviamento, ma gira."
+
+[[normale]]
+zona = "fuori"
+segno = "Il parabrezza è tagliato in due da un'asta di metallo, proprio in mezzo."
+testo = "Sono due lastre, come su tutte le 88 del primo anno. Il parabrezza in un pezzo solo arrivò con il 1950."
+
+[[normale]]
+zona = "sotto"
+segno = "Dietro, dove tutti cercano le balestre, ci sono due spirali come quelle davanti."
+testo = "La Oldsmobile le montava già allora: ponte rigido, bracci lunghi e molle elicoidali. È più comoda, non è rifatta."
+
+[[annuncio]]
+chi = "aviere"
+testo = "OLDS 88 '49, motore J-2 del '57, Hydro B&M, tubi sotto la porta. Imbarco lunedì. 1850 e la discussione è chiusa."
+stato = [0.70, 0.92]
+storia = "Preparata nell'hangar tre, a turni, con attrezzi che risultano ancora in magazzino."
+colore = "nero_black"
+pezzi = { monoblocco = "371 J-2", punterie = "MOLLE DOPPIE", scarico = "TRONCHI SOTTO LA PORTA", olio = "FILTRO A RICHIESTA", cambio = "HYDRO B&M", ponte = "3,64", gomme = "8.20-15", freni = "CEPPI DA AUTOBUS", bracci = "SCATOLATI" }
+stile = { razzo = "ARGENTO DA FUSOLIERA", cerchi = "CERCHI ROSSI", interni = "PELLE ROSSA", statuina = "BUSSOLA" }
+prezzo = 1850
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "OLDSMOBILE 88 1949, automatica, ritirata in permuta. Lotto davanti alla base: per chi è in servizio, senza anticipo."
+stato = [0.35, 0.65]
+storia = "Quattro intestatari in sei anni, tutti dello stesso battaglione."
+
+[[annuncio]]
+chi = "contadino"
+testo = "Vendo Olds del '49. Ha tirato il rimorchio delle fragole e non si è mai lamentata. Il motore è più forte della carrozzeria."
+stato = [0.22, 0.52]
+storia = "Venticinque raccolti fra Oxnard e Camarillo. L'odore di fragola, d'estate, torna."
+colore = "verde_ivy"
+
+[[annuncio]]
+chi = "dottore"
+testo = "Oldsmobile Futuramic del 1949, coupé, ottima. Mi portava alle chiamate di notte. Ora chiamano i colleghi giovani."
+stato = [0.62, 0.90]
+storia = "Un solo proprietario, tagliandi ogni mille miglia, un parto sul sedile posteriore."
+colore = "granata_garnet"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Rocket 88 del '49, quadricorpo e doppio scarico, cambio a posto: l'ho rifatto io. Il resto si vede da sé."
+stato = [0.48, 0.76]
+storia = "Lasciata in officina nel '61 per un conto non pagato. Il conto è cresciuto, la macchina pure."
+pezzi = { aspirazione = "QUADRICORPO ROCHESTER", scarico = "DOPPIO CON SMITTYS", olio = "FILTRO A RICHIESTA" }
+stile = { fascia = "NERI" }

@@ -1,0 +1,147 @@
+[auto]
+nome = "GT500 Fastback"
+marca = "Shelby"
+allestimento = "428 Cobra Jet Ram Air, 4 marce ravvicinate, ponte 3,50"
+anno = 1969
+indice = 72
+
+[motore]
+sigla = "V8 428 Cobra Jet Ram Air"
+cilindrata_cc = 7014
+cilindri = 8
+compressione = 10.6
+potenza_hp = 410
+potenza_giri = 5600
+coppia_lbft = 440
+coppia_giri = 3400
+resa = 0.82
+inerzia_kgm2 = 0.31
+minimo_giri = 725
+massimo_giri = 6000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.00]
+retromarcia = 2.32
+ponte = 3.50
+rendimento = 0.93
+tempo_cambiata_s = 0.42
+frizione_nm = 820
+
+[telaio]
+massa_kg = 1746
+carico_prova_kg = 172
+ripartizione_ant = 0.57
+passo_mm = 2743
+carreggiata_ant_mm = 1486
+carreggiata_post_mm = 1486
+baricentro_mm = 520
+lunghezza_mm = 4842
+larghezza_mm = 1826
+altezza_mm = 1285
+sbalzo_ant_mm = 1010
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21.5
+barra_n_mm = 9
+compressione_ns_m = 1450
+estensione_ns_m = 3300
+corsa_mm = 78
+centro_rollio_mm = 55
+cedevolezza_gradi_kn = 0.19
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 24.5
+barra_n_mm = 4.0
+compressione_ns_m = 1200
+estensione_ns_m = 2800
+corsa_mm = 88
+centro_rollio_mm = 245
+antiaffondamento = 0.40
+sterzata_rollio = 0.045
+
+[gomme]
+misura = "E70-15"
+tipo = "tele incrociate cinturate, serie 70, Goodyear Polyglas"
+raggio_mm = 328
+carico_nominale_n = 5900
+aderenza = 0.95
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 11
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 215
+massa_ruota_kg = 21
+
+[freni]
+ant = "disco"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.67
+massa_ant_kg = 10
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.47
+area_m2 = 1.90
+portanza_ant = 0.16
+portanza_post = 0.04
+
+[sterzo]
+rapporto = 20.3
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 18.9
+olio_minimo_bar = 1.3
+olio_valvola_bar = 3.8
+
+[prove]
+da_0_a_60_s = [5.5, 6.9]
+quarto_miglio_s = [13.9, 14.57]
+quarto_miglio_mph = [99.55, 103.32]
+massima_mph = [115, 130]
+
+[fonti]
+motore = "B 335 CV dichiarati a 5.200 giri, 440 libbre-piede a 3.400, 10,6:1, 4,130 x 3,984 pollici: https://www.428cobrajet.org/engine-specs ; carburatore Holley da 735 con presa Ram Air: https://www.musclecarreunion.com/shelby-mustang-articles/specifications/1969-70-shelby-mustang.html"
+"motore.potenza_hp" = "B NON sono i 335 CV dichiarati, che la Ford abbassava per assicuratori e NHRA e che non bastano per le velocità d'uscita misurate. Lordi veri 411 secondo Bill Barr, ingegnere Ford del programma FE (https://www.428cobrajet.org/node/186), circa 410 a 5.600 giri secondo Roger Huntington (https://justacarguy.blogspot.com/2015/12/car-makers-of-most-powerful-engines-had.html)"
+"motore.potenza_giri" = "B 5.600 giri, la stima di Huntington; la Ford scriveva 5.600 nel 1968 e 5.200 nel 1969 (https://www.428cobrajet.org/engine-specs)"
+"motore.resa" = "B non tarata: Bill Barr dà 335-340 CV con il motore installato contro 411 lordi, cioè 0,82 (https://www.428cobrajet.org/node/186). La regola comune direbbe 0,80"
+"motore.inerzia_kgm2" = "C stima, albero e volano di ghisa di un FE"
+"motore.minimo_giri" = "B 725 giri con il cambio manuale: https://www.428cobrajet.org/tuneup-specs"
+"motore.massimo_giri" = "C stima: punterie idrauliche; le velocità nelle marce pubblicate si fermano a 5.500"
+trasmissione = "A quattro marce corte 2,32 / 1,69 / 1,29 / 1, retromarcia 2,32 e ponte 3,50, tutti di serie sulla GT500: dépliant Shelby 1969, https://over-drive-magazine.com/wp-content/uploads/2023/05/1969-Shelby-GT-350-500-Brochure-1-6C.pdf"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima"
+"trasmissione.frizione_nm" = "C stima, disco da 11,5 pollici (B, stessa tabella dei rapporti)"
+telaio = "A passo, carreggiate, lunghezza e altezza: dépliant Shelby 1969; larghezza 71,9 pollici in https://www.musclecarreunion.com/shelby-mustang-articles/specifications/1969-70-shelby-mustang.html (B)"
+"telaio.massa_kg" = "A 3.850 libbre in ordine di marcia, stimate dalla casa: dépliant Shelby 1969. musclecarreunion.com ne scrive 4.230, troppe per una fastback: qui le leggo come peso in prova"
+"telaio.carico_prova_kg" = "C differenza fra le 4.230 e le 3.849 libbre: due persone, pieno e strumenti"
+"telaio.ripartizione_ant" = "C in mezzo fra due valori B: 56% davanti nella tabella della GT500 (musclecarreunion.com) e 59,3% misurato da Car and Driver sulla Mach 1 con lo stesso motore (https://www.oldcarsweekly.com/features/car-of-the-week-1969-ford-mach-1-mustang), che però ha cofano e parafanghi d'acciaio"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza come sulla Mustang 1965"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C molle elicoidali, barra e ammortizzatori registrabili (B, musclecarreunion.com); rigidezze stimate salendo dalla Mustang 1965 per il peso del 428"
+sospensioni_post = "C balestre a rigidezza variabile e ammortizzatori registrabili (B, musclecarreunion.com); rigidezze stimate, la barra è la torsione delle balestre"
+gomme = "C coefficienti comuni alle gomme cinturate serie 70 (0,95 / 0,87)"
+"gomme.misura" = "A Goodyear cinturate E70-15 su cerchi da 7 pollici: dépliant Shelby 1969"
+"gomme.raggio_mm" = "C stima sotto carico; 115 miglia/h a 5.100 giri con il ponte 3,50 darebbero 337 mm senza slittamento"
+freni = "B dischi Kelsey-Hayes da 11,3 pollici con servofreno e tamburi da 10 dietro: musclecarreunion.com ; ripartizione e masse stimate, C"
+"freni.decelerazione_g" = "C valore comune degli anni Sessanta, lo 0,90 della Mustang: i dischi si sentono nelle frenate ripetute, non nella prima"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx e portanza stimati"
+sterzo = "B 16:1, 3,7 giri fra i fermi, servosterzo obbligatorio: musclecarreunion.com ; angolo stimato, C"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 20 galloni sulla Mach 1, Car Life 3/69; musclecarreunion.com scrive 18"
+"liquidi.acqua_l" = "B 20 quarti: musclecarreunion.com"
+prove = "B nessuna prova della GT500 1969 trovata: sono due sorelle con lo stesso motore. Mustang Mach 1 automatica: 5,5 s, 13,90 a 103,32, massima 121 a 6.000 giri (Car Life 3/69; la tabella dice ponte 3,50, ma testo e giri per miglio dicono 3,91, e l'auto pesava 430 libbre meno). GT500 KR 1968 con quattro marce e ponte 3,50: 6,9 s, 14,57 a 99,55 (Car Life, ottobre 1968, da https://musclecars.howstuffworks.com/classic-muscle-cars/1968-shelby-cobra-gt-500-kr.htm ) e 130 miglia/h (tabella di Car Life, luglio 1969). 115 è la massima scritta da musclecarreunion.com"
+"prove.quarto_miglio_s" = "B la tabella di musclecarreunion.com stampa 17,0 s a 102 miglia/h per la stessa auto che arriva a 100 in 13,9 s: è un refuso, le altre fonti scrivono 14,0"
+"prove.massima_mph" = "B 115 miglia/h a 5.100 giri, musclecarreunion.com: è sotto il regime di potenza, quindi non è un limite vero"
+"motore.cilindrata_cc" = "A alesaggio 4,13, corsa 3,98, compressione, 335 cavalli, 440 libbre-piede a 3.400 giri: dépliant Shelby 1969, https://over-drive-magazine.com/wp-content/uploads/2023/05/1969-Shelby-GT-350-500-Brochure-1-6C.pdf"
+"sospensioni_ant.molla_n_mm" = "B 123 libbre/pollice alla ruota sulla Mach 1 428 con assetto da competizione: Car Life 3/69"
+"sospensioni_post.molla_n_mm" = "B 140 libbre/pollice alla ruota sulla Mach 1 428: Car Life 3/69"
+"liquidi.olio_valvola_bar" = "B da 40 a 60 libbre a 2.000 giri, Car Life 3/69"
+"sterzo.rapporto" = "B 20,3:1 in tutto con servosterzo e 4 giri da un estremo all'altro sulla Mach 1: Car Life 3/69; angolo ricavato dai giri"

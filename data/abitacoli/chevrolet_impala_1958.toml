@@ -12,7 +12,7 @@ sopra = 344
 sotto = 476
 gruppo = [264, 374, 280, 88]
 gruppo_materia = "vernice"
-cassetto = [776, 384, 168, 82]
+cassetto = [838, 384, 112, 82]
 scritta = "IMPALA"
 radio = [654, 394, 104, 54]
 statuina_x = 706
@@ -36,6 +36,14 @@ spessore = 9.5
 [[vetro]]   # deflettore e finestrino
 punti = [[8, 40, 14], [84, 74, 26], [104, 292, 40], [152, 338, 18], [8, 416, 10]]
 spessore = 7.5
+
+[[strumento]]   # l'orologio elettrico, accanto alla radio: posto a occhio (C)
+tipo = "orologio"
+x = 799
+y = 420
+r = 27
+fondo = "nero"
+incassato = true
 
 [[cupola]]  # la palpebra sopra gli strumenti
 punti = [[226, 374], [246, 350], [300, 336], [404, 331], [508, 336], [562, 350], [582, 374]]

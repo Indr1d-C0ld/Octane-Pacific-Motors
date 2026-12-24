@@ -1,0 +1,91 @@
+# Posto di guida della Chevrolet Corvette 1956. Misure in pixel della tela, 960 × 540.
+# Davanti a chi guida c'è una gobba con dentro soltanto il contamiglia, grande, dietro la corona. Tutto il resto sta in fila in mezzo alla plancia:
+# il contagiri è quello più largo della fila, basso e lontano dagli occhi, e per leggerlo bisogna staccare lo sguardo dalla strada. Era il difetto più
+# rimproverato a quest'auto. L'autoradio è coricata sopra la fila, l'orologio la chiude dalla parte di chi viaggia accanto. Il posto del contagiri è
+# sicuro; l'ordine dei quattro strumenti piccoli attorno è ricavato a occhio da fotografie: grado C.
+sguardo = [440, 204, 640]
+occhio = [0.06, 0.0, 0.05]
+esterno = [58, 300, 18]
+specchio = [716, 276, 140, 36]     # in piedi sul bordo della plancia, in mezzo al parabrezza: copre un pezzo di strada, come nella vera
+specchio_in_piedi = true
+plancia = "vernice"
+sopra = 356
+sotto = 486
+gruppo = [560, 412, 338, 68]
+gruppo_materia = "vernice"
+radio = [636, 372, 136, 34]
+leva = [676, 506]
+statuina_x = 600
+
+[volante]          # tre razze d'acciaio con tre fori, una punta in basso: corona nella tinta degli interni
+x = 392
+y = 512
+r = 184
+spessore = 9
+corona = "vernice"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+stemma = "1956"
+
+[[vetro]]          # parabrezza panoramico, col montante quasi in piedi
+punti = [[150, 58, 40], [1010, 46], [1010, 352], [128, 360, 30]]
+spessore = 8
+
+[[vetro]]          # cristallo della porta, in un pezzo solo: niente deflettore
+punti = [[8, 60, 12], [100, 78, 12], [84, 372, 14], [8, 414, 8]]
+spessore = 6
+
+[[cupola]]         # la gobba di chi guida
+punti = [[232, 374], [262, 322, 64], [522, 320, 64], [554, 374]]
+
+[[cupola]]         # la gemella dall'altra parte, con dentro l'altoparlante
+punti = [[806, 374], [838, 330, 50], [1010, 326, 10], [1010, 374]]
+
+[[strumento]]
+tipo = "velocita"
+x = 392
+y = 384
+r = 56
+massimo = 140
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "acqua"
+x = 594
+y = 446
+r = 20
+
+[[strumento]]
+tipo = "ampere"
+x = 643
+y = 446
+r = 20
+
+[[strumento]]      # in mezzo alla fila: fondo scala seimila, e la zona buona dell'albero Duntov comincia dove finisce il quadrante
+tipo = "giri"
+x = 703
+y = 446
+r = 29
+massimo = 6000
+fondo = "nero"
+
+[[strumento]]
+tipo = "olio"
+x = 763
+y = 446
+r = 20
+
+[[strumento]]
+tipo = "benzina"
+x = 812
+y = 446
+r = 20
+
+[[strumento]]
+tipo = "orologio"
+x = 862
+y = 446
+r = 19

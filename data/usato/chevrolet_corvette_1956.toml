@@ -1,0 +1,173 @@
+# La Corvette del 1956 di seconda mano, nel 1969: ha tredici anni, nessuno la chiama ancora «classica» e la gente la compra per correrci.
+# Fascia dal progetto del parco (C). Da fonte: termostato da 160 °F, contagiri mosso dalla dinamo, specchietto a pomello, sedici ingrassatori, perni fusi, comando progressivo (B, le stesse
+# pagine citate nella scheda). Il resto è conoscenza generale del modello: grado C.
+versione = 1
+fascia = [900, 1900]
+rarita = 3
+km = [48000, 128000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "resina"
+nome = "VETRORESINA APERTA"
+zona = "fuori"
+segno = "Agli angoli del muso la vernice ha due ragnatele sottili, che l'unghia sente appena."
+testo = "Una botta da parcheggio: l'acciaio si ammacca, questa si rompe sotto. Si gratta, si stratifica, si rivernicia."
+costo = 130
+
+[[difetto]]
+id = "foglie"
+nome = "BALESTRA CEDUTA"
+zona = "fuori"
+segno = "Vista da dietro, pende di due dita dalla parte di chi guida, anche quando a bordo non c'è nessuno."
+testo = "Quattro foglie sole, e una è spezzata: il ponte lavora di sbieco e la coda parte prima da un lato."
+costo = 48
+cambia = ["sospensioni_post.molla_n_mm * 0.84", "sospensioni_post.sterzata_rollio + 0.025", "gomme.coda * 0.93"]
+
+[[difetto]]
+id = "valvola"
+nome = "VALVOLA BRUCIATA"
+zona = "cofano"
+segno = "Un cilindro su otto dà trenta libbre meno degli altri: sempre lo stesso, a freddo e a caldo."
+testo = "Troppo anticipo e benzina povera, per anni. Si leva la testa, si cambia il pezzo, si smeriglia la sede."
+costo = 95
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.92"]
+
+[[difetto]]
+id = "farfalle"
+nome = "CARTER SCOORDINATI"
+zona = "cofano"
+segno = "A motore caldo il minimo ondeggia: sale, scende, e ogni tanto uno sbuffo nero da uno scarico solo."
+testo = "Perni ovalizzati e galleggianti stanchi: quattro cilindri mangiano, quattro guardano. Si revisionano in coppia."
+costo = 40
+cambia = ["motore.resa * 0.93", "motore.ritardo_gas_s * 1.35"]
+
+[[difetto]]
+id = "longherone"
+nome = "TELAIO MARCIO"
+zona = "sotto"
+segno = "Dove il longherone sale per scavalcare il ponte, il cacciavite stacca scaglie sottili come sfoglia."
+testo = "La carrozzeria non arrugginisce e tutti si fidano. Sotto però c'è acciaio, e il sale del Michigan ha memoria."
+costo = 210
+attrezzo = "torcia"
+cambia = ["sospensioni_post.sterzata_rollio + 0.020", "sospensioni_ant.cedevolezza_gradi_kn * 1.25"]
+
+[[difetto]]
+id = "fusi"
+nome = "PERNI FUSI CONSUMATI"
+zona = "sotto"
+segno = "Una mano in cima alla ruota davanti, una in fondo: si sposta di qualche millimetro e fa toc."
+testo = "Qualcuno ha saltato l'ingrassatore, più di una volta. Boccole e rasamenti nuovi, e il volante torna a parlare chiaro."
+costo = 55
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.9", "sterzo.rapporto * 1.06"]
+
+[[difetto]]
+id = "acqua"
+nome = "TETTO CHE PERDE"
+zona = "dentro"
+segno = "Dalla parte del passeggero la moquette è più scura, e sotto le dita cede come una spugna."
+testo = "Piove dentro dai fermi davanti, sopra il parabrezza. Due guarnizioni e un giorno intero di porte aperte."
+costo = 45
+
+[[difetto]]
+id = "ceppi"
+nome = "FRENI VETRIFICATI"
+zona = "prova"
+segno = "Alla quarta fermata il pedale scende di più, l'auto si ferma dopo e c'è odore di ferro da stiro."
+testo = "I tamburi della berlina, scaldati troppe volte. Ceppi nuovi e tornitura, poi si impara a contare le frenate."
+costo = 60
+cambia = ["freni.decelerazione_g * 0.86", "freni.massa_ant_kg * 0.85", "freni.massa_post_kg * 0.88"]
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "Con la luce bassa, in cima ai parafanghi si indovina una riga dritta sotto la vernice, da un capo all'altro."
+testo = "Là sotto due pannelli sono incollati su una striscia: con il sole giusto si vede su tutte. Se non c'è, chiediti perché."
+
+[[normale]]
+zona = "cofano"
+segno = "La temperatura si ferma ai settanta gradi e non si muove, nemmeno in coda con il motore al minimo."
+testo = "Il termostato apre a 160 Fahrenheit, cioè settantuno: è di fabbrica, e lo strumento funziona."
+
+[[normale]]
+zona = "cofano"
+segno = "Accelerando a mano, piano, si muovono solo le farfalle dietro: quelle davanti restano chiuse."
+testo = "Il comando è progressivo: il secondo Carter entra a metà corsa. Se partissero insieme, qualcuno ci ha messo le mani."
+
+[[normale]]
+zona = "sotto"
+segno = "Le ruote davanti girano su due perni verticali con gli ingrassatori: di snodi a sfera nemmeno l'ombra."
+testo = "Sotto c'è l'avantreno Chevrolet di prima del '55. Sedici punti da ingrassare ogni mille miglia, e dura per sempre."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta dei giri trema sotto i mille e, quando si accelera, arriva un attimo dopo il rumore."
+testo = "Il moto lo prende dalla dinamo, con un cavetto lungo e una cinghia di mezzo. Sopra i duemila dice la verità."
+
+[[normale]]
+zona = "dentro"
+segno = "Lo specchietto non si lascia girare: prima bisogna allentare una rotellina zigrinata alla base."
+testo = "Nel '56 è fatto così. Se invece ci vuole una chiave, è quello dell'anno dopo e qualcuno lo ha cambiato."
+
+[[normale]]
+zona = "prova"
+segno = "La prima non finisce mai, e a passo d'uomo la frizione va accompagnata perché non strappi."
+testo = "Il tre marce ravvicinato ha la prima da 2,20: passa le sessanta miglia. Al parcheggio si paga, sul viale no."
+
+[[normale]]
+zona = "prova"
+segno = "Sui rappezzi presi in curva la coda fa un passetto di lato, poi torna a posto senza chiedere niente."
+testo = "Ponte rigido e balestre corte: finché torna da sola è carattere. Il giorno che non torna, si guarda sotto."
+
+# ================================================================= annunci
+[[annuncio]]          # l'esemplare di Street Rod: al prezzo di quell'annuncio, con il quattro marce e il motore rifatto che lo spiegano
+chi = "meccanico"
+testo = "CORVETTE '56. Motore rifatto da me, fattura vera. Quattro marce, non le tre di fabbrica. Provarla costa un caffè, comprarla $1450."
+stato = [0.82, 0.95]
+storia = "Aperta e richiusa nel '67, fasce e bronzine. Il T-10 viene da una '58 finita contro un silo. Il silo sta bene."
+colore = "nero_onyx"
+pezzi = { cambio = "T-10 A 4 MARCE", testate = "SPIANATE", frizione = "MOLLE DA AUTOCARRO", scarico = "MARMITTE STEEL PACK" }
+stile = { incavo = "ARGENTO", interni = "ROSSO DI FABBRICA", pomello = "SFERA CROMATA" }
+prezzo = 1450
+
+[[annuncio]]
+chi = "dottore"
+testo = "CORVETTE 1956 rossa, tetto rigido e capote. Tagliandi in ordine alfabetico. Cedo per ragioni di schiena, la mia."
+stato = [0.70, 0.92]
+storia = "Sei estati fra lo studio e il circolo nautico, mai di notte. La scorta non ha mai toccato terra."
+colore = "rosso_venetian"
+stile = { incavo = "BEIGE SHORELINE", interni = "BEIGE DI FABBRICA" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "VETTE '56, Powerglide, radio. Trasferito tra dieci giorni e nel bagaglio ne portano solo quaranta libbre. Accetto offerte serie."
+stato = [0.55, 0.80]
+storia = "Tre proprietari, tutti della stessa base. L'ultimo l'ha lavata prima di ogni ispezione, la sua."
+colore = "blu_arctic"
+pezzi = { cambio = "POWERGLIDE 313" }
+
+[[annuncio]]
+chi = "padre"
+testo = "Auto sportiva '56 di mio figlio, che è via. Bianca, due posti, rumorosa. Si vende di giorno e a chi si presenta con le scarpe."
+stato = [0.45, 0.72]
+storia = "Comprata nel '66 consegnando giornali. Nello scomparto dietro i sedili il ragazzo teneva le multe."
+colore = "bianco_polo"
+pezzi = { scarico = "TAPPI SOTTO LE PORTE", ponte = "4,11" }
+stile = { fascia = "TUTTE NERE", portafortuna = "DADI BIANCHI" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "'56 VETTE a INIEZIONE, slick, ponte corto. I tempi li dico di persona, a bassa voce. Vendo perché è nata la bambina."
+stato = [0.40, 0.70]
+storia = "Il 283 arriva da un relitto del '57. Trentadue trofei di plastica e un parabrezza cambiato due volte."
+colore = "turchese_tropical"
+pezzi = { monoblocco = "283 A INIEZIONE", gomme = "BRUCE'S SLICKS", ponte = "4,11", trazione = "TRACTION MASTERS" }
+stile = { incavo = "BIANCO POLO", cerchi = "ORO DI MAGNESIO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Corvette '56 in un pezzo e mezzo. Gira, sterza, il muso ha discusso con un palo. Contanti, e un carrello se siete prudenti."
+stato = [0.10, 0.35]
+storia = "Ritirata dopo un incrocio. Il palo è stato raddrizzato, lei aspetta."
+colore = "primer_rosso"

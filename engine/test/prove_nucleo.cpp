@@ -110,6 +110,45 @@ TEST_CASE("convertitore: moltiplica da fermo, poi accompagna") {
     }
 }
 
+TEST_CASE("convertitore: le pendenze delle coppie sono quelle vere") {
+    const Convertitore c(170, 430, 2.2);
+    const double d = 1e-3;
+    for (const double sr : {0.0, 0.35, 0.69, 0.75, 0.87, 0.93, 0.99, 1.03, 1.15, 1.4}) {
+        INFO("rapporto di giri " << sr);
+        const double p = 320, t = p * sr;
+        const auto k = c.istante(p, t), pp = c.istante(p + d, t), tt = c.istante(p, t + d);
+        CHECK(k.pompa_per_pompa == doctest::Approx((pp.coppia_pompa - k.coppia_pompa) / d).epsilon(0.01));
+        CHECK(k.turbina_per_pompa == doctest::Approx((pp.coppia_turbina - k.coppia_turbina) / d).epsilon(0.01));
+        CHECK(k.pompa_per_turbina == doctest::Approx((tt.coppia_pompa - k.coppia_pompa) / d).epsilon(0.01));
+        CHECK(k.turbina_per_turbina == doctest::Approx((tt.coppia_turbina - k.coppia_turbina) / d).epsilon(0.01));
+    }
+}
+
+TEST_CASE("convertitore: il passo del gioco arriva dove arrivano cento passi più piccoli, anche con rapporti cortissimi") {
+    // Un motore e due ruote leggere legati solo dal convertitore. Con le coppie dell'inizio del passo, dal rapporto 12 in su rimbalzano
+    const auto corri = [](double rapporto, double h, double& salto) {
+        const Convertitore c(170, 430, 1.5);
+        const double im = 0.2, iw = 2.6, motore = 300, strada = 300 * rapporto * 0.9;
+        double wm = 520, wt = 470, prima = 0;
+        salto = 0;
+        for (double t = 0; t < 0.5; t += h) {
+            const auto k = c.passo(wm, wt, motore / im, -rapporto * strada / iw, 1 / im, rapporto * rapporto / iw, h);
+            wm += h * (motore - k.coppia_pompa) / im;
+            wt += h * rapporto * (rapporto * k.coppia_turbina - strada) / iw;
+            if (t > 0.1) salto = std::max(salto, std::abs(k.coppia_pompa - prima));
+            prima = k.coppia_pompa;
+        }
+        return wm;
+    };
+    for (const double rapporto : {3.2, 8.0, 12.0, 18.0, 25.0}) {
+        INFO("rapporto totale " << rapporto);
+        double salto = 0, fine = 0;
+        const double arriva = corri(rapporto, 1.0 / 960, salto), riferimento = corri(rapporto, 1.0 / 96000, fine);
+        CHECK(arriva == doctest::Approx(riferimento).epsilon(0.005));
+        CHECK(salto < 5);   // Nm fra un passo e il successivo: nessun rimbalzo
+    }
+}
+
 TEST_CASE("freni: i tamburi con servo perdono prima e di più dei dischi") {
     CHECK(resa_freno(TipoFreno::tamburo_servo, 100) == doctest::Approx(1));
     CHECK(resa_freno(TipoFreno::disco, 300) == doctest::Approx(1));

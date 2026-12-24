@@ -58,11 +58,11 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 ## 6. Le tappe [P]
 
 1. **La strada**: nucleo fisico, prime sei auto, Litoranea, guida libera con aiuti. *Fatta il 23/12/2026, a sprite e non in tre dimensioni.*
-2. **La pista**: Drag, partenza, avversari con la stessa fisica, cronologico, suono del motore calcolato dagli scoppi. *Fatta il 23/12/2026: rivali (oggi tredici) con posta in dollari o libretto, albero a cinque gialle, prova da soli con il cronometro, suono di motore, gomme, vento e folla. Mancano la temperatura della pista e la Grudge Night.*
-3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Fatta il 24/12/2026, oggi per dodici auto: 19–22 gruppi di pezzi ciascuna, tarature, ricambi che si consumano, stile visibile dentro e fuori, banco prova, taccuino con statistiche, registro e telemetria, 398 obiettivi. Mancano la diagnosi a orecchio, i kit, lo smontaggio pezzo per pezzo e la regolazione dell'assetto angolo per angolo.*
+2. **La pista**: Drag, partenza, avversari con la stessa fisica, cronologico, suono del motore calcolato dagli scoppi. *Fatta il 23/12/2026: rivali (oggi diciannove) con posta in dollari o libretto, albero a cinque gialle, prova da soli con il cronometro, suono di motore, gomme, vento e folla. Mancano la temperatura della pista e la Grudge Night.*
+3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Fatta il 24/12/2026, oggi per diciotto auto: 19–22 gruppi di pezzi ciascuna, tarature, ricambi che si consumano, stile visibile dentro e fuori, banco prova, taccuino con statistiche, registro e telemetria, 547 obiettivi. Mancano la diagnosi a orecchio, i kit, lo smontaggio pezzo per pezzo e la regolazione dell'assetto angolo per angolo.*
 4. **La costa**: Collina, Passo, Passo Alto, Acquedotto, traffico, pattuglia, stazione di servizio, meteo, notte.
-5. **La vita**: Club, raduni a piedi, legami, scuderie, Grudge Night, stagione, usato, aste, passaporto.
-6. **Il parco intero**: 120 modelli, i 48 di Street Rod I e II e gli altri, a ondate di sei. *Progettato il 24/12/2026 in [03_PARCO_AUTO.md](03_PARCO_AUTO.md): per ogni auto motore, prove, usato, difetti, officina, stile, rivale e impresa. La prima ondata è in gioco dallo stesso giorno: dodici auto su 120.*
+5. **La vita**: Club, raduni a piedi, legami, scuderie, Grudge Night, stagione, usato, aste, passaporto. *L'usato c'è dal 24/12/2026: annunci, visita, difetti nascosti, trattativa e vendita. Mancano le aste e il passaporto da sfogliare.*
+6. **Il parco intero**: 120 modelli, i 48 di Street Rod I e II e gli altri, a ondate di sei. *Progettato il 24/12/2026 in [03_PARCO_AUTO.md](03_PARCO_AUTO.md): per ogni auto motore, prove, usato, difetti, officina, stile, rivale e impresa. Le prime due ondate sono in gioco dallo stesso giorno: diciotto auto su 120.*
 
 Tre lavori attraversano le tappe, chiesti il 23/12/2026. Vengono subito dopo l'officina.
 

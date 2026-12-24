@@ -1,16 +1,15 @@
 #include "grafica/foglio.hpp"
 
 #include <algorithm>
-#include <atomic>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
-#include <future>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
-#include <thread>
 
 #include "grafica/scala_sprite.hpp"
+#include "grafica/strizza.hpp"
 
 namespace octane {
 
@@ -95,14 +94,62 @@ Vignetta vignetta(const std::vector<std::string>& r, std::size_t da, const Immag
 
 }  // namespace
 
+struct FoglioAuto::Pagina {
+    std::string nome;
+    std::once_flag letta;
+    std::optional<FoglioStretto> stretto;   // solo mentre si legge
+    FoglioDisteso disteso;
+    std::vector<Vista> viste;
+
+    void apri() {
+        if (std::filesystem::exists(nome + ".png")) disteso = leggi_disteso(nome);
+        else stretto.emplace(leggi_file(nome + ".fgs"));
+    }
+    int blocchi() const { return stretto ? stretto->blocchi() : 0; }
+    void monta() {
+        if (stretto) disteso = std::move(stretto->foglio()), stretto.reset();
+        const auto angoli = scala_sprite::angoli();
+        viste.assign(angoli.size(), {});
+        struct Strati { std::vector<Vignetta> comuni; std::map<std::string, std::vector<Vignetta>> propri; };   // ombra e gomme valgono per ogni cerchio
+        std::vector<Strati> strati(angoli.size());
+        std::size_t disegni = 0, scocche = 0;
+        for (const Disegno& d : disteso.disegni) {
+            const auto k = std::find_if(angoli.begin(), angoli.end(), [&](float x) { return std::abs(x - d.angolo) < 0.01f; });
+            if (k == angoli.end()) throw std::runtime_error("angolo fuori scala (" + std::to_string(d.angolo) + ")");
+            const auto i = static_cast<std::size_t>(k - angoli.begin());
+            if (d.strato == "scocca") { viste[i].scocca = d.v, ++scocche; continue; }
+            if (d.strato == "ombra" || d.strato == "gomme") { strati[i].comuni.push_back(d.v); continue; }
+            strati[i].propri[d.strato].push_back(d.v);   // ruote, ruote_mosse, ruote1, ruote1_mosse, ruote2 …
+            disegni = std::max(disegni, static_cast<std::size_t>(d.strato.size() > 5 && d.strato[5] >= '1' && d.strato[5] <= '9' ? d.strato[5] - '0' : 0) + 1);
+        }
+        if (scocche != angoli.size()) throw std::runtime_error("mancano delle viste, rifare il foglio con tools/stile/fogli.py");
+        for (std::size_t i = 0; i < angoli.size(); ++i) {
+            Vista& v = viste[i];
+            v.cerchi.resize(disegni);
+            for (std::size_t d = 0; d < disegni; ++d)
+                for (std::size_t mosse = 0; mosse < 2; ++mosse) {   // chi non ha strati suoi è uguale alle gomme e basta: da certi angoli il cerchio non si vede
+                    auto& w = v.cerchi[d][mosse];
+                    w = strati[i].comuni;
+                    const auto q = strati[i].propri.find("ruote" + (d ? std::to_string(d) : "") + (mosse ? "_mosse" : ""));
+                    if (q != strati[i].propri.end()) w.insert(w.end(), q->second.begin(), q->second.end());
+                    if (w.empty()) throw std::runtime_error("mancano delle ruote, rifare il foglio con tools/stile/fogli.py");
+                }
+        }
+    }
+    template <class F> void provaci(F f) try { f(); } catch (const std::runtime_error& e) {   // chi sbaglia dice quale foglio
+        const std::string che = e.what();
+        throw std::runtime_error(che.find(nome) == std::string::npos ? nome + ": " + che : che);
+    }
+};
+
 FoglioAuto FoglioAuto::apri(const std::string& cartella) {
     FoglioAuto u;
     for (const bool alta : {false, true})
         for (int g = alta ? scala_sprite::PRIMO_ALTO : 0; g < (alta ? scala_sprite::GRADINI_ALTI : scala_sprite::GRADINI); ++g) {
             auto p = std::make_shared<Pagina>();
             p->nome = cartella + (alta ? "/alta_" : "/bassa_") + std::to_string(g);
-            for (const char* tipo : {".png", ".fgl"})
-                if (!std::filesystem::exists(p->nome + tipo)) throw std::runtime_error(p->nome + tipo + ": non c'è, rifare il foglio con tools/stile/fogli.py");
+            const auto ha = [&](const char* tipo) { return std::filesystem::exists(p->nome + tipo); };
+            if (ha(".png") ? !ha(".fgl") : !ha(".fgs")) throw std::runtime_error(p->nome + (ha(".png") ? ".fgl" : ".fgs") + ": non c'è, rifare il foglio con tools/stile/fogli.py");
             u.pagine_[alta][static_cast<std::size_t>(g)] = std::move(p);
         }
     return u;
@@ -110,22 +157,29 @@ FoglioAuto FoglioAuto::apri(const std::string& cartella) {
 
 FoglioAuto FoglioAuto::carica(const std::string& cartella) {
     FoglioAuto u = apri(cartella);
-    std::vector<std::pair<bool, int>> da_leggere;
-    for (const bool alta : {false, true})
-        for (int g = 0; g < scala_sprite::GRADINI; ++g)
-            if (u.pagine_[alta][static_cast<std::size_t>(g)]) da_leggere.emplace_back(alta, g);
-    std::atomic<std::size_t> prossima{0};
-    const auto lettore = [&] { for (std::size_t i; (i = prossima++) < da_leggere.size();) u.pagina(da_leggere[i].first, da_leggere[i].second); };
-    std::vector<std::future<void>> altri;
-    for (unsigned k = 1; k < std::clamp(std::thread::hardware_concurrency(), 1u, 8u); ++k) altri.push_back(std::async(std::launch::async, lettore));
-    lettore();
-    for (auto& a : altri) a.get();
+    std::vector<Pagina*> pagine;
+    for (std::size_t g = 0; g < scala_sprite::GRADINI; ++g)   // le grandi per prime, così nessuno resta ad aspettare l'ultima
+        for (const std::size_t alta : {0u, 1u})
+            if (u.pagine_[alta][g]) pagine.push_back(u.pagine_[alta][g].get());
+    const auto tante = [](const auto& v) { return static_cast<int>(v.size()); };
+    leggi_insieme(tante(pagine), [&](int i) { Pagina& p = *pagine[static_cast<std::size_t>(i)]; p.provaci([&] { p.apri(); }); });
+    std::vector<std::pair<Pagina*, int>> blocchi;
+    for (Pagina* p : pagine)
+        for (int k = 0; k < p->blocchi(); ++k) blocchi.emplace_back(p, k);
+    leggi_insieme(tante(blocchi), [&](int i) { const auto [p, k] = blocchi[static_cast<std::size_t>(i)]; p->provaci([p, k] { p->stretto->distendi(k); }); });
+    for (Pagina* p : pagine) std::call_once(p->letta, [p] { p->provaci([p] { p->monta(); }); });
     return u;
 }
 
 const FoglioAuto::Pagina& FoglioAuto::pagina(bool alta, int gradino) const {
     Pagina& p = *pagine_[alta][static_cast<std::size_t>(gradino)];
-    std::call_once(p.letta, [&p] { leggi(p); });
+    std::call_once(p.letta, [&p] {
+        p.provaci([&p] {
+            p.apri();
+            leggi_insieme(p.blocchi(), [&p](int k) { p.stretto->distendi(k); });
+            p.monta();
+        });
+    });
     return p;
 }
 
@@ -134,39 +188,6 @@ std::size_t FoglioAuto::viste() const {
     for (const auto& meta : pagine_)
         for (const auto& p : meta) n += p ? p->viste.size() : 0;
     return n;
-}
-
-void FoglioAuto::leggi(Pagina& p) {
-    const auto angoli = scala_sprite::angoli();
-    p.foglio = Immagine::png(p.nome + ".png"), p.viste.assign(angoli.size(), {});
-    struct Strati { std::vector<Vignetta> comuni; std::map<std::string, std::vector<Vignetta>> propri; };   // ombra e gomme valgono per ogni cerchio
-    std::vector<Strati> strati(angoli.size());
-    std::size_t disegni = 0, scocche = 0;
-    for (const auto& r : elenco(p.nome + ".fgl")) {
-        if (r.size() < 8) throw std::runtime_error(p.nome + ".fgl: riga incompleta");
-        const float a = std::stof(r[0]);
-        const auto k = std::find_if(angoli.begin(), angoli.end(), [&](float x) { return std::abs(x - a) < 0.01f; });
-        if (k == angoli.end()) throw std::runtime_error(p.nome + ".fgl: angolo fuori scala (" + r[0] + ")");
-        const auto i = static_cast<std::size_t>(k - angoli.begin());
-        const Vignetta q = vignetta(r, 2, p.foglio, p.nome + ".fgl");
-        if (r[1] == "scocca") { p.viste[i].scocca = q, ++scocche; continue; }
-        if (r[1] == "ombra" || r[1] == "gomme") { strati[i].comuni.push_back(q); continue; }
-        strati[i].propri[r[1]].push_back(q);   // ruote, ruote_mosse, ruote1, ruote1_mosse, ruote2 …
-        disegni = std::max(disegni, static_cast<std::size_t>(r[1].size() > 5 && r[1][5] >= '1' && r[1][5] <= '9' ? r[1][5] - '0' : 0) + 1);
-    }
-    if (scocche != angoli.size()) throw std::runtime_error(p.nome + ".fgl: mancano delle viste, rifare il foglio con tools/stile/fogli.py");
-    for (std::size_t i = 0; i < angoli.size(); ++i) {
-        Vista& v = p.viste[i];
-        v.cerchi.resize(disegni);
-        for (std::size_t d = 0; d < disegni; ++d)
-            for (std::size_t mosse = 0; mosse < 2; ++mosse) {   // chi non ha strati suoi è uguale alle gomme e basta: da certi angoli il cerchio non si vede
-                auto& w = v.cerchi[d][mosse];
-                w = strati[i].comuni;
-                const auto q = strati[i].propri.find("ruote" + (d ? std::to_string(d) : "") + (mosse ? "_mosse" : ""));
-                if (q != strati[i].propri.end()) w.insert(w.end(), q->second.begin(), q->second.end());
-                if (w.empty()) throw std::runtime_error(p.nome + ".fgl: mancano delle ruote, rifare il foglio con tools/stile/fogli.py");
-            }
-    }
 }
 
 FoglioAuto::Scelta FoglioAuto::scegli(bool alta, float gradi, float misura) const {
@@ -179,7 +200,7 @@ FoglioAuto::Scelta FoglioAuto::scegli(bool alta, float gradi, float misura) cons
     float lontano = 1e9f;
     for (std::size_t i = 0; i < ANGOLI.size(); ++i)
         if (const float d = std::abs(std::remainder(ANGOLI[i] - gradi, 360.0f)); d < lontano) lontano = d, meglio = i;
-    return {&p.foglio, &p.viste[meglio], scala_sprite::misura(g)};
+    return {&p.disteso.im, &p.viste[meglio], scala_sprite::misura(g)};
 }
 
 FoglioCose FoglioCose::carica(const std::string& base) {

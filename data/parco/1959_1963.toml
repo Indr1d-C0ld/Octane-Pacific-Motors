@@ -1246,7 +1246,7 @@ dos = [{ gioco = 2, pilota = "ROBERT", annuncio_usd = 550 }]
 [auto.motore]
 sigla = "L6 170 Special"
 schema = "L6 a valvole in testa"
-cc = 2784
+cc = 2781
 cilindri = 6
 compressione = 8.7
 hp = 101
@@ -1319,7 +1319,7 @@ testo = "Percorri il giro della contea con meno di quattro galloni di benzina."
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2026/03/30/1963-ford-falcon-fact-sheet/", "https://www.encycarpedia.com/us/ford/63-falcon-futura-170-coupe"]
-note = "DOS: annuncio a $550. Alternativa V8 260 Sprint: 164 hp a 4400, 258 lb-ft a 2200, ponte 3.25. Listino non confermato. Produzione: hardtop Futura con divano e con sedili singoli."
+note = "In gioco: da 0 a 60 fra 16,1 e 17,5 s, 64,5 mph sul quarto (fonti secondarie). DOS: annuncio a $550. Alternativa V8 260 Sprint: 164 hp a 4400, 258 lb-ft a 2200, ponte 3.25. Listino non confermato. Produzione: hardtop Futura con divano e con sedili singoli."
 
 [[auto]]
 id = "studebaker_avanti_1963"

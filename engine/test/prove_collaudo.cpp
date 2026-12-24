@@ -44,6 +44,7 @@ constexpr const char* IMPERIAL = "chrysler_imperial_1961";
 constexpr const char* DAYTONA = "dodge_charger_daytona_1969";
 constexpr const char* VALIANT = "plymouth_valiant_v200_1961";
 constexpr const char* FORD = "ford_v8_tudor_1932";
+constexpr const char* CORVETTE_56 = "chevrolet_corvette_1956";
 
 }  // namespace
 
@@ -59,13 +60,15 @@ TEST_CASE("epoca: scatto e quarto di miglio entro il 5% dalle riviste") {
 }
 
 TEST_CASE("epoca: i tempi parziali seguono quelli misurati") {
-    for (const char* id : {CORVETTE, IMPERIAL}) {
+    for (const char* id : {CORVETTE, IMPERIAL, CORVETTE_56}) {
         const Scheda& s = auto_(id);
         const auto& t = prove().at(id).scatto.tempi;
         REQUIRE(t.size() == s.prove.tempi.size());
         for (std::size_t i = 0; i + 1 < t.size(); ++i) {   // fino a 90 miglia/h
             INFO(id << " a " << s.prove.tempi[i].first / MIGLIA_H);
-            CHECK(std::abs(t[i] - s.prove.tempi[i].second) < std::max(0.35, 0.08 * s.prove.tempi[i].second));
+            // La Corvette del 1956 perde sette decimi nei primi metri: vedi FORMATO.md
+            const double partenza = id == CORVETTE_56 && s.prove.tempi[i].first < 55 * MIGLIA_H ? 0.75 : 0.35;
+            CHECK(std::abs(t[i] - s.prove.tempi[i].second) < std::max(partenza, 0.08 * s.prove.tempi[i].second));
         }
     }
 }
@@ -112,6 +115,31 @@ TEST_CASE("preparate: con una seconda cortissima la tenuta è quella delle gomme
         double tenuta = 0, sottosterzo = 0;
         prova_curva(s, 60.0, tenuta, sottosterzo);
         CHECK(tenuta == doctest::Approx(prove().at(id).tenuta).epsilon(0.02));
+    }
+}
+
+TEST_CASE("preparate: un'automatica a quattro marce con motore forte e ponte corto esce dalla prima") {
+    // Vista in officina: la Bel Air con l'Hydro-Stick e il ponte 4,56 restava a 35 km/h, con motore e ruote che rimbalzavano sul convertitore
+    std::vector<std::future<double>> f;
+    for (const Scheda& di_serie : catalogo())
+        f.push_back(std::async(std::launch::async, [di_serie] {
+            Scheda s = di_serie;
+            s.motore.coppia *= 1.5;
+            s.motore.potenza *= 1.5;
+            s.trasmissione.tipo = TipoCambio::automatico;
+            s.trasmissione.rapporti = {3.82, 2.63, 1.45, 1.0};
+            s.trasmissione.cambiate.clear();
+            s.trasmissione.omega_stallo = 1600 * PI / 30;
+            s.trasmissione.moltiplicazione = 1.5;
+            s.trasmissione.ponte = 4.56;
+            // Regola di Hale: il quarto di miglio che ci si aspetta da peso e potenza
+            const double libbre_hp = (s.telaio.massa + s.telaio.carico_prova) * 2.2046 / (Motore(s.motore).potenza_massima() / 745.7);
+            const double t = prova_scatto(s).t_quarto;
+            return t > 0.0 ? t / (5.825 * std::cbrt(libbre_hp)) : 99.0;
+        }));
+    for (std::size_t i = 0; i < f.size(); ++i) {
+        const double scarto = f[i].get();
+        CHECK_MESSAGE(scarto < 1.35, catalogo()[i].id << ": " << scarto << " volte il tempo atteso");
     }
 }
 

@@ -1,0 +1,66 @@
+# Posto di guida della Ford Falcon Futura Hardtop 1963½. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera in tinta, bassa e quasi tutta vuota; davanti a chi guida un riquadro orlato di cromo con il tachimetro a nastro in mezzo,
+# benzina e temperatura dell'acqua ai due lati (Motor Sport, marzo 1964: B), generatore e olio affidati a due spie. Niente contagiri: quello era della Sprint.
+# Volante sottile nel colore dell'auto, con l'anello del clacson che la Futura aveva in più; il selettore del Fordomatic sta sul piantone, a destra.
+# Forme e posti ricavati a occhio e a memoria: grado C.
+sguardo = [436, 201, 622]
+occhio = [0.07, 0.0, 0.06]
+esterno = [58, 302, 20]
+specchio = [692, 54, 190, 44]
+plancia = "vernice"
+sopra = 352
+sotto = 466
+gruppo = [238, 372, 332, 74]
+gruppo_materia = "alluminio"
+cassetto = [752, 386, 194, 70]
+scritta = "FUTURA"
+radio = [634, 392, 106, 50]
+statuina_x = 672
+[volante]
+x = 404
+y = 504
+r = 196
+spessore = 7
+corona = "vernice"
+razze = 2
+razze_giro_gradi = 7
+razze_materia = "vernice"
+clacson = true
+stemma = "170"
+
+[[vetro]]   # parabrezza: il montante è dritto e sottile, l'angolo basso stretto
+punti = [[166, 44, 46], [1010, 36], [1010, 346], [214, 354, 22]]
+spessore = 7
+[[vetro]]   # deflettore
+punti = [[84, 78, 10], [116, 94, 20], [150, 330, 24], [84, 374, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta: dietro, nessun montante
+punti = [[10, 42, 12], [72, 72, 8], [72, 384, 8], [10, 424, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 398
+r = 20
+largo = 84
+massimo = 100
+[[strumento]]
+tipo = "benzina"
+x = 282
+y = 409
+r = 27
+fondo = "cono"
+[[strumento]]
+tipo = "acqua"
+x = 526
+y = 409
+r = 27
+fondo = "cono"
+[[tastiera]]   # le due spie sotto il nastro
+posto = [385, 414, 38, 32]
+tasti = ["GEN", "OIL"]
+[[tastiera]]   # indice del Fordomatic
+posto = [611, 380, 18, 78]
+tasti = ["P", "R", "N", "D", "L"]
+cambio = true

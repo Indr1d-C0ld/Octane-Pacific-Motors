@@ -216,7 +216,8 @@ Catalogo Catalogo::carica(const std::string& percorso) {
         Catalogo c;
         c.motore = t["motore"].value_or(std::string{});
         c.scoppi = t["scoppi"].value_or(std::string{});
-        if (c.scoppi.empty() || c.scoppi.size() > 16 || c.scoppi.find_first_not_of("DS") != std::string::npos) throw std::runtime_error("«scoppi» vuole una D o una S per cilindro");
+        const auto accensione = [](const std::string& q) { if (q.empty() || q.size() > 16 || q.find_first_not_of("DS") != std::string::npos) throw std::runtime_error("«scoppi» vuole una D o una S per cilindro"); };
+        accensione(c.scoppi);
         const toml::array* pezzi = t["pezzo"].as_array();
         if (c.motore.empty() || !pezzi) throw std::runtime_error("mancano «motore» o i pezzi");
         for (const auto& e : *pezzi) {
@@ -237,6 +238,7 @@ Catalogo Catalogo::carica(const std::string& percorso) {
                     Scelta s;
                     s.nome = w["nome"].value_or(std::string{}), s.testo = w["testo"].value_or(std::string{});
                     s.prezzo = w["prezzo"].value_or(0), s.figura = w["figura"].value_or(0), s.motore = w["motore"].value_or(std::string{}), s.presa = w["presa"].value_or(-1), s.ruote = w["ruote"].value_or(-1), s.soffia = w["soffia"].value_or(false);
+                    if (w.contains("scoppi")) accensione(s.scoppi = w["scoppi"].value_or(std::string{}));
                     for (std::size_t i = 0; i < 2; ++i) s.ribasso[i] = w["ribasso"][i].value_or(0.0) * MM;
                     s.cambia = modifiche(w["cambia"], false), s.vuole = condizioni(w["vuole"]), s.sposta = quantita(w["sposta"]), s.logora = quantita(w["logora"]), s.era = elenco(w["era"]);
                     if (s.nome.empty() || s.testo.empty()) throw std::runtime_error("scelta senza nome o senza testo");
@@ -392,7 +394,14 @@ void Catalogo::a_punto(Montaggio& m) const {
         if (del_motore(tarature[i])) m.tarature.at(i) = std::clamp(static_cast<int>(std::lround((ottimo(tarature[i], m) - tarature[i].da) / tarature[i].passo)), 0, tarature[i].scatti() - 1);
 }
 
-Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m) {
+Modifica leggi_guasto(const std::string& riga) {
+    toml::array a;
+    a.push_back(riga);
+    const toml::table t{{"cambia", a}};
+    return modifiche(t["cambia"], true).at(0);
+}
+
+Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, const std::vector<const std::vector<Modifica>*>& guasti) {
     Scheda s = di_serie;
     for (const Tornata giro : {Tornata::assoluti, Tornata::relativi})
         for (std::size_t i = 0; i < c.pezzi.size(); ++i)
@@ -409,6 +418,7 @@ Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m) {
     }
     for (std::size_t i = 0; i < c.ricambi.size(); ++i)   // si comincia ad accorgersene a metà strada
         if (const double u = std::clamp(m.usura.at(i), 0.0, 1.0); u > 0) for (const Modifica& q : c.ricambi[i].cambia) applica(s, q, Tornata::relativi, u * u);
+    for (const auto* g : guasti) for (const Modifica& q : *g) applica(s, q, Tornata::relativi);
     s.motore.resa = std::min(s.motore.resa, 0.98);
     // Testate e camme che respirano più in alto di quanto l'albero motore possa girare: il picco è quello che si raggiunge, con la coppia che c'è lì
     if (const double tetto = 0.97 * s.motore.omega_massimo; s.motore.omega_potenza > tetto) s.motore.potenza *= tetto / s.motore.omega_potenza, s.motore.omega_potenza = tetto;
@@ -461,7 +471,11 @@ Voce voce(const Catalogo& c, const Montaggio& m, const Scheda& s) {
     Voce v;
     const auto k = static_cast<std::size_t>(c.trova("camme"));
     v.scoppi = c.scoppi, v.scarico = std::min(2, figure(c, m).scarico), v.camme = std::min(2, c.pezzi[k].scelte[static_cast<std::size_t>(m.at(k))].figura), v.litri = s.motore.cilindrata * 1000;
-    for (std::size_t i = 0; i < c.pezzi.size(); ++i) v.compressore = v.compressore || c.pezzi[i].scelte[static_cast<std::size_t>(m.at(i))].soffia;
+    for (std::size_t i = 0; i < c.pezzi.size(); ++i) {
+        const Scelta& montata = c.pezzi[i].scelte[static_cast<std::size_t>(m.at(i))];
+        v.compressore = v.compressore || montata.soffia;
+        if (!montata.scoppi.empty()) v.scoppi = montata.scoppi;   // un V8 al posto del sei in linea si sente, prima di vederlo
+    }
     return v;
 }
 

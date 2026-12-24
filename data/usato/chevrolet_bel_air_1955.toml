@@ -1,0 +1,121 @@
+# Chevrolet Bel Air 1955, V8 265. Fascia e difetti: grado C.
+versione = 1
+fascia = [300, 800]
+rarita = 1
+km = [85000, 210000]
+
+[[difetto]]
+id = "filtro_mancante"
+nome = "MOTORE SENZA FILTRO"
+zona = "cofano"
+segno = "L'astina esce nera e granulosa, e sul blocco non c'è nessuna cartuccia."
+testo = "Nel 1955 il filtro dell'olio era un optional. Chi non l'ha preso e non ha cambiato l'olio ha consumato le bronzine."
+costo = 55
+cambia = ["motore.potenza_hp * 0.95", "liquidi.olio_minimo_bar * 0.75"]
+
+[[difetto]]
+id = "occhi_fari"
+nome = "CAVITÀ DEI FARI MARCE"
+zona = "fuori"
+segno = "Sopra i fanali la vernice ha tante bollicine, come pane lievitato."
+testo = "Il fango si ferma dietro il faro e lavora da dentro. Quando si vede fuori, sotto non c'è quasi più lamiera."
+costo = 65
+
+[[difetto]]
+id = "fumo_azzurro"
+nome = "FASCE ELASTICHE STANCHE"
+zona = "prova"
+segno = "Togliendo il piede in discesa, nello specchietto passa una nuvola azzurrina."
+testo = "I primi 265 bevevano olio finché gli anelli non si assestavano. Questi non si assesteranno più."
+costo = 90
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "sottoporta"
+nome = "SOTTOPORTA DI STUCCO"
+zona = "sotto"
+attrezzo = "calamita"
+segno = "Sotto le portiere la calamita scivola giù per un palmo intero, da tutti e due i lati."
+testo = "Tre chili di stucco modellati bene. La scocca tiene per abitudine."
+costo = 80
+cambia = ["telaio.massa_kg * 1.004"]
+
+[[difetto]]
+id = "overdrive_molle"
+nome = "SINCRONIZZATORI FINITI"
+zona = "prova"
+segno = "Scalando in seconda il cambio gratta, a meno di aspettare un secondo in folle."
+testo = "Gli anelli di bronzo della seconda sono lisci. Si va, ma ogni scalata costa tempo."
+costo = 48
+cambia = ["trasmissione.tempo_cambiata_s * 1.30"]
+
+[[difetto]]
+id = "perni_fusi"
+nome = "SNODI SFERICI LENTI"
+zona = "sotto"
+segno = "Prendendo la ruota davanti con due mani, in alto e in basso, si muove con un piccolo colpo."
+testo = "Il '55 è la prima Chevrolet con gli snodi al posto dei perni. Questi hanno finito il grasso anni fa."
+costo = 42
+cambia = ["gomme.aderenza * 0.96"]
+
+[[normale]]
+zona = "fuori"
+segno = "Il bocchettone della benzina non si trova: non c'è nessuno sportello sui fianchi."
+testo = "È dietro la pinna sinistra, nella cornice cromata del fanalino. Lo sanno i benzinai e pochi altri."
+
+[[normale]]
+zona = "cofano"
+segno = "Davanti al motore c'è un vuoto grande abbastanza da starci in piedi."
+testo = "Il cofano era disegnato anche per il sei in linea, che è più lungo. Il V8 sta comodo."
+
+[[normale]]
+zona = "cofano"
+segno = "Le punterie battono piano, come una macchina da scrivere in un'altra stanza."
+testo = "Con i bilancieri stampati del 265 si sentono sempre un po'. È il silenzio che preoccupa."
+
+[[normale]]
+zona = "sotto"
+segno = "L'albero di trasmissione gira allo scoperto, con i giunti sporchi di grasso bene in vista."
+testo = "Le Chevrolet di prima lo chiudevano in un tubo. Dal 1955 è a vista, e quel grasso gli fa bene."
+
+[[normale]]
+zona = "dentro"
+segno = "Il tachimetro e la grata dall'altra parte hanno la stessa forma, ma una non segna niente."
+testo = "È la plancia a due ventagli: a sinistra gli strumenti, a destra l'altoparlante. Simmetria pura."
+
+[[normale]]
+zona = "prova"
+segno = "I tergicristalli rallentano quando si accelera e corrono quando si lascia il gas."
+testo = "Vanno a depressione, presi dal collettore. In salita sotto la pioggia si impara a rilasciare."
+
+[[annuncio]]
+chi = "vedova"
+testo = "CHEVROLET Bel Air '55, otto cilindri. Usata per la spesa e per la chiesa. Il coperchio del cofano non l'ho mai aperto."
+stato = [0.55, 0.85]
+storia = "Comprata nuova a Oxnard. Un solo proprietario, quattordici anni di domeniche."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "BEL AIR '55! Il sogno americano, due colori, ruote lucide! Oggi soltanto! Domani anche, ma costa di più!"
+stato = [0.25, 0.60]
+storia = "Ha cambiato tre lotti in due anni. Ogni volta con una mano di vernice in più."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "'55 BEL AIR, motore 283, tre Rochester, Hurst no ma Ansen sì. Va come il demonio. Perdo l'officina, vendo."
+stato = [0.45, 0.80]
+storia = "Ha corso al vecchio aeroporto di Goleta il sabato sera, con il numero scritto col lucido da scarpe."
+pezzi = { monoblocco = "283, 270 CV", aspirazione = "TRE ROCHESTER", leva = "ANSEN A PAVIMENTO", scarico = "RAM'S HORN" }
+prezzo = 950
+
+[[annuncio]]
+chi = "contadino"
+testo = "Chevrolet 1955. Cammina. Dietro ci stanno sei balle se si toglie il sedile, che comunque c'è."
+stato = [0.10, 0.45]
+storia = "Ha passato gli ultimi cinque inverni sotto una tettoia, con le galline sul tetto."
+
+[[annuncio]]
+chi = "meccanico"
+testo = "CHEVROLET 1955 V8. Motore rivisto, freni rivisti. Quello che non ho rivisto glielo dico io."
+stato = [0.75, 0.95]
+storia = "Tenuta da un meccanico di Ventura, con un quaderno a quadretti che parte dal 1957."

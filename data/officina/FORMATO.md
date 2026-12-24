@@ -42,10 +42,10 @@ scelte = [
 - `ribasso = [davanti, dietro]`: millimetri di cui scende la cassa. Si vede in garage e in strada; un numero negativo la alza.
 - `ruote = n`: il disegno del cerchio, fra le `[[altra_ruota]]` della [carrozzeria](../modelli/FORMATO.md).
 - `soffia = true`: un compressore, che si sente.
-- `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie.
+- `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie. Se accende in un altro ordine, o ha un altro numero di cilindri, `scoppi` lo dice: cambia la voce.
 - `figura`: il disegno sul motore del banco prova. Anche la scelta di serie può averne uno.
   - Scarichi: 0 di serie, 1 doppio, 2 tubolare. Per le camme, 0–2 dicono quanto zoppica il minimo.
-  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet)
+  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile)
 
 ### Tarature
 
@@ -145,7 +145,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le dodici auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le diciotto auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -161,6 +161,12 @@ Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le dodici 
 | Belvedere 1958 | 247 → 552 | 1751 → 1550 | 8,5 → 5,1 | 16,01 → 12,62 | 140 → 193 | 196 → 290 | 53,0 → 41,4 | 0,66 → 0,86 |
 | GTO 1966 | 292 → 590 | 1651 → 1538 | 7,9 → 4,4 | 15,21 → 11,80 | 153 → 201 | 194 → 292 | 48,2 → 41,1 | 0,75 → 0,86 |
 | Charger Hemi 1966 | 328 → 718 | 1887 → 1613 | 7,0 → 4,3 | 14,62 → 11,56 | 161 → 210 | 230 → 283 | 48,5 → 37,3 | 0,73 → 0,93 |
+| Styleline De Luxe 1949 | 84 → 471 | 1465 → 1417 | 19,6 → 5,6 | 20,84 → 13,11 | 104 → 184 | 130 → 201 | 55,1 → 50,5 | 0,65 → 0,80 |
+| Oldsmobile 88 1949 | 120 → 572 | 1674 → 1458 | 13,3 → 5,2 | 18,46 → 12,70 | 117 → 190 | 156 → 278 | 55,3 → 46,3 | 0,64 → 0,82 |
+| Corvette 1956 | 192 → 465 | 1352 → 1211 | 8,6 → 4,2 | 15,82 → 11,86 | 146 → 197 | 203 → 277 | 52,1 → 38,7 | 0,70 → 0,89 |
+| Falcon Futura 1963 | 82 → 482 | 1160 → 1123 | 17,3 → 5,1 | 20,18 → 12,31 | 108 → 196 | 148 → 273 | 48,2 → 45,6 | 0,69 → 0,86 |
+| Chevelle SS 396 1968 | 304 → 643 | 1699 → 1458 | 7,3 → 4,2 | 14,77 → 11,45 | 158 → 206 | 222 → 305 | 50,3 → 46,9 | 0,75 → 0,02 |
+| Shelby GT500 1969 | 341 → 787 | 1746 → 1743 | 7,2 → 4,5 | 14,71 → 11,69 | 158 → 205 | 214 → 329 | 44,0 → 41,3 | 0,76 → 0,77 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

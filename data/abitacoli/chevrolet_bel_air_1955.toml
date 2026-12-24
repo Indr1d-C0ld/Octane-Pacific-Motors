@@ -14,6 +14,7 @@ gruppo = [226, 374, 762, 58]
 gruppo_materia = "alluminio"
 cassetto = [704, 438, 228, 50]
 scritta = "BEL AIR"
+radio = [628, 382, 128, 44]   # al centro del pannello, fra i due ventagli: a richiesta, ma chi non la chiedeva?
 leva = [622, 408]
 statuina_x = 690
 

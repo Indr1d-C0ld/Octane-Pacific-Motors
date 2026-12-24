@@ -1,5 +1,6 @@
 #include "doctest/doctest.h"
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <string>
@@ -56,15 +57,15 @@ TEST_CASE("acqua: a freddo si scalda in qualche minuto") {
         const double prima = a_lungo(s, 1800, 50, 0.25, 1, 10, true).acqua, poi = a_lungo(s, 1800, 50, 0.25, 15, 10, true).acqua;
         INFO(s.id << " dopo un minuto " << prima << ", dopo un quarto d'ora " << poi);
         CHECK(prima < 45);
-        CHECK(poi > (s.liquidi.termostato > 0 ? 70 : 42));   // senza termostato, d'inverno resta tiepida
+        CHECK(poi > (s.liquidi.termostato > 0 ? std::min(70.0, s.liquidi.termostato) : 42));   // senza termostato, d'inverno resta tiepida
     }
 }
 
-TEST_CASE("acqua: la Ford del 1932 bolle tirata a lungo d'estate, quelle degli anni Sessanta no") {
+TEST_CASE("acqua: tirate a lungo d'estate bollono solo le auto senza un vero tappo a pressione") {
     for (const Scheda& s : catalogo()) {
         const StatoLiquidi t = a_lungo(s, s.motore.omega_potenza * 30 / PI, 97, 1.0, 30, 35);
         INFO(s.id << " acqua " << t.acqua << " olio " << t.olio);
-        CHECK(t.bolle == (s.anno < 1940));
+        CHECK(t.bolle == (s.liquidi.ebollizione < 105.0));   // le due Ford del 1932 e la Styleline: tappo semplice o da poche libbre
         CHECK(t.olio < 150);
     }
 }

@@ -32,6 +32,9 @@ nome = "Stile"
 id = "affari"
 nome = "Affari"
 [[categoria]]
+id = "usato"
+nome = "Usato"
+[[categoria]]
 id = "rimessa"
 nome = "Rimessa"
 [[categoria]]
@@ -220,7 +223,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 13]
+soglie = [1, 4, 8, 19]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -343,6 +346,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti William {n} volte."
 uno = "Batti William, erede di una catena di lavanderie."
 
+[[serie]]
+id = "dick"
+categoria = "rivali"
+conta = "vinte:dick"
+nomi = ["Un etto di viti", "Sconto dipendenti", "Reso senza scontrino", "Cliente del mese"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Dick {n} volte."
+uno = "Batti Dick, il commesso del ferramenta."
+
+[[serie]]
+id = "john"
+categoria = "rivali"
+conta = "vinte:john"
+nomi = ["Riposo, sergente", "Libera uscita", "Corte marziale", "Congedo con onore"]
+soglie = [1, 5, 12, 25]
+testo = "Batti John {n} volte."
+uno = "Batti John, sergente in licenza."
+
+[[serie]]
+id = "clyde"
+categoria = "rivali"
+conta = "vinte:clyde"
+nomi = ["Luci di pista", "Volo in ritardo", "Atterraggio d'emergenza", "Torre di controllo"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Clyde {n} volte."
+uno = "Batti Clyde, il meccanico dell'aeroporto."
+
+[[serie]]
+id = "robert"
+categoria = "rivali"
+conta = "vinte:robert"
+nomi = ["Voce di spesa", "Rosso in bilancio", "Perdita d'esercizio", "Libri in tribunale"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Robert {n} volte."
+uno = "Batti Robert, il contabile."
+
+[[serie]]
+id = "chris"
+categoria = "rivali"
+conta = "vinte:chris"
+nomi = ["Faccia il pieno", "Controllo livelli", "Tagliando completo", "Chiuso per ferie"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Chris {n} volte."
+uno = "Batti Chris, della stazione di servizio."
+
+[[serie]]
+id = "jill"
+categoria = "rivali"
+conta = "vinte:jill"
+nomi = ["Quasi un'emozione", "La cena si fredda", "Noia interrotta", "Ne compri un'altra"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Jill {n} volte."
+uno = "Batti Jill, l'ereditiera annoiata."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -374,7 +431,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 7, 12]
+soglie = [1, 3, 7, 18]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -528,7 +585,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 8, 12]
+soglie = [2, 5, 8, 18]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -1010,6 +1067,210 @@ nome = "Prima dell'ala"
 conta = "dodge_charger_1966|vinte:rex"
 testo = "Batti la Daytona di Rex con la Charger del '66, che per la NASCAR prese un labbro sul baule."
 
+# ---------------------------------------------------------------- Chevrolet Styleline del 1949
+
+[[serie]]
+id = "styleline_km"
+categoria = "marche"
+conta = "chevrolet_styleline_1949|km"
+nomi = ["Fino al mercato", "Giro della contea", "Rappresentante di spazzole", "Un milione di Chevrolet"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Styleline: nel '49 ne uscirono più di un milione."
+
+[[serie]]
+id = "styleline_quarto"
+categoria = "marche"
+conta = "chevrolet_styleline_1949|quarto_min"
+sotto = true
+nomi = ["Sei in salotto", "Stufa accesa", "Testa Wayne", "Slitta lanciata"]
+soglie = [20, 18.5, 17, 15.5]
+testo = "Copri i 400 metri in meno di {n} secondi con la Styleline."
+
+[[impresa]]
+id = "styleline_cucchiai"
+categoria = "marche"
+nome = "Olio a cucchiaiate"
+conta = "chevrolet_styleline_1949|giri_max"
+soglia = 4200
+testo = "Porta la Styleline a 4.200 giri: le sue bielle l'olio se lo pescano da sole, a cucchiaiate."
+
+[[impresa]]
+id = "styleline_piombo"
+categoria = "marche"
+nome = "Slitta di piombo"
+conta = "chevrolet_styleline_1949|stili"
+soglia = 8
+testo = "Fai 8 lavori di stile sulla Styleline: le fughe si chiudevano col piombo fuso."
+
+# ---------------------------------------------------------------- Oldsmobile 88 del 1949
+
+[[serie]]
+id = "rocket_km"
+categoria = "marche"
+conta = "oldsmobile_88_1949|km"
+nomi = ["Conto alla rovescia", "Decollo", "In orbita", "Giro della Luna"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Rocket 88."
+
+[[serie]]
+id = "rocket_vinte"
+categoria = "marche"
+conta = "oldsmobile_88_1949|vinte"
+nomi = ["Primo stadio", "Sabbia di Daytona", "Bandiera a scacchi", "Campione del '49"]
+soglie = [1, 5, 10, 20]
+testo = "Vinci {n} gare con la 88, l'auto del primo campione NASCAR."
+
+[[impresa]]
+id = "rocket_carrera"
+categoria = "marche"
+nome = "Carrera Panamericana"
+conta = "oldsmobile_88_1949|km_litoranea"
+soglia = 344
+testo = "Percorri 344 km di litoranea con la 88: un decimo della Carrera messicana che vinse nel 1950."
+
+[[impresa]]
+id = "rocket_impala"
+categoria = "marche"
+nome = "Otto prima di otto"
+conta = "oldsmobile_88_1949|vinte:biff"
+testo = "Batti l'Impala di Biff con la 88: il V8 a valvole in testa ce l'aveva sei anni prima."
+
+# ---------------------------------------------------------------- Chevrolet Corvette del 1956
+
+[[serie]]
+id = "vette_daytona"
+categoria = "marche"
+conta = "chevrolet_corvette_1956|kmh_max"
+nomi = ["Flying Mile", "Sabbia bagnata", "Vento alle spalle", "Duntov al volante"]
+soglie = [170, 185, 200, 215]
+testo = "Tocca i {n} km/h con la Corvette del '56: Duntov, a Daytona, ne fece 241."
+
+[[serie]]
+id = "vette_sebring"
+categoria = "marche"
+conta = "chevrolet_corvette_1956|km"
+nomi = ["Primo turno", "Cambio di pilota", "Nona assoluta", "The Real McCoy"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Corvette del '56."
+
+[[impresa]]
+id = "vette_resina"
+categoria = "marche"
+nome = "Non arrugginisce"
+conta = "chevrolet_corvette_1956|sterrato_m"
+soglia = 500
+testo = "Porta la Corvette del '56 per 500 metri sullo sterrato: è di vetroresina, si lava con la pompa."
+
+[[impresa]]
+id = "vette_sorella"
+categoria = "marche"
+nome = "Sorella maggiore"
+conta = "chevrolet_corvette_1956|vinte:nina"
+testo = "Batti la Sting Ray di Nina con la Corvette del '56."
+
+# ---------------------------------------------------------------- Ford Falcon Futura del 1963
+
+[[serie]]
+id = "falcon_montecarlo"
+categoria = "marche"
+conta = "ford_falcon_1963|km_litoranea"
+nomi = ["Prova speciale", "Tornante ghiacciato", "Notte del Turini", "Monte Carlo"]
+soglie = [10, 50, 200, 500]
+testo = "Percorri {n} km di litoranea con la Falcon: nel '63 le Sprint corsero il Monte Carlo."
+
+[[serie]]
+id = "falcon_quarto"
+categoria = "marche"
+conta = "ford_falcon_1963|quarto_min"
+sotto = true
+nomi = ["Decollo prudente", "Due marce bastano", "Otto cilindri abusivi", "Falco pellegrino"]
+soglie = [20, 17.5, 15.5, 13.5]
+testo = "Copri i 400 metri in meno di {n} secondi con la Falcon."
+
+[[impresa]]
+id = "falcon_uscita"
+categoria = "marche"
+nome = "Ancora mezzo pieno"
+conta = "ford_falcon_1963|uscita_max"
+soglia = 25
+testo = "Percorri 25 km in una sola uscita con la Falcon: era nata per consumare poco."
+
+[[impresa]]
+id = "falcon_mustang"
+categoria = "marche"
+nome = "Figlia ingrata"
+conta = "ford_falcon_1963|vinte:luna"
+testo = "Batti la Mustang di Luna con la Falcon: sotto quel vestito c'è il suo telaio."
+
+# ---------------------------------------------------------------- Chevrolet Chevelle SS 396 del 1968
+
+[[serie]]
+id = "chevelle_gomma"
+categoria = "marche"
+conta = "chevrolet_chevelle_ss_1968|sgommata_m"
+nomi = ["Due righe nere", "Autografo", "Fumo di quartiere", "Gommista commosso"]
+soglie = [50, 250, 1000, 3000]
+testo = "Lascia {n} metri di gomma sull'asfalto con la Chevelle."
+
+[[serie]]
+id = "chevelle_quarto"
+categoria = "marche"
+conta = "chevrolet_chevelle_ss_1968|quarto_min"
+sotto = true
+nomi = ["Big block", "Testate larghe", "Codice L78", "Motore da camion"]
+soglie = [14.8, 14, 13.2, 12.4]
+testo = "Copri i 400 metri in meno di {n} secondi con la Chevelle."
+
+[[impresa]]
+id = "chevelle_cugine"
+categoria = "marche"
+nome = "Cugine a cena"
+conta = "chevrolet_chevelle_ss_1968|vinte:andy"
+testo = "Batti la GTO di Andy con la Chevelle: sotto la lamiera sono parenti stretti."
+
+[[impresa]]
+id = "chevelle_sabato"
+categoria = "marche"
+nome = "Sabato sera in centro"
+conta = "chevrolet_chevelle_ss_1968|uscite_strada"
+soglia = 20
+testo = "Esci in strada 20 volte con la Chevelle: su e giù per il corso, come ogni sabato."
+
+# ---------------------------------------------------------------- Shelby GT500 del 1969
+
+[[serie]]
+id = "shelby_km"
+categoria = "marche"
+conta = "shelby_gt500_1969|km"
+nomi = ["Posteggiatore, la chiave", "Circolo del golf", "Da costa a costa", "Collezione privata"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la GT500."
+
+[[serie]]
+id = "shelby_quarto"
+categoria = "marche"
+conta = "shelby_gt500_1969|quarto_min"
+sotto = true
+nomi = ["Cobra Jet", "Drag Pack", "Super Cobra Jet", "Morso di cobra"]
+soglie = [14.5, 13.7, 13, 12.3]
+testo = "Copri i 400 metri in meno di {n} secondi con la GT500."
+
+[[impresa]]
+id = "shelby_prese"
+categoria = "marche"
+nome = "Cinque narici"
+conta = "shelby_gt500_1969|kmh_max"
+soglia = 200
+testo = "Supera i 200 km/h con la GT500: sul cofano ha cinque prese d'aria, e respirano tutte."
+
+[[impresa]]
+id = "shelby_due"
+categoria = "marche"
+nome = "Nuova due volte"
+conta = "shelby_gt500_1969|verniciature"
+soglia = 2
+testo = "Rivernicia 2 volte la GT500: le '69 rimaste invendute rinacquero come modello '70."
+
 # ---------------------------------------------------------------- imprese
 
 [[impresa]]
@@ -1171,3 +1432,193 @@ conta = "urto_max"
 soglia = 15
 segreta = true
 testo = "Prendi un urto da 15 g."
+
+# ---------------------------------------------------------------- usato
+
+[[serie]]
+id = "usato_visite"
+categoria = "usato"
+conta = "visite"
+nomi = ["Solo per guardare", "Lettore di annunci", "Giri di campanello", "Lo conoscono tutti"]
+soglie = [5, 25, 80, 200]
+testo = "Vai a vedere {n} auto in vendita."
+
+[[serie]]
+id = "usato_compra"
+categoria = "usato"
+conta = "comprate"
+nomi = ["La prima stretta di mano", "Un'altra, e basta", "Serve una rimessa più grande", "Non chiamatela mania"]
+soglie = [1, 5, 12, 30]
+testo = "Compra {n} auto usate."
+uno = "Compra la tua prima auto usata."
+
+[[serie]]
+id = "usato_occhio"
+categoria = "usato"
+conta = "segni_giusti"
+nomi = ["Qui c'è qualcosa", "Occhio di falco", "Radiografia", "Le sente tossire dal telefono"]
+soglie = [3, 20, 75, 200]
+testo = "Trova {n} difetti veri e mettili sul tavolo mentre tratti."
+
+[[serie]]
+id = "usato_sconto"
+categoria = "usato"
+conta = "risparmiati"
+nomi = ["Il resto, mancia", "Lingua sciolta", "Faccia di bronzo", "Avvocato del portafoglio"]
+soglie = [100, 750, 3000, 10000]
+testo = "Risparmia {n} dollari trattando sul prezzo."
+
+[[serie]]
+id = "usato_affari"
+categoria = "usato"
+conta = "affaroni"
+nomi = ["Quasi regalata", "Il quadrifoglio", "Naso da cane da tartufi", "Rapina a mano disarmata"]
+soglie = [1, 4, 10, 25]
+testo = "Compra {n} auto a meno di sette decimi di quello che valgono."
+uno = "Compra un'auto a meno di sette decimi di quello che vale."
+
+[[serie]]
+id = "usato_cacciato"
+categoria = "usato"
+conta = "trattative_rotte"
+nomi = ["Quella è la porta", "Non torni più", "Foto segnaletica", "Sciolgono il cane"]
+soglie = [1, 5, 15, 40]
+testo = "Fatti mandare via da {n} venditori."
+uno = "Fatti mandare via da un venditore."
+
+[[serie]]
+id = "usato_permuta"
+categoria = "usato"
+conta = "permute"
+nomi = ["Le chiavi in cambio", "Scambio alla pari", "Mercante di cavalli", "Una graffetta, una casa"]
+soglie = [1, 3, 8, 20]
+testo = "Dai in cambio {n} auto per comprarne un'altra."
+uno = "Dai in cambio una tua auto per comprarne un'altra."
+
+[[serie]]
+id = "usato_vendute"
+categoria = "usato"
+conta = "vendute"
+nomi = ["Venduta!", "Cartello alla finestra", "Bandierine e lampadine", "Il re dell'usato"]
+soglie = [1, 5, 15, 40]
+testo = "Vendi {n} auto."
+uno = "Vendi la tua prima auto."
+
+[[serie]]
+id = "usato_colpo"
+categoria = "usato"
+conta = "guadagno_max"
+nomi = ["Cena fuori", "Un mese d'affitto", "Bistecche per tutti", "Colpo da manuale"]
+soglie = [50, 200, 500, 1000]
+testo = "Guadagna {n} dollari rivendendo una sola auto."
+
+[[serie]]
+id = "usato_guadagno"
+categoria = "usato"
+conta = "guadagno_auto"
+nomi = ["Compra basso", "Vendi alto", "Partita doppia", "Quotato in borsa"]
+soglie = [200, 1000, 4000, 12000]
+testo = "Guadagna in tutto {n} dollari comprando e rivendendo auto."
+
+[[serie]]
+id = "usato_onesta"
+categoria = "usato"
+conta = "vendite_oneste"
+nomi = ["Glielo dico subito", "Tutto scritto", "La parola è una", "Un nome che apre le porte"]
+soglie = [1, 4, 10, 25]
+testo = "Vendi {n} auto dichiarando i difetti che conosci."
+uno = "Vendi un'auto dichiarando i difetti che conosci."
+
+[[serie]]
+id = "usato_riparati"
+categoria = "usato"
+conta = "difetti_riparati"
+nomi = ["Cerotto", "Ferri del mestiere", "Reparto rianimazione", "Le rimette al mondo"]
+soglie = [2, 10, 30, 80]
+testo = "Ripara {n} difetti trovati sulle auto comprate."
+
+[[serie]]
+id = "usato_rubrica"
+categoria = "usato"
+conta = "comprata_da:*"
+nomi = ["Tre numeri di telefono", "Agenda piena", "Amici in tutta la contea", "Li conosce tutti per nome"]
+soglie = [3, 6, 9, 12]
+testo = "Compra almeno un'auto da {n} venditori diversi."
+
+[[serie]]
+id = "usato_rimessa"
+categoria = "usato"
+conta = "rimessa_max"
+nomi = ["Doppia fila", "Il vicino protesta", "Hangar in affitto", "Museo privato"]
+soglie = [4, 8, 14, 20]
+testo = "Tieni {n} auto in rimessa nello stesso momento."
+
+[[impresa]]
+id = "usato_vedova"
+categoria = "usato"
+nome = "Un fiore per Harold"
+conta = "comprata_da:vedova"
+testo = "Compra un'auto dalla signora Hargrove."
+
+[[impresa]]
+id = "usato_fienile"
+categoria = "usato"
+nome = "Sotto il telo"
+conta = "comprata_da:contadino"
+testo = "Tira fuori un'auto dal fienile di Elmer Tibbets."
+
+[[impresa]]
+id = "usato_al"
+categoria = "usato"
+nome = "Onesto di nome"
+conta = "comprata_da:piazzista"
+soglia = 3
+testo = "Compra 3 auto da Honest Al Brannigan. Qualcuno doveva pur farlo."
+
+[[impresa]]
+id = "usato_pressa"
+categoria = "usato"
+nome = "Salvata dalla pressa"
+conta = "comprata_da:demolitore"
+testo = "Compra un'auto al Last Stop, prima che lo faccia la pressa."
+
+[[impresa]]
+id = "usato_vetrina"
+categoria = "usato"
+nome = "Il caffè è offerto"
+conta = "comprata_da:concessionaria"
+testo = "Compra un'auto nel salone di Harbor Motors."
+
+[[impresa]]
+id = "usato_cassetta"
+categoria = "usato"
+nome = "Cassetta completa"
+conta = "attrezzi"
+soglia = 3
+testo = "Compra dal ferramenta la torcia, la calamita e il compressimetro."
+
+[[impresa]]
+id = "usato_dora"
+categoria = "usato"
+nome = "Il parere di Dora"
+conta = "amico"
+soglia = 10
+testo = "Fatti accompagnare 10 volte da Dora a vedere un'auto."
+
+[[impresa]]
+id = "usato_normale"
+categoria = "usato"
+nome = "È fatta così"
+conta = "segni_sbagliati"
+soglia = 30
+segreta = true
+testo = "Scambia per difetti 30 cose che erano normalissime."
+
+[[impresa]]
+id = "usato_tornano"
+categoria = "usato"
+nome = "Clienti affezionati"
+conta = "compratori_tornati"
+soglia = 3
+segreta = true
+testo = "Fai tornare indietro 3 compratori arrabbiati."

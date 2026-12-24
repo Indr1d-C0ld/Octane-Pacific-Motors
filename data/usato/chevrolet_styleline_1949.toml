@@ -1,0 +1,162 @@
+# Chevrolet Styleline De Luxe 1949, sei 216. Prezzo da nuova 1.492 dollari (B, Wikipedia). Fascia, chilometri e difetti: grado C.
+# Stranezze normali: A, Chevrolet 1949 Specifications (gonne, olio, tubo di spinta, luce del baule, sei volt); pulsante d'avviamento B, Mac's Motor City Garage.
+versione = 1
+fascia = [150, 700]
+rarita = 1
+km = [90000, 230000]
+
+[[difetto]]
+id = "bronzine_216"
+nome = "BRONZINE BATTUTE"
+zona = "prova"
+segno = "Dopo una tirata in seconda, alzando il piede, da sotto arriva un battito sordo e regolare."
+testo = "Metallo bianco e olio preso col cucchiaio: qualcuno l'ha portata a ottanta all'ora e ce l'ha tenuta. In miglia."
+costo = 80
+cambia = ["motore.massimo_giri * 0.89", "motore.potenza_hp * 0.95", "liquidi.olio_minimo_bar * 0.72"]
+
+[[difetto]]
+id = "olio_miele"
+nome = "OLIO DA TRATTORE"
+zona = "cofano"
+segno = "Dall'astina la goccia non cade: si allunga, ci pensa e torna su."
+testo = "Una gradazione pesantissima messa ieri, per far stare zitto il motore oggi. Ai cucchiai non arriva quasi niente."
+costo = 9
+cambia = ["motore.coppia_lbft * 0.95", "motore.massimo_giri * 0.96"]
+
+[[difetto]]
+id = "valvola_bruciata"
+nome = "VALVOLA DI SCARICO ARSA"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Cinque cilindri segnano centodieci libbre, il quarto si ferma a sessanta."
+testo = "Punterie tenute strette per non sentirle ticchettare: a forza di silenzio, il fungo si è bruciato il bordo."
+costo = 46
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.93"]
+
+[[difetto]]
+id = "canaline"
+nome = "CANALINE MARCE"
+zona = "dentro"
+segno = "Sotto il tappeto davanti c'è un dito d'acqua, e non piove da una settimana."
+testo = "La gomma del parabrezza in due pezzi si è seccata: l'acqua scende nel montante e si ferma nel sottoporta, che ringrazia."
+costo = 70
+
+[[difetto]]
+id = "stucco_parafango"
+nome = "PARAFANGO DI STUCCO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Attorno alla ruota dietro la calamita cade a terra, tre volte su tre."
+testo = "Il fango si ammucchia dietro la gonna, dove nessuno lava. Fuori hanno rimodellato la curva a mano, e bene."
+costo = 62
+cambia = ["telaio.massa_kg * 1.005"]
+
+[[difetto]]
+id = "anelli_seconda"
+nome = "SINCRONIZZATORI LISCI"
+zona = "prova"
+segno = "Scendendo dalla terza alla seconda, la leva sul volante risponde con una grattata."
+testo = "Gli anelli di bronzo non frenano più l'ingranaggio. Si doppia la frizione, come faceva il nonno."
+costo = 40
+cambia = ["trasmissione.tempo_cambiata_s * 1.28"]
+
+[[difetto]]
+id = "perni_fusi"
+nome = "PERNI E BOCCOLE LASCHI"
+zona = "sotto"
+segno = "Le due gomme davanti sono lisce dalla parte interna e quasi nuove da quella esterna."
+testo = "Gli ingrassatori sono pieni di vernice: nessuno li ha usati. Lo sterzo galleggia e l'auto cambia corsia da sola."
+costo = 35
+cambia = ["gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn * 1.7"]
+
+[[difetto]]
+id = "tenuta_tubo"
+nome = "GIUNTO CHE PERDE"
+zona = "sotto"
+segno = "Il cambio è quasi asciutto, mentre dai tamburi posteriori cola una riga scura."
+testo = "L'olio del cambio passa nel tubo di spinta, riempie il ponte e finisce sui ceppi. Tre guasti al prezzo di una guarnizione."
+costo = 32
+cambia = ["freni.decelerazione_g * 0.92", "trasmissione.rendimento * 0.985"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote dietro si vedono solo a metà, coperte da un pezzo di lamiera."
+testo = "Sono le gonne, di serie sulla De Luxe. Quando si buca, prima si sgancia la lamiera e poi si impreca."
+
+[[normale]]
+zona = "fuori"
+segno = "Di notte il baule aperto è illuminato, ma soltanto se sono accesi i fari."
+testo = "Nessuna lampadina in più: i fanalini hanno una finestrella verso l'interno. L'ha pensata qualcuno molto tirchio."
+
+[[normale]]
+zona = "cofano"
+segno = "A caldo il motore ticchetta come una sartoria."
+testo = "Punterie meccaniche, sei e tredici millesimi. Un 216 che ticchetta sta bene; uno muto si sta bruciando le valvole."
+
+[[normale]]
+zona = "cofano"
+segno = "La batteria ha tre tappi soltanto, e i cavi sono grossi come un pollice."
+testo = "Impianto a sei volt: tre elementi, tanta corrente, avviamento da baritono. È così fino al 1954."
+
+[[normale]]
+zona = "sotto"
+segno = "Non si vede l'albero di trasmissione: dal cambio al ponte corre un tubo chiuso."
+testo = "È il tubo di spinta: dentro gira l'albero, con un giunto solo. Le Chevrolet l'hanno tenuto fino al 1954."
+
+[[normale]]
+zona = "dentro"
+segno = "In marcia il manometro dell'olio segna quattordici libbre, e al minimo quasi niente."
+testo = "Alle bielle l'olio arriva a cucchiaiate, non a pressione. Quattordici è il numero del manuale."
+
+[[normale]]
+zona = "dentro"
+segno = "Si gira la chiave e non succede nulla: si muove soltanto la lancetta della benzina."
+testo = "Il motorino parte dal pulsante sulla plancia. Fino all'anno prima si schiacciava un pedale."
+
+[[normale]]
+zona = "prova"
+segno = "Entrare in prima mentre l'auto si muove ancora fa un rumore da macinacaffè."
+testo = "La prima non è sincronizzata: ci si ferma, si respira, si innesta. Seconda e terza invece entrano da sole."
+
+[[annuncio]]
+chi = "vedova"
+testo = "Chevrolet 1949, grigia, mai superato le cinquanta. Mio marito diceva che oltre si offendeva il motore. Il motore sta bene."
+stato = [0.60, 0.88]
+colore = "grigio_grecian"
+storia = "Un solo proprietario, a Carpinteria. Nel cassetto c'è ancora la tessera della benzina razionata del cognato."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "'49 STYLELINE DE LUXE! Sei posti, sei cilindri, sei rate! Il rumore? È la radio! La radio? È compresa!"
+stato = [0.20, 0.55]
+storia = "Arrivata sul carro attrezzi, ripartita dal lotto con due litri di olio per trattori."
+
+[[annuncio]]
+chi = "studente"
+testo = "CHEVY '49 abbassata, due marmitte, visiera. Mezza finita: i soldi erano per i libri. Accetto anche una moto."
+stato = [0.35, 0.70]
+storia = "Due semestri di officina serale al City College, e nessun esame."
+pezzi = { assetto = "SPIRE TAGLIATE", scarico = "FENTON SDOPPIATO", aspirazione = "DUE CARTER" }
+stile = { visiera = "IN TINTA", ruote = "ACCIAIO ROSSO" }
+colore = "grigio_primer"
+prezzo = 475
+
+[[annuncio]]
+chi = "contadino"
+testo = "Chevrolet del '49. Ha tirato il rimorchio dei limoni fino a ieri. Il gancio lo tengo io."
+stato = [0.12, 0.45]
+storia = "Quattordici raccolti di limoni sulla statale 126, in seconda."
+
+[[annuncio]]
+chi = "meccanico"
+testo = "STYLELINE '49. Coppa aperta, spessori rifatti, spruzzi mirati uno per uno. Se la tira oltre i quattromila, non mi chiami."
+stato = [0.75, 0.95]
+storia = "Revisionata da chi l'aveva già revisionata nel '54, nel '59 e nel '64."
+pezzi = { bielle = "SPESSORI RIFATTI", filtro = "CARTUCCIA, RPO 237" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendo Chevrolet verde del 1949 per avanzamento di carriera. Pulita, puntuale, un po' lenta. Come certi alunni, dà soddisfazioni."
+stato = [0.50, 0.80]
+colore = "verde_satin"
+storia = "Casa, scuola, casa, per undici anni: nove chilometri al giorno con la seconda sempre fredda."
