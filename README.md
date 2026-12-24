@@ -309,6 +309,7 @@ engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965
 
 - quattro ruote indipendenti con gomme che cedono al carico e slittano, motore, frizione, convertitore, differenziale, sospensioni e freni che si scaldano;
 - una scheda per auto in [`data/auto/`](data/auto/FORMATO.md), con la fonte di ogni valore e il suo grado: documento d'epoca, fonte secondaria o stima;
+- meccaniche diverse, già pronte per le prossime auto del parco: trazione anteriore e integrale con le ridotte, motore dietro con i semiassi oscillanti, turbo che arriva in ritardo, compressore centrifugo, giunto idraulico, raffreddamento ad aria. Nessuna delle dodici auto di oggi le usa ancora: le provano otto auto campione in [`engine/test/campioni/`](engine/test/campioni);
 - serbatoio, temperatura dell'acqua e dell'olio, pressione dell'olio: la Ford del 1932 bolle se la si tira a lungo d'estate, e a secco il motore si spegne;
 - aiuti alla guida che agiscono su volante, pedali e leva, mai sulla fisica: in Turismo il volante riprende l'auto quando la coda parte;
 - urti fra auto e contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira. I danni restano finché non la si ripara, e il nucleo sa rimetterli su un'auto ricaricata;

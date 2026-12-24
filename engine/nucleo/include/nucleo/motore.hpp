@@ -11,12 +11,15 @@ class Motore {
 public:
     explicit Motore(const DatiMotore& d);
 
-    double coppia_piena(double omega) const;             // Nm al volano con il gas tutto aperto
+    double coppia_piena(double omega) const;             // Nm al volano con il gas tutto aperto e, se c'è, il soffio a regime
     double attrito(double omega) const;                  // Nm di freno motore
-    double coppia(double omega, double farfalla) const;  // farfalla 0..1
+    double coppia(double omega, double farfalla, double soffio = 1.0) const;  // farfalla 0..1; soffio: da resa_soffio
+    double riempimento(double omega, double farfalla) const;   // 0..1, quanta aria passa rispetto al gas tutto aperto
+    double sovrapressione(double omega) const;           // bar a regime con il gas tutto aperto
+    double resa_soffio(double omega, double bar) const;  // quanto rende il motore se la pressione è questa e non quella a regime
     double omega_potenza() const { return omega_potenza_; }   // dove la potenza è massima
     double potenza_massima() const { return potenza_; }       // W al volano, con gli accessori
-    double farfalla_per(double omega, double coppia_volano) const;   // quanto gas serve per quella coppia, 0..1
+    double farfalla_per(double omega, double coppia_volano, double soffio = 1.0) const;   // quanto gas serve per quella coppia, 0..1
     double consumo(double omega, double coppia_volano) const; // litri al secondo
     const DatiMotore& dati() const { return d_; }
 

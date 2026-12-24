@@ -99,14 +99,19 @@ DatiAsse leggi_asse(const toml::table& radice, const std::string& file, const ch
     Sezione s(radice, file, nome);
     DatiAsse a;
     const std::string schema = s.testo("schema");
-    if (schema != "rigido" && schema != "indipendente") s.errore("schema", "deve essere rigido o indipendente");
+    const bool oscilla = schema == "oscillante";
+    if (schema != "rigido" && schema != "indipendente" && !oscilla) s.errore("schema", "deve essere rigido, indipendente o oscillante");
     a.rigido = schema == "rigido";
+    if (oscilla) {   // il centro di rollio lo decide la geometria: lo calcola Veicolo da ruota, carreggiata e semiasse
+        a.semiasse = s.numero("semiasse_mm", 250.0, 900.0) / 1000.0;
+        a.campanatura = s.numero("campanatura_gradi", -8.0, 8.0, 0.0) * PI / 180.0;
+    }
     a.molla = s.numero("molla_n_mm", 5.0, 120.0) * 1000.0;
     a.barra = s.numero("barra_n_mm", 0.0, 60.0, 0.0) * 1000.0;
     a.smorz_compressione = s.numero("compressione_ns_m", 200.0, 8000.0);
     a.smorz_estensione = s.numero("estensione_ns_m", 200.0, 12000.0);
     a.corsa = s.numero("corsa_mm", 30.0, 200.0) / 1000.0;
-    a.centro_rollio = s.numero("centro_rollio_mm", -100.0, 600.0) / 1000.0;
+    if (!oscilla) a.centro_rollio = s.numero("centro_rollio_mm", -100.0, 600.0) / 1000.0;
     a.antiaffondamento = s.numero("antiaffondamento", 0.0, 1.0, 0.0);
     a.sterzata_rollio = s.numero("sterzata_rollio", -0.2, 0.2, 0.0);
     a.cedevolezza = s.numero("cedevolezza_gradi_kn", -0.5, 1.0, 0.0) * PI / 180.0 / 1000.0;
@@ -162,7 +167,18 @@ Scheda Scheda::carica(const std::string& percorso) {
         d.resa = m.numero("resa", 0.60, 1.0);
         d.inerzia = m.numero("inerzia_kgm2", 0.05, 0.8);
         d.omega_minimo = m.numero("minimo_giri", 350, 1200) * GIRI;
-        d.omega_massimo = m.numero("massimo_giri", 3000, 8500) * GIRI;
+        d.omega_massimo = m.numero("massimo_giri", 2200, 8500) * GIRI;
+        const std::string soffio = m.testo("soffio", false);
+        if (!soffio.empty()) {
+            if (soffio != "turbo" && soffio != "centrifugo") m.errore("soffio", "deve essere turbo o centrifugo");
+            d.soffio = soffio == "turbo" ? Soffio::turbo : Soffio::centrifugo;
+            d.sovrapressione = m.numero("sovrapressione_bar", 0.05, 1.5);
+            if (d.soffio == Soffio::turbo) {
+                d.omega_soffio = m.numero("soffio_giri", 500, 4000) * GIRI;
+                d.ritardo_soffio = m.numero("ritardo_soffio_s", 0.05, 3.0);
+                if (d.omega_soffio >= d.omega_coppia) m.errore("soffio_giri", "deve stare sotto coppia_giri");
+            }
+        }
         m.chiudi();
         if (d.omega_coppia >= d.omega_potenza) m.errore("coppia_giri", "deve stare sotto potenza_giri");
         const double al_picco = d.potenza / d.omega_potenza;
@@ -177,6 +193,11 @@ Scheda Scheda::carica(const std::string& percorso) {
         d.rapporti = r.elenco("rapporti", 0.6, 5.0);
         for (std::size_t i = 1; i < d.rapporti.size(); ++i)
             if (d.rapporti[i] >= d.rapporti[i - 1]) r.errore("rapporti", "devono calare di marcia in marcia");
+        const std::string trazione = r.testo("trazione", false);
+        if (trazione == "anteriore") d.trazione = Trazione::anteriore;
+        else if (trazione == "integrale") d.trazione = Trazione::integrale;
+        else if (!trazione.empty() && trazione != "posteriore") r.errore("trazione", "deve essere posteriore, anteriore o integrale");
+        if (d.trazione == Trazione::integrale) d.ridotte = r.numero("ridotte", 1.0, 4.0, 1.0);
         d.retromarcia = r.numero("retromarcia", 1.5, 5.0);
         d.ponte = r.numero("ponte", 2.0, 6.0);
         d.rendimento = r.numero("rendimento", 0.75, 0.99);
@@ -185,7 +206,7 @@ Scheda Scheda::carica(const std::string& percorso) {
             d.coppia_frizione = r.numero("frizione_nm", 100, 1500);
         } else {
             d.omega_stallo = r.numero("stallo_giri", 1000, 3500) * GIRI;
-            d.moltiplicazione = r.numero("moltiplicazione", 1.5, 4.0);
+            d.moltiplicazione = r.numero("moltiplicazione", 1.0, 4.0);
         }
         if (r.presente("cambiate_giri")) {
             d.cambiate = r.elenco("cambiate_giri", 1500, 8000);
@@ -202,7 +223,7 @@ Scheda Scheda::carica(const std::string& percorso) {
         DatiTelaio& d = s.telaio;
         d.massa = l.numero("massa_kg", 500, 3500);
         d.carico_prova = l.numero("carico_prova_kg", 0, 400, 150.0);
-        d.ripartizione = l.numero("ripartizione_ant", 0.35, 0.65);
+        d.ripartizione = l.numero("ripartizione_ant", 0.28, 0.65);
         d.passo = l.numero("passo_mm", 1800, 4000) / 1000.0;
         d.carreggiata_ant = l.numero("carreggiata_ant_mm", 1000, 1900) / 1000.0;
         d.carreggiata_post = l.numero("carreggiata_post_mm", 1000, 1900) / 1000.0;
@@ -214,6 +235,7 @@ Scheda Scheda::carica(const std::string& percorso) {
         if (sporge <= 0.0) l.errore("lunghezza_mm", "deve superare il passo");
         d.sbalzo_ant = l.numero("sbalzo_ant_mm", 0, 2000, sporge * 430.0) / 1000.0;
         if (d.sbalzo_ant >= sporge) l.errore("sbalzo_ant_mm", "non lascia posto alla coda");
+        d.inerzia_imbardata = l.numero("inerzia_imbardata_kgm2", 200, 12000, 0.0);
         l.chiudi();
     }
     s.ant = leggi_asse(t, file, "sospensioni_ant");
@@ -223,8 +245,8 @@ Scheda Scheda::carica(const std::string& percorso) {
         DatiGomme& d = s.gomme;
         d.misura = g.testo("misura");
         d.tipo = g.testo("tipo");
-        d.raggio = g.numero("raggio_mm", 250, 420) / 1000.0;
-        d.carico_nominale = g.numero("carico_nominale_n", 2500, 10000);
+        d.raggio = g.numero("raggio_mm", 220, 420) / 1000.0;
+        d.carico_nominale = g.numero("carico_nominale_n", 1800, 10000);
         d.aderenza = g.numero("aderenza", 0.4, 1.4);
         d.laterale = g.numero("quota_laterale", 0.7, 1.1);
         d.coda = g.numero("coda", 0.5, 0.95);
@@ -233,8 +255,10 @@ Scheda Scheda::carica(const std::string& percorso) {
         d.sensibilita_carico = g.numero("sensibilita_carico", 0.0, 0.4);
         d.rotolamento = g.numero("rotolamento", 0.006, 0.035);
         d.rigidezza = g.numero("rigidezza_n_mm", 80, 400) * 1000.0;
-        d.massa_ruota = g.numero("massa_ruota_kg", 8, 45);
+        d.massa_ruota = g.numero("massa_ruota_kg", 6, 45);
         g.chiudi();
+        if (s.ant.semiasse > 0.0) throw std::runtime_error(file + ": [sospensioni_ant] schema: i semiassi oscillanti si possono avere solo dietro");
+        if (s.post.semiasse >= s.telaio.carreggiata_post / 2.0) throw std::runtime_error(file + ": [sospensioni_post] semiasse_mm: deve stare in mezza carreggiata");
     }
     {
         Sezione f(t, file, "freni");
@@ -265,7 +289,9 @@ Scheda Scheda::carica(const std::string& percorso) {
         Sezione q(t, file, "liquidi", false);
         DatiLiquidi& d = s.liquidi;
         d.serbatoio = q.numero("serbatoio_l", 20, 160, d.serbatoio);
-        d.acqua = q.numero("acqua_l", 5, 35, d.acqua);
+        d.acqua = q.numero("acqua_l", 0, 35, d.acqua);
+        if (d.acqua > 0.0 && d.acqua < 2.0) q.errore("acqua_l", "meno di due litri non bastano; zero vuol dire raffreddamento ad aria");
+        d.miscela = q.numero("miscela_l", 0, 20, 0.0);
         d.termostato = q.numero("termostato_c", 0, 100, d.termostato);
         d.ebollizione = q.numero("ebollizione_c", 98, 135, d.ebollizione);
         d.calore_acqua = q.numero("calore_acqua", 0.10, 0.45, d.calore_acqua);

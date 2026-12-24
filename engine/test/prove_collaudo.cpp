@@ -97,7 +97,7 @@ TEST_CASE("preparate: con molta più coppia di quanta le gomme ne scaricano, la 
         Scheda s = auto_(id);
         s.motore.potenza *= 2.5;
         s.motore.coppia *= 2.5;
-        s.motore.omega_massimo *= 1.4;
+        for (double* w : {&s.motore.omega_coppia, &s.motore.omega_potenza, &s.motore.omega_massimo}) *w *= 1.4;   // chi gira più in alto rende più in alto
         s.trasmissione.ponte *= 1.3;
         INFO(id);
         CHECK(prova_velocita(s) > 1.1 * prove().at(id).v_massima);

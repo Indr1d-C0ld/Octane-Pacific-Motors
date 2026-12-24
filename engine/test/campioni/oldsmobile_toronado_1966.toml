@@ -1,0 +1,117 @@
+[auto]
+nome = "Toronado"
+marca = "Oldsmobile"
+allestimento = "425 da 385 cavalli, automatico a 3 marce"
+anno = 1966
+indice = 903
+
+[motore]
+sigla = "V8 425 Toronado Rocket"
+cilindrata_cc = 6965
+cilindri = 8
+compressione = 10.5
+potenza_hp = 385
+potenza_giri = 4800
+coppia_lbft = 475
+coppia_giri = 3200
+resa = 0.8
+inerzia_kgm2 = 0.26
+minimo_giri = 550
+massimo_giri = 5300
+
+[trasmissione]
+tipo = "automatico"
+trazione = "anteriore"
+rapporti = [2.48, 1.48, 1]
+retromarcia = 2.08
+ponte = 3.21
+rendimento = 0.9
+tempo_cambiata_s = 0.45
+stallo_giri = 2100
+moltiplicazione = 2.2
+
+[telaio]
+massa_kg = 2041
+ripartizione_ant = 0.6
+passo_mm = 3023
+carreggiata_ant_mm = 1613
+carreggiata_post_mm = 1600
+baricentro_mm = 530
+lunghezza_mm = 5359
+larghezza_mm = 1994
+altezza_mm = 1341
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 26
+compressione_ns_m = 1500
+estensione_ns_m = 3200
+corsa_mm = 85
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.15
+barra_n_mm = 5
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 22
+compressione_ns_m = 1100
+estensione_ns_m = 2600
+corsa_mm = 100
+centro_rollio_mm = 250
+
+[gomme]
+misura = "8.85-15"
+tipo = "tele incrociate"
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.8
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+raggio_mm = 345
+carico_nominale_n = 7200
+massa_ruota_kg = 26
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.8
+ripartizione_ant = 0.62
+massa_ant_kg = 10
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.45
+area_m2 = 2.17
+portanza_ant = 0.18
+portanza_post = 0.1
+
+[sterzo]
+rapporto = 17.8
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 91
+acqua_l = 17
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.5
+
+[prove]
+da_0_a_60_s = [7.5, 9.1]
+quarto_miglio_s = 16.4
+quarto_miglio_mph = 93
+
+[fonti]
+motore = "B come nel piano del parco, data/parco; il resto stimato"
+trasmissione = "B rapporti e ponte dal piano del parco; tempi e frizione stimati"
+telaio = "B misure e massa dal piano del parco; ripartizione e baricentro stimati"
+sospensioni_ant = "C rigidezze stimate"
+sospensioni_post = "C rigidezze e geometria stimate"
+gomme = "C coefficienti comuni alle gomme dell'epoca"
+freni = "C forza stimata"
+aerodinamica = "C area dalle misure esterne, Cx stimato"
+sterzo = "C stima"
+liquidi = "C stima"
+prove = "B 7,5 s, 16,4 s a 93 miglia/h da fonte secondaria; altre prove danno 8,6 e 9,1 s"

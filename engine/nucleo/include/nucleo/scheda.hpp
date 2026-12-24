@@ -13,6 +13,8 @@ inline constexpr double PI = 3.14159265358979323846;
 
 enum Ruota { AS = 0, AD = 1, PS = 2, PD = 3 };   // anteriore sinistra e destra, posteriore sinistra e destra
 
+enum class Soffio { nessuno, turbo, centrifugo };
+
 struct DatiMotore {
     std::string sigla;
     double cilindrata = 0.0;        // m³
@@ -24,19 +26,27 @@ struct DatiMotore {
     double inerzia = 0.25;          // kg m², volano compreso
     double omega_minimo = 0.0, omega_massimo = 0.0;   // minimo e sfarfallamento delle valvole
     double ritardo_gas = 0.08;      // s
+    // Chi soffia nel motore. Potenza e coppia pubblicate lo comprendono già: qui sta solo quando arriva la spinta
+    Soffio soffio = Soffio::nessuno;
+    double sovrapressione = 0.0;    // bar sopra l'atmosfera, a tutto gas
+    double omega_soffio = 0.0;      // turbo, rad/s: sotto questo regime la turbina non spinge
+    double ritardo_soffio = 0.0;    // turbo, s: quanto ci mette ad arrivare in pressione al regime di coppia
 };
 
 enum class TipoCambio { manuale, automatico };
+enum class Trazione { posteriore, anteriore, integrale };   // integrale: inseribile, senza differenziale centrale
 
 struct DatiTrasmissione {
     TipoCambio tipo = TipoCambio::manuale;
+    Trazione trazione = Trazione::posteriore;
+    double ridotte = 1.0;           // integrale: rapporto del riduttore; 1 se non c'è
     std::vector<double> rapporti;
     double retromarcia = 3.0, ponte = 3.5;
     double rendimento = 0.93;
     double tempo_cambiata = 0.45;   // s, a coppia interrotta
     std::vector<double> cambiate;   // automatico, rad/s a tutto gas: a che regime lascia ogni marcia; vuoto: le migliori
     double coppia_frizione = 0.0;   // Nm
-    double omega_stallo = 0.0, moltiplicazione = 2.0;   // convertitore: regime di stallo a piena coppia, rapporto di coppia
+    double omega_stallo = 0.0, moltiplicazione = 2.0;   // convertitore: regime di stallo a piena coppia, rapporto di coppia; 1 è un giunto idraulico
     bool autobloccante = false;
     double precarico = 30.0, rampa = 0.05;              // Nm e quota della coppia al ponte
 };
@@ -54,6 +64,8 @@ struct DatiTelaio {
 
 struct DatiAsse {
     bool rigido = false;
+    double semiasse = 0.0;          // m dal giunto alla ruota, solo per i semiassi oscillanti: la ruota si inclina con loro
+    double campanatura = 0.0;       // rad ad assetto fermo, positiva se la ruota è aperta in alto; solo con i semiassi oscillanti
     double molla = 0.0;             // N/m alla ruota, per lato
     double barra = 0.0;             // N/m alla ruota
     double smorz_compressione = 0.0, smorz_estensione = 0.0;   // N s/m alla ruota
@@ -101,11 +113,12 @@ struct DatiSterzo {
 // Quello che leggono gli strumenti. Se la scheda non lo dice valgono questi numeri, buoni per una V8 degli anni Sessanta
 struct DatiLiquidi {
     double serbatoio = 64.0;        // litri
-    double acqua = 15.0;            // litri nel circuito
+    double acqua = 15.0;            // litri nel circuito; zero: raffreddamento ad aria
     double termostato = 82.0;       // °C a cui comincia ad aprirsi; zero: non c'è
     double ebollizione = 120.0;     // °C con il suo tappo; 100 senza pressione
     double calore_acqua = 0.24;     // quota del calore della benzina che finisce nell'acqua
     double radiatore = 1.0;         // 1: a piena potenza e 60 miglia/h tiene l'acqua 75 gradi sopra l'aria
+    double miscela = 0.0;           // litri di acqua e metanolo contro la detonazione; zero: il motore non la vuole
     double olio_minimo = 1.3;       // bar al minimo, a motore caldo
     double olio_valvola = 3.8;      // bar a cui taglia la valvola
 };

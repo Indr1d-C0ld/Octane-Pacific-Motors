@@ -11,6 +11,10 @@ namespace {
 double segno(double x) { return x > 0.0 ? 1.0 : x < 0.0 ? -1.0 : 0.0; }
 bool davanti(int i) { return i == AS || i == AD; }
 bool sinistra(int i) { return i == AS || i == PS; }
+
+// Gomme inclinate dai semiassi oscillanti. Gradi C, da tele incrociate
+constexpr double SPINTA_CAMPANATURA = 0.20;   // un radiante di inclinazione spinge come questo di deriva
+constexpr double PERDITA_CAMPANATURA = 0.70;  // aderenza persa per radiante, quando la gomma è coricata dalla parte sbagliata
 }  // namespace
 
 Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(s_.motore), liquidi_(s_.liquidi, motore_) {
@@ -21,6 +25,8 @@ Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(
     b_ = t.passo * sull_ant;
     a_ = t.passo - b_;
     sagoma_ = Sagoma(t, a_);
+    // Semiassi oscillanti: la spinta di lato risale lungo la retta dalla gomma al giunto, che sta all'altezza del mozzo
+    if (s_.post.semiasse > 0.0) s_.post.centro_rollio = s_.gomme.raggio / s_.post.semiasse * t.carreggiata_post / 2.0;
     const double non_sospesa = 4.0 * s_.gomme.massa_ruota + (s_.post.rigido ? 70.0 : 35.0) + (s_.ant.rigido ? 45.0 : 25.0);
     massa_cassa_ = massa_ - non_sospesa;
     const double scala = massa_ / t.massa;
@@ -54,12 +60,20 @@ double Veicolo::rifornisci(double litri) {
     return entrano;
 }
 
+double Veicolo::rabbocca(double litri) {
+    const double entrano = std::clamp(litri, 0.0, std::max(0.0, s_.liquidi.miscela - st_.liquidi.miscela));
+    st_.liquidi.miscela += entrano;
+    return entrano;
+}
+
 void Veicolo::raffredda(double ambiente) {
-    const double benzina = st_.liquidi.benzina;
+    const double benzina = st_.liquidi.benzina, miscela = st_.liquidi.miscela;
     st_.liquidi = liquidi_.a_freddo(ambiente);
     st_.liquidi.benzina = benzina;
+    st_.liquidi.miscela = miscela;
     st_.acceso = false;
     st_.omega_motore = 0.0;
+    st_.sovrapressione = 0.0;
 }
 
 double Veicolo::giri() const { return st_.omega_motore * 60.0 / (2.0 * PI); }
@@ -68,8 +82,22 @@ double Veicolo::velocita() const { return std::hypot(st_.u, st_.v); }
 double Veicolo::rapporto(int marcia) const {
     const DatiTrasmissione& t = s_.trasmissione;
     if (marcia == 0) return 0.0;
-    if (marcia < 0) return -t.retromarcia * t.ponte;
-    return t.rapporti[std::min<std::size_t>(marcia, t.rapporti.size()) - 1] * t.ponte;
+    const double r = marcia < 0 ? -t.retromarcia * t.ponte : t.rapporti[std::min<std::size_t>(marcia, t.rapporti.size()) - 1] * t.ponte;
+    return st_.ridotte ? r * t.ridotte : r;
+}
+
+bool Veicolo::motrice(int i) const {
+    switch (s_.trasmissione.trazione) {
+        case Trazione::posteriore: return !davanti(i);
+        case Trazione::anteriore: return davanti(i);
+        default: return !davanti(i) || st_.integrale;
+    }
+}
+
+double Veicolo::omega_motrici() const {
+    double ant = 0.5 * (st_.ruote[AS].omega + st_.ruote[AD].omega), post = 0.5 * (st_.ruote[PS].omega + st_.ruote[PD].omega);
+    if (!motrice(AS)) return post;
+    return motrice(PS) ? 0.5 * (ant + post) : ant;
 }
 
 void Veicolo::lancia(double velocita, int marcia) {
@@ -87,6 +115,11 @@ void Veicolo::lancia(double velocita, int marcia) {
 void Veicolo::passo(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere) {
     const DatiTrasmissione& t = s_.trasmissione;
     const int marcia = std::clamp(c.marcia, -1, static_cast<int>(t.rapporti.size()));
+    if (t.trazione == Trazione::integrale) {   // il riduttore si innesta solo quasi da fermi, e solo con le quattro ruote motrici
+        st_.integrale = c.integrale || c.ridotte;
+        if (std::abs(st_.u) < 1.5) st_.ridotte = c.ridotte && t.ridotte > 1.0;
+        if (st_.ridotte) st_.integrale = true;
+    }
     if (marcia != st_.marcia) {
         st_.rapporto_da = rapporto(st_.marcia);
         st_.marcia = marcia;
@@ -98,10 +131,25 @@ void Veicolo::passo(const Comandi& c, const Fondo& f, std::span<const Barriera> 
     }
     const double consumati = st_.carburante;
     for (int i = 0; i < SOTTOPASSI; ++i) sottopasso(c, f, barriere, PASSO / SOTTOPASSI);
-    liquidi_.avanza(st_.liquidi, {st_.omega_motore, st_.carburante - consumati, st_.u, f.ambiente}, motore_, PASSO);
+    liquidi_.avanza(st_.liquidi, {st_.omega_motore, st_.carburante - consumati, st_.u, f.ambiente, st_.sovrapressione}, motore_, PASSO);
     if (st_.liquidi.benzina <= 0.0) st_.acceso = false;
     st_.tempo += PASSO;
     st_.cambiata = std::max(0.0, st_.cambiata - PASSO);
+}
+
+// Il turbo vive dei gas di scarico: più aria passa, più in fretta prende giri. Il compressore a cinghia non aspetta niente
+void Veicolo::soffia(double farfalla, double h) {
+    const DatiMotore& m = s_.motore;
+    const double carico = motore_.riempimento(st_.omega_motore, farfalla), regime = motore_.sovrapressione(st_.omega_motore);
+    if (m.soffio == Soffio::centrifugo) {
+        st_.sovrapressione = regime * carico;
+        return;
+    }
+    double meta = st_.acceso ? regime * carico * carico : 0.0;
+    if (s_.liquidi.miscela > 0.0 && st_.liquidi.miscela <= 0.0) meta = std::min(meta, SOFFIO_A_SECCO);   // la valvola di sicurezza strozza
+    const double flusso = std::clamp(st_.omega_motore / m.omega_coppia, 0.25, 1.5);
+    const double ritardo = meta > st_.sovrapressione ? m.ritardo_soffio / flusso : 0.4 * m.ritardo_soffio;
+    st_.sovrapressione += (meta - st_.sovrapressione) * std::min(1.0, h / ritardo);
 }
 
 // Fa avanzare il motore e restituisce la coppia all'uscita del cambio, prima del ponte.
@@ -113,10 +161,18 @@ double Veicolo::coppia_motrice(const Comandi& c, const std::array<double, 4>& re
     // Il regolatore del minimo apre quanto serve
     const double minimo = st_.acceso ? std::clamp((m.omega_minimo - wm) / m.omega_minimo * 1.6 + 0.10, 0.0, 0.35) : 0.0;
     st_.farfalla += (std::max(c.gas, 0.0) - st_.farfalla) * std::min(1.0, h / m.ritardo_gas);
-    const double te = st_.acceso ? motore_.coppia(wm, std::max(st_.farfalla, minimo)) : -motore_.attrito(wm);
+    double soffio = 1.0;
+    if (m.soffio != Soffio::nessuno) {
+        soffia(std::max(st_.farfalla, minimo), h);
+        // Il compressore a gas parzializzato soffia meno, ma questo lo dice già la farfalla
+        if (m.soffio == Soffio::turbo) soffio = resa_soffio();
+    }
+    const double te = st_.acceso ? motore_.coppia(wm, std::max(st_.farfalla, minimo), soffio) : -motore_.attrito(wm);
     st_.carburante += h * (st_.acceso ? motore_.consumo(wm, te) : 0.0);
 
-    const double wr = 0.5 * (st_.ruote[PS].omega + st_.ruote[PD].omega);
+    const bool ant = motrice(AS), post = motrice(PS);
+    const double wr = omega_motrici(), quante = ant && post ? 4.0 : 2.0;
+    const double frena = (ant ? resistente[AS] + resistente[AD] : 0.0) + (post ? resistente[PS] + resistente[PD] : 0.0);
     double uscita = 0.0, ingresso = 0.0;   // coppia al ponte e sul motore
     if (convertitore_) {
         double tot = rapporto(st_.marcia);
@@ -134,9 +190,9 @@ double Veicolo::coppia_motrice(const Comandi& c, const std::array<double, 4>& re
         const double tot = rapporto(st_.marcia);
         const double chiusa = (st_.cambiata > 0.0 || tot == 0.0) ? 0.0 : std::clamp(1.0 - c.frizione, 0.0, 1.0);
         if (chiusa > 0.0) {
-            const double iw = 2.0 * inerzia_ruota_;
+            const double iw = quante * inerzia_ruota_;
             const double massima = t.coppia_frizione * chiusa;
-            const double tc = coppia_vincolo(wm, wr * tot, te / m.inerzia, -tot * (resistente[PS] + resistente[PD]) / iw,
+            const double tc = coppia_vincolo(wm, wr * tot, te / m.inerzia, -tot * frena / iw,
                                              1.0 / m.inerzia + tot * tot * t.rendimento / iw, h, massima);
             ingresso = tc;
             uscita = tc * tot;
@@ -145,6 +201,7 @@ double Veicolo::coppia_motrice(const Comandi& c, const std::array<double, 4>& re
     wm = std::max(0.0, wm + h * (te - ingresso) / m.inerzia);
     if (st_.acceso && wm < 0.45 * m.omega_minimo) st_.acceso = false;
     st_.coppia_albero = uscita / t.ponte;
+    albero_post_ = ant ? 0.0 : st_.coppia_albero;   // con le quattro ruote motrici lo dice poi il riduttore
     // Il rendimento toglie in tiro e in rilascio
     return uscita >= 0.0 ? uscita * t.rendimento : uscita / t.rendimento;
 }
@@ -194,17 +251,30 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
     }
     compressione_prec_ = comp;
     const double h_asse = (s_.ant.centro_rollio * b_ + s_.post.centro_rollio * a_) / t.passo;
-    const double rigido_long = fx_tot >= 0.0 ? s_.post.antiaffondamento : s_.ant.antiaffondamento;
+    // Le balestre dietro reggono la coda solo se la spinta passa di lì
+    const double spinge = !motrice(PS) ? 0.0 : motrice(AS) ? 0.5 * s_.post.antiaffondamento : s_.post.antiaffondamento;
+    const double rigido_long = fx_tot >= 0.0 ? spinge : s_.ant.antiaffondamento;
     const double trasf_x = rigido_long * fx_tot * t.baricentro / t.passo;
     // Su un ponte rigido la coppia dell'albero preme la ruota sinistra e solleva la destra
-    const double torsione = s_.post.rigido ? st_.coppia_albero / t.carreggiata_post : 0.0;
+    const double torsione = s_.post.rigido ? albero_post_ / t.carreggiata_post : 0.0;
+    // Semiassi oscillanti: ogni ruota spinge la cassa lungo il suo semiasse. In curva quella esterna, che lavora di più, la solleva;
+    // la cassa sale, il semiasse punta in giù e la ruota si corica dalla parte sbagliata
+    std::array<double, 2> alza{}, corica{};   // N sulla cassa; rad verso sinistra, ruote dietro
+    if (s_.post.semiasse > 0.0)
+        for (const int i : {PS, PD}) {
+            const double lato = sinistra(i) ? 1.0 : -1.0, giunto = py[i] - lato * s_.post.semiasse;
+            const double sale = st_.z - px[i] * st_.beccheggio + giunto * st_.rollio - f.quota[i];
+            alza[i - PS] = -lato * (g.raggio + sale) / s_.post.semiasse * st_.ruote[i].fy;
+            corica[i - PS] = lato * (s_.post.campanatura + sale / s_.post.semiasse);
+        }
     const double q = 0.5 * f.densita_aria * st_.u * std::abs(st_.u);
     std::array<double, 4> carico{};
     for (int i = 0; i < 4; ++i) {
         const double lato = sinistra(i) ? 1.0 : -1.0;
         const double trasf_y = davanti(i) ? fy_asse[0] * s_.ant.centro_rollio / t.carreggiata_ant
                                           : fy_asse[1] * s_.post.centro_rollio / t.carreggiata_post - torsione;
-        carico[i] = std::max(0.0, statico_[i] * cosp + spinta[i] - lato * trasf_y + (davanti(i) ? -0.5 : 0.5) * trasf_x);
+        const double di_lato = !davanti(i) && s_.post.semiasse > 0.0 ? alza[i - PS] : -lato * trasf_y;
+        carico[i] = std::max(0.0, statico_[i] * cosp + spinta[i] + di_lato + (davanti(i) ? -0.5 : 0.5) * trasf_x);
         st_.ruote[i].carico = carico[i];
     }
 
@@ -226,7 +296,13 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
         const double cd = std::cos(d), sd = std::sin(d);
         const double vx = st_.u - st_.r * py[i], vy = st_.v + st_.r * px[i];
         const double lx = vx * cd + vy * sd, ly = -vx * sd + vy * cd;
-        const ForzaGomma fg = avanza_gomma(r.gomma, g, r.omega, lx, ly, carico[i], f.aderenza[i], h);
+        double ly_gomma = ly, fondo = f.aderenza[i];
+        if (!davanti(i) && s_.post.semiasse > 0.0) {   // una gomma coricata tira da quella parte, e se la curva è dall'altra tiene meno
+            const double cor = corica[i - PS], verso = std::clamp(r.fy / (0.2 * statico_[i]), -1.0, 1.0);
+            ly_gomma -= SPINTA_CAMPANATURA * std::abs(lx) * cor;
+            fondo *= 1.0 - PERDITA_CAMPANATURA * std::clamp(-cor * verso, 0.0, 0.6);
+        }
+        const ForzaGomma fg = avanza_gomma(r.gomma, g, r.omega, lx, ly_gomma, carico[i], fondo, h);
         r.fx = fg.fx;
         r.fy = fg.fy;
         r.impegno = fg.impegno;
@@ -246,18 +322,28 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
 
     // Trasmissione e ruote
     const double ponte = coppia_motrice(c, resistente, h);
-    std::array<double, 4> motrice{0.0, 0.0, ponte / 2.0, ponte / 2.0};
-    {
+    std::array<double, 4> spinta_ruota{};
+    const auto differenziale = [&](int s, int d, double coppia) {
         const DatiTrasmissione& tr = s_.trasmissione;
-        const double massima = tr.autobloccante ? tr.precarico + tr.rampa * std::abs(ponte) : 15.0 + 0.04 * std::abs(ponte);
-        const double blocco = coppia_vincolo(st_.ruote[PS].omega, st_.ruote[PD].omega, -resistente[PS] / inerzia_ruota_,
-                                             -resistente[PD] / inerzia_ruota_, 2.0 / inerzia_ruota_, h, massima);
-        motrice[PS] -= blocco;
-        motrice[PD] += blocco;
-    }
+        const double massima = tr.autobloccante ? tr.precarico + tr.rampa * std::abs(coppia) : 15.0 + 0.04 * std::abs(coppia);
+        const double blocco = coppia_vincolo(st_.ruote[s].omega, st_.ruote[d].omega, -resistente[s] / inerzia_ruota_,
+                                             -resistente[d] / inerzia_ruota_, 2.0 / inerzia_ruota_, h, massima);
+        spinta_ruota[s] = coppia / 2.0 - blocco;
+        spinta_ruota[d] = coppia / 2.0 + blocco;
+    };
+    if (motrice(AS) && motrice(PS)) {
+        // Nel riduttore i due alberi sono imbullonati insieme: gli assi girano uguali per forza, e la coppia va a chi trova presa
+        const double iw = 2.0 * inerzia_ruota_;
+        const double passa = coppia_vincolo(0.5 * (st_.ruote[AS].omega + st_.ruote[AD].omega), 0.5 * (st_.ruote[PS].omega + st_.ruote[PD].omega),
+                                            -(resistente[AS] + resistente[AD]) / iw, -(resistente[PS] + resistente[PD]) / iw, 2.0 / iw, h, 1e6);
+        differenziale(AS, AD, ponte / 2.0 - passa);
+        differenziale(PS, PD, ponte / 2.0 + passa);
+        albero_post_ = (ponte / 2.0 + passa) / s_.trasmissione.ponte;
+    } else if (motrice(AS)) differenziale(AS, AD, ponte);
+    else differenziale(PS, PD, ponte);
     for (int i = 0; i < 4; ++i) {
         StatoRuota& r = st_.ruote[i];
-        const double libera = r.omega + h * (motrice[i] - r.fx * g.raggio - rotola[i]) / inerzia_ruota_;
+        const double libera = r.omega + h * (spinta_ruota[i] - r.fx * g.raggio - rotola[i]) / inerzia_ruota_;
         const double ferma = h * freno[i] / inerzia_ruota_;
         r.omega = std::abs(libera) <= ferma ? 0.0 : libera - segno(libera) * ferma;
         r.freno = scalda_freno(davanti(i) ? s_.freni.ant : s_.freni.post, r.freno, freno[i] * std::abs(r.omega),
@@ -294,7 +380,15 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
         my -= px[i] * spinta[i];
     }
     mx += fy_gomme * (t.baricentro - h_asse) + massa_cassa_ * GRAVITA * (t.baricentro - h_asse) * st_.rollio;
-    if (s_.post.rigido) mx += st_.coppia_albero;
+    if (s_.post.rigido) mx += albero_post_;
+    if (s_.post.semiasse > 0.0) {
+        for (const int i : {PS, PD}) {
+            somma += alza[i - PS];
+            mx += py[i] * alza[i - PS];
+            my -= px[i] * alza[i - PS];
+        }
+        mx += fy_asse[1] * s_.post.centro_rollio;   // la parte ad assetto fermo è già nel braccio di h_asse
+    }
     mx += botta.mx;
     my -= fx_tot * t.baricentro * (1.0 - rigido_long);
     my += botta.my;

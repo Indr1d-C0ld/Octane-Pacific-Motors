@@ -12,6 +12,7 @@ struct ComandiGiocatore {
     double frizione = 0.0;
     double freno_a_mano = 0.0;
     int cambio = 0;                    // +1 e -1 sul fronte del tasto
+    bool integrale = false, ridotte = false;   // leve del riduttore, per chi ce l'ha
 };
 
 struct Aiuti {

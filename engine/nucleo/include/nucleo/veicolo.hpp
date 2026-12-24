@@ -26,6 +26,8 @@ struct Comandi {
     double freno_a_mano = 0.0;
     int marcia = 1;                    // -1 retro, 0 folle, 1.. avanti
     bool avviamento = false;
+    bool integrale = false;            // chi ha la trazione inseribile: leva sulle quattro ruote motrici
+    bool ridotte = false;              // e sul rapporto corto, che entra solo quasi da fermi
 };
 
 // Il suolo sotto le quattro ruote
@@ -66,6 +68,8 @@ struct StatoVeicolo {
     double cambiata = 0.0;                              // s che mancano alla fine dell'innesto
     double rapporto_da = 0.0;                           // automatico: rapporto di partenza della cambiata
     double coppia_albero = 0.0;                         // Nm all'uscita del cambio
+    double sovrapressione = 0.0;                        // bar, turbo o compressore
+    bool integrale = false, ridotte = false;            // che cosa è innestato adesso
     double carburante = 0.0;                            // litri consumati
     StatoLiquidi liquidi;
     StatoUrto urto;
@@ -85,6 +89,7 @@ public:
     // I danni di un'altra copia della stessa auto o di un salvataggio, riportati nei limiti degli urti veri. Nessun contatto in corso
     void danni(const std::array<double, SPIGOLI>& ammaccatura, const std::array<double, 2>& storta);
     double rifornisci(double litri);                         // restituisce quanti ce ne stanno
+    double rabbocca(double litri);                           // la miscela del turbo, se la vuole; restituisce quanti ce ne stanno
     void raffredda(double ambiente);                         // motore spento da una notte; la benzina non cambia
     void liquidi(const StatoLiquidi& s) { st_.liquidi = s; }   // da un'altra copia della stessa auto o da un salvataggio
 
@@ -96,7 +101,10 @@ public:
     double velocita() const;                                 // m/s
     double massa() const { return massa_; }
     double carico_statico(int ruota) const { return statico_[ruota]; }
-    double rapporto(int marcia) const;                       // totale, ponte compreso
+    double rapporto(int marcia) const;                       // totale, ponte e ridotte compresi
+    bool motrice(int ruota) const;                           // se il motore spinge quella ruota, adesso
+    double omega_motrici() const;                            // rad/s, media delle ruote motrici: per il cambio, dopo il ponte
+    double resa_soffio() const { return motore_.resa_soffio(st_.omega_motore, st_.sovrapressione); }   // 1 con il turbo in pressione o senza
     double braccio_ant() const { return a_; }                // m dal baricentro all'asse
     double braccio_post() const { return b_; }
 
@@ -105,6 +113,7 @@ private:
     void colpisci(const ForzaUrto& f, double h);             // una spinta esterna che dura h
     void sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h);
     double coppia_motrice(const Comandi& c, const std::array<double, 4>& resistente, double h);
+    void soffia(double farfalla, double h);                  // la pressione del turbo o del compressore
 
     Scheda s_;
     Motore motore_;
@@ -117,6 +126,7 @@ private:
     double jz_ = 0.0, jy_ = 0.0, jx_ = 0.0;
     double arco_ant_ = 0.0, arco_post_ = 0.0;                // molla e gomma in serie, N/m
     double inerzia_ruota_ = 0.0;
+    double albero_post_ = 0.0;                               // Nm sull'albero che va al ponte dietro: è quello che torce la cassa
     std::array<double, 4> statico_{};
     std::array<double, 4> compressione_prec_{};
 };

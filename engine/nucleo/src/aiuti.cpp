@@ -41,7 +41,7 @@ double Pilota::sterza(const ComandiGiocatore& g, const Veicolo& auto_, const Fon
 double Pilota::frizione(double gas, const Veicolo& auto_) const {
     const StatoVeicolo& st = auto_.stato();
     const DatiMotore& m = auto_.scheda().motore;
-    const double disco = 0.5 * (st.ruote[PS].omega + st.ruote[PD].omega) * auto_.rapporto(st.marcia);
+    const double disco = auto_.omega_motrici() * auto_.rapporto(st.marcia);
     const double partenza = omega_partenza_ > 0.0 ? omega_partenza_ : m.omega_minimo + gas * (0.75 * m.omega_coppia + 60.0 - m.omega_minimo);
     if (disco > std::max(1.15 * m.omega_minimo, 0.92 * partenza)) return 0.0;
     if (gas < 0.03) return disco > 1.15 * m.omega_minimo ? 0.0 : 1.0;
@@ -77,31 +77,36 @@ int Pilota::marcia(const ComandiGiocatore& g, const Veicolo& auto_, double dt) {
     return marcia_;
 }
 
-// Il pilota attento sente quanto peso ha sulle ruote dietro e dà la coppia che possono scaricare. Se slittano un poco
+// Il pilota attento sente quanto peso ha sulle ruote motrici e dà la coppia che possono scaricare. Se slittano un poco
 // di più o di meno del previsto corregge la stima, senza chiudere e riaprire.
 double Pilota::gas_utile(const Veicolo& auto_, double dt, const Fondo& strada) {
     const Scheda& s = auto_.scheda();
     const StatoVeicolo& st = auto_.stato();
     const double tot = std::abs(auto_.rapporto(st.marcia));
     if (tot == 0.0) return 1.0;
-    double presa = 1e9, impegno = 0.0;
-    for (const int i : {PS, PD}) {
-        const StatoRuota& r = st.ruote[i];
-        // Con il differenziale libero comanda la ruota più scarica
-        const double di_lato = std::min(0.95, std::abs(r.fy) / std::max(1.0, r.carico * s.gomme.aderenza * s.gomme.laterale * strada.aderenza[i]));
-        const double tiene = aderenza(s.gomme, r.carico, strada.aderenza[i], r.gomma.temperatura) * r.carico * std::sqrt(1.0 - di_lato * di_lato);
-        presa = std::min(presa, tiene);
-        impegno = std::max(impegno, r.impegno);
+    double presa = 0.0, impegno = 0.0;
+    for (const int asse : {AS, PS}) {
+        if (!auto_.motrice(asse)) continue;
+        double debole = 1e9;
+        for (const int i : {asse, asse + 1}) {
+            const StatoRuota& r = st.ruote[i];
+            // Con il differenziale libero comanda la ruota più scarica
+            const double di_lato = std::min(0.95, std::abs(r.fy) / std::max(1.0, r.carico * s.gomme.aderenza * s.gomme.laterale * strada.aderenza[i]));
+            const double tiene = aderenza(s.gomme, r.carico, strada.aderenza[i], r.gomma.temperatura) * r.carico * std::sqrt(1.0 - di_lato * di_lato);
+            debole = std::min(debole, tiene);
+            impegno = std::max(impegno, r.impegno);
+        }
+        presa += debole;
     }
     fiducia_gas_ = std::clamp(fiducia_gas_ + dt * 1.5 * std::clamp(0.92 - impegno, -1.0, 0.4), 0.25, 1.15);
     double coppia = 2.0 * presa * s.gomme.raggio * fiducia_gas_ / (tot * s.trasmissione.rendimento);
     if (s.trasmissione.tipo == TipoCambio::automatico) {   // il convertitore moltiplica
-        const double sr = std::clamp(0.5 * (st.ruote[PS].omega + st.ruote[PD].omega) * tot / std::max(1.0, st.omega_motore), 0.0, 1.0);
+        const double sr = std::clamp(auto_.omega_motrici() * tot / std::max(1.0, st.omega_motore), 0.0, 1.0);
         coppia /= std::max(1.0, s.trasmissione.moltiplicazione + (1.0 - s.trasmissione.moltiplicazione) * sr / 0.88);
     }
     // Se le ruote slittano davvero la coppia chiesta scende in proporzione, così il motore non prende giri a vuoto
     coppia *= std::clamp(1.0 - 0.35 * (impegno - 1.0), 0.0, 1.0);
-    return auto_.motore().farfalla_per(st.omega_motore, coppia);
+    return auto_.motore().farfalla_per(st.omega_motore, coppia, auto_.resa_soffio());
 }
 
 // Con i freni la ripartizione è fissa: il pedale utile è quello che porta al limite il primo dei due assi
@@ -129,6 +134,8 @@ Comandi Pilota::traduci(const ComandiGiocatore& g, const Veicolo& auto_, double 
     Comandi c;
     c.sterzo = sterza(g, auto_, strada);
     c.freno_a_mano = g.freno_a_mano;
+    c.integrale = g.integrale;
+    c.ridotte = g.ridotte;
     c.marcia = marcia(g, auto_, dt);
 
     c.gas = std::min(g.gas, 1.0 - a_.trazione * (1.0 - gas_utile(auto_, dt, strada)));
