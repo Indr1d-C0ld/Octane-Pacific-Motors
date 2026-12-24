@@ -32,10 +32,11 @@ std::string solo_mio() { static std::random_device caso; return std::to_string(c
 const std::string DATI = OCTANE_DATI;
 float F_(double v) { return static_cast<float>(v); }
 
+const char* sola() { return std::getenv("OCTANE_SOLO"); }   // per chi disegna un'auto nuova: le prove che le passano tutte guardano solo questa
 std::vector<std::string> modelli() {
     std::vector<std::string> v;
     for (const auto& f : std::filesystem::directory_iterator(DATI + "/modelli"))
-        if (f.path().extension() == ".toml") v.push_back(f.path().stem().string());
+        if (const std::string id = f.path().stem().string(); f.path().extension() == ".toml" && (!sola() || id == sola())) v.push_back(id);
     std::sort(v.begin(), v.end());
     return v;
 }
@@ -43,7 +44,7 @@ std::vector<std::string> modelli() {
 
 TEST_CASE("modelli: forma e scheda tecnica dicono le stesse misure") {
     const auto elenco = modelli();
-    REQUIRE(elenco.size() >= 3);
+    REQUIRE(elenco.size() >= (sola() ? 1u : 3u));
     for (const auto& id : elenco) {
         CAPTURE(id);
         const ModelloAuto m = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml");
@@ -143,6 +144,20 @@ TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
     }
 }
 
+TEST_CASE("sprite: chi guarda da fermo legge solo le pagine che gli servono") {
+    const std::string cartella = DATI + "/sprite/auto/ford_mustang_fastback_1965";
+    const FoglioAuto intero = FoglioAuto::carica(cartella), uno = FoglioAuto::apri(cartella);
+    CHECK(uno.viste() == 0);
+    const float misura = scala_sprite::misura(2);
+    const auto a = uno.scegli(false, 90, misura), b = intero.scegli(false, 90, misura);
+    CHECK(uno.viste() == static_cast<std::size_t>(scala_sprite::ANGOLI));
+    CHECK(a.foglio->px == b.foglio->px);
+    CHECK((a.vista->scocca.x == b.vista->scocca.x && a.vista->scocca.w == b.vista->scocca.w && a.misura == b.misura));
+    CHECK(uno.scegli(false, 45, misura).foglio == a.foglio);   // la stessa pagina non si rilegge
+    CHECK(uno.viste() == static_cast<std::size_t>(scala_sprite::ANGOLI));
+    CHECK_THROWS_AS(FoglioAuto::apri(DATI + "/sprite/auto/trabant"), std::runtime_error);
+}
+
 TEST_CASE("sprite: due vedute vicine non sono la stessa") {   // l'auto gira davvero: fra un angolo e il prossimo il disegno cambia
     const FoglioAuto f = FoglioAuto::carica(DATI + "/sprite/auto/ford_mustang_fastback_1965");
     auto angoli = scala_sprite::angoli();
@@ -237,8 +252,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         l.mph = 0, l.giri = 3000;
         if (a.contagiri()) CHECK(diversi() > 20);
         else CHECK(diversi() == 0);
-        const bool sportiva = id != "plymouth_valiant_v200_1961" && id != "chrysler_imperial_1961";
-        CHECK(a.contagiri() == sportiva);                   // sulle altre, nel loro anno, non c'era: si cambia a orecchio
+        static const std::set<std::string> A_ORECCHIO{"plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958"};
+        CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
         for (const auto& v : visti) CHECK(v != fermo);
@@ -396,6 +411,7 @@ namespace {
 Partita tutte() {   // una rimessa con un'auto per ogni modello che c'è
     Partita p = Partita::nuova();
     for (const auto& id : modelli()) p.al_volante(id);
+    if (sola()) std::erase_if(p.rimessa, [](const Esemplare& e) { return e.tipo->id != sola(); });
     p.scelta = 0;
     return p;
 }
@@ -736,7 +752,7 @@ TEST_CASE("partita: la gara muove soldi, giorni e record") {
 namespace {
 std::shared_ptr<const FoglioAuto> tenuti(const std::string& id) {   // gli sprite restano in memoria fra una gara e l'altra
     static std::map<std::string, std::shared_ptr<const FoglioAuto>> v;
-    return v[id] = fogli_di(id);
+    return v[id] = fogli_interi(id);
 }
 // Una gara con il gas sempre a fondo. `molla`: a che secondo si lascia la frizione, zero se ci pensa il Turismo
 void corri(Gara& g, double molla = 0, int aiuti = 0) {
@@ -815,7 +831,7 @@ TEST_CASE("gara: la leva del cambio è di chi guida, negli altri livelli d'aiuto
 
 TEST_CASE("piloti: ognuno più forte del precedente, e tutti battibili") {
     const auto v = carica_piloti(DATI + "/piloti.toml");
-    REQUIRE(v.size() == 7);
+    REQUIRE(v.size() == 13);
     const FoglioCose volti = FoglioCose::carica(DATI + "/sprite/piloti");
     const Carattere largo = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt").doppio();
     Banco banco;
@@ -832,7 +848,7 @@ TEST_CASE("piloti: ognuno più forte del precedente, e tutti battibili") {
         for (const std::string* f : {&r.sfida, &r.ha_la_tua, &r.rivuole}) CHECK(a_capo(largo, *f, 398).size() <= 5);   // le frasi stanno nei loro riquadri
         for (const std::string* f : {&r.vince, &r.perde, &r.prende, &r.cede}) CHECK(a_capo(largo, *f, 274).size() <= 5);
     }
-    CHECK(v.back().servono == 3);
+    CHECK(v.back().servono == 6);
     CHECK(prima > 11);                                       // nessuno è fuori portata di una Daytona preparata
     int tetto = 100;
     for (double vantaggio = -2; vantaggio < 3; vantaggio += 0.1) {   // più si è forti, meno punta
@@ -927,7 +943,14 @@ TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontri
     g.premi(T::su);
     CHECK(g.posta() == 0);                                   // Milo non scommette contro una Mustang
     g.sfida("vega"), g.assesta(), g.premi(T::conferma);
-    CHECK(g.uscita() == Garage::Uscita::resta);              // prima ne vanno battuti tre
+    CHECK(g.uscita() == Garage::Uscita::resta);              // prima ne vanno battuti sei
+    {
+        Partita q = Partita::nuova();
+        q.battuti = {"vega"};                                // chi ha già perso non si tira indietro, quanti che siano gli altri
+        Garage h(q);
+        h.vai(Garage::Stanza::pista), h.sfida("vega"), h.assesta(), h.premi(T::conferma);
+        CHECK(h.uscita() == Garage::Uscita::gara);
+    }
     g.sfida("luna"), g.assesta();
     for (int i = 0; i < 9; ++i) g.premi(T::su);
     CHECK(g.posta() == 100);

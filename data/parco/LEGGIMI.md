@@ -1,6 +1,6 @@
 # Il parco auto progettato
 
-Un file per epoca, una voce `[[auto]]` per modello. È materiale di progetto: il gioco non lo legge ancora. Da ogni voce nascono la scheda tecnica (`data/auto/`), la carrozzeria (`data/modelli/`), l'officina (`data/officina/`), un rivale (`data/piloti.toml`) e un'impresa (`data/obiettivi.toml`). Il disegno d'insieme è in [docs/03_PARCO_AUTO.md](../../docs/03_PARCO_AUTO.md), le stesse voci impaginate sono in [docs/schede](../../docs/schede).
+Un file per epoca, una voce `[[auto]]` per modello. È materiale di progetto: il gioco non lo legge. Le auto che si guidano già hanno la loro scheda in `data/auto/`, e fa fede quella. Da ogni voce nascono la scheda tecnica (`data/auto/`), la carrozzeria (`data/modelli/`), l'officina (`data/officina/`), un rivale (`data/piloti.toml`) e un'impresa (`data/obiettivi.toml`). Il disegno d'insieme è in [docs/03_PARCO_AUTO.md](../../docs/03_PARCO_AUTO.md), le stesse voci impaginate sono in [docs/schede](../../docs/schede).
 
 Dopo una modifica:
 

@@ -482,7 +482,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
             }
         }
     const Segno::Vista sv = f.materiale == FRONTE ? Segno::fronte : f.materiale == RETRO ? Segno::retro : f.materiale == DORSO ? Segno::sopra : Segno::lato;
-    const Punto2 p = sv == Segno::lato ? Punto2{x, z} : sv == Segno::sopra ? Punto2{x, y} : Punto2{y, z};
+    const Punto2 dove = sv == Segno::lato ? Punto2{x, z} : sv == Segno::sopra ? Punto2{x, y} : Punto2{y, z};
     // di sbieco un pixel copre più lamiera: lo spessore minimo delle linee segue la vista
     const float px = f.px * v.grana * std::min(3.0f, 0.8f + 0.2f / std::max(0.08f, std::abs(punto(n, vista))));
     if (f.retro) n = -n;
@@ -493,6 +493,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
     for (int i = segni_vista_[sv]; i < segni_vista_[sv + 1]; ++i) {
         const Segno& s = segni_[static_cast<std::size_t>(i)];
         const float ag = px;
+        const Punto2 p = s.parola != 0.0f && f.p.y < 0 ? Punto2{s.parola - dove.x, dove.y} : dove;
         if (p.x < s.x0 - ag || p.x > s.x1 + ag || p.y < s.y0 - ag || p.y > s.y1 + ag) continue;
         const float d = s.distanza(p);
         if (s.materia == Materia::livrea || s.materia == Materia::fianchi) {   // sta sotto a tutto il resto: cambia il colore della lamiera, non quello che c'è sopra

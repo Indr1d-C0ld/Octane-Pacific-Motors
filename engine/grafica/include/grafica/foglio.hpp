@@ -6,6 +6,8 @@
 #include <array>
 #include <cstdint>
 #include <map>
+#include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -34,7 +36,9 @@ void incolla(Tela& t, const Immagine& foglio, const std::vector<Vignetta>& strat
 
 class FoglioAuto {
 public:
-    static FoglioAuto carica(const std::string& cartella);   // alta_1 … bassa_10, ognuno .png e .fgl
+    // Un'auto intera sono 120 MB e un secondo di lettura. Chi la guida la vuole tutta subito; chi la guarda da fermo legge solo le pagine che gli servono
+    static FoglioAuto carica(const std::string& cartella);   // alta_1 … bassa_10, ognuno .png e .fgl: tutte, più di una alla volta
+    static FoglioAuto apri(const std::string& cartella);     // ogni pagina quando la si chiede; se ne manca una lo dice adesso
     struct Vista {
         Vignetta scocca;
         std::vector<std::array<std::vector<Vignetta>, 2>> cerchi;   // per ogni disegno di cerchio, ferme e in corsa: ombra, gomme, e sopra quello che è solo suo
@@ -43,12 +47,13 @@ public:
     struct Scelta { const Immagine* foglio; const Vista* vista; float misura; };
     // La vista disegnata più vicina a quella chiesta: gradi fra il muso e lo sguardo (+ a sinistra), pixel per metro
     Scelta scegli(bool alta, float gradi, float misura) const;
-    std::size_t viste() const { return viste_; }
+    std::size_t viste() const;                               // quelle già in memoria
 
 private:
-    struct Pagina { Immagine foglio; std::vector<Vista> viste; };
-    std::array<std::array<Pagina, scala_sprite::GRADINI>, 2> pagine_;     // bassa, alta
-    std::size_t viste_ = 0;
+    struct Pagina { std::string nome; std::once_flag letta; Immagine foglio; std::vector<Vista> viste; };
+    static void leggi(Pagina& p);
+    const Pagina& pagina(bool alta, int gradino) const;
+    std::array<std::array<std::shared_ptr<Pagina>, scala_sprite::GRADINI>, 2> pagine_;     // bassa, alta
 };
 
 // Alberi, pali, cartelli, rocce: ogni nome a più misure

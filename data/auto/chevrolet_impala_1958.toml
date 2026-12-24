@@ -1,0 +1,139 @@
+[auto]
+nome = "Impala Sport Coupe"
+marca = "Chevrolet"
+allestimento = "348 Turbo-Thrust da 250 CV, Powerglide a due marce, ponte 3,36"
+anno = 1958
+indice = 63
+
+[motore]
+sigla = "V8 348 Turbo-Thrust, serie W"
+cilindrata_cc = 5692
+cilindri = 8
+compressione = 9.5
+potenza_hp = 250
+potenza_giri = 4400
+coppia_lbft = 355
+coppia_giri = 2800
+resa = 0.68
+inerzia_kgm2 = 0.30
+minimo_giri = 475
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [1.82, 1.00]
+retromarcia = 1.82
+ponte = 3.36
+rendimento = 0.90
+tempo_cambiata_s = 0.60
+stallo_giri = 1900
+moltiplicazione = 2.1
+
+[telaio]
+massa_kg = 1711
+ripartizione_ant = 0.522
+passo_mm = 2985
+carreggiata_ant_mm = 1494
+carreggiata_post_mm = 1494
+baricentro_mm = 550
+lunghezza_mm = 5311
+larghezza_mm = 1974
+altezza_mm = 1417
+sbalzo_ant_mm = 905
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.5
+barra_n_mm = 3.5
+compressione_ns_m = 1100
+estensione_ns_m = 2600
+corsa_mm = 90
+centro_rollio_mm = 45
+antiaffondamento = 0.15
+cedevolezza_gradi_kn = 0.22
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.5
+compressione_ns_m = 1000
+estensione_ns_m = 2400
+corsa_mm = 100
+centro_rollio_mm = 370
+antiaffondamento = 0.70
+sterzata_rollio = 0.03
+
+[gomme]
+misura = "7.50-14"
+tipo = "tele incrociate"
+raggio_mm = 325
+carico_nominale_n = 4830
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 195
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.60
+massa_ant_kg = 9.5
+massa_post_kg = 8.5
+
+[aerodinamica]
+cx = 0.46
+area_m2 = 2.26
+portanza_ant = 0.14
+portanza_post = 0.06
+
+[sterzo]
+rapporto = 23
+angolo_massimo_gradi = 39
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 21.8
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.1
+
+[prove]
+da_0_a_60_s = [9.1, 10.1]
+tempi_mph = [30, 45, 60]
+tempi_s = [3.9, 6.3, 10.1]
+
+[fonti]
+motore = "A 250 CV a 4400, 355 libbre-piede a 2800, 9,5:1, 4,125 per 3,25 pollici: riquadro di Motor Life, gennaio 1958, https://www.55-57chevys.com/articles/580/58sty1.html ; stessi dati in Hot Rod, dicembre 1957, pp. 16-23: https://over-drive-magazine.com/document/1958-chevrolet-348-road-test-hot-rod-magazine/"
+"motore.resa" = "C tarata sulla sola velocità d'uscita (79 miglia/h) della prova Car Life 1961 della Impala sorella, stesso 348 da 250 CV con il Turboglide: https://55-57chevys.com/articles/613/61asty1.html ; la prova del 1958 resta verifica"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore; il solo albero pesa 61,5 libbre (Hot Rod, dicembre 1957)"
+"motore.minimo_giri" = "C stima"
+"motore.massimo_giri" = "C stima, punterie idrauliche"
+trasmissione = "A Powerglide 1,82 in ridotta e ponte 3,36 con tutti e due gli automatici: Hot Rod, dicembre 1957, pp. 18 e 23"
+"trasmissione.moltiplicazione" = "B 2,10 allo stallo: https://uniquecarsandparts.com.au/gm_powerglide"
+"trasmissione.stallo_giri" = "C fra 1800 e 2000 giri secondo un riassunto di ricerca che non dice né l'anno né il motore; valore scelto in mezzo"
+"trasmissione.rendimento" = "C stima, come gli altri automatici"
+"trasmissione.tempo_cambiata_s" = "C stima"
+telaio = "A passo 117,5, lunghezza 209,1, carreggiate 58,8 e 58,8: Hot Rod, dicembre 1957; larghezza 77,7 e altezza 55,8: Motor Life, gennaio 1958. Over-Drive scrive 56,4 di altezza, 348-409.com 55,7"
+"telaio.massa_kg" = "B 3684 libbre in ordine di marcia con il Turboglide (A, Motor Life, gennaio 1958) più le 88 che il Powerglide di ghisa pesa in più: https://ateupwithmotor.com/terms-technology-definitions/hydramatic-history-part-2/5/"
+"telaio.ripartizione_ant" = "A 51,9% davanti nella prova di Motor Life; i tre millesimi in più sono la differenza di peso fra i due cambi"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C molle elicoidali e barra stabilizzatrice sulle V8 (A, Hot Rod, dicembre 1957); rigidezze stimate"
+sospensioni_post = "C molle elicoidali, due bracci inferiori e uno superiore ad arco; l'affondamento quasi annullato in partenza è scritto in Hot Rod, dicembre 1957, i numeri sono stimati"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 7.50 x 14: https://over-drive-magazine.com/2022/10/13/1958-chevrolet-full-size-cars-fact-sheet ; l'auto di Motor Life montava le 8.00 x 14"
+"gomme.raggio_mm" = "A dalle 24,7 miglia/h ogni 1000 giri con ponte 3,08 e le stesse 7.50-14: Car Life 1961"
+"gomme.carico_nominale_n" = "A 4340 libbre per quattro 7.50-14: Car Life 1961"
+freni = "C forza e ripartizione stimate; tamburi da 11 pollici, ceppi larghi 2 davanti e 1,75 dietro, 157 pollici quadrati (A, Hot Rod, dicembre 1957, e Motor Life, gennaio 1958)"
+aerodinamica = "C Cx come le altre berline del gioco; con questo valore la sorella del 1961 sta a 0,7% dalla velocità d'uscita di Car Life"
+"aerodinamica.area_m2" = "B i 24,2 piedi quadrati di Car Life 1961 riportati a larghezza e altezza del 1958"
+sterzo = "A 23:1 totale, 5,2 giri da un fermo all'altro: Hot Rod, dicembre 1957; angolo ricavato dai giri e dai 41 piedi di diametro di volta di Motor Life"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "B 20 galloni: http://348-409.com/capacities.html"
+"liquidi.acqua_l" = "B 23 quarti con il riscaldamento: http://348-409.com/capacities.html"
+"liquidi.olio_valvola_bar" = "C 45 libbre, a memoria"
+prove = "A 10,1 s e tempi parziali: Motor Life, gennaio 1958, stesso motore e stesso ponte ma con il Turboglide, le 8.00-14 e le sospensioni pneumatiche. L'estremo basso è B: Motor Trend 1958, 348 automatico, poco più di 9 s secondo curbsideclassic.com, che non dice la potenza; il decimale viene dal progetto. Nessuna prova trovata con il Powerglide, né sul quarto di miglio"

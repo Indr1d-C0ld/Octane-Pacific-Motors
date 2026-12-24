@@ -1,0 +1,162 @@
+[auto]
+nome = "Charger 426 Hemi"
+marca = "Dodge"
+allestimento = "426 Street Hemi, TorqueFlite, ponte 3,23"
+anno = 1966
+indice = 66
+
+[motore]
+sigla = "V8 426 Street Hemi"
+cilindrata_cc = 6974
+cilindri = 8
+compressione = 10.25
+potenza_hp = 425
+potenza_giri = 5000
+coppia_lbft = 490
+coppia_giri = 4000
+resa = 0.76
+inerzia_kgm2 = 0.35
+minimo_giri = 900
+massimo_giri = 6400
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.23
+rendimento = 0.91
+tempo_cambiata_s = 0.35
+stallo_giri = 2300
+moltiplicazione = 2.2
+cambiate_giri = [6000, 6000]
+
+[telaio]
+massa_kg = 1887
+carico_prova_kg = 181
+ripartizione_ant = 0.539
+passo_mm = 2972
+carreggiata_ant_mm = 1511
+carreggiata_post_mm = 1486
+baricentro_mm = 547
+lunghezza_mm = 5171
+larghezza_mm = 1913
+altezza_mm = 1367
+sbalzo_ant_mm = 985
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20.7
+barra_n_mm = 8
+compressione_ns_m = 1400
+estensione_ns_m = 3200
+corsa_mm = 85
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.17
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 27.8
+compressione_ns_m = 1250
+estensione_ns_m = 2900
+corsa_mm = 95
+centro_rollio_mm = 285
+antiaffondamento = 0.40
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.75-14"
+tipo = "tele incrociate da alta velocità, Goodyear Blue Streak"
+raggio_mm = 318
+carico_nominale_n = 5650
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.13
+sensibilita_carico = 0.125
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 20.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.93
+ripartizione_ant = 0.60
+massa_ant_kg = 11
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.42
+area_m2 = 2.09
+portanza_ant = 0.16
+portanza_post = 0.28
+
+[sterzo]
+rapporto = 19.1
+angolo_massimo_gradi = 35
+
+[liquidi]
+serbatoio_l = 71.9
+acqua_l = 17.0
+olio_minimo_bar = 1.5
+olio_valvola_bar = 4.5
+
+[prove]
+da_0_a_60_s = 6.4
+quarto_miglio_s = 14.16
+quarto_miglio_mph = 96.15
+massima_mph = 134
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.7, 3.8, 5.1, 6.4, 8.0, 10.1, 12.2, 16.4]
+
+[fonti]
+motore = "A potenza, coppia, giri, compressione, corsa e alesaggio: Car Life, febbraio 1967, prova della Charger Hemi (meccanica invariata dal 1966), https://over-drive-magazine.com/document/1967-dodge-charger-hemi-road-test-car-life-magazine/ ; gli stessi valori nella scheda Dodge 1966, https://over-drive-magazine.com/2024/07/18/1966-dodge-mid-size-cars-fact-sheet/"
+"motore.resa" = "C tarata sulla velocità d'uscita del quarto di miglio di Car Life 2/67: con lo 0,80 comune usciva a 101,7 miglia/h contro 96,15. Quello scarto quindi non è una verifica"
+"motore.inerzia_kgm2" = "C stima, albero fucinato e pompa del convertitore"
+"motore.minimo_giri" = "A 900 giri con anticipo a zero gradi, Car Life 2/67"
+"motore.massimo_giri" = "C stima; Car Life cambiava a 6.000 giri «con prudenza»"
+trasmissione = "A rapporti 2,45 / 1,45 / 1, ponte 3,23 e leva sulla consolle: Car Life 2/67. Il 3,23 è quello di serie con l'automatico anche nel 1966 (Over-Drive, scheda Dodge 1966), che dà pure la retromarcia"
+"trasmissione.moltiplicazione" = "A 2,2 sulle Hemi del 1966, 2,0 dal 1967: Car Life 2/67, che lo ricorda dalla prova della Satellite del luglio 1966"
+"trasmissione.stallo_giri" = "C stima"
+"trasmissione.cambiate_giri" = "A i collaudatori tenevano la prima e la seconda fino a 6.000 giri con la leva: Car Life 2/67. Lasciato in D il cambio passava prima e il quarto di miglio saliva verso i 15 secondi"
+"trasmissione.rendimento" = "C stima, come per gli altri TorqueFlite"
+"trasmissione.tempo_cambiata_s" = "C stima, come per gli altri TorqueFlite"
+telaio = "A passo, lunghezza, larghezza, altezza (53,8 pollici) e carreggiate: Car Life 2/67. La scheda della Coronet dà 76,4 pollici di larghezza e 58,6 di carreggiata dietro"
+"telaio.massa_kg" = "A 4.160 libbre in ordine di marcia, Car Life 2/67; lo stesso valore in https://ateupwithmotor.com/model-histories/dodge-charger-1966-1967/"
+"telaio.carico_prova_kg" = "A 400 libbre fra due collaudatori, strumenti e pieno: 4.560 in prova, Car Life 2/67"
+"telaio.ripartizione_ant" = "A 53,9% davanti, Car Life 2/67"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza come sulla Mustang"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "A 118 libbre/pollice alla ruota con le barre da 0,92 e barra stabilizzatrice da 0,94 pollici: Car Life 2/67"
+"sospensioni_ant.barra_n_mm" = "C stima dal diametro"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+sospensioni_post = "A 159 libbre/pollice alla ruota, balestre da 58 per 2,5 pollici con due fogli in più della 383: Car Life 2/67"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima"
+"sospensioni_post.antiaffondamento" = "C stima, come per la Daytona"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle tele incrociate sportive degli anni Sessanta"
+"gomme.misura" = "B 7,75 x 14 Blue Streak, obbligatorie con la Hemi: Over-Drive, scheda Dodge 1966. La Charger della prova aveva la stessa misura in versione Power Cushion"
+"gomme.raggio_mm" = "C stima fra il raggio di una 7.75-14 schiacciata a 24 libbre e quello che si ricava dalle 22,4 miglia/h per 1.000 giri di Car Life (309 mm)"
+freni = "B tamburi da 11 pollici, larghi 3 davanti e 2,5 dietro, con servofreno: https://www.streetmusclemag.com/?p=29886"
+"freni.decelerazione_g" = "C stima. Con i dischi davanti, a richiesta, Car Life misurò 27 piedi/s² da 80 miglia/h, cioè 0,84 g"
+"freni.ripartizione_ant" = "C regola comune"
+"freni.massa_ant_kg" = "C stima, come per i tamburi da 11 della Daytona"
+"freni.massa_post_kg" = "C stima, come per i tamburi da 11 della Daytona"
+aerodinamica = "C area dalle misure esterne con la regola comune (Car Life calcola 22,5 piedi quadrati, 2,09 m²)"
+"aerodinamica.cx" = "C stima: il tetto a scivolo resiste meno di una Coronet, molto più della Daytona"
+"aerodinamica.portanza_post" = "C stima; che la coda si sollevasse ad alta velocità, fino a richiedere uno spoiler, è scritto in https://en.wikipedia.org/wiki/Dodge_Charger_(1966)"
+sterzo = "A 19,12:1 con servosterzo, Car Life 2/67; angolo stimato dal diametro di volta di 40,9 piedi"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit"
+"liquidi.serbatoio_l" = "A 19 galloni, Car Life 2/67"
+"liquidi.acqua_l" = "A 18 quarti, Car Life 2/67"
+"liquidi.olio_valvola_bar" = "A 45-65 libbre a 2.000 giri, Car Life 2/67"
+"liquidi.ebollizione_c" = "C tappo da 16 libbre, Car Life 2/67"
+prove = "A Car Life, febbraio 1967: Charger Hemi con TorqueFlite, ponte 3,23 autobloccante, dischi davanti, cambiate a mano a 6.000 giri, due persone a bordo. È il modello 1967, con la stessa meccanica del 1966. La velocità massima è quella a 6.000 giri"

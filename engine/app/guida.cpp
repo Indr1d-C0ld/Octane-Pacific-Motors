@@ -48,9 +48,22 @@ std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id) {
     static std::map<std::string, std::weak_ptr<const FoglioAuto>> letti;
     const std::lock_guard blocco(m);
     if (auto f = letti[id].lock()) return f;
-    auto f = std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + id));
+    auto f = std::make_shared<const FoglioAuto>(FoglioAuto::apri(DATI + "/sprite/auto/" + id));
     letti[id] = f;
     return f;
+}
+
+std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id) {
+    static std::mutex m;
+    static std::vector<std::pair<std::string, std::shared_ptr<const FoglioAuto>>> ultimi;   // l'ultimo usato in fondo
+    const std::lock_guard blocco(m);
+    if (const auto q = std::find_if(ultimi.begin(), ultimi.end(), [&](const auto& x) { return x.first == id; }); q != ultimi.end()) {
+        std::rotate(q, q + 1, ultimi.end());
+        return ultimi.back().second;
+    }
+    if (ultimi.size() >= 2) ultimi.erase(ultimi.begin());   // prima si fa posto, poi si legge
+    ultimi.emplace_back(id, std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + id)));
+    return ultimi.back().second;
 }
 
 Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C
@@ -144,7 +157,7 @@ void Mezzo::stanca() {
     fatica.km += v * dt * 1e-3, fatica.gomme += striscia * dt * 1e-6, fatica.giri += k * k * k * dt / 60;
     if (ultimi.freno > 0.02) fatica.freni += trattiene * v * dt * 1e-6;
     if (const double tot = st.marcia == 0 ? 0.0 : veicolo->rapporto(st.marcia); tot != 0)
-        fatica.frizione += std::abs(st.coppia_albero * s.trasmissione.ponte / tot * (st.omega_motore - 0.5 * (st.ruote[2].omega + st.ruote[3].omega) * tot)) * dt * 1e-6;
+        fatica.frizione += std::abs(st.coppia_albero * s.trasmissione.ponte / tot * (st.omega_motore - veicolo->omega_motrici() * tot)) * dt * 1e-6;
 }
 
 Comandi Mezzo::alla_linea(const ComandiGiocatore& g) const {
@@ -250,7 +263,7 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
     };
     const std::string mio = mia.colore.empty() ? io_.modello.colore : mia.colore;
     prepara(io_, mio, VERNICE_A, mia.veste);
-    io_.sprite = fogli_di(mia.id);
+    io_.sprite = fogli_interi(mia.id);
     cofano_ = Immagine::png(DATI + "/sprite/auto/" + mia.id + "/cofano.png");
     if (rivale) {
         rivale_ = std::make_unique<Mezzo>(*rivale, percorso_, *luogo_, luogo_->ripresa().corsia_sua);
@@ -258,7 +271,7 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
         if (rivale->id == mia.id && tinta == mio)   // due auto uguali non si presentano dello stesso colore
             for (const auto& [n, c] : rivale_->modello.colori) if (n != mio) tinta = n;
         prepara(*rivale_, tinta, VERNICE_B, rivale->veste);
-        rivale_->sprite = fogli_di(rivale->id);
+        rivale_->sprite = fogli_interi(rivale->id);
         rivale_->colloca(partenza + davanti, lancio);
     }
     io_.colloca(partenza, lancio);

@@ -20,6 +20,7 @@ import numpy as np
 import palette
 
 RADICE = Path(__file__).resolve().parents[2]
+DATI = Path(__import__("os").environ.get("DATI", RADICE / "data"))          # un'altra cartella di dati: per le auto ancora in lavorazione
 OFFICINA = Path(__import__("os").environ.get("OFFICINA", RADICE / "engine/build/app/officina"))
 RAMPE = "SISTEMA ASFALTO NEUTRO TERRA PAGLIA VERDE CIPRESSO MARE CIELO NUVOLE CROMO VETRO VERNICE_A VERNICE_B VERNICE_C LUCI".split()
 R = {n: i for i, n in enumerate(RAMPE)}
@@ -216,7 +217,7 @@ def tavolozza(scheda=None, veste=""):
 
 
 def scheda(id_):
-    return tomllib.loads((RADICE / f"data/modelli/{id_}.toml").read_text())
+    return tomllib.loads((DATI / f"modelli/{id_}.toml").read_text())
 
 
 def chiama(*argomenti):
@@ -369,7 +370,7 @@ def fogli_auto(id_, processi=8):
     print(f"{id_}: {len(viste)} viste, {peso / 1e6:.2f} MB")
 
 
-USCITA = RADICE / "data/sprite/auto"
+USCITA = DATI / "sprite/auto"
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--prova"]:
@@ -378,6 +379,6 @@ if __name__ == "__main__":
         for id_ in sys.argv[2:]:
             cofano(id_)
     else:
-        for id_ in sys.argv[1:] or sorted(p.stem for p in (RADICE / "data/modelli").glob("*.toml")):
+        for id_ in sys.argv[1:] or sorted(p.stem for p in (DATI / "modelli").glob("*.toml")):
             cofano(id_)
             fogli_auto(id_)

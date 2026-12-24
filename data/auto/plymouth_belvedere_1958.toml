@@ -1,0 +1,144 @@
+[auto]
+nome = "Belvedere Sport Coupe"
+marca = "Plymouth"
+allestimento = "V8 350 Golden Commando, due quadricorpo, TorqueFlite a pulsanti"
+anno = 1958
+indice = 64
+
+[motore]
+sigla = "V8 350 Golden Commando"
+cilindrata_cc = 5737
+cilindri = 8
+compressione = 10.0
+potenza_hp = 305
+potenza_giri = 5000
+coppia_lbft = 370
+coppia_giri = 3600
+resa = 0.80
+inerzia_kgm2 = 0.27
+minimo_giri = 550
+massimo_giri = 5500
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.31
+rendimento = 0.90
+tempo_cambiata_s = 0.50
+stallo_giri = 2000
+moltiplicazione = 2.2
+cambiate_giri = [4900, 4000]
+
+[telaio]
+massa_kg = 1751
+ripartizione_ant = 0.56
+passo_mm = 2997
+carreggiata_ant_mm = 1547
+carreggiata_post_mm = 1514
+baricentro_mm = 555
+lunghezza_mm = 5232
+larghezza_mm = 2014
+altezza_mm = 1374
+sbalzo_ant_mm = 833
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20
+barra_n_mm = 4
+compressione_ns_m = 1150
+estensione_ns_m = 2800
+corsa_mm = 90
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.17
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 21
+compressione_ns_m = 1050
+estensione_ns_m = 2600
+corsa_mm = 100
+centro_rollio_mm = 280
+antiaffondamento = 0.35
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "8.00-14"
+tipo = "tele incrociate"
+raggio_mm = 333
+carico_nominale_n = 5200
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.85
+ripartizione_ant = 0.60
+massa_ant_kg = 10
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.48
+area_m2 = 2.24
+portanza_ant = 0.14
+portanza_post = 0.07
+
+[sterzo]
+rapporto = 19.1
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 16.0
+olio_minimo_bar = 1.4
+olio_valvola_bar = 4.1
+
+[prove]
+da_0_a_60_s = 7.7
+quarto_miglio_s = 16.1
+quarto_miglio_mph = 86.5
+massima_mph = [114, 120.6]
+tempi_mph = [45, 60]
+tempi_s = [5.2, 7.7]
+
+[fonti]
+motore = "B Over-Drive, scheda Plymouth 1958 (350 da 4,06 x 3,38 pollici, 10,0:1, 305 CV a 5000, 370 libbre-piede a 3600): https://over-drive-magazine.com/2026/02/04/1958-plymouth-fact-sheet/"
+"motore.cilindrata_cc" = "B calcolata da alesaggio e corsa: 350,0 pollici cubi"
+"motore.resa" = "C valore comune degli anni Sessanta, non tarato"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore"
+"motore.minimo_giri" = "C stima"
+"motore.massimo_giri" = "C le punterie idrauliche reggono ben oltre 5000 giri secondo Sports Cars Illustrated, marzo 1958; il limite scritto qui è prudente"
+trasmissione = "A rapporti TorqueFlite e ponte 3,31 dell'auto provata da Motor Trend, gennaio 1958, pp. 53-61: https://over-drive-magazine.com/wp-content/uploads/2025/09/1958-01-MT-1958-Chevrolet-Ford-Plymouth-Test-1-10.pdf"
+"trasmissione.ponte" = "A 3,31, l'auto di Motor Trend; sulla Belvedere TorqueFlite di serie era 3,15 (B, Over-Drive), 3,31 a richiesta"
+"trasmissione.retromarcia" = "B https://over-drive-magazine.com/2026/02/04/1958-plymouth-fact-sheet/"
+"trasmissione.stallo_giri" = "C stima"
+"trasmissione.moltiplicazione" = "C stima, come l'Imperial 1961"
+"trasmissione.cambiate_giri" = "A dalle velocità di cambiata a tutto gas di Motor Trend: prima fino a 45-50 miglia/h, terza inserita a circa 60"
+telaio = "A misure, peso con i pieni (3860 libbre) e ripartizione 56/44 di Motor Trend, gennaio 1958, sulla Fury: stessa scocca a due porte e stesso motore"
+"telaio.altezza_mm" = "A 54,1 pollici, Motor Trend; le 56,6 dei listini sono della berlina"
+"telaio.sbalzo_ant_mm" = "A per differenza: lunghezza meno passo meno lo sbalzo posteriore di 55,2 pollici di Motor Trend"
+"telaio.baricentro_mm" = "C stima: cinque centimetri sotto le berline del periodo, come il tetto"
+sospensioni_ant = "C barre di torsione longitudinali; rigidezze stimate"
+sospensioni_post = "C balestre a cinque o sei foglie; rigidezze stimate"
+gomme = "C coefficienti stimati, comuni alle tele incrociate"
+"gomme.misura" = "A 8.00 x 14 sull'auto di Motor Trend; sulla Belvedere erano a richiesta, di serie le 7.50 x 14 (B, Over-Drive)"
+"gomme.raggio_mm" = "A dalle 20,9 miglia/h ogni 1000 giri con ponte 3,73 di Sports Cars Illustrated, marzo 1958: https://over-drive-magazine.com/wp-content/uploads/2026/02/1958-03-SCI-1958-Plymouth-Fury-Test-1-6.pdf"
+freni = "A tamburi da 11 x 2 pollici; decelerazione 0,85 g alla prima di dieci frenate, Sports Cars Illustrated, marzo 1958"
+"freni.ripartizione_ant" = "C valore comune"
+"freni.massa_ant_kg" = "C stima"
+"freni.massa_post_kg" = "C stima"
+aerodinamica = "C stima; area dalla regola comune 0,81 x larghezza x altezza"
+sterzo = "A 19,1 totale con servosterzo, Motor Trend, gennaio 1958; angolo stimato dal cerchio di sterzata"
+"sterzo.angolo_massimo_gradi" = "C stima, dai 42,3 piedi di Motor Trend"
+liquidi = "C stime comuni: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "A 20 galloni, Sports Cars Illustrated, marzo 1958"
+prove = "A Motor Trend, gennaio 1958, Fury 305 CV con TorqueFlite e ponte 3,31: stessa meccanica, stessa scocca"
+"prove.massima_mph" = "A 114 di Sports Cars Illustrated con cambio manuale e ponte 3,73; B 120,6 di Road & Track, marzo 1958, citata da altri"

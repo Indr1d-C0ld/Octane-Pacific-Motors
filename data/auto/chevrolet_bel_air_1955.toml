@@ -1,0 +1,137 @@
+[auto]
+nome = "Bel Air Sport Coupe"
+marca = "Chevrolet"
+allestimento = "265 Power Pack, 3 marce con overdrive, ponte 4,11"
+anno = 1955
+indice = 62
+
+[motore]
+sigla = "V8 265 Turbo-Fire Power Pack, RPO 410"
+cilindrata_cc = 4344
+cilindri = 8
+compressione = 8.0
+potenza_hp = 180
+potenza_giri = 4600
+coppia_lbft = 260
+coppia_giri = 2800
+resa = 0.80
+inerzia_kgm2 = 0.19
+minimo_giri = 475
+massimo_giri = 5500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.00, 0.70]
+retromarcia = 2.94
+ponte = 4.11
+rendimento = 0.93
+tempo_cambiata_s = 0.60
+frizione_nm = 470
+
+[telaio]
+massa_kg = 1500
+ripartizione_ant = 0.54
+passo_mm = 2921
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1494
+baricentro_mm = 575
+lunghezza_mm = 4968
+larghezza_mm = 1880
+altezza_mm = 1505
+sbalzo_ant_mm = 820
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17
+barra_n_mm = 3.5
+compressione_ns_m = 950
+estensione_ns_m = 2100
+corsa_mm = 95
+centro_rollio_mm = 40
+antiaffondamento = 0.25
+cedevolezza_gradi_kn = 0.3
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.6
+compressione_ns_m = 850
+estensione_ns_m = 1950
+corsa_mm = 100
+centro_rollio_mm = 280
+antiaffondamento = 0.35
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate"
+raggio_mm = 340
+carico_nominale_n = 5500
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 19
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.60
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.29
+portanza_ant = 0.15
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 25.7
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 16.1
+termostato_c = 77
+ebollizione_c = 111
+olio_minimo_bar = 0.8
+olio_valvola_bar = 2.8
+
+[prove]
+da_0_a_60_s = 9.7
+quarto_miglio_s = [17.2, 17.4]
+massima_mph = 104.7
+
+[fonti]
+motore = "B potenza, coppia, giri, compressione, alesaggio e corsa (3,75 x 3,00 pollici): https://over-drive-magazine.com/2023/05/23/1955-chevrolet-full-size-cars-fact-sheet e https://over-drive-magazine.com/2023/03/30/1955-1962-chevrolet-small-block-v-8"
+"motore.resa" = "C regola comune: 0,80 dal valore lordo al volano con gli accessori. Non tarata su questa auto"
+"motore.inerzia_kgm2" = "C stima: volano e albero di un V8 piccolo, poco sopra il sei cilindri di pari cilindrata"
+"motore.minimo_giri" = "C a memoria, regolazione da manuale d'officina: da verificare"
+"motore.massimo_giri" = "C dedotto: la Road & Track cambiava a 5.200 giri e la massima cadeva a circa 5.400 (https://www.usacarworld.com/member-blog-posts/55-chev-bel-air); punterie idrauliche"
+trasmissione = "B tre marce 2,94 / 1,68 / 1, retromarcia 2,94, sovramarcia Borg-Warner 0,70, ponte 4,11 con la sovramarcia: https://over-drive-magazine.com/2023/05/23/1955-chevrolet-full-size-cars-fact-sheet e https://www.oldcarsweekly.com/features/the-1955-chevrolet-design-story-part-ii"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima. La prova lamentava il leveraggio al piantone e stimava mezzo secondo di guadagno con uno migliore: https://simanaitissays.com/2025/01/07/a-hot-55-chevy-and-more/"
+"trasmissione.frizione_nm" = "C stima: 1,33 volte la coppia lorda"
+telaio = "B passo 115, lunghezza 195,6, carreggiate 58 e 58,8 pollici: https://over-drive-magazine.com/2023/05/23/1955-chevrolet-full-size-cars-fact-sheet"
+"telaio.larghezza_mm" = "B 74 pollici: https://www.thehenryford.org/collections/explore/artifact/142552. La scheda di Over-Drive scrive 72,5: dato discorde"
+"telaio.massa_kg" = "C somma: 3.165 libbre di spedizione per l'hardtop (https://www.thehenryford.org/collections/explore/artifact/142552) più benzina, acqua e sovramarcia, circa 3.307. Altri riassunti vanno da 3.175 a 3.456"
+"telaio.altezza_mm" = "C a memoria, 59,2 pollici per l'hardtop; la berlina e le schede generali danno 60,4-60,5"
+"telaio.ripartizione_ant" = "C stima"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio sulle fotografie"
+sospensioni_ant = "C molla dal carico di un ricambio (325 libbre per pollice alla molla) ridotta alla ruota; barra, ammortizzatori e corse stimati"
+sospensioni_post = "C balestre da 112 libbre per pollice, dato di un ricambista; quattro foglie sulle coupé (https://www.oldcarsweekly.com/features/the-1955-chevrolet-design-story-part-ii); il resto stimato"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Cinquanta"
+"gomme.misura" = "B 6.70 x 15 senza camera d'aria, di serie: https://over-drive-magazine.com/2023/05/23/1955-chevrolet-full-size-cars-fact-sheet"
+"gomme.raggio_mm" = "C calcolato: 104,7 miglia/h a circa 5.400 giri in presa diretta con ponte 4,11 (https://www.usacarworld.com/member-blog-posts/55-chev-bel-air) danno 340 mm"
+freni = "C tamburi da 11 pollici autoavvolgenti; decelerazione e ripartizione stimate"
+aerodinamica = "C area 0,81 per larghezza per altezza; Cx e portanza stimati"
+sterzo = "B 25,7:1 senza servosterzo (https://www.oldcarsweekly.com/features/the-1955-chevrolet-design-story-part-ii); la prova contava circa quattro giri e mezzo da un fermo all'altro (https://simanaitissays.com/2025/01/07/a-hot-55-chevy-and-more/). Angolo stimato"
+liquidi = "C stime comuni: termostato, ebollizione, pressioni dell'olio. Acqua 17 quarti a memoria, da verificare"
+"liquidi.serbatoio_l" = "B 16 galloni, dal catalogo di un ricambista (JEGS)"
+prove = "B Road & Track, febbraio 1955, letta nei riassunti: 0-60 in 9,7 s e quarto in 17,4 s (https://www.chevyhardcore.com/news/throwback-thursday-fins-are-king-doo-wop-is-on-the-air-and-kermit-the-frog-is-born-its-1955/); 17,2 s e 104,7 miglia/h di media nei due sensi (https://www.usacarworld.com/member-blog-posts/55-chev-bel-air). Era una due porte col montante, Power Pack, sovramarcia e ponte 4,11; velocità d'uscita non trovata"

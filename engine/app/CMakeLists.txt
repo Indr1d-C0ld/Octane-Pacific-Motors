@@ -32,7 +32,9 @@ foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liq
   add_test(NAME grafica_${gruppo} COMMAND prove_grafica "--test-case=${gruppo}:*")
   set_tests_properties(grafica_${gruppo} PROPERTIES FAIL_REGULAR_EXPRESSION "test cases: +0 ")   # un gruppo vuoto non è un gruppo riuscito
 endforeach()
-foreach(id ford_v8_tudor_1932 plymouth_valiant_v200_1961 chrysler_imperial_1961 chevrolet_corvette_sting_ray_1963 ford_mustang_fastback_1965 dodge_charger_daytona_1969)
+file(GLOB AUTO CONFIGURE_DEPENDS ../../data/modelli/*.toml)      # chi ha la carrozzeria ha anche le sue prove
+foreach(modello ${AUTO})
+  get_filename_component(id ${modello} NAME_WE)
   add_test(NAME grafica_strada_${id} COMMAND prove_grafica "--test-case=strada:*")
   set_tests_properties(grafica_strada_${id} PROPERTIES ENVIRONMENT "OCTANE_AUTO=${id}")
   add_test(NAME grafica_stile_${id} COMMAND prove_grafica "--test-case=stile:*")

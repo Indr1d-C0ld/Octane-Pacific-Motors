@@ -12,6 +12,7 @@ di indici della tavolozza: non c'è mai un colore di passaggio. Luce in alto a s
 Un disegno nuovo: una funzione con il nome dell'id, che riceve l'icona e il grado (per le imprese solo l'icona).
 """
 import math
+import os
 import sys
 import tomllib
 from pathlib import Path
@@ -57,6 +58,7 @@ MAT = {
     "pelle2": r((TERRA, 2), (TERRA, 4), (LUCI, 6), (LUCI, 7), (LUCI, 10), (LUCI, 11), (LUCI, 13)), "osso": r((TERRA, 5), (LUCI, 10), (LUCI, 12), (LUCI, 13), (LUCI, 14), S(2), (NEUTRO, 15)),
     "jeans": di(MARE, 1, 3, 4, 5, 6, 8, 10), "sabbia": r((TERRA, 5), (TERRA, 7), (LUCI, 10), (PAGLIA, 9), (PAGLIA, 11), (PAGLIA, 13), (PAGLIA, 14)),
 }
+DATI = Path(os.environ.get("DATI", RADICE / "data"))          # si può provare su un'altra cartella dei dati
 NERO, BIANCO, AVORIO = c(*S(6)), c(NEUTRO, 15), c(*S(2))
 ROSSO, CORALLO, SABBIA, CREMA, TURCHESE, ACQUA = (c(*S(i)) for i in (7, 8, 3, 9, 12, 10))
 VERDE_VIVO, AMBRA = c(VERDE, 10), c(PAGLIA, 11)
@@ -80,7 +82,7 @@ LUCE = np.array([i if i < 16 or i >= 240 else i // 16 * 16 + min(15, i % 16 + 2)
 CIFRE = {k: v.split("/") for k, v in {
     "0": "###/#.#/#.#/#.#/###", "1": ".#./##./.#./.#./###", "2": "###/..#/###/#../###", "3": "###/..#/.##/..#/###", "4": "#.#/#.#/###/..#/..#", "5": "###/#../###/..#/###", "6": "###/#../###/#.#/###",
     "7": "###/..#/.#./.#./.#.", "8": "###/#.#/###/#.#/###", "9": "###/#.#/###/..#/###", "R": "##./#.#/##./#.#/#.#", "N": "#..#/##.#/#.##/#..#/#..#", "D": "##./#.#/#.#/#.#/##.", "L": "#../#../#../#../###", "P": "##./#.#/##./#../#..",
-    "E": "###/#../##./#../###", "F": "###/#../##./#../#..", "H": "#.#/#.#/###/#.#/#.#", "V": "#.#/#.#/#.#/#.#/.#.", "Z": "###/..#/.#./#../###", "S": ".##/#../.#./..#/##.", "A": ".#./#.#/###/#.#/#.#", "K": "#.#/#.#/##./#.#/#.#",
+    "E": "###/#../##./#../###", "F": "###/#../##./#../#..", "H": "#.#/#.#/###/#.#/#.#", "V": "#.#/#.#/#.#/#.#/.#.", "Z": "###/..#/.#./#../###", "S": ".##/#../.#./..#/##.", "A": ".#./#.#/###/#.#/#.#", "I": "###/.#./.#./.#./###", "K": "#.#/#.#/##./#.#/#.#",
     "T": "###/.#./.#./.#./.#.", "O": "###/#.#/#.#/#.#/###", "$": ".##/#../.#./..#/##.", "?": "##./..#/.#./.../.#.", ".": "./././././#".replace("/./#", "/#"), "+": ".../.#./###/.#./...", "-": ".../.../###/.../...", " ": "../../../../..", "G": "###/#../#.#/#.#/###", "M": "#...#/##.##/#.#.#/#...#/#...#",
 }.items()}
 
@@ -601,6 +603,107 @@ def daytona(s, mat="arancio", scia=False, numero=None):
     ruota(s, -11.4, -3.6, 4), ruota(s, 10.6, -3.6, 4)
     if numero:
         s.t(0, -6.4, numero, BIANCO)
+
+
+def deuce(s, mat="nero", fiamme=False, righe=False, tetto=None):
+    """La coupé del '32 da hot rod: niente parafanghi, tetto abbassato, motore scoperto, gomme grosse dietro."""
+    s.p([(-15, -4), (-16.4, -9), (-14.6, -12.4), (-11.4, -13), (-10.4, -17.6), (-8.6, -18.8), (0, -18.8), (2, -17.4), (3.4, -12.6), (4, -4)], mat, b=2.6)
+    if tetto:
+        s.p([(-10, -17.4), (-8.6, -18.8), (0, -18.8), (1.6, -17.4)], tetto, b=1, s=0)
+    s.p([(-8.8, -16.8), (-4.4, -16.8), (-4.4, -13.4), (-9.6, -13.4)], "vetro", b=1), s.p([(-3, -16.8), (0.4, -16.8), (1.8, -13.4), (-3, -13.4)], "vetro", b=1)
+    s.l(3.8, -12, 3.8, -5, 1, STACCO[MAT[mat][2]], s=0)
+    s.p([(4, -5), (4, -11.6), (13.4, -10.8), (13.4, -5)], mat, b=1.6)
+    if fiamme:
+        s.p([(13.4, -10.6), (13.4, -5), (9, -5), (5, -5.8), (8, -6.8), (1, -7.8), (7, -8.8), (0, -10.2), (8, -10.6)], AMBRA, s=0), s.p([(13.4, -9), (13.4, -5.8), (10, -6), (10, -7.8), (7, -8), (11, -9)], ROSSO, s=0)
+    else:
+        s.r(5.4, -10, 6.4, 3.6, "acciaio", b=1, t=0.6)          # il motore a vista, con i tubi
+        for i in range(3):
+            s.d(6 + i * 2, -9.4, MAT["ferro"][1], 1, 3)
+    if righe:
+        s.via([(-14, -9.6), (-6, -8.6), (3, -8.4)], 1, ROSSO, s=0)
+    s.p([(13.4, -12.4), (16, -11.8), (16, -4), (13.4, -4)], "argento", b=1.2), s.e(17.2, -9, 1.7, mat="argento")
+    s.r(-9, -4.4, 20, 1.4, "nero", b=1), s.via([(8, -6), (2, -3.6), (-6, -3.2)], 1.4, "argento")
+    ruota(s, -11, -5.4, 5.8, "rosso", righe), ruota(s, 12, -4, 4, "rosso", righe)
+
+
+def belair(s, mat="turchese", tetto="bianco", gasser=False):
+    """La Bel Air del '55: la fiancata a due tinte, il fanale con la palpebra, la calandra a griglia."""
+    if gasser:
+        s.via([(6, -3), (14, -1.6)], 1.6, "acciaio")
+    s.p([(-12.6, -10), (-8.4, -16), (4.4, -16), (9, -10)], tetto, b=2)
+    s.p([(-9.6, -10.6), (-6.8, -14.2), (-2, -14.2), (-2, -10.6)], "vetro", b=1), s.p([(-0.8, -14.2), (3.8, -14.2), (6.6, -10.6), (-0.8, -10.6)], "vetro", b=1)
+    s.p([(-20.4, -10.6), (-17.6, -11.4), (9, -11), (18.6, -10.4), (20.4, -8.6), (20.2, -3.2), (-19.4, -3.2), (-20.6, -5.4)], mat, b=2.6)
+    s.p([(-20, -10.4), (-12.4, -10.8), (-10, -7.6), (-20.4, -6.6)], tetto, b=1.4, s=0), s.via([(-20, -6.6), (-10, -7.4), (-12.4, -10.6)], 1, "argento", s=0), s.via([(-9, -7.4), (18, -7.6)], 1, "argento", s=0)
+    s.e(18.8, -8.6, 1.7, mat="carta"), s.p([(-21, -10.4), (-19, -10.6), (-19.2, -7), (-21, -7.2)], "rosso", b=1)
+    s.r(17.4, -5.4, 4, 1.8, "argento", b=1), s.r(-21.6, -5.4, 4, 1.8, "argento", b=1)
+    ruota(s, -11.6, -3.6, 4.2, fascia=not gasser), ruota(s, 12.6, -3.6 if not gasser else -2, 4.2 if not gasser else 3.4, fascia=not gasser)
+
+
+def impala58(s, mat="rosso", tetto="bianco", giu=0.0):
+    """La '58: larga e lunga, i fari doppi, il parafango posteriore a gabbiano; `giu` è quanto si è seduta sulle sospensioni ad aria."""
+    for x in (-13, 13):
+        ruota(s, x, -3.6, 4.2, fascia=True)
+    y = giu
+    s.p([(-10.6, -10 + y), (-6.6, -15.6 + y), (3.6, -15.6 + y), (9.6, -10 + y)], tetto, b=2)
+    s.p([(-7.4, -10.6 + y), (-4.8, -14 + y), (-0.8, -14 + y), (-0.8, -10.6 + y)], "vetro", b=1), s.p([(0.4, -14 + y), (3.2, -14 + y), (7.2, -10.6 + y), (0.4, -10.6 + y)], "vetro", b=1)
+    corpo = s.M_p([(-22, -9.4 + y), (-19, -11.2 + y), (-10, -10.6 + y), (12, -10.6 + y), (21, -9.6 + y), (22.4, -7.4 + y), (22, -3 + y * 0.6), (-21.6, -3 + y * 0.6), (-22.8, -5.6 + y)])
+    for x in (-13, 13):
+        corpo &= ~(s.M_e(x, -3.6, 4.8 - y * 0.5) & (s.V > -7 + y))
+    s.metti(corpo, mat, 2.6)
+    s.via([(-21, -8 + y), (-12, -9.4 + y), (-6, -7 + y), (20, -7.4 + y)], 1, "argento", s=0)
+    s.e(20.8, -7.8 + y, 1.4, mat="carta"), s.e(18.4, -7.8 + y, 1.2, mat="carta"), s.e(-21.8, -7 + y, 1.2, mat="rosso"), s.r(18.6, -5 + y * 0.8, 4.4, 1.7, "argento", b=1), s.r(-23, -5 + y * 0.8, 4.4, 1.7, "argento", b=1)
+
+
+def belvedere(s, mat="sabbia", tetto="bianco", numero=None):
+    """La Belvedere del '58: la pinna che parte da metà fiancata e sale fino in coda, il fregio dorato a freccia."""
+    s.p([(-10.6, -10), (-5.8, -15.6), (4, -15.6), (9.4, -10)], tetto, b=2)
+    s.p([(-7.6, -10.6), (-4.6, -14), (-0.8, -14), (-0.8, -10.6)], "vetro", b=1), s.p([(0.4, -14), (3.6, -14), (7, -10.6), (0.4, -10.6)], "vetro", b=1)
+    s.p([(-22, -17), (-19.4, -16.6), (-4, -10.8), (11, -10.6), (19.6, -9.8), (21, -8), (20.6, -3), (-20, -3), (-21.6, -5.4), (-20.6, -9.6)], mat, b=2.6)
+    s.p([(-20, -12.6), (-14, -11), (4, -8), (-14, -6.6), (-19.6, -6.4)], "ottone", b=1, s=0), s.via([(-20, -12.6), (4, -8), (-19.6, -6.4)], 1, "argento", s=0), s.via([(4, -8), (19, -7.8)], 1, "argento", s=0)
+    s.p([(-21.6, -15.4), (-20, -14.8), (-20, -10.4), (-21, -10)], "rosso", b=1)
+    s.e(19.4, -7.4, 1.4, mat="carta"), s.e(17, -7.6, 1.1, mat="carta"), s.r(17.4, -4.8, 4.2, 1.6, "argento", b=1), s.r(-22, -4.8, 4.2, 1.6, "argento", b=1)
+    ruota(s, -12.6, -3.6, 4, fascia=True), ruota(s, 12.4, -3.6, 4, fascia=True)
+    if numero:
+        s.e(0, -7, 4.2, mat=BIANCO), s.t(0, -6.8, numero, NERO)
+
+
+def gto(s, mat="blu", primer=False, scia=False):
+    """La GTO del '66: il fianco a bottiglia, i montanti che proseguono fino in coda, il muso con i fari sovrapposti."""
+    s.p([(-15.6, -10), (-6.4, -15.4), (2.6, -15.4), (8.6, -10)], mat, b=2)
+    s.p([(-3.2, -14), (2, -14), (6, -10.4), (-3.2, -10.4)], "vetro", b=1), s.p([(-4.4, -14), (-4.4, -10.4), (-7.6, -10.4), (-6.4, -13)], "vetro", b=1)
+    s.piena([(-20.8, -9.8), (-16, -11.4), (-9, -10.8), (-2, -9.6), (6, -10.2), (13, -10.8), (19.6, -10.2), (20.8, -7), (19.4, -3), (0, -2.8), (-19, -3), (-20.8, -6)], mat, b=2.6)
+    if primer:          # il parafango e la portiera ancora da verniciare
+        s.metti(s.M_p([(3, -12), (22, -12), (22, -2), (6, -2)]) & (s.M_p([(-21, -11.4), (21, -11.4), (21, -3), (-21, -3)])), "grigio", 2, s=0, su=True), s.r(-9, -9.4, 7.4, 5.8, "ferro", b=1, s=0, su=True)
+    s.r(-7, -4.8, 14, 1, "argento", b=1, s=0), s.l(9, -7, 13, -7, 1, NERO, s=0)
+    s.e(19.2, -8.8, 1.2, mat="carta"), s.e(19.4, -6.2, 1.2, mat="carta"), s.r(-21.2, -8.4, 1.4, 1.2, "rosso", b=1), s.r(-21.2, -6.4, 1.4, 1.2, "rosso", b=1)
+    ruota(s, -11.8, -3.6, 4.2), ruota(s, 12.2, -3.6, 4.2)
+    s.a(-11.8, -3.6, 3.2, 0, 360, 1, c(LUCI, 3), s=0), s.a(12.2, -3.6, 3.2, 0, 360, 1, c(LUCI, 3), s=0)          # la riga rossa sulle gomme
+
+
+def charger66(s, mat="argento", numero=None, spoiler=False):
+    """La prima Charger: un tetto solo dal parabrezza alla coda, il muso verticale tutto griglia."""
+    s.p([(-19.4, -9.8), (-7, -15.8), (2, -15.8), (8.4, -10)], mat, b=2)
+    s.p([(-2.4, -14.4), (1.6, -14.4), (6, -10.4), (-2.4, -10.4)], "vetro", b=1), s.p([(-3.6, -14.4), (-3.6, -10.4), (-10.4, -10.4), (-6.8, -13.8)], "vetro", b=1)
+    s.p([(-21.4, -9.6), (-19, -10.6), (9, -10.6), (20, -10.2), (21.4, -9), (20.2, -3), (-20.4, -3), (-21.8, -5.4)], mat, b=2.6)
+    s.via([(-20.6, -7.2), (19.8, -7.4)], 1, STACCO[MAT[mat][2]], s=0), s.r(19.6, -9.4, 1.6, 4.4, "ferro", b=1), s.r(-22, -8.6, 1.6, 2.8, "rosso", b=1)
+    s.r(18.6, -4.8, 3.6, 1.6, "argento", b=1), s.r(-22, -4.8, 3.6, 1.6, "argento", b=1)
+    if spoiler:
+        s.p([(-22.4, -12), (-18, -11), (-18, -9.8), (-21.6, -9.8)], "nero", b=1)
+    ruota(s, -12, -3.6, 4.2), ruota(s, 12.2, -3.6, 4.2)
+    if numero:
+        s.e(-0.6, -6.8, 4.4, mat=BIANCO), s.t(-0.4, -6.6, numero, NERO)
+
+
+def tre_carburatori(s, x, y, filtri=False, aperte=False):
+    """Tre doppi corpi in fila sul collettore."""
+    s.p([(x - 17, y), (x + 17, y), (x + 14, y - 4), (x - 14, y - 4)], "ferro", b=1.4), s.via([(x - 13, y - 7), (x + 13, y - 7)], 1, "argento", s=0)
+    for i in (-1, 0, 1):
+        X = x + i * 10.4
+        s.r(X - 3.4, y - 10.4, 6.8, 7, "ottone", b=1.4), s.d(X - 1.4, y - 7.6, MAT["ottone"][6], 2, 1)
+        if filtri:
+            s.r(X - 4.2, y - 15, 8.4, 4.4, "argento", b=1.6, rad=1), s.r(X - 3.4, y - 13, 6.8, 1, c(CROMO, 3), s=0), s.r(X - 1, y - 16.4, 2, 1.6, "ottone", b=1)
+        else:
+            s.e(X, y - 12, 4.6, 2.6 if aperte else 1.8, "argento", b=1.4), s.e(X, y - 12, 3.2, 1.6 if aperte else 0.9, NERO, s=0)
 
 
 S13 = c(*S(13))
@@ -1248,25 +1351,34 @@ def testa(s, x, y, chi):
         s.r(x - 5, y - 3, 2, 8, MAT[cap][cap2], s=0), s.r(x + 3, y - 3, 2, 8, MAT[cap][cap2], s=0)
     if segno == "berretto":
         s.r(x - 5, y - 3, 10, 1.4, BIANCO, s=0), s.r(x - 3.4, y - 5.4, 7, 2.6, ROSSO, s=0)
+    if segno == "visiera":
+        s.r(x - 5, y - 6.4, 10, 3.4, MAT["petrolio"][4], s=0), s.r(x - 4, y - 3.4, 9, 1.2, NERO, s=0), s.d(x - 0.5, y - 5.6, AMBRA, 2, 2)
+    if segno == "ciuffo":
+        s.p([(x - 5, y - 1), (x - 5, y - 6), (x + 2, y - 7), (x + 5, y - 4), (x - 1, y - 3)], MAT[cap][cap2], s=0)
+    if segno == "caschetto":
+        s.r(x - 4.6, y - 3.4, 9.2, 2, MAT[cap][cap2], s=0), s.r(x - 5, y - 3, 1.6, 4, MAT[cap][cap2], s=0), s.r(x + 3.4, y - 3, 1.6, 4, MAT[cap][cap2], s=0)
     if segno == "marinaio":
         s.r(x - 4, y - 6, 8, 2.4, BIANCO, s=0), s.r(x - 4, y - 4, 8, 1, S13, s=0)
     if segno == "occhiali":
         s.r(x - 3.6, y - 1.4, 7.2, 2, NERO, s=0), s.d(x - 3, y - 1, c(VETRO, 11))
     else:
         s.d(x - 2, y - 1, NERO), s.d(x + 1, y - 1, NERO)
+    if segno == "corno":
+        s.r(x - 3.6, y - 1.6, 7.2, 1, NERO, s=0), s.d(x - 3, y, c(CROMO, 10), 2, 1), s.d(x + 1, y, c(CROMO, 10), 2, 1)
     if segno == "baffi":
         s.r(x - 2.4, y + 1, 5, 1.2, MAT[cap][cap2], s=0)
     if segno == "fascia":
         s.r(x - 4, y - 3, 8, 1.2, ROSSO, s=0)
     s.d(x - 1, y + 2, MAT[pelle][1], 2, 1) if segno != "baffi" else None
-    s.p([(x - 6, y + 9), (x - 4, y + 5), (x + 4, y + 5), (x + 6, y + 9)], cap if segno == "nulla" else {"berretto": "bianco", "fascia": "jeans", "lunghi": "viola", "marinaio": "notte", "biondi": "rosso", "baffi": "cuoio", "occhiali": "nero"}[segno], b=1.6)
+    s.p([(x - 6, y + 9), (x - 4, y + 5), (x + 4, y + 5), (x + 6, y + 9)], cap if segno == "nulla" else {"berretto": "bianco", "fascia": "jeans", "lunghi": "viola", "marinaio": "notte", "biondi": "rosso", "baffi": "cuoio", "occhiali": "nero", "ciuffo": "salvia", "visiera": "nuvola", "calvo": "granata", "corno": "bianco", "caschetto": "grigio", "seta": "carta"}[segno], b=1.6)
 
 
-FACCE = [("pelle", 0, "rame", 2, "berretto"), ("pelle2", 0, "nero", 2, "fascia"), ("pelle", 0, "nero", 1, "lunghi"), ("pelle2", 0, "legno", 1, "marinaio"), ("pelle", 0, "giallo", 3, "biondi"), ("pelle", 0, "legno", 2, "baffi"), ("pelle", 0, "grigio", 4, "occhiali")]
+FACCE = [("pelle", 0, "rame", 2, "berretto"), ("pelle2", 0, "nero", 2, "fascia"), ("pelle", 0, "nero", 1, "lunghi"), ("pelle2", 0, "legno", 1, "marinaio"), ("pelle", 0, "giallo", 3, "biondi"), ("pelle", 0, "legno", 2, "baffi"), ("pelle", 0, "grigio", 4, "occhiali"),
+         ("pelle", 0, "giallo", 5, "ciuffo"), ("pelle2", 0, "nero", 2, "visiera"), ("pelle", 0, "nero", 1, "calvo"), ("pelle", 0, "nuvola", 2, "corno"), ("pelle", 0, "nero", 2, "caschetto"), ("pelle", 0, "mogano", 2, "seta")]
 
 
 def facce(ic, g):
-    """I rivali battuti, in posa: la foto di uno, poi tre, cinque, tutti e sette."""
+    """I rivali battuti, in posa: la foto di uno, poi quattro, otto, tutti e tredici."""
     if g == 0:
         with ic.cosa(0, 0, rot=-5) as s:
             s.r(-10, -14, 20, 25, "bianco", b=1.4, t=0.6), s.r(-8, -12, 16, 17, c(MARE, 6), s=0)
@@ -1275,9 +1387,9 @@ def facce(ic, g):
         with ic.cosa(0, 9) as s:
             s.via([(-1, 1), (4, 6), (13, -7)], 3.4, "rosso")
         return
-    posti = (None, [(-9, 1), (9, 1), (0, 4)], [(-6, -9), (6, -9), (-11, 3), (11, 3), (0, 6)], [(-11, -7), (0, -10), (11, -7), (-15, 4), (15, 4), (-6, 7), (6, 7)])[g]
-    for (x, y), i in zip(posti, range(7)):
-        with ic.cosa(x, y, (0, 1.4, 1.1, 1)[g], dentro=ic.dentro) as s:
+    posti = (None, [(-6, -8), (7, -8), (-10, 6), (9, 6)], [(-12, -9), (0, -11), (12, -9), (-14, 2), (-5, 0), (6, 0), (15, 2), (0, 9)], [(-13, -13), (-4.4, -14), (4.4, -14), (13, -13), (-16, -3), (-8, -4.4), (0, -5), (8, -4.4), (16, -3), (-12, 6), (-4, 5), (4, 5), (12, 6)])[g]
+    for (x, y), i in zip(posti, ((), (0, 8, 2, 11), (0, 1, 2, 3, 4, 7, 9, 12), range(13))[g]):
+        with ic.cosa(x, y, (0, 1.24, 0.92, 0.78)[g], dentro=ic.dentro) as s:
             testa(s, 0, 0, FACCE[i])
 
 
@@ -1449,6 +1561,138 @@ def vega(ic, g):
         s.via([(-2, 5.4), (0, 4.6 if g else 6), (2, 5.4)], 1, MAT["giallo"][0], s=0)
     if g == 0:
         luccica(ic, 11, -13, 1), luccica(ic, -13, 5, 1)
+
+
+def mike(ic, g):
+    """L'onda che cresce, con la tavola sopra."""
+    with ic.cosa(0, -3, ombra=False, dentro=ic.dentro) as s:
+        h = (4, 8, 13, 17)[g]
+        s.piena([(-24, 12), (-16, 8), (-8, 8 - h * 0.7), (0, 8 - h), (8, 8 - h * 0.92), (13, 8 - h * 0.5), (11, 8 - h * 0.34), (7, 8 - h * 0.44), (4, 8), (10, 12), (24, 13), (24, 24), (-24, 24)], "acqua", b=4)
+        s.via(morbida([(-8, 8 - h * 0.7), (0, 8 - h), (8, 8 - h * 0.92), (13, 8 - h * 0.5), (11, 8 - h * 0.34)]), 2.2, "bianco")
+        if g:
+            s.nuvola([(13, 8 - h * 0.4, 2.6), (10, 9, 2.6), (15, 10, 3), (6, 11, 2)][: 2 + g], "bianco", b=2)
+        for i in range(3):
+            s.via([(-18 + i * 5, 14 + i), (-10 + i * 6, 13 + i)], 1, c(MARE, 12), s=0)
+    with ic.cosa((-6, -7, -8, -7)[g], (0, -1, -4, -6)[g], (0.9, 0.9, 0.9, 1)[g], rot=(58, 48, 38, 30)[g]) as s:
+        s.piena([(0, -12), (3.6, -6), (3.8, 4), (2, 11), (-2, 11), (-3.8, 4), (-3.6, -6)], ("giallo", "rosso", "turchese", "oro")[g], b=2), s.l(0, -11, 0, 10.4, 1, NERO if g != 1 else BIANCO, s=0)
+        if g > 1:
+            s.r(-3.8, -4, 7.6, 2, "rosso", b=1, s=0), s.r(-3.8, -1, 7.6, 1, BIANCO, s=0)
+
+
+def butch(ic, g):
+    """La pompa di benzina: il pieno, i vetri, l'olio, e il cartello di fine turno."""
+    with ic.cosa(-3 if g else 0, -2, 0.94) as s:
+        s.r(-6.6, -7, 13.2, 21, "rosso" if g < 3 else "petrolio", b=2.4, rad=1), s.r(-7.6, 13, 15.2, 3, "ferro", b=1), s.e(0, -12.6, 5.2, mat="carta", b=3), s.r(-2, -8.4, 4, 2, "argento", b=1)
+        s.r(-4.6, -4.6, 9.2, 7, "bianco", b=1), s.t(0.4, -1, ("1", "5", "12", "25")[g], NERO), s.d(-1.6, -14, ROSSO, 3, 3)
+        s.via([(6.6, -2), (10.4, 0), (10.4, 9), (7.4, 9)], 1.8, "nero"), s.r(6, -4, 2.4, 4, "argento", b=1)
+    if g == 1:
+        with ic.cosa(11, 5, rot=22) as s:
+            s.r(-0.8, -10, 1.8, 14, "legno", b=1), s.r(-4.6, -13, 9.4, 3.4, "giallo", b=1.4), s.r(-4.6, -14.4, 9.4, 1.6, "nero", b=1)
+    if g >= 2:
+        with ic.cosa(12, 8 if g == 2 else 9) as s:
+            s.r(-4, -5, 8, 10, "ottone", b=2), s.r(-4, -2, 8, 4, ROSSO, s=0), s.p([(-2, -5), (2, -5), (4.4, -9), (2.6, -9.4)], "argento", b=1)
+    if g == 3:
+        with ic.cosa(7, -10, rot=8) as s:
+            s.via([(-5, -4), (0, -8), (5, -4)], 1, "argento"), s.r(-8.4, -4, 16.8, 8, "bianco", b=1.2, rad=1), s.r(-7.4, -3, 14.8, 6, "rosso", b=1), s.t(0.4, 0.4, "KO", BIANCO)
+
+
+def biff(ic, g):
+    """Il secchiello di popcorn, il biglietto strappato, la bobina, lo schermo dei titoli di coda."""
+    if g == 3:
+        with ic.cosa(0, -9) as s:
+            s.r(-15, -9, 30, 17, "nero", b=1.4), s.r(-13, -7, 26, 13, c(NEUTRO, 12), s=0), s.t(0.4, -1, "FIN", NERO, 1)
+    if g >= 2:
+        with ic.cosa(10, 5 if g == 2 else 8) as s:
+            s.e(0, 0, 7.4, mat="argento", b=2)
+            for i in range(5):
+                x, y = giro(0, 0, 4.4, i * 72 - 90)
+                s.e(x, y, 1.6, mat=NERO, s=0)
+            s.d(-0.5, -0.5, NERO)
+    if g >= 1:
+        with ic.cosa(-10 if g < 3 else -12, -9 if g < 3 else 3, rot=-18) as s:
+            s.r(-7, -3.6, 14, 7.4, "giallo", b=1), s.r(-5, -2, 10, 1, c(TERRA, 6), s=0), s.r(-5, 1.2, 7, 1, c(TERRA, 6), s=0), s.d(6, -1, NERO, 1, 2)
+    with ic.cosa(-1 if g < 2 else -3, 2 if g < 3 else 5, 1 if g < 3 else 0.84) as s:
+        s.nuvola([(-5, -6, 3.2), (0, -8.4, 3.8), (5, -6, 3.2), (-2, -4, 3), (3, -4, 3)], "carta", b=2.4)
+        for x, y in ((-5, -7), (0, -9), (3, -5), (5, -8), (-2, -5)):
+            s.d(x, y, AMBRA)
+        cor = [(-8, -4), (8, -4), (6, 13), (-6, 13)]
+        s.p(cor, "bianco", b=2)
+        s.metti(s.M_p(cor) & (np.floor((s.U / (1.3 - s.V * 0.018) + 20) / 3.2).astype(int) % 2 == 0), "rosso", 2, s=0)
+
+
+def frank(ic, g):
+    """L'aeroplanino di carta, il bimotore, il reattore, il cono del muro del suono."""
+    with ic.cosa(ombra=False, dentro=ic.dentro) as s:
+        for x, y, q in ((-12, 8, 3), (-8, 9, 3.6), (-3, 9, 2.6), (12, -13, 2.6), (8, -12, 2)):
+            s.e(x, y, q, q * 0.6, "nuvola", b=2)
+    if g == 0:
+        with ic.cosa(0, -3) as s:
+            s.p([(15, -11), (-15, -2), (-4, 2)], "bianco", b=1.4), s.p([(15, -11), (-4, 2), (-3, 10)], "nuvola", b=1, t=-1), s.p([(15, -11), (-1, 4), (8, 9)], "bianco", b=1.4, t=0.6)
+        return
+    if g == 3:
+        with ic.cosa(4, -4, ombra=False, rot=-24, dentro=ic.dentro) as s:
+            s.e(-2, 0, 5, 14, c(NEUTRO, 13)), s.e(0, 0, 4, 11, c(MARE, 12), s=0)
+    with ic.cosa(0, -3, 0.96, rot=-24) as s:
+        if g == 1:
+            s.p([(-4, -2), (-1, -15), (4, -15), (5, -2)], "acciaio", b=1.4), s.p([(-4, 2), (-1, 15), (4, 15), (5, 2)], "acciaio", b=1.4), s.p([(-14, -1), (-15, -6), (-12, -6), (-9, -1)], "acciaio", b=1), s.p([(-14, 1), (-15, 6), (-12, 6), (-9, 1)], "acciaio", b=1)
+            s.piena([(-16, 0), (-8, -3), (8, -3.4), (14, 0), (8, 3.4), (-8, 3)], "argento", b=3)
+            for v in (-1, 1):
+                s.r(2, v * 8 - 2, 7, 4, "argento", b=1.4, rad=1), s.l(9.6, v * 8 - 4.4, 9.6, v * 8 + 4.4, 1, c(NEUTRO, 13), s=0)
+        else:
+            m = "argento" if g == 2 else "rosso"
+            s.p([(-9, 0), (-13, -13), (-8, -13), (6, 0)], "acciaio" if g == 2 else "bianco", b=1.4), s.p([(-9, 0), (-13, 13), (-8, 13), (6, 0)], "acciaio" if g == 2 else "bianco", b=1.4), s.piena([(-15, 0), (-12, -2.6), (4, -2.8), (17, 0), (4, 2.8), (-12, 2.6)], m, b=2.4), s.p([(-15, -0.8), (-17, -5), (-12, -4), (-8, -0.8)], m, b=1)
+            fiamma_ = [(-15, -1.6), (-22, 0), (-15, 1.6)]
+            s.p(fiamma_, AMBRA)
+        s.piena([(5, -1.6), (9, -1.4), (11, 0), (9, 1), (5, 1)], "vetro", b=1)
+
+
+def andy(ic, g):
+    """Il quaderno d'esame: diciotto, ventiquattro, trenta, e il tocco della laurea."""
+    with ic.cosa(0 if g < 3 else -1, -3 if g < 3 else 1, rot=(-6, 4, -3, 0)[g]) as s:
+        s.r(-10, -13, 20, 26, "carta" if g < 3 else "blu", b=1.4)
+        if g < 3:
+            for y in range(-10, 12, 3):
+                s.r(-8, y, 16, 1, c(MARE, 11), s=0)
+            s.r(-6.6, -13, 1, 26, c(LUCI, 5), s=0), s.t(1.4, 0.6, ("18", "24", "30")[g], c(LUCI, 3), 2)
+        if g == 2:
+            s.t(7.4, -8, "L", c(LUCI, 3))
+        if g == 3:
+            s.r(-8, 2, 16, 8, "carta", b=1), s.t(0.4, 6, "389", NERO)
+    if g == 1:
+        with ic.cosa(11, 4, rot=28) as s:
+            s.r(-1.6, -11, 3.2, 15, "giallo", b=1), s.p([(-1.6, 4), (1.6, 4), (0, 8)], "carta", b=1), s.d(-0.5, 6, NERO), s.r(-1.6, -13, 3.2, 2.4, "rosata", b=1)
+    if g == 2:
+        luccica(ic, 13, -13, 2), luccica(ic, -14, 5, 1)
+    if g == 3:
+        with ic.cosa(0, -8) as s:
+            s.p([(-7, 1), (7, 1), (6, 7), (-6, 7)], "nero", b=1.4), s.p([(0, -7), (16, -1), (0, 5), (-16, -1)], "nero", b=1.6, t=1), s.via([(0, -1), (11, 1), (12, 8)], 1, "oro"), s.r(10.6, 7, 3, 4, "oro", b=1)
+
+
+def william(ic, g):
+    """L'oblò della lavatrice: il prelavaggio, la schiuma, il colore che gira, la centrifuga."""
+    with ic.cosa(0, -3) as s:
+        s.r(-13, -14, 26, 28, "bianco" if g < 3 else "platino", b=1.6, rad=2), s.r(-11, -12, 11, 3, "nero", b=1), s.e(6, -10.4, 1.8, mat="rosso"), s.e(10, -10.4, 1.4, mat="verde")
+        s.e(0, 2, 10, mat="argento", b=2), s.e(0, 2, 7.8, mat=c(CIPRESSO, 3), s=0)
+        q = s.M_e(0, 2, 7.8)
+        if g == 0:
+            s.metti(q & (s.V > 3 + np.sin(s.U * 0.9) * 0.8), "acqua", 2, s=0)
+        elif g == 1:
+            s.metti(q & (s.V > 0), "acqua", 2, s=0)
+            for x, y, w in ((-4, 0, 2.2), (0, -1, 2.6), (4, 0, 2.2), (-2, 2, 1.6), (3, 3, 1.4)):
+                s.e(x, y, w, mat="bianco", b=1.6, s=0)
+        else:
+            a = np.degrees(np.arctan2(s.V - 2, s.U)) + np.hypot(s.U, s.V - 2) * (14 if g == 2 else 24)
+            for i, m in enumerate((c(LUCI, 3), c(PAGLIA, 12), c(MARE, 9)) if g == 2 else (c(NEUTRO, 13), c(MARE, 10), c(CIELO, 7))):
+                s.metti(q & (np.floor((a % 360) / 60).astype(int) % 3 == i), m, s=0)
+        s.l(-4.6, -1.4, -2, -3.8, 1.2, BIANCO, s=0)
+    if g == 3:
+        with ic.cosa(ombra=False) as s:
+            for v in (-1, 1):
+                s.a(v * 13, -4, 5, -50 if v > 0 else 130, 50 if v > 0 else 230, 1.4, BIANCO)
+    if g >= 1:
+        with ic.cosa(ombra=False) as s:
+            for x, y, w in ((11, -14, 2.4), (14, -8, 1.6), (-13, 7, 2))[: g]:
+                s.e(x, y, w, mat="vetro", b=1, t=1.4), s.d(x - 1, y - 1, BIANCO)
 
 
 # ==================================================================================================== OFFICINA
@@ -2438,6 +2682,413 @@ def daytona_ala(ic, g):
         luccica(ic, -16, -13), luccica(ic, 16, -12, 1)
 
 
+# ---------------------------------------------------------------- Deuce Coupe
+
+def deuce_km(ic, g):
+    """Primer grigio, nero con il filetto, le fiamme, il rosso candy da copertina."""
+    terra(ic)
+    if g == 3:
+        with ic.cosa(0, -8, ombra=False) as s:
+            s.p(stellato(0, 0, 15, 5.4, 8), c(PAGLIA, 9), s=0), s.p(stellato(0, 0, 9, 4, 8), c(PAGLIA, 13), s=0)
+    if g == 2:
+        with ic.cosa(-19, 11, ombra=False) as s:
+            fumo_a_sbuffi(s, [(0, 0, 3.4), (-3, -2, 2.6), (2, -3, 2.4)])
+    with ic.cosa(0, 14, 1.06, rot=0 if g < 2 else -3) as s:
+        deuce(s, ("grigio", "nero", "nero", "granata")[g], g == 2, g in (1, 3), "carta" if g == 3 else None)
+
+
+def deuce_carburatori(ic, g):
+    """Gli Stromberg sul collettore: uno, due, tre, quattro."""
+    n = g + 1
+    with ic.cosa(0, 3) as s:
+        larga = (8, 12, 17, 20)[g]
+        s.p([(-larga, 11), (larga, 11), (larga - 2, 6), (-larga + 2, 6)], "argento", b=1.6)
+        for i in range(int(larga * 2 / 4) - 1):
+            s.r(-larga + 3 + i * 4, 7, 1, 3.4, MAT["argento"][1], s=0)
+        passo, k = (0, 14, 11.6, 9.6)[g], (1.36, 1.1, 0.92, 0.76)[g]
+        for i in range(n):
+            x = (i - (n - 1) / 2) * passo
+            s.r(x - 5 * k, 6 - 3 * k, 10 * k, 3 * k, "ferro", b=1)
+            s.p([(x - 4 * k, 6 - 3 * k), (x + 4 * k, 6 - 3 * k), (x + 4 * k, 6 - 10 * k), (x - 4 * k, 6 - 10 * k)], "ottone", b=1.6), s.p([(x - 3 * k, 6 - 10 * k), (x + 3 * k, 6 - 10 * k), (x + 5.4 * k, 6 - 17 * k), (x - 5.4 * k, 6 - 17 * k)], "oro" if g == 3 else "ottone", b=2)
+            s.e(x, 6 - 17 * k, 5.4 * k, 1.7 * k, "argento", b=1), s.e(x, 6 - 17 * k, 3.8 * k, 0.9 * k, NERO, s=0)
+            if g < 2:
+                s.t(x + 0.4, 6 - 6.4 * k, "97", NERO)
+        if g:
+            s.via([(-(n - 1) / 2 * passo, 6 - 4.6 * k), ((n - 1) / 2 * passo, 6 - 4.6 * k)], 1, "rame", s=0)
+    if g == 3:
+        with ic.cosa(0, -10, ombra=False) as s:
+            for i in range(4):
+                fiamma(s, (i - 1.5) * 9.6, 2.4, 6, 7 + (i in (1, 2)) * 2)
+
+
+def deuce_tutti(ic):
+    """Il numero 32 contro tre caschi segnati."""
+    ic.alone(0, -6, 14)
+    with ic.cosa(0, -5) as s:
+        s.r(-14, -9, 28, 15, "giallo", b=1.6, rad=2), s.r(-12, -7, 24, 11, "nero", b=1, rad=1), s.t(0.5, -1, "32", c(PAGLIA, 13), 2)
+    for i, m in enumerate(("rosso", "blu", "bianco")):
+        with ic.cosa(-11 + i * 11, 10) as s:
+            s.piena([(-4.4, 3), (-4.4, -1), (-2.6, -4), (1, -4.6), (4, -2.6), (4.6, 1), (4, 3)], m, b=3), s.p([(0.4, -1.6), (4.6, -1.2), (4.4, 1), (0.4, 1)], "vetro", b=1)
+            s.l(-3.6, -3, 3.4, 4, 1.2, AMBRA, s=0), s.l(3.4, -3, -3.6, 4, 1.2, AMBRA, s=0)
+
+
+def deuce_dora(ic):
+    """Due calandre del '32, una di fronte all'altra."""
+    for v, m, fari in ((-1, "nero", "ottone"), (1, "blu", "argento")):
+        with ic.cosa(v * 9, 0, rot=v * -5) as s:
+            s.piena([(-6.4, 12), (-7, -6), (-5, -11.4), (0, -13), (5, -11.4), (7, -6), (6.4, 12)], m, b=2), s.piena([(-4.8, 10.4), (-5.4, -5.4), (-3.4, -9), (0, -10), (3.4, -9), (5.4, -5.4), (4.8, 10.4)], "ferro", b=1)
+            for i in range(-2, 3):
+                s.l(i * 1.9, -7.4 + abs(i) * 0.8, i * 1.8, 9.6, 1, MAT["argento"][4], s=0)
+            s.r(-1.4, -12, 3, 2, "rosso", b=1), s.e(-v * 0 - 8, -1, 2.8, mat=fari), s.e(8, -1, 2.8, mat=fari), s.e(-8, -1, 1.4, mat=c(LUCI, 14), s=0), s.e(8, -1, 1.4, mat=c(LUCI, 14), s=0)
+    with ic.cosa(0, -13, ombra=False) as s:
+        s.p([(2, -5), (-3, 2), (-0.4, 2), (-2, 7), (4, -0.6), (1, -0.6)], AMBRA)
+
+
+# ---------------------------------------------------------------- Bel Air 1955
+
+def belair_km(ic, g):
+    """Due tinte per la domenica, il picnic sul tetto, il rosso e avorio, e infine il muso per aria."""
+    terra(ic)
+    if g == 1:
+        with ic.cosa(-1, -2) as s:
+            s.r(-6, -4, 7, 5, "cuoio", b=1.4), s.r(2, -2, 5, 3, "bianco", b=1), s.r(2, -1, 5, 1, ROSSO, s=0), s.via([(-8, 1), (8, 1)], 1, "argento", s=0)
+    if g == 3:
+        with ic.cosa(-19, 12, ombra=False) as s:
+            fumo_a_sbuffi(s, [(0, 0, 4), (-3, -3, 3.4), (4, -1, 3), (0, -5, 2.6)])
+    with ic.cosa(0, 14 if g < 3 else 13, 1.0, rot=0 if g < 3 else -9) as s:
+        belair(s, ("turchese", "salvia", "rosso", "nero")[g], ("carta", "carta", "carta", "nero")[g], g == 3)
+        if g == 3:
+            s.r(6, -14.4, 6, 3.4, "argento", b=1.2), s.d(11, -14, NERO, 1, 2), s.t(-1.6, -5, "55", c(PAGLIA, 13))
+
+
+def belair_calda(ic, g):
+    """La V cromata del 265 che si scalda: tiepida, calda, rovente, incandescente."""
+    ic.alone(0, -2, (9, 12, 15, 18)[g])
+    if g:
+        with ic.cosa(0, 0, ombra=False, dentro=ic.dentro) as s:
+            for i, x in enumerate((-9, 0, 9, -15, 15)[: (0, 3, 5, 5)[g]]):
+                fiamma(s, x, 6, (0, 9, 10, 12)[g], (0, 11, 17, 24)[g] - abs(x) * 0.5)
+    with ic.cosa(0, 2) as s:
+        m = ("argento", "argento", "ottone", "oro")[g]
+        s.p([(-15.4, -10), (-9, -10), (0, 5), (9, -10), (15.4, -10), (3, 12), (-3, 12)], m, b=2)
+        s.p([(-13, -8.8), (-9.8, -8.8), (0, 7.6), (9.8, -8.8), (13, -8.8), (1.6, 10.6), (-1.6, 10.6)], (c(MARE, 5), c(LUCI, 2), c(LUCI, 4), c(PAGLIA, 14))[g], s=0)
+        if g == 3:
+            s.l(-11, -8, -1, 9, 1, BIANCO, s=0), s.l(11, -8, 1, 9, 1, BIANCO, s=0)
+    if g == 0:
+        with ic.cosa(ombra=False) as s:
+            for x in (-6, 0, 6):
+                s.curva([(x, -6), (x - 1.6, -9), (x + 1.6, -12), (x, -15)], 1, c(NEUTRO, 11))
+    if g == 3:
+        luccica(ic, -14, -11, 1), luccica(ic, 14, -11, 1)
+
+
+def belair_serie(ic):
+    """L'etichetta di fabbrica sul finestrino e lo stabilimento dietro."""
+    with ic.cosa(0, 5, dentro=ic.dentro) as s:
+        s.p([(-19, 8), (-19, -6), (-13, -11), (-13, -6), (-7, -11), (-7, -6), (-1, -11), (-1, 8)], "granata", b=1.4)
+        for x in (-17, -11, -5):
+            s.r(x, -2, 3, 3, AMBRA, s=0), s.r(x, 3, 3, 3, AMBRA, s=0)
+        s.r(-18, -19, 3, 12, "granata", b=1), s.nuvola([(-15, -20, 3), (-11, -21, 3.6), (-7, -20, 2.4)], "nuvola", b=3)
+    with ic.cosa(7, 0, rot=5) as s:
+        s.r(-8, -13, 16, 26, "carta", b=1.2), s.r(-8, -13, 16, 5, "blu", b=1), s.t(0, -10.4, "55", BIANCO)
+        for y in (-5, -2, 1):
+            s.r(-6, y, 7, 1, c(NEUTRO, 6), s=0), s.r(3, y, 3, 1, c(LUCI, 3), s=0)
+        s.r(-6, 5, 12, 5.6, "turchese", b=1), s.t(0, 7.8, "265", NERO)
+
+
+def belair_famiglia(ic):
+    """Due V, nonno e nipote: 265 e 327."""
+    for x, y, k, m, n, p in ((-7, -3, 1.0, "oro", "265", "turchese"), (9, 5, 0.72, "argento", "327", "rosso")):
+        with ic.cosa(x, y, k) as s:
+            s.p([(-13, -11), (-7.6, -11), (0, 4), (7.6, -11), (13, -11), (2.6, 11), (-2.6, 11)], m, b=2), s.p([(-6, -12.6), (6, -12.6), (4.6, -5), (0, -1.6), (-4.6, -5)], p, b=1.6)
+            s.d(-1, -11, BIANCO, 2, 5), s.d(-3, -9, BIANCO, 6, 1)
+        with ic.cosa(x, y + 13.6 * k) as s:
+            s.r(-7, -3.4, 14, 7, "nero", b=1, rad=1), s.t(0.4, 0, n, c(PAGLIA, 13))
+
+
+# ---------------------------------------------------------------- Impala 1958
+
+def impala_km(ic, g):
+    """Il giro lento: alta, più bassa, con la pancia a terra, e le scintille sotto."""
+    terra(ic)
+    if g >= 2:
+        with ic.cosa(0, -9) as s:
+            for x in (-14, 0, 14):          # i lampioni del viale
+                s.r(x - 0.6, 0, 1.2, 14, "ferro", b=1, s=0), s.e(x, -1, 2.4, mat="giallo", b=1.4)
+    with ic.cosa(0, 14, 0.94) as s:
+        impala58(s, ("turchese", "sabbia", "granata", "viola")[g], ("bianco", "bianco", "carta", "bianco")[g], (0, 1.6, 3, 3.4)[g])
+    if g == 3:
+        with ic.cosa(-14, 14, ombra=False) as s:
+            for x, y in ((-6, -1), (-4, -3), (-2, 0), (-8, -4), (0, -2)):
+                s.d(x, y, CREMA if y % 2 else AMBRA, 2, 1)
+
+
+def impala_salto(ic, g):
+    """L'antilope: al trotto, al galoppo, in volo, sopra la luna."""
+    if g == 3:
+        ic.alone(0, 5, 15)
+        with ic.cosa(1, 9, ombra=False, dentro=ic.dentro) as s:
+            s.e(0, 0, 9, mat="osso", b=4), s.e(-3, -2, 2, mat=MAT["osso"][2], s=0), s.e(3, 3, 1.6, mat=MAT["osso"][2], s=0)
+    else:
+        with ic.cosa(0, 0, ombra=False, filo=False, dentro=ic.dentro) as s:
+            s.r(-24, 13, 48, 12, "sabbia", b=1, s=0)
+            for x in (-16, -7, 5, 14):
+                s.via([(x, 14), (x - 1, 11)], 1, VERDE_VIVO, s=0), s.via([(x, 14), (x + 1.4, 11.6)], 1, VERDE_VIVO, s=0)
+    y, a = (3, 1, -3, -5)[g], (0, -6, -16, -20)[g]
+    with ic.cosa(-1, y, 1.0, rot=a) as s:
+        m = ("cuoio", "cuoio", "ottone", "oro")[g]
+        aperte = g > 0
+        s.via([(-8, 0), (-12, 4), (-15, 3) if aperte else (-9, 11)], 2, m), s.via([(-7, 1), (-9, 6), (-13, 8) if aperte else (-5, 11)], 2, m), s.via([(5, 1), (9, 4), (14, 1) if aperte else (5, 11)], 2, m), s.via([(4, 1), (7, 6), (12, 6) if aperte else (8, 11)], 2, m)
+        s.piena([(-9.6, -1.6), (-7, -4.4), (0, -4), (5, -5), (7, -2), (4, 1.6), (-3, 1.6), (-8, 2.4)], m, b=3), s.p([(-5, 1.8), (2, 1.6), (0, 3), (-4, 3)], "carta", b=1, s=0)
+        s.p([(3.4, -3), (7, -11), (9.6, -10), (7.4, -1)], m, b=2), s.piena([(6.4, -10), (8.6, -12.6), (11, -11.6), (14, -8.4), (11.6, -8), (8, -8.6)], m, b=1.6), s.d(10, -11, NERO)
+        s.curva([(8, -12), (5, -15), (6.4, -18), (4, -21)], 1.6, "nero"), s.curva([(9.4, -12), (8, -15), (10, -18), (8, -21)], 1.6, "nero")
+        s.via([(-9.4, -2), (-11, -4.4)], 1.6, "bianco")
+
+
+def impala_tre(ic):
+    """Il Tri-Power con le bocche spalancate."""
+    ic.alone(0, -6, 16)
+    with ic.cosa(0, 9, 1.06) as s:
+        tre_carburatori(s, 0, 0, aperte=True)
+        s.p([(-19, 7), (19, 7), (16, 0), (-16, 0)], "arancio", b=2), s.t(0.4, 3.8, "348", BIANCO)
+    with ic.cosa(ombra=False) as s:
+        for x in (-11, 0, 11):
+            freccia(s, [(x + (2 if x < 0 else -2 if x else 0), -16), (x, -12), (x, -8)], 1.8, "turchese", 3)
+
+
+def impala_fanali(ic):
+    """La coda della '58 al buio: tre fanali per parte, quello in mezzo è la retromarcia, e chi guarda è rimasto indietro."""
+    with ic.cosa(0, 0, dentro=ic.dentro) as s:
+        s.p([(-11, -8), (-7, -14), (7, -14), (11, -8)], "nero", b=2), s.p([(-8.4, -8.4), (-5.6, -12), (5.6, -12), (8.4, -8.4)], "vetro", b=1)
+        s.piena([(-19, 8), (-20, -1), (-17, -7), (-9, -8), (0, -6.6), (9, -8), (17, -7), (20, -1), (19, 8)], "notte", b=3)
+        s.r(-19.4, 5, 38.8, 4, "argento", b=1.6, rad=1.4), s.r(-5, 1, 10, 4, "bianco", b=1), s.t(0.4, 3, "58", c(MARE, 2))
+        for v in (-1, 1):
+            s.r(v * 11.6 - 7.4, -4, 14.8, 6.2, "nero", b=1, rad=2.4)
+            for i in (-1, 0, 1):
+                s.e(v * 11.6 + i * 4.3, -0.9, 2.1, mat=ROSSO if i else c(CROMO, 9), s=0), s.d(v * 11.6 + i * 4.3 - 1, -1.9, CORALLO if i else c(CROMO, 13), 2, 2), s.d(v * 11.6 + i * 4.3 - 1, -1.9, CREMA)
+        s.r(-15, 9, 5, 4.6, "gomma", b=1), s.r(10, 9, 5, 4.6, "gomma", b=1)
+    ic.alone(-11, 0, 8), ic.alone(11, 0, 8)
+
+
+# ---------------------------------------------------------------- Belvedere 1958
+
+def belvedere_km(ic, g):
+    """La freccia dorata sul fianco: la strada, il vento, il numero, il futuro in arrivo."""
+    terra(ic)
+    if g == 1:
+        with ic.cosa(ombra=False) as s:
+            for x, y in ((-21, -12), (-22, -7)):
+                s.l(x, y, x + 8, y, 1.2, BIANCO)
+    if g == 3:
+        with ic.cosa(7, -9, rot=20) as s:          # il razzo che le sta sopra la testa
+            s.piena([(0, -9), (3, -4), (3, 4), (-3, 4), (-3, -4)], "argento", b=2), s.e(0, -2, 1.4, mat="vetro"), s.p([(-3, 1), (-6, 6), (-3, 4)], "rosso", b=1), s.p([(3, 1), (6, 6), (3, 4)], "rosso", b=1), s.piena([(-2, 4.4), (0, 10), (2, 4.4)], AMBRA, s=0)
+    with ic.cosa(0, 14, 1.0) as s:
+        belvedere(s, ("sabbia", "salvia", "blu", "nero")[g], ("carta", "bianco", "bianco", "carta")[g], "8" if g == 2 else None)
+
+
+def belvedere_pinna(ic, g):
+    """La pinna che taglia l'acqua: un pesce rosso, un delfino, uno squalo, un razzo."""
+    with ic.cosa(0, 0, ombra=False, filo=False, dentro=ic.dentro) as s:
+        s.r(-24, 7, 48, 18, c(CIPRESSO, 5), s=0)
+        for i in range(4):
+            s.r(-18 + i * 9 + (i % 2) * 3, 10 + i * 3, 8, 1, c(CIPRESSO, 9), s=0), s.r(8 - i * 8, 12 + i * 2, 6, 1, c(CIPRESSO, 9), s=0)
+    if g == 0:
+        with ic.cosa(0, 1) as s:
+            s.piena([(-9, -1), (-4, -7), (4, -7.4), (10, -2), (8, 3), (2, 6), (-5, 4)], "arancio", b=4), s.p([(-7, 0), (-15, -7), (-13, 0), (-15, 7)], "arancio", b=2), s.p([(-3, -6), (0, -11), (4, -7)], "giallo", b=1.4), s.p([(0, 2), (-3, 7), (3, 4)], "giallo", b=1)
+            s.e(6, -2.6, 1.6, mat=BIANCO), s.d(6, -3, NERO), s.d(12, -8, ACQUA, 2, 2), s.d(14, -12, ACQUA)
+    elif g == 1:
+        with ic.cosa(0, 0) as s:
+            s.piena([(-15, 9), (-11, 0), (-4, -7), (4, -9), (10, -6), (16, -4), (12, -1), (7, 0), (0, 2), (-7, 6), (-11, 12)], "acqua", b=4), s.p([(-5, -6), (-4, -14), (2, -8.4)], "acqua", b=2), s.p([(2, 0), (0, 7), (6, 0)], "acqua", b=1.4), s.p([(-13, 8), (-19, 7), (-16, 11), (-17, 16), (-11, 11)], "acqua", b=1.6)
+            s.piena([(4, -2), (12, -3), (6, 0.4), (-2, 3)], "bianco", b=1, s=0), s.d(9, -5, NERO)
+    elif g == 2:
+        with ic.cosa(0, 7) as s:
+            s.piena([(-12, 2), (-7, -8), (2, -17), (7, -19), (6, -10), (8, -2), (13, 2)], "ferro", b=4), s.via([(0, -12), (-6, -4)], 1, MAT["ferro"][6], s=0)
+        with ic.cosa(0, 9, ombra=False) as s:
+            for x, w in ((-15, 5), (13, 6), (-2, 9)):
+                s.e(x, 0 if x else 1, w, 1.3, "bianco", b=1)
+    else:
+        with ic.cosa(1, 6, rot=0) as s:
+            s.p([(-15, 3), (-13, -15), (-8, -15), (12, -1), (14, 3)], "rosso", b=3), s.via([(-10.6, -12), (9, 0)], 1.2, "argento"), s.r(-15.4, -13, 2.6, 13, "argento", b=1)
+            for i in range(3):
+                s.e(-14.6, -10.6 + i * 4, 1.6, mat="rosso")
+        with ic.cosa(-14, -1, ombra=False, dentro=ic.dentro) as s:
+            for y in (-4, 0, 4):
+                s.p([(0, y - 1.6), (-8, y), (0, y + 1.6)], AMBRA), s.p([(0, y - 0.8), (-4, y), (0, y + 0.8)], CREMA, s=0)
+        with ic.cosa(0, 9, ombra=False) as s:
+            s.e(0, 0, 16, 1.6, "bianco", b=1)
+
+
+def belvedere_cavallo(ic):
+    """Il coperchio dorato del 350: un cavallo per ogni pollice cubo."""
+    ic.alone(0, 0, 17)
+    with ic.cosa(0, 7) as s:
+        s.r(-15, 0, 30, 6, "ferro", b=1.4)
+        for x in (-7, 7):
+            s.r(x - 4.4, -5, 8.8, 6, "ottone", b=1.4)
+        s.piena([(-17, -8), (-14, -12), (14, -12), (17, -8), (14, -5), (-14, -5)], "oro", b=3), s.r(-16, -9, 32, 1.4, c(LUCI, 2), s=0)
+        for x in (-7, 7):
+            s.r(x - 1, -14, 2, 2.4, "argento", b=1)
+    with ic.cosa(0, -9) as s:
+        s.piena([(-6, 4), (-5.4, -2), (-2, -7), (0, -10), (1.6, -7.4), (6, -4), (7.4, -0.6), (5, 1), (1.4, -0.6), (3, 4)], "mogano", b=3), s.piena([(-6.4, 3), (-7, -2), (-3, -8), (-1, -8.4), (-3.4, -3), (-3.6, 3)], "nero", b=1.6), s.d(2, -5, BIANCO), s.d(5, -2, NERO)
+
+
+def belvedere_sorella(ic):
+    """Due pinne della stessa matita: la grande dell'Imperial e la piccola della Plymouth."""
+    with ic.cosa(-3, 6) as s:
+        s.p([(-15, 8), (-14, -20), (-10, -20), (14, -2), (14, 8)], "notte", b=3), s.via([(-11, -17), (12, -1)], 1.2, "argento", s=0), s.e(-13.4, -13, 2.4, 4, "argento", b=1.4), s.e(-13.4, -13, 1.4, 2.6, "rosso", b=1)
+    with ic.cosa(3, 11) as s:
+        s.p([(-10, 5), (-9, -13), (-6, -12.6), (13, -1), (13, 5)], "sabbia", b=3), s.p([(-7, -6), (8, 0), (-7, 3)], "ottone", b=1, s=0), s.via([(-7, -6), (8, 0), (-7, 3)], 1, "argento", s=0), s.r(-10, -10, 2.4, 7, "rosso", b=1)
+    with ic.cosa(8, -11, rot=-32) as s:
+        s.r(-7, -1.4, 11, 2.8, "giallo", b=1), s.p([(4, -1.4), (7.4, 0), (4, 1.4)], "carta", b=1), s.d(6, -0.4, NERO), s.r(-8.6, -1.4, 2, 2.8, "rosata", b=1)
+
+
+# ---------------------------------------------------------------- GTO 1966
+
+def gto_km(ic, g):
+    """Comprata da finire: il primer, il motore, la vernice, l'ora della domenica."""
+    terra(ic)
+    if g == 1:
+        with ic.cosa(ombra=False) as s:
+            for x, y in ((-20, -8), (-21, -4)):
+                s.l(x, y, x + 7, y, 1.2, BIANCO)
+    if g == 3:
+        with ic.cosa(-18, 12, ombra=False) as s:
+            fumo_a_sbuffi(s, [(0, 0, 4), (-3, -3, 3), (4, -2, 3.4), (1, -5, 2.4)])
+        with ic.cosa(13, 14) as s:
+            bandiera(s, 0, 0, 13, 9, 29, 1.2, -1)
+    with ic.cosa(0, 14, 1.0, rot=0 if g < 3 else -2) as s:
+        gto(s, ("verde", "verde", "blu", "granata")[g], g == 0)
+
+
+def gto_tigre(ic, g):
+    """Gattino, tigrotto, tigre, denti a sciabola."""
+    k = (0.76, 0.88, 1.0, 1.04)[g]
+    with ic.cosa(0, 1, k) as s:
+        m = ("arancio", "arancio", "arancio", "ottone")[g]
+        for v in (-1, 1):
+            s.e(v * 10, -11, 4.4, mat=m, b=2), s.e(v * 10, -10.6, 2.2, mat="rosata", b=1)
+        s.piena([(-14, -3), (-11, -11), (0, -14), (11, -11), (14, -3), (12, 5), (7, 11), (0, 13), (-7, 11), (-12, 5)], m, b=5)
+        s.piena([(-8, 5), (-3, 2), (0, 3), (3, 2), (8, 5), (6, 11), (0, 13), (-6, 11)], "bianco", b=3, s=0)
+        for v in (-1, 1):
+            if g:
+                s.via([(v * 13.4, -3), (v * 8.6, -2)], 1.4, NERO, s=0), s.via([(v * 13, 2), (v * 9, 2)], 1.4, NERO, s=0), s.via([(v * 4, -13), (v * 3, -9)], 1.4, NERO, s=0)
+            y = -3.6
+            s.e(v * 5.4, y, 3, 2.4 if g > 1 else 3, BIANCO if g < 2 else AMBRA), s.d(v * 5.4 - 0.5, y - 1, NERO, 1 if g > 1 else 2, 3)
+            if g > 1:
+                s.l(v * 2.4, y - 1.6, v * 9, y - 4, 1.6, MAT[m][1], s=0)
+            s.via([(v * 5, 7), (v * 13, 6)], 1, BIANCO, s=0)
+        if g:
+            s.via([(0, -13), (0, -8)], 1.4, NERO, s=0)
+        s.p([(-2.6, 2), (2.6, 2), (0, 5)], "rosata" if g < 2 else "nero", b=1)
+        if g == 0:
+            s.via([(-3, 8), (0, 6.6), (3, 8)], 1, NERO, s=0)
+        else:
+            s.piena([(-5, 7), (0, 6.4), (5, 7), (3.6, 11.6), (0, 13), (-3.6, 11.6)], c(TERRA, 1), s=0), s.e(0, 11.4, 2.4, 1.2, CORALLO, s=0)
+            for v in (-1, 1):
+                s.p([(v * 4.6, 6.6), (v * 2.4, 6.6), (v * 3.6, (9.6, 9.6, 11, 17)[g])], BIANCO, s=1 if g == 3 else 0)
+
+
+def gto_potenziale(ic):
+    """Metà primer e metà vernice, con la pistola a spruzzo ancora in mano."""
+    terra(ic, 12)
+    with ic.cosa(1, 13, 0.94) as s:
+        gto(s, "blu", True)
+    with ic.cosa(6, -8) as s:
+        s.p([(-7, -3), (6, -3), (6, 1), (-7, 1)], "argento", b=1.4), s.p([(3, 1), (7, 1), (8, 8), (4.6, 8)], "ferro", b=1.4), s.r(-3, -10, 7, 7, "blu", b=2, rad=1), s.r(-9, -2.4, 2.4, 2.8, "ottone", b=1), s.via([(1.6, 1), (1, 4)], 1.2, "ferro")
+    with ic.cosa(ombra=False) as s:
+        for x, y in ((-5, -9), (-8, -11), (-8, -7), (-11, -9), (-11, -5), (-12, -13), (-14, -8), (-14, -4), (-9, -3)):
+            s.d(x, y, MAT["blu"][5], 1 + (x > -10), 1)
+
+
+def gto_capra(ic):
+    """La Capra al pascolo."""
+    with ic.cosa(0, 0, ombra=False, filo=False, dentro=ic.dentro) as s:
+        s.e(4, 26, 26, 14, "bosco", b=4, s=0)
+    with ic.cosa(0, 0, 1.06) as s:
+        for v in (-1, 1):
+            s.curva([(v * 3, -8), (v * 6, -14), (v * 11, -15), (v * 14, -11)], 3.4, "legno", s=1), s.p([(v * 5, -4), (v * 13, -3), (v * 9, 0)], "bianco", b=1.4)
+        s.piena([(-6.4, -8), (0, -10), (6.4, -8), (6, 0), (3.6, 7), (0, 9), (-3.6, 7), (-6, 0)], "bianco", b=4), s.piena([(-2.6, 8), (0, 9), (2.6, 8), (1, 15), (0, 17), (-1, 14)], "nuvola", b=1.4)
+        for v in (-1, 1):
+            s.e(v * 3.6, -2.4, 1.6, mat=AMBRA), s.r(v * 3.6 - 1.4, -2.8, 2.8, 1, NERO, s=0), s.d(v * 1.4 - 0.5, 5, c(NUVOLE, 5))
+        s.via([(-2, 7), (0, 7.6), (3, 6.6)], 1, c(NUVOLE, 5), s=0), s.via([(2.6, 6.8), (9, 5), (12, 7)], 1.2, VERDE_VIVO), s.e(12.4, 6, 1.8, mat="giallo", b=1)
+
+
+# ---------------------------------------------------------------- Charger 1966
+
+def charger_fari(ic, g):
+    """Il muso tutto griglia: i fari girano su sé stessi, si aprono, si accendono, abbagliano."""
+    terra(ic, 14)
+    if g == 3:
+        with ic.cosa(0, 0, ombra=False, filo=False, dentro=ic.dentro) as s:
+            for v in (-1, 1):
+                s.p([(v * 11, 0), (v * 30, -20), (v * 30, 18)], c(PAGLIA, 12), s=0), s.p([(v * 11, 0), (v * 2, -26), (v * 22, -26)], c(PAGLIA, 9), s=0)
+    with ic.cosa(0, 2) as s:
+        m = ("argento", "rosso", "blu", "nero")[g]
+        s.p([(-11, -8), (-7.6, -14), (7.6, -14), (11, -8)], m, b=2), s.p([(-8.6, -8.4), (-6, -12.4), (6, -12.4), (8.6, -8.4)], "vetro", b=1)
+        s.p([(-19, 7), (-19.6, -5), (-17, -8.6), (17, -8.6), (19.6, -5), (19, 7)], m, b=3), s.r(-18, -5, 36, 9, "argento", b=1.4, rad=1), s.r(-17, -4, 34, 7, "nero", b=1)
+        for i in range(17):
+            s.r(-16.4 + i * 2, -3.6, 1, 6.2, c(CROMO, 5), s=0)
+        s.e(0, -0.6, 2, mat="rosso", b=1)
+        for v in (-1, 1):
+            for x in (7, 13):
+                if g == 1:
+                    s.e(v * x, -0.5, 1.5, 2.8, "bianco", b=1)
+                elif g >= 2:
+                    s.e(v * x, -0.5, 2.9, mat="argento", b=1), s.e(v * x, -0.5, 2, mat=c(NEUTRO, 11) if g == 2 else CREMA, s=0), s.d(v * x - 1, -1.6, BIANCO, 2 if g == 3 else 1, 1)
+        s.r(-20, 4.6, 40, 3.4, "argento", b=1.6, rad=1.2), s.r(-15, 8, 5, 4.4, "gomma", b=1), s.r(10, 8, 5, 4.4, "gomma", b=1)
+    if g == 3:
+        ic.alone(-10, 1, 6), ic.alone(10, 1, 6), luccica(ic, -10, 1, 3), luccica(ic, 9, 1, 3)
+
+
+def charger_elefante(ic, g):
+    """L'Elefante: cucciolo, adulto, mammut, e infine con la corona arancione dell'Hemi."""
+    m = ("ferro", "ferro", "mogano", "grigio")[g]
+    k = (0.74, 0.92, 1.0, 1.0)[g]
+    with ic.cosa(0, (3, 1, 1, 2)[g], k) as s:
+        for v in (-1, 1):
+            s.piena([(v * 6, -8), (v * 13, -12), (v * 19, -7), (v * 18, 2), (v * 13, 7), (v * 7, 3)] if g != 2 else [(v * 7, -6), (v * 13, -8), (v * 16, -3), (v * 14, 4), (v * 8, 3)], m, b=4), s.piena([(v * 8, -5), (v * 13, -8), (v * 16, -5), (v * 14.6, 1), (v * 10, 3)] if g != 2 else [(v * 9, -3), (v * 13, -4), (v * 12, 2)], "rosata" if g < 2 else "cuoio", b=2, s=0)
+        s.piena([(-8, -9), (0, -14 if g != 2 else -17), (8, -9), (8.4, -1), (4.6, 5), (3.4, 5), (3.4, 11), (5.4, 14), (3, 16), (-2, 15), (-3.6, 11), (-3.6, 5), (-8, 0)], m, b=4)
+        if g == 2:
+            s.nuvola([(-4, -14, 3.6), (0, -16, 4), (4, -14, 3.6), (-6, -10, 2.8), (6, -10, 2.8)], "mogano", b=3, t=0.6)
+        for i in range(3):
+            s.l(-2.8, 6 + i * 2.6, 2.6, 6.4 + i * 2.6, 1, MAT[m][1], s=0)
+        for v in (-1, 1):
+            s.e(v * 4.8, -4, 1.5, mat=BIANCO), s.d(v * 4.8 - 0.5, -4.4, NERO)
+            if g:
+                s.curva([(v * 5.4, 2), (v * 8, 9), (v * (9 if g != 2 else 15), 11 if g != 2 else 11), (v * (13 if g != 2 else 17), 8 if g != 2 else 4)], 2.8 if g != 2 else 3.2, "carta", s=1)
+        if g == 3:
+            corona(s, 0, -11, 14, 8, "arancio", "blu")
+    if g == 3:
+        with ic.cosa(0, 13.4) as s:
+            s.r(-8, -3.4, 16, 7, "arancio", b=1.2, rad=1), s.t(0.4, 0, "426", NERO)
+
+
+def charger_poltrone(ic):
+    """Quattro poltrone singole e la console lunga in mezzo, viste dall'alto."""
+    with ic.cosa(0, 0) as s:
+        s.r(-15, -17, 30, 34, "nero", b=2, rad=4), s.r(-13, -15, 26, 30, "granata", b=1.4, rad=3)
+        for x in (-7.4, 7.4):
+            for y in (-7, 8):
+                s.r(x - 4.8, y - 5.6, 9.6, 11, "rosso", b=2.4, rad=2.4), s.r(x - 4.8, y + 2.4, 9.6, 3.6, "rosso", b=1.4, rad=1.6, t=0.8)
+                for i in (-1, 1):
+                    s.l(x + i * 1.6, y - 4, x + i * 1.6, y + 1.4, 1, MAT["rosso"][1], s=0)
+        s.r(-1.6, -14, 3.2, 28, "argento", b=1), s.e(0, -8, 1.4, mat="nero", b=1), s.d(-0.5, -8.6, BIANCO), s.d(-0.5, 0, NERO, 1, 3), s.d(-0.5, 6, NERO, 1, 3)
+        s.a(-7.4, -15.4, 4, 15, 165, 1.4, "legno")
+
+
+def charger_ala(ic):
+    """La Charger del '66 con il labbro sul baule, e l'ombra dell'ala che verrà."""
+    terra(ic, 12)
+    with ic.cosa(0, 0, ombra=False, filo=False, dentro=ic.dentro) as s:
+        for p in ([(-19, 2), (-18, -14), (-14.6, -14), (-13.6, 2)], [(-22, -16.4), (-9, -15.6), (-9, -12.6), (-22, -13.4)]):
+            m = s.M_p(p)
+            s.metti(m & ((s.U + s.V).astype(int) % 2 == 0), c(NEUTRO, 11), s=0)
+    with ic.cosa(1, 13, 0.94) as s:
+        charger66(s, "arancio", "6", True)
+    with ic.cosa(9, -11) as s:
+        s.r(-5.4, -4, 11, 8, "nero", b=1.2, rad=1), s.t(0.4, 0.4, "66", c(PAGLIA, 13))
+
+
 # ==================================================================================================== IMPRESE DELLE MARCHE
 
 def ford_flathead(ic):
@@ -2881,7 +3532,8 @@ def faro_rotto(ic):
 
 # ---------------------------------------------------------------------------------------------------- composizione e uscita
 
-PROPRI = {"ford_sale": "sale", "imperial_poltrona": "salotto", "corvette_razza": "mare", "mustang_cobra": "prato", "daytona_ala": "ovale", "valiant_hyper": "ovale"}
+PROPRI = {"ford_sale": "sale", "imperial_poltrona": "salotto", "corvette_razza": "mare", "mustang_cobra": "prato", "daytona_ala": "ovale", "valiant_hyper": "ovale",
+          "deuce_km": "alba", "deuce_carburatori": "ovale", "belair_km": "strada", "belair_calda": "notte", "impala_salto": "alba", "belvedere_pinna": "mare", "gto_km": "alba", "gto_tigre": "prato", "charger_elefante": "alba"}
 NOTTI = {(n, g): q for n, v in {"corvette_sebring": ("marche", "marche", "notte", "notte"), "mustang_lemans": ("alba", "alba", "notte", "notte"), "daytona_velocita": ("alba", "alba", "marche", "marche"), "ford_km": ("alba",) * 4, "valiant_km": ("alba",) * 4,
                               "imperial_km": ("alba",) * 4}.items() for g, q in enumerate(v)}
 
@@ -2917,7 +3569,7 @@ def disegna(nome, cat, g):
 
 def da_fare():
     """Tutto quello che c'è da disegnare: (nome del disegno, funzione, categoria, grado). Il grado 4 è quello delle imprese."""
-    t = tomllib.loads((RADICE / "data/obiettivi.toml").read_text())
+    t = tomllib.loads((DATI / "obiettivi.toml").read_text())
     return [(f"{q['id']}_{g}", q["id"], q["categoria"], g) for q in t["serie"] for g in range(4)] + [(q["id"], q["id"], "imprese", 4) for q in t["impresa"]] + [(n, n, "imprese", 4) for n in ("ignota", "cornice_vuota")]
 
 
@@ -2962,7 +3614,7 @@ def scrivi(icone):
     from fogli import impagina, salva
     foglio, posti = impagina([a for _, a in icone])
     larga = max(x for x, _ in posti) + N
-    dove = RADICE / "data/sprite"
+    dove = DATI / "sprite"
     salva(foglio[:, :larga], PAL, dove / "traguardi.png")
     righe = ["# le icone degli obiettivi, da tools/stile/traguardi.py: <serie>_<grado 0-3>, <impresa>, ignota, cornice_vuota", "# nome misura(1 = a grandezza naturale)  x y larghezza altezza  ancora_x ancora_y"]
     righe += [f"{n} 1 {x} {y} {N} {N} {N // 2} {N // 2}" for (n, _), (x, y) in zip(icone, posti)]

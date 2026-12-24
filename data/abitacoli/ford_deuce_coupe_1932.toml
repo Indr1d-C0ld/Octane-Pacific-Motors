@@ -1,0 +1,79 @@
+# Posto di guida della Deuce five-window elaborata nei primi anni Cinquanta. Misure in pixel della tela, 960 × 540.
+# Tetto abbassato di tre pollici: il parabrezza è una feritoia, e si guarda la strada da sotto la palpebra. Plancia del '32 in lamiera del colore dell'auto.
+# Davanti a chi guida un pannello lavorato a cerchietti, preso da un'Auburn come si usava, con cinque Stewart-Warner: velocità, olio, acqua, amperometro e contagiri aggiunto.
+# L'indicatore della benzina sta appeso sotto la plancia. Volante della Ford del '40 a due razze, più piccolo di quello del '32. Disposizione a memoria: grado C.
+sguardo = [440, 200, 600]
+occhio = [-0.26, 0.0, 0.025]
+specchio = [486, 100, 104, 26]
+plancia = "vernice"
+sopra = 346
+sotto = 456
+gruppo = [206, 364, 320, 86]
+gruppo_materia = "alluminio"
+leva = [650, 470]
+dadi = false
+statuina_x = 700
+
+[volante]
+x = 366
+y = 510
+r = 194
+spessore = 10
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+stemma = "V8"
+
+[[vetro]]   # parabrezza piano, tagliato basso
+punti = [[196, 86, 18], [848, 86, 18], [859, 334, 12], [185, 334, 12]]
+cornice = "vernice"
+spessore = 10
+
+[[vetro]]   # porta sinistra
+punti = [[-20, 94], [104, 98, 14], [119, 334, 10], [-20, 376]]
+cornice = "vernice"
+spessore = 7
+
+[[vetro]]   # porta destra
+punti = [[928, 98, 14], [990, 94], [990, 342], [933, 330, 10]]
+cornice = "vernice"
+spessore = 7
+
+[[strumento]]
+tipo = "velocita"
+x = 262
+y = 407
+r = 32
+massimo = 120
+
+[[strumento]]
+tipo = "olio"
+x = 318
+y = 410
+r = 18
+
+[[strumento]]
+tipo = "acqua"
+x = 366
+y = 410
+r = 18
+
+[[strumento]]
+tipo = "ampere"
+x = 414
+y = 410
+r = 18
+
+[[strumento]]
+tipo = "giri"
+x = 470
+y = 407
+r = 32
+massimo = 6000
+
+[[strumento]]
+tipo = "benzina"
+x = 592
+y = 434
+r = 21

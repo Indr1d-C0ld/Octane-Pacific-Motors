@@ -1,0 +1,68 @@
+# Posto di guida della Chevrolet Bel Air Sport Coupe 1955. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera in tinta attraversata dalla fascia d'alluminio, tachimetro grande davanti a chi guida con benzina e temperatura ai lati,
+# orologio dalla parte di chi viaggia accanto. Dinamo e olio avevano solo una spia: niente amperometro, niente manometro, niente contagiri.
+# Il montante del parabrezza pende al contrario, e il deflettore ha il suo telaio. Disposizione ricavata a occhio da fotografie: grado C.
+# Il cambio vero ha la leva sul piantone: qui il pomello sta alto, accanto alla corona, e l'asta sale lungo il volante.
+sguardo = [440, 198, 625]
+occhio = [0.08, 0.0, 0.05]
+esterno = [36, 306, 19]
+specchio = [688, 56, 180, 46]
+plancia = "vernice"
+sopra = 350
+sotto = 492
+gruppo = [226, 374, 762, 58]
+gruppo_materia = "alluminio"
+cassetto = [704, 438, 228, 50]
+scritta = "BEL AIR"
+leva = [622, 408]
+statuina_x = 690
+
+[volante]
+x = 404
+y = 506
+r = 202
+spessore = 8
+corona = "vernice"
+razze = 2
+razze_giro_gradi = 14
+razze_materia = "vernice"
+clacson = true
+stemma = "1955"
+
+[[vetro]]   # parabrezza panoramico: in basso arriva più indietro che in alto
+punti = [[182, 42, 44], [1010, 34], [1010, 346], [152, 352, 34]]
+spessore = 7.5
+
+[[vetro]]   # deflettore
+punti = [[78, 74, 8], [138, 96, 22], [112, 336, 20], [78, 372, 8]]
+spessore = 5
+
+[[vetro]]   # cristallo della porta, senza montante dietro
+punti = [[8, 42, 10], [66, 68, 8], [66, 384, 8], [8, 428, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 406
+r = 50
+massimo = 110
+fondo = "nero"
+
+[[strumento]]
+tipo = "benzina"
+x = 306
+y = 406
+r = 25
+
+[[strumento]]
+tipo = "acqua"
+x = 502
+y = 406
+r = 25
+
+[[strumento]]
+tipo = "orologio"
+x = 818
+y = 398
+r = 33

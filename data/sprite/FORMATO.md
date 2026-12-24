@@ -24,6 +24,8 @@ PNG a 256 colori con accanto un elenco di testo dello stesso nome, `.fgl`. Si ap
 
 Le misure sono definite in `engine/grafica/include/grafica/scala_sprite.hpp`.
 
+Un'auto intera occupa circa 125 MB in memoria. In garage il gioco legge solo le pagine che mostra (`FoglioAuto::apri`); per guidare le legge tutte insieme, in meno di mezzo secondo, e tiene pronte le ultime due auto (`fogli_interi`).
+
 ## Paesaggio
 
 - `paesaggio.png` e `.fgl`: ogni riga è `nome misura x y larghezza altezza ancora_x ancora_y`, con la misura in pixel per metro.

@@ -20,7 +20,7 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 
 ## 2. Le auto
 
-![Le sei auto alla stessa scala](img/simulatore_auto.png)
+![Le dodici auto alla stessa scala](img/simulatore_auto.png)
 
 ![La stessa auto da più angolazioni](img/simulatore_vedute.png)
 
@@ -91,7 +91,7 @@ Tre stanze, con la composizione di `gioco/`: il piazzale al tramonto, l'officina
 
 ![Le icone dell'officina](img/icone_officina.png)
 
-![Il motore a valvole laterali della Ford del 1932, preparato](img/garage_banco_1932.png)
+![Il motore a valvole laterali della Tudor del 1932, preparato](img/garage_banco_1932.png)
 
 ## 7. La pista
 
@@ -106,9 +106,11 @@ La Pacific Dragstrip ha lo stesso tramonto della Litoranea, con la città al pos
 
 ## 8. I volti
 
+![I tredici rivali, dal più lento al più veloce; Vega anche senza occhiali](img/piloti.png)
+
 ![La schermata della sfida](img/pista_sfida.png)
 
-Busti di 168 × 164 pixel, sette piloti con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Le facce sono inventate: quelle degli originali non entrano nel repo.
+Busti di 168 × 164 pixel, tredici piloti con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto (`tools/stile/sfondi.py`): la lavanderia di William, l'hangar di Frank, la lavagna di Andy. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
 ## 9. I libretti
 

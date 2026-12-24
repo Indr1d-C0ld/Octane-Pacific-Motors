@@ -1,0 +1,72 @@
+# Posto di guida della Chevrolet Impala 1958. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera nel colore dell'auto sotto un cappuccio nero, tachimetro a nastro lungo fino a 120, benzina a sinistra e acqua a destra,
+# spie al posto di amperometro e pressione dell'olio, radio a tasti e cassetto alla sua destra.
+# Volante grande e chiaro a due razze con l'anello intero del clacson; il selettore P-R-N-D-L sta sul piantone, a destra.
+# Forma della plancia, volante e cassetto dalla fotografia di Motor Life, gennaio 1958 (A); tutto il resto a occhio e a memoria: grado C.
+sguardo = [438, 198, 628]
+occhio = [0.04, 0.0, 0.05]
+esterno = [48, 306, 22]
+specchio = [676, 52, 204, 46]
+plancia = "vernice"
+sopra = 344
+sotto = 476
+gruppo = [264, 374, 280, 88]
+gruppo_materia = "vernice"
+cassetto = [776, 384, 168, 82]
+scritta = "IMPALA"
+radio = [654, 394, 104, 54]
+statuina_x = 706
+
+[volante]
+x = 404
+y = 506
+r = 202
+spessore = 11
+corona = "bianco"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "bianco"
+clacson = true
+stemma = "348"
+
+[[vetro]]   # il parabrezza gira attorno agli angoli: il montante scende dritto e piega in basso
+punti = [[138, 40, 70], [1010, 32], [1010, 342], [214, 350, 34], [160, 306, 40]]
+spessore = 9.5
+
+[[vetro]]   # deflettore e finestrino
+punti = [[8, 40, 14], [84, 74, 26], [104, 292, 40], [152, 338, 18], [8, 416, 10]]
+spessore = 7.5
+
+[[cupola]]  # la palpebra sopra gli strumenti
+punti = [[226, 374], [246, 350], [300, 336], [404, 331], [508, 336], [562, 350], [582, 374]]
+
+[[tastiera]]   # indice del Powerglide, sul piantone
+posto = [620, 382, 18, 80]
+tasti = ["P", "R", "N", "D", "L"]
+cambio = true
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 398
+r = 19
+largo = 118
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 312
+y = 441
+r = 13
+largo = 34
+
+[[strumento]]
+tipo = "acqua"
+x = 496
+y = 441
+r = 13
+largo = 34
+
+[[tastiera]]   # spie: generatore e olio
+posto = [388, 430, 34, 24]
+tasti = ["GEN", "OIL"]

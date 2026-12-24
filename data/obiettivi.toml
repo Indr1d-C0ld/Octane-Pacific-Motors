@@ -219,8 +219,8 @@ testo = "Fai {n} prove al cronometro."
 id = "facce"
 categoria = "pista"
 conta = "vinte:*"
-nomi = ["Uno in meno", "Tre facce lunghe", "Cinque al tappeto", "Re del Drag"]
-soglie = [1, 3, 5, 7]
+nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
+soglie = [1, 4, 8, 13]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -289,6 +289,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti Vega {n} volte."
 uno = "Batti Vega, l'uomo da battere."
 
+[[serie]]
+id = "mike"
+categoria = "rivali"
+conta = "vinte:mike"
+nomi = ["Onda corta", "Onda lunga", "Cavallone", "Mareggiata"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Mike {n} volte."
+uno = "Batti Mike e la Deuce che tutti si girano a guardare."
+
+[[serie]]
+id = "butch"
+categoria = "rivali"
+conta = "vinte:butch"
+nomi = ["Suona il campanello", "Lava anche i vetri", "Controllo dell'olio", "Turno finito"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Butch {n} volte."
+uno = "Batti Butch, che fa la notte alla stazione di servizio."
+
+[[serie]]
+id = "biff"
+categoria = "rivali"
+conta = "vinte:biff"
+nomi = ["Ingresso gratuito", "Biglietto strappato", "Seconda visione", "Titoli di coda"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Biff {n} volte."
+uno = "Batti Biff, il buttafuori del drive-in."
+
+[[serie]]
+id = "frank"
+categoria = "rivali"
+conta = "vinte:frank"
+nomi = ["Aeroplano di carta", "Bimotore", "Reattore", "Muro del suono"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Frank {n} volte."
+uno = "Batti Frank, capoturno alla fabbrica di aerei."
+
+[[serie]]
+id = "andy"
+categoria = "rivali"
+conta = "vinte:andy"
+nomi = ["Diciotto politico", "Media del ventiquattro", "Trenta e lode", "Tesi sul 389"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Andy {n} volte."
+uno = "Batti Andy, che studia di giorno e finisce l'auto di notte."
+
+[[serie]]
+id = "william"
+categoria = "rivali"
+conta = "vinte:william"
+nomi = ["Prelavaggio", "Lavaggio a caldo", "Risciacquo", "Centrifuga"]
+soglie = [1, 5, 12, 25]
+testo = "Batti William {n} volte."
+uno = "Batti William, erede di una catena di lavanderie."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -320,7 +374,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 2, 4, 6]
+soglie = [1, 3, 7, 12]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -371,7 +425,7 @@ id = "tinte"
 categoria = "stile"
 conta = "tinta:*"
 nomi = ["Seconda mano di colore", "Mazzetta colori", "Arcobaleno di lamiera", "Tutto il tintometro"]
-soglie = [2, 6, 14, 24]
+soglie = [2, 8, 24, 48]
 testo = "Prova {n} tinte diverse, sommando quelle di ogni modello."
 
 [[serie]]
@@ -473,8 +527,8 @@ uno = "Vinci il libretto di un rivale, e la sua auto."
 id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
-nomi = ["Due mazzi di chiavi", "Tre ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 3, 4, 6]
+nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
+soglie = [2, 5, 8, 12]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -482,7 +536,7 @@ id = "carte"
 categoria = "rimessa"
 conta = "modelli:vinte:3"
 nomi = ["Coppia", "Tris", "Poker", "Scala reale"]
-soglie = [2, 3, 4, 6]
+soglie = [2, 3, 4, 10]
 testo = "Vinci almeno 3 gare con {n} modelli diversi."
 
 [[serie]]
@@ -549,7 +603,7 @@ soglie = [1, 10, 30, 75]
 testo = "Perdi {n} gare al Drag."
 uno = "Perdi una gara al Drag."
 
-# ---------------------------------------------------------------- marche: Ford V8 del 1932
+# ---------------------------------------------------------------- marche: Ford V8 Tudor del 1932
 
 [[serie]]
 id = "ford_km"
@@ -557,7 +611,7 @@ categoria = "marche"
 conta = "ford_v8_tudor_1932|km"
 nomi = ["Deuce", "Addio parafanghi", "Cofano in fiamme", "Nonna dei missili"]
 soglie = [32, 132, 432, 932]
-testo = "Percorri {n} km con la Ford del '32."
+testo = "Percorri {n} km con la Tudor del '32."
 
 [[serie]]
 id = "ford_sale"
@@ -565,7 +619,7 @@ categoria = "marche"
 conta = "ford_v8_tudor_1932|kmh_max"
 nomi = ["Un pizzico di sale", "Sul lago salato", "Polvere bianca", "Bonneville"]
 soglie = [110, 135, 160, 185]
-testo = "Tocca i {n} km/h con la Ford del '32, come sui laghi salati."
+testo = "Tocca i {n} km/h con la Tudor del '32, come sui laghi salati."
 
 [[impresa]]
 id = "ford_flathead"
@@ -573,14 +627,14 @@ categoria = "marche"
 nome = "Valvole di lato"
 conta = "ford_v8_tudor_1932|banco_cv_max"
 soglia = 150
-testo = "Tira fuori 150 CV al banco dalla Ford del '32: di serie ne aveva 65."
+testo = "Tira fuori 150 CV al banco dalla Tudor del '32: di serie ne aveva 65."
 
 [[impresa]]
 id = "ford_golia"
 categoria = "marche"
 nome = "Davide e Golia"
 conta = "ford_v8_tudor_1932|vinte:vega"
-testo = "Batti la Daytona di Vega con la Ford del '32."
+testo = "Batti la Daytona di Vega con la Tudor del '32."
 
 # ---------------------------------------------------------------- Plymouth Valiant del 1961
 
@@ -716,7 +770,7 @@ id = "mustang_golden_gate"
 categoria = "marche"
 nome = "Come a San Francisco"
 conta = "ford_mustang_fastback_1965|vinte:rex"
-testo = "Batti la Charger di Rex con la Mustang: l'inseguimento lo conoscono tutti."
+testo = "Batti la Daytona di Rex con la Mustang: l'inseguimento lo conoscono tutti."
 
 # ---------------------------------------------------------------- Dodge Charger Daytona del 1969
 
@@ -751,6 +805,210 @@ nome = "Allo specchio"
 conta = "dodge_charger_daytona_1969|vinte:vega"
 soglia = 3
 testo = "Batti 3 volte la Daytona di Vega con un'altra Daytona."
+
+# ---------------------------------------------------------------- Ford Deuce Coupe del 1932
+
+[[serie]]
+id = "deuce_km"
+categoria = "marche"
+conta = "ford_deuce_coupe_1932|km"
+nomi = ["Primer grigio", "Filetto rosso", "Fiamme vere", "Foto di copertina"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Deuce Coupé."
+
+[[serie]]
+id = "deuce_carburatori"
+categoria = "marche"
+conta = "ford_deuce_coupe_1932|quarto_min"
+sotto = true
+nomi = ["Uno alla volta", "Coppia di 97", "Terno secco", "Poker di Stromberg"]
+soglie = [16.2, 15.2, 14.2, 13.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Deuce Coupé."
+
+[[impresa]]
+id = "deuce_tutti"
+categoria = "marche"
+nome = "Trentadue contro tutti"
+conta = "ford_deuce_coupe_1932|serie_max"
+soglia = 3
+testo = "Vinci 3 gare di fila con la Deuce Coupé."
+
+[[impresa]]
+id = "deuce_dora"
+categoria = "marche"
+nome = "Sorelle del '32"
+conta = "ford_deuce_coupe_1932|vinte:dora"
+testo = "Batti la Tudor di Dora con la Deuce Coupé: stesso anno, stessa calandra."
+
+# ---------------------------------------------------------------- Chevrolet Bel Air del 1955
+
+[[serie]]
+id = "belair_km"
+categoria = "marche"
+conta = "chevrolet_bel_air_1955|km"
+nomi = ["Vestito della domenica", "Cestino da picnic", "Rosso e avorio", "Muso per aria"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Bel Air."
+
+[[serie]]
+id = "belair_calda"
+categoria = "marche"
+conta = "chevrolet_bel_air_1955|quarto_min"
+sotto = true
+nomi = ["Tiepida", "Calda", "Rovente", "Incandescente"]
+soglie = [17, 15.8, 14.4, 13.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Bel Air."
+
+[[impresa]]
+id = "belair_serie"
+categoria = "marche"
+nome = "Come dalla fabbrica"
+conta = "chevrolet_bel_air_1955|quarto_di_serie_min"
+soglia = 17.8
+sotto = true
+testo = "Copri i 400 metri in meno di 17,8 secondi con la Bel Air tutta di serie."
+
+[[impresa]]
+id = "belair_famiglia"
+categoria = "marche"
+nome = "Questione di famiglia"
+conta = "chevrolet_bel_air_1955|vinte:nina"
+testo = "Batti la Corvette di Nina con la Bel Air: il suo 327 discende dal tuo 265."
+
+# ---------------------------------------------------------------- Chevrolet Impala del 1958
+
+[[serie]]
+id = "impala_km"
+categoria = "marche"
+conta = "chevrolet_impala_1958|km"
+nomi = ["Giro lento", "Un dito più bassa", "Pancia a terra", "Scintille sul viale"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con l'Impala."
+
+[[serie]]
+id = "impala_salto"
+categoria = "marche"
+conta = "chevrolet_impala_1958|trappola_max"
+nomi = ["Al trotto", "Al galoppo", "In volo", "Sopra la luna"]
+soglie = [132, 145, 160, 178]
+testo = "Taglia il traguardo del Drag a {n} km/h con l'Impala, che prende il nome da un'antilope."
+
+[[impresa]]
+id = "impala_tre"
+categoria = "marche"
+nome = "Tre bocche aperte"
+conta = "chevrolet_impala_1958|quarto_min"
+soglia = 15
+sotto = true
+testo = "Copri i 400 metri in meno di 15 secondi con l'Impala."
+
+[[impresa]]
+id = "impala_fanali"
+categoria = "marche"
+nome = "Sei fanali tondi"
+conta = "chevrolet_impala_1958|vinte"
+soglia = 6
+testo = "Vinci 6 gare con l'Impala: chi resta dietro conta i fanali."
+
+# ---------------------------------------------------------------- Plymouth Belvedere del 1958
+
+[[serie]]
+id = "belvedere_km"
+categoria = "marche"
+conta = "plymouth_belvedere_1958|km"
+nomi = ["Freccia dorata", "Vento in coda", "Numero di gara", "Il futuro è arrivato"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Belvedere."
+
+[[serie]]
+id = "belvedere_pinna"
+categoria = "marche"
+conta = "plymouth_belvedere_1958|kmh_max"
+nomi = ["Pesce rosso", "Delfino", "Squalo", "Pinna a reazione"]
+soglie = [150, 180, 205, 230]
+testo = "Tocca i {n} km/h con la Belvedere."
+
+[[impresa]]
+id = "belvedere_cavallo"
+categoria = "marche"
+nome = "Un cavallo per pollice"
+conta = "plymouth_belvedere_1958|banco_cv_max"
+soglia = 355
+testo = "Tira fuori 355 CV al banco dalla Belvedere: uno per ogni pollice cubo del suo 350, in cavalli americani."
+
+[[impresa]]
+id = "belvedere_sorella"
+categoria = "marche"
+nome = "Stessa matita"
+conta = "plymouth_belvedere_1958|vinte:axel"
+testo = "Batti l'Imperial di Axel con la Belvedere: le pinne le ha disegnate la stessa mano."
+
+# ---------------------------------------------------------------- Pontiac GTO del 1966
+
+[[serie]]
+id = "gto_km"
+categoria = "marche"
+conta = "pontiac_gto_1966|km"
+nomi = ["Ancora da verniciare", "Prima uscita", "Lucidata a mano", "Domenica mattina"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la GTO."
+
+[[serie]]
+id = "gto_tigre"
+categoria = "marche"
+conta = "pontiac_gto_1966|vinte"
+nomi = ["Gattino", "Tigrotto", "Tigre", "Denti a sciabola"]
+soglie = [2, 8, 20, 45]
+testo = "Vinci {n} gare con la GTO."
+
+[[impresa]]
+id = "gto_potenziale"
+categoria = "marche"
+nome = "Del potenziale"
+conta = "pontiac_gto_1966|modifiche_max"
+soglia = 14
+testo = "Monta 14 pezzi speciali insieme sulla GTO."
+
+[[impresa]]
+id = "gto_capra"
+categoria = "marche"
+nome = "La Capra al pascolo"
+conta = "pontiac_gto_1966|sterrato_m"
+soglia = 1000
+testo = "Porta la GTO fuori strada per 1.000 metri: per chi la guidava era la Capra."
+
+# ---------------------------------------------------------------- Dodge Charger del 1966
+
+[[serie]]
+id = "charger_fari"
+categoria = "marche"
+conta = "dodge_charger_1966|km"
+nomi = ["Fari chiusi", "Mezzo giro", "Fari aperti", "Abbaglianti"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Charger del '66, quella con i fari che girano dentro la calandra."
+
+[[serie]]
+id = "charger_elefante"
+categoria = "marche"
+conta = "dodge_charger_1966|banco_cv_max"
+nomi = ["Elefantino", "Elefante", "Mammut", "Re Elefante"]
+soglie = [400, 500, 600, 700]
+testo = "Tira fuori {n} CV al banco dalla Charger del '66: il suo 426 Hemi lo chiamano l'Elefante."
+
+[[impresa]]
+id = "charger_poltrone"
+categoria = "marche"
+nome = "Quattro poltrone"
+conta = "dodge_charger_1966|km_abitacolo"
+soglia = 66
+testo = "Guida la Charger del '66 dall'abitacolo per 66 km: dentro ha quattro sedili singoli."
+
+[[impresa]]
+id = "charger_ala"
+categoria = "marche"
+nome = "Prima dell'ala"
+conta = "dodge_charger_1966|vinte:rex"
+testo = "Batti la Daytona di Rex con la Charger del '66, che per la NASCAR prese un labbro sul baule."
 
 # ---------------------------------------------------------------- imprese
 
@@ -838,7 +1096,7 @@ id = "cassa_da_sei"
 nome = "Confezione da sei"
 conta = "modelli:modifiche_max:12"
 soglia = 6
-testo = "Porta tutti e sei i modelli ad almeno 12 pezzi speciali."
+testo = "Porta sei modelli diversi ad almeno 12 pezzi speciali."
 
 [[impresa]]
 id = "cicogna"

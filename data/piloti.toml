@@ -56,6 +56,52 @@ ha_la_tua = "L'ho sistemata un po'. Se la rivuoi, sai come si fa."
 rivuole = "Corro con l'auto dei ricambi. La mia la vedo passare, qualche volta."
 
 [[pilota]]
+id = "butch"
+nome = "BUTCH"
+detto = "BENZINAIO DEL TURNO DI NOTTE"
+auto = "chevrolet_bel_air_1955"
+colore = "nero_onyx"
+pezzi = { testate = "RACCORDATE", scarico = "RAM'S HORN", filtro = "CARTUCCIA OPZIONALE", overdrive = "PULSANTE SUL POMELLO", leva = "ANSEN A PAVIMENTO", gomme = "7.10-15", trazione = "CINQUE FOGLIE", peso = "BAULE VUOTO" }
+a_punto = true
+stile = { ruote = "ACCIAIO NUDO", cerchi = "ROSSI", fascia = "NERI", pomello = "OTTO DA BILIARDO", specchietto = "PINO PROFUMATO" }
+riserva = { auto = "ford_v8_tudor_1932", colore = "verde_brewster_light", pezzi = { aspirazione = "STROMBERG 97", scarico = "DOPPIO" }, stile = { cerchi = "ACCIAIO ROSSO" } }
+stacco_s = 0.22
+incerto_s = 0.07
+giri = 0.90
+piede = 0.92
+borsa = 80
+sfida = "Duecentosessantacinque pollici. Bastano e avanzano. Dietro la stazione, luci spente."
+vince = "Il pieno lo paghi tu. Il vetro te lo lavo gratis."
+perde = "Lascia aperto il cofano. Voglio vedere che cos'hai che io non ho."
+prende = "La metto vicino alla pompa due. Lì c'è sempre luce."
+cede = "Olio ogni mille miglia. Il filtro ce l'ho messo io."
+ha_la_tua = "Adesso parte al primo colpo. Era la benzina, sai?"
+rivuole = "Questa la uso per spingere chi resta a secco. Stasera spinge me."
+
+[[pilota]]
+id = "biff"
+nome = "BIFF"
+detto = "BUTTAFUORI DEL DRIVE-IN"
+auto = "chevrolet_impala_1958"
+colore = "nero_onyx"
+pezzi = { aspirazione = "SUPER TURBO-THRUST", testate = "RACCORDATE", accensione = "DOPPIO RUTTORE", camme = "STRADALE", scarico = "SMITHY A PAGLIETTA", cambio = "POWERGLIDE RINFORZATO", ponte = "3,55", differenziale = "POSITRACTION", assetto = "SPIRALI TAGLIATE", ruote = "CRAGAR S/S", gonne = "GONNE PARAFANGO" }
+a_punto = true
+stile = { ali = "ROSSO CANDY", inserto = "ALLUMINIO", tetto = "METALFLAKE ARGENTO", cerchi = "CINQUE RAZZE", interni = "TRAPUNTA ROSSA", volante = "CATENA CROMATA", specchietto = "DADI BIANCHI" }
+riserva = { auto = "chrysler_imperial_1961", colore = "sabbia_malibu", pezzi = { gomme = "8.90-15 DA LIMOUSINE", scarico = "DOPPIO LIBERO" }, stile = { bicolore = "CREMA", specchietto = "ALBERELLO" } }
+stacco_s = 0.24
+incerto_s = 0.07
+giri = 0.9
+piede = 0.88
+borsa = 90
+sfida = "Guarda bene il dietro. Sei fanali, contali. È quello che vedrai."
+vince = "Fuori. Con calma, e lascia il bicchiere sul banco."
+perde = "Stasera la porta la tieni tu. Io devo parlare con tre carburatori."
+prende = "La parcheggio accanto all'insegna. Così la vedono tutti, anche tu."
+cede = "Prendila. Se struscia sui tombini, è lei che saluta."
+ha_la_tua = "La tua è là dietro. Nessuno la tocca, garantisco io."
+rivuole = "Questa è del padrone del locale. La mia la voglio prima della chiusura."
+
+[[pilota]]
 id = "luna"
 nome = "LUNA"
 detto = "CORRE SOLO AL TRAMONTO"
@@ -79,6 +125,29 @@ ha_la_tua = "La tua auto mi piace. Tiene bene la luce."
 rivuole = "Ho solo questa, adesso. Il tramonto però è lo stesso."
 
 [[pilota]]
+id = "frank"
+nome = "FRANK"
+detto = "CAPOTURNO, FABBRICA DI AEREI"
+auto = "plymouth_belvedere_1958"
+colore = "blu_midnight"
+pezzi = { aspirazione = "SONORAMIC", testate = "CONDOTTI RACCORDATI", scarico = "SENZA RISONATORI", accensione = "BOBINA E CAVI RAJAH", cambio = "MOLLE DEL GOVERNATORE", pulsantiera = "CAVO DELLA '62", ponte = "3,54", differenziale = "SURE-GRIP DEL '58", barre = "BARRE DA POLIZIA", ammortizzatori = "GABRIEL SILVER E" }
+a_punto = true
+stile = { sport_tone = "ARGENTO ANODIZZATO", interno_pinne = "NERO OPACO", cerchi = "ACCIAIO NERO", fascia = "NERI" }
+riserva = { auto = "plymouth_valiant_v200_1961", colore = "blu_airforce", pezzi = { cambio = "TORQUEFLITE A PULSANTI", monoblocco = "225 A CORSA LUNGA", aspirazione = "DUE MONOCORPO" }, stile = { fascia = "NERI", cerchi = "ACCIAIO NUDO" } }
+stacco_s = 0.15
+incerto_s = 0.02
+giri = 1.0
+piede = 0.95
+borsa = 115
+sfida = "È veloce. Non c'è altro da scrivere."
+vince = "Come da collaudo."
+perde = "Ne prendo nota. Lunedì guardo i rivetti."
+prende = "Firma qui. E qui. Bene."
+cede = "Il tasto D si preme una volta sola. Le chiavi."
+ha_la_tua = "È in hangar. Asciutta. Se la vuoi, corri."
+rivuole = "Sempre pulsanti. Meno cilindri. Rivoglio la mia."
+
+[[pilota]]
 id = "axel"
 nome = "AXEL"
 detto = "IN CONGEDO DALLA MARINA"
@@ -100,6 +169,52 @@ prende = "Preda di guerra. La tratterò secondo le convenzioni."
 cede = "Ammaino la bandiera. La nave è tua, comandante."
 ha_la_tua = "L'ho iscritta a ruolo. Per riaverla serve un abbordaggio."
 rivuole = "Sono rimasto con la scialuppa. Remo."
+
+[[pilota]]
+id = "andy"
+nome = "ANDY"
+detto = "STUDENTE, AUTO DA FINIRE"
+auto = "pontiac_gto_1966"
+colore = "turchese_reef"
+pezzi = { bobcat = "IL KIT PER POSTA", testate = "LAVORATE A MANO", aspirazione = "TIRANTE PROGRESSIVO", differenziale = "SAFE-T-TRACK", accensione = "ANTICIPO RAPIDO", scarico = "MARMITTE DRITTE", ponte = "3,90", rollio = "BRACCI SCATOLATI", peso = "SENZA IL SUPERFLUO" }
+a_punto = false
+stile = { cofano = "PRIMER GRIGIO", cerchi = "NERI", coppette = "NERE", interni = "PERGAMENA", pomello = "PALLA OTTO", specchietto = "ALBERELLO" }
+riserva = { auto = "plymouth_valiant_v200_1961", colore = "verde_mint", pezzi = { scarico = "TUBO LARGO", aspirazione = "DUE MONOCORPO" }, stile = { cerchi = "ACCIAIO NUDO", specchietto = "DADI VERDI" } }
+stacco_s = 0.22
+incerto_s = 0.08
+giri = 0.9
+piede = 0.9
+borsa = 140
+sfida = "Ha del potenziale. Me lo ripeto tutte le mattine."
+vince = "Visto? E il cofano non è neanche verniciato."
+perde = "Il kit è arrivato per posta. Le istruzioni, no."
+prende = "Due auto da finire. Mia madre rivuole il garage."
+cede = "Nel baule c'è il colore per il cofano. Mancano due mani."
+ha_la_tua = "La tua l'ho trovata finita. Non so più che cosa fare la sera."
+rivuole = "Ho un esame lunedì. Facciamo in fretta."
+
+[[pilota]]
+id = "mike"
+nome = "MIKE"
+detto = "SURFISTA, IN ACQUA ALL'ALBA"
+auto = "ford_deuce_coupe_1932"
+colore = "viola_lacca"
+pezzi = { monoblocco = "CHEVROLET 265", testate = "DOPPIA GOBBA", camme = "CLAY SMITH 272", accensione = "MALLORY A DUE PUNTINE", scarico = "COLLETTORI BELOND", frizione = "SPINGIDISCO LINCOLN", cambio = "QUATTRO MARCE T-10", gomme = "BUCRON DELL'ATLAS", ruote = "HALIBRAND DA PISTA", freni = "BENDIX DA DODICI", assetto = "OCCHI ROVESCIATI", longheroni = "SCATOLATI" }
+a_punto = true
+stile = { scallop = "ARGENTO DA MONOPOSTO", filetti = "BIANCHI SOTTILI", cerchi = "ALLUMINIO NUDO", selleria = "ROTOLI BIANCHI", volante = "BELL TRE RAZZE", pomello = "OTTO DA BILIARDO" }
+riserva = { auto = "chrysler_imperial_1961", colore = "crema_coronado", pezzi = { scarico = "DOPPIO LIBERO" }, stile = { specchietto = "ALBERELLO" } }
+stacco_s = 0.15
+incerto_s = 0.06
+giri = 1.05
+piede = 0.92
+borsa = 155
+sfida = "Guardarla è gratis. Vederla andare via, invece, si paga al semaforo."
+vince = "Quattro marce. Le hai contate? No, eri troppo indietro."
+perde = "La gente guardava te. Non mi era mai successo."
+prende = "La tavola ci sta di traverso, ma ci sta. Grazie."
+cede = "Ogni scallop, due sere di nastro. E toglile il sale, promettimelo."
+ha_la_tua = "In spiaggia chiedono di chi è quella nuova. Dico: di uno lento."
+rivuole = "Questa è di mio padre. Un graffio, e dormo in spiaggia."
 
 [[pilota]]
 id = "nina"
@@ -148,6 +263,30 @@ ha_la_tua = "La tua auto in mano mia va più forte. Fatti una domanda."
 rivuole = "Questa è comoda. Io preferivo l'altra."
 
 [[pilota]]
+id = "william"
+nome = "WILLIAM"
+detto = "EREDE DI NOVE LAVANDERIE"
+auto = "dodge_charger_1966"
+colore = "nero_formal"
+pezzi = { aspirazione = "INCROCIATO IN MAGNESIO", camme = "284 DEL 1968", accensione = "PRESTOLITE", scarico = "OTTO TUBI UGUALI", radiatore = "COPPA CON I SETTI", cambio = "TUTTO A MANO", frizione = "DIECI POLLICI", ponte = "DANA CON IL 4,10", differenziale = "SURE-GRIP", gomme = "M&H RACEMASTER", ruote = "HALIBRAND", freni = "DISCHI BUDD", balestre = "SUPER STOCK", peso = "DUE POSTI", spoiler = "LABBRO DEL 1966" }
+a_punto = true
+stile = { fascia_cofano = "ORO CITRON", gallettone = "ORO", interni = "BIANCHI", volante = "TEAK A QUATTRO RAZZE", specchietto = "DADI BIANCHI" }
+riserva = { auto = "chrysler_imperial_1961", colore = "nero_formal", pezzi = { monoblocco = "413 DELLA 300-G", scarico = "DOPPIO LIBERO", cambio = "MOLLE DA POLIZIA", ponte = "3,55" }, stile = { cerchi = "COPPE NERE DELLA 300", interni = "NOCE E NERO" } }
+stacco_s = 0.08
+incerto_s = 0.02
+giri = 1.0
+piede = 0.95
+borsa = 280
+servono = 4
+sfida = "Il papà lava le camicie a mezza contea. Io mi occupo delle macchie sull'asfalto."
+vince = "Non ti offendere se non ho aspettato."
+perde = "Ci dev'essere un errore. Di solito pago qualcuno perché non ce ne siano."
+prende = "La faccio lavare e stirare. Poi decido se mi piace."
+cede = "Prendila. Il lunotto si pulisce con l'aceto: me l'ha insegnato la servitù."
+ha_la_tua = "La tua la usa chi mi consegna le camicie. Dice che va bene, per le camicie."
+rivuole = "È l'auto di mio padre. Lui non lo sa, e tu non glielo dici."
+
+[[pilota]]
 id = "vega"
 nome = "VEGA"
 detto = "L'UOMO DA BATTERE"
@@ -162,7 +301,7 @@ incerto_s = 0.02
 giri = 1.0
 piede = 0.9
 borsa = 320
-servono = 3
+servono = 6
 sfida = "Ne hai battuti tre. Adesso si fa sul serio."
 vince = "Torna quando avrai un'altra auto. O un'altra vita."
 perde = "Tolgo gli occhiali. Voglio vederti bene in faccia."

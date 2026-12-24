@@ -111,6 +111,11 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
                 s.punti = punti2(g["poligono"], "segno");
             }
             s.bordo = num(g, "bordo", 0), s.tono = num(g, "tono", 0), s.passo = num(g, "passo", 0.02), s.verticale = g["verticale"].value_or(false), s.testo = g["testo"].value_or(std::string{});
+            if (g.contains("parola")) {
+                if (s.vista != Segno::lato) errore(percorso, "segno: «parola» vale solo di lato");
+                s.parola = static_cast<float>(g["parola"][0].value_or(0.0) + g["parola"][1].value_or(0.0));
+                if (s.parola == 0.0f) s.parola = 1e-6f;          // a cavallo del centro la somma è zero, che vuol dire «nessuna parola»
+            }
             s.x0 = s.y0 = 1e9f, s.x1 = s.y1 = -1e9f;
             const float ag = s.forma == Segno::poligono ? 0.0f : s.misura;
             for (const auto& p : s.punti)

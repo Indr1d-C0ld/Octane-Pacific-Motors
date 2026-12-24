@@ -31,7 +31,8 @@ scelte = [
   - **trasmissione**: `frizione`, `disco`, `cambio`, `leva`, `columbia`, `ponte`, `differenziale`;
   - **telaio**: `gomme`, `ruote`, `freni`, `assetto`, `ammortizzatori`, `rollio`, `sterzo`;
   - **carrozzeria**: `peso`, `batteria`, `serbatoio`, `sotto`.
-- Ogni auto ha solo i gruppi che le appartengono: il ponte Columbia è della Ford del '32, i servizi al motore sono dell'Imperial.
+- Un gruppo che non sta fra questi vuole `nome` e `reparto`. Ne hanno di loro la Deuce (`longheroni`, `avantreno`), la Bel Air (`filtro`, `overdrive`, `trazione`, `muso`), la Impala (`aria`, `telaio_x`, `gonne`), la Belvedere (`pulsantiera`, `barre`), la GTO (`bobcat`, `presa`) e la Charger (`balestre`, `lunotto`, `spoiler`).
+- Ogni auto ha solo i gruppi che le appartengono: il ponte Columbia è della Ford del '32, i servizi al motore sono dell'Imperial, il kit di Royal Pontiac è della GTO.
 - La **prima scelta** è quella di serie: senza prezzo e senza modifiche.
 - `cambia`: `campo segno valore`. Il campo è quello della [scheda](../auto/FORMATO.md), con le sue unità. `=` imposta, `*` moltiplica, `+` e `-` aggiungono e tolgono. Prima si applicano i valori impostati, poi il resto: l'ordine dei pezzi non conta.
 - `vuole = { cambio = ["4 MARCE MANUALE"] }`: senza uno di quei pezzi non si monta. Se poi quel pezzo se ne va, torna di serie anche questo, e l'officina lo dice.
@@ -42,9 +43,9 @@ scelte = [
 - `ruote = n`: il disegno del cerchio, fra le `[[altra_ruota]]` della [carrozzeria](../modelli/FORMATO.md).
 - `soffia = true`: un compressore, che si sente.
 - `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie.
-- `figura`: il disegno sul motore del banco prova.
+- `figura`: il disegno sul motore del banco prova. Anche la scelta di serie può averne uno.
   - Scarichi: 0 di serie, 1 doppio, 2 tubolare. Per le camme, 0–2 dicono quanto zoppica il minimo.
-  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T.
+  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet)
 
 ### Tarature
 
@@ -128,6 +129,12 @@ Un campo, un pezzo, una zona o una voce d'arredo sconosciuti fermano il programm
 | Corvette 1963 | sigle, cavalli e prezzi delle opzioni: L75, L76, L84, M20, M35, G81, J50, J65, N03, N11, P48, Z06 (B) | [Vette Finders](https://www.vettefinders.com/), [CorvSport](https://www.corvsport.com/), [Corvette Action Center](https://www.corvetteactioncenter.com/) |
 | Mustang 1965 | GT350: 306 CV, Holley 715, Tri-Y, bracci spostati; Paxton, potenza e prezzo (B) | [Shelby Mustang](https://en.wikipedia.org/wiki/Shelby_Mustang), [Silodrome](https://silodrome.com/), [RM Sotheby's](https://rmsothebys.com/) |
 | Daytona 1969 | 440 Magnum 375 CV, Hemi 425 CV, 503 esemplari, Dana 60 con ponte 4,10 (B) | [Dodge Charger Daytona](https://en.wikipedia.org/wiki/Dodge_Charger_Daytona), [Muscle Car Club](https://musclecarclub.com/) |
+| Deuce Coupe 1932 | Olds 303, Chevrolet 283 e 327 (B, Wikipedia); potenza e prezzo delle teste Ardun, prezzo del S.Co.T. (B) | [Wikipedia](https://en.wikipedia.org/), [Undiscovered Classics](https://undiscoveredclassics.com/), [TorqTalk](https://torqtalk.com/) |
+| Bel Air 1955 | potenze e regimi di 265, 283 e 327 (B) | [Over-Drive](https://over-drive-magazine.com/) |
+| Impala 1958 | 348 da 250, 280 e 315 CV, 409, optional del 1958 (A e B) | Hot Rod, dicembre 1957, e Motor Life, gennaio 1958, su [Over-Drive](https://over-drive-magazine.com/document/1958-chevrolet-348-road-test-hot-rod-magazine/) e [55-57chevys](https://www.55-57chevys.com/articles/580/58sty1.html) |
+| Belvedere 1958 | 350 Golden Commando, iniezione Bendix, 361, 383, 413 e 426 (B) | [Over-Drive](https://over-drive-magazine.com/2026/02/04/1958-plymouth-fact-sheet/); le altre sono accanto ai pezzi |
+| GTO 1966 | 389 Tri-Power, 421 HO da 376 CV, rapporti, ponti e prezzi degli optional (B) | [Over-Drive](https://over-drive-magazine.com/2023/02/17/1966-pontiac-mid-size-cars-fact-sheet), musclecarfacts.com |
+| Charger 1966 | prezzi di Sure-Grip, dischi, cerchi e vetri; rapporti dell'A-833, ponti del Dana 60, 383 (B) | [Over-Drive](https://over-drive-magazine.com/2024/07/18/1966-dodge-mid-size-cars-fact-sheet/), [Ate Up With Motor](https://ateupwithmotor.com/model-histories/dodge-charger-1966-1967/) |
 
 **Tutto il resto è di grado C**: guadagni di potenza dei singoli pezzi, pesi, perdite delle tarature, durate dei ricambi, prezzi degli stili e di quasi tutti i pezzi. I prezzi restano vicini a quelli di `gioco/`. Le durate sono più corte del vero, perché in gioco si percorrono decine di chilometri e non migliaia.
 
@@ -138,18 +145,26 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le sei auto di serie e con tutto il più spinto che si può montare insieme, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le dodici auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
-| Ford V8 1932 | 59 → 279 | 1125 → 1032 | 25,4 → 6,5 | 22,31 → 14,32 | 96 → 159 | 122 → 201 | 60,4 → 45,9 | 0,60 → 0,76 |
-| Plymouth Valiant 1961 | 82 → 275 | 1247 → 1144 | 17,1 → 6,2 | 19,89 → 14,08 | 108 → 167 | 150 → 207 | 51,2 → 39,7 | 0,69 → 0,87 |
-| Imperial Crown 1961 | 231 → 547 | 2318 → 2062 | 10,9 → 5,9 | 17,31 → 13,39 | 132 → 178 | 197 → 275 | 50,9 → 40,7 | 0,67 → 0,86 |
-| Corvette Sting Ray 1963 | 292 → 557 | 1476 → 1343 | 6,6 → 4,8 | 14,22 → 12,03 | 163 → 199 | 220 → 263 | 42,7 → 36,9 | 0,78 → 0,94 |
-| Mustang Fastback 1965 | 182 → 574 | 1361 → 1234 | 8,5 → 5,2 | 16,02 → 12,50 | 144 → 198 | 202 → 306 | 50,9 → 39,6 | 0,69 → 0,87 |
-| Charger Daytona 1969 | 304 → 729 | 1850 → 1758 | 7,4 → 5,8 | 14,87 → 12,70 | 158 → 206 | 208 → 299 | 45,6 → 40,2 | 0,77 → 0,95 |
+| Ford V8 Tudor 1932 | 59 → 305 | 1125 → 1065 | 25,4 → 5,4 | 22,31 → 13,52 | 96 → 167 | 122 → 227 | 60,4 → 59,0 | 0,60 → 0,76 |
+| Plymouth Valiant 1961 | 82 → 275 | 1247 → 1143 | 17,1 → 5,7 | 19,89 → 13,53 | 108 → 168 | 150 → 205 | 51,2 → 45,0 | 0,69 → 0,85 |
+| Imperial Crown 1961 | 231 → 576 | 2318 → 2006 | 10,9 → 5,2 | 17,31 → 12,66 | 132 → 190 | 197 → 275 | 50,9 → 41,9 | 0,67 → 0,85 |
+| Corvette Sting Ray 1963 | 292 → 559 | 1476 → 1345 | 6,6 → 4,0 | 14,22 → 11,40 | 162 → 205 | 220 → 220 | 42,7 → 38,5 | 0,78 → 0,94 |
+| Mustang Fastback 1965 | 182 → 610 | 1361 → 1187 | 8,5 → 4,5 | 16,02 → 11,65 | 144 → 212 | 202 → 322 | 50,9 → 41,7 | 0,69 → 0,89 |
+| Charger Daytona 1969 | 304 → 728 | 1850 → 1758 | 7,4 → 5,0 | 14,87 → 12,04 | 158 → 212 | 208 → 326 | 45,6 → 39,1 | 0,77 → 0,98 |
+| Deuce Coupe 1932, highboy | 146 → 512 | 1050 → 1005 | 8,9 → 4,5 | 16,34 → 11,97 | 132 → 203 | 173 → 275 | 50,3 → 47,3 | 0,69 → 0,89 |
+| Bel Air 1955 | 146 → 530 | 1500 → 1333 | 11,6 → 4,6 | 17,55 → 11,97 | 126 → 199 | 176 → 241 | 50,0 → 39,2 | 0,68 → 0,86 |
+| Impala 1958 | 172 → 575 | 1711 → 1574 | 11,3 → 5,0 | 17,65 → 12,33 | 128 → 193 | 178 → 282 | 49,6 → 41,2 | 0,67 → 0,82 |
+| Belvedere 1958 | 247 → 552 | 1751 → 1550 | 8,5 → 5,1 | 16,01 → 12,62 | 140 → 193 | 196 → 290 | 53,0 → 41,4 | 0,66 → 0,86 |
+| GTO 1966 | 292 → 590 | 1651 → 1538 | 7,9 → 4,4 | 15,21 → 11,80 | 153 → 201 | 194 → 292 | 48,2 → 41,1 | 0,75 → 0,86 |
+| Charger Hemi 1966 | 328 → 718 | 1887 → 1613 | 7,0 → 4,3 | 14,62 → 11,56 | 161 → 210 | 230 → 283 | 48,5 → 37,3 | 0,73 → 0,93 |
 
-Con i ricambi tutti consumati si perdono da 0,8 a 1,4 secondi sui 402 metri.
+I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
+
+Con i ricambi tutti consumati le prime sei auto perdono da 0,8 a 1,4 secondi sui 402 metri.
 
 I pezzi non si sommano e basta. Mustang, a punto:
 

@@ -182,8 +182,9 @@ private:
     Inquadratura vista_ = Inquadratura::inseguimento;
 };
 
-// I fogli di un'auto, letti una volta sola finché qualcuno li tiene
+// I fogli di un'auto, letti una volta sola finché qualcuno li tiene. Chi la guarda da fermo prende le pagine che gli servono; chi la guida li vuole interi, e le ultime due auto restano pronte per la prossima corsa
 std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id);
+std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id);
 // Dal colore di listino alle tinte degli sprite: riempie il banco di vernice e ridipinge le seconde tinte. Lancia std::runtime_error se il colore non c'è
 Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste = {});
 

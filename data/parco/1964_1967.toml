@@ -1065,10 +1065,10 @@ freni = "tamburi 9,5 in"
 sospensioni = "molle elicoidali sulle quattro ruote, assale rigido a quattro bracci"
 
 [auto.prove]
-da_0_a_60_s = 6.5
-quarto_miglio_s = 14.1
-quarto_miglio_mph = 105
-prova_di = "prova d'epoca del 1966, riportata da fonte secondaria"
+da_0_a_60_s = 6.8
+quarto_miglio_s = 15.5
+quarto_miglio_mph = 93
+prova_di = "Motor Trend, 1966, riportata da fonte secondaria"
 
 [auto.mercato]
 prezzo_nuovo_usd = 2960
@@ -1119,7 +1119,7 @@ testo = "Parti da un esemplare a tre marce malmesso, montagli il quattro marce e
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2023/02/17/1966-pontiac-mid-size-cars-fact-sheet", "https://musclecars.howstuffworks.com/classic-muscle-cars/1966-pontiac-gto.htm", "https://en.wikipedia.com/wiki/Pontiac_GTO"]
-note = "Altre fonti: 14,5 s sul quarto. Peso 3640 da fonte secondaria. Ponte, freni e prezzo stimati (C). 19045 sono le GTO 1966 col Tri-Power su 96946."
+note = "Le prove da 6,5 e 14,1 s sono di un esemplare preparato (Car and Driver, marzo 1966): scartate. Altre fonti: 14,5 s sul quarto. Peso 3640 da fonte secondaria. Ponte, freni e prezzo stimati (C). 19045 sono le GTO 1966 col Tri-Power su 96946."
 
 [[auto]]
 id = "oldsmobile_442_1966"
@@ -1221,7 +1221,7 @@ note = "Coppia 435 o 440 secondo le fonti. Altre prove: Car and Driver 15,0 a 98
 id = "dodge_charger_1966"
 nome = "DODGE CHARGER 426 HEMI 1966"
 anno = 1966
-allestimento = "426 Street Hemi da 425 cavalli, 4 marce, ponte 3,54"
+allestimento = "426 Street Hemi da 425 cavalli, TorqueFlite, ponte 3,23"
 classe = "muscle"
 carattere = "Un tetto a scivolo pieno di vetro sopra il motore più temuto del listino. Pesante e lunga, ma oltre i quattromila non la tiene nessuno."
 dos = [{ gioco = 2, pilota = "WILLIAM", annuncio_usd = 4200 }]
@@ -1239,19 +1239,19 @@ lbft_giri = 4000
 alimentazione = "due quadricorpi Carter AFB in linea"
 
 [auto.trasmissione]
-tipo = "manuale"
-rapporti = [2.66, 1.91, 1.39, 1.0]
-ponte = 3.54
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.0]
+ponte = 3.23
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 4346
+massa_lb = 4160
 passo_in = 117.0
 lunghezza_in = 203.6
-larghezza_in = 76.4
-altezza_in = 52.8
+larghezza_in = 75.3
+altezza_in = 53.8
 carreggiata_ant_in = 59.5
-carreggiata_post_in = 58.6
+carreggiata_post_in = 58.5
 gomme = "7.75-14 Blue Streak"
 freni = "tamburi 11 in"
 sospensioni = "barre di torsione davanti, assale rigido a balestre dietro, assetto Hemi"
@@ -1260,7 +1260,7 @@ sospensioni = "barre di torsione davanti, assale rigido a balestre dietro, asset
 da_0_a_60_s = 6.4
 quarto_miglio_s = 14.16
 quarto_miglio_mph = 96
-prova_di = "prova d'epoca, riportata da fonte secondaria"
+prova_di = "Car Life, febbraio 1967 (modello 1967 con la stessa meccanica)"
 
 [auto.mercato]
 prezzo_nuovo_usd = 4000
@@ -1311,7 +1311,7 @@ testo = "Raggiungi le 120 miglia orarie sul rettilineo della vallata senza far s
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2024/07/18/1966-dodge-mid-size-cars-fact-sheet/", "https://musclecars.howstuffworks.com/classic-muscle-cars/1966-dodge-charger-426-hemi.htm", "https://autos.yahoo.com/car-driver-tested-12-quickest-163100021.html"]
-note = "Massa 4346 lb è un peso di prova di Car and Driver. Larghezza e carreggiate sono quelle della Coronet. Altre prove: 13,7 s. Prezzo (base 3122 più Hemi 880-1000), freni e colori stimati o generici (C)."
+note = "Il peso di 4346 lb trovato altrove è della Hemi 1968. Quattro marce e ponte 3,54 sono in officina. Larghezza e carreggiate sono quelle della Coronet. Altre prove: 13,7 s. Prezzo (base 3122 più Hemi 880-1000), freni e colori stimati o generici (C)."
 
 [[auto]]
 id = "chevrolet_nova_ss_1966"

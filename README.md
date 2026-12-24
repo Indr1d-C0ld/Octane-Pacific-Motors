@@ -134,31 +134,33 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con sette rivali e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono sei, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [114 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Mancano ancora le altre strade, il traffico e l'usato. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con tredici rivali e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono dodici, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [108 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Mancano ancora le altre strade, il traffico e l'usato. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
 ### Il garage
 
-![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford del 1932 alla ringhiera](docs/img/garage.png)
+![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford Tudor del 1932 alla ringhiera](docs/img/garage.png)
 
-Si parte con una Mustang del 1965, una Ford del 1932 e 950 dollari. Le altre auto si vincono in pista. Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova o in pista, si esce in strada o si lavora una giornata per 50 dollari.
+Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista. Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova o in pista, si esce in strada o si lavora una giornata per 50 dollari.
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
-- **Sei officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford. In tutto 435 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
+- **Dodici officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford, l'overdrive della Bel Air, le sospensioni ad aria della Impala, la pulsantiera della Belvedere, il kit Royal Bobcat della GTO. In tutto 251 gruppi e 913 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
 - **Ogni pezzo cambia la scheda tecnica**, e il nucleo simula l'auto che ne esce.
 - **Si regola con le mani.** Anticipo, getti, candele, valvole, convergenza, pressioni e altro ancora: gratis, quante volte si vuole. Il punto giusto si sposta con i pezzi montati, e al banco si legge quanta potenza si lascia per strada. Chi non ha tempo paga uno specialista.
 - **Si consuma.** Olio, candele, filtro, frizione, gomme, freni e boccole hanno una durata; un pezzo stanco toglie qualcosa ma non lascia mai a piedi.
 - **La lavagna misura prima di comprare.** Il nucleo rifà in sottofondo scatto, quarto di miglio, velocità massima, frenate e curva, con e senza il pezzo. Le combinazioni contano: su una Mustang di serie il ponte corto peggiora i tempi, con camme spinte e gomme morbide li migliora.
 - **Le scorte restano.** Un pezzo pagato si smonta e si rimonta gratis.
 - **Benzina, chilometri e danni passano dalla strada al garage** e viceversa. L'assetto ribassato si vede anche mentre si guida.
-- **Si veste.** Vernici d'epoca, strisce, fiamme, tetto in vinile, cerchi, fianchi delle gomme, vetri, interni, volante, pomello, dadi e statuina: 321 scelte, che si vedono in garage, in pista, su strada e dal posto di guida. Non cambiano di un centesimo il cronometro.
-- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413 e il 440 sono sei motori diversi, e il 426 Hemi è il settimo. Aspirazione e scarico sono quelli montati.
+- **Si veste.** Vernici d'epoca, strisce, fiamme, tetto in vinile, cerchi, fianchi delle gomme, vetri, interni, volante, pomello, dadi e statuina: 657 scelte, che si vedono in garage, in pista, su strada e dal posto di guida. Non cambiano di un centesimo il cronometro.
+- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413, il 440 e il 426 Hemi sono motori diversi. Con le auto nuove arrivano il 265 della Bel Air, il 348 con le camere nel blocco della Impala, il 350 della Belvedere e il 389 della GTO. La Deuce può cambiare razza: sotto il suo cofano entrano anche un Oldsmobile, un Cadillac e tre Chevrolet. Aspirazione e scarico sono quelli montati.
 
 ![Il banco prova: la Daytona con il 426 Hemi, le curve di coppia e potenza e i registri da girare](docs/img/garage_banco.png)
 
 ![Il sei cilindri della Valiant, inclinato di trenta gradi, con i condotti lunghi della Hyper Pak](docs/img/garage_banco_slant.png)
+
+![Il 348 della Impala: la testata è piatta e la camera di scoppio sta nel cilindro](docs/img/garage_banco_348.png)
 
 ![Sei interni rifatti in officina: radica, vinile bianco, cuoio, legno e rosso](docs/img/officina_interni.png)
 
@@ -172,7 +174,7 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
 - **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto. Le tracce sono file `.csv` nella cartella della partita.
-- **314 obiettivi**: settanta serie in bronzo, argento, oro e platino, più trentaquattro imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **398 obiettivi**: ottantotto serie in bronzo, argento, oro e platino, più quarantasei imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -191,9 +193,11 @@ La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di 
 
 ![La partenza alla Pacific Dragstrip: la Mustang e la Daytona sotto l'albero verde](docs/img/pista.png)
 
-Alla Pacific Dragstrip si sfidano sette rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
+Alla Pacific Dragstrip si sfidano tredici rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
 
-![La schermata della sfida: le due auto a confronto, il ritratto di Nina, la posta](docs/img/pista_sfida.png)
+![La schermata della sfida: le due auto a confronto, il ritratto di Andy, la posta; sotto i nomi, una tacca per ognuno dei tredici rivali](docs/img/pista_sfida.png)
+
+![I tredici rivali, dal più lento al più veloce](docs/img/piloti.png)
 
 - **I rivali hanno la stessa fisica di chi gioca.** Nel file [`data/piloti.toml`](data/piloti.toml) ci sono solo l'auto, i pezzi montati e la mano: quanto tardano a partire, a quanti giri, quanto sanno dosare il gas.
 - **Nessun aiuto nascosto.** Chi insegue non riceve potenza e chi è in testa non rallenta.
@@ -206,21 +210,33 @@ Alla Pacific Dragstrip si sfidano sette rivali sul quarto di miglio, oppure si c
 |---|---|---|---|
 | Milo | Plymouth Valiant V-200 1961 | 19,6 s a 110 km/h | $50 |
 | Dora | Ford V8 Tudor 1932, preparata | 16,8 s a 134 km/h | $75 |
+| Butch | Bel Air 1955, preparata | 16,6 s a 132 km/h | $80 |
+| Biff | Impala 1958, con tre carburatori | 16,4 s a 141 km/h | $90 |
 | Luna | Mustang Fastback 1965, ponte corto e collettore Cobra | 15,8 s a 147 km/h | $100 |
+| Frank | Belvedere 1958, preparata | 15,6 s a 151 km/h | $115 |
 | Axel | Imperial Crown 1961, preparata | 15,2 s a 152 km/h | $130 |
+| Andy | GTO 1966, con il kit Royal Bobcat | 15,0 s a 161 km/h | $140 |
+| Mike | Deuce Coupe 1932 | 14,5 s a 154 km/h | $155 |
 | Nina | Corvette Sting Ray 1963, con il motore del '64 | 13,8 s a 167 km/h | $170 |
 | Rex | Charger Daytona 1969, preparata | 13,6 s a 182 km/h | $220 |
-| Vega | Charger Daytona 1969, con l'Hemi | 13,0 s a 187 km/h | $320 |
+| William | Charger 1966 con la 426 Hemi, preparata | 13,3 s a 176 km/h | $280 |
+| Vega | Charger Daytona 1969, con l'Hemi | 13,0 s a 186 km/h | $320 |
 
-Vega accetta solo chi ne ha già battuti tre. Con le auto di serie, guidate dal Turismo:
+William accetta solo chi ne ha già battuti quattro, Vega sei; chi ha già perso con te la rivincita non la nega. Con le auto di serie, guidate dal Turismo:
 
 | Auto | In pista | Al banco prova |
 |---|---|---|
 | Ford V8 Tudor 1932 | 21,9 s | 22,3 s |
 | Plymouth Valiant V-200 1961 | 19,6 s | 19,9 s |
+| Impala 1958, automatica a due marce | 17,4 s | 17,7 s |
+| Bel Air 1955 | 17,4 s | 17,6 s |
 | Imperial Crown 1961 | 17,2 s | 17,3 s |
+| Deuce Coupe 1932 | 16,0 s | 16,3 s |
+| Belvedere 1958 | 16,0 s | 16,0 s |
 | Mustang Fastback 1965 | 15,9 s | 16,0 s |
+| GTO 1966 | 15,1 s | 15,2 s |
 | Charger Daytona 1969 | 15,0 s | 14,9 s |
+| Charger 426 Hemi 1966 | 14,6 s | 14,6 s |
 | Corvette Sting Ray 1963 | 14,0 s | 14,2 s |
 
 #### La gara per il libretto
@@ -284,11 +300,15 @@ I profili sono preparati sui dati tecnici. Una prova automatica attraversa tutto
 
 ### Il parco auto
 
-Il progetto prevede **120 modelli dal 1923 al 1969**: le sei di adesso e altre 114. Ci sono tutte le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
+Il progetto prevede **120 modelli dal 1923 al 1969**: le dodici che si guidano già e altre 108. Ci sono tutte le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
 
 Per ognuna sono scritti motore e prove su strada, pezzi e trapianti che esistevano davvero, ricambi e tarature, colori e personalizzazioni, prezzo da usata nel 1969, difetti da scoprire prima di comprarla, un rivale con la sua sfida e un'impresa. In tutto oltre mille pezzi di officina e quattrocento difetti.
 
-Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). **È un progetto: queste 114 auto non si guidano ancora**, e i loro numeri, di grado B e C, vanno riverificati una per una.
+Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). Le auto arrivano a ondate di sei, ognuna completa in tutto. La prima è in gioco: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966.
+
+![Le sei auto della prima ondata sul piazzale al tramonto](docs/img/prima_ondata.png)
+
+**Le altre 108 sono un progetto e non si guidano ancora**: i loro numeri, di grado B e C, vanno riverificati una per una.
 
 ### Il suono
 
@@ -310,12 +330,12 @@ engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965
 - quattro ruote indipendenti con gomme che cedono al carico e slittano, motore, frizione, convertitore, differenziale, sospensioni e freni che si scaldano;
 - una scheda per auto in [`data/auto/`](data/auto/FORMATO.md), con la fonte di ogni valore e il suo grado: documento d'epoca, fonte secondaria o stima;
 - meccaniche diverse, già pronte per le prossime auto del parco: trazione anteriore e integrale con le ridotte, motore dietro con i semiassi oscillanti, turbo che arriva in ritardo, compressore centrifugo, giunto idraulico, raffreddamento ad aria. Nessuna delle dodici auto di oggi le usa ancora: le provano otto auto campione in [`engine/test/campioni/`](engine/test/campioni);
-- serbatoio, temperatura dell'acqua e dell'olio, pressione dell'olio: la Ford del 1932 bolle se la si tira a lungo d'estate, e a secco il motore si spegne;
+- serbatoio, temperatura dell'acqua e dell'olio, pressione dell'olio: la Tudor del 1932 bolle se la si tira a lungo d'estate, e a secco il motore si spegne;
 - aiuti alla guida che agiscono su volante, pedali e leva, mai sulla fisica: in Turismo il volante riprende l'auto quando la coda parte;
 - urti fra auto e contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira. I danni restano finché non la si ripara, e il nucleo sa rimetterli su un'auto ricaricata;
 - un collaudo che rifà le prove su strada delle riviste e scrive lo scarto.
 
-Le schede tecniche complete sono sei: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
+Le schede tecniche complete sono dodici: Ford V8 Tudor e Deuce Coupe 1932, Chevrolet Bel Air 1955, Chevrolet Impala e Plymouth Belvedere 1958, Plymouth Valiant V-200 e Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965, Pontiac GTO e Dodge Charger 426 Hemi 1966, Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
 ### La grafica
 
@@ -327,15 +347,15 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
 - un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; le gare si fanno in pista;
-- sei auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
+- dodici auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
 
-![Le sei auto alla stessa scala: Ford 1932, Valiant, Imperial, Corvette, Mustang, Daytona](docs/img/simulatore_auto.png)
+![Le dodici auto alla stessa scala, dalle due Ford del 1932 alla Daytona del 1969](docs/img/simulatore_auto.png)
 
 ![La stessa auto vista da tante angolazioni](docs/img/simulatore_vedute.png)
 
-![I sei posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
+![I dodici posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
 
 ### Provarlo
 

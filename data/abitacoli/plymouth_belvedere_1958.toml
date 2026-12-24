@@ -1,0 +1,88 @@
+# Posto di guida della Plymouth Belvedere 1958. Misure in pixel della tela, 960 × 540.
+# Palpebra che esce dalla plancia, quadro di metallo chiaro con il tachimetro al centro e quattro strumenti piccoli ai lati, pulsantiera del
+# TorqueFlite in una placca a sé fra il quadro e il montante: R, N, D sopra, 2 e 1 sotto. Nessuna leva e nessun contagiri.
+# Quadrante in basso a sinistra: nella foto è uno solo per olio e corrente, qui legge la pressione dell'olio; quello in basso a destra è coperto dal mozzo, orologio per ipotesi.
+# Disposizione ricavata a occhio da una fotografia d'epoca della plancia (Detroit Public Library): grado C.
+# Sull'auto vera lo specchietto è posato sulla plancia: qui pende dall'alto, perché il disegno del gioco non ha il piede.
+sguardo = [440, 198, 620]
+occhio = [0.05, 0.0, 0.05]
+esterno = [60, 304, 23]
+specchio = [574, 66, 214, 50]
+plancia = "nero"
+sopra = 346
+sotto = 478
+gruppo = [286, 356, 252, 110]
+gruppo_materia = "bianco"
+cassetto = [740, 388, 204, 78]
+scritta = "BELVEDERE"
+radio = [590, 392, 118, 52]
+statuina_x = 668
+
+[volante]
+x = 414
+y = 520
+r = 176
+spessore = 10
+corona = "nero"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+clacson = true
+stemma = "V8"
+
+[[vetro]]   # parabrezza che gira ai lati e in alto
+punti = [[150, 46, 78], [520, 22, 60], [1010, 30], [1010, 342], [204, 350, 34]]
+spessore = 8
+
+[[vetro]]   # deflettore e finestrino
+punti = [[12, 44, 14], [92, 90, 30], [134, 326, 28], [12, 418, 10]]
+spessore = 7
+
+[[cupola]]  # la palpebra sul quadro, con la tacca in mezzo
+punti = [[262, 362], [280, 330, 26], [330, 318, 20], [422, 316, 6], [434, 323, 4], [452, 323, 4], [464, 316, 6], [500, 319, 20], [546, 332, 26], [562, 362]]
+
+[[tastiera]]   # TorqueFlite: tre colonne, due righe
+posto = [190, 392, 20, 44]
+tasti = ["R", "2"]
+cambio = true
+
+[[tastiera]]
+posto = [214, 392, 20, 44]
+tasti = ["N", "1"]
+cambio = true
+
+[[tastiera]]
+posto = [238, 392, 20, 22]
+tasti = ["D"]
+cambio = true
+
+[[strumento]]
+tipo = "velocita"
+x = 414
+y = 414
+r = 47
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 331
+y = 396
+r = 19
+
+[[strumento]]
+tipo = "olio"
+x = 331
+y = 441
+r = 19
+
+[[strumento]]
+tipo = "acqua"
+x = 497
+y = 396
+r = 19
+
+[[strumento]]
+tipo = "orologio"
+x = 497
+y = 441
+r = 19

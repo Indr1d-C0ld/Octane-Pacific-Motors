@@ -152,7 +152,7 @@ private:
     std::optional<Percorso> dritto_;            // si caricano la prima volta che si va in pista
     std::unique_ptr<Pista> pista_;
     FoglioCose volti_;
-    std::map<std::string, std::shared_ptr<const FoglioAuto>> fogli_;   // quelli dei rivali: si tengono, se no si rileggono a ogni quadro
+    std::map<std::string, std::shared_ptr<const FoglioAuto>> fogli_;   // le auto già guardate, con le sole pagine viste: si tengono, se no si rileggono a ogni quadro
     struct Scontrino {
         Biglietto io, lui;
         Incasso soldi;

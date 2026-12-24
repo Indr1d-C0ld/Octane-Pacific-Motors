@@ -36,6 +36,7 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 - una forma: `poligono = […]`, `linea = […]` con `spessore`, `cerchio = [a, b, raggio]`.
 - `materia`: `vetro`, `cromo`, `nero`, `griglia` (con `passo` e `verticale`), `faro`, `rosso`, `ambra`, `retromarcia`, `targa`, `vernice`, `vernice2`, `livrea`, `fianchi`, `tela`, `fuga` (giunto fra lamiere), `piega` (con `tono`: positivo prende luce, negativo resta in ombra).
 - `bordo`: cornice cromata. `testo`: la materia riempie solo le lettere.
+- `parola = [da, a]`: per una scritta fatta di linee, le due `x` fra cui sta tutta, uguali per ogni suo segno. Sul fianco destro si ribalta lì dentro e si legge dritta; il `testo` lo fa già da solo.
 
 ## Zone da ritingere
 

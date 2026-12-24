@@ -31,6 +31,7 @@ struct Segno {
     float passo = 0.0f;         // griglia: distanza fra le barre, m
     bool verticale = false;     // griglia: barre verticali
     std::string testo;          // se c'è, la materia riempie solo le lettere
+    float parola = 0.0f;        // scritta a mano: la somma dei suoi due estremi. Sul fianco destro si ribalta lì dentro, e si legge dritta
     float x0 = 0, y0 = 0, x1 = 0, y1 = 0;   // ingombro
     float distanza(Punto2 p) const;         // negativa dentro
 };

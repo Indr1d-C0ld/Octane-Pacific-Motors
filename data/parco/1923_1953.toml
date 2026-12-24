@@ -178,39 +178,39 @@ note = "Henry Ford Museum dà 2050 lb, Wikipedia 2265-2465 in ordine di marcia: 
 id = "ford_deuce_coupe_1932"
 nome = "FORD V8 FIVE-WINDOW COUPE 1932"
 anno = 1932
-allestimento = "V8 221, cinque finestrini, tre marce"
+allestimento = "V8 Mercury 255 elaborato, highboy, cinque finestrini, tre marce del '39"
 classe = "hot rod"
 carattere = "La Deuce: corta, leggera, muso alto, con il V8 che borbotta; sul dritto è allegra, in frenata e sullo sconnesso ricorda di essere del 1932."
 dos = [{ gioco = 1, pilota = "MIKE", annuncio_usd = 1700 }]
 
 [auto.motore]
-sigla = "Ford 221 flathead (1932)"
+sigla = "Mercury 255 flathead elaborato"
 schema = "V8 a valvole laterali"
-cc = 3622
+cc = 4185
 cilindri = 8
-compressione = 5.5
-hp = 65
-hp_giri = 3400
-lbft = 130
-lbft_giri = 1250
-alimentazione = "un monocorpo Detroit Lubricator"
+compressione = 8.0
+hp = 160
+hp_giri = 4400
+lbft = 224
+lbft_giri = 2500
+alimentazione = "tre doppio corpo Stromberg 97"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.82, 1.6, 1.0]
-ponte = 4.11
+rapporti = [2.33, 1.58, 1.0]
+ponte = 3.78
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2398
+massa_lb = 2315
 passo_in = 106.0
-lunghezza_in = 165.5
-larghezza_in = 67.0
-altezza_in = 68.0
+lunghezza_in = 150.8
+larghezza_in = 66.5
+altezza_in = 61.4
 carreggiata_ant_in = 56.0
-carreggiata_post_in = 56.0
-gomme = "5.25-18"
-freni = "quattro tamburi meccanici"
+carreggiata_post_in = 58.3
+gomme = "5.90-15 davanti, 8.20-15 dietro"
+freni = "tamburi idraulici della Ford del 1940"
 sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali, tubo di spinta"
 
 [auto.mercato]
@@ -260,7 +260,7 @@ testo = "Con la tua deuce batti di fila tre rivali diversi senza montare un moto
 [auto.fonti]
 tecnica = "C"
 link = ["https://en.wikipedia.org/wiki/1932_Ford", "https://macsmotorcitygarage.com/little-deuce-coupe/", "https://ophelia.sdsu.edu:8443/henryford_org/03-25-2015/exhibits/showroom/1932/specs.html", "https://fordgarage.com/pages/rearaxleratios.htm"]
-note = "Peso: Mac's dà 2261 lb per la five-window standard, il Henry Ford 2398 per un V8: preso 2398. Coppia, compressione, ponte 4,11, larghezza e altezza da memoria (C); rapporti 2,82/1,60 presi dalla tabella Model B di Ford Garage. Produzione della sola five-window V8 non certa: omessa. Annuncio DOS $1700, già elaborata e a quattro marce, è l'auto di MIKE."
+note = "In gioco è l'auto elaborata dei primi anni Cinquanta, non quella di fabbrica: potenza stimata (C). Peso: Mac's dà 2261 lb per la five-window standard, il Henry Ford 2398 per un V8: preso 2398. Coppia, compressione, ponte 4,11, larghezza e altezza da memoria (C); rapporti 2,82/1,60 presi dalla tabella Model B di Ford Garage. Produzione della sola five-window V8 non certa: omessa. Annuncio DOS $1700, già elaborata e a quattro marce, è l'auto di MIKE."
 
 [[auto]]
 id = "ford_coupe_1934"

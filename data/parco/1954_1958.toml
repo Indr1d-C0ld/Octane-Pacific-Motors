@@ -116,7 +116,7 @@ alimentazione = "un quadricorpo Carter WCFB"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.94, 1.68, 1.0]
+rapporti = [2.94, 1.68, 1.0, 0.7]
 ponte = 4.11
 trazione = "posteriore"
 
@@ -124,8 +124,8 @@ trazione = "posteriore"
 massa_lb = 3180
 passo_in = 115.0
 lunghezza_in = 195.6
-larghezza_in = 72.5
-altezza_in = 60.4
+larghezza_in = 74.0
+altezza_in = 59.2
 carreggiata_ant_in = 58.0
 carreggiata_post_in = 58.8
 gomme = "6.70-15"
@@ -189,7 +189,7 @@ testo = "Scendi sotto i 16,5 secondi sul quarto di miglio tenendo il 265 origina
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2023/05/23/1955-chevrolet-full-size-cars-fact-sheet", "https://www.chevyhardcore.com/?p=8715"]
-note = "Massa di spedizione (in marcia circa 3450 lb secondo fonti moderne). Prezzo: $2067 sei cilindri più $99 per il V8 (C). Larghezza data anche 74 in."
+note = "In gioco: 1500 kg in ordine di marcia, altezza dell'hardtop a memoria (C). Massa di spedizione (in marcia circa 3450 lb secondo fonti moderne). Prezzo: $2067 sei cilindri più $99 per il V8 (C). Larghezza data anche 74 in."
 
 [[auto]]
 id = "chevrolet_nomad_1955"
@@ -1604,22 +1604,22 @@ note = "La prova è citata dal riassunto di ricerca, pagina non letta. Coppia, c
 id = "chevrolet_impala_1958"
 nome = "CHEVROLET IMPALA SPORT COUPE 1958"
 anno = 1958
-allestimento = "348 Super Turbo-Thrust Tri-Power da 280 hp, Powerglide"
+allestimento = "348 Turbo-Thrust da 250 hp a un quadricorpo, Powerglide"
 classe = "lead sled"
 carattere = "Larga, pesante sul telaio a X e fastosa: a un carburatore va a spasso, poi si aprono gli altri due e si sveglia tutta insieme."
 dos = [{ gioco = 1, pilota = "BIFF", annuncio_usd = 1260 }]
 
 [auto.motore]
-sigla = "V8 348 W Tri-Power"
+sigla = "V8 348 W Turbo-Thrust"
 schema = "V8 a valvole in testa, camere nel blocco (serie W)"
-cc = 5702
+cc = 5692
 cilindri = 8
 compressione = 9.5
-hp = 280
-hp_giri = 4800
+hp = 250
+hp_giri = 4400
 lbft = 355
-lbft_giri = 3200
-alimentazione = "tre doppi corpi Rochester"
+lbft_giri = 2800
+alimentazione = "un quadricorpo; il Tri-Power è in officina"
 
 [auto.trasmissione]
 tipo = "automatico"
@@ -1632,7 +1632,7 @@ massa_lb = 3459
 passo_in = 117.5
 lunghezza_in = 209.1
 larghezza_in = 77.7
-altezza_in = 56.4
+altezza_in = 55.8
 carreggiata_ant_in = 58.8
 carreggiata_post_in = 58.8
 gomme = "7.50-14"
@@ -1640,8 +1640,8 @@ freni = "tamburi idraulici sulle quattro ruote"
 sospensioni = "molle elicoidali sulle quattro ruote, assale posteriore rigido a bracci"
 
 [auto.prove]
-da_0_a_60_s = 9.1
-prova_di = "Motor Trend, 1958 (348 automatico)"
+da_0_a_60_s = 10.1
+prova_di = "Motor Life, gennaio 1958 (348 da 250 hp, Turboglide)"
 
 [auto.mercato]
 prezzo_nuovo_usd = 2693
@@ -1689,7 +1689,7 @@ testo = "Scendi sotto i 17 secondi sul quarto di miglio aprendo tutti e tre i ca
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2022/10/13/1958-chevrolet-full-size-cars-fact-sheet", "https://www.oldride.com/library/1958_chevrolet_impala.html", "https://www.curbsideclassic.com/blog/history/cc-drive-report-1958-chevrolet-impala-pink-floyd-was-dressed-in-business-casual"]
-note = "Rapporto del Powerglide e ponte specifico del 280 hp stimati (C). La prova non precisa la potenza dell'esemplare. Produzione della sola Impala coupé omessa."
+note = "In gioco con il 348 da 250 hp, l'unico con una prova d'epoca che dica la potenza; 1711 kg in ordine di marcia. Rapporto del Powerglide e ponte specifico del 280 hp stimati (C). La prova non precisa la potenza dell'esemplare. Produzione della sola Impala coupé omessa."
 
 [[auto]]
 id = "plymouth_belvedere_1958"
@@ -1715,25 +1715,25 @@ alimentazione = "due quadricorpi Carter"
 [auto.trasmissione]
 tipo = "automatico"
 rapporti = [2.45, 1.45, 1.0]
-ponte = 3.15
+ponte = 3.31
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3505
+massa_lb = 3860
 passo_in = 118.0
 lunghezza_in = 206.0
 larghezza_in = 79.3
-altezza_in = 56.6
+altezza_in = 54.1
 carreggiata_ant_in = 60.9
 carreggiata_post_in = 59.6
-gomme = "7.50-14"
+gomme = "8.00-14"
 freni = "tamburi Total-Contact sulle quattro ruote"
 sospensioni = "barre di torsione davanti, assale rigido a balestre dietro"
 
 [auto.prove]
 da_0_a_60_s = 7.7
-quarto_miglio_s = 15.9
-prova_di = "Motor Trend e Hot Rod, 1958 (Fury con lo stesso motore)"
+quarto_miglio_s = 16.1
+prova_di = "Motor Trend, gennaio 1958 (Fury con lo stesso motore)"
 
 [auto.mercato]
 prezzo_nuovo_usd = 2457
@@ -1782,7 +1782,7 @@ testo = "Fai 0-60 in meno di 8 secondi partendo col pulsante D e senza toccare l
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2026/02/04/1958-plymouth-fact-sheet/", "https://www.slashgear.com/1961932/plymouth-golden-commando-engine-specs-history/", "https://www.conceptcarz.com/w15331/plymouth-belvedere.aspx"]
-note = "Le prove sono della Fury, non della Belvedere. Massa da conceptcarz (voce ambigua), prezzo da memoria (C)."
+note = "In gioco con ponte e massa dell'auto provata da Motor Trend. Le prove sono della Fury, non della Belvedere. Massa da conceptcarz (voce ambigua), prezzo da memoria (C)."
 
 [[auto]]
 id = "edsel_corsair_1958"

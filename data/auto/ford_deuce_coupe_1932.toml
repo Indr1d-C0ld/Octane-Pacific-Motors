@@ -1,0 +1,142 @@
+[auto]
+nome = "Deuce Five-Window Coupe"
+marca = "Ford"
+allestimento = "Highboy dei primi anni Cinquanta: Mercury 255 elaborato, cambio del '39"
+anno = 1932
+indice = 61
+
+[motore]
+sigla = "V8 Mercury 255 elaborato"
+cilindrata_cc = 4185
+cilindri = 8
+compressione = 8.0
+potenza_hp = 160
+potenza_giri = 4400
+coppia_lbft = 224
+coppia_giri = 2500
+resa = 0.90
+inerzia_kgm2 = 0.27
+minimo_giri = 650
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.33, 1.58, 1.00]
+retromarcia = 2.80
+ponte = 3.78
+rendimento = 0.91
+tempo_cambiata_s = 0.62
+frizione_nm = 420
+
+[telaio]
+massa_kg = 1050
+ripartizione_ant = 0.47
+passo_mm = 2692
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1480
+baricentro_mm = 550
+lunghezza_mm = 3830
+larghezza_mm = 1690
+altezza_mm = 1560
+sbalzo_ant_mm = 455
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 21
+compressione_ns_m = 950
+estensione_ns_m = 2000
+corsa_mm = 62
+centro_rollio_mm = 440
+cedevolezza_gradi_kn = 0.22
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 23
+compressione_ns_m = 950
+estensione_ns_m = 2100
+corsa_mm = 74
+centro_rollio_mm = 500
+antiaffondamento = 0.20
+
+[gomme]
+misura = "5.90-15 / 8.20-15"
+tipo = "tele incrociate a bassa pressione, piccole davanti e grandi dietro"
+raggio_mm = 365
+carico_nominale_n = 5400
+aderenza = 0.80
+quota_laterale = 0.88
+coda = 0.82
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.014
+rigidezza_n_mm = 180
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.78
+ripartizione_ant = 0.55
+massa_ant_kg = 11
+massa_post_kg = 11
+
+[aerodinamica]
+cx = 0.62
+area_m2 = 1.85
+portanza_ant = 0.05
+portanza_post = 0.05
+
+[sterzo]
+rapporto = 17
+angolo_massimo_gradi = 30
+
+[liquidi]
+serbatoio_l = 53.0
+acqua_l = 20.8
+termostato_c = 71
+ebollizione_c = 104
+calore_acqua = 0.33
+radiatore = 0.80
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.8
+
+[fonti]
+motore = "B Mercury 255 (serie 8CM, 1952-53): 125 CV e 218 libbre-piede a 7,2:1: https://en.wikipedia.org/wiki/Ford_flathead_V8_engine ; i valori qui sopra sono quelli di una ELABORAZIONE D'EPOCA, non di un listino"
+"motore.cilindrata_cc" = "B 3 3/16 x 4 pollici, 255 pollici cubi: https://myflatheadford.com/spec-history-ford-flathead-v8-1932-1953/"
+"motore.compressione" = "C testate d'alluminio da circa 8:1, stima"
+"motore.potenza_hp" = "C potenza lorda stimata sobria: 125 CV di partenza, più tre Stromberg 97, testate da 8:1, camma da strada e collettori. Al banco un 284 moderno con tre 97 dà 182-194 CV a 4.600 giri (B, https://myflatheadford.com/wp-content/uploads/2021/12/Flathead-Ford-Intake-Manifold-Smackdown.pdf): in scala a 255 sono circa 170, con ricambi di oggi"
+"motore.potenza_giri" = "C stima fra i 3.800 di serie e i 4.600 della prova al banco citata sopra"
+"motore.coppia_lbft" = "C in scala dai 245 libbre-piede del 284 al banco: circa 220"
+"motore.coppia_giri" = "C stima; al banco il 284 sta fra 3.000 e 3.700 giri con una camma più spinta"
+"motore.resa" = "C niente ventola di serie né silenziatori veri, dinamo e due pompe dell'acqua restano; quota stimata"
+"motore.inerzia_kgm2" = "C stima, volano Mercury appena tornito"
+"motore.minimo_giri" = "C stima, camma da strada"
+"motore.massimo_giri" = "C stima: corsa da 4 pollici, oltre i 5.200 giri nessuno ci teneva"
+trasmissione = "C scatola Ford del '39 a tre marce, ultime due sincronizzate; rendimento e tempi stimati"
+"trasmissione.rapporti" = "C ingranaggi Lincoln-Zephyr da 26 denti: 2,33 e 1,57-1,58, calcolati dai denti citati sui forum: https://www.fordbarn.com/forum/showthread.php?p=2278100"
+"trasmissione.retromarcia" = "C stima in proporzione alla prima"
+"trasmissione.ponte" = "C 3,78, il rapporto più comune dei ponti Ford di fine anni Trenta, a memoria"
+"trasmissione.frizione_nm" = "C stima, disco Ford da 11 pollici"
+telaio = "C ripartizione, baricentro, larghezza, altezza e sbalzo stimati sulla carrozzeria senza parafanghi e con il tetto abbassato di 3 pollici"
+"telaio.passo_mm" = "A 106 pollici, Ford V8 Instruction Book 1932: https://ophelia.sdsu.edu:8443/henryford_org/03-25-2015/exhibits/showroom/1932/specs.html"
+"telaio.carreggiata_ant_mm" = "A 56 pollici, stesso libretto; l'assale ribassato non la cambia"
+"telaio.carreggiata_post_mm" = "C ponte del '40, più largo di quello del '32: circa 58 pollici e un quarto, a memoria"
+"telaio.massa_kg" = "C calcolo: five-window a quattro cilindri 2.261 libbre a secco e circa 130 in più per il V8 (B, https://macsmotorcitygarage.com/little-deuce-coupe/), meno parafanghi, predellini e paraurti, più freni, ruote e liquidi"
+"telaio.lunghezza_mm" = "C 165,5 pollici di serie coi paraurti (B, Conceptcarz); senza, si misura dal traversino davanti a quello dietro"
+sospensioni_ant = "C assale ribassato e balestra trasversale del '32 con una foglia in meno; rigidezze stimate"
+sospensioni_post = "C balestra trasversale del Model A e tubo di spinta; rigidezze stimate"
+gomme = "C coefficienti fra la colonna degli anni Trenta e quella dei Sessanta di FORMATO.md: tele incrociate dei primi anni Cinquanta"
+"gomme.misura" = "C misure tipiche del periodo: 5.90-15 davanti, 8.20-15 dietro"
+"gomme.raggio_mm" = "C raggio sotto carico delle gomme dietro, quelle che spingono"
+freni = "C idraulici Ford del '40 con tamburi da 12 pollici, a memoria; forza stimata su un'auto alleggerita"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché le ruote sono scoperte; Cx stimato"
+sterzo = "C scatola Ford del '40 a vite e settore, rapporto a memoria; angolo stimato"
+liquidi = "A serbatoio 14 galloni e acqua 22 quarti, quelli del '32: libretto Ford, stesso indirizzo del passo"
+"liquidi.termostato_c" = "C termostati da 160 gradi Fahrenheit, abituali sui Mercury elaborati"
+"liquidi.ebollizione_c" = "C tappo con poca pressione, stima"
+"liquidi.calore_acqua" = "C stima: gli scarichi attraversano il blocco e scaldano l'acqua"
+"liquidi.radiatore" = "C stima: radiatore del '32 rifatto, cofano senza fianchi, 160 CV da raffreddare"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "C pompa Mercury, circa 55 libbre, a memoria"
+prove = "C nessuna prova d'epoca di un'auto paragonabile, quindi nessuna sezione [prove]. Per confronto: una special Ford V8 aperta da circa 175 CV e meno di 18 cwt fece il quarto di miglio in 15,92 s a Gosport (B, Motor Sport: https://www.motorsportmagazine.com/archive/article/july-1997/21/the-editor-encounters-a-hot-rod/)"

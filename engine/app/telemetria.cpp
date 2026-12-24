@@ -101,7 +101,9 @@ void Osservatore::guarda(bool traccia) {
     const auto piu = [&](const char* k, double q) { conti_[k] += q; };
     const auto massimo = [&](const char* k, double q) { double& x = conti_[k]; x = std::max(x, q); };
     const Comandi& mani = const_cast<Guida&>(g_).mia().ultimi;
-    const double slitta = std::max(std::abs(st.ruote[2].omega * s.gomme.raggio - st.u), std::abs(st.ruote[3].omega * s.gomme.raggio - st.u));
+    double slitta = 0;
+    for (int i = 0; i < 4; ++i)
+        if (g_.veicolo().motrice(i)) slitta = std::max(slitta, std::abs(st.ruote[i].omega * s.gomme.raggio - st.u));
     const double freni = std::max({st.ruote[0].freno, st.ruote[1].freno, st.ruote[2].freno, st.ruote[3].freno});
 
     piu("km", v * dt * 1e-3), piu("secondi", dt);

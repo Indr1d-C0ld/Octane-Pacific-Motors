@@ -1,0 +1,148 @@
+[auto]
+nome = "GTO Hardtop Coupe"
+marca = "Pontiac"
+allestimento = "389 Tri-Power da 360 CV, cambio a 4 marce M20, ponte 3,55"
+anno = 1966
+indice = 65
+
+[motore]
+sigla = "V8 389 Tri-Power, tre Rochester a due corpi"
+cilindrata_cc = 6375
+cilindri = 8
+compressione = 10.75
+potenza_hp = 360
+potenza_giri = 5200
+coppia_lbft = 424
+coppia_giri = 3600
+resa = 0.80
+inerzia_kgm2 = 0.26
+minimo_giri = 700
+massimo_giri = 5700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.00]
+retromarcia = 2.59
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.42
+frizione_nm = 780
+
+[telaio]
+massa_kg = 1651
+ripartizione_ant = 0.555
+passo_mm = 2921
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1499
+baricentro_mm = 540
+lunghezza_mm = 5243
+larghezza_mm = 1890
+altezza_mm = 1377
+sbalzo_ant_mm = 985
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 14.0
+barra_n_mm = 8.0
+compressione_ns_m = 1100
+estensione_ns_m = 2500
+corsa_mm = 90
+centro_rollio_mm = 45
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 16.8
+barra_n_mm = 1.0
+compressione_ns_m = 1000
+estensione_ns_m = 2250
+corsa_mm = 100
+centro_rollio_mm = 330
+antiaffondamento = 0.50
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.75-14"
+tipo = "tele incrociate sportive, nailon, fascia rossa"
+raggio_mm = 320
+carico_nominale_n = 6150
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 195
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.85
+ripartizione_ant = 0.60
+massa_ant_kg = 7
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.11
+portanza_ant = 0.24
+portanza_post = 0.06
+
+[sterzo]
+rapporto = 24
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 81.4
+acqua_l = 18.9
+olio_minimo_bar = 1.3
+olio_valvola_bar = 3.9
+
+[prove]
+da_0_a_60_s = 6.8
+quarto_miglio_s = 15.5
+quarto_miglio_mph = 93.2
+
+[fonti]
+motore = "B 360 CV a 5.200 giri, 424 libbre-piede a 3.600, 10,75:1, tre carburatori a due corpi: https://over-drive-magazine.com/2023/02/17/1966-pontiac-mid-size-cars-fact-sheet ; stessi valori in https://musclecarfacts.com/?p=424"
+"motore.cilindrata_cc" = "B 389 pollici cubi: https://web-cars.com/gto/1966_gto.php"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta, 0,80: non è stata tarata"
+"motore.inerzia_kgm2" = "C stima, un po' sopra i V8 piccoli: volano di ghisa e albero pesante"
+"motore.minimo_giri" = "C stima"
+"motore.massimo_giri" = "C stima: punterie idrauliche, sfarfallano poco sopra i 5.600"
+trasmissione = "B Muncie a rapporti lunghi 2,52 / 1,88 / 1,46 / 1 e retromarcia 2,59: Over-Drive, stessa scheda 1966"
+"trasmissione.ponte" = "B il 3,55 è nella tabella dei ponti del 1966 (codici WH e YH): https://www.classicregister.com/guides/info-guide-1966-pontiac-gto-coupe-hardtop-convertible ; che sia quello dell'auto provata da Motor Trend non risulta: C"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima: la leva Hurst era di serie"
+"trasmissione.frizione_nm" = "C stima, disco da 10,4 pollici"
+telaio = "B passo 115, lunghezza 206,4, larghezza 74,4, altezza 54,2, carreggiate 58 e 59 pollici: Over-Drive, scheda 1966"
+"telaio.massa_kg" = "C 3.640 libbre in ordine di marcia per la hardtop da 360 CV: valore visto solo nel riassunto di una ricerca, la pagina non si è potuta aprire; coerente con le 3.465 libbre di spedizione, viste allo stesso modo"
+"telaio.ripartizione_ant" = "C stima: V8 tutto di ghisa sopra l'asse anteriore; nessuna pesata trovata"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "B 80 libbre/pollice alla ruota, barra da 0,938 pollici sulla GTO: tabella di fabbrica citata in https://www.forums.maxperformanceinc.com/forums/showthread.php?p=6190628 , letta nel riassunto di una ricerca; l'anno potrebbe essere il 1964"
+"sospensioni_ant.barra_n_mm" = "C calcolo dal diametro della barra, con bracci e gommini stimati"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+sospensioni_post = "B 96 libbre/pollice alla ruota, stessa tabella dell'asse anteriore e stessa riserva sull'anno"
+"sospensioni_post.barra_n_mm" = "C nessuna barra dietro: è la torsione dei quattro bracci sui loro gommini, stimata"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima dai bracci superiori obliqui"
+"sospensioni_post.antiaffondamento" = "C stima dai quattro bracci"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle tele incrociate sportive (0,92 / 0,88): la fascia rossa era la gomma veloce in nailon della casa, su cerchi da 6 pollici. Con quelli ordinari (0,85) lo 0-60 simulato diventa 7,6 s invece di 7,1"
+"gomme.misura" = "B 7.75 x 14 in nailon a fascia rossa su cerchi 14 x 6 JK: Over-Drive, scheda 1966"
+freni = "C forza stimata, più bassa del solito: tamburi da 9,5 pollici (B, classicregister.com) che le riviste trovarono inadeguati (B, https://en.wikipedia.org/wiki/Pontiac_GTO )"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx stimato"
+sterzo = "C 24:1 per quello manuale, a memoria; con il servosterzo 17,5:1 (B, https://en.wikipedia.org/wiki/Pontiac_GTO , detto dell'annata 1965); angolo stimato"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "C 21,5 galloni, a memoria"
+"liquidi.acqua_l" = "C circa 20 quarti, a memoria"
+prove = "B Motor Trend 1966, GTO da 360 CV, citata da https://musclecarfacts.com/?p=424 : 6,8 s; 15,5 s a 93,2 miglia/h. Non usate: Car Life 5/66 (335 CV, ponte 3,08 e aria condizionata: 6,8 s; 15,4 s a 92) e Car and Driver 3/66 (6,5 s; 14,1 s a 105, esemplare non di serie)"

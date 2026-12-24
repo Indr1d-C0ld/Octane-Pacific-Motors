@@ -25,6 +25,8 @@ void Garage::sfida(const std::string& chi) {
 bool Garage::accetta() const {
     const Rivale* r = sfidante();
     if (!r) return true;
+    const auto l = partita_.libretti.find(r->id);
+    if (partita_.battuto(r->id) || (l != partita_.libretti.end() && !l->second.presi.empty())) return true;   // chi ha già corso con te non si tira indietro
     const auto altri = std::count_if(partita_.battuti.begin(), partita_.battuti.end(), [&](const std::string& b) { return b != r->id; });
     return altri >= r->servono;
 }
@@ -413,10 +415,11 @@ void Garage::disegna_pista(Tela& t) {
     }
     if (scontrino_) scontrino(t);
 
-    // sotto: chi si può sfidare
-    const int n = static_cast<int>(piloti_.size()) + 1;
-    for (int i = 0; i < n; ++i) {
-        const Rettangolo c{16 + i * 117, 408, 111, 42};
+    // sotto: chi si può sfidare, sette alla volta con chi è scelto in mezzo; l'ultima casella è sempre il cronometro
+    const int n = static_cast<int>(piloti_.size()) + 1, visti = std::min(n - 1, 7), primo = std::clamp(static_cast<int>(chi_) - visti / 2, 0, n - 1 - visti);
+    for (int k = 0; k <= visti; ++k) {
+        const int i = k < visti ? primo + k : n - 1;
+        const Rettangolo c{16 + k * 117, 408, 111, 42};
         const bool qui = static_cast<std::size_t>(i) == chi_, crono = i == n - 1, fatto = !crono && partita_.battuto(piloti_[static_cast<std::size_t>(i)].id);
         const auto l = crono ? partita_.libretti.end() : partita_.libretti.find(piloti_[static_cast<std::size_t>(i)].id);
         const bool tua = l != partita_.libretti.end() && !l->second.presi.empty();
@@ -426,6 +429,13 @@ void Garage::disegna_pista(Tela& t) {
         piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? "CRONOMETRO" : tua ? "HA LA TUA AUTO" : "BORSA $" + std::to_string(fatto ? piloti_[static_cast<std::size_t>(i)].borsa / 4 : piloti_[static_cast<std::size_t>(i)].borsa), tua ? tinta::ARANCIO : tinta::GRIGIO);
         if (fatto) t.rettangolo_pieno(c.x + c.w - 11, c.y + 6, 5, 5, tinta::VERDE);
         if (!scontrino_) zona(c, [this, i] { chi_ = static_cast<std::size_t>(i), parla_da_ = tempo_; });
+    }
+    if (n - 1 > visti) {                        // una tacca per rivale, dal più debole al più forte: battuti, da battere, e dove si è
+        const int largo = visti * 117 - 6;
+        for (int i = 0; i < n - 1; ++i) {
+            const int x = 16 + i * largo / (n - 1), x2 = 16 + (i + 1) * largo / (n - 1);
+            t.rettangolo_pieno(x, 453, x2 - x - 2, 3, static_cast<std::size_t>(i) == chi_ ? tinta::AVORIO : partita_.battuto(piloti_[static_cast<std::size_t>(i)].id) ? tinta::VERDE : i >= primo && i < primo + visti ? tinta::FUMO : tinta::BOTTIGLIA);
+        }
     }
     if (scontrino_) return zona({0, SCENA, W, ALTEZZA_TELA - SCENA}, [this] { premi(Tasto::conferma); }), aiuto(t, "{conferma} CONTINUA");
     if (r) {

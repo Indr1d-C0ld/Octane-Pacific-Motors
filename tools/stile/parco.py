@@ -34,6 +34,9 @@ FACOLTATIVI = {("motore", k) for k in ("compressione", "hp_giri", "lbft", "lbft_
 MINIMI = {("officina", "motori"): 2, ("officina", "pezzi"): 7, ("officina", "ricambi"): 4, ("officina", "tarature"): 3, ("stile", "colori"): 4, ("stile", "personalizzazioni"): 6}
 
 
+IN_GIOCO = {f.stem for f in (RADICE / "data/modelli").glob("*.toml")}          # chi ha la carrozzeria si guida
+
+
 def leggi():
     return {f.stem: tomllib.loads(f.read_text())["auto"] for f in sorted(DATI.glob("*.toml"))}
 
@@ -42,14 +45,13 @@ def controlla(epoche):
     errori, avvisi = [], []
     tutte = [a for v in epoche.values() for a in v]
     piloti = {p["nome"] for p in tomllib.loads((RADICE / "data/piloti.toml").read_text())["pilota"]}
-    in_gioco = {f.stem for f in (RADICE / "data/modelli").glob("*.toml")}
     for che, conta in (("id", Counter(a["id"] for a in tutte)), ("rivale", Counter(a["rivale"]["nome"] for a in tutte)), ("impresa", Counter(a["impresa"]["titolo"] for a in tutte))):
         errori += [f"{che} doppio: {k}" for k, n in conta.items() if n > 1]
     for a in tutte:
         i = a["id"]
-        if i in in_gioco:
-            avvisi.append(f"{i}: è già in gioco, qui resta come promemoria")
-        if a["rivale"]["nome"] in piloti:
+        if i in IN_GIOCO and a["rivale"]["nome"] not in piloti:
+            errori.append(f"{i}: è in gioco ma {a['rivale']['nome']} non è fra i piloti")
+        if i not in IN_GIOCO and a["rivale"]["nome"] in piloti:
             errori.append(f"{i}: {a['rivale']['nome']} è già un pilota del gioco")
         if a["classe"] not in CLASSI:
             errori.append(f"{i}: classe sconosciuta «{a['classe']}»")
@@ -125,6 +127,9 @@ def scheda(a):
     giri = lambda k: f" a {num(m[k])} giri" if k in m else ""
     usato = c["usato_1969_usd"]
     righe = [f"### {a['nome']}", "", f"*{a['classe']} · {a['allestimento']}*", "", a["carattere"], ""]
+    if a["id"] in IN_GIOCO:
+        d = "../../data"
+        righe += [f"**Si guida.** Valgono i file del gioco, con i dati riverificati: [scheda tecnica]({d}/auto/{a['id']}.toml), [officina]({d}/officina/{a['id']}.toml), [carrozzeria]({d}/modelli/{a['id']}.toml), [posto di guida]({d}/abitacoli/{a['id']}.toml). Quello che segue è il progetto da cui è partita.", ""]
     for d in a.get("dos", []):
         righe += [f"Da Street Rod{' II' if d['gioco'] == 2 else ''}" + (f", l'auto di {d['pilota'].title()}" if d["pilota"] else ", in vendita sul giornale") + (f", annuncio a {soldi(d['annuncio_usd'])}." if "annuncio_usd" in d else "."), ""]
     motore = f"{m['sigla']}: {m['schema']}, {num(m['cc'])} cc, {num(m['hp'])} hp lordi{giri('hp_giri')}" + (f", {num(m['lbft'])} lb-ft{giri('lbft_giri')}" if "lbft" in m else "") + (f", compressione {num(m['compressione'], 1)}:1" if "compressione" in m else "") + f"; {m['alimentazione']}"
@@ -158,7 +163,7 @@ def tabella(voci, epoca):
     for a in voci:
         u = a["mercato"]["usato_1969_usd"]
         dos = "".join(sorted({" ¹" if d["gioco"] == 1 else " ²" for d in a.get("dos", [])}))
-        righe.append(f"| [{bello(a['nome'])}](schede/{epoca}.md#{ancora(a['nome'])}){dos} | {a['classe']} | {a['motore']['schema'].split(',')[0]}, {num(a['motore']['cc'] / 1000, 1)} l | {num(a['motore']['hp'])} | {num(kg(a))} | {quarto(a)} | {soldi(u[0])}-{soldi(u[1])} | {a['mercato']['rarita']} | {bello(a['rivale']['nome'])} |")
+        righe.append(f"| [{'**' * (a['id'] in IN_GIOCO)}{bello(a['nome'])}{'**' * (a['id'] in IN_GIOCO)}](schede/{epoca}.md#{ancora(a['nome'])}){dos} | {a['classe']} | {a['motore']['schema'].split(',')[0]}, {num(a['motore']['cc'] / 1000, 1)} l | {num(a['motore']['hp'])} | {num(kg(a))} | {quarto(a)} | {soldi(u[0])}-{soldi(u[1])} | {a['mercato']['rarita']} | {bello(a['rivale']['nome'])} |")
     return "\n".join(righe)
 
 
@@ -167,13 +172,16 @@ GIA = [(1, "1963 Corvette", "KIRK", 3770, "Corvette Sting Ray 1963"), (1, "1932 
        (2, "1965 Ford Mustang", "TOM", 2000, "Ford Mustang Fastback 1965"), (2, "1963 Corvette", "RICHARD", 1150, "Corvette Sting Ray 1963"), (2, "1961 Chrysler Imperial", "EDGAR", 1650, "Chrysler Imperial 1961")]
 
 
+PRIME = IN_GIOCO - {a["id"] for v in leggi().values() for a in v}          # le prime sei sono nate prima di questo progetto
+
+
 def tabella_dos(epoche):
     righe = ["| Gioco | Auto | Pilota | Annuncio | In OCTANE |", "|---|---|---|--:|---|"]
     voci = [(g, nome, p, c, f"**in gioco** ({dove})") for g, nome, p, c, dove in GIA]
     for e, v in epoche.items():
         for a in v:
             for d in a.get("dos", []):
-                voci.append((d["gioco"], f"{a['anno']} {bello(a['nome']).rsplit(' ', 1)[0]}", d["pilota"], d.get("annuncio_usd"), f"[progettata](schede/{e}.md#{ancora(a['nome'])})"))
+                voci.append((d["gioco"], f"{a['anno']} {bello(a['nome']).rsplit(' ', 1)[0]}", d["pilota"], d.get("annuncio_usd"), f"{'**in gioco**: [progetto]' if a['id'] in IN_GIOCO else '[progettata]'}(schede/{e}.md#{ancora(a['nome'])})"))
     for g, nome, p, c, dove in sorted(voci, key=lambda x: (x[0], x[1])):
         righe.append(f"| {'I' * g} | {nome} | {p.title() or '–'} | {soldi(c) if c else '–'} | {dove} |")
     return "\n".join(righe), len(voci)
@@ -194,7 +202,7 @@ def scrivi(epoche):
     somma = lambda s, k: sum(len(a[s][k]) for a in tutte)
     diversi = lambda s, k: len({x for a in tutte for x in a[s][k]})
     classi = Counter(a["classe"] for a in tutte)
-    blocchi["numeri"] = "\n".join(["| | |", "|---|--:|", f"| Auto progettate qui | {len(tutte)} |", f"| Con le sei già in gioco | {len(tutte) + 6} |", f"| Pezzi di officina (diversi fra loro) | {somma('officina', 'pezzi')} ({diversi('officina', 'pezzi')}) |",
+    blocchi["numeri"] = "\n".join(["| | |", "|---|--:|", f"| Auto previste in tutto | {len(tutte) + len(PRIME)} |", f"| Si guidano già | {len(IN_GIOCO)} |", f"| Progettate qui, comprese {len(IN_GIOCO) - len(PRIME)} che si guidano | {len(tutte)} |", f"| Pezzi di officina (diversi fra loro) | {somma('officina', 'pezzi')} ({diversi('officina', 'pezzi')}) |",
         f"| Motori e trapianti | {somma('officina', 'motori')} |", f"| Ricambi | {somma('officina', 'ricambi')} |", f"| Tarature | {somma('officina', 'tarature')} |", f"| Voci di stile | {somma('stile', 'personalizzazioni')} |", f"| Colori diversi | {diversi('stile', 'colori')} |",
         f"| Difetti da scoprire | {sum(len(a['difetti']) for a in tutte)} |", f"| Rivali, tutti diversi | {len(tutte)} |", f"| Schede di Street Rod I e II coperte | {quante} su 48 |", "", "Per classe: " + ", ".join(f"{k} {classi[k]}" for k in CLASSI if classi[k]) + "."])
     testo = pagina.read_text()

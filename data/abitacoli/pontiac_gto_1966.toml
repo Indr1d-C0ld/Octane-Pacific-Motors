@@ -1,0 +1,62 @@
+# Posto di guida della Pontiac GTO 1966. Misure in pixel della tela, 960 × 540.
+# Quattro strumenti tondi uguali in una fascia di noce che corre da una porta all'altra, contagiri del pannello Rally, radio sotto, leva Hurst a pavimento,
+# volante nero a tre razze cromate (quello che imita il legno è una scelta di stile). Disposizione ricavata a occhio da fotografie: grado C.
+sguardo = [440, 206, 616]
+occhio = [0.10, 0.0, 0.07]
+esterno = [66, 298, 20]
+specchio = [692, 54, 188, 52]
+plancia = "nero"
+sopra = 350
+sotto = 470
+gruppo = [204, 374, 402, 80]
+gruppo_materia = "legno"
+cassetto = [734, 386, 208, 66]
+scritta = "GTO"
+radio = [620, 396, 100, 46]
+leva = [690, 480]
+
+[volante]
+x = 404
+y = 514
+r = 190
+spessore = 10
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 0
+stemma = "GTO"
+
+[[vetro]]   # parabrezza
+punti = [[170, 48, 56], [1010, 42], [1010, 348], [222, 354, 26]]
+spessore = 7
+
+[[vetro]]   # deflettore e finestrino
+punti = [[14, 46, 14], [102, 98, 32], [148, 330, 30], [14, 424, 10]]
+spessore = 6
+
+[[strumento]]
+tipo = "velocita"
+x = 366
+y = 414
+r = 36
+massimo = 120
+
+[[strumento]]
+tipo = "giri"
+x = 446
+y = 414
+r = 36
+massimo = 8000
+
+[[strumento]]
+tipo = "benzina"
+x = 291
+y = 414
+r = 33
+
+[[strumento]]
+tipo = "acqua"
+x = 521
+y = 414
+r = 33

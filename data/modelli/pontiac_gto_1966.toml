@@ -1,0 +1,500 @@
+# Pontiac GTO Hardtop Coupe, 1966. Quote in metri: x indietro dall'asse anteriore, y dal centro, z da terra.
+# Passo 115 pollici, lunghezza 206,4, larghezza 74,4, altezza 54,2, carreggiate 58 e 59 (B, dalla scheda). Le linee sono ricavate a occhio dalle proporzioni: grado C.
+# Il fianco a bottiglia si stringe alla porta e risale sul parafango dietro; il tetto finisce in due vele che corrono fin sul baule, con il lunotto quasi verticale
+# in fondo al tunnel. Per farle, la cintura sale di colpo dietro il finestrino e diventa il ciglio della vela, mentre la gronda scende nel tunnel con il vetro.
+nome = "Pontiac GTO 1966"
+colore = "blu_barrier"
+targa = "GTO 389"
+passo = 2.921
+carreggiata = [1.473, 1.499]
+arco = [[0.392, 0.012], [0.384, -0.006]]
+bombatura_muso = 0.060
+bombatura_coda = 0.035
+tetto = [[0.700, 0.945], [1.250, 1.420], [2.660, 1.420], [2.960, 1.220], [3.350, 1.040], [3.600, 0.994], [3.580, 0.980], [3.420, 0.990], [3.300, 0.996], [3.050, 1.004], [2.600, 0.984], [2.400, 0.968], [1.000, 0.945]]
+
+[ruota]           # come usciva a chi non pagava altro: acciaio nero e una coppetta cromata al centro
+raggio = 0.334
+larghezza = 0.196
+cerchio = 0.196
+fascia = "rossa"
+fascia_bianca = [0.262, 0.274]
+fessure = 10
+fessure_raggi = [0.150, 0.170]
+fessure_larghezza = 0.45
+borchia = 0.120
+
+[[altra_ruota]]   # Rally I: acciaio stampato argento, sei finestre, dadi in vista e coppetta cromata
+cerchio = 0.198
+verniciata = true
+fessure = 6
+fessure_raggi = [0.112, 0.156]
+fessure_larghezza = 0.58
+borchia = 0.050
+dadi = 5
+dadi_raggio = 0.080
+
+[[altra_ruota]]   # Hurst: cinque razze d'alluminio forgiato dentro un cerchio cromato
+cerchio = 0.200
+verniciata = true
+fessure = 5
+fessure_raggi = [0.074, 0.164]
+fessure_larghezza = 0.50
+borchia = 0.044
+dadi = 5
+dadi_raggio = 0.062
+
+[[altra_ruota]]   # Cragar S/S: cinque razze sottili, tutto cromo
+cerchio = 0.204
+verniciata = true
+fessure = 5
+fessure_raggi = [0.056, 0.184]
+fessure_larghezza = 0.72
+borchia = 0.034
+dadi = 5
+dadi_raggio = 0.048
+
+[colori]          # le prime undici dal listino Pontiac 1966 (nomi veri, tinte a occhio); le ultime tre da officina
+blu_barrier = [44, 92, 150]
+nero_starlight = [22, 22, 26]
+avorio_cameo = [234, 226, 204]
+rosso_montero = [184, 24, 30]
+bordeaux_burgundy = [92, 22, 36]
+blu_nightwatch = [28, 40, 78]
+azzurro_fontaine = [120, 156, 184]
+turchese_reef = [36, 116, 124]
+bronzo_martinique = [130, 82, 54]
+argento_platinum = [164, 166, 160]
+oro_coronado = [160, 132, 76]
+grigio_primer = [112, 114, 112]
+arancio_candy = [206, 84, 20]
+metalflake_verde = [26, 118, 72]
+
+[[linea]]
+nome = "fondo"
+punti = [[-0.800, 0.600, 0.310], [-0.420, 0.740, 0.250], [0.000, 0.780, 0.220], [0.600, 0.840, 0.205], [2.300, 0.840, 0.205], [2.921, 0.780, 0.230], [3.600, 0.740, 0.310], [4.120, 0.660, 0.385]]
+[[linea]]
+nome = "soglia"
+spigolo = false
+punti = [[-0.850, 0.800, 0.390], [-0.420, 0.880, 0.345], [0.000, 0.900, 0.320], [0.600, 0.900, 0.280], [2.300, 0.900, 0.280], [2.921, 0.905, 0.325], [3.600, 0.870, 0.400], [4.160, 0.805, 0.455]]
+[[linea]]   # il punto più largo del fianco: si stringe alla porta e si gonfia sulla ruota dietro
+nome = "spigolo"
+spigolo = false
+punti = [[-0.880, 0.860, 0.560], [-0.420, 0.918, 0.602], [0.000, 0.934, 0.625], [0.500, 0.926, 0.632], [1.200, 0.900, 0.636], [1.750, 0.898, 0.644], [2.400, 0.932, 0.664], [2.921, 0.945, 0.676], [3.500, 0.926, 0.670], [4.200, 0.866, 0.655]]
+[[linea]]   # lo spigolo alto: parte sopra i fari, quasi dritto fino alla porta, poi sale
+nome = "cresta"
+punti = [[-0.915, 0.862, 0.822], [-0.420, 0.884, 0.850], [0.000, 0.894, 0.870], [0.500, 0.888, 0.884], [1.000, 0.872, 0.890], [1.600, 0.862, 0.892], [2.000, 0.872, 0.904], [2.400, 0.898, 0.938], [2.750, 0.912, 0.958], [3.100, 0.908, 0.958], [3.500, 0.890, 0.942], [4.220, 0.832, 0.900]]
+[[linea]]   # il piede dei vetri
+nome = "spalla"
+punti = [[-0.910, 0.822, 0.848], [-0.420, 0.826, 0.876], [0.000, 0.830, 0.896], [0.500, 0.834, 0.914], [0.900, 0.832, 0.928], [1.400, 0.822, 0.936], [2.000, 0.816, 0.946], [2.460, 0.822, 0.974], [2.900, 0.820, 0.988], [3.300, 0.804, 0.980], [3.700, 0.776, 0.958], [4.215, 0.742, 0.920]]
+[[linea]]   # la cintura: a 2,30 sale fino al tetto e diventa il ciglio della vela
+nome = "cintura"
+punti = [[-0.905, 0.790, 0.853], [-0.420, 0.792, 0.881], [0.000, 0.796, 0.901], [0.500, 0.800, 0.919], [0.900, 0.804, 0.936], [1.400, 0.798, 0.944], [2.000, 0.792, 0.954], [2.300, 0.784, 0.970, 1], [2.450, 0.640, 1.252, 1], [2.620, 0.644, 1.226], [2.850, 0.678, 1.156], [3.100, 0.720, 1.074], [3.350, 0.752, 1.006], [3.600, 0.756, 0.972], [4.210, 0.712, 0.924]]
+[[linea]]   # la gronda: a 2,62 lascia la vela e scende nel tunnel, ai lati del lunotto
+nome = "gronda"
+punti = [[-0.900, 0.700, 0.860], [-0.420, 0.690, 0.892], [0.200, 0.700, 0.924], [0.880, 0.735, 0.952, 1], [1.360, 0.596, 1.262, 1], [1.700, 0.606, 1.306], [2.100, 0.606, 1.304], [2.450, 0.596, 1.268], [2.640, 0.584, 1.238, 1], [3.000, 0.586, 0.970, 1], [3.300, 0.610, 0.962], [3.800, 0.640, 0.952], [4.215, 0.610, 0.926]]
+[[linea]]
+nome = "colmo"
+punti = [[-0.955, 0.0, 0.862], [-0.420, 0.0, 0.914], [0.200, 0.0, 0.958], [0.660, 0.0, 0.984, 1], [1.300, 0.0, 1.318, 1], [1.600, 0.0, 1.362], [1.950, 0.0, 1.377], [2.300, 0.0, 1.362], [2.560, 0.0, 1.326], [2.630, 0.0, 1.300], [2.960, 0.0, 1.000], [3.020, 0.0, 0.984], [3.300, 0.0, 0.980], [3.800, 0.0, 0.966], [4.222, 0.0, 0.932]]
+
+# ---- zone ritingibili
+[[segno]]   # il cofano fra le due nervature; la presa finta resta in tinta
+vista = "sopra"
+materia = "livrea"
+poligono = [[-1.100, -0.300], [-1.100, 0.250], [-0.300, 0.330], [0.620, 0.520], [0.700, -0.300]]
+[[segno]]   # la fascia sotto lo spigolo: sottile sul faro, larga sulla ruota dietro, a punta prima della scritta
+materia = "fianchi"
+poligono = [[-0.700, 0.792], [0.000, 0.818], [0.500, 0.832], [1.000, 0.836], [1.600, 0.838], [2.000, 0.848], [2.400, 0.880], [2.750, 0.902], [3.100, 0.902], [3.560, 0.884], [3.300, 0.836], [3.100, 0.812], [2.750, 0.796], [2.400, 0.784], [2.000, 0.774], [1.600, 0.776], [1.000, 0.784], [0.500, 0.790], [0.000, 0.786]]
+
+# ---- fiancata
+[[segno]]   # la vela guarda il cielo e il tramonto la sbianca: un tono sotto, così il vinile nero resta scuro
+materia = "piega"
+poligono = [[0.900, 0.962], [1.300, 1.290], [1.700, 1.330], [2.300, 1.330], [2.700, 1.240], [2.960, 1.140], [2.960, 0.990], [2.460, 0.988], [2.300, 0.976], [1.400, 0.956]]
+tono = -4.4
+[[segno]]   # la punta della vela, che è già più in ombra di suo
+materia = "piega"
+poligono = [[2.960, 1.140], [3.350, 1.030], [3.560, 0.990], [3.300, 0.992], [2.960, 0.990]]
+tono = -2.4
+[[segno]]   # vetro della porta
+materia = "vetro"
+poligono = [[0.985, 0.955], [1.400, 1.222], [1.700, 1.262], [2.020, 1.260], [2.036, 0.966]]
+bordo = 0.012
+[[segno]]   # vetro dietro: senza montante, da vero hardtop
+materia = "vetro"
+poligono = [[2.056, 0.966], [2.040, 1.260], [2.250, 1.244], [2.340, 1.190], [2.440, 1.040], [2.430, 0.992], [2.360, 0.978]]
+bordo = 0.012
+[[segno]]   # deflettore
+materia = "cromo"
+linea = [[1.250, 0.958], [1.275, 1.130]]
+spessore = 0.012
+[[segno]]   # lo spigolo alto, che prende la luce
+materia = "piega"
+linea = [[-0.915, 0.818], [-0.420, 0.846], [0.000, 0.866], [0.500, 0.880], [1.000, 0.886], [1.600, 0.890], [2.000, 0.902], [2.400, 0.934], [2.750, 0.954], [3.100, 0.954], [3.500, 0.938], [4.220, 0.896]]
+spessore = 0.016
+tono = 3.2
+[[segno]]   # il filetto dipinto a mano, un dito sotto
+materia = "retromarcia"
+linea = [[-0.880, 0.796], [-0.420, 0.822], [0.000, 0.842], [0.500, 0.856], [1.000, 0.862], [1.600, 0.866], [2.000, 0.877], [2.400, 0.909], [2.750, 0.929], [3.100, 0.929], [3.500, 0.914], [4.200, 0.873]]
+spessore = 0.007
+[[segno]]   # il ventre del fianco
+materia = "piega"
+linea = [[-0.880, 0.640], [0.000, 0.660], [1.200, 0.664], [2.400, 0.690], [2.921, 0.702], [4.200, 0.676]]
+spessore = 0.050
+tono = 1.2
+[[segno]]   # il ciglio della vela
+materia = "piega"
+linea = [[2.450, 1.246], [2.620, 1.220], [2.850, 1.150], [3.100, 1.068], [3.350, 1.000], [3.580, 0.966]]
+spessore = 0.016
+tono = 3.0
+[[segno]]   # la grondaia cromata
+materia = "retromarcia"
+linea = [[0.990, 1.030], [1.365, 1.258], [1.700, 1.300], [2.100, 1.298], [2.440, 1.250]]
+spessore = 0.010
+[[segno]]   # porta
+linea = [[0.810, 0.920], [0.800, 0.620], [0.840, 0.290], [2.000, 0.288], [2.075, 0.520], [2.060, 0.950]]
+spessore = 0.014
+[[segno]]   # maniglia
+materia = "cromo"
+linea = [[1.830, 0.806], [1.975, 0.812]]
+spessore = 0.024
+[[segno]]   # il triangolo GTO 6.5 LITRE dietro la ruota
+materia = "rosso"
+poligono = [[0.560, 0.610], [0.660, 0.610], [0.610, 0.535]]
+bordo = 0.014
+[[segno]]   # GTO sul parafango dietro
+materia = "retromarcia"
+poligono = [[3.600, 0.738], [3.870, 0.738], [3.870, 0.824], [3.600, 0.824]]
+testo = "GTO"
+[[segno]]   # brancardo cromato
+materia = "cromo"
+poligono = [[0.440, 0.232], [0.440, 0.272], [2.500, 0.272], [2.500, 0.232]]
+[[segno]]   # la cornice dei passaruota
+materia = "retromarcia"
+linea = [[-0.400, 0.330], [-0.395, 0.410], [-0.374, 0.488], [-0.338, 0.560], [-0.288, 0.623], [-0.227, 0.675], [-0.157, 0.714], [-0.080, 0.738], [0.000, 0.746], [0.080, 0.738], [0.157, 0.714], [0.227, 0.675], [0.288, 0.623], [0.338, 0.560], [0.374, 0.488], [0.395, 0.410], [0.400, 0.330]]
+spessore = 0.012
+[[segno]]
+materia = "retromarcia"
+linea = [[2.529, 0.330], [2.537, 0.406], [2.559, 0.479], [2.596, 0.547], [2.645, 0.606], [2.704, 0.654], [2.771, 0.690], [2.845, 0.713], [2.921, 0.720], [2.997, 0.713], [3.071, 0.690], [3.138, 0.654], [3.197, 0.606], [3.246, 0.547], [3.283, 0.479], [3.305, 0.406], [3.313, 0.330]]
+spessore = 0.012
+
+# ---- cofano, tetto, baule
+[[segno]]   # parabrezza
+vista = "sopra"
+materia = "vetro"
+poligono = [[0.665, -0.300], [0.700, 0.380], [0.790, 0.600], [0.915, 0.704], [1.345, 0.578], [1.306, 0.350], [1.290, -0.300]]
+bordo = 0.014
+[[segno]]   # il lunotto in fondo al tunnel
+vista = "sopra"
+materia = "vetro"
+poligono = [[2.622, -0.300], [2.636, 0.560], [2.985, 0.556], [2.975, -0.300]]
+bordo = 0.016
+[[segno]]   # cofano
+vista = "sopra"
+linea = [[-0.900, 0.640], [-0.400, 0.640], [0.500, 0.690], [0.585, 0.600]]
+spessore = 0.020
+[[segno]]   # la fessura delle bocchette davanti al parabrezza
+vista = "sopra"
+materia = "nero"
+poligono = [[0.590, -0.300], [0.575, 0.640], [0.625, 0.660], [0.690, 0.400], [0.650, 0.000], [0.650, -0.300]]
+[[segno]]   # le due nervature che si aprono dal becco al parabrezza
+vista = "sopra"
+materia = "piega"
+linea = [[-0.930, 0.230], [-0.300, 0.330], [0.560, 0.510]]
+spessore = 0.022
+tono = 2.6
+[[segno]]
+vista = "sopra"
+materia = "piega"
+linea = [[-0.930, 0.258], [-0.300, 0.360], [0.560, 0.540]]
+spessore = 0.026
+tono = -2.2
+[[segno]]   # l'ombra ai piedi della presa finta
+vista = "sopra"
+materia = "piega"
+linea = [[-0.300, 0.212], [0.000, 0.220], [0.440, 0.205]]
+spessore = 0.022
+tono = -2.6
+[[segno]]   # baule
+vista = "sopra"
+linea = [[3.080, 0.000], [3.090, 0.560], [3.160, 0.600], [4.180, 0.615]]
+spessore = 0.020
+
+[[segno]]   # la punta di freccia indiana sul becco del cofano
+vista = "sopra"
+materia = "rosso"
+poligono = [[-0.905, -0.030], [-0.905, 0.030], [-0.845, 0.004], [-0.845, -0.004]]
+bordo = 0.008
+[[segno]]   # tergicristalli
+vista = "sopra"
+materia = "retromarcia"
+linea = [[0.720, 0.060], [0.745, 0.420]]
+spessore = 0.008
+
+# ---- frontale
+[[segno]]   # le due bocche, divise dal becco in tinta
+vista = "fronte"
+materia = "nero"
+poligono = [[0.052, 0.806], [0.600, 0.800], [0.648, 0.780], [0.654, 0.580], [0.620, 0.552], [0.082, 0.552]]
+bordo = 0.012
+[[segno]]   # il nido d'ape di plastica, traverse e montanti
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.097, 0.595], [0.640, 0.595], [0.640, 0.605], [0.097, 0.605]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.093, 0.631], [0.640, 0.631], [0.640, 0.641], [0.093, 0.641]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.089, 0.667], [0.640, 0.667], [0.640, 0.677], [0.089, 0.677]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.085, 0.703], [0.640, 0.703], [0.640, 0.713], [0.085, 0.713]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.080, 0.739], [0.640, 0.739], [0.640, 0.749], [0.080, 0.749]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.076, 0.775], [0.640, 0.775], [0.640, 0.785], [0.076, 0.785]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.107, 0.566], [0.117, 0.566], [0.117, 0.794], [0.107, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.147, 0.566], [0.157, 0.566], [0.157, 0.794], [0.147, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.187, 0.566], [0.197, 0.566], [0.197, 0.794], [0.187, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.227, 0.566], [0.237, 0.566], [0.237, 0.794], [0.227, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.267, 0.566], [0.277, 0.566], [0.277, 0.794], [0.267, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.307, 0.566], [0.317, 0.566], [0.317, 0.794], [0.307, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.347, 0.566], [0.357, 0.566], [0.357, 0.794], [0.347, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.387, 0.566], [0.397, 0.566], [0.397, 0.794], [0.387, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.427, 0.566], [0.437, 0.566], [0.437, 0.794], [0.427, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.467, 0.566], [0.477, 0.566], [0.477, 0.794], [0.467, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.507, 0.566], [0.517, 0.566], [0.517, 0.794], [0.507, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.547, 0.566], [0.557, 0.566], [0.557, 0.794], [0.547, 0.794]]
+passo = 0.003
+[[segno]]
+vista = "fronte"
+materia = "griglia"
+poligono = [[0.587, 0.566], [0.597, 0.566], [0.597, 0.794], [0.587, 0.794]]
+passo = 0.003
+[[segno]]   # la mostrina dei fari, con il pozzetto scuro attorno a ognuno
+vista = "fronte"
+materia = "piega"
+poligono = [[0.668, 0.824], [0.842, 0.824], [0.842, 0.526], [0.668, 0.526]]
+tono = 1.0
+bordo = 0.010
+[[segno]]
+vista = "fronte"
+materia = "nero"
+cerchio = [0.755, 0.750, 0.074]
+[[segno]]
+vista = "fronte"
+materia = "nero"
+cerchio = [0.755, 0.600, 0.074]
+[[segno]]   # mascherina bassa
+vista = "fronte"
+materia = "nero"
+poligono = [[0.240, 0.395], [0.620, 0.400], [0.600, 0.352], [0.240, 0.350]]
+[[segno]]
+vista = "fronte"
+materia = "targa"
+poligono = [[-0.155, 0.320], [0.155, 0.320], [0.155, 0.415], [-0.155, 0.415]]
+
+# ---- coda
+[[segno]]   # il pannello, in ombra sotto il labbro del baule
+vista = "retro"
+materia = "piega"
+poligono = [[-0.300, 0.872], [0.810, 0.860], [0.830, 0.610], [-0.300, 0.610]]
+tono = -1.6
+[[segno]]   # tre feritoie per lato: la luce si vede solo dietro le lame
+vista = "retro"
+materia = "piega"
+poligono = [[0.350, 0.846], [0.800, 0.840], [0.812, 0.662], [0.350, 0.662]]
+tono = 1.0
+bordo = 0.009
+[[segno]]
+vista = "retro"
+materia = "rosso"
+poligono = [[0.376, 0.828], [0.776, 0.824], [0.778, 0.790], [0.376, 0.794]]
+[[segno]]
+vista = "retro"
+materia = "rosso"
+poligono = [[0.376, 0.772], [0.780, 0.770], [0.783, 0.736], [0.376, 0.738]]
+[[segno]]
+vista = "retro"
+materia = "rosso"
+poligono = [[0.376, 0.716], [0.786, 0.716], [0.789, 0.682], [0.376, 0.682]]
+[[segno]]   # GTO, a destra
+vista = "retro"
+materia = "retromarcia"
+poligono = [[-0.330, 0.730], [0.330, 0.730], [0.330, 0.810], [-0.330, 0.810]]
+testo = "         GTO"
+[[segno]]
+vista = "retro"
+materia = "targa"
+poligono = [[-0.155, 0.395], [0.155, 0.395], [0.155, 0.500], [-0.155, 0.500]]
+bordo = 0.004
+
+# ---- pezzi in rilievo
+[[tubo]]   # fari doppi, uno sopra l'altro
+asse = [[-0.936, 0.755, 0.750], [-0.880, 0.755, 0.750]]
+specchio = true
+uovo = true
+alto = 0.066
+largo = 0.066
+[[tubo]]
+asse = [[-0.948, 0.755, 0.750], [-0.888, 0.755, 0.750]]
+specchio = true
+uovo = true
+alto = 0.056
+largo = 0.056
+materia = "faro"
+[[tubo]]
+asse = [[-0.930, 0.755, 0.600], [-0.870, 0.755, 0.600]]
+specchio = true
+uovo = true
+alto = 0.066
+largo = 0.066
+[[tubo]]
+asse = [[-0.942, 0.755, 0.600], [-0.878, 0.755, 0.600]]
+specchio = true
+uovo = true
+alto = 0.056
+largo = 0.056
+materia = "faro"
+[[tubo]]   # la presa finta sul cofano: tronca davanti, si spegne verso il parabrezza
+asse = [[-0.300, 0.0, 0.916], [-0.292, 0.0, 0.918], [-0.100, 0.0, 0.934], [0.120, 0.0, 0.946], [0.440, 0.0, 0.946]]
+alto = 0.070
+largo = 0.205
+materia = "vernice"
+[[tubo]]   # la cornice cromata e le due bocche, tappate di fabbrica
+asse = [[-0.304, 0.166, 0.946], [-0.308, 0.090, 0.954], [-0.308, 0.0, 0.956]]
+chiudi_a_specchio = true
+alto = 0.026
+largo = 0.010
+[[tubo]]
+asse = [[-0.318, 0.150, 0.947], [-0.320, 0.080, 0.954], [-0.320, 0.016, 0.955]]
+specchio = true
+alto = 0.016
+largo = 0.010
+materia = "nero"
+[[tubo]]   # indicatori che si fingono fendinebbia, dentro la griglia
+asse = [[-0.944, 0.418, 0.690], [-0.934, 0.572, 0.690]]
+specchio = true
+uovo = true
+alto = 0.048
+largo = 0.026
+[[tubo]]
+asse = [[-0.962, 0.432, 0.690], [-0.952, 0.560, 0.690]]
+specchio = true
+uovo = true
+alto = 0.034
+largo = 0.020
+materia = "ambra"
+[[tubo]]   # GTO, solo nella bocca di chi guida: tre lettere in rilievo
+asse = [[-0.964, 0.200, 0.716], [-0.964, 0.158, 0.722], [-0.964, 0.142, 0.690], [-0.964, 0.158, 0.656], [-0.964, 0.200, 0.660], [-0.964, 0.200, 0.690], [-0.964, 0.178, 0.690]]
+alto = 0.008
+largo = 0.008
+materia = "retromarcia"
+[[tubo]]
+asse = [[-0.963, 0.224, 0.722], [-0.962, 0.290, 0.722]]
+alto = 0.008
+largo = 0.008
+materia = "retromarcia"
+[[tubo]]
+asse = [[-0.963, 0.257, 0.726], [-0.963, 0.257, 0.652]]
+alto = 0.008
+largo = 0.008
+materia = "retromarcia"
+[[tubo]]
+asse = [[-0.960, 0.342, 0.724], [-0.960, 0.316, 0.708], [-0.960, 0.316, 0.670], [-0.960, 0.342, 0.654], [-0.960, 0.368, 0.670], [-0.960, 0.368, 0.708], [-0.960, 0.342, 0.724]]
+alto = 0.008
+largo = 0.008
+materia = "retromarcia"
+[[tubo]]   # paraurti anteriore
+asse = [[-0.560, 0.912, 0.482], [-0.780, 0.888, 0.480], [-0.900, 0.760, 0.478], [-0.942, 0.400, 0.476], [-0.962, 0.0, 0.482]]
+chiudi_a_specchio = true
+alto = 0.056
+largo = 0.030
+[[tubo]]   # paraurti posteriore
+asse = [[3.760, 0.930, 0.548], [4.060, 0.905, 0.546], [4.190, 0.790, 0.544], [4.240, 0.400, 0.542], [4.250, 0.0, 0.542]]
+chiudi_a_specchio = true
+alto = 0.058
+largo = 0.030
+[[tubo]]   # luci di retromarcia nel paraurti
+asse = [[4.262, 0.470, 0.545], [4.250, 0.570, 0.545]]
+specchio = true
+alto = 0.020
+largo = 0.012
+materia = "retromarcia"
+[[tubo]]   # terminali sdoppiati dietro la ruota
+asse = [[3.340, 0.780, 0.270], [3.400, 0.900, 0.255]]
+specchio = true
+alto = 0.026
+largo = 0.026
+[[tubo]]
+asse = [[3.420, 0.780, 0.275], [3.480, 0.895, 0.260]]
+specchio = true
+alto = 0.026
+largo = 0.026
+[[tubo]]   # retrovisore
+asse = [[1.060, 0.840, 0.930], [1.045, 0.905, 0.985]]
+alto = 0.016
+largo = 0.016
+[[tubo]]
+asse = [[1.020, 0.918, 1.005], [1.070, 0.922, 1.005]]
+alto = 0.042
+largo = 0.048
