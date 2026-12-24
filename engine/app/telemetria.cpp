@@ -89,7 +89,7 @@ void Archivio::metti(Traccia t) {
 Osservatore::Osservatore(Partita& p, const Guida& g, std::string titolo, bool gara) : partita_(p), g_(g) {
     traccia_.titolo = std::move(titolo), traccia_.modello = p.attiva().tipo->id, traccia_.giorno = p.giorno, traccia_.gara = gara;
     prima_ = g.tempo(), marcia_ = g.veicolo().stato().marcia, imbardata_ = g.veicolo().stato().imbardata;
-    p.conta(gara ? "uscite_pista" : "uscite_strada");
+    p.conta(gara ? "uscite_pista" : g.passo() ? "uscite_passo" : "uscite_strada");
 }
 
 void Osservatore::guarda(bool traccia) {
@@ -107,11 +107,13 @@ void Osservatore::guarda(bool traccia) {
     const double freni = std::max({st.ruote[0].freno, st.ruote[1].freno, st.ruote[2].freno, st.ruote[3].freno});
 
     piu("km", v * dt * 1e-3), piu("secondi", dt);
-    if (!traccia_.gara) piu("km_litoranea", v * dt * 1e-3);
+    const bool passo = g_.passo() != nullptr;
+    if (!traccia_.gara) piu(passo ? "km_passo" : "km_litoranea", v * dt * 1e-3);
+    if (passo) massimo("passo_kmh_max", kmh), massimo("passo_freni_max", freni);
     if (g_.inquadratura() == Inquadratura::abitacolo) piu("km_abitacolo", v * dt * 1e-3);
     if (g_.aiuti() == 2) piu("km_esperto", v * dt * 1e-3);
     massimo("kmh_max", kmh), massimo("giri_max", g_.veicolo().giri()), massimo("acqua_max", st.liquidi.acqua), massimo("freni_max", freni);
-    if (st.urto.libera > 0.5 && !g_.contatto().attivo) {
+    if (st.urto.libera > 0.5 && !g_.contatto().attivo && !g_.tocca(0)) {
         massimo("g_curva_max", std::abs(st.ay) / GRAVITA), massimo("g_frenata_max", -st.ax / GRAVITA), massimo("g_scatto_max", st.ax / GRAVITA);
     }
     if (st.marcia != marcia_) {
@@ -121,7 +123,7 @@ void Osservatore::guarda(bool traccia) {
     if (slitta > 3 && mani.gas > 0.4 && st.u > 0.3) piu("sgommata_m", v * dt), piu("fumo_s", dt);
     // la derapata: la coda che scorre davvero, a una velocità da strada
     const double deriva = v > 6 ? std::abs(std::atan2(st.v, std::max(1.0, st.u))) * 180 / PI : 0;
-    if (deriva > 9) derapata_ += v * dt, piu("derapata_m", v * dt), dritto_ = 0;
+    if (deriva > 9) derapata_ += v * dt, piu("derapata_m", v * dt), piu("passo_derapata_m", passo ? v * dt : 0), dritto_ = 0;
     else if (derapata_ > 0 && (dritto_ += dt) > 0.6) derapata_ = 0;
     massimo("derapata_max", derapata_);
     if (std::abs(std::remainder(st.imbardata - imbardata_, 2 * PI)) > PI / 2) { if (!girata_ && v < 25) piu("testacoda", 1); girata_ = true; }
@@ -145,7 +147,7 @@ void Osservatore::guarda(bool traccia) {
     }
     if (traccia && ora - campione_ >= (traccia_.gara ? 0.02 : 0.1) - 1e-9 && traccia_.punti.size() < 16000) {
         campione_ = ora;
-        traccia_.punti.push_back({F(ora), F(traccia_.gara ? g_.posizione() : g_.chilometri() * 1000), F(st.u * 3.6), F(g_.veicolo().giri()), F(mani.gas), F(mani.freno), F(st.sterzo * 180 / PI), F(st.ax / GRAVITA), F(st.ay / GRAVITA),
+        traccia_.punti.push_back({F(ora), F(traccia_.gara || passo ? g_.posizione() : g_.chilometri() * 1000), F(st.u * 3.6), F(g_.veicolo().giri()), F(mani.gas), F(mani.freno), F(st.sterzo * 180 / PI), F(st.ax / GRAVITA), F(st.ay / GRAVITA),
                                   F(slitta), F(st.liquidi.acqua), F(st.liquidi.pressione_olio), F(freni), st.marcia});
     }
     if (ora - versato_ > 0.5) versa(), versato_ = ora;
@@ -162,14 +164,14 @@ void Osservatore::chiudi(double tempo) {
     partita_.conta("gomme_mj", f.gomme), partita_.conta("freni_mj", f.freni);
     const double km = g_.chilometri();
     partita_.diario.primato(traccia_.modello, "uscita_max", km);
-    if (!traccia_.gara && km > 0.2) {
+    if (!traccia_.gara && !g_.passo() && km > 0.2) {
         char b[80];
         std::snprintf(b, sizeof b, "%.1f KM, PUNTA %.0f KM/H", km, std::accumulate(traccia_.punti.begin(), traccia_.punti.end(), 0.0, [](double m, const Campione& c) { return std::max(m, static_cast<double>(c.kmh)); }));
         std::string testo = b;
         std::replace(testo.begin(), testo.end(), '.', ',');
         partita_.annota("strada", traccia_.titolo + ": " + testo);
     }
-    traccia_.tempo = traccia_.gara ? tempo : traccia_.punti.empty() ? 0 : traccia_.punti.back().t - traccia_.punti.front().t;
+    traccia_.tempo = traccia_.gara || g_.passo() || tempo > 0 ? tempo : traccia_.punti.empty() ? 0 : traccia_.punti.back().t - traccia_.punti.front().t;
     partita_.tracce.metti(std::move(traccia_));
 }
 

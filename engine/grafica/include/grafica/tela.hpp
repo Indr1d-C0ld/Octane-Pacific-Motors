@@ -29,6 +29,9 @@ public:
     void imposta_ritaglio(Rettangolo r);   // il disegno è limitato a questo rettangolo
     void togli_ritaglio();
     const Rettangolo& ritaglio() const { return rit_; }
+    // Un ritaglio per colonna: gli sprite non scrivono dalla riga fondi[x] in giù. È il terreno che sta davanti; nullo: niente
+    void imposta_fondi(const std::int16_t* f) { fondi_ = f; }
+    const std::int16_t* fondi() const { return fondi_; }
     // Riga y per i cicli di disegno veloci: chi scrive resta dentro ritaglio() da solo.
     std::uint8_t* riga(int y) { return pix_.data() + static_cast<std::size_t>(y) * w_; }
 
@@ -46,6 +49,7 @@ public:
 private:
     int w_, h_;
     Rettangolo rit_;
+    const std::int16_t* fondi_ = nullptr;
     std::vector<std::uint8_t> pix_;
 };
 

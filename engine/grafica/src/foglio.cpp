@@ -49,6 +49,17 @@ void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p
         if (c > 1) d = tinte[c];
         else if (c == 1) d = ombra[d];
     };
+    const std::int16_t* fondi = t.fondi();
+    if (fondi && std::all_of(fondi + xa, fondi + xb, [&](int q) { return q <= y0 - 32; })) return;   // tutto dietro il terreno
+    if (fondi && std::all_of(fondi + xa, fondi + xb, [&](int q) { return q >= std::min(fondo, y1 + 32); })) fondi = nullptr;
+    if (dritta && fondi) {
+        for (int y = std::max(r.y, y0), yb = std::min(fondo, y1); y < yb; ++y) {
+            const std::uint8_t* q = f.riga(v.y + std::clamp(riga(y), 0, v.h - 1));
+            std::uint8_t* d = t.riga(y);
+            for (int x = xa; x < xb; ++x) if (y < fondi[x]) pixel(d[x], q[col[static_cast<std::size_t>(x - xa)]]);
+        }
+        return;
+    }
     if (dritta) {
         for (int y = std::max(r.y, y0), yb = std::min(fondo, y1); y < yb; ++y) {
             const std::uint8_t* q = f.riga(v.y + std::clamp(riga(y), 0, v.h - 1));
@@ -59,7 +70,7 @@ void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p
     }
     for (int x = xa; x < xb; ++x) {   // la cassa che rolla: le colonne scivolano su e giù di pixel interi
         const auto k = static_cast<std::size_t>(x - xa);
-        for (int y = std::max(r.y, y0 + giu[k]), yb = std::min(fondo, y1 + giu[k]); y < yb; ++y)
+        for (int y = std::max(r.y, y0 + giu[k]), yb = std::min({fondo, y1 + giu[k], fondi ? static_cast<int>(fondi[x]) : 1 << 20}); y < yb; ++y)
             pixel(t.riga(y)[x], f.at(col[k], v.y + std::clamp(riga(y - giu[k]), 0, v.h - 1)));
     }
 }

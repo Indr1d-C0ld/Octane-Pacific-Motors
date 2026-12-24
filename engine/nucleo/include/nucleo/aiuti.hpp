@@ -47,6 +47,7 @@ private:
     double fiducia_gas_ = 1.0, fiducia_freno_ = 1.0;   // correzione della stima, da come rispondono le gomme
     int marcia_ = 1;
     double attesa_ = 0.0;
+    double rilascio_ = 0.0;            // s da quando non si tocca nessun pedale
 };
 
 // Regime a cui conviene passare dalla marcia data alla successiva: dove la spinta della nuova supera quella attuale

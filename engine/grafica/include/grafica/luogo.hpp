@@ -32,14 +32,18 @@ public:
     virtual void carica_sprite(const std::string& cartella) = 0;     // data/sprite: serve solo a chi disegna
 
     // Un'auto da incollare al suo posto fra gli altri sprite. `fondo`: la riga da cui un dosso la nasconde
-    struct Comparsa { float s; std::function<void(Tela&, int fondo)> incolla; bool oltre = false; };   // oltre: di fianco, dall'altra parte della mezzeria
+    struct Comparsa {
+        float s; std::function<void(Tela&, int fondo)> incolla;
+        bool oltre = false;                                          // di fianco, dall'altra parte della mezzeria
+        float d = 0, mezza = 3.2f;                                   // scarto dall'asse e quanto è profonda, m: serve dove la strada torna su sé stessa
+    };
     // s: dov'è chi guarda, lungo la strada
     virtual void disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const = 0;
     // Di fianco: la strada è una striscia orizzontale e il mondo scorre dietro. d_occhio: lo scarto di chi guarda, + da sinistra, - da destra
     virtual void disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, double tempo, const Tinte& ombra, std::vector<Comparsa> auto_in_scena) const = 0;
 
     // Quello che ferma le auto, per chi prepara gli urti: è quello che si disegna
-    struct Bordo { int id; float d; bool guardrail; float da, a; };  // scarto della faccia verso la strada, m; altrimenti è una scarpata; tratto lungo la strada
+    struct Bordo { int id; float d; bool guardrail; float da, a; bool pietra = false; };  // scarto della faccia verso la strada, m; altrimenti è una scarpata o un parapetto di pietra; tratto lungo la strada
     const std::vector<Bordo>& bordi() const { return bordi_; }
 
     // Come ci si guida e da dove si guarda
@@ -53,7 +57,8 @@ public:
     const Ripresa& ripresa() const { return ripresa_; }
 
     // Quello che cambia durante una gara. Lampade per corsia (destra, sinistra), un bit ciascuna, dal basso: rossa, verde, cinque gialle, in posizione, quasi in posizione
-    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; };
+    // `via`: chi dà la partenza a braccia, sul Passo: negativo non c'è, 0 aspetta, 1 braccia alzate, 2 via
+    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; int via = -1; };
     virtual void segnali(const Segnali&) {}
 
 protected:
@@ -65,6 +70,6 @@ protected:
 // Un tratto orizzontale fra due x qualunque, tagliato sul campo
 void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8_t col);
 // Il cielo dipinto, largo un giro intero, con il sole nel mezzo: un radiante vale una focale di pixel, e i pixel non si stirano mai
-void stendi_fondale(Tela& t, const Immagine& fondale, const Sguardo& g, float sole);
+void stendi_fondale(Tela& t, const Immagine& fondale, const Sguardo& g, float sole, bool sotto = false);   // sotto: quello che si vede dall'orizzonte in giù; l'ultima riga si ripete
 
 }  // namespace octane

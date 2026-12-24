@@ -112,6 +112,11 @@ void Veicolo::lancia(double velocita, int marcia) {
     st_.omega_motore = std::max(s_.motore.omega_minimo, velocita / s_.gomme.raggio * std::abs(rapporto(marcia)));
 }
 
+void Veicolo::freni(const std::array<double, 4>& gradi) {
+    for (std::size_t i = 0; i < 4; ++i)
+        if (std::isfinite(gradi[i])) st_.ruote[i].freno = std::clamp(gradi[i], -40.0, 900.0);
+}
+
 void Veicolo::passo(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere) {
     const DatiTrasmissione& t = s_.trasmissione;
     const int marcia = std::clamp(c.marcia, -1, static_cast<int>(t.rapporti.size()));

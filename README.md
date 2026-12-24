@@ -134,7 +134,7 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con venticinque rivali e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono ventiquattro, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [96 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora le altre strade e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio, il [**Passo**](#il-passo) con i suoi tornanti, venticinque rivali da battere in tutti e due i posti e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono ventiquattro, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [96 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora Collina, Passo Alto, Acquedotto e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
@@ -142,7 +142,7 @@ OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. 
 
 ![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford Tudor del 1932 alla ringhiera](docs/img/garage.png)
 
-Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova o in pista, si esce in strada o si lavora una giornata per 50 dollari.
+Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista o sul Passo, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
@@ -192,8 +192,8 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi, auto comprate e vendute.
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
-- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto. Le tracce sono file `.csv` nella cartella della partita.
-- **631 obiettivi**: centotrentotto serie in bronzo, argento, oro e platino, più settantanove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
+- **703 obiettivi**: centocinquantatré serie in bronzo, argento, oro e platino, più novantuno imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -308,6 +308,37 @@ Le altre auto si vincono. Dopo i 100 dollari, l'ultima posta è il libretto: chi
 | Spazio, dopo il traguardo | salta la frenata |
 | Esc | pausa; da lì ci si ritira |
 
+### Il Passo
+
+![In salita sul Passo: il tornante, la parete di roccia, la strada che torna più in alto](docs/img/passo.png)
+
+Milletrecentocinquanta metri di montagna con novanta metri di dislivello, da fare in salita o in discesa. **La strada cambia ogni giorno**: tre, quattro o cinque tornanti, traverse dal due al dodici per cento e da tre a sei barili, sorteggiati da un codice fra 000 e 999. Lo stesso codice dà sempre la stessa strada, quindi un tempo si può tornare a batterlo.
+
+![La stanza del Passo: la carta della strada di oggi, i tempi di riferimento, chi si sfida](docs/img/passo_sfida.png)
+
+- **Contro il tempo o contro qualcuno.** Da soli si corre contro il tempo della Stradale, una Polara di serie che rifà la strada nello stesso giorno. Gli stessi venticinque rivali della pista qui sono un'altra classifica: ognuno ha il suo coraggio in curva, le sue frasi di montagna e una colletta al posto della borsa. Si può aggiungere una posta fino a 100 dollari.
+- **Il via lo danno le braccia.** Quando si abbassano si parte. Chi parte prima paga due secondi.
+- **I rivali guidano davvero**, con la stessa fisica: scelgono la linea, frenano prima dei tornanti, schivano i barili, si mettono in coda se la strada è occupata.
+- **I barili sono oggetti**, non trappole. Quelli rossi sono vuoti e rotolano via; quelli azzurri sono pieni d'acqua, 175 chili, e accartocciano il muso.
+- **Guardrail e parapetti fermano l'auto**, ma non ci sono dappertutto: fra un guardrail e l'altro resta qualche varco, e in un tornante su tre circa manca un pezzo di muretto, segnato dai paletti bianchi e rossi. Il punto dove il muretto ricomincia è pietra piantata in terra: preso di punta, la corsa finisce lì. Chi arriva lungo in un varco scende fra gli alberi, aspetta il carro attrezzi, riparte da fermo e porta la lamiera segnata.
+- **Il foglio dei tempi** mette a confronto intertempi, punta, media e velocità dentro il tornante migliore. Tempi, record per strada e per auto restano nel [taccuino](#il-taccuino), con 72 obiettivi solo per la montagna.
+
+![Il foglio dei tempi dopo la corsa contro Milo](docs/img/passo_tempi.png)
+
+![Il Passo dal posto di guida, in discesa: la curva da prendere, la GTO davanti, la strada già fatta nello specchietto](docs/img/passo_abitacolo.png)
+
+![Il Passo di fianco: la valle al tramonto oltre il guardrail](docs/img/passo_fianco.png)
+
+Il terreno è una griglia di quote dipinta colonna per colonna, come negli elicotteri del 1992: da una traversa si vedono i tornanti di sotto e quelli di sopra, e alberi, gente e auto spariscono dietro la roccia quando devono.
+
+| Sul Passo | Effetto |
+|---|---|
+| Su o W | gas: prima del via si tengono i giri. In Turismo l'auto parte da sola 0,22 s dopo il via |
+| Spazio | sulla linea lascia la frizione; in corsa è il freno a mano; dopo l'arrivo salta la frenata |
+| R | chiama il carro attrezzi: costa tempo |
+| V, F1, F2 | vista, aiuti, strumenti |
+| Esc | pausa; da lì ci si ritira |
+
 ### I comandi
 
 ![La schermata COMANDI con il Trust GXT 542 Muta: ogni tasto con la sua funzione, le leve che si muovono dal vivo](docs/img/comandi.png)
@@ -380,6 +411,7 @@ engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965
 - meccaniche diverse, già pronte per le prossime auto del parco: trazione anteriore e integrale con le ridotte, motore dietro con i semiassi oscillanti, turbo che arriva in ritardo, compressore centrifugo, giunto idraulico, raffreddamento ad aria. Il giunto idraulico è già sotto la Oldsmobile del 1949, con le quattro marce della Hydra-Matic, e il compressore centrifugo è fra i pezzi di undici officine: spinge con il quadrato dei giri, quindi in basso quasi non si sente. Il Ford-O-Matic parte in seconda e scala in prima solo a tavoletta, come quello vero. Le altre meccaniche aspettano la loro auto, e intanto le provano le auto campione in [`engine/test/campioni/`](engine/test/campioni);
 - serbatoio, temperatura dell'acqua e dell'olio, pressione dell'olio: la Tudor del 1932 bolle se la si tira a lungo d'estate, e a secco il motore si spegne;
 - aiuti alla guida che agiscono su volante, pedali e leva, mai sulla fisica: in Turismo il volante riprende l'auto quando la coda parte;
+- barili che cadono, rotolano e rimbalzano contro il guardrail, ognuno con il suo peso;
 - urti fra auto e contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira. I danni restano finché non la si ripara, e il nucleo sa rimetterli su un'auto ricaricata;
 - un collaudo che rifà le prove su strada delle riviste e scrive lo scarto.
 
@@ -394,7 +426,7 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - **vernici, strisce, cerchi, vetri e luci dei freni** scambiando gli indici della tavolozza;
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP; quelli delle auto stanno in un formato nostro che pesa meno di un terzo ed è identico al pixel: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
-- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; le gare si fanno in pista;
+- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista e sul Passo corre per vincere;
 - ventiquattro auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
@@ -429,7 +461,7 @@ Si apre il garage. Per andare subito in strada con un'auto di serie, senza parti
 engine/build/app/octane --strada --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
 ```
 
-Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista.
+Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole.
 
 | In strada | Effetto |
 |---|---|
@@ -445,7 +477,7 @@ Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fian
 
 Questi sono i tasti di serie: dalla schermata [COMANDI](#i-comandi) si cambiano tutti, e ogni riga di aiuto del gioco si aggiorna da sola.
 
-Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede in media 6 ms da dietro, 5 ms di fianco e 15 ms dall'abitacolo, da 3 a 7 ms in pista, 2 ms nel garage; con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
+Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede sulla Litoranea in media 3 ms da dietro, 2 ms di fianco e 7 ms dall'abitacolo; sul Passo, dove il terreno si dipinge pixel per pixel, da 7 a 14 ms da dietro, 9 ms di fianco e da 17 a 21 ms dall'abitacolo; da 3 a 7 ms in pista, 2 ms nel garage. Con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
 
 ## Sviluppo e test
 

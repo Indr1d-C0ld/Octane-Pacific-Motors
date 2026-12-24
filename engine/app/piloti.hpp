@@ -16,6 +16,8 @@ struct Rivale {
     Esemplare auto_, riserva;                   // la riserva la tira fuori quando ha perso il libretto della sua
     Mano mano;
     int borsa = 0, servono = 0;                 // dollari alla prima vittoria; quanti altri vanno battuti prima
+    struct { double curve = 0.86; std::string sfida, vince, perde; } monte;   // sul Passo: quanta tenuta ha il coraggio di usare, e quello che dice lassù
+    int colletta() const { return borsa / 10 * 5; }   // sul Passo non c'è un organizzatore: passa il cappello, e ci sta dentro la metà
 };
 // Con che auto si presenta oggi: quella che ha vinto a chi gioca, se no la sua, se no la riserva
 const Esemplare& auto_di(const Rivale& r, const Partita& p);

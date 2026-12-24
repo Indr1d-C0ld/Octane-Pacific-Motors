@@ -618,6 +618,19 @@ Incasso Partita::corsa(const std::string& rivale, int borsa, int posta, bool vin
     return i;
 }
 
+Incasso Partita::corsa_sul_passo(const std::string& rivale, int colletta, int posta, bool vinta, bool arrivata) {
+    Incasso i;
+    i.prima_volta = vinta && diario.di("", "passo_vinte:" + rivale) == 0;
+    i.borsa = i.prima_volta ? colletta : vinta ? colletta / 4 : arrivata ? PRESENZA : 0;
+    i.posta = vinta ? posta : -std::min(posta, cassa);
+    cassa += i.totale();
+    conta(vinta ? "passo_vinte" : "passo_perse"), conta((vinta ? "passo_vinte:" : "passo_perse:") + rivale), conta("incassi", std::max(0, i.totale()));
+    double& di_fila = diario.conti["passo_vinte_fila"];
+    di_fila = vinta ? di_fila + 1 : 0;
+    diario.primato("", "passo_serie_max", di_fila), diario.primato("", "cassa_max", cassa), passa_giorno();
+    return i;
+}
+
 void Partita::passa_libretto(const std::string& rivale, Esemplare sua, bool vinta) {
     if (!vinta && rimessa.size() < 2) throw std::logic_error("non si mette in palio l'ultima auto");
     Libretti& l = libretti[rivale];

@@ -4,8 +4,8 @@
   OMP_NUM_THREADS=1 python3 tools/stile/traguardi.py                     rifà data/sprite/traguardi.png e .fgl
   OMP_NUM_THREADS=1 python3 tools/stile/traguardi.py --prova file.png [inizio di id ...]     una tavola ingrandita due volte su fondo scuro, tutte o solo quelle
 
-La forma della cornice dice la categoria (scudo stradale, pneumatico, gagliardetto, coccarda, dado, etichetta, moneta, rimessa, stop, targa, portachiavi; il sole per le
-imprese), il metallo dice il grado. Dentro una serie il soggetto resta lo stesso e a ogni grado si arricchisce. Il metodo viene dai traguardi di Aether:
+La forma della cornice dice la categoria (scudo stradale, pneumatico, gagliardetto, monte innevato, coccarda, dado, etichetta, moneta, rimessa, stop, targa, portachiavi; il sole
+per le imprese), il metallo dice il grado. Dentro una serie il soggetto resta lo stesso e a ogni grado si arricchisce. Il metodo viene dai traguardi di Aether:
 forme semplici che diventano pixel interi, prendono volume dalla distanza dal bordo e pescano sette toni da una materia. Qui però ogni materia è un elenco
 di indici della tavolozza: non c'è mai un colore di passaggio. Luce in alto a sinistra, contorno scuro di un pixel attorno a ogni oggetto.
 
@@ -3538,7 +3538,7 @@ NOTTI = {(n, g): q for n, v in {"corvette_sebring": ("marche", "marche", "notte"
                               "imperial_km": ("alba",) * 4}.items() for g, q in enumerate(v)}
 
 # le icone dell'usato e della seconda ondata stanno in moduli loro, che prendono gli attrezzi da questo: li devono trovare sotto «traguardi» anche quando questo file è lanciato da solo
-MODULI = ("traguardi_usato", "traguardi_ondata2", "traguardi_ondata3")
+MODULI = ("traguardi_usato", "traguardi_ondata2", "traguardi_ondata3", "traguardi_montagna")
 sys.modules.setdefault("traguardi", sys.modules[__name__])
 for modulo in map(__import__, MODULI):
     for nome in ("FORMA", "SMALTO", "FONDO", "PROPRI", "NOTTI"):

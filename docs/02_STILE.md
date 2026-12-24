@@ -86,7 +86,7 @@ Tre stanze, con la composizione di `gioco/`: il piazzale al tramonto, l'officina
 - **Le pozze** hanno una maschera (`piazzale_acqua.png`): il riflesso è l'auto capovolta, scurita e mossa di uno o due pixel.
 - **I motori in sezione** (`tools/stile/officina_pezzi.py`) sono 48 disegni per due giri dell'albero. Alesaggio, corsa e biella sono quelli veri alla stessa scala; basamento, teste e condotti sono a occhio.
 - **La prossima auto** aspetta alla ringhiera, a poco più di un terzo della misura. Dietro Daytona e Imperial non si vedrebbe, quindi non c'è.
-- **Icone** di 48 pixel, 69 in tutto: una per ogni genere di pezzo, registro, ricambio e stile.
+- **Icone** di 48 pixel, 76 in tutto: una per ogni genere di pezzo, registro, ricambio e stile.
 - **Mentre si sceglie uno stile l'auto si gira** dove quello stile si vede: dietro per le pinne e le strisce, davanti per il cofano. Per interni, volante e pomello ci si siede al posto di guida.
 
 ![Le icone dell'officina](img/icone_officina.png)
@@ -104,7 +104,21 @@ La Pacific Dragstrip ha lo stesso tramonto della Litoranea, con la città al pos
 - **Di fianco si guarda sempre dalla parte di chi gioca**: la sua auto sta davanti, il rivale dietro.
 - **Il fumo delle gomme** è di tre toni pieni con il bordo a scacchiera. Nasce solo dove il nucleo dice che la gomma slitta, e si dirada lasciando cadere pixel, non con la trasparenza.
 
-## 8. I volti
+## 8. Il Passo
+
+![In salita, dentro un tornante](img/passo.png)
+
+Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e quella di sopra. Le strisce orizzontali della Litoranea non bastano.
+
+- **Il terreno è una griglia di quote** di un metro, dipinta colonna per colonna da vicino a lontano. Ogni pixel sa su quale metro di terra cade, e da lì prende asfalto, righe, ghiaia, sottobosco o roccia dalle tessiture. Niente poligoni. Lo schermo è diviso in strisce e ogni filo ne dipinge una per intero, dal terreno alle auto.
+- **Alberi, rocce, gente e auto restano sprite**, dal più lontano al più vicino. Per ogni colonna si sa da quale riga il terreno li copre: così un'auto sparisce dietro la curva e ricompare.
+- **Tre luci e quattro distanze.** Chi guarda il sole si scalda, chi è in ombra va verso il blu, chi è lontano prende il viola dell'aria. Sono tabelle di indici, non trasparenze.
+- **Due fondali** larghi un giro intero: il cielo con il sole a valle e la luna a monte, e la valle dall'orizzonte in giù, con la città, il lago e il drive-in acceso.
+- **Di fianco** si vede la valle quando si passa sul ciglio e la parete con il bosco quando si passa sotto il monte.
+- **Due pezzi di roccia uguali non stanno mai vicini.** Alberi, frenate, rappezzi e crepe nascono dal codice della strada: tornando sulla stessa si ritrova tutto al suo posto, in salita come in discesa.
+- Li dipingono `tools/stile/passo.py` (sprite) e `tools/stile/passo_sfondo.py` (fondali e tessiture).
+
+## 9. I volti
 
 ![I venticinque rivali, dal più lento al più veloce](img/piloti.png)
 
@@ -112,13 +126,13 @@ La Pacific Dragstrip ha lo stesso tramonto della Litoranea, con la città al pos
 
 Busti di 168 × 164 pixel, venticinque piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
-## 9. I libretti
+## 10. I libretti
 
 ![I due documenti sul tavolo](img/pista_libretto.png)
 
 In California il certificato di proprietà era rosa: da lì «pink slip». I due fogli usano la rampa `VERNICE_C`, libera nel garage perché le seconde tinte passano ai colori fissi. La foto è lo sprite dell'auto. La firma nasce dal nome del pilota, sempre uguale; quella di chi gioca manca, perché tocca a lui.
 
-## 10. Il taccuino e gli obiettivi
+## 11. Il taccuino e gli obiettivi
 
 ![Le pagine del taccuino](img/taccuino.png)
 
@@ -126,7 +140,7 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 
 ![Le icone degli obiettivi](img/obiettivi.png)
 
-## 11. La schermata dei comandi
+## 12. La schermata dei comandi
 
 - **Il pad è un oggetto**, disegnato come i pezzi dell'officina: tredici fogge, una per famiglia, con la plastica che prende luce e la zigrinatura delle impugnature. Non è un'icona.
 - **Si muove con quello vero.** Levette, grilletti e tasti sono pezzi separati del foglio: le levette si spostano, i grilletti affondano quanto li si preme, un tasto premuto si accende.
@@ -134,7 +148,8 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 - **Nessun logo.** Le fogge ricordano i modelli veri, i marchi non si copiano.
 - Fogli rifatti da `tools/stile/pad.py`.
 
-## 12. Da correggere
+## 13. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
 - Esiste solo il tramonto.
+- Sul Passo la luce sulla roccia arriva sempre da destra, anche quando il sole è dall'altra parte.

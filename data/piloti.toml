@@ -7,6 +7,7 @@
 #   servono     quanti altri rivali vanno battuti prima che accetti
 #   riserva     l'auto con cui si presenta quando ha perso il libretto della sua: è più lenta, e non la mette in palio
 # Le frasi: sfida, vince, perde; per il libretto prende e cede (a fine gara), ha_la_tua e rivuole (alle sfide dopo).
+#   passo       in fondo a ognuno, per le corse in montagna: curve è quanta della tenuta della sua auto usa in curva, da 0,70 (ha paura) a 1,00 (tutta); poi le tre frasi di lassù
 versione = 1
 
 [[pilota]]
@@ -31,6 +32,11 @@ prende = "Un'auto intera. Di solito le porto a casa un pezzo alla volta, con lo 
 cede = "Il libretto è qui. Nel baule ci sono viti di scorta: le ho divise per misura."
 ha_la_tua = "Le ho rifatto tutte le viti. Se la rivuoi, corri. Io intanto lucido."
 rivuole = "Questa me l'ha prestata il principale: trasporta scale. Mi ridai la mia, se vinco?"
+[pilota.passo]
+curve = 0.72
+sfida = "I catarifrangenti lassù li ho avvitati io. Due viti l'uno. Contali: andando piano ci riesci."
+vince = "Ho frenato a tutte le curve. Anche a quelle che non c'erano. E sono arrivato prima?"
+perde = "Avevo il freno a mano tirato di due scatti. Per sicurezza. In montagna non si sa mai."
 
 [[pilota]]
 id = "milo"
@@ -54,6 +60,11 @@ prende = "Ho vinto un'auto. Io! Tieni, un frappè. Offre la casa."
 cede = "Le chiavi sono sotto il parasole. A mia zia ci parlo io."
 ha_la_tua = "Va benissimo, la tua. La rivuoi? Vieni a prenderla."
 rivuole = "Questa l'ho tirata fuori da un pollaio. Non ho altro da giocarmi."
+[pilota.passo]
+curve = 0.84
+sfida = "Mia zia dice che quassù c'è l'orso. Io dico che ci sono i barili, che è peggio."
+vince = "Non ho mai guardato giù. Nemmeno adesso. Siamo ancora in alto?"
+perde = "Un barile mi ha attraversato la strada, giuro. E il frappè è finito sul tappetino."
 
 [[pilota]]
 id = "ralph"
@@ -77,6 +88,11 @@ prende = "Bella base. Il paraurti va via, le maniglie anche. Poi si comincia."
 cede = "Tieni. Non lavarla con la spugna gialla, non appoggiarci i gomiti. E passa a salutarla."
 ha_la_tua = "La tua è sul cavalletto, senza porte. Se la rivuoi com'era, devi correre in fretta."
 rivuole = "Questa è ancora in fondo antiruggine. Quella che hai tu, invece, l'ho accarezzata due anni."
+[pilota.passo]
+curve = 0.74
+sfida = "È a due dita da terra, e lassù ci sono i sassi. Se fa scintille, almeno ci vediamo meglio."
+vince = "Ho lasciato un po' di granata sulla roccia. Non appoggiarti, è ancora fresca."
+perde = "Quel parapetto è stuccato male, sai? L'ho guardato da vicino. Molto da vicino."
 
 [[pilota]]
 id = "robert"
@@ -100,6 +116,11 @@ prende = "Il suo libretto, prego. La firma va qui. E qui. E sulla copia."
 cede = "Valore residuo: quattrocentododici dollari. Le chiavi sono in ordine alfabetico."
 ha_la_tua = "La sua auto consuma troppo. L'ho corretta. Se la rivuole, sa dove lavoro."
 rivuole = "Questa era già ammortizzata. Mi manca solo l'altra, e i conti tornano."
+[pilota.passo]
+curve = 0.80
+sfida = "Ho contato i barili. Tre centimetri di margine per ciascuno. Il primo, per prudenza, quattro."
+vince = "Ho frenato undici volte su dodici preventivate. L'avanzo va a riserva."
+perde = "Mezzo secondo a tornante. In montagna, purtroppo, non è deducibile."
 
 [[pilota]]
 id = "john"
@@ -123,6 +144,11 @@ prende = "Firma qui, qui e qui. Tre copie. Adesso la tua auto è in forza alla c
 cede = "Il selettore non ha il Park: lasciala in retromarcia. Non è un consiglio, è un ordine."
 ha_la_tua = "La tua è nell'hangar, sotto il telo. Se la vuoi indietro, c'è una sola procedura."
 rivuole = "Questa me l'ha prestata la fureria. La Rocket la rivoglio prima che finisca la licenza."
+[pilota.passo]
+curve = 0.88
+sfida = "Ho portato autocarri su passi peggiori, di notte e a fari spenti. Qui c'è perfino il guardrail."
+vince = "Quota presa, nessun barile disperso. Rompi le righe, ma adagio: c'è ghiaia."
+perde = "Conosci il terreno meglio di me. Domani lo rifaccio a piedi, con la bussola."
 
 [[pilota]]
 id = "eddie"
@@ -146,6 +172,11 @@ prende = "La metto davanti alla vetrina, sotto il palo a strisce. Chi aspetta av
 cede = "Nel cassetto c'è un pettine di riserva. Quello resta con la macchina, ci è affezionata."
 ha_la_tua = "La sua è davanti al negozio, lucida. Se la rivuole, si accomodi: è il suo turno."
 rivuole = "Con questa ci vado a prendere gli asciugamani. La nera, per favore: ha già la riga dalla parte giusta."
+[pilota.passo]
+curve = 0.74
+sfida = "In montagna è come in testa: la riga si tiene da una parte sola. Lei non mi venga sull'altra."
+vince = "Tornanti a rasoio, basette comprese. Un asciugamano caldo? La vedo sudare."
+perde = "Mi sono dato un'occhiata allo specchietto. La roccia, intanto, si è spettinata tutta."
 
 [[pilota]]
 id = "dora"
@@ -169,6 +200,11 @@ prende = "La metto sul ponte due. Era ora che qualcuno la regolasse."
 cede = "Trattala bene. Quelle teste le ha spianate mio padre."
 ha_la_tua = "L'ho sistemata un po'. Se la rivuoi, sai come si fa."
 rivuole = "Corro con l'auto dei ricambi. La mia la vedo passare, qualche volta."
+[pilota.passo]
+curve = 0.94
+sfida = "Mio padre viene quassù a provare i freni. I tuoi li sento già adesso, e siamo fermi."
+vince = "Hai tenuto il piede sul pedale per tutta la strada. Senti che odore? Sono i tuoi ceppi."
+perde = "In uscita dai tornanti hai aperto prima di me. Voglio sapere come. Stasera."
 
 [[pilota]]
 id = "butch"
@@ -192,6 +228,11 @@ prende = "La metto vicino alla pompa due. Lì c'è sempre luce."
 cede = "Olio ogni mille miglia. Il filtro ce l'ho messo io."
 ha_la_tua = "Adesso parte al primo colpo. Era la benzina, sai?"
 rivuole = "Questa la uso per spingere chi resta a secco. Stasera spinge me."
+[pilota.passo]
+curve = 0.86
+sfida = "Lassù non c'è un lampione. Io la notte la faccio di mestiere. Tu portati una torcia."
+vince = "Quei barili li riempivo io, una volta. Si ricordano, e mi lasciano passare."
+perde = "Ho i tamburi così rossi che fanno luce. Vieni, ci leggiamo il giornale."
 
 [[pilota]]
 id = "biff"
@@ -215,6 +256,11 @@ prende = "La parcheggio accanto all'insegna. Così la vedono tutti, anche tu."
 cede = "Prendila. Se struscia sui tombini, è lei che saluta."
 ha_la_tua = "La tua è là dietro. Nessuno la tocca, garantisco io."
 rivuole = "Questa è del padrone del locale. La mia la voglio prima della chiusura."
+[pilota.passo]
+curve = 0.78
+sfida = "La strada è stretta: si passa uno alla volta. E chi passa lo decido io."
+vince = "All'ultimo tornante non eri in lista. Riprova domani, e vestiti meglio."
+perde = "Un barile non si è spostato. Di solito si spostano tutti."
 
 [[pilota]]
 id = "luna"
@@ -238,6 +284,11 @@ prende = "Stasera torni a piedi. È una bella passeggiata, sul mare."
 cede = "Prendila. Va guidata piano, quando il sole è basso."
 ha_la_tua = "La tua auto mi piace. Tiene bene la luce."
 rivuole = "Ho solo questa, adesso. Il tramonto però è lo stesso."
+[pilota.passo]
+curve = 0.95
+sfida = "Quassù il sole va via dieci minuti dopo. Bastano per una corsa, non per due."
+vince = "A metà strada si è accesa la valle. Io ho avuto il tempo di guardarla."
+perde = "All'ultimo tornante avevo già il buio negli occhi. Tu la luce l'hai tenuta fino in fondo."
 
 [[pilota]]
 id = "frank"
@@ -261,6 +312,11 @@ prende = "Firma qui. E qui. Bene."
 cede = "Il tasto D si preme una volta sola. Le chiavi."
 ha_la_tua = "È in hangar. Asciutta. Se la vuoi, corri."
 rivuole = "Sempre pulsanti. Meno cilindri. Rivoglio la mia."
+[pilota.passo]
+curve = 0.90
+sfida = "Duemila piedi. Vento di traverso. Andiamo."
+vince = "Virate pulite. Nessun contatto."
+perde = "Tamburi a trecento gradi. Li avevo previsti. Te, no."
 
 [[pilota]]
 id = "bill"
@@ -284,6 +340,11 @@ prende = "La parcheggio accanto al modello a fagiolo. Fa salire le vendite, un'a
 cede = "Ecco il libretto. Il tetto si leva in due, e l'altro di solito sono io."
 ha_la_tua = "La sua è a bordo vasca, all'ombra. Ventiquattro comode rate, oppure una corsa."
 rivuole = "Questa ci porta le scalette e i salvagenti. Mi ridia quella con l'oblò, su."
+[pilota.passo]
+curve = 0.76
+sfida = "Lassù piscine non ne ho mai vendute: l'acqua sta tutta da una parte. Però, che panorama."
+vince = "Ha visto quel tornante? È il mio modello a fagiolo. In cemento, con la scaletta."
+perde = "Ho preso un barile, e dentro era vuoto. Una vasca vuota mi stringe sempre il cuore."
 
 [[pilota]]
 id = "axel"
@@ -307,6 +368,11 @@ prende = "Preda di guerra. La tratterò secondo le convenzioni."
 cede = "Ammaino la bandiera. La nave è tua, comandante."
 ha_la_tua = "L'ho iscritta a ruolo. Per riaverla serve un abbordaggio."
 rivuole = "Sono rimasto con la scialuppa. Remo."
+[pilota.passo]
+curve = 0.80
+sfida = "Una nave a duemila piedi: in Marina non ci crederebbero. Mollo gli ormeggi."
+vince = "Tutta la barra a dritta, poi tutta a sinistra. Tu eri sempre lì, a poppa."
+perde = "Tornante a dritta, e l'ancora l'avevo lasciata a casa. La prossima volta la imbarco."
 
 [[pilota]]
 id = "andy"
@@ -330,6 +396,11 @@ prende = "Due auto da finire. Mia madre rivuole il garage."
 cede = "Nel baule c'è il colore per il cofano. Mancano due mani."
 ha_la_tua = "La tua l'ho trovata finita. Non so più che cosa fare la sera."
 rivuole = "Ho un esame lunedì. Facciamo in fretta."
+[pilota.passo]
+curve = 0.85
+sfida = "Fisica l'ho data a giugno. La forza centrifuga la so, più o meno fino al guardrail."
+vince = "La formula del raggio di curva era giusta. Ce l'avevo scritta sul polsino."
+perde = "Nel problema del libro la strada era senza attrito. E senza barili."
 
 [[pilota]]
 id = "johnny"
@@ -353,6 +424,11 @@ prende = "Questa la metto in scaletta dopo mezzanotte. Con il tuo nome, se vuoi.
 cede = "Trattala come un disco: si tiene dai bordi, e non si presta."
 ha_la_tua = "La tua dorme sotto l'antenna. Con la luna giusta prende anche Tijuana."
 rivuole = "Passo la stessa canzone da tre notti. Rivoglio la mia Cougar, e cambio disco."
+[pilota.passo]
+curve = 0.82
+sfida = "Dal secondo tornante la radio non prende più. Restiamo tu, io e il fruscio."
+vince = "Mando un lento per chi è rimasto in curva. Dura quanto il tuo distacco."
+perde = "Mi hai passato mentre cercavo la frequenza. Quassù prende solo il tuo scarico."
 
 [[pilota]]
 id = "clyde"
@@ -376,6 +452,11 @@ prende = "La metto nell'hangar tre, sotto l'ala del Beechcraft. Lì non piove."
 cede = "Il libretto è questo. I perni davanti, ogni mille miglia. Mille, non millecinquecento."
 ha_la_tua = "È nell'hangar, col muso verso il portone. Mi pare che ti aspetti."
 rivuole = "Con questa Bel Air tiriamo gli alianti. L'umore puoi immaginarlo."
+[pilota.passo]
+curve = 1.00
+sfida = "Te l'avevo detto che la strada gira. Il rettilineo salutalo adesso: di qui non passa."
+vince = "Si frena a ruote dritte e si vira una volta sola. Vale per gli aerei e vale quassù."
+perde = "I freni da corsa vanno scaldati e la testa raffreddata. Ho fatto il contrario."
 
 [[pilota]]
 id = "mike"
@@ -399,6 +480,11 @@ prende = "La tavola ci sta di traverso, ma ci sta. Grazie."
 cede = "Ogni scallop, due sere di nastro. E toglile il sale, promettimelo."
 ha_la_tua = "In spiaggia chiedono di chi è quella nuova. Dico: di uno lento."
 rivuole = "Questa è di mio padre. Un graffio, e dormo in spiaggia."
+[pilota.passo]
+curve = 0.93
+sfida = "Un tornante è un'onda che sta ferma. Bisogna solo salirci dal lato giusto."
+vince = "L'ultima curva l'ho tenuta lunga, fino a riva. Tu stavi ancora remando."
+perde = "Ho perso l'onda sul più bello. E qui sotto, di acqua, non ce n'è."
 
 [[pilota]]
 id = "lawrence"
@@ -422,6 +508,11 @@ prende = "La mettiamo in fondo al piazzale, fra le permute. Senza offesa: è il 
 cede = "Acqua tiepida, sapone neutro, e si asciuga dall'alto. Te lo scrivo. No: te lo firmo."
 ha_la_tua = "Il listino dice che vale meno di quanto credi. L'ho lavata lo stesso, tre volte."
 rivuole = "Questa l'ho tolta dalla vetrina. Il prezzo è ancora sul parabrezza: guardalo e basta."
+[pilota.passo]
+curve = 0.70
+sfida = "Ghiaia, resina, barili arrugginiti. Se trovo un segno sulla portiera, ti mando il conto."
+vince = "Neanche una goccia di resina. Adesso allontaniamoci da quel pino, per favore."
+perde = "Fra il parapetto e il paraurti restavano due dita. Io non scendo mai sotto le quattro."
 
 [[pilota]]
 id = "chris"
@@ -445,6 +536,11 @@ prende = "La tengo sul sollevatore. Da sotto le auto dicono la verità."
 cede = "Tappi degli scarichi nel portaguanti, chiave da mezzo pollice sotto il sedile. È tua."
 ha_la_tua = "Le ho cambiato l'olio. Era nero come il caffè della macchinetta."
 rivuole = "Con questa vado a prendere i ricambi. Senza la rossa, la notte, dormo male."
+[pilota.passo]
+curve = 0.90
+sfida = "I freni li ho spurgati due volte. Se vuoi spurgo anche i tuoi: quassù servono."
+vince = "Liquido nuovo e ceppi registrati. Il tuo pedale invece va a fondo, vero? Domani, box tre."
+perde = "Quassù l'aria è poca e il carburatore ingrassa. L'ho capito in curva, senza cacciavite."
 
 [[pilota]]
 id = "nina"
@@ -468,6 +564,11 @@ prende = "Sul muro del bar ci appendo la tua targa."
 cede = "È la seconda volta che piango. La prima era di gioia."
 ha_la_tua = "Ci ho già fatto un tempo, con la tua. Vuoi saperlo?"
 rivuole = "Con questa ho cominciato. Non si gioca, si guida."
+[pilota.passo]
+curve = 0.97
+sfida = "A Bakersfield è tutto piatto. Per imparare a girare sono venuta qui ogni notte, un anno intero."
+vince = "Il tempo l'ho scritto col gesso sulla roccia dell'ultimo tornante. Leggilo, scendendo."
+perde = "Ancora un tornante e ti prendevo. Ma la montagna finisce dove vuole lei."
 
 [[pilota]]
 id = "rex"
@@ -491,6 +592,11 @@ prende = "Firma qui. E qui. Grazie. Vuoi un passaggio?"
 cede = "Non è successo. Se qualcuno chiede, te l'ho prestata."
 ha_la_tua = "La tua auto in mano mia va più forte. Fatti una domanda."
 rivuole = "Questa è comoda. Io preferivo l'altra."
+[pilota.passo]
+curve = 0.88
+sfida = "Ti lascio il lato della valle. C'è un bel panorama, e a te serve qualcosa da guardare."
+vince = "La strada è stretta. In due non ci si stava."
+perde = "Nel '66 qui era tutto dritto. Ne sono quasi sicuro."
 
 [[pilota]]
 id = "charlie"
@@ -515,6 +621,11 @@ prende = "La metto in linea domattina. Prima le controllo i freni: ho visto come
 cede = "Il libretto è sotto il sedile, in una busta della mensa. Non la giudicare dal davanti, che ci resta male."
 ha_la_tua = "La tua dorme fra il 14 e il 22. Le ho cambiato l'olio: era una vergogna."
 rivuole = "Questa la guardano tutti e non dice niente a nessuno. Rivoglio la mia."
+[pilota.passo]
+curve = 0.91
+sfida = "Questi tornanti li ho fatti col 22: quaranta persone in piedi, e una capra."
+vince = "In montagna si frena col motore. Lo spiego a tutti gli autisti. Annuiscono, e poi fumano."
+perde = "Hai saltato tutte le fermate, anche quella nel burrone. Al deposito un posto te lo trovo."
 
 [[pilota]]
 id = "jill"
@@ -539,6 +650,11 @@ prende = "La metto in garage, accanto alle altre. Prima o poi le do un nome."
 cede = "Il libretto è nel cassetto, sotto i guanti. Tieni anche quelli."
 ha_la_tua = "La tua? È qui fuori, lavata e con il pieno. Se la rivuoi, almeno fammi sudare."
 rivuole = "Ne ho altre sei, ma nessuna fa quel rumore. Rivoglio la mia, e non ho voglia di comprarla."
+[pilota.passo]
+curve = 0.96
+sfida = "Da quassù si vede casa mia. È quella con tutte le luci accese. Non c'è nessuno. Andiamo?"
+vince = "Il guardrail era a un dito. Finalmente qualcosa che mi tiene sveglia."
+perde = "Ho avuto paura di una curva. Io. Che meraviglia: ce n'è un'altra?"
 
 [[pilota]]
 id = "william"
@@ -563,6 +679,11 @@ prende = "La faccio lavare e stirare. Poi decido se mi piace."
 cede = "Prendila. Il lunotto si pulisce con l'aceto: me l'ha insegnato la servitù."
 ha_la_tua = "La tua la usa chi mi consegna le camicie. Dice che va bene, per le camicie."
 rivuole = "È l'auto di mio padre. Lui non lo sa, e tu non glielo dici."
+[pilota.passo]
+curve = 0.75
+sfida = "Questa strada andrebbe stirata. Troppe pieghe. Ne parlo con papà."
+vince = "Polvere, resina, puzza di freni. Ti faccio avere un buono per il lavaggio a secco."
+perde = "Ho del rosso sulla fiancata. Barile, temo. Se ne occuperà qualcuno."
 
 [[pilota]]
 id = "vega"
@@ -587,3 +708,8 @@ prende = "Le auto passano. I libretti restano a me."
 cede = "Dodici anni senza cederne uno. Ecco il primo."
 ha_la_tua = "Riconosci il rumore? Era tuo."
 rivuole = "Mi hai tolto un'auto, non il piede. Allinea."
+[pilota.passo]
+curve = 0.98
+sfida = "Quassù si corre al buio. Io gli occhiali li tengo lo stesso."
+vince = "Hai frenato tu. La montagna non c'entra."
+perde = "C'era un ostacolo dove ieri non c'era. Non un barile: tu."

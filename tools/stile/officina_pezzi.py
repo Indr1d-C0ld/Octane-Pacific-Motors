@@ -955,6 +955,37 @@ def diario(t):
     t.p(NERO, p(-17, 0), p(-9, -4), p(19, -4), p(19, 4), p(-9, 4)), t.p(c(PAGLIA, 9), p(-9, -3), p(12, -3), p(12, 3), p(-9, 3)), t.p(c(PAGLIA, 13), p(-9, -3), p(12, -3), p(12, -1), p(-9, -1)), t.p(c(PAGLIA, 7), p(-9, 2), p(12, 2), p(12, 3), p(-9, 3)), t.p(c(LUCI, 14), p(-16, 0), p(-9, -3), p(-9, 3)), t.p(NERO, p(-17, 0), p(-13, -2), p(-13, 2)), t.p(c(CROMO, 11), p(12, -3), p(15, -3), p(15, 3), p(12, 3)), t.p(c(LUCI, 4), p(15, -3), p(18, -3), p(18, 3), p(15, 3))
 
 
+def passo(t):
+    """Il pulsante del Passo: la cima presa dal tramonto e la strada che scende a tornanti verso chi guarda, sempre più larga."""
+    t.p(c(NUVOLE, 2), (1, 27), (9, 12), (13, 15), (21, 27)), t.p(c(NUVOLE, 5), (9, 12), (13, 15), (18, 24), (12, 20))          # la spalla dietro, in ombra
+    t.p(c(NUVOLE, 3), (4, 31), (15, 15), (19, 11), (26, 1), (29, 5), (35, 12), (38, 18), (45, 29), (45, 32)), t.p(c(NUVOLE, 1), (4, 31), (15, 15), (17, 19), (14, 25), (18, 31))
+    t.p(c(TERRA, 8), (26, 1), (29, 5), (35, 12), (38, 18), (45, 29), (45, 32), (30, 32), (27, 24), (30, 18), (25, 12))
+    t.p(c(LUCI, 9), (29, 5), (35, 12), (38, 18), (45, 29), (39, 28), (34, 19), (30, 13))
+    t.p(c(LUCI, 13), (26, 1), (29, 5), (35, 12), (33, 14), (30, 11), (28, 15), (25, 11)), t.p(c(PAGLIA, 15), (26, 1), (29, 5), (33, 10), (29, 9), (27, 11))
+    t.p(c(NUVOLE, 9), (26, 1), (25, 11), (22, 9), (20, 13), (18, 12), (21, 8))          # la neve: calda al sole, viola in ombra
+    t.p(c(CIPRESSO, 6), (0, 34), (8, 27), (20, 25), (33, 25), (45, 29), (45, 45), (2, 45), (0, 42)), t.p(c(VERDE, 7), (33, 25), (45, 29), (45, 36), (38, 33), (26, 29))
+    t.p(c(CIPRESSO, 4), (0, 36), (9, 34), (15, 39), (10, 45), (2, 45), (0, 42))
+    curva = [(27, 23.5, 0.9), (31, 25, 1.1), (30, 27, 1.4), (20, 28.4, 1.7), (12, 30.4, 2.1), (13, 33, 2.7), (25, 34.6, 3.2), (35, 36.8, 3.9), (34, 40.6, 4.8), (25, 43.2, 5.8), (19, 47, 7.2)]
+    fila = []
+    for i in range(len(curva) - 1):          # la curva passa per i punti senza spigoli (Catmull-Rom)
+        a, b, d, e = (curva[min(len(curva) - 1, max(0, i + k))] for k in (-1, 0, 1, 2))
+        for k in range(24):
+            q = k / 24
+            fila.append([0.5 * (2 * b[j] + (d[j] - a[j]) * q + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * q * q + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * q ** 3) for j in range(3)])
+    for piu, giu, col in ((1.2, 1.1, c(CIPRESSO, 0)), (0.8, 0.0, c(NEUTRO, 14)), (-0.2, 0.0, c(ASFALTO, 7))):       # il ciglio scuro sotto, la riga bianca, l'asfalto
+        for x, y, r in fila:
+            t.o(x, y + giu * min(1, r / 3), max(0.6, r + piu), col, max(0.5, r * 0.52 + piu * 0.95))
+    for i in range(96, len(fila), 1):        # la mezzeria gialla, a tratti, dove la strada è abbastanza larga
+        x, y, r = fila[i]
+        if i % 16 < 9:
+            t.r(x, y, max(1, r * 0.34), 1, c(PAGLIA, 11))
+    for x, y, h in ((5, 44, 17), (42, 45, 14)):          # due abeti a far da quinta: neri contro il prato, con il filo di sole a destra
+        t.r(x, y - 1, 2, 2, c(TERRA, 5))
+        for k in range(3):
+            w, z = 2.4 + 1.3 * k, y - h + h * 0.30 * (k + 1)
+            t.p(c(CIPRESSO, 1), (x - w, z), (x, z - h * 0.34), (x + w, z)), t.l(x + 1, z - h * 0.26, x + w, z, c(VERDE, 11))
+
+
 # --- l'usato: il giornale, la revisione, i difetti e gli attrezzi del ferramenta
 
 def giornale(t):
@@ -1058,7 +1089,7 @@ ICONE = [aspirazione, testate, camme, scarico, radiatore, frizione, cambio, pont
 MARCHE = [accensione, ala, altezza, ammortizzatori, anticipo, balestre, barra, batteria, boccole, borchie, campanatura, candele, carena, cerchi,
           cinghia, convergenza, crociere, cromature, dadi, disco, fasce, fascia, fianchi, filtro, galleggiante, getti, gommini, guarnizione,
           iniettori, leva, livrea, monoblocco, olio, pomello, pressione, punterie, ridotta, ruote, seconda, sedili, serbatoio, servizi, servosterzo,
-          statuina, sterzo, tetto, tiranti, valvole, vetri, vite, volante, punto, diario]
+          statuina, sterzo, tetto, tiranti, valvole, vetri, vite, volante, punto, diario, passo]
 
 
 # ------------------------------------------------------------------------------------------------------------------------- ponte e logo

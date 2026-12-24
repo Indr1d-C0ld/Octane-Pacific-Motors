@@ -12,14 +12,17 @@ void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8
     if (x1 > x0) std::fill(r + x0, r + x1, col);
 }
 
-void stendi_fondale(Tela& t, const Immagine& f, const Sguardo& g, float sole) {
+void stendi_fondale(Tela& t, const Immagine& f, const Sguardo& g, float sole, bool sotto) {
     const int oriz = static_cast<int>(std::lround(g.orizzonte)), W = f.w;
     const float az = std::remainder(g.dir - sole, 2 * std::numbers::pi_v<float>);
-    const int da = W / 2 - static_cast<int>(std::lround(az * g.focale)), y1 = std::min(oriz, g.campo.y + g.campo.h);
-    for (int y = g.campo.y; y < y1; ++y) {
-        const std::uint8_t* q = f.riga(std::max(0, f.h - (oriz - y)));
-        std::uint8_t* r = t.riga(y);
-        for (int x = g.campo.x; x < g.campo.x + g.campo.w; ++x) r[x] = q[((da + x - static_cast<int>(g.cx)) % W + W) % W];
+    const int da = ((W / 2 - static_cast<int>(std::lround(az * g.focale)) + g.campo.x - static_cast<int>(g.cx)) % W + W) % W;
+    const int y0 = sotto ? std::max(oriz, g.campo.y) : g.campo.y, y1 = sotto ? g.campo.y + g.campo.h : std::min(oriz, g.campo.y + g.campo.h);
+    for (int y = y0; y < y1; ++y) {
+        const std::uint8_t* q = f.riga(sotto ? std::min(f.h - 1, y - oriz) : std::max(0, f.h - (oriz - y)));
+        for (int x = 0, c = da; x < g.campo.w; c = 0) {      // il giro ricomincia da capo
+            const int n = std::min(W - c, g.campo.w - x);
+            std::copy_n(q + c, n, t.riga(y) + g.campo.x + x), x += n;
+        }
     }
 }
 

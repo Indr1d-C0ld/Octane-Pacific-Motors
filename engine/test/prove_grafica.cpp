@@ -12,6 +12,7 @@
 #include "comandi_schermo.hpp"
 #include "doctest/doctest.h"
 #include "gara.hpp"
+#include "gara_passo.hpp"
 #include "garage.hpp"
 #include "grafica/costa.hpp"
 #include "grafica/strizza.hpp"
@@ -789,15 +790,21 @@ TEST_CASE("garage: dai tasti alla partita") {
     CHECK(g.alzata() > 100);
     g.premi(T::indietro);
     CHECK(g.stanza() == Garage::Stanza::piazzale);
-    // con il mouse: il quarto pulsante porta in strada, il sesto paga la giornata
+    // con il mouse: il quarto pulsante sale al Passo, il quinto apre la nuvoletta della strada, il sesto paga la giornata
     g.disegna(prima);
     g.clicca(690, 480);
     CHECK(p.cassa == Partita::CASSA_INIZIALE - 160 + Partita::PAGA);
     CHECK(g.uscita() == Garage::Uscita::resta);
     g.clicca(488, 480);
+    CHECK(g.stanza() == Garage::Stanza::passo);
+    g.premi(T::indietro);
+    REQUIRE(g.stanza() == Garage::Stanza::piazzale);
+    g.disegna(prima), g.clicca(580, 480);
+    CHECK(g.uscita() == Garage::Uscita::resta);
+    g.premi(T::conferma);
     CHECK(g.uscita() == Garage::Uscita::da_solo);
     p.attiva().benzina = 0;
-    g.clicca(488, 480);
+    g.disegna(prima), g.clicca(580, 480), g.premi(T::conferma);
     CHECK(g.uscita() == Garage::Uscita::resta);   // a secco non si parte
     CHECK(g.compagno().id != p.attiva().tipo->id);
 }
@@ -1068,6 +1075,361 @@ TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontri
     g.risultato(mancata);
     CHECK(p.cassa == cassa);
     CHECK(p.giorno == 2);
+}
+
+// ---------------------------------------------------------------- il Passo
+
+namespace {
+Montagna::Giornata giornata(int codice, bool salita) { return Passo::giornata_di(Passo::nome_di(codice, salita), DATI + "/luoghi"); }
+void corri(GaraPasso& g, double curve, double fino = 400) {
+    for (double t = 0; t < fino && !g.finita(); t += 1.0 / 60) {
+        ComandiGiocatore c = g.da_sola(curve);
+        if (g.guida().mia().in_linea) c.gas = 1, c.freno = 0;
+        g.avanza(1.0 / 60, c, false);
+    }
+}
+}  // namespace
+
+TEST_CASE("passo: ogni numero è una strada, sempre quella, e si lascia guidare") {
+    std::set<std::pair<int, int>> forme;
+    for (int codice = 0; codice < 1000; codice += 9) {
+        CAPTURE(codice);
+        const auto su = giornata(codice, true), giu = giornata(codice, false), ancora = giornata(codice, true);
+        CHECK(su.arrivo - su.partenza == doctest::Approx(1350).epsilon(0.002));
+        CHECK(su.tornanti.size() >= 3);
+        CHECK(su.tornanti.size() <= 5);
+        CHECK(su.barili.size() >= 3);
+        CHECK(su.barili.size() <= 6);
+        CHECK(su.strada.in(su.arrivo).p.z - su.strada.in(su.partenza).p.z == doctest::Approx(91.44).epsilon(0.02));
+        CHECK(giu.strada.in(giu.partenza).p.z - giu.strada.in(giu.arrivo).p.z == doctest::Approx(91.44).epsilon(0.02));
+        CHECK(giu.barili.size() == su.barili.size());
+        REQUIRE(ancora.barili.size() == su.barili.size());
+        for (std::size_t i = 0; i < su.barili.size(); ++i) {
+            CHECK(ancora.barili[i].s == su.barili[i].s);
+            CHECK(std::abs(su.barili[i].d) < 3.3f);          // sull'asfalto, e fuori dalla linea di partenza
+            CHECK(su.barili[i].s > su.partenza + 60);
+            CHECK(su.barili[i].s < su.arrivo - 20);
+        }
+        for (const auto& q : su.tornanti) CHECK(q.raggio >= 17.0f);
+        // la strada non si interrompe e non si attraversa mai da sola
+        std::vector<V3> punti;
+        for (float s = 0; s < su.strada.lunghezza(); s += 6) punti.push_back(su.strada.in(s).p);
+        float vicino = 1e9f;
+        for (std::size_t i = 0; i < punti.size(); ++i) {
+            if (i) CHECK(std::hypot(punti[i].x - punti[i - 1].x, punti[i].y - punti[i - 1].y) < 6.6f);
+            for (std::size_t j = i + 12; j < punti.size(); ++j) vicino = std::min(vicino, std::hypot(punti[i].x - punti[j].x, punti[i].y - punti[j].y));
+        }
+        CHECK(vicino > 13.0f);
+        forme.insert({static_cast<int>(su.tornanti.front().s), static_cast<int>(su.barili.front().s)});
+    }
+    CHECK(forme.size() > 100);                               // una al giorno, e quasi mai la stessa due volte
+    CHECK(Montagna::codice_di(1965, 3) != Montagna::codice_di(1965, 4));
+    CHECK_THROWS(Passo::giornata_di("passo_12x_su", DATI + "/luoghi"));
+}
+
+TEST_CASE("passo: si guida sulla strada che si vede, e il vuoto ha un riparo") {
+    for (const int codice : {106, 208, 731}) for (const bool salita : {true, false}) {
+        CAPTURE(codice); CAPTURE(salita);
+        const Passo p(giornata(codice, salita));
+        const auto& g = p.giornata();
+        for (float s = g.partenza; s < g.arrivo; s += 3) {
+            CAPTURE(s);
+            for (const float d : {-3.0f, 0.0f, 3.0f}) {
+                const V3 q = g.strada.punto_a(s, d);
+                const auto c = p.rilievo().in(q.x, q.y);
+                CHECK(c.z == doctest::Approx(q.z).epsilon(0.001));
+                CHECK(std::abs(c.d - d) < 0.35f);
+            }
+            for (const bool sinistra : {false, true}) {
+                const float lato = sinistra ? 1.0f : -1.0f;
+                bool fermata = false;
+                for (const auto& b : p.bordi()) fermata = fermata || (b.d * lato > 0 && s >= b.da - 1 && s <= b.a + 1);
+                const auto r = p.riparo(s, sinistra);
+                CHECK((fermata || r == Passo::Riparo::varco));   // dove si vede un muro c'è un muro, dove non c'è si vola
+            }
+        }
+    }
+}
+
+TEST_CASE("passo: si dipinge identico due volte, da ogni vista, e non tocca la fisica") {
+    const auto prova = [] { return Guida("pontiac_gto_1966", "", Passo::nome_di(208, true), 420, 15, "plymouth_belvedere_1958", 14); };
+    Guida g = prova(), h = prova();
+    Tela a, b;
+    for (int i = 0; i < 90; ++i) {
+        const auto c = g.pilota_automatico(15);
+        g.avanza(1.0 / 60, c), h.avanza(1.0 / 60, c);
+        if (i % 30 == 0) g.disegna(a);
+    }
+    CHECK(g.veicolo().stato().u == h.veicolo().stato().u);
+    CHECK(g.posizione() == h.posizione());
+    for (const auto v : {Inquadratura::inseguimento, Inquadratura::abitacolo, Inquadratura::fianco}) {
+        g.inquadra(v), g.disegna(a), g.disegna(b);
+        CHECK(uguali(a, b));
+        if (v == Inquadratura::abitacolo) continue;          // là il nero dell'interno è l'indice 0
+        for (int y = 0; y < ALTEZZA_TELA; y += 3) for (int x = 0; x < LARGHEZZA_TELA; x += 3) if (a.at(x, y) == 0) { CAPTURE(x); CAPTURE(y); FAIL_CHECK("un buco nel quadro"); y = ALTEZZA_TELA; break; }
+    }
+}
+
+TEST_CASE("passo: chi conosce la strada arriva in fondo, e chi ha più coraggio ci mette meno") {
+    const Allestimento a = Allestimento::di_serie("ford_mustang_fastback_1965");
+    for (const int codice : {33, 208, 640}) for (const bool salita : {true, false}) {
+        CAPTURE(codice); CAPTURE(salita);
+        const auto g = giornata(codice, salita);
+        const TempoMonte forte = cronometra(a, g, 1.0), piano = cronometra(a, g, 0.7);
+        for (const TempoMonte* t : {&forte, &piano}) {
+            CHECK(t->usciti == 0);
+            CHECK(t->tempo > 55);
+            CHECK(t->tempo < 130);
+            CHECK(t->intertempi[0] > 0);
+            CHECK(t->intertempi[0] < t->intertempi[1]);
+            CHECK(t->intertempi[1] < t->intertempi[2]);
+            CHECK(t->intertempi[2] < t->tempo);
+        }
+        CHECK(forte.tempo < piano.tempo - 2);
+        CHECK(forte.tornante_max > piano.tornante_max);
+    }
+}
+
+TEST_CASE("passo: un barile vuoto è uno spavento, uno pieno d'acqua è un urto") {
+    double volo[2]{}, resta[2]{};
+    for (int codice = 0; codice < 40 && !(volo[0] > 0 && volo[1] > 0); ++codice) {
+        const auto g = giornata(codice, true);
+        for (std::size_t i = 0; i < g.barili.size(); ++i) {
+            const auto& q = g.barili[i];
+            const bool acqua = Passo::pieno(q);
+            if (volo[acqua] > 0) continue;
+            Guida guida("ford_mustang_fastback_1965", "", Passo::nome_di(codice, true), q.s - 12, 13.9);
+            guida.mia().corsia = q.d, guida.mia().colloca(q.s - 12, 13.9);
+            for (int k = 0; k < 150; ++k) { ComandiGiocatore c = guida.mia().pilota_automatico(13.9); if (guida.barili()[i].colpito == 0) c.gas = 0, c.freno = 0.5; guida.avanza(1.0 / 60, c); }
+            CHECK(guida.barili()[i].colpito == 0);
+            volo[acqua] = guida.barili()[i].volo, resta[acqua] = guida.veicolo().stato().urto.picco_g;
+        }
+    }
+    MESSAGE("vuoto " << volo[0] << " m e " << resta[0] << " g, d'acqua " << volo[1] << " m e " << resta[1] << " g");
+    CHECK(volo[0] > volo[1]);
+    CHECK(volo[1] > 0);
+    CHECK(resta[1] > 3 * resta[0]);
+}
+
+TEST_CASE("passo: dove manca il muretto si va di sotto, e il carro attrezzi riporta su") {
+    int brecce = 0, tornanti = 0;
+    float dove[2]{};                                         // la prima breccia della 200, in salita e in discesa
+    for (int codice = 200; codice < 230; ++codice) {
+        CAPTURE(codice);
+        const Passo su(giornata(codice, true)), giu(giornata(codice, false));
+        const auto &a = su.giornata().tornanti, &b = giu.giornata().tornanti;
+        REQUIRE(a.size() == b.size());
+        for (std::size_t i = 0; i < a.size(); ++i) {
+            const float s = a[i].s, z = b[a.size() - 1 - i].s;
+            const bool fuori_su = su.giornata().strada.in(s).curva < 0, fuori_giu = giu.giornata().strada.in(z).curva < 0;
+            const auto r = su.riparo(s, fuori_su);
+            CHECK(r == giu.riparo(z, fuori_giu));            // è la stessa montagna, da qualunque parte la si prenda
+            brecce += r == Passo::Riparo::varco;
+            if (codice == 200 && r == Passo::Riparo::varco) dove[0] = dove[0] > 0 ? dove[0] : s, dove[1] = z;
+            ++tornanti;
+        }
+    }
+    CHECK(brecce > tornanti / 10);
+    CHECK(brecce < tornanti / 2);
+    for (const bool salita : {true, false}) {
+        CAPTURE(salita);
+        const float qui = dove[salita ? 0 : 1];
+        REQUIRE(qui > 0);
+        GaraPasso g(Allestimento::di_serie("pontiac_gto_1966"), std::nullopt, 0.9, {}, 200, salita, 7);
+        float giu = 0, peggio = 0;
+        int sotto = 0;
+        for (int i = 0; i < 60 * 200 && !g.finita(); ++i) {
+            ComandiGiocatore c = g.da_sola(0.9);
+            const Mezzo& m = g.guida().mia();
+            if (m.in_linea) c.gas = 1, c.freno = 0;
+            if (g.mio().voli == 0 && g.guida().posizione() > qui - 42) c.sterzo *= 0.35, c.freno = 0, c.gas = 0.4;   // si dimentica del tornante
+            g.avanza(1.0 / 60, c, false);
+            if (!m.di_sotto) continue;
+            const V3 p = m.a_terra().t;
+            giu = std::max(giu, m.cade);
+            if (++sotto > 70) peggio = std::max(peggio, std::abs(m.strada().in(m.posto.s).p.z - m.cade - g.guida().passo()->rilievo().quota(p.x, p.y)));   // quando ha finito di cadere
+        }
+        CHECK(g.mio().voli == 1);
+        CHECK_FALSE(g.mio().pulita);
+        CHECK(sotto > 70);
+        CHECK(peggio < 0.05f);                               // sta sul pendio: né sospesa né sepolta
+        if (!salita) CHECK(giu > 1);
+        CHECK(g.mio().arrivo > 0);                           // e poi riparte, e arriva
+    }
+}
+
+TEST_CASE("passo: dove un muretto finisce c'è una testa vera, e l'auto non ci passa attraverso") {
+    int pietra = 0, legno = 0, colpi = 0, ferme = 0;
+    for (const int codice : {200, 208}) for (const bool salita : {true, false}) {
+        CAPTURE(codice);
+        CAPTURE(salita);
+        Guida g("ford_mustang_fastback_1965", "", Passo::nome_di(codice, salita), 60);
+        const Passo& p = *g.passo();
+        Mezzo& m = g.mia();
+        const float corsia = m.corsia;
+        const auto muso = static_cast<float>(m.veicolo->sagoma().x[MUSO_S]);
+        const std::vector<Testa> teste = g.teste();
+        for (std::size_t i = 0; i < teste.size(); ++i) {
+            const auto [s, d] = teste[i].posto;
+            CAPTURE(s);
+            CAPTURE(d);
+            ++(teste[i].corpo.dati.raggio > 0.2 ? pietra : legno);
+            const bool prima = p.riparo(s - 1.5f, d > 0) == Passo::Riparo::varco, dopo = p.riparo(s + 1.5f, d > 0) == Passo::Riparo::varco;
+            CHECK(prima != dopo);                            // sta sul confine fra un varco e un riparo
+            if (!prima) continue;
+            m.corsia = d, m.colloca(s - 7, 50 / 3.6, true);  // dritta contro la testa, da dentro il varco
+            bool preso = false;
+            float dentro = 9;
+            double v = 0;
+            for (int k = 0; k < 75 && (k == 0 || !m.spostata) && std::abs(m.posto.d) < 6.8f; ++k) {
+                g.avanza(1.0 / 60, {});
+                preso = preso || g.tocca(0);
+                const PostoAuto q = m.posto_comune();
+                const double dx = teste[i].corpo.x - q.x, dy = teste[i].corpo.y - q.y, c = std::cos(q.direzione), z = std::sin(q.direzione);
+                const double x = c * dx + z * dy, y = -z * dx + c * dy;
+                if (std::abs(y) < 0.45) dentro = std::min(dentro, static_cast<float>(x));   // quanto le è entrata nel muso
+                v = std::hypot(m.veicolo->stato().u, m.veicolo->stato().v);
+            }
+            m.corsia = corsia;
+            if (!preso) continue;
+            CAPTURE(v);
+            ++colpi, ferme += v < 0.35 * 50 / 3.6;
+            CHECK(dentro > muso - 0.9f);
+        }
+    }
+    CHECK(pietra > 6);
+    CHECK(legno > 6);
+    CHECK_FALSE(Guida("ford_mustang_fastback_1965", "", "litoranea", 300).teste().empty());   // anche lì il guardrail ha dei varchi
+    CHECK(colpi > 10);
+    CHECK(ferme > colpi * 6 / 10);                           // le altre le hanno prese di spigolo, e scivolano fuori
+}
+
+TEST_CASE("passo: la corsa ha un via, un arrivo e un vincitore") {
+    const Allestimento a = Allestimento::di_serie("pontiac_gto_1966"), b = Allestimento::di_serie("plymouth_belvedere_1958");
+    {
+        GaraPasso g(a, b, 0.75, {}, 208, true, 7), h(a, b, 0.75, {}, 208, true, 7);
+        corri(g, 0.95), corri(h, 0.95);
+        CHECK(g.mio().arrivo > 55);
+        CHECK(g.suo().arrivo > g.mio().arrivo);
+        CHECK(g.vinta());
+        CHECK(g.mio().reazione > 0);
+        CHECK_FALSE(g.mio().falsa);
+        CHECK(g.mio().tornanti == static_cast<int>(g.giornata().tornanti.size()));
+        CHECK(g.mio().barili_presi + g.mio().barili_schivati <= static_cast<int>(g.giornata().barili.size()));
+        CHECK(g.mio().voli == 0);
+        CHECK(g.guida().veicolo().stato().u < 15);           // ha frenato
+        CHECK(g.mio().arrivo == h.mio().arrivo);             // stesso seme, stessa corsa
+        CHECK(g.suo().arrivo == h.suo().arrivo);
+    }
+    {   // chi molla la frizione prima del via paga due secondi
+        GaraPasso g(a, std::nullopt, 1, {}, 208, true, 7);
+        for (int i = 0; i < 30; ++i) g.avanza(1.0 / 60, {}, false);
+        g.avanza(1.0 / 60, g.da_sola(0.9), true);
+        corri(g, 0.9);
+        CHECK(g.mio().falsa);
+        CHECK(g.mio().tempo() == doctest::Approx(g.mio().arrivo + 2));
+    }
+    {   // chi finisce di sotto torna su, e ci mette del suo
+        GaraPasso g(a, std::nullopt, 1, {}, 208, true, 7), sana(a, std::nullopt, 1, {}, 208, true, 7);
+        corri(sana, 0.9);
+        corri(g, 0.9, 30);
+        g.soccorso();
+        const float prima = g.guida().posizione();
+        corri(g, 0.9);
+        CHECK(g.mio().soccorsi == 1);
+        CHECK(g.guida().posizione() > prima);
+        CHECK(g.mio().arrivo > sana.mio().arrivo + 2);
+    }
+    {   // da soli si batte la Stradale, se si sa quanto ci mette
+        GaraPasso g(a, std::nullopt, 1, {}, 208, false, 7);
+        corri(g, 0.95);
+        CHECK_FALSE(g.vinta());
+        TempoMonte t;
+        t.tempo = g.mio().arrivo + 1, g.stradale(t);
+        CHECK(g.vinta());
+        t.tempo = g.mio().arrivo - 1, g.stradale(t);
+        CHECK_FALSE(g.vinta());
+    }
+}
+
+TEST_CASE("garage: la telemetria del Passo si confronta con la stessa strada, non con un'altra") {
+    const auto traccia = [](const std::string& titolo, double tempo, float kmh) {
+        Traccia x;
+        x.titolo = titolo, x.modello = "ford_mustang_fastback_1965", x.giorno = 3, x.tempo = tempo;
+        for (int i = 0; i <= 700; ++i) {
+            Campione c{};
+            c.t = static_cast<float>(i) * 0.1f, c.metri = 230 + static_cast<float>(i) * 1.9f, c.kmh = kmh, c.giri = 3000, c.acqua = 85, c.freni = 60;
+            x.punti.push_back(c);
+        }
+        return x;
+    };
+    const auto pagina = [&](const std::string& altra, double tempo) {
+        Partita p = Partita::nuova();
+        p.tracce.metti(traccia(altra, tempo, 90)), p.tracce.metti(traccia("PASSO 208 SU CONTRO MILO", 80.17, 60));
+        Garage g(p);
+        g.sfoglia(3, 0), g.assesta();
+        Tela t;
+        g.disegna(t);
+        std::vector<std::uint8_t> grafico;                   // solo i grafici: a sinistra i titoli cambiano comunque
+        for (int y = 90; y < 500; ++y) for (int x = 300; x < LARGHEZZA_TELA; ++x) grafico.push_back(t.at(x, y));
+        return grafico;
+    };
+    const auto da_sola = pagina("PASSO 209 SU", 70);         // un'altra strada
+    CHECK(pagina("PASSO 208 GIÙ", 70) == da_sola);           // la stessa, ma in discesa
+    CHECK(pagina("LITORANEA", 70) == da_sola);
+    CHECK(pagina("PASSO 208 SU", 0) == da_sola);             // chi si è ritirato non fa testo
+    CHECK(pagina("PASSO 208 SU", 70) != da_sola);
+}
+
+TEST_CASE("garage: sul Passo si sceglie il verso, si corre e si legge il foglio dei tempi") {
+    using T = Garage::Tasto;
+    Partita p = Partita::nuova();
+    Garage g(p);
+    Tela a, b;
+    for (int i = 0; i < 3; ++i) g.premi(T::destra);
+    g.premi(T::conferma);
+    REQUIRE(g.stanza() == Garage::Stanza::passo);
+    g.assesta(), g.disegna(a), g.disegna(b);
+    CHECK(uguali(a, b));
+    g.premi(T::gira_a_destra), g.assesta(), g.disegna(b);
+    CHECK(!uguali(a, b));                                    // la discesa è un'altra strada
+    g.sfida("vega"), g.assesta(), g.premi(T::conferma);
+    CHECK(g.uscita() == Garage::Uscita::resta);              // prima ne vanno battuti sei
+    g.sfida("milo"), g.assesta(), g.premi(T::conferma);
+    REQUIRE(g.uscita() == Garage::Uscita::passo);
+    const auto gara = g.corsa_sul_passo();
+    CHECK_FALSE(gara->giornata().salita);
+    corri(*gara, 0.9);
+    g.risultato(*gara);
+    REQUIRE(gara->mio().arrivo > 0);
+    CHECK(p.giorno == 2);
+    CHECK(p.diario.di("", "passo_corse") == 1);
+    CHECK(p.diario.di("", "passo_gare") == 1);
+    CHECK(p.diario.di("", "passo_discese") == 1);
+    CHECK(p.diario.di("", "passo_salite") == 0);
+    CHECK(p.diario.di("", gara->vinta() ? "passo_vinte:milo" : "passo_perse:milo") == 1);
+    CHECK(p.diario.quanto("passo_codice:*") == 1);
+    CHECK(p.diario.di("", "passo_giu_min") == doctest::Approx(gara->mio().tempo()));
+    CHECK(p.diario.di("", "tornanti") == gara->mio().tornanti);
+    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara->vinta() ? g.sfidante()->colletta() : Partita::PRESENZA));
+    CHECK(p.battuti.empty());                                // la pista è un'altra classifica
+    g.disegna(b);
+    g.premi(T::conferma);
+    CHECK(g.uscita() == Garage::Uscita::resta);
+    // da soli non passa il giorno; ritirarsi prima del via non conta
+    g.sfida("cronometro"), g.assesta(), g.premi(T::conferma);
+    REQUIRE(g.uscita() == Garage::Uscita::passo);
+    const auto mancata = g.corsa_sul_passo();
+    mancata->avanza(0.5, {}, false), g.risultato(*mancata);
+    CHECK(p.diario.di("", "passo_corse") == 1);
+    CHECK(p.giorno == 2);
+    // la Litoranea sta nella nuvoletta di STRADA, da soli o in due
+    g.vai(Garage::Stanza::piazzale), g.premi(T::destra), g.premi(T::conferma), g.disegna(a);
+    CHECK(g.uscita() == Garage::Uscita::resta);
+    g.premi(T::conferma);
+    CHECK(g.uscita() == Garage::Uscita::da_solo);
+    g.premi(T::conferma), g.premi(T::giu), g.premi(T::conferma);
+    CHECK(g.uscita() == Garage::Uscita::con_rivale);
 }
 
 TEST_CASE("officina: tarature, condizioni e ricambi") {

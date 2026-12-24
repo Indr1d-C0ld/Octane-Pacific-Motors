@@ -1,0 +1,15 @@
+# Il Passo: una strada di montagna che cambia ogni giorno. Qui non c'è il tracciato ma le misure fra cui si sorteggia: numeri [minimo, massimo].
+# Il sorteggio è in engine/grafica/src/tracciato.cpp. Il codice del giorno (da 000 a 999) decide tutto, salita e discesa sono la stessa strada.
+nome = "Passo"
+quota = 548.64              # m alla partenza in basso: 1.800 piedi
+dislivello = 91.44          # m fra le due linee: 300 piedi
+lunga = 1350                # m fra le due linee
+coda = 230                  # m di strada prima della partenza e dopo l'arrivo, per fermarsi
+corsia = 3.35               # m dall'asse al bordo dell'asfalto
+banchina = 1.2              # m
+tornanti = [3, 5]           # quanti
+raggio = [18, 30]           # m, sull'asse
+traversa = [2, 12]          # gradi: quanto ogni traversa punta verso l'alto del pendio
+pendenza = [5.0, 9.5]       # per cento, sulle traverse; poi tutto si aggiusta perché torni il dislivello
+pendenza_tornante = [3.0, 5.0]
+barili = [3, 6]             # quanti

@@ -31,6 +31,12 @@ inline std::string numero(double v, int decimali = 0) {   // con la virgola, all
     if (const auto p = s.find('.'); p != std::string::npos) s[p] = ',';
     return s;
 }
+inline std::string minuti(double s, int decimali = 1) {   // 1:12,4
+    const double p = std::pow(10.0, decimali), q = std::floor(s * p + 0.5) / p;
+    const int m = static_cast<int>(q / 60);
+    const std::string r = numero(q - 60 * m, decimali);
+    return std::to_string(m) + ":" + (q - 60 * m < 9.99999 ? "0" : "") + r;
+}
 
 inline std::vector<std::string> a_capo(const Carattere& c, const std::string& testo, int larga) {
     std::vector<std::string> righe(1);

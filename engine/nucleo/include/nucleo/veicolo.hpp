@@ -77,6 +77,8 @@ struct StatoVeicolo {
 
 struct PostoAuto;
 struct ContattoAuto;
+struct Sciolto;
+struct ContattoSciolto;
 
 class Veicolo {
 public:
@@ -92,6 +94,7 @@ public:
     double rabbocca(double litri);                           // la miscela del turbo, se la vuole; restituisce quanti ce ne stanno
     void raffredda(double ambiente);                         // motore spento da una notte; la benzina non cambia
     void liquidi(const StatoLiquidi& s) { st_.liquidi = s; }   // da un'altra copia della stessa auto o da un salvataggio
+    void freni(const std::array<double, 4>& gradi);          // °C, AS AD PS PD: per ripartire con i freni ancora caldi, invece che a 20 °C
 
     const Scheda& scheda() const { return s_; }
     const Sagoma& sagoma() const { return sagoma_; }
@@ -110,6 +113,7 @@ public:
 
 private:
     friend void scontra(Veicolo& a, const PostoAuto& pa, Veicolo& b, const PostoAuto& pb, ContattoAuto& c);
+    friend void travolgi(Veicolo& v, const PostoAuto& p, Sciolto& o, ContattoSciolto& c);
     void colpisci(const ForzaUrto& f, double h);             // una spinta esterna che dura h
     void sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h);
     double coppia_motrice(const Comandi& c, const std::array<double, 4>& resistente, double h);

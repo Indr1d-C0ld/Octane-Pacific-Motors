@@ -7,6 +7,7 @@
 #
 # Da dove vengono i numeri: tempi, velocità, cavalli, giri e temperature dei freni sono stati provati con il nucleo, di serie e con i pezzi migliori, il 23/12/2026.
 # Sulla Litoranea comandano le curve: oltre i 250 all'ora si arriva solo in fondo al Drag.
+# Sul Passo i numeri sono ancora di stima: una corsa è 1.350 m, da 60 a 85 secondi, con 3-5 tornanti e 3-6 barili; una salita sono 91,4 m di dislivello. Freni, tornanti e barili in volo vanno tarati.
 
 versione = 1
 
@@ -19,6 +20,9 @@ nome = "Guida"
 [[categoria]]
 id = "pista"
 nome = "Pista"
+[[categoria]]
+id = "montagna"
+nome = "Montagna"
 [[categoria]]
 id = "rivali"
 nome = "Rivali"
@@ -226,6 +230,229 @@ nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
 soglie = [1, 4, 8, 25]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
+
+# ---------------------------------------------------------------- montagna: il Passo, in salita e in discesa
+
+[[serie]]
+id = "passo_vetta"
+categoria = "montagna"
+conta = "passo_vinte"
+nomi = ["Primo in vetta", "Bandierina piantata", "Di casa lassù", "Re della montagna"]
+soglie = [1, 10, 30, 75]
+testo = "Vinci {n} corse sul Passo."
+uno = "Vinci una corsa sul Passo."
+
+[[serie]]
+id = "passo_discesa"
+categoria = "montagna"
+conta = "passo_discese"
+nomi = ["Tutta in discesa", "Sasso che rotola", "Palla di neve", "Valanga"]
+soglie = [3, 20, 60, 150]
+testo = "Fai il Passo in discesa {n} volte, fino in fondo."
+
+[[serie]]
+id = "passo_dislivello"                 # 381 m l'Empire State Building, 1.281 il Vesuvio, 4.421 il monte Whitney, 8.849 l'Everest
+categoria = "montagna"
+conta = "passo_dislivello_m"
+nomi = ["Empire State, per le scale", "Affacciati al Vesuvio", "In cima al Whitney", "Everest, in seconda"]
+soglie = [381, 1281, 4421, 8849]
+testo = "Sali sul Passo di {n} metri in tutto, sommando ogni corsa in salita."
+
+[[serie]]
+id = "passo_tornanti"
+categoria = "montagna"
+conta = "tornanti"
+nomi = ["Forcina da capelli", "Cavatappi", "Nodo allo stomaco", "Piatto di spaghetti"]
+soglie = [12, 100, 400, 1000]
+testo = "Fai {n} tornanti sul Passo."
+
+[[serie]]
+id = "passo_slalom"
+categoria = "montagna"
+conta = "barili_schivati"
+nomi = ["Buonasera, barile", "Slalom speciale", "Slalom gigante", "Passa fra le gocce"]
+soglie = [10, 100, 400, 1000]
+testo = "Schiva {n} barili sul Passo."
+
+[[serie]]
+id = "passo_birilli"
+categoria = "montagna"
+conta = "barili_presi"
+nomi = ["Un birillo a terra", "Spare", "Strike", "Trecento punti"]
+soglie = [1, 10, 40, 100]
+testo = "Prendi in pieno {n} barili sul Passo."
+uno = "Prendi in pieno un barile sul Passo."
+
+[[serie]]
+id = "passo_bicchiere"
+categoria = "montagna"
+conta = "passo_pulite"
+nomi = ["Bicchiere mezzo pieno", "Neanche una goccia", "Tazzina e piattino", "Cristalli di famiglia"]
+soglie = [1, 10, 35, 80]
+testo = "Arriva in fondo al Passo {n} volte senza toccare niente e nessuno."
+uno = "Arriva in fondo al Passo senza toccare niente e nessuno."
+
+[[serie]]
+id = "passo_stradale"
+categoria = "montagna"
+conta = "passo_battuta"
+nomi = ["Buonasera, agente", "Patente e libretto", "Verbale in bianco", "Arruolato in pattuglia"]
+soglie = [1, 10, 35, 90]
+testo = "Batti {n} volte il tempo della Stradale sul Passo."
+uno = "Batti il tempo della Stradale sul Passo."
+
+[[serie]]
+id = "passo_combinazione"               # i tracciati vanno da 000 a 999
+categoria = "montagna"
+conta = "passo_codice:*"
+nomi = ["Tre cifre a caso", "Lucchetto da bicicletta", "Mano da scassinatore", "Cassaforte aperta"]
+soglie = [3, 15, 50, 120]
+testo = "Percorri {n} tracciati diversi del Passo: ne esistono mille."
+
+[[serie]]
+id = "passo_freni"
+categoria = "montagna"
+conta = "passo_freni_max"
+nomi = ["Odorino in discesa", "Tamburo che fuma", "Caldarroste", "Lanterna del Passo"]
+soglie = [90, 130, 165, 200]
+testo = "Scalda un freno fino a {n} gradi sul Passo."
+
+[[serie]]
+id = "passo_calligrafia"
+categoria = "montagna"
+conta = "passo_derapata_m"
+nomi = ["Virgola sull'asfalto", "Fra parentesi", "E commerciale", "Bella calligrafia"]
+soglie = [100, 800, 3000, 9000]
+testo = "Derapa per {n} metri in tutto sul Passo."
+
+[[serie]]
+id = "passo_cordata"
+categoria = "montagna"
+conta = "passo_vinte:*"
+nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
+soglie = [3, 8, 15, 25]
+testo = "Batti {n} rivali diversi sul Passo."
+
+[[serie]]
+id = "passo_arca"
+categoria = "montagna"
+conta = "modelli:passo_corse:1"
+nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
+soglie = [2, 6, 12, 24]
+testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
+
+[[serie]]
+id = "passo_scarponi"
+categoria = "montagna"
+conta = "passo_esperto"
+nomi = ["Senza corrimano", "Scarponi ai pedali", "Arrampicata libera", "Settimo grado"]
+soglie = [1, 8, 25, 60]
+testo = "Vinci {n} corse sul Passo con gli aiuti su Esperto."
+uno = "Vinci una corsa sul Passo con gli aiuti su Esperto."
+
+[[serie]]
+id = "passo_voli"
+categoria = "montagna"
+conta = "passo_voli"
+nomi = ["La scorciatoia", "Vista panoramica", "Deltaplano", "Residente a valle"]
+soglie = [1, 5, 15, 40]
+testo = "Finisci di sotto {n} volte."
+uno = "Finisci di sotto, oltre il guardrail del Passo."
+
+[[impresa]]
+id = "passo_imperial"
+categoria = "montagna"
+nome = "Un pianoforte per le scale"
+conta = "chrysler_imperial_1961|passo_vinte_discesa"
+testo = "Vinci una corsa in discesa con l'Imperial: due tonnellate che hanno fretta di arrivare a valle."
+
+[[impresa]]
+id = "passo_tudor"
+categoria = "montagna"
+nome = "Aria buona per la nonna"
+conta = "ford_v8_tudor_1932|passo_vinte"
+soglia = 3
+testo = "Vinci 3 corse sul Passo con la Tudor del '32: a quell'età la montagna fa bene."
+
+[[impresa]]
+id = "passo_vega"
+categoria = "montagna"
+nome = "Stella alpina"
+conta = "passo_vinte:vega"
+testo = "Batti Vega sul Passo: fra i tornanti, un'ala così serve a poco."
+
+[[impresa]]
+id = "passo_clyde"
+categoria = "montagna"
+nome = "Dove la strada gira"
+conta = "passo_vinte:clyde"
+testo = "Batti Clyde sul Passo: voleva essere lui a farti vedere dove la strada gira."
+
+[[impresa]]
+id = "passo_lepre"
+categoria = "montagna"
+nome = "La lepre dormiva"
+conta = "passo_rimonte"
+soglia = 5
+testo = "Vinci 5 corse sul Passo dopo una rimonta di almeno 30 metri."
+
+[[impresa]]
+id = "passo_cornata"
+categoria = "montagna"
+nome = "Testa a testa"
+conta = "passo_scarto_min"
+soglia = 0.1
+sotto = true
+testo = "Vinci una corsa sul Passo con non più di un decimo di vantaggio."
+
+[[impresa]]
+id = "passo_uova"
+categoria = "montagna"
+nome = "Una dozzina di uova"
+conta = "passo_pulite_serie_max"
+soglia = 12
+testo = "Fai 12 corse di fila sul Passo senza toccare niente: nemmeno un guscio incrinato."
+
+[[impresa]]
+id = "passo_fuoricampo"
+categoria = "montagna"
+nome = "Fuoricampo"
+conta = "passo_barile_max"
+soglia = 30
+testo = "Fai volare un barile a 30 metri. La Stradale lo sta ancora cercando."
+
+[[impresa]]
+id = "passo_vite"
+categoria = "montagna"
+nome = "Neanche una vite"
+conta = "passo_serie"
+soglia = 10
+testo = "Vinci 10 corse sul Passo con un'auto tutta di serie."
+
+[[impresa]]
+id = "passo_compasso"
+categoria = "montagna"
+nome = "Tracciato col compasso"
+conta = "tornante_kmh_max"
+soglia = 55
+testo = "Fai un tornante intero senza scendere sotto i 55 km/h."
+
+[[impresa]]
+id = "passo_marmotta"
+categoria = "montagna"
+nome = "Primavera in anticipo"
+conta = "passo_false"
+soglia = 5
+segreta = true
+testo = "Parti prima del via 5 volte sul Passo."
+
+[[impresa]]
+id = "passo_ala"
+categoria = "montagna"
+nome = "Non era quel tipo di ala"
+conta = "dodge_charger_daytona_1969|passo_voli"
+segreta = true
+testo = "Finisci di sotto con la Daytona. L'ala, almeno, ci ha provato."
 
 # ---------------------------------------------------------------- rivali, uno per uno
 

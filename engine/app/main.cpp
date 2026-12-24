@@ -1,14 +1,16 @@
-// OCTANE, simulatore: il garage, la Litoranea e la pista.
+// OCTANE, simulatore: il garage, la Litoranea, il Passo e la pista.
 //   octane [--partita file]         dal garage, con la partita salvata
-//   octane --strada [--auto id] [--colore nome] [--rivale id|nessuno] [--da m] [--vista nome]    subito in strada con un'auto di serie, senza partita
+//   octane --strada [--auto id] [--colore nome] [--rivale id|nessuno] [--luogo litoranea|passo_208_su|passo_208_giu] [--da m] [--vista nome]    subito in strada con un'auto di serie, senza partita
 //   octane --foto cartella [...]    senza finestra: guida da solo e scrive un'immagine a ogni istante chiesto con --a 5,12,20 (s)
 //                                   [--vista inseguimento|abitacolo|fianco|tutte] [--velocita km/h] [--lancio km/h] [--pulita]
 //                                   [--pista] una gara sul quarto di miglio invece della Litoranea
+//                                   [--passo codice] [--discesa] [--curve 0.86] [--sfida pilota] una corsa sul Passo, con uno scalatore al volante che usa quella parte della tenuta
 //                                   [--monta nome:variante,...] [--stile nome:variante,...] che cosa ha addosso l'auto, dai cataloghi di data/officina
 //                                   [--vista piazzale|officina|banco] [--pezzo nome:variante] la voce che si sta guardando [--gira gradi] [--giri n]
 //                                   [--vista diario] [--pagina 0-4] [--riga n] [--partita file] il taccuino, di quella partita
 //                                   [--notifica obiettivo] con il cartellino di un obiettivo
 //                                   [--vista pista] [--sfida pilota|cronometro] [--scontrino] [--libretto] la schermata della sfida, prima o dopo averla corsa; con il libretto, il documento da firmare
+//                                   [--vista passo] [--sfida pilota|cronometro] [--discesa] [--scontrino] la stanza del Passo, prima o dopo la corsa
 //                                   [--vista comandi] [--pagina 0-2] [--riga n] [--dita a,rt=0.6,lx_meno=0.4] [--ignoto] [--clic x,y] la schermata dei comandi
 //                                   [--pad preset] con un pad di quel tipo in mano: le righe di aiuto dicono i suoi tasti [--pausa] con il menu di pausa
 //   octane --copione "a 5 giu*3 rt:40 a" [--partita file]    un pad finto gioca da solo: controlli da premere, «:n» tenuti per n quadri, «*n» più volte, un numero aspetta. Dice dove passa. Per le prove
@@ -26,6 +28,8 @@
 
 #include "comandi_schermo.hpp"
 #include "gara.hpp"
+#include "gara_passo.hpp"
+#include "scritte.hpp"
 #include "garage.hpp"
 #include "guida.hpp"
 #include "notifiche.hpp"
@@ -295,6 +299,65 @@ Fine corri(Finestra& f, Postazione& m, Suono& suono, Gara& gara, const std::stri
     return spegni(Fine::esce);
 }
 
+// La corsa sul Passo. I comandi sono quelli della strada; sulla linea il freno a mano fa da frizione: lo si lascia e si parte
+Fine corri(Finestra& f, Postazione& m, Suono& suono, GaraPasso& gara, const std::string& nome, Partita& partita, Notifiche& cartelli) {
+    Tela t;
+    bool strumenti = true;
+    std::optional<Osservatore> occhio;          // si accende con il via
+    std::optional<Pausa> pausa;
+    const Lettore& l = m.lettore;
+    Guida& g = gara.guida();
+    const auto spegni = [&](Fine come) { m.fermo(); if (occhio) occhio->chiudi(gara.mio().tempo()); return come; };
+    const auto ferma = [&](bool si) { if (si) pausa.emplace(false), m.fermo(); else pausa.reset(); m.lettore.contesto(si ? MENU : STRADA); };
+    g.legenda(m.legenda), m.lettore.contesto(STRADA);
+    while (!gara.finita()) {
+        std::optional<Pausa::Voce> voce;
+        if (!m.quadro(f, suono, [&](int x, int y) { if (pausa) voce = pausa->clicca(x, y); })) return spegni(Fine::chiude);
+        ComandiGiocatore c = l.mani();
+        bool molla = false;
+        if (pausa) { if (!voce) voce = pausa->premi(l); }
+        else {
+            if (l.scatta(Azione::freno_a_mano)) molla = true, gara.salta();
+            if (l.scatta(Azione::vista)) g.cambia_inquadratura();
+            if (l.scatta(Azione::aiuti)) g.cambia_aiuti();
+            if (l.scatta(Azione::strumenti)) strumenti = !strumenti;
+            if (l.scatta(Azione::soccorso)) gara.soccorso();
+            if (l.scatta(Azione::comandi)) voce = Pausa::Voce::comandi;
+            else if (l.scatta(Azione::pausa) || m.periferiche.perso()) ferma(true);
+        }
+        if (voce) switch (*voce) {
+            case Pausa::Voce::riprendi: ferma(false); break;
+            case Pausa::Voce::vista: g.cambia_inquadratura(); break;
+            case Pausa::Voce::aiuti: g.cambia_aiuti(); break;
+            case Pausa::Voce::strumenti: strumenti = !strumenti; break;
+            case Pausa::Voce::soccorso: gara.soccorso(), ferma(false); break;
+            case Pausa::Voce::suono: suono.zitto(); break;
+            case Pausa::Voce::comandi: if (comandi(f, m, suono) == Fine::chiude) return spegni(Fine::chiude); continue;
+            case Pausa::Voce::esci: return spegni(Fine::esce);
+        }
+        if (!pausa) {
+            if (g.mia().in_linea) c.freno_a_mano = 0;
+            gara.avanza(m.dt, c, molla);
+            if (gara.fase() == GaraPasso::Fase::corsa || gara.fase() == GaraPasso::Fase::frenata) {
+                const auto& giorno = gara.giornata();
+                if (!occhio) occhio.emplace(partita, g, grande_scritto(giorno.strada.nome) + (giorno.salita ? " SU" : " GIÙ") + (nome.empty() ? "" : " CONTRO " + nome), false);
+                occhio->guarda(gara.mio().arrivo <= 0);   // la traccia finisce al traguardo
+            }
+        }
+        cartelli.avanza(m.dt, partita);
+        QuadroSonoro q = pausa ? QuadroSonoro{} : gara.suono();
+        if (!pausa) m.senti(q, g.veicolo().stato().marcia);
+        q.rintocchi = cartelli.rintocchi();
+        suono.sintesi.ricevi(q);
+        gara.disegna(t, nome, strumenti);
+        if (pausa) pausa->disegna(t, m.legenda, nome_vista(g.inquadratura()), g.nome_aiuti(), suono.muto);
+        cartelli.disegna(t), m.disegna(t);
+        f.presenta(t, g.palette());
+        m.siamo(pausa ? "PAUSA SUL PASSO" : gara.fase() == GaraPasso::Fase::in_linea || gara.fase() == GaraPasso::Fase::braccia ? "SUL PASSO, IN LINEA" : "SUL PASSO");
+    }
+    return spegni(Fine::esce);
+}
+
 int garage(const std::string& salvataggio) {
     using Tasto = Garage::Tasto;
     static constexpr std::pair<Azione, Tasto> TASTI_GARAGE[] = {{Azione::su, Tasto::su}, {Azione::giu, Tasto::giu}, {Azione::sinistra, Tasto::sinistra}, {Azione::destra, Tasto::destra},
@@ -334,6 +397,13 @@ int garage(const std::string& salvataggio) {
             Gara gara(partita.attiva().allestimento(), r ? std::optional<Allestimento>{auto_di(*r, partita).allestimento()} : std::nullopt, r ? r->mano : Mano{}, static_cast<std::uint32_t>(partita.giorno * 97 + partita.vinte * 13 + partita.perse * 7));
             const Fine fine = corri(f, m, suono, gara, r ? r->nome : "", partita, cartelli);
             g.risultato(gara), partita.salva();
+            if (fine == Fine::chiude) return 0;
+            continue;
+        }
+        if (u == Garage::Uscita::passo) {
+            const auto gara = g.corsa_sul_passo();
+            const Fine fine = corri(f, m, suono, *gara, g.sfidante() ? g.sfidante()->nome : "", partita, cartelli);
+            g.risultato(*gara), partita.salva();
             if (fine == Fine::chiude) return 0;
             continue;
         }
@@ -393,8 +463,10 @@ int main(int argc, char** argv) try {
     double velocita = 100, lancio = 0;
     bool pulita = false, subito = false, in_pista = false, scontrino = false, libretto = false, sua_partita = false, ignoto = false, in_pausa = false;
     int giorno = 0, cassa = -1;
-    std::string tasti;
-    int pagina = 0, riga = 0;
+    std::string tasti, luogo = "litoranea";
+    int pagina = 0, riga = 0, codice = -1;
+    bool discesa = false;
+    double curve = 0.86;
     float gradi = 90;
     double giri = 0;
     for (int i = 1; i < argc; ++i) {
@@ -403,6 +475,10 @@ int main(int argc, char** argv) try {
         if (a == "--auto") auto_id = prossimo();
         else if (a == "--colore") colore = prossimo();
         else if (a == "--rivale") rivale = prossimo();
+        else if (a == "--luogo") luogo = prossimo();
+        else if (a == "--passo") codice = std::clamp(std::stoi(prossimo()), 0, 999);
+        else if (a == "--discesa") discesa = true;
+        else if (a == "--curve") curve = std::stod(prossimo());
         else if (a == "--da") da = std::stof(prossimo());
         else if (a == "--foto") foto = prossimo();
         else if (a == "--a") istanti = prossimo();
@@ -436,7 +512,7 @@ int main(int argc, char** argv) try {
         else if (a == "--giri") giri = std::stod(prossimo());
         else throw std::runtime_error("opzione sconosciuta " + a);
     }
-    const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario", "usato"}, nomi{"inseguimento", "abitacolo", "fianco"};
+    const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario", "usato", "passo"}, nomi{"inseguimento", "abitacolo", "fianco"};
     const auto stanza = std::find(stanze.begin(), stanze.end(), vista);
     if (vista != "tutte" && vista != "comandi" && std::find(nomi.begin(), nomi.end(), vista) == nomi.end() && stanza == stanze.end()) throw std::runtime_error("vista sconosciuta " + vista);
     if (foto.empty() && !subito && wav.empty()) return garage(salvataggio);
@@ -514,7 +590,12 @@ int main(int argc, char** argv) try {
         g.assesta();
         if (libretto) g.punta(Garage::LIBRETTO);
         if (libretto && !scontrino) g.premi(Garage::Tasto::conferma);
-        if (scontrino) {                            // corre davvero, con il gas a fondo e gli aiuti del Turismo
+        if (vista == "passo") g.verso(!discesa), g.assesta();
+        if (scontrino && vista == "passo") {        // la guida uno scalatore, da capo a fondo
+            const auto gara = g.corsa_sul_passo();
+            while (!gara->finita()) { ComandiGiocatore c = gara->da_sola(curve); if (gara->guida().mia().in_linea) c.gas = 1, c.freno = 0; gara->avanza(1.0 / 60, c, false); }
+            g.risultato(*gara);
+        } else if (scontrino) {                     // corre davvero, con il gas a fondo e gli aiuti del Turismo
             const Rivale* r = g.sfidante();
             Gara gara(p.attiva().allestimento(), r ? std::optional<Allestimento>{auto_di(*r, p).allestimento()} : std::nullopt, r ? r->mano : Mano{}, 7);
             ComandiGiocatore c;
@@ -588,9 +669,40 @@ int main(int argc, char** argv) try {
         }
         return 0;
     }
+    if (codice >= 0 && !foto.empty()) {   // una corsa sul Passo: chi gioca la guida uno scalatore
+        std::filesystem::create_directories(foto);
+        Partita p = Partita::nuova();
+        vestita(p);
+        std::optional<Allestimento> sua;
+        std::string nome;
+        if (rivale != "nessuno") sua = Allestimento::di_serie(rivale), nome = "REX";
+        for (const Rivale& r : carica_piloti(std::string(OCTANE_DATI) + "/piloti.toml")) if (r.id == chi) sua = r.auto_.allestimento(), nome = r.nome;
+        GaraPasso gara(p.attiva().allestimento(), sua, curve, {}, codice, !discesa, 7);
+        gara.guida().legenda(finto.legenda);
+        Tela t;
+        double tempo = 0;
+        const auto quadro = [&] { ComandiGiocatore c = gara.da_sola(curve); if (gara.guida().mia().in_linea) c.gas = tempo > 1 ? 1 : 0, c.freno = 0; gara.avanza(1.0 / 60, c, false), tempo += 1.0 / 60; };
+        std::stringstream ss(istanti);
+        for (std::string v; std::getline(ss, v, ',');) {
+            while (tempo < std::stod(v) - 1e-9 && !gara.finita()) quadro();
+            for (std::size_t i = 0; i < nomi.size(); ++i) {
+                if (vista != "tutte" && vista != nomi[i]) continue;
+                gara.guida().inquadra(static_cast<Inquadratura>(i));
+                const auto t0 = std::chrono::steady_clock::now();
+                gara.disegna(t, nome);
+                const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+                t.salva_bmp(foto + "/" + nomi[i] + "_" + v + "s.bmp", gara.guida().palette());
+                std::cout << nomi[i] << " " << v << " s  a " << gara.guida().posizione() << " m  disegno " << ms << " ms\n";
+            }
+        }
+        while (!gara.finita() && tempo < 300) quadro();
+        for (const FoglioPasso* f : {&gara.mio(), &gara.suo()})
+            std::cout << "tempo " << f->tempo() << "  reazione " << f->reazione << "  punta " << f->kmh_max << "  tornante " << f->tornante_max << "  tornanti " << f->tornanti << "  voli " << f->voli << "  soccorsi " << f->soccorsi << "  barili presi " << f->barili_presi << " schivati " << f->barili_schivati << "  indietro " << f->indietro << (f->pulita ? "  pulita" : "") << "\n";
+        return 0;
+    }
     Partita prova = Partita::nuova();
     vestita(prova);
-    Guida g(prova.attiva().allestimento(), "litoranea", rivale == "nessuno" ? std::nullopt : std::optional<Allestimento>{Allestimento::di_serie(rivale)}, da, lancio / 3.6, 15.0f);
+    Guida g(prova.attiva().allestimento(), luogo, rivale == "nessuno" ? std::nullopt : std::optional<Allestimento>{Allestimento::di_serie(rivale)}, da, lancio / 3.6, 15.0f);
     if (foto.empty()) {
         if (vista != "tutte") g.inquadra(vista == "abitacolo" ? Inquadratura::abitacolo : vista == "fianco" ? Inquadratura::fianco : Inquadratura::inseguimento);
         Finestra f("OCTANE");

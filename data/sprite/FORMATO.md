@@ -60,6 +60,14 @@ Una codifica aritmetica che indovina ogni pixel da quelli già letti: i vicini, 
 - I nomi che finiscono in `_0` e `_1` sono i due disegni di una cosa che si muove. `scorcio_…` è la tribuna vista da dietro l'auto, `tribuna_…` quella vista di fianco.
 - `pista_cielo.png`: il fondale, con le stesse regole di quello della Litoranea.
 
+## Passo
+
+- `passo.png` e `.fgl`: alberi, rocce, barili, cartelli, case, folla, chi dà il via. Stessa riga del paesaggio, da 256 a 3 pixel per metro secondo la cosa. Un nome che finisce con `_0`, `_1`… è un disegno di una cosa che si muove. Lo fa `tools/stile/passo.py`.
+- `passo_cielo.png`, 5120 × 300: il giro dell'orizzonte, con le stesse regole di quello della Litoranea. `passo_valle.png`, 5120 × 220: quello che si vede dall'orizzonte in giù dove il terreno finisce; l'ultima riga è di un colore solo e si ripete.
+- `passo_sottobosco.png` e `passo_ghiaione.png`, 128 × 128: le tessiture del terreno, che si ripetono senza giunture.
+- `passo_parapetto.png`, 1024 × 180: otto metri di muretto a 128, 64, 32 e 16 pixel per metro, dalle righe 0, 96, 144 e 168.
+- Fondali e tessiture li fa `tools/stile/passo_sfondo.py`.
+
 ## Volti: piloti e venditori
 
 - `piloti.png` e `.fgl`: `<id>_<umore>`, con umore `serio`, `ride`, `storto`, `chiusi` o `parla`. 168 × 164 pixel, misura 1. `<id>_fondo` è il posto dove sta, 168 × 166.
@@ -95,6 +103,14 @@ python3 tools/stile/paesaggio.py
 
 ```bash
 python3 tools/stile/pista.py
+```
+
+```bash
+python3 tools/stile/passo.py
+```
+
+```bash
+python3 tools/stile/passo_sfondo.py
 ```
 
 ```bash

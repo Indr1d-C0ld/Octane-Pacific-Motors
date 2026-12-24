@@ -14,6 +14,7 @@
 #include "grafica/luogo.hpp"
 #include "grafica/modello_auto.hpp"
 #include "nucleo/aiuti.hpp"
+#include "nucleo/sciolto.hpp"
 #include "nucleo/scontro.hpp"
 #include "nucleo/veicolo.hpp"
 #include "legenda.hpp"
@@ -52,6 +53,7 @@ public:
     ComandiGiocatore pilota_automatico(double velocita) const; // tiene la sua corsia; velocita in m/s, rallenta da solo in curva
     PostoAuto posto_comune() const;                            // baricentro e prua sul mondo, in doppia precisione: per l'urto fra auto
     Posa a_terra() const;                                      // sotto l'auto, sul piano della strada
+    const Percorso& strada() const { return p_; }
     float imbardata() const { return dir0 + static_cast<float>(veicolo->stato().imbardata); }
 
     struct Assetto { float z, becc; };
@@ -68,6 +70,8 @@ public:
     Fatica fatica;                                             // quello che gomme, freni, frizione e motore hanno lavorato da quando è uscita
     Percorso::Posto posto{0, 0};
     float dir0 = 0, corsia;
+    bool di_sotto = false;                                     // è uscita da un varco, e aspetta il carro attrezzi
+    float cade = 0;                                            // m: quanto sta più in basso della strada; negativa se il pendio sale
     bool spostata = false;                                     // appena collocata a mano: i contatti in corso non valgono più
     bool in_linea = false;                                     // ferma alla partenza: freni tirati, frizione giù, la prima dentro. Il gas fa salire i giri
     double regime_linea = 0;                                   // rad/s: a che regime la tiene chi guida con il gas a fondo; zero: il gas va diretto al motore
@@ -81,7 +85,7 @@ private:
     Comandi alla_linea(const ComandiGiocatore& c) const;
     const Percorso& p_;
     const Luogo& bordi_;
-    std::array<Barriera, 3> vicine_;
+    std::array<Barriera, 5> vicine_;
     V3 origine_;                                               // dove stava l'auto quando il suo tempo è cominciato
     std::array<double, 4> giro_{};
 };
@@ -92,6 +96,25 @@ public:
     virtual ~Direttore() = default;
     virtual void prima(ComandiGiocatore& miei, ComandiGiocatore& suoi) = 0;
     virtual void dopo() = 0;
+};
+
+class Passo;
+
+// Un barile in mezzo alla strada: i vuoti volano, quelli pieni d'acqua no
+struct Barile {
+    Sciolto corpo;
+    std::array<ContattoSciolto, 2> contatti{};                 // con chi gioca e con il rivale
+    Percorso::Posto posto{0, 0}, prima{0, 0};                  // adesso, e dove l'avevano messo
+    bool pieno = false, sotto = false;                         // sotto: rotolato oltre il ciglio, non si vede più
+    int colpito = -1;                                          // chi l'ha preso per primo: 0 chi gioca, 1 il rivale
+    double volo = 0;                                           // m da dove stava
+};
+
+// Dove un muretto o un guardrail finisce su un varco: pietra o palo piantati in terra. Presi di punta fermano l'auto
+struct Testa {
+    Sciolto corpo;
+    std::array<ContattoSciolto, 2> contatti{};                 // con chi gioca e con il rivale
+    Percorso::Posto posto{0, 0};
 };
 
 class Guida {
@@ -138,6 +161,11 @@ public:
     // Il quadro senza le fasce degli strumenti: chi ha le sue le scrive sopra
     void disegna_scena(Tela& t);
     QuadroSonoro suono() const;                               // quello che si sente da dove si guarda
+    const std::vector<Barile>& barili() const { return barili_; }
+    const std::vector<Testa>& teste() const { return teste_; }
+    bool tocca(std::size_t chi) const;                         // sta toccando un barile o la testa di un muretto: 0 chi gioca, 1 il rivale
+    const Passo* passo() const { return passo_; }             // nullo se la strada è un'altra
+    void tira_su(bool mia, float da);                          // finita di sotto: torna in corsia a quel punto della strada, ferma e con la lamiera segnata
     const Carattere& piccolo() const { return piccolo_; }
     const Carattere& doppio() const { return doppio_; }
     const Carattere& grande() const { return grande_; }
@@ -150,6 +178,11 @@ private:
     // Incolla un'auto dove la vede `g`: sceglie la vista più vicina per angolo e distanza, poi muove la cassa sulle sospensioni di pixel interi
     void incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fondo) const;
     Luogo::Comparsa comparsa(const Mezzo& m, const Sguardo& g, bool alta) const;
+    void metti_barili(std::vector<Luogo::Comparsa>& scena, const Sguardo& g, bool di_fianco) const;
+    void pianta_teste();
+    void muovi_barili();                                       // un PASSO: rotolano, rimbalzano, si prendono in pieno
+    void batti_teste();                                        // un PASSO: chi prende di punta la fine di un muretto
+    bool batte(std::size_t chi, Sciolto& corpo, ContattoSciolto& c);   // vero quando il contatto comincia adesso
     bool da_destra() const { return rivale_ || luogo_->ripresa().sempre_da_destra; }
     float centro_fianco() const;                               // m lungo la strada: dove punta chi guarda di fianco
     void fuma(const Mezzo& m, float h);
@@ -161,6 +194,11 @@ private:
     Direttore* direttore_ = nullptr;
     Mezzo io_;
     std::unique_ptr<Mezzo> rivale_;
+    const Passo* passo_ = nullptr;
+    std::vector<Barile> barili_;
+    std::vector<Testa> teste_;
+    int botti_ = 0;                                            // barili e teste di muretto presi da chi gioca, e quanto forte l'ultimo: per chi suona
+    double botto_ = 0, botto_da_ = 9;
     ContattoAuto contatto_;                                    // fra io_ e rivale_
     Carattere piccolo_, medio_, doppio_, grande_;
     Abitacolo abitacolo_;
@@ -175,6 +213,7 @@ private:
     double resto_ = 0, tempo_ = 0;
     bool danni_restano_ = false;
     std::string annuncio_;
+    std::optional<Sguardo> dal_ciglio_;                       // chi insegue si ferma lì, quando l'auto va di sotto
     float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
     Immagine cofano_;                                          // quello che si vede oltre il parabrezza, dal posto di guida
     float dado_ = 0, vdado_ = 0;                               // i dadi appesi: un pendolo mosso dall'accelerazione

@@ -306,6 +306,102 @@ Frenata frena(const Scheda& s, double pedale, double fondo, double sterzo = 0.0)
 }
 }  // namespace
 
+namespace {
+// Il Turismo già in marcia, con la marcia più bassa che tiene il motore sotto la quota data del regime di potenza
+struct InMarcia {
+    Veicolo v;
+    Pilota p{Aiuti::turismo()};
+    ComandiGiocatore g;
+    InMarcia(const Scheda& s, double velocita, double quota) : v(s) {
+        int m = 1;
+        const int ultima = static_cast<int>(s.trasmissione.rapporti.size());
+        while (m < ultima && velocita / s.gomme.raggio * v.rapporto(m) > quota * s.motore.omega_potenza) ++m;
+        v.lancia(velocita, m);
+        for (int i = 0; i < 400; ++i) {   // il tempo in cui vale la scelta a mano
+            g.cambio = i == 0 ? m - 1 : 0;
+            g.gas = v.velocita() < velocita ? 0.8 : 0.5;
+            passo();
+        }
+    }
+    void passo() { v.passo(p.traduci(g, v, PASSO)); }
+    int marcia() const { return v.stato().marcia; }
+};
+}  // namespace
+
+TEST_CASE("aiuti: con il cambio manuale in staccata si scala e basta, senza andare fuori giri") {
+    for (const Scheda& s : catalogo()) {
+        if (s.trasmissione.tipo != TipoCambio::manuale) continue;
+        for (const double da : {14.0, 20.0, 28.0})
+            for (const double pedale : {0.1, 0.4, 0.9}) {
+                InMarcia a(s, da, 0.9);
+                a.g.gas = 0;
+                a.g.freno = pedale;
+                int prima = a.marcia(), salite = 0;
+                double giri = 0;
+                for (int i = 0; i < 240 * 20 && a.v.velocita() > 8; ++i) {
+                    a.passo();
+                    salite += a.marcia() > prima;
+                    prima = a.marcia();
+                    giri = std::max(giri, a.v.stato().omega_motore);
+                }
+                INFO(s.id << " da " << da << " m/s con il freno a " << pedale << ": in " << prima << "ª a " << a.v.velocita() * 3.6 << " km/h");
+                CHECK(salite == 0);
+                CHECK(giri < s.motore.omega_massimo);
+                CHECK(prima <= 2);
+            }
+    }
+}
+
+TEST_CASE("aiuti: alzando il piede il manuale tiene la marcia un secondo, l'automatico sale subito") {
+    const auto sale = [](const char* id) {   // s da quando si lascia il gas alla prima cambiata in su
+        InMarcia a(auto_(id), 17, 0.9);
+        const int prima = a.marcia();
+        a.g.gas = 0;
+        int i = 0;
+        for (; i < 240 * 6 && a.marcia() <= prima; ++i) a.passo();
+        return i * PASSO;
+    };
+    for (const char* id : {MUSTANG, "chevrolet_corvette_sting_ray_1963", "chevrolet_chevelle_ss_1968"}) {
+        CHECK(sale(id) > 0.95);
+        CHECK(sale(id) < 1.3);
+    }
+    CHECK(sale("dodge_charger_1966") < 0.3);
+}
+
+TEST_CASE("aiuti: scalando in curva sullo scivoloso la coda si allarga poco, e nessuna auto si gira") {
+    std::vector<std::future<std::array<double, 2>>> f;
+    for (const Scheda& s : catalogo())
+        if (s.trasmissione.tipo == TipoCambio::manuale)
+            f.push_back(std::async(std::launch::async, [&s] {
+                std::array<double, 2> r{};   // gradi fra muso e traiettoria: il massimo e la media dei massimi
+                for (const double da : {12.0, 15.0, 18.0, 21.0, 25.0, 29.0, 33.0})
+                    for (const double pedale : {0.05, 0.3, 0.6, 1.0})
+                        for (const double sterzo : {0.8, 1.0}) {
+                            InMarcia a(s, da, 0.85);
+                            Fondo fondo;
+                            fondo.aderenza.fill(0.6);
+                            a.g.gas = 0;
+                            a.g.freno = pedale;
+                            a.g.sterzo = sterzo;
+                            double storta = 0;
+                            for (int i = 0; i < 240 * 8 && a.v.velocita() > 3; ++i) {
+                                a.v.passo(a.p.traduci(a.g, a.v, PASSO, fondo), fondo);
+                                storta = std::max(storta, std::abs(std::atan2(a.v.stato().v, std::max(1.0, a.v.stato().u))) * 180 / PI);
+                            }
+                            r[0] = std::max(r[0], storta);
+                            r[1] += storta / 56;
+                        }
+                return r;
+            }));
+    double media = 0;
+    for (auto& x : f) {
+        const auto r = x.get();
+        CHECK(r[0] < 27);
+        media += r[1] / static_cast<double>(f.size());
+    }
+    CHECK(media < 15.3);   // 14,1; se il pilota scalasse anche con la coda già in moto, 16,6
+}
+
 TEST_CASE("aiuti: la frenata assistita vale quella del miglior pedale che non blocca, asciutto e bagnato") {
     std::vector<std::future<std::string>> f;
     for (const Scheda& s : catalogo())
@@ -330,6 +426,27 @@ TEST_CASE("aiuti: frenando in curva l'auto resta dritta") {
 
 TEST_CASE("freni: dieci frenate di fila allungano gli spazi") {
     CHECK(prova_frenata(auto_(MUSTANG), 80 * MIGLIA_H, 8) > prova_frenata(auto_(MUSTANG), 80 * MIGLIA_H, 1));
+}
+
+TEST_CASE("freni: caldi da prima frenano meno, e un'auto rimessa in strada se li porta dietro") {
+    const auto ferma = [](double gradi) {   // m per fermarsi da 60 mph
+        Veicolo v(auto_(MUSTANG));
+        v.freni({gradi, gradi, gradi, gradi});
+        v.lancia(60 * MIGLIA_H, 3);
+        Comandi c;
+        c.marcia = 0;
+        c.freno = 0.5;                       // sotto il bloccaggio: conta quanto rende il freno
+        for (int i = 0; i < 240 * 60 && v.velocita() > 0.5; ++i) v.passo(c);
+        return v.stato().percorso;
+    };
+    const double freddi = ferma(20), tiepidi = ferma(120), stanchi = ferma(300);
+    CHECK(tiepidi == doctest::Approx(freddi).epsilon(0.03));
+    CHECK(stanchi > 1.15 * freddi);
+    Veicolo v(auto_(MUSTANG));
+    v.freni({250, std::nan(""), 5000, 90});
+    CHECK(v.stato().ruote[0].freno == 250);
+    CHECK(v.stato().ruote[1].freno == 20);
+    CHECK(v.stato().ruote[2].freno == 900);
 }
 
 TEST_CASE("motore: consuma, si spegne se la frizione si lascia di colpo, riparte") {

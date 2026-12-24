@@ -33,6 +33,7 @@ add_library(nucleo STATIC
   nucleo/src/liquidi.cpp
   nucleo/src/urto.cpp
   nucleo/src/scontro.cpp
+  nucleo/src/sciolto.cpp
   nucleo/src/veicolo.cpp
   nucleo/src/aiuti.cpp
   nucleo/src/collaudo.cpp)
@@ -57,7 +58,7 @@ enable_testing()
 # doctest si compila una volta sola, i programmi di prova lo riusano
 add_library(doctest_main OBJECT test/doctest_main.cpp)
 target_include_directories(doctest_main SYSTEM PRIVATE terzi)
-foreach(prova nucleo schede collaudo meccanica urto scontro liquidi)
+foreach(prova nucleo schede collaudo meccanica urto scontro sciolto liquidi)
   add_executable(prove_${prova} test/prove_${prova}.cpp $<TARGET_OBJECTS:doctest_main>)
   target_include_directories(prove_${prova} SYSTEM PRIVATE terzi)
   target_link_libraries(prove_${prova} PRIVATE nucleo Threads::Threads)
@@ -67,6 +68,7 @@ add_test(NAME nucleo COMMAND prove_nucleo)
 add_test(NAME schede COMMAND prove_schede)
 add_test(NAME urto COMMAND prove_urto)
 add_test(NAME scontro COMMAND prove_scontro)
+add_test(NAME sciolto COMMAND prove_sciolto)
 add_test(NAME liquidi COMMAND prove_liquidi)
 target_compile_definitions(prove_meccanica PRIVATE OCTANE_CAMPIONI="${CMAKE_CURRENT_SOURCE_DIR}/test/campioni")
 foreach(gruppo campioni trazione integrale semiassi turbo giunto "ad aria" Turismo schede)

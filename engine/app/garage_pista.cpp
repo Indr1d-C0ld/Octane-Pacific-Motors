@@ -161,12 +161,10 @@ void Garage::confronto(Tela& t) {
     piccolo_.disegna(t, q.x + 14, y + 11, e.record > 0 ? "IL TUO RECORD " + numero(e.record, 2) + " S A " + numero(e.record_kmh) + " KM/H" : "CON QUEST'AUTO NON HAI ANCORA UN TEMPO", tinta::GRIGIO);
 }
 
-// Lo scontrino del cronometrista: carta, due colonne, il timbro
-void Garage::scontrino(Tela& t) {
-    const Scontrino& s = *scontrino_;
-    const std::uint8_t carta = NEUTRO * 16 + 14, piega = NEUTRO * 16 + 12, nero = ASFALTO * 16 + 2, grigio = NEUTRO * 16 + 5;
-    const Rettangolo q{330, SCENA + 10, 300, 342};
-    for (int j = 0; j < q.h; ++j) {             // l'ombra a scacchiera, e il bordo strappato in alto e in basso
+// Un foglietto di carta con il bordo strappato, e la sua ombra a scacchiera
+void Garage::foglietto(Tela& t, const Rettangolo& q) {
+    const std::uint8_t carta = NEUTRO * 16 + 14, piega = NEUTRO * 16 + 12;
+    for (int j = 0; j < q.h; ++j) {
         const int denti = std::min(j, q.h - 1 - j), taglio = denti < 4 ? 4 - denti : 0;
         for (int i = 0; i < q.w; ++i) {
             const int x = q.x + i, y = q.y + j;
@@ -181,6 +179,30 @@ void Garage::scontrino(Tela& t) {
             t.pixel(q.x + i, q.y + j, i < 2 || i > q.w - 3 || (j % 57 == 56 && (i + j) % 2) ? piega : carta);
         }
     }
+}
+
+// Il timbro in fondo: cornice doppia a inchiostro, un po' consumata
+void Garage::timbro(Tela& t, const Rettangolo& q, const std::string& esito, bool buono) {
+    const std::uint8_t inchiostro = buono ? CIPRESSO * 16 + 8 : LUCI * 16 + 2;
+    const int cx = q.x + q.w / 2, larga = grande_.misura(esito) + 24, ty = q.y + q.h - 52;
+    Tela velo;
+    velo.riempi(0);
+    velo.cornice(cx - larga / 2, ty, larga, 40, inchiostro), velo.cornice(cx - larga / 2 + 1, ty + 1, larga - 2, 38, inchiostro), velo.cornice(cx - larga / 2 + 4, ty + 4, larga - 8, 32, inchiostro);
+    grande_.disegna(velo, cx, ty + 7, esito, inchiostro, Allinea::centro);
+    for (int j = ty - 14; j < ty + 54; ++j)
+        for (int i = cx - larga / 2 - 4; i < cx + larga / 2 + 4; ++i) {
+            const int da = j + (i - cx) / 14;   // storto quanto basta: l'ha dato di fretta
+            if (da < 0 || da >= ALTEZZA_TELA || j >= q.y + q.h - 4 || !velo.at(i, da) || caso(static_cast<std::uint32_t>(i / 2 + j / 2 * 977)) % 9 == 0) continue;
+            t.pixel(i, j, inchiostro);
+        }
+}
+
+// Lo scontrino del cronometrista: due colonne, i soldi, il timbro
+void Garage::scontrino(Tela& t) {
+    const Scontrino& s = *scontrino_;
+    const std::uint8_t nero = ASFALTO * 16 + 2, grigio = NEUTRO * 16 + 5;
+    const Rettangolo q{330, SCENA + 10, 300, 342};
+    foglietto(t, q);
     const int cx = q.x + q.w / 2, xa = q.x + 194, xb = q.x + q.w - 18;
     int y = q.y + 14;
     doppio_.disegna(t, cx, y, "PACIFIC DRAGSTRIP", nero, Allinea::centro), y += 19;
@@ -225,20 +247,7 @@ void Garage::scontrino(Tela& t) {
         if (s.soldi.borsa) soldi(!s.vinta ? "PREMIO DI PRESENZA" : s.soldi.prima_volta ? "BORSA, PRIMA VITTORIA" : "BORSA", s.soldi.borsa);
         if (s.soldi.posta) soldi(s.vinta ? "POSTA DI " + s.chi : "LA TUA POSTA", s.soldi.posta);
         if (s.libretto) piccolo_.disegna(t, q.x + 18, y, !s.vinta ? "CEDUTA" : s.ripresa ? "RIPRESA" : "VINTA", LUCI * 16 + 3), piccolo_.disegna(t, xb, y, grande_scritto((s.vinta ? s.sua : s.mia).tipo->modello.nome), nero, Allinea::destra), y += 13;
-        // il timbro: cornice doppia a inchiostro, un po' consumata
-        const std::string esito = s.vinta ? "VINTA" : "PERSA";
-        const std::uint8_t inchiostro = s.vinta ? CIPRESSO * 16 + 8 : LUCI * 16 + 2;
-        const int larga = grande_.misura(esito) + 24, ty = q.y + q.h - 52;
-        Tela velo;
-        velo.riempi(0);
-        velo.cornice(cx - larga / 2, ty, larga, 40, inchiostro), velo.cornice(cx - larga / 2 + 1, ty + 1, larga - 2, 38, inchiostro), velo.cornice(cx - larga / 2 + 4, ty + 4, larga - 8, 32, inchiostro);
-        grande_.disegna(velo, cx, ty + 7, esito, inchiostro, Allinea::centro);
-        for (int j = ty - 14; j < ty + 54; ++j)
-            for (int i = cx - larga / 2 - 4; i < cx + larga / 2 + 4; ++i) {
-                const int da = j + (i - cx) / 14;   // storto quanto basta: l'ha dato di fretta
-                if (da < 0 || da >= ALTEZZA_TELA || j >= q.y + q.h - 4 || !velo.at(i, da) || caso(static_cast<std::uint32_t>(i / 2 + j / 2 * 977)) % 9 == 0) continue;
-                t.pixel(i, j, inchiostro);
-            }
+        timbro(t, q, s.vinta ? "VINTA" : "PERSA", s.vinta);
     }
 }
 
@@ -339,6 +348,78 @@ void Garage::disegna_firma(Tela& t) {
     aiuto(t, "{sinistra}{destra} SCEGLI   {conferma} CONFERMA   {indietro} LASCIA STARE");
 }
 
+void Garage::in_posa(Tela& t, const Esemplare& chi, const Tinte& tinte, float gradi, int bordo, float misura, int terra) {
+    auto& foglio = fogli_[chi.tipo->id];
+    if (!foglio) foglio = fogli_di(chi.tipo->id);
+    const auto s = foglio->scegli(false, gradi, misura);
+    const auto basso = ribasso(chi.tipo->catalogo, chi.montati);
+    Posa_sprite p;
+    const Vignetta& v = s.vista->scocca;
+    p.x = static_cast<float>(bordo == 0 ? W / 2 - v.w / 2 + v.ax : gradi > 0 ? bordo - v.w + v.ax : bordo + v.ax), p.y = static_cast<float>(terra);
+    incolla(t, *s.foglio, s.vista->ruote(chi.ruote()), p, tinte, ombra_);
+    p.y += static_cast<float>(std::lround(0.5 * (basso[0] + basso[1]) * static_cast<double>(misura)));
+    p.pende = std::clamp(static_cast<float>((basso[0] - basso[1]) / chi.tipo->scheda.telaio.passo) * (gradi > 0 ? 1.0f : -1.0f), -0.08f, 0.08f);
+    incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
+}
+
+// Chi si sfida: serio, chiude gli occhi ogni tanto, muove la bocca finché parla. esito: 0 prima della corsa, 1 se ha perso, -1 se ha vinto
+void Garage::ritratto(Tela& t, const Rivale& r, const Esemplare& lei, const std::string& frase, int esito, const std::string& nota, std::uint8_t tono) {
+    const Rettangolo q{W - 16 - 172, SCENA + 14, 172, 170};
+    const double da = tempo_ - parla_da_;
+    const std::size_t detti = static_cast<std::size_t>(std::max(0.0, da) * 42);
+    std::string umore = esito ? (esito > 0 ? "storto" : "ride") : "serio";
+    if (detti < frase.size()) { if (static_cast<int>(da * 9) % 2) umore = "parla"; }
+    else if (umore != "ride" && std::fmod(tempo_, 3.7) < 0.14) umore = "chiusi";
+    Posa_sprite p;                              // dietro c'è il suo posto: il drive-in, l'officina, la costa
+    p.x = static_cast<float>(q.x + q.w / 2), p.y = static_cast<float>(q.y + q.h - 2);
+    volti_.incolla(t, volti_.trova(r.id + "_fondo"), 1, p, tinte_uguali(), ombra_);
+    volti_.incolla(t, volti_.trova(r.id + "_" + umore), 1, p, tinte_uguali(), ombra_);
+    t.cornice(q.x, q.y, q.w, q.h, tinta::FUMO), t.cornice(q.x + 1, q.y + 1, q.w - 2, q.h - 2, tinta::INCHIOSTRO);
+    const Rettangolo b = esito ? Rettangolo{16, SCENA + 14, 300, 170} : Rettangolo{340, SCENA + 14, W - 16 - 172 - 8 - 340, 170};
+    t.rettangolo_pieno(b.x, b.y, b.w, b.h, tinta::INCHIOSTRO), t.cornice(b.x, b.y, b.w, b.h, tinta::FUMO), t.linea_orizzontale(b.x, b.x + b.w - 1, b.y, tinta::SABBIA);
+    grande_.disegna(t, b.x + 14, b.y + 10, r.nome, tinta::SABBIA);
+    piccolo_.disegna(t, b.x + 14, b.y + 42, r.detto, tinta::GRIGIO);
+    if (!nota.empty()) piccolo_.disegna(t, b.x + b.w - 12, b.y + 14, nota, tono, Allinea::destra);
+    const std::string mezzo = grande_scritto(lei.tipo->modello.nome);
+    const bool ci_sta = doppio_.misura(mezzo) < b.w - 24;
+    (ci_sta ? doppio_ : piccolo_).disegna(t, b.x + 14, b.y + (ci_sta ? 56 : 60), mezzo, tinta::AVORIO);
+    int y = b.y + 80;
+    std::size_t resta = detti;
+    for (const std::string& riga : a_capo(doppio_, frase, b.w - 26)) {   // la frase esce una lettera alla volta, senza cambiare gli a capo
+        std::size_t n = std::min(resta, riga.size());
+        while (n < riga.size() && (static_cast<unsigned char>(riga[n]) & 0xC0) == 0x80) ++n;
+        doppio_.disegna(t, b.x + 14, y, riga.substr(0, n), tinta::TURCHESE), y += 17;
+        resta -= std::min(resta, riga.size() + 1);
+    }
+}
+
+// Chi si può sfidare, sette alla volta con chi è scelto in mezzo; l'ultima casella è sempre il cronometro
+void Garage::fila(Tela& t, bool passo) {
+    const auto vinto = [&](const Rivale& x) { return passo ? partita_.diario.di("", "passo_vinte:" + x.id) > 0 : partita_.battuto(x.id); };
+    const auto borsa = [&](const Rivale& x) { return passo ? x.colletta() : x.borsa; };
+    const int n = static_cast<int>(piloti_.size()) + 1, visti = std::min(n - 1, 7), primo = std::clamp(static_cast<int>(chi_) - visti / 2, 0, n - 1 - visti);
+    for (int k = 0; k <= visti; ++k) {
+        const int i = k < visti ? primo + k : n - 1;
+        const Rettangolo c{16 + k * 117, 408, 111, 42};
+        const bool qui = static_cast<std::size_t>(i) == chi_, crono = i == n - 1, fatto = !crono && vinto(piloti_[static_cast<std::size_t>(i)]);
+        const auto l = crono ? partita_.libretti.end() : partita_.libretti.find(piloti_[static_cast<std::size_t>(i)].id);
+        const bool tua = !passo && l != partita_.libretti.end() && !l->second.presi.empty();
+        t.rettangolo_pieno(c.x, c.y, c.w, c.h, qui ? tinta::BOTTIGLIA : tinta::NOTTE);
+        if (qui) t.cornice(c.x, c.y, c.w, c.h, tinta::TURCHESE), t.cornice(c.x + 1, c.y + 1, c.w - 2, c.h - 2, tinta::TURCHESE);
+        doppio_.disegna(t, c.x + 9, c.y + 7, crono ? "DA SOLI" : piloti_[static_cast<std::size_t>(i)].nome, qui ? tinta::AVORIO : tinta::SABBIA);
+        piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? (passo ? "LA STRADALE" : "CRONOMETRO") : tua ? "HA LA TUA AUTO" : (passo ? "COLLETTA $" : "BORSA $") + std::to_string(borsa(piloti_[static_cast<std::size_t>(i)]) / (fatto ? 4 : 1)), tua ? tinta::ARANCIO : tinta::GRIGIO);
+        if (fatto) t.rettangolo_pieno(c.x + c.w - 11, c.y + 6, 5, 5, tinta::VERDE);
+        if (!scontrino_ && !cronaca_) zona(c, [this, i] { chi_ = static_cast<std::size_t>(i), parla_da_ = tempo_; });
+    }
+    if (n - 1 > visti) {                        // una tacca per rivale, dal più debole al più forte: battuti, da battere, e dove si è
+        const int largo = visti * 117 - 6;
+        for (int i = 0; i < n - 1; ++i) {
+            const int x = 16 + i * largo / (n - 1), x2 = 16 + (i + 1) * largo / (n - 1);
+            t.rettangolo_pieno(x, 453, x2 - x - 2, 3, static_cast<std::size_t>(i) == chi_ ? tinta::AVORIO : vinto(piloti_[static_cast<std::size_t>(i)]) ? tinta::VERDE : i >= primo && i < primo + visti ? tinta::FUMO : tinta::BOTTIGLIA);
+        }
+    }
+}
+
 void Garage::disegna_pista(Tela& t) {
     const Esemplare& e = scontrino_ ? scontrino_->mia : auto_();   // finché c'è lo scontrino, in scena restano le auto che hanno corso
     const Rivale* r = sfidante();
@@ -355,19 +436,7 @@ void Garage::disegna_pista(Tela& t) {
     Luogo::Segnali segnali;
     segnali.folla = scontrino_ ? 0.9f : 0.2f;
     pista_->segnali(segnali);
-    const auto posa = [&](const Esemplare& chi, const Tinte& tinte, float gradi, int bordo) {   // bordo: dove finisce la coda; zero: in mezzo
-        auto& foglio = fogli_[chi.tipo->id];
-        if (!foglio) foglio = fogli_di(chi.tipo->id);
-        const auto s = foglio->scegli(false, gradi, misura);
-        const auto basso = ribasso(chi.tipo->catalogo, chi.montati);
-        Posa_sprite p;
-        const Vignetta& v = s.vista->scocca;
-        p.x = static_cast<float>(bordo == 0 ? W / 2 - v.w / 2 + v.ax : gradi > 0 ? bordo - v.w + v.ax : bordo + v.ax), p.y = TERRA_Y;
-        incolla(t, *s.foglio, s.vista->ruote(chi.ruote()), p, tinte, ombra_);
-        p.y += static_cast<float>(std::lround(0.5 * (basso[0] + basso[1]) * static_cast<double>(misura)));
-        p.pende = std::clamp(static_cast<float>((basso[0] - basso[1]) / chi.tipo->scheda.telaio.passo) * (gradi > 0 ? 1.0f : -1.0f), -0.08f, 0.08f);
-        incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
-    };
+    const auto posa = [&](const Esemplare& chi, const Tinte& tinte, float gradi, int bordo) { in_posa(t, chi, tinte, gradi, bordo, misura, TERRA_Y); };
     std::vector<Luogo::Comparsa> scena;
     scena.push_back({via, [&](Tela&, int) {
         if (r) {
@@ -381,62 +450,18 @@ void Garage::disegna_pista(Tela& t) {
     if (!scontrino_) confronto(t);
     const auto patto = partita_.libretti.find(r ? r->id : "");
     const bool ha_la_mia = patto != partita_.libretti.end() && !patto->second.presi.empty(), riserva = !ha_la_mia && patto != partita_.libretti.end() && patto->second.ceduto;
-    if (r) {                                    // il ritratto: serio, chiude gli occhi ogni tanto, muove la bocca finché parla
-        const Rettangolo q{W - 16 - 172, SCENA + 14, 172, 170};
+    if (r) {
         const bool palio = scontrino_ && scontrino_->libretto;
         const std::string& frase = !scontrino_ ? (ha_la_mia ? r->ha_la_tua : riserva ? r->rivuole : r->sfida) : scontrino_->vinta ? (palio && !scontrino_->ripresa ? r->cede : r->perde) : palio ? r->prende : r->vince;
-        const double da = tempo_ - parla_da_;
-        const std::size_t detti = static_cast<std::size_t>(std::max(0.0, da) * 42);
-        std::string umore = scontrino_ ? (scontrino_->vinta ? "storto" : "ride") : "serio";
-        if (detti < frase.size()) { if (static_cast<int>(da * 9) % 2) umore = "parla"; }
-        else if (umore != "ride" && std::fmod(tempo_, 3.7) < 0.14) umore = "chiusi";
-        Posa_sprite p;                          // dietro c'è il suo posto: il drive-in, l'officina, la costa
-        p.x = static_cast<float>(q.x + q.w / 2), p.y = static_cast<float>(q.y + q.h - 2);
-        volti_.incolla(t, volti_.trova(r->id + "_fondo"), 1, p, tinte_uguali(), ombra_);
-        volti_.incolla(t, volti_.trova(r->id + "_" + umore), 1, p, tinte_uguali(), ombra_);
-        t.cornice(q.x, q.y, q.w, q.h, tinta::FUMO), t.cornice(q.x + 1, q.y + 1, q.w - 2, q.h - 2, tinta::INCHIOSTRO);
-        const Rettangolo b = scontrino_ ? Rettangolo{16, SCENA + 14, 300, 170} : Rettangolo{340, SCENA + 14, W - 16 - 172 - 8 - 340, 170};
-        t.rettangolo_pieno(b.x, b.y, b.w, b.h, tinta::INCHIOSTRO), t.cornice(b.x, b.y, b.w, b.h, tinta::FUMO), t.linea_orizzontale(b.x, b.x + b.w - 1, b.y, tinta::SABBIA);
-        grande_.disegna(t, b.x + 14, b.y + 10, r->nome, tinta::SABBIA);
-        piccolo_.disegna(t, b.x + 14, b.y + 42, r->detto, tinta::GRIGIO);
-        if (!scontrino_ && (ha_la_mia || riserva)) piccolo_.disegna(t, b.x + b.w - 12, b.y + 14, ha_la_mia ? "CORRE CON LA TUA AUTO" : "CORRE CON LA RISERVA", ha_la_mia ? tinta::ARANCIO : tinta::GRIGIO, Allinea::destra);
-        else if (partita_.battuto(r->id)) piccolo_.disegna(t, b.x + b.w - 12, b.y + 14, "GIÀ BATTUTO", tinta::VERDE, Allinea::destra);
-        const std::string mezzo = grande_scritto(lei->tipo->modello.nome);
-        const bool ci_sta = doppio_.misura(mezzo) < b.w - 24;
-        (ci_sta ? doppio_ : piccolo_).disegna(t, b.x + 14, b.y + (ci_sta ? 56 : 60), mezzo, tinta::AVORIO);
-        int y = b.y + 80;
-        std::size_t resta = detti;
-        for (const std::string& riga : a_capo(doppio_, frase, b.w - 26)) {   // la frase esce una lettera alla volta, senza cambiare gli a capo
-            std::size_t n = std::min(resta, riga.size());
-            while (n < riga.size() && (static_cast<unsigned char>(riga[n]) & 0xC0) == 0x80) ++n;
-            doppio_.disegna(t, b.x + 14, y, riga.substr(0, n), tinta::TURCHESE), y += 17;
-            resta -= std::min(resta, riga.size() + 1);
-        }
+        std::string nota;
+        std::uint8_t tono = tinta::VERDE;
+        if (!scontrino_ && (ha_la_mia || riserva)) nota = ha_la_mia ? "CORRE CON LA TUA AUTO" : "CORRE CON LA RISERVA", tono = ha_la_mia ? tinta::ARANCIO : tinta::GRIGIO;
+        else if (partita_.battuto(r->id)) nota = "GIÀ BATTUTO";
+        ritratto(t, *r, *lei, frase, scontrino_ ? scontrino_->vinta ? 1 : -1 : 0, nota, tono);
     }
     if (scontrino_) scontrino(t);
 
-    // sotto: chi si può sfidare, sette alla volta con chi è scelto in mezzo; l'ultima casella è sempre il cronometro
-    const int n = static_cast<int>(piloti_.size()) + 1, visti = std::min(n - 1, 7), primo = std::clamp(static_cast<int>(chi_) - visti / 2, 0, n - 1 - visti);
-    for (int k = 0; k <= visti; ++k) {
-        const int i = k < visti ? primo + k : n - 1;
-        const Rettangolo c{16 + k * 117, 408, 111, 42};
-        const bool qui = static_cast<std::size_t>(i) == chi_, crono = i == n - 1, fatto = !crono && partita_.battuto(piloti_[static_cast<std::size_t>(i)].id);
-        const auto l = crono ? partita_.libretti.end() : partita_.libretti.find(piloti_[static_cast<std::size_t>(i)].id);
-        const bool tua = l != partita_.libretti.end() && !l->second.presi.empty();
-        t.rettangolo_pieno(c.x, c.y, c.w, c.h, qui ? tinta::BOTTIGLIA : tinta::NOTTE);
-        if (qui) t.cornice(c.x, c.y, c.w, c.h, tinta::TURCHESE), t.cornice(c.x + 1, c.y + 1, c.w - 2, c.h - 2, tinta::TURCHESE);
-        doppio_.disegna(t, c.x + 9, c.y + 7, crono ? "DA SOLI" : piloti_[static_cast<std::size_t>(i)].nome, qui ? tinta::AVORIO : tinta::SABBIA);
-        piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? "CRONOMETRO" : tua ? "HA LA TUA AUTO" : "BORSA $" + std::to_string(fatto ? piloti_[static_cast<std::size_t>(i)].borsa / 4 : piloti_[static_cast<std::size_t>(i)].borsa), tua ? tinta::ARANCIO : tinta::GRIGIO);
-        if (fatto) t.rettangolo_pieno(c.x + c.w - 11, c.y + 6, 5, 5, tinta::VERDE);
-        if (!scontrino_) zona(c, [this, i] { chi_ = static_cast<std::size_t>(i), parla_da_ = tempo_; });
-    }
-    if (n - 1 > visti) {                        // una tacca per rivale, dal più debole al più forte: battuti, da battere, e dove si è
-        const int largo = visti * 117 - 6;
-        for (int i = 0; i < n - 1; ++i) {
-            const int x = 16 + i * largo / (n - 1), x2 = 16 + (i + 1) * largo / (n - 1);
-            t.rettangolo_pieno(x, 453, x2 - x - 2, 3, static_cast<std::size_t>(i) == chi_ ? tinta::AVORIO : partita_.battuto(piloti_[static_cast<std::size_t>(i)].id) ? tinta::VERDE : i >= primo && i < primo + visti ? tinta::FUMO : tinta::BOTTIGLIA);
-        }
-    }
+    fila(t, false);
     if (scontrino_) return zona({0, SCENA, W, ALTEZZA_TELA - SCENA}, [this] { premi(Tasto::conferma); }), aiuto(t, "{conferma} CONTINUA");
     if (r) {
         const int massimo = tetto(), messi = posta(), scelta = scelta_posta();

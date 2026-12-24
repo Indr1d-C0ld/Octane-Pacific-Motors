@@ -1,5 +1,7 @@
 #include "grafica/percorso.hpp"
 
+#include <algorithm>
+#include <numbers>
 #include <stdexcept>
 
 #include "toml.hpp"
@@ -27,27 +29,46 @@ Percorso Percorso::carica(const std::string& file) {
     } catch (const toml::parse_error& e) {
         throw std::runtime_error(file + ": " + std::string(e.description()));
     }
-    Percorso p;
-    p.nome = t["nome"].value_or(std::string{});
-    p.corsia = t["corsia"].value_or(3.45f), p.banchina = t["banchina"].value_or(1.5f);
-    std::vector<float> curva, pend;
+    Fattura f;
+    f.quota = t["quota"].value_or(f.quota), f.corsia = t["corsia"].value_or(f.corsia), f.banchina = t["banchina"].value_or(f.banchina);
+    std::vector<Tratto> tratti;
     if (const auto* a = t["tratti"].as_array())
         for (const auto& e : *a) {
             const auto* c = e.as_array();
             if (!c || c->size() < 3) throw std::runtime_error(file + ": ogni tratto vuole lunghezza, raggio, pendenza");
-            const float l = (*c)[0].value_or(0.0f), r = (*c)[1].value_or(0.0f), q = (*c)[2].value_or(0.0f);
-            for (int i = 0; i < static_cast<int>(l / PASSO_ASSE); ++i) curva.push_back(r != 0 ? 1.0f / r : 0.0f), pend.push_back(q * 0.01f);
+            tratti.push_back({(*c)[0].value_or(0.0f), (*c)[1].value_or(0.0f), (*c)[2].value_or(0.0f)});
         }
-    if (curva.size() < 50) throw std::runtime_error(file + ": percorso troppo corto");
-    curva = liscia(liscia(curva, 14), 14), pend = liscia(liscia(pend, 30), 30);
+    try {
+        return da_tratti(t["nome"].value_or(std::string{}), tratti, f);
+    } catch (const std::runtime_error& e) {
+        throw std::runtime_error(file + ": " + e.what());
+    }
+}
+
+Percorso Percorso::da_tratti(std::string nome, const std::vector<Tratto>& tratti, const Fattura& f) {
+    Percorso p;
+    p.nome = std::move(nome), p.corsia = f.corsia, p.banchina = f.banchina;
+    std::vector<float> curva, pend;
+    for (const Tratto& q : tratti)
+        for (int i = 0; i < static_cast<int>(q.lungo / PASSO_ASSE); ++i) curva.push_back(q.raggio != 0 ? 1.0f / q.raggio : 0.0f), pend.push_back(q.pendenza * 0.01f);
+    if (curva.size() < 50) throw std::runtime_error("percorso troppo corto");
+    curva = liscia(liscia(curva, f.raccordo), f.raccordo), pend = liscia(liscia(pend, f.raccordo_quota), f.raccordo_quota);
     p.raccolta_ = liscia(liscia(curva, 90), 60);
-    double x = 0, y = 0, z = t["quota"].value_or(30.0), dir = 0;
+    double x = 0, y = 0, z = static_cast<double>(f.quota), dir = static_cast<double>(f.dir);
     for (std::size_t i = 0; i < curva.size(); ++i) {
         const float k = curva[i];
         p.sezioni_.push_back({{static_cast<float>(x), static_cast<float>(y), static_cast<float>(z)}, static_cast<float>(dir), k, std::atan(pend[i]),
                               std::clamp(-k * 13.0f, -0.07f, 0.07f)});   // in curva a sinistra si alza il lato destro
         x += std::cos(dir) * PASSO_ASSE, y += std::sin(dir) * PASSO_ASSE, z += static_cast<double>(pend[i]) * PASSO_ASSE, dir += static_cast<double>(k) * PASSO_ASSE;
     }
+    return p;
+}
+
+Percorso Percorso::rovescio() const {
+    Percorso p = *this;
+    std::reverse(p.sezioni_.begin(), p.sezioni_.end()), std::reverse(p.raccolta_.begin(), p.raccolta_.end());
+    for (Sezione& q : p.sezioni_) q.dir += std::numbers::pi_v<float>, q.curva = -q.curva, q.pendenza = -q.pendenza, q.inclinazione = -q.inclinazione;
+    for (float& k : p.raccolta_) k = -k;
     return p;
 }
 

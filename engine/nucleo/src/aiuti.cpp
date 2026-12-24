@@ -6,6 +6,9 @@
 namespace octane {
 
 namespace {
+constexpr double RILASCIO = 1.0;       // s senza pedali prima di allungare la marcia: prima di una curva serve quella che c'è
+constexpr double SCALATA = 0.65;       // quota del regime di cambiata a cui guarda chi scala in frenata
+constexpr double IN_CURVA = 0.40, CODA_PARTE = 1.20;   // quote della deriva di picco: le scalate si finiscono prima di girare
 constexpr double GAS_A_FONDO = 0.90;   // oltre, il pedale preme lo scatto in basso dell'automatico
 }
 
@@ -57,6 +60,8 @@ int Pilota::marcia(const ComandiGiocatore& g, const Veicolo& auto_, double dt) {
     const Scheda& s = auto_.scheda();
     const StatoVeicolo& st = auto_.stato();
     const int ultima = static_cast<int>(s.trasmissione.rapporti.size());
+    const bool frena = g.freno > 0.02;
+    rilascio_ = frena || g.gas > 0.05 ? 0.0 : rilascio_ + dt;
     if (g.cambio != 0) {
         marcia_ = std::clamp(marcia_ + g.cambio, -1, ultima);
         attesa_ = 1.5;   // la scelta del giocatore vale più dell'automatismo
@@ -71,15 +76,23 @@ int Pilota::marcia(const ComandiGiocatore& g, const Veicolo& auto_, double dt) {
     // Il regime si legge dalla velocità dell'auto: una pattinata non fa cambiare
     const double w = std::max(0.0, st.u) / s.gomme.raggio;
     const double carico = 0.42 + 0.58 * std::clamp(g.gas, 0.0, 1.0);
+    // Chi ha la leva in mano non sale di marcia frenando, né appena alza il piede; e frenando scala prima, per uscire dalla curva già in tiro
+    double sale = carico, scende = carico;
+    if (s.trasmissione.tipo == TipoCambio::manuale) {
+        // Quanto lavorano già di lato le gomme dietro: 1 dove rendono di più. Lì il freno motore porta via la coda
+        const double coda = std::max(std::abs(st.ruote[PS].gomma.deriva), std::abs(st.ruote[PD].gomma.deriva)) / s.gomme.deriva_picco;
+        if (coda < CODA_PARTE && (frena || (rilascio_ > 0.0 && rilascio_ < RILASCIO))) sale = 1.0;   // solo per non andare fuori giri
+        if (coda < IN_CURVA && frena) scende = std::max(carico, SCALATA);
+    }
     // Certi automatici si muovono in seconda, e la prima la danno solo con il pedale a fondo
     const int bassa = s.trasmissione.tipo == TipoCambio::automatico && g.gas < GAS_A_FONDO ? std::min(s.trasmissione.parte_in, ultima) : 1;
     if (marcia_ < bassa) {
         marcia_ = bassa;
         attesa_ = 0.35;
-    } else if (marcia_ < ultima && w * auto_.rapporto(marcia_) > cambiate_[marcia_ - 1] * carico) {
+    } else if (marcia_ < ultima && w * auto_.rapporto(marcia_) > cambiate_[marcia_ - 1] * sale) {
         ++marcia_;
         attesa_ = 0.35;
-    } else if (marcia_ > bassa && w * auto_.rapporto(marcia_ - 1) < cambiate_[marcia_ - 2] * carico * 0.80) {
+    } else if (marcia_ > bassa && w * auto_.rapporto(marcia_ - 1) < cambiate_[marcia_ - 2] * scende * 0.80) {
         --marcia_;
         attesa_ = 0.35;
     }

@@ -9,6 +9,7 @@
 #include <stdexcept>
 
 #include "grafica/costa.hpp"
+#include "grafica/passo.hpp"
 #include "grafica/pista.hpp"
 #include "grafica/rumore.hpp"
 
@@ -25,8 +26,10 @@ float occhio_di_fianco(const Luogo& l, bool da_destra) { return l.ripresa().cors
 std::unique_ptr<Luogo> apri(const std::string& nome, const Percorso& p) {
     if (nome == "litoranea") return std::make_unique<Costa>(p, 1965);
     if (nome == "pista") return std::make_unique<Pista>(p, 1965);
+    if (Passo::e_un_passo(nome)) return std::make_unique<Passo>(Passo::giornata_di(nome, DATI + "/luoghi"));
     throw std::runtime_error("luogo sconosciuto «" + nome + "»");
 }
+Percorso percorso_di(const std::string& luogo) { return Passo::e_un_passo(luogo) ? Passo::giornata_di(luogo, DATI + "/luoghi").strada : Percorso::carica(DATI + "/luoghi/" + luogo + ".toml"); }
 std::string maiuscole(std::string s) {
     for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     return s;
@@ -111,12 +114,14 @@ void Mezzo::colloca(float s, double velocita, bool officina) {
     const StatoLiquidi prima = veicolo->stato().liquidi;
     const auto lamiera = veicolo->stato().urto.ammaccatura;
     const auto storta = veicolo->stato().urto.storta;
+    const auto& ruote = veicolo->stato().ruote;
+    const std::array<double, 4> caldi{ruote[0].freno, ruote[1].freno, ruote[2].freno, ruote[3].freno};
     veicolo = std::make_unique<Veicolo>(veicolo->scheda());   // nasce caldo e con il pieno
     StatoLiquidi ora = officina ? veicolo->stato().liquidi : prima;
     if (officina) ora.benzina = std::min(ora.benzina, std::max(prima.benzina, 10.0));
     veicolo->liquidi(ora);
-    if (!officina) veicolo->danni(lamiera, storta);
-    pilota = Pilota(pilota.aiuti()), in_linea = false;
+    if (!officina) veicolo->danni(lamiera, storta), veicolo->freni(caldi);
+    pilota = Pilota(pilota.aiuti()), in_linea = false, di_sotto = false, cade = 0;
     const auto q = p_.in(s);
     origine_ = p_.punto_a(s, corsia), dir0 = q.dir, posto = {s, corsia}, spostata = true;
     if (velocita > 1.0) {   // la marcia più alta che tiene il motore sopra i 1900 giri
@@ -194,7 +199,7 @@ std::span<const Barriera> Mezzo::barriere() {
         if (n == vicine_.size()) break;
         if (b.a <= posto.s - 9.0f || b.da >= posto.s + 9.0f) continue;
         const float k = 1.0f - q.curva * b.d;
-        linea(b.id, b.guardrail ? TipoBarriera::guardrail : TipoBarriera::scarpata, b.d, (b.da - posto.s) * k, (b.a - posto.s) * k);
+        linea(b.id, b.guardrail ? TipoBarriera::guardrail : b.pietra ? TipoBarriera::muro : TipoBarriera::scarpata, b.d, (b.da - posto.s) * k, (b.a - posto.s) * k);
     }
     return {vicine_.data(), n};
 }
@@ -242,7 +247,7 @@ Posa Mezzo::a_terra() const {
     const auto& st = veicolo->stato();
     const float c = std::cos(dir0), s = std::sin(dir0), x = F(st.x), y = F(st.y);
     V3 p{origine_.x + c * x - s * y, origine_.y + s * x + c * y, 0};
-    p.z = p_.punto_a(posto.s, posto.d).z;
+    p.z = p_.punto_a(posto.s, posto.d).z - cade;
     const auto q = p_.in(posto.s);
     return {giro_z(q.dir) * giro_y(-q.pendenza) * giro_x(q.inclinazione) * giro_z(dir0 + F(st.imbardata) - q.dir), p};
 }
@@ -250,7 +255,7 @@ Posa Mezzo::a_terra() const {
 // ---------------------------------------------------------------- la scena
 
 Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optional<Allestimento>& rivale, float partenza, double lancio, float davanti)
-    : percorso_(Percorso::carica(DATI + "/luoghi/" + luogo + ".toml")), luogo_(apri(luogo, percorso_)), io_(mia, percorso_, *luogo_, luogo_->ripresa().corsia_mia), piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")),
+    : percorso_(percorso_di(luogo)), luogo_(apri(luogo, percorso_)), io_(mia, percorso_, *luogo_, luogo_->ripresa().corsia_mia), piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")),
       medio_(Carattere::carica(DATI + "/caratteri/stampino16.fnt")), doppio_(piccolo_.doppio()), grande_(doppio_.doppio()), abitacolo_(Abitacolo::carica(DATI + "/abitacoli/" + mia.id + ".toml", piccolo_, medio_, mia.arredo)),
       palette_(Palette::carica(DATI + "/palette/tramonto.pal")), specchio_(abitacolo_.specchio.w, abitacolo_.specchio.h) {
     luogo_->carica_sprite(DATI + "/sprite");
@@ -275,6 +280,16 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
         rivale_->colloca(partenza + davanti, lancio);
     }
     io_.colloca(partenza, lancio);
+    passo_ = dynamic_cast<const Passo*>(luogo_.get());
+    if (passo_)
+        for (const auto& b : passo_->giornata().barili) {
+            Barile x;
+            const V3 p = percorso_.punto_a(b.s, b.d);
+            x.pieno = Passo::pieno(b), x.posto = x.prima = {b.s, b.d};
+            x.corpo.dati = x.pieno ? barile_acqua() : barile_vuoto(), x.corpo.x = static_cast<double>(p.x), x.corpo.y = static_cast<double>(p.y);
+            barili_.push_back(x);
+        }
+    pianta_teste();
     camera_d_ = luogo_->ripresa().corsia_mia * luogo_->ripresa().insegue, camera_dir_ = io_.dir0;
 }
 
@@ -292,9 +307,13 @@ void Guida::avanza(double dt, const ComandiGiocatore& g) {
         io_.passo(miei);
         if (rivale_) {
             rivale_->passo(suoi);
-            if (io_.spostata || rivale_->spostata) contatto_ = {}, io_.spostata = rivale_->spostata = false;
-            scontra(*io_.veicolo, io_.posto_comune(), *rivale_->veicolo, rivale_->posto_comune(), contatto_);
+            if (io_.spostata || rivale_->spostata) contatto_ = {};
         }
+        botto_da_ += PASSO;
+        if (!barili_.empty()) muovi_barili();
+        if (!teste_.empty()) batti_teste();
+        if (rivale_) scontra(*io_.veicolo, io_.posto_comune(), *rivale_->veicolo, rivale_->posto_comune(), contatto_), rivale_->spostata = false;
+        io_.spostata = false;
         if (direttore_) direttore_->dopo();
     }
     const auto& st = io_.veicolo->stato();
@@ -303,6 +322,8 @@ void Guida::avanza(double dt, const ComandiGiocatore& g) {
     camera_d_ += (io_.posto.d * luogo_->ripresa().insegue - camera_d_) * molle;
     const V3 da = percorso_.punto_a(io_.posto.s - 4.0f, camera_d_), verso = percorso_.punto_a(io_.posto.s + 12.0f, camera_d_ * 0.8f);
     camera_dir_ += std::remainder(std::atan2(verso.y - da.y, verso.x - da.x) - camera_dir_, 2 * PIG) * molle;
+    if (!io_.di_sotto) dal_ciglio_.reset();
+    else if (!dal_ciglio_ && vista_ == Inquadratura::inseguimento) dal_ciglio_ = sguardo();
     vdado_ += h * (-26.0f * std::sin(dado_) - 1.6f * vdado_ + 2.6f * std::clamp(F(st.ay), -9.0f, 9.0f)), dado_ = std::clamp(dado_ + h * vdado_, -1.2f, 1.2f);
     for (Sbuffo& f : fumo_) f.eta += h, f.p.z += h * 0.55f, f.raggio += h * (0.75f - 0.45f * f.eta / f.vita), f.p.y += h * 0.35f;
     std::erase_if(fumo_, [](const Sbuffo& f) { return f.eta > f.vita; });
@@ -319,6 +340,109 @@ void Guida::avanza(double dt, const ComandiGiocatore& g) {
     }
     if (rivale_ && (fuori(*luogo_, rivale_->posto.d) || std::abs(distacco()) > 160.0f || rivale_->posto.s > percorso_.lunghezza() - 100.0f))
         rivale_->colloca(std::clamp(io_.posto.s + 25.0f, 5.0f, percorso_.lunghezza() - 110.0f), std::max(0.0, st.u), true);
+}
+
+void Guida::muovi_barili() {
+    const std::array<Mezzo*, 2> chi{&io_, rivale_.get()};
+    for (Barile& b : barili_) {
+        if (b.sotto) continue;
+        std::array<bool, 2> qui{};
+        for (std::size_t k = 0; k < 2; ++k) {
+            qui[k] = chi[k] && std::abs(chi[k]->posto.s - b.posto.s) < 7.0f && std::abs(chi[k]->posto.d - b.posto.d) < 6.0f;
+            if (!qui[k] || chi[k]->spostata) b.contatti[k] = {};
+        }
+        if (!qui[0] && !qui[1] && b.corpo.fermo()) continue;
+        const auto q = percorso_.in(b.posto.s);
+        const double c = std::cos(static_cast<double>(q.dir)), s = std::sin(static_cast<double>(q.dir)), sale = std::tan(static_cast<double>(q.pendenza)), pende = std::tan(static_cast<double>(q.inclinazione));
+        octane::avanza(b.corpo, {std::abs(b.posto.d) < percorso_.corsia ? 1.0 : 0.62, sale * c - pende * s, sale * s + pende * c});
+        for (const Luogo::Bordo& r : luogo_->bordi()) {
+            if (r.a <= b.posto.s - 1.5f || r.da >= b.posto.s + 1.5f || std::abs(r.d - b.posto.d) > 2.0f) continue;
+            const V3 w = percorso_.punto_a(b.posto.s, r.d);
+            const double lato = r.d < 0 ? 1.0 : -1.0;
+            Barriera x{r.id, r.guardrail ? TipoBarriera::guardrail : r.pietra ? TipoBarriera::muro : TipoBarriera::scarpata, static_cast<double>(w.x), static_cast<double>(w.y), -s * lato, c * lato};
+            const double da = static_cast<double>(r.da - b.posto.s), a = static_cast<double>(r.a - b.posto.s);
+            x.da = r.d < 0 ? da : -a, x.a = r.d < 0 ? a : -da;
+            rimbalza(b.corpo, x);
+        }
+        for (std::size_t k = 0; k < 2; ++k) {
+            if (qui[k] && batte(k, b.corpo, b.contatti[k]) && b.colpito < 0) b.colpito = static_cast<int>(k);
+        }
+        b.posto = percorso_.proietta(F(b.corpo.x), F(b.corpo.y), b.posto.s);
+        const V3 da = percorso_.punto_a(b.prima.s, b.prima.d);
+        b.volo = std::max(b.volo, std::hypot(b.corpo.x - static_cast<double>(da.x), b.corpo.y - static_cast<double>(da.y)));
+        b.sotto = fuori(*luogo_, b.posto.d);
+    }
+}
+
+bool Guida::batte(std::size_t chi, Sciolto& corpo, ContattoSciolto& c) {
+    const Mezzo& m = chi == 0 ? io_ : *rivale_;
+    const bool prima = c.attivo;
+    travolgi(*m.veicolo, m.posto_comune(), corpo, c);
+    if (!c.attivo || prima) return false;
+    if (chi == 0) ++botti_, botto_ = c.arrivo, botto_da_ = 0;
+    return true;
+}
+
+void Guida::pianta_teste() {
+    const auto& bordi = luogo_->bordi();
+    for (const Luogo::Bordo& b : bordi) {
+        if (!b.guardrail && !b.pietra) continue;
+        for (const bool fine : {false, true}) {
+            const float capo = fine ? b.a : b.da;
+            if (capo <= 0 || capo >= percorso_.lunghezza() - 1) continue;
+            const auto prosegue = [&](const Luogo::Bordo& x) { return x.d * b.d > 0 && std::abs((fine ? x.da : x.a) - capo) < 0.5f; };
+            if (std::any_of(bordi.begin(), bordi.end(), prosegue)) continue;
+            Testa t;
+            t.corpo.dati = paracarro(), t.corpo.dati.altezza = 0.75, t.corpo.dati.raggio = b.pietra ? 0.24 : 0.12;
+            // un poco dietro il filo: chi striscia lungo il muretto e arriva alla fine non ci si impunta
+            const float r = F(t.corpo.dati.raggio);
+            t.posto = {capo + (fine ? -r : r), b.d + (b.d > 0 ? 1.0f : -1.0f) * (r + 0.06f)};
+            const V3 p = percorso_.punto_a(t.posto.s, t.posto.d);
+            t.corpo.x = static_cast<double>(p.x), t.corpo.y = static_cast<double>(p.y);
+            teste_.push_back(t);
+        }
+    }
+}
+
+void Guida::batti_teste() {
+    const std::array<Mezzo*, 2> chi{&io_, rivale_.get()};
+    for (Testa& t : teste_)
+        for (std::size_t k = 0; k < 2; ++k) {
+            const bool qui = chi[k] && std::abs(chi[k]->posto.s - t.posto.s) < 7.0f && std::abs(chi[k]->posto.d - t.posto.d) < 6.0f;
+            if (!qui || chi[k]->spostata) t.contatti[k] = {};
+            if (qui) batte(k, t.corpo, t.contatti[k]);
+        }
+}
+
+bool Guida::tocca(std::size_t chi) const {
+    const auto attivo = [&](const auto& x) { return x.contatti[chi].attivo; };
+    return std::any_of(barili_.begin(), barili_.end(), attivo) || std::any_of(teste_.begin(), teste_.end(), attivo);
+}
+
+void Guida::tira_su(bool mia, float da) {
+    Mezzo& m = mia ? io_ : *rivale_;
+    auto lamiera = m.veicolo->stato().urto.ammaccatura;
+    for (const std::size_t k : {MUSO_S, MUSO_D, FIANCO_AS, CODA_D}) lamiera[k] = std::min(0.45, lamiera[k] + 0.05);
+    const auto acceso = m.veicolo->stato().liquidi;
+    m.colloca(da, 0.0, false);
+    m.veicolo->liquidi(acceso), m.veicolo->danni(lamiera, {});   // la lamiera resta segnata, le ruote no: si deve poter finire la corsa
+    if (mia) camera_dir_ = percorso_.in(m.posto.s).dir, camera_d_ = m.posto.d * luogo_->ripresa().insegue;
+}
+
+void Guida::metti_barili(std::vector<Luogo::Comparsa>& scena, const Sguardo& g, bool di_fianco) const {
+    for (const Barile& b : barili_) {
+        if (b.sotto || std::abs(b.posto.s - io_.posto.s) > 220) continue;
+        scena.push_back({b.posto.s, [this, &b, g, di_fianco](Tela& t, int fondo) {
+            V3 p{F(b.corpo.x), F(b.corpo.y), percorso_.punto_a(b.posto.s, b.posto.d).z};
+            auto q = g.proietta(p);
+            if (di_fianco) {
+                const float lato = da_destra() ? -1.0f : 1.0f, dist = lato * (occhio_di_fianco(*luogo_, da_destra()) - b.posto.d);
+                if (dist < 1.5f) return;
+                q.lontano = dist, q.misura = g.focale / dist, q.x = g.cx - lato * (b.posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + scala_sprite::QUOTA_BASSA * q.misura;
+            }
+            if (q.lontano > 1.2f && std::abs(q.x) < 2000) passo_->incolla_barile(t, q.x, q.y, q.misura, b.corpo.caduta > 0.7, b.corpo.angolo, b.pieno, ombra_, fondo);
+        }, b.posto.d > io_.posto.d, b.posto.d, 0.45f});
+    }
 }
 
 // Le gomme che slittano: uno sbuffo dietro ogni ruota motrice, tanto più fitto quanto più lavoro si perde
@@ -370,14 +494,17 @@ void Guida::incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const {
 // In gara chi guarda di fianco tiene dentro tutte e due le auto finché può, e poi sta con chi gioca
 float Guida::centro_fianco() const {
     if (!direttore_) return io_.posto.s;
-    return io_.posto.s + (rivale_ ? std::clamp(2.4f + distacco() * 0.5f, -3.8f, 4.2f) : 2.0f);   // un po' avanti: alla partenza il muso di chi sta dietro spunta
+    if (!rivale_) return io_.posto.s + 2.0f;
+    const float d = distacco(), solo = std::clamp((std::abs(d) - 9.0f) / 6.0f, 0.0f, 1.0f);   // oltre i nove metri l'altra è fuori quadro: si torna su chi gioca
+    return io_.posto.s + std::lerp(std::clamp(2.4f + d * 0.5f, -3.8f, 4.2f), 2.0f, solo);     // un po' avanti: alla partenza il muso di chi sta dietro spunta
 }
 
 Sguardo Guida::sguardo() const {
     const V3 p = io_.a_terra().t;
     const auto& st = io_.veicolo->stato();
     const auto q = percorso_.in(io_.posto.s);
-    const float yaw = io_.imbardata(), quota = q.p.z;
+    if (dal_ciglio_ && vista_ == Inquadratura::inseguimento) return *dal_ciglio_;
+    const float yaw = io_.imbardata(), quota = q.p.z - (vista_ == Inquadratura::abitacolo ? io_.cade : 0.0f);
     Sguardo g;
     if (vista_ == Inquadratura::abitacolo) {   // gli occhi stanno nella cassa: se il muso affonda, l'orizzonte sale
         const V3 o = io_.modello.occhio_guida() + abitacolo_.occhio;
@@ -418,7 +545,7 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     const auto& st = m.veicolo->stato();
     const float yaw = m.imbardata(), centro = F(m.veicolo->braccio_ant()) - m.modello.passo * 0.5f;
     V3 p = m.a_terra().t + V3{std::cos(yaw), std::sin(yaw), 0} * centro;
-    p.z = percorso_.in(m.posto.s).p.z;
+    p.z = percorso_.in(m.posto.s).p.z - m.cade;
     auto q = g.proietta(p);
     if (q.lontano < 1.2f) return;
     float ang = std::remainder(yaw - std::atan2(p.y - g.pos.y, p.x - g.pos.x), 2 * PIG);
@@ -442,14 +569,15 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
 }
 
 Luogo::Comparsa Guida::comparsa(const Mezzo& m, const Sguardo& g, bool alta) const {
-    return {m.posto.s, [this, &m, g, alta](Tela& t, int fondo) { incolla(t, m, g, alta, fondo); }};
+    return {m.posto.s, [this, &m, g, alta](Tela& t, int fondo) { incolla(t, m, g, alta, fondo); }, false, m.posto.d};
 }
 
 // Lo specchietto è una seconda vista del mondo, piccola, girata all'indietro: ci si vede davvero chi sta dietro. A scambiare destra e sinistra pensa l'abitacolo
 void Guida::rifletti() {
     const Sguardo g = retrovisore();
     std::vector<Luogo::Comparsa> v;
-    if (rivale_ && distacco() < 1.0f && distacco() > -120.0f) v.push_back(comparsa(*rivale_, g, false));
+    if (rivale_ && (passo_ || (distacco() < 1.0f && distacco() > -120.0f))) v.push_back(comparsa(*rivale_, g, false));   // sul Passo chi sta davanti può essere dietro, una traversa più giù
+    metti_barili(v, g, false);
     luogo_->disegna(specchio_, g, io_.posto.s, tempo_, ombra_, std::move(v));
 }
 
@@ -498,7 +626,7 @@ QuadroSonoro Guida::suono() const {
     if (rivale_) ascolta(*rivale_, q.auto_[1], false);
     else q.auto_[1].volume = 0;
     q.vento = std::hypot(io_.veicolo->stato().u, io_.veicolo->stato().v) * (dentro ? 0.7 : 1.0);
-    q.urti = io_.veicolo->stato().urto.urti, q.colpo = io_.veicolo->stato().urto.velocita;
+    q.urti = io_.veicolo->stato().urto.urti + botti_, q.colpo = botto_da_ < 0.3 ? 0.6 * botto_ : io_.veicolo->stato().urto.velocita;
     return q;
 }
 
@@ -549,12 +677,17 @@ void Guida::disegna_scena(Tela& t) {
     if (rivale_) scena.push_back(comparsa(*rivale_, g, !dentro && !fianco));
     if (!dentro) scena.push_back(comparsa(io_, g, !fianco));
     if (fianco) {
+        metti_barili(scena, g, true);
         if (rivale_ && rivale_->posto.d < io_.posto.d) std::swap(scena[0], scena[1]);   // prima chi sta più lontano da chi guarda
         if (rivale_) scena[0].oltre = true;
         scena.push_back({io_.posto.s, [this, g](Tela& u, int) { for (std::size_t i = 0; i < fumo_.size(); ++i) incolla_fumo(u, g, i); }});
         luogo_->disegna_fianco(t, g, centro_fianco(), occhio_di_fianco(*luogo_, da_destra()), tempo_, ombra_, std::move(scena));
     } else {
-        for (std::size_t i = 0; i < fumo_.size(); ++i) scena.push_back({percorso_.proietta(fumo_[i].p.x, fumo_[i].p.y, io_.posto.s).s, [this, g, i](Tela& u, int) { incolla_fumo(u, g, i); }});
+        for (std::size_t i = 0; i < fumo_.size(); ++i) {
+            const auto q = percorso_.proietta(fumo_[i].p.x, fumo_[i].p.y, io_.posto.s);
+            scena.push_back({q.s, [this, g, i](Tela& u, int) { incolla_fumo(u, g, i); }, false, q.d, 0.5f});
+        }
+        metti_barili(scena, g, false);
         luogo_->disegna(t, g, io_.posto.s - (dentro ? 0.0f : 8.5f), tempo_, ombra_, std::move(scena));
     }
     if (dentro) {

@@ -4,6 +4,7 @@
 
 #include <array>
 #include <functional>
+#include <future>
 #include <map>
 #include <memory>
 #include <optional>
@@ -16,6 +17,7 @@
 #include "grafica/foglio.hpp"
 #include "grafica/pista.hpp"
 #include "legenda.hpp"
+#include "gara_passo.hpp"
 #include "partita.hpp"
 #include "piloti.hpp"
 #include "usato.hpp"
@@ -24,9 +26,9 @@ namespace octane {
 
 class Garage {
 public:
-    enum class Stanza { piazzale, officina, banco, pista, diario, usato };
+    enum class Stanza { piazzale, officina, banco, pista, diario, usato, passo };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
-    enum class Uscita { resta, da_solo, con_rivale, gara, comandi, chiudi };
+    enum class Uscita { resta, da_solo, con_rivale, gara, passo, comandi, chiudi };
 
     explicit Garage(Partita& p);
 
@@ -45,6 +47,9 @@ public:
     bool firma() const { return firma_; }       // il documento è sul tavolo, da firmare
     void risultato(const Gara& g);              // la gara è finita: si pagano i conti e si stampa lo scontrino
     const Palette& palette() const { return palette_; }
+    std::unique_ptr<GaraPasso> corsa_sul_passo();   // quella che si è scelta, pronta alla partenza
+    void risultato(const GaraPasso& g);
+    void verso(bool salita) { salita_ = salita; }
     QuadroSonoro suono() const;                 // il mare, la folla, il motore al banco
 
     // Per le foto e le prove: mette in scena senza passare dai tasti e aspetta che tutto sia fermo
@@ -70,6 +75,8 @@ private:
     enum class Genere { pezzo, taratura, punto, ricambio, vernice, stile, ripara, revisione, guasto, benzina };
     enum Linguetta { MOTORE, TRASMISSIONE, TELAIO, CARROZZERIA, TARATURE, RICAMBI, STILE, SERVIZI, LINGUETTE };
     struct Voce_officina { Genere genere; int indice; Linguetta linguetta; std::string nome, id, icona; int alzata = 0; };
+    const Rivale& compagno_di_oggi() const;
+    std::string compagno_nome() const;
     void elenca();                              // rifà voci_ per l'auto attiva
     const Voce_officina& qui() const { return voci_[static_cast<std::size_t>(voce_)]; }
     bool guarda(Genere g) const { return !voci_.empty() && qui().genere == g; }
@@ -147,6 +154,26 @@ private:
     void foglio_rosa(Tela& t, int x, int y, const Esemplare& e, const std::string& proprietario, const Tinte& tinte, bool firmato, double t400);
     void confronto(Tela& t);
     void scontrino(Tela& t);
+    void foglietto(Tela& t, const Rettangolo& q);
+    void timbro(Tela& t, const Rettangolo& q, const std::string& esito, bool buono);
+    void in_posa(Tela& t, const Esemplare& chi, const Tinte& tinte, float gradi, int bordo, float misura, int terra);   // di fianco, ferma. bordo: dove finisce la coda; zero: in mezzo
+    void ritratto(Tela& t, const Rivale& r, const Esemplare& lei, const std::string& frase, int esito, const std::string& nota, std::uint8_t tono);
+    void fila(Tela& t, bool passo);
+    // Il Passo (garage_passo.cpp)
+    int codice_del_giorno() const;
+    Passo& monte();                             // la strada di oggi, nel verso scelto
+    const TempoMonte* stima(const std::string& chiave, const Allestimento& a, double curve, bool aspetta);
+    const TempoMonte* stima_mia(bool aspetta = false);
+    const TempoMonte* stima_sua(bool aspetta = false);
+    const TempoMonte* stima_stradale(bool aspetta = false);
+    bool accetta_lassu() const;
+    int tetto_lassu();
+    int posta_lassu();
+    std::string su_e_giu() const;
+    void premi_passo(Tasto t);
+    void disegna_passo(Tela& t);
+    void carta_del_passo(Tela& t);
+    void foglio_dei_tempi(Tela& t);
     bool accetta() const;                       // il rivale scelto ci sta
     int tetto() const;                          // la posta più alta che accetta; -1 se i tempi non si sanno ancora
     void lavagna(Tela& t);
@@ -188,6 +215,23 @@ private:
         Esemplare mia, sua;                     // le auto che hanno corso: dopo il libretto non sono più quelle di adesso
     };
     std::optional<Scontrino> scontrino_;
+
+    struct Cronaca {                            // com'è andata sul Passo
+        FoglioPasso io, lui;
+        Incasso soldi;
+        bool vinta = false, contro = false, ritirato = false, salita = true, record = false;
+        std::string chi;
+        int codice = 0, giorno = 0, barili = 0;
+        double metri = 0, prima = 0;            // prima: il tempo da battere con quest'auto su questa strada
+        TempoMonte stradale;
+        Esemplare mia, sua;
+    };
+    std::optional<Cronaca> cronaca_;
+    std::array<std::unique_ptr<Passo>, 2> monti_;   // discesa e salita
+    int monte_codice_ = -1;
+    bool salita_ = true;
+    std::map<std::string, std::shared_future<TempoMonte>> stime_;
+    bool strada_ = false, in_due_ = false;      // nel piazzale: si sta scegliendo se uscire da soli o in due
 
     std::optional<Esemplare> ospite_;           // l'auto che si guarda quando non è quella attiva
     std::vector<Annuncio> annunci_;

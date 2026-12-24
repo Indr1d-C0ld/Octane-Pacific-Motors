@@ -1,0 +1,82 @@
+#pragma once
+// La corsa sul Passo: dal via dato a braccia all'arrivo, 1.350 metri di tornanti, da soli o contro un rivale. Vince chi arriva prima. Chi finisce di sotto
+// viene tirato su e riparte da fermo; chi parte prima del via paga due secondi. Il tempo di riferimento è quello della pattuglia della Stradale.
+
+#include <array>
+#include <optional>
+#include <string>
+
+#include "gara.hpp"
+#include "monte.hpp"
+#include "grafica/passo.hpp"
+
+namespace octane {
+
+// Il foglio di corsa di uno dei due. Tempi in secondi dal via; zero se non ci è arrivato
+struct FoglioPasso {
+    bool partito = false, falsa = false, pulita = true;       // pulita: non ha toccato niente e nessuno
+    double reazione = 0, arrivo = 0;
+    std::array<double, 3> intertempi{};                       // a un quarto, a metà, a tre quarti
+    double kmh_max = 0, tornante_max = 0;                     // la velocità minima tenuta in un tornante, nel migliore
+    double indietro = 0;                                      // m: quanto è stato dietro, al massimo
+    int tornanti = 0, voli = 0, soccorsi = 0, barili_presi = 0, barili_schivati = 0;
+    double tempo() const { return arrivo > 0 ? arrivo + (falsa ? PENALE : 0) : 0; }
+    static constexpr double PENALE = 2;
+};
+
+class GaraPasso : public Direttore {
+public:
+    enum class Fase { in_linea, braccia, corsa, frenata, finita };
+
+    // sua: chi corre contro, nessuno se si corre contro il tempo. curve e mano: come guida. seme: stessa corsa, stesso seme, stesso risultato
+    GaraPasso(const Allestimento& mia, const std::optional<Allestimento>& sua, double curve, const Mano& mano, int codice, bool salita, std::uint32_t seme);
+
+    void avanza(double dt, const ComandiGiocatore& g, bool molla);   // molla: si è appena lasciata la frizione
+    void disegna(Tela& t, const std::string& nome_rivale, bool strumenti = true);
+    void stradale(const TempoMonte& t) { stradale_ = t; }     // il tempo da battere, quando si sa
+
+    Guida& guida() { return guida_; }
+    const Guida& guida() const { return guida_; }
+    const Montagna::Giornata& giornata() const { return guida_.passo()->giornata(); }
+    Fase fase() const { return fase_; }
+    bool finita() const { return fase_ == Fase::finita; }
+    const FoglioPasso& mio() const { return fogli_[0]; }
+    const FoglioPasso& suo() const { return fogli_[1]; }
+    bool vinta() const;                                       // da soli: arrivato prima della Stradale, se si sa quanto ci mette
+    double orologio() const { return std::max(0.0, t_ - via_); }
+    double media() const { return mio().arrivo > 0 ? static_cast<double>(giornata().arrivo - giornata().partenza) / mio().arrivo * 3.6 : 0; }
+    double volo_di_un_barile() const;                         // m: il più lontano di quelli presi da chi gioca
+    int aiuti_usati() const { return aiuto_; }                // il livello più comodo tenuto in corsa: 2 se si è guidato sempre da esperti
+    bool dal_posto_di_guida() const { return dentro_; }       // dal via all'arrivo
+    void salta() { if (fase_ == Fase::frenata) fase_ = Fase::finita; }
+    void soccorso();                                          // chi si è messo male si fa tirare su: costa tempo
+    std::string messaggio() const;
+    QuadroSonoro suono() const;
+    // Per le prove e le foto: anche l'auto di chi gioca la guida uno scalatore
+    ComandiGiocatore da_sola(double curve);
+
+private:
+    void prima(ComandiGiocatore& miei, ComandiGiocatore& suoi) override;
+    void dopo() override;
+    void segui(std::size_t k, Mezzo& m);
+    void annota(const std::string& s, double quanto = 2.6) { detto_ = s, detto_fino_ = t_ + quanto; }
+
+    Guida guida_;
+    Mano mano_;
+    std::optional<Scalatore> lui_, io_;
+    TempoMonte stradale_;
+    Fase fase_ = Fase::in_linea;
+    double t_ = 0, braccia_ = 0, via_ = 0, stacco_suo_ = 0, regime_mio_ = 0, regime_suo_ = 0, fine_ = 0, detto_fino_ = 0, fermo_ = 0;
+    std::array<FoglioPasso, 2> fogli_{};
+    std::array<float, 2> s_{};                                // il muso, m lungo la strada, al passo di prima
+    std::array<double, 2> giu_{}, minima_{};                  // da quanto è di sotto, s; la velocità più bassa nel tornante che sta facendo
+    std::array<std::size_t, 2> tornante_{}, barile_{};        // il prossimo
+    std::string detto_;
+    int aiuto_ = 2;
+    bool molla_ = false, dentro_ = true, c_e_rivale_;
+};
+
+// La strada vista dall'alto, come su una carta topografica: tornanti, barili, partenza e arrivo. s_mio e s_suo negativi: nessuno
+void pianta(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float s_mio, float s_suo, const std::vector<Barile>* barili = nullptr);
+
+}  // namespace octane
