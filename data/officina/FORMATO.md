@@ -46,7 +46,7 @@ scelte = [
 - `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie. Se accende in un altro ordine, o ha un altro numero di cilindri, `scoppi` lo dice: cambia la voce.
 - `figura`: il disegno sul motore del banco prova. Anche la scelta di serie può averne uno.
   - Scarichi: 0 di serie, 1 doppio, 2 tubolare. Per le camme, 0–2 dicono quanto zoppica il minimo.
-  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile), 21 quadricorpo a teiera con il filtro a vassoio (Mercury 256), 22 padella dorata con il becco (Ford 312), 23 due teiere sotto un filtro basso a costole (312 codice E), 24 McCulloch con la puleggia a diametro variabile (312 codice F), 25 due Carter con i condotti corti incrociati (Max Wedge), 26 coperchio cromato con l'elemento aperto (Chevrolet SS 350), 27 padella blu con due prese a coda di pesce (Mercury 390 GT)
+  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile), 21 quadricorpo a teiera con il filtro a vassoio (Mercury 256), 22 padella dorata con il becco (Ford 312), 23 due teiere sotto un filtro basso a costole (312 codice E), 24 McCulloch con la puleggia a diametro variabile (312 codice F), 25 due Carter con i condotti corti incrociati (Max Wedge), 26 coperchio cromato con l'elemento aperto (Chevrolet SS 350), 27 padella blu con due prese a coda di pesce (Mercury 390 GT), 28 padella d'oro bassa e larga (Ford 390 Special), 29 tre Rochester, ognuno con il suo filtro tondo (Oldsmobile L69), 30 tre Holley sotto il coperchio cromato a triangolo (Corvette L71), 31 Stromberg a due bocche sotto un pentolone nero a bagno d'olio (Dodge 270), 32 doppio corpo piccolo con il filtro alto a bagno d'olio (Ford 221 del '40)
 
 ### Tarature
 
@@ -131,9 +131,9 @@ Un campo, un pezzo, una zona o una voce d'arredo sconosciuti fermano il programm
 | Mustang 1965 | GT350: 306 CV, Holley 715, Tri-Y, bracci spostati; Paxton, potenza e prezzo (B) | [Shelby Mustang](https://en.wikipedia.org/wiki/Shelby_Mustang), [Silodrome](https://silodrome.com/), [RM Sotheby's](https://rmsothebys.com/) |
 | Daytona 1969 | 440 Magnum 375 CV, Hemi 425 CV, 503 esemplari, Dana 60 con ponte 4,10 (B) | [Dodge Charger Daytona](https://en.wikipedia.org/wiki/Dodge_Charger_Daytona), [Muscle Car Club](https://musclecarclub.com/) |
 | Deuce Coupe 1932 | Olds 303, Chevrolet 283 e 327 (B, Wikipedia); potenza e prezzo delle teste Ardun, prezzo del S.Co.T. (B) | [Wikipedia](https://en.wikipedia.org/), [Undiscovered Classics](https://undiscoveredclassics.com/), [TorqTalk](https://torqtalk.com/) |
-| Bel Air 1955 | 146 → 530 | 1500 → 1333 | 11,6 → 4,6 | 17,55 → 11,97 | 126 → 199 | 176 → 241 | 50,0 → 39,2 | 0,68 → 0,84 |
-| Impala 1958 | 172 → 575 | 1711 → 1574 | 11,3 → 5,0 | 17,66 → 12,33 | 128 → 193 | 178 → 282 | 49,6 → 41,2 | 0,67 → 0,82 |
-| Belvedere 1958 | 247 → 552 | 1751 → 1550 | 8,5 → 5,1 | 16,01 → 12,62 | 140 → 193 | 196 → 290 | 53,0 → 41,4 | 0,66 → 0,86 |
+| Bel Air 1955 | potenze e regimi di 265, 283 e 327 (B) | [Over-Drive](https://over-drive-magazine.com/) |
+| Impala 1958 | 348 da 250, 280 e 315 CV, 409, optional del 1958 (A e B) | Hot Rod, dicembre 1957, e Motor Life, gennaio 1958, su [Over-Drive](https://over-drive-magazine.com/document/1958-chevrolet-348-road-test-hot-rod-magazine/) e [55-57chevys](https://www.55-57chevys.com/articles/580/58sty1.html) |
+| Belvedere 1958 | 350 Golden Commando, iniezione Bendix, 361, 383, 413 e 426 (B) | [Over-Drive](https://over-drive-magazine.com/2026/02/04/1958-plymouth-fact-sheet/); le altre sono accanto ai pezzi |
 | GTO 1966 | 389 Tri-Power, 421 HO da 376 CV, rapporti, ponti e prezzi degli optional (B) | [Over-Drive](https://over-drive-magazine.com/2023/02/17/1966-pontiac-mid-size-cars-fact-sheet), musclecarfacts.com |
 | Charger 1966 | prezzi di Sure-Grip, dischi, cerchi e vetri; rapporti dell'A-833, ponti del Dana 60, 383 (B) | [Over-Drive](https://over-drive-magazine.com/2024/07/18/1966-dodge-mid-size-cars-fact-sheet/), [Ate Up With Motor](https://ateupwithmotor.com/model-histories/dodge-charger-1966-1967/) |
 
@@ -146,7 +146,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le ventiquattro auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le trenta auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -174,6 +174,12 @@ Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le ventiqu
 | Polara 500 1962 | 247 → 619 | 1565 → 1394 | 8,2 → 4,8 | 15,55 → 12,10 | 149 → 202 | 209 → 299 | 53,7 → 43,2 | 0,64 → 0,78 |
 | Camaro SS 350 1967 | 215 → 646 | 1422 → 1436 | 8,7 → 4,7 | 15,91 → 11,87 | 145 → 207 | 187 → 320 | 48,6 → 47,0 | 0,74 → 0,93 |
 | Cougar XR-7 GT 1967 | 221 → 497 | 1583 → 1355 | 8,3 → 4,7 | 15,80 → 12,25 | 146 → 191 | 199 → 288 | 46,6 → 41,3 | 0,74 → 0,84 |
+| Ford De Luxe 1940 | 78 → 467 | 1390 → 1531 | 21,5 → 4,7 | 21,24 → 12,73 | 100 → 176 | 137 → 232 | 55,8 → 48,3 | 0,62 → 0,84 |
+| Custom Royal Lancer 1955 | 148 → 663 | 1676 → 1599 | 13,8 → 5,3 | 19,25 → 12,49 | 119 → 197 | 169 → 214 | 52,0 → 44,4 | 0,67 → 0,83 |
+| Thunderbird 1961 | 189 → 674 | 1896 → 1658 | 10,9 → 5,3 | 17,32 → 12,41 | 130 → 202 | 190 → 285 | 56,7 → 50,6 | 0,68 → 0,85 |
+| Savoy 413 1962 | 316 → 485 | 1560 → 1442 | 6,9 → 4,0 | 14,45 → 11,82 | 164 → 191 | 205 → 255 | 50,5 → 43,5 | 0,67 → 0,90 |
+| Oldsmobile 4-4-2 1966 | 292 → 571 | 1642 → 1544 | 8,1 → 4,6 | 15,34 → 12,02 | 154 → 198 | 195 → 254 | 50,4 → 44,0 | 0,74 → 0,79 |
+| Corvette 427 1968 | 353 → 711 | 1554 → 1256 | 6,5 → 4,0 | 14,08 → 10,95 | 168 → 222 | 221 → 334 | 43,6 → 37,3 | 0,75 → 0,98 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

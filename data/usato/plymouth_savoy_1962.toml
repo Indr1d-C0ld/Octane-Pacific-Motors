@@ -1,0 +1,156 @@
+# Plymouth Savoy 1962 col 413 Super Stock e il TorqueFlite a pulsanti. Fascia: grado B, dal progetto del parco.
+# Difetti: grado C, tre dal progetto del parco. Stranezze: tappi, olio, minimo, collettore freddo e riscaldamento assente da Motor Trend 8/1962 e Hot Rod 5/1962 (A); fari da Car Life 11/1961 (A); il resto C.
+versione = 1
+fascia = [700, 1700]
+rarita = 4
+km = [20000, 90000]
+
+[[difetto]]
+id = "molle_stanche"
+nome = "MOLLE VALVOLE CEDUTE"
+zona = "prova"
+segno = "Fino a cinquemila tira dritto, poi mitraglia e la lancetta della velocità resta dov'è."
+testo = "Troppi fuorigiri: le doppie molle non riportano più giù le valvole in tempo. Si cambiano tutte e sedici."
+costo = 60
+cambia = ["motore.massimo_giri * 0.89", "motore.potenza_hp * 0.94"]
+
+[[difetto]]
+id = "scocca_torta"
+nome = "SCOCCA SVERGOLATA"
+zona = "fuori"
+segno = "La porta di destra va alzata con la mano per chiuderla, e agli angoli del lunotto la vernice è a ragnatela."
+testo = "Centinaia di partenze a gas aperto hanno attorcigliato la cassa. Si salda, si rinforza e si tira in dima."
+costo = 220
+cambia = ["sospensioni_post.antiaffondamento * 0.75", "gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn * 1.12"]
+
+[[difetto]]
+id = "bielle_magre"
+nome = "CUSCINETTI DI BIELLA"
+zona = "cofano"
+segno = "Sull'astina, controluce, l'olio ha un velo che brilla come la porporina dei biglietti di Natale."
+testo = "È rame e piombo dei cuscinetti: chi correva ha saltato qualche cambio. Si rifanno prima che lo chieda l'albero."
+costo = 130
+attrezzo = "torcia"
+cambia = ["motore.massimo_giri * 0.93", "liquidi.olio_minimo_bar * 0.60", "liquidi.olio_valvola_bar * 0.80"]
+
+[[difetto]]
+id = "pistone_forato"
+nome = "PISTONE BRUCIATO"
+zona = "cofano"
+segno = "Dallo sfiato sul coperchio esce un soffio azzurro a tempo, e un cavo candela è molto più nuovo degli altri."
+testo = "Anticipo da pista con benzina da strada: un pistone ha ceduto sul bordo. Forgiato sì, ma non eterno."
+costo = 145
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90"]
+
+[[difetto]]
+id = "fascia_seconda"
+nome = "FASCIA DELLA SECONDA"
+zona = "prova"
+segno = "Premendo il tasto 2 a gas aperto il motore sale da solo per un momento, poi la spinta riprende."
+testo = "La fascia del kickdown slitta prima di stringere. Un giro di registro non basta più: va rifatta."
+costo = 70
+cambia = ["trasmissione.tempo_cambiata_s * 1.70", "trasmissione.rendimento * 0.96"]
+
+[[difetto]]
+id = "attacco_balestra"
+nome = "ATTACCO BALESTRA CREPATO"
+zona = "sotto"
+segno = "Davanti alla ruota dietro destra il bullone grosso ha scavato un'asola nel suo supporto."
+testo = "È la ruota che spinge di più, e il ferro lì è sottile. Una piastra saldata bene e se ne riparla fra anni."
+costo = 55
+cambia = ["sospensioni_post.sterzata_rollio * 1.50", "sospensioni_post.antiaffondamento * 0.80", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "pavimento"
+nome = "PAVIMENTO SFONDATO"
+zona = "dentro"
+segno = "Sotto il tappeto di gomma, dal lato di chi guida, il piede affonda di un dito e poi torna su."
+testo = "La gomma tiene l'acqua fuori, e quando non ci riesce la tiene dentro. Sotto c'è una lastra inchiodata."
+costo = 75
+
+[[normale]]
+zona = "sotto"
+segno = "Dietro le ruote davanti spuntano due flange quadrate larghe un palmo, chiuse con quattro bulloni l'una."
+testo = "Non è una riparazione: sono i tappi dello scarico, di fabbrica. In pista si tolgono, per strada si rimettono."
+
+[[normale]]
+zona = "cofano"
+segno = "A motore caldo il collettore d'aspirazione resta gelato, e nelle mattine umide si copre di brina."
+testo = "Il passaggio che scalda la miscela qui non c'è: più cavalli e più pazienza sotto i sette gradi."
+
+[[normale]]
+zona = "cofano"
+segno = "Manca un quarto d'olio, e il libretto del proprietario ne segna uno ogni due pieni, da sempre."
+testo = "I pistoni forgiati hanno giochi da corsa. Un quarto ogni cento miglia lo beveva anche quella nuova di Motor Trend."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla plancia ci sono tre tappi lisci e una griglia muta. Non arriva aria calda da nessuna parte."
+testo = "Radio, orologio e riscaldamento non sono spariti: chi l'ha ordinata non li ha voluti. Pesavano."
+
+[[normale]]
+zona = "dentro"
+segno = "La panca è di tela puntinata, per terra c'è gomma nera, e non si trova un pezzo di moquette nemmeno nel baule."
+testo = "È una Savoy: lo stesso arredo dei taxi e delle auto comunali. Il motore costava, il resto no."
+
+[[normale]]
+zona = "prova"
+segno = "In folle trema tutta, a mille giri; e appena si preme D dà uno strattone in avanti e vuole andare."
+testo = "Trecento gradi di camma non sanno stare fermi. Al semaforo si tiene il freno, e lo si tiene forte."
+
+[[normale]]
+zona = "fuori"
+segno = "I quattro fari sono di due misure: quelli di fuori sembrano di un'altra auto, più grande."
+testo = "Le lampade sono tutte uguali: cambia l'anello. A quelli di fuori ne hanno dato uno a gradini, enorme."
+
+[[normale]]
+zona = "fuori"
+segno = "Il filo cromato si ferma a metà della porta e ricomincia un metro e mezzo dopo, sul parafango."
+testo = "Non se n'è staccato un pezzo. La lama è disegnata così, davanti e dietro, con il vuoto in mezzo."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "PLYMOUTH '62, 413 Super Stock, coda alta, Bucron dietro. Vince. Vendo per matrimonio, non mio. Trattabile no."
+stato = [0.62, 0.86]
+storia = "Tre stagioni di quarti di miglio, tutti scritti a matita dietro il parasole. L'ultimo è cerchiato."
+colore = "bianco_ermine"
+pezzi = { gomme = "ATLAS BUCRON 9.00-14", ruote = "DA NEW YORKER FAMILIARE", traction = "TAMPONE ALTO", sicure = "SICURA SU R", accensione = "J-79 E CAVI D'ACCIAIO" }
+stile = { battaglia = "ROSSO SEGNALE", tinta_cerchi = "NERI" }
+prezzo = 1200
+
+[[annuncio]]
+chi = "vedova"
+testo = "Plymouth Savoy, due porte, pochi chilometri. Mio marito diceva che era un'auto tranquilla. Io non l'ho mai guidata."
+stato = [0.66, 0.92]
+storia = "In garage, sotto un lenzuolo stirato. Nel cassetto, undici coppe piccole avvolte nella carta di giornale."
+colore = "azzurro_pale"
+
+[[annuncio]]
+chi = "aviere"
+testo = "PLYMOUTH 1962. TRASFERITO. PARTENZA VENERDÌ. 413, AUTOMATICA, NIENTE RADIO. VISIBILE HANGAR 4 DOPO LE 1800."
+stato = [0.48, 0.78]
+storia = "Tre proprietari in quattro anni, tutti alloggiati nella stessa camerata. Le chiavi hanno la targhetta della base."
+colore = "grigio_pale"
+stile = { interni = "TELA MILITARE" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Savoy 1962, berlina economica, ideale per la famiglia attenta alle spese. Motore leggermente più grande del solito."
+stato = [0.52, 0.80]
+storia = "Permutata per una giardinetta. Il venditore che l'ha provata ha chiesto il pomeriggio libero."
+colore = "sabbia_sandstone"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Plymouth 413, cambio rifatto, valvole registrate da me. La scocca è quella che è. Chi capisce, capisce. No permute."
+stato = [0.35, 0.66]
+storia = "Usata come cavia per ogni idea dell'officina. Le idee buone sono ancora montate."
+colore = "grigio_primer"
+pezzi = { molle = "DA 305 LIBBRE", camme = "FASE ANTICIPATA", cambio = "REGOLATORE ALLEGGERITO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "SAVOY 62. MOTORE GROSSO, DUE CARBURATORI STORTI. NON SONO STORTI? MEGLIO. COM'È, DOV'È."
+stato = [0.10, 0.36]
+storia = "Arrivata sul carro con la targa di un altro Stato. Il cane del piazzale ci dorme sotto: è calda."

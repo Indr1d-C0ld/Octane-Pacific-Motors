@@ -20,7 +20,7 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 
 ## 2. Le auto
 
-![Le ventiquattro auto alla stessa scala](img/simulatore_auto.png)
+![Le trenta auto alla stessa scala](img/simulatore_auto.png)
 
 ![La stessa auto da più angolazioni](img/simulatore_vedute.png)
 
@@ -71,9 +71,9 @@ Sedici rampe da sedici toni: sistema, asfalto, neutro, terra, paglia, verde, cip
 
 Si cambiano con il tasto V.
 
-![I ventiquattro posti di guida](img/simulatore_abitacoli.png)
+![I trenta posti di guida](img/simulatore_abitacoli.png)
 
-Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Valiant, Imperial, Bel Air, Impala, Belvedere, Styleline, Oldsmobile, Falcon, Monterey, Fairlane e Polara non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
+Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Valiant, Imperial, Bel Air, Impala, Belvedere, Styleline, Oldsmobile, Falcon, Monterey, Fairlane, Polara, De Luxe, Lancer, Thunderbird del '61 e Savoy non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
 
 ## 6. Il garage
 
@@ -120,11 +120,11 @@ Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e q
 
 ## 9. I volti
 
-![I venticinque rivali, dal più lento al più veloce](img/piloti.png)
+![I trentuno rivali, dal più lento al più veloce](img/piloti.png)
 
 ![La schermata della sfida](img/pista_sfida.png)
 
-Busti di 168 × 164 pixel, venticinque piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
+Busti di 168 × 164 pixel, trentuno piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
 ## 10. I libretti
 

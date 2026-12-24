@@ -1,0 +1,88 @@
+# Posto di guida della Chevrolet Corvette Coupe 1968. Misure in pixel della tela, 960 × 540.
+# Contamiglia e contagiri in due pozzi tondi dietro il volante; in mezzo, su un pannello suo che scende nella consolle, i cinque strumenti piccoli:
+# olio e acqua sopra, amperometro, orologio e benzina sotto, poi la radio coricata, la leva e il freno a mano. Davanti a chi viaggia accanto c'è solo
+# l'imbottitura: il cassetto non esiste, stava in tre botole dietro i sedili. Disposizione dalle fotografie di Motor Trend, marzo 1968, p. 55, e di
+# Car Life, giugno 1968, p. 22 (A); quale strumento sta in quale posto, e le posizioni al pixel, a occhio: grado C.
+sguardo = [440, 206, 622]
+occhio = [0.05, 0.0, 0.04]
+esterno = [66, 304, 20]
+specchio = [676, 54, 176, 44]
+plancia = "nero"
+sopra = 338
+sotto = 470
+gruppo = [596, 366, 178, 104]
+gruppo_materia = "nero"
+radio = [622, 474, 126, 34]
+leva = [806, 492]
+statuina_x = 850
+
+[volante]           # sedici pollici, tre razze larghe d'acciaio satinato, una in basso; lo stemma con le bandiere nel mozzo
+x = 402
+y = 510
+r = 186
+spessore = 10
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 0
+stemma = "427"
+
+[[vetro]]           # parabrezza basso e molto inclinato
+punti = [[180, 60, 62], [1010, 52], [1010, 328], [212, 338, 26]]
+spessore = 7
+
+[[vetro]]           # la porta: niente deflettore, il primo anno
+punti = [[14, 62, 14], [112, 82, 40], [140, 336, 28], [14, 420, 10]]
+spessore = 6
+
+[[cupola]]          # una sola palpebra larga sopra i due pozzi
+punti = [[216, 361], [238, 328, 46], [560, 326, 46], [586, 361]]
+
+[[strumento]]
+tipo = "velocita"
+x = 336
+y = 410
+r = 46
+massimo = 160
+fondo = "nero"
+incassato = true
+
+[[strumento]]       # rosso da 6.500
+tipo = "giri"
+x = 466
+y = 410
+r = 46
+massimo = 7000
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "olio"
+x = 657
+y = 392
+r = 20
+
+[[strumento]]
+tipo = "acqua"
+x = 713
+y = 392
+r = 20
+
+[[strumento]]
+tipo = "ampere"
+x = 629
+y = 440
+r = 20
+
+[[strumento]]
+tipo = "orologio"
+x = 685
+y = 440
+r = 20
+
+[[strumento]]
+tipo = "benzina"
+x = 741
+y = 440
+r = 20

@@ -1,0 +1,167 @@
+[auto]
+nome = "Corvette Coupe"
+marca = "Chevrolet"
+allestimento = "427 L71 da 435 CV, tre doppio corpo Holley, Muncie M21 a 4 marce ravvicinate, ponte 3,70 Positraction, quattro dischi"
+anno = 1968
+indice = 82
+
+[motore]
+sigla = "V8 427 Turbo-Jet L71"
+cilindrata_cc = 6993
+cilindri = 8
+compressione = 11.0
+potenza_hp = 435
+potenza_giri = 5800
+coppia_lbft = 460
+coppia_giri = 4000
+resa = 0.80
+inerzia_kgm2 = 0.31
+minimo_giri = 800
+massimo_giri = 6500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.64, 1.27, 1.00]
+retromarcia = 2.26
+ponte = 3.70
+rendimento = 0.92
+tempo_cambiata_s = 0.35
+frizione_nm = 880
+autobloccante = true
+
+[telaio]
+massa_kg = 1554
+ripartizione_ant = 0.51
+passo_mm = 2489
+carreggiata_ant_mm = 1481
+carreggiata_post_mm = 1499
+baricentro_mm = 412
+lunghezza_mm = 4625
+larghezza_mm = 1758
+altezza_mm = 1214
+sbalzo_ant_mm = 1077
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.3
+barra_n_mm = 19.1
+compressione_ns_m = 1250
+estensione_ns_m = 2850
+corsa_mm = 80
+centro_rollio_mm = 83
+cedevolezza_gradi_kn = 0.15
+
+[sospensioni_post]
+schema = "indipendente"
+molla_n_mm = 21.5
+barra_n_mm = 3.6
+compressione_ns_m = 1250
+estensione_ns_m = 2800
+corsa_mm = 85
+centro_rollio_mm = 120
+antiaffondamento = 0.30
+
+[gomme]
+misura = "F70-15"
+tipo = "Firestone Super Sports Wide Oval a tele incrociate, fascia rossa"
+raggio_mm = 332
+carico_nominale_n = 5690
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 10.5
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 21.5
+
+[freni]
+ant = "disco"
+post = "disco"
+decelerazione_g = 1.0
+ripartizione_ant = 0.60
+massa_ant_kg = 9.5
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.74
+portanza_ant = 0.28
+portanza_post = 0.04
+
+[sterzo]
+rapporto = 20.2
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 20.8
+termostato_c = 82
+ebollizione_c = 121
+radiatore = 1.05
+olio_minimo_bar = 1.4
+olio_valvola_bar = 4.5
+
+[prove]
+da_0_a_60_s = [5.7, 6.5]
+quarto_miglio_s = [13.41, 14.1]
+quarto_miglio_mph = [102, 109.5]
+massima_mph = 142
+frenata_60_piedi = 119
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [3.0, 4.1, 5.3, 6.5, 7.8, 9.3, 10.8, 12.6]
+
+[fonti]
+motore = "A 435 CV a 5.800 giri, 460 libbre-piede a 4.000, 11,0:1, tre doppio corpo Holley, punterie meccaniche: Car Life, giugno 1968, https://over-drive-magazine.com/wp-content/uploads/2025/03/1968-06-CL-1968-Two-Corvette-Test-1-6.pdf , e Motor Trend, marzo 1968, https://over-drive-magazine.com/wp-content/uploads/2025/03/1968-03-MT-1968-Shelby-Mustang-vs-Corvette-Test-1-6.pdf"
+"motore.cilindrata_cc" = "A alesaggio 4,25 e corsa 3,76 pollici, cioè 426,7 pollici cubi: Car Life, giugno 1968"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta: 0,80, non ritoccata"
+"motore.inerzia_kgm2" = "C stima, poco sopra il 396 della Chevelle"
+"motore.minimo_giri" = "C stima, da 750 giri dell'anticipo base (A, Car Life, giugno 1968)"
+"motore.massimo_giri" = "A 6.500 giri, il regime a cui cambiarono marcia Car Life e Motor Trend"
+trasmissione = "A Muncie 2,20 / 1,64 / 1,27 / 1: Car Life, giugno 1968; Over-Drive scrive 1,28 per la terza"
+"trasmissione.retromarcia" = "B https://over-drive-magazine.com/2025/03/13/1968-corvette-fact-sheet/"
+"trasmissione.ponte" = "B a richiesta con il 435: di serie era il 3,55, che avevano tutte e due le L71 provate; Over-Drive, stessa scheda. Il 3,70 era sulla coupé da 400 CV di Car and Driver (A, maggio 1968)"
+"trasmissione.rendimento" = "C come la Sting Ray del 1963, stesso schema di ponte e semiassi"
+"trasmissione.tempo_cambiata_s" = "C stima: Car Life loda la leva corta e precisa"
+"trasmissione.frizione_nm" = "C stima; disco da 11 pollici (A, Car Life, giugno 1968)"
+"trasmissione.autobloccante" = "A Positraction sulle auto provate; costava 46,35 dollari"
+telaio = "A passo 98,0, carreggiate 58,3 e 59,0, lunghezza 182,1, larghezza 69,2, altezza 47,8 pollici: Car Life, giugno 1968"
+"telaio.massa_kg" = "A 3.425 libbre, la L71 di Motor Trend, marzo 1968 (scoperta, con le teste in alluminio). La coupé 427 in ghisa di Car and Driver, maggio 1968, ne pesava 3.440 con servosterzo e vetri elettrici; la scoperta di Car Life 3.285"
+"telaio.ripartizione_ant" = "A 51,5% sulla coupé 427 in ghisa di Car and Driver, 49,4% sulla scoperta con le teste in alluminio di Car Life; arrotondata a 51 perché la nostra è senza servosterzo"
+"telaio.baricentro_mm" = "C stima, un dito sotto i 16,5 pollici del 1963: Car and Driver, maggio 1968, dice soltanto che è più basso"
+"telaio.sbalzo_ant_mm" = "C misurato in proporzione sulla fotografia di fianco di Car and Driver, maggio 1968, p. 50"
+sospensioni_ant = "A 110 libbre/pollice alla ruota: Car Life, giugno 1968"
+"sospensioni_ant.barra_n_mm" = "C calcolo: barra da 0,938 pollici (A, Car Life), cioè 2,45 volte quella da tre quarti misurata sulla Sting Ray"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C come la Sting Ray del 1963"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C come la Sting Ray del 1963"
+sospensioni_post = "A 123 libbre/pollice alla ruota: Car Life, giugno 1968"
+"sospensioni_post.barra_n_mm" = "C calcolo: barra da 0,562 pollici, solo sulle 427 (A, Car Life), sommata a quella ricavata per la Sting Ray"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C circa 4,7 pollici, a memoria; che nel 1968 l'abbiano abbassato lo scrive Car and Driver, maggio 1968 (A)"
+"sospensioni_post.antiaffondamento" = "C come la Sting Ray del 1963"
+gomme = "C coefficienti comuni alle tele incrociate sportive (0,92 / 0,88)"
+"gomme.misura" = "A F70-15 su cerchi da 7 pollici, Firestone Super Sports Wide Oval: Car Life, giugno 1968; la riga rossa era sull'auto di Car and Driver"
+"gomme.raggio_mm" = "A 21,8 miglia/h ogni mille giri con il 3,55 (Car Life) e 21,2 con il 3,70 (Car and Driver) danno 330 e 335 mm"
+"gomme.carico_nominale_n" = "A 1.280 libbre a 24 psi: Car and Driver, maggio 1968"
+freni = "C forza stimata: 119 piedi da 60 miglia/h secondo Motor Trend, 0,93 g da 80 secondo Car and Driver, 26 piedi/s² secondo Car Life (A). Masse stimate"
+"freni.ant" = "A dischi ventilati da 11,75 x 1,25 pollici: Car Life, giugno 1968"
+"freni.post" = "A dischi ventilati da 11,75 x 1,25 pollici: Car Life, giugno 1968"
+"freni.ripartizione_ant" = "C regola comune: Car Life, giugno 1968, racconta che dietro bloccavano per prime"
+aerodinamica = "C Cx a memoria, portanze stimate"
+"aerodinamica.area_m2" = "A 18,7 piedi quadrati: Car Life, giugno 1968"
+sterzo = "A manuale, 20,2:1: Motor Trend, marzo 1968, che dà il servo per non disponibile con il 435; l'auto di Car Life però lo aveva, a 17,6:1. L'angolo massimo è una stima"
+liquidi = "C stime comuni agli anni Sessanta"
+"liquidi.serbatoio_l" = "A 20 galloni: Car Life, giugno 1968"
+"liquidi.acqua_l" = "A 22 quarti: Car Life, giugno 1968"
+"liquidi.ebollizione_c" = "C ricavato dal tappo da 14-16 libbre (A, Car Life, giugno 1968)"
+"liquidi.radiatore" = "C stima: a pieno carico l'olio arriva a 148 °C. Il muso chiuso e il 427 scaldavano, lamentela nota ma non misurata"
+"liquidi.olio_valvola_bar" = "A 65 libbre a 2.000 giri: Car Life, giugno 1968"
+prove = "A nessuna prova trovata della coupé L71 con il 3,70: sono tre sorelle, due L71 scoperte con le teste in alluminio e il 3,55 e una coupé da 400 CV con il 3,70. Car Life, giugno 1968: 6,5 s; 13,41 s a 109,5; tempi parziali; 142 miglia/h a 6.500 giri. Motor Trend, marzo 1968: 6,3 s; 14,1 s a 103, che la rivista stessa giudica lenti per la pioggia e per i carburatori fuori fase. Car and Driver, maggio 1968, 400 CV: 5,7 s; 14,1 s a 102, https://over-drive-magazine.com/wp-content/uploads/2025/03/1968-05-CD-1968-Corvette-427-Coupe-Test-1-6.pdf . I 5,4 s e 13,8 s a 104 del progetto, attribuiti a Car Life, nella rivista non ci sono"
+"prove.massima_mph" = "A Car Life, giugno 1968, con il ponte 3,55, a 6.500 giri"
+"prove.frenata_60_piedi" = "A Motor Trend, marzo 1968"

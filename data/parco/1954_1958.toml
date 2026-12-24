@@ -288,7 +288,7 @@ dos = [{ gioco = 1, pilota = "TOM", annuncio_usd = 625 }]
 [auto.motore]
 sigla = "V8 270 Super Red Ram"
 schema = "V8 HEMI"
-cc = 4425
+cc = 4418
 cilindri = 8
 compressione = 7.6
 hp = 183
@@ -304,7 +304,7 @@ ponte = 3.54
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3480
+massa_lb = 3695
 passo_in = 120.0
 lunghezza_in = 212.1
 larghezza_in = 74.5
@@ -316,9 +316,9 @@ freni = "tamburi idraulici sulle quattro ruote"
 sospensioni = "molle elicoidali davanti, assale rigido a balestre dietro"
 
 [auto.prove]
-da_0_a_60_s = 16.2
-massima_mph = 101.8
-prova_di = "Motor Trend, 1955 (Custom Royal V8 PowerFlite)"
+da_0_a_60_s = 13.8
+massima_mph = 105.2
+prova_di = "Motor Life, febbraio 1955"
 
 [auto.mercato]
 prezzo_nuovo_usd = 2473
@@ -367,7 +367,7 @@ testo = "Supera le 100 mph con il PowerFlite e il motore Hemi 270 al suo posto."
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2026/02/27/1955-dodge-fact-sheet/", "https://www.conceptcarz.com/w15946/dodge-custom-royal.aspx"]
-note = "Massa 3480 lb da conceptcarz. Prezzo da memoria (C). La prova non dice quale potenza avesse l'esemplare."
+note = "In gioco con Motor Life, febbraio 1955: 13,8 s da 0 a 60 e 105,2 mph. Motor Trend dava 16,2 s e 101,8 mph (B). Massa 3480 lb da conceptcarz. Prezzo da memoria (C). La prova non dice quale potenza avesse l'esemplare."
 
 [[auto]]
 id = "ford_fairlane_victoria_1955"

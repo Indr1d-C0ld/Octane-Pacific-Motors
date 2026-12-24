@@ -1162,6 +1162,10 @@ MOTORI = {
     # il suo primo anno, sulla Mercury: corsa più corta, due verdi, coperchi di lamiera
     "mercury_256": dict(B=92.1, S=78.7, L=160.6, D=247.6, laterali=False, blocco=(VERDE, 5), coperchio=(VERDE, 11), gonna=38, impilati=True, dadi=True),
     "ford_428": dict(B=104.9, S=101.1, L=164.8, D=258.4, laterali=False, blocco=(MARE, 7), coperchio=(CROMO, 10), largo=True, alette=True),
+    # il Red Ram: l'Hemi piccolo della Dodge, con le stesse valvole contrapposte del 426 in un basamento da utilitaria, rosso come dice il nome
+    "dodge_270": dict(B=92.1, S=82.6, L=160.0, D=244.0, laterali=False, blocco=(LUCI, 3), coperchio=(NEUTRO, 9), emisferica=True),
+    # l'Oldsmobile nuovo del 1965: corsa lunga quanto l'alesaggio, basamento alto, bronzo dappertutto
+    "oldsmobile_400": dict(B=101.6, S=101.0, L=177.8, D=269.9, laterali=False, blocco=(TERRA, 10), coperchio=(TERRA, 11)),
 }
 
 
@@ -1944,6 +1948,52 @@ def presa_di_marca(t, x, y, quale, corpo):
         t.r(x - 57, y - 50, 114, 21, NERO), t.tubo(x - 56, y - 48, 112, 14, MARE, (4, 6, 8, 11, 9, 8, 7, 6, 5, 4)), t.p(c(MARE, 4), (x - 55, y - 34), (x + 55, y - 34), (x + 48, y - 30), (x - 48, y - 30))
         t.r(x - 60, y - 54, 120, 6, NERO), t.r(x - 59, y - 53, 118, 4, c(CROMO, 10)), t.r(x - 59, y - 53, 118, 1, c(CROMO, 15)), t.r(x - 59, y - 50, 118, 1, c(CROMO, 5)), t.p(NERO, (x - 50, y - 53), (x - 42, y - 59), (x + 42, y - 59), (x + 50, y - 53)), t.p(c(CROMO, 13), (x - 48, y - 53), (x - 41, y - 58), (x + 41, y - 58), (x + 48, y - 53)), t.p(c(CROMO, 9), (x - 48, y - 53), (x - 46, y - 55), (x + 46, y - 55), (x + 48, y - 53))
         t.r(x - 7, y - 64, 15, 6, NERO), t.r(x - 6, y - 63, 13, 2, c(CROMO, 14)), t.r(x - 2, y - 63, 5, 5, c(CROMO, 9)), t.r(x - 22, y - 46, 45, 10, NERO), t.r(x - 21, y - 45, 43, 8, c(NEUTRO, 15)), t.testo("390 GT", x + 0.5, y - 44, c(MARE, 4), 0, True)
+    elif quale == 28:          # il 390 Thunderbird Special: padella d'oro bassa e larghissima, targhetta sul coperchio
+        corpo(x), t.r(x - 14, y - 31, 28, 5, NERO), t.r(x - 13, y - 30, 26, 4, c(CROMO, 7))
+        t.p(NERO, (x + 50, y - 49), (x + 90, y - 44), (x + 90, y - 32), (x + 50, y - 29)), t.p(c(PAGLIA, 6), (x + 50, y - 48), (x + 89, y - 43), (x + 89, y - 33), (x + 50, y - 30)), t.p(c(PAGLIA, 11), (x + 50, y - 48), (x + 89, y - 43), (x + 89, y - 40), (x + 50, y - 44)), t.r(x + 86, y - 41, 3, 7, c(ASFALTO, 1))
+        t.p(NERO, (x - 68, y - 48), (x + 68, y - 48), (x + 68, y - 36), (x + 56, y - 28), (x - 56, y - 28), (x - 68, y - 36)), t.tubo(x - 67, y - 47, 134, 11, PAGLIA, (5, 6, 8, 10, 13, 11, 10, 9, 7, 6, 5)), t.p(c(PAGLIA, 5), (x - 67, y - 36), (x + 67, y - 36), (x + 55, y - 29), (x - 55, y - 29)), t.r(x - 67, y - 37, 134, 1, c(PAGLIA, 4))
+        t.r(x - 73, y - 52, 146, 5, NERO), t.r(x - 72, y - 51, 144, 3, c(PAGLIA, 9)), t.r(x - 72, y - 51, 144, 1, c(PAGLIA, 14))
+        t.p(NERO, (x - 64, y - 51), (x - 50, y - 58), (x + 50, y - 58), (x + 64, y - 51)), t.p(c(PAGLIA, 10), (x - 62, y - 51), (x - 49, y - 57), (x + 49, y - 57), (x + 62, y - 51)), t.p(c(PAGLIA, 13), (x - 56, y - 54), (x - 49, y - 57), (x + 49, y - 57), (x + 56, y - 54))
+        t.r(x - 7, y - 63, 15, 6, NERO), t.r(x - 6, y - 62, 13, 2, c(CROMO, 14)), t.r(x - 2, y - 62, 5, 5, c(CROMO, 9)), t.r(x - 47, y - 47, 95, 10, NERO), t.r(x - 46, y - 46, 93, 8, c(LUCI, 3)), t.r(x - 46, y - 46, 93, 1, c(LUCI, 6)), t.testo("THUNDERBIRD", x + 0.5, y - 45, c(NEUTRO, 15), 0, True)
+    elif quale == 29:          # la L69: tre Rochester, ognuno con il suo filtro tondo di spugna (il coperchio unico è del kit W-30)
+        t.p(c(TERRA, 8), (x - 66, y), (x + 66, y), (x + 58, y - 9), (x - 58, y - 9)), t.r(x - 58, y - 9, 116, 1, c(TERRA, 13)), t.r(x - 66, y - 2, 132, 2, c(TERRA, 4))
+        for X in (x - 40, x, x + 40):
+            rochester(t, X, y - 9)
+        for X in (x - 27, x + 13):
+            t.r(X, y - 15, 14, 2, c(CROMO, 13)), t.r(X, y - 13, 14, 1, c(CROMO, 5))
+        for X in (x - 40, x, x + 40):          # tre pentolini separati: coperchio nero bombato, la spugna, il piattello, la farfalla
+            t.r(X - 18, y - 46, 37, 16, NERO), t.r(X - 17, y - 45, 35, 13, c(ASFALTO, 7)), t.r(X - 17, y - 45, 5, 13, c(ASFALTO, 5)), t.r(X + 13, y - 45, 5, 13, c(ASFALTO, 4)), t.r(X - 9, y - 45, 8, 13, c(ASFALTO, 9))
+            for k in range(3):          # la spugna: puntini sfalsati, non carta a pieghe
+                for i in range(9):
+                    t.r(X - 16 + i * 4 + 2 * (k % 2), y - 43 + k * 4, 2, 2, c(ASFALTO, 4 if (i + k) % 3 else 12))
+            t.r(X - 19, y - 33, 39, 4, NERO), t.r(X - 18, y - 33, 37, 2, c(ASFALTO, 5)), t.r(X - 18, y - 33, 37, 1, c(ASFALTO, 11))
+            t.p(NERO, (X - 20, y - 45), (X - 14, y - 52), (X + 14, y - 52), (X + 20, y - 45)), t.p(c(ASFALTO, 5), (X - 18, y - 46), (X - 13, y - 51), (X + 13, y - 51), (X + 18, y - 46)), t.r(X - 12, y - 51, 20, 1, c(ASFALTO, 14)), t.r(X - 15, y - 49, 14, 1, c(ASFALTO, 10)), t.r(X - 17, y - 46, 35, 1, c(ASFALTO, 2))
+            t.r(X - 6, y - 58, 13, 7, NERO), t.r(X - 5, y - 57, 11, 2, c(CROMO, 14)), t.r(X - 2, y - 57, 5, 6, c(CROMO, 9))
+    elif quale == 30:          # la L71: tre Holley in fila sotto il coperchio a triangolo, cromato, con la punta verso chi guarda
+        t.p(c(CROMO, 7), (x - 62, y), (x + 62, y), (x + 54, y - 8), (x - 54, y - 8)), t.r(x - 54, y - 8, 108, 1, c(CROMO, 14)), t.r(x - 62, y - 2, 124, 2, c(CROMO, 4))
+        for X in (x - 38, x, x + 38):
+            t.r(X - 15, y - 28, 30, 20, NERO), t.r(X - 14, y - 27, 28, 18, c(PAGLIA, 7)), t.r(X - 14, y - 27, 28, 2, c(PAGLIA, 12)), t.r(X - 9, y - 23, 18, 11, c(PAGLIA, 10)), t.r(X - 9, y - 23, 18, 1, c(PAGLIA, 14)), t.o(X, y - 17, 3, c(PAGLIA, 5)), t.o(X, y - 17, 2, c(CROMO, 12)), t.r(X + 11, y - 25, 3, 16, c(PAGLIA, 5))
+        t.r(x - 23, y - 14, 8, 2, c(CROMO, 13)), t.r(x + 15, y - 14, 8, 2, c(CROMO, 13))
+        t.r(x - 68, y - 46, 136, 19, NERO), t.r(x - 64, y - 42, 128, 11, c(LUCI, 3))
+        for i in range(32):
+            t.r(x - 63 + i * 4, y - 42, 2, 11, c(LUCI, 5))
+        t.r(x - 67, y - 31, 134, 3, c(CROMO, 7)), t.r(x - 67, y - 31, 134, 1, c(CROMO, 13))
+        t.p(NERO, (x - 70, y - 41), (x - 56, y - 61), (x + 56, y - 61), (x + 70, y - 41), (x + 10, y - 34), (x - 10, y - 34)), t.p(c(CROMO, 11), (x - 68, y - 42), (x - 55, y - 60), (x + 55, y - 60), (x + 68, y - 42), (x + 9, y - 35), (x - 9, y - 35))
+        t.p(c(CROMO, 14), (x - 62, y - 50), (x - 55, y - 60), (x + 55, y - 60), (x + 62, y - 50)), t.p(c(CROMO, 7), (x - 68, y - 42), (x + 68, y - 42), (x + 9, y - 36), (x - 9, y - 36)), t.r(x - 54, y - 60, 108, 1, c(CROMO, 15)), t.r(x - 64, y - 47, 128, 1, c(CROMO, 5))
+        t.r(x - 31, y - 57, 63, 10, NERO), t.r(x - 30, y - 56, 61, 8, c(LUCI, 3)), t.testo("427-435", x + 0.5, y - 55, c(NEUTRO, 15), 0, True)
+        for X in (x - 42, x + 42):
+            t.r(X - 5, y - 65, 11, 6, NERO), t.r(X - 4, y - 64, 9, 2, c(CROMO, 14)), t.r(X - 1, y - 64, 3, 4, c(CROMO, 9))
+    elif quale == 31:          # la Dodge del '55: lo Stromberg a due bocche sotto un pentolone nero pieno d'olio
+        corpo(x), t.r(x - 14, y - 31, 28, 5, NERO), t.r(x - 13, y - 30, 26, 4, c(CROMO, 7))
+        t.p(NERO, (x - 46, y - 50), (x + 46, y - 50), (x + 46, y - 36), (x + 36, y - 28), (x - 36, y - 28), (x - 46, y - 36)), t.tubo(x - 45, y - 49, 90, 13, ASFALTO, (2, 4, 6, 9, 13, 10, 8, 6, 5, 4, 3)), t.p(c(ASFALTO, 3), (x - 45, y - 36), (x + 45, y - 36), (x + 35, y - 29), (x - 35, y - 29)), t.r(x - 45, y - 41, 90, 1, c(ASFALTO, 2)), t.r(x - 45, y - 40, 90, 1, c(ASFALTO, 9))
+        t.r(x - 55, y - 54, 110, 5, NERO), t.r(x - 54, y - 53, 108, 3, c(ASFALTO, 6)), t.r(x - 54, y - 53, 108, 1, c(ASFALTO, 13)), t.p(NERO, (x - 50, y - 53), (x - 38, y - 65), (x + 38, y - 65), (x + 50, y - 53)), t.p(c(ASFALTO, 6), (x - 48, y - 53), (x - 37, y - 64), (x + 37, y - 64), (x + 48, y - 53)), t.p(c(ASFALTO, 11), (x - 41, y - 60), (x - 37, y - 64), (x - 12, y - 64), (x - 16, y - 60))
+        t.r(x - 7, y - 70, 14, 6, NERO), t.r(x - 6, y - 69, 12, 2, c(CROMO, 14)), t.r(x - 2, y - 69, 4, 5, c(CROMO, 9)), t.r(x - 24, y - 62, 49, 9, NERO), t.r(x - 23, y - 61, 47, 7, c(LUCI, 3)), t.testo("RED RAM", x + 0.5, y - 60, c(NEUTRO, 15), 0, True)
+    elif quale == 32:          # la Ford del '40: il doppio corpo piccolo e, sopra, il filtro a bagno d'olio alto come una caffettiera
+        t.r(x - 14, y - 6, 28, 6, NERO), t.r(x - 13, y - 5, 26, 5, c(CROMO, 6)), t.r(x - 13, y - 5, 26, 1, c(CROMO, 13)), t.r(x - 12, y - 20, 24, 15, NERO), t.tubo(x - 11, y - 19, 22, 13, PAGLIA, (6, 8, 11, 13, 10, 9, 7, 6)), t.r(x + 10, y - 16, 9, 9, NERO), t.r(x + 11, y - 15, 7, 7, c(PAGLIA, 9)), t.r(x + 11, y - 15, 7, 1, c(PAGLIA, 13)), t.r(x - 19, y - 13, 8, 3, c(CROMO, 11))
+        t.r(x - 9, y - 25, 18, 5, NERO), t.r(x - 8, y - 24, 16, 4, c(CROMO, 8))
+        t.r(x - 29, y - 44, 58, 20, NERO), t.tubo(x - 28, y - 43, 56, 18, ASFALTO, (2, 4, 6, 9, 13, 10, 8, 6, 4, 3)), t.r(x - 28, y - 33, 56, 1, c(ASFALTO, 2)), t.r(x - 28, y - 32, 56, 1, c(ASFALTO, 9))
+        t.r(x - 34, y - 49, 68, 6, NERO), t.r(x - 33, y - 48, 66, 4, c(ASFALTO, 6)), t.r(x - 33, y - 48, 66, 1, c(ASFALTO, 13)), t.r(x - 23, y - 62, 46, 14, NERO), t.tubo(x - 22, y - 61, 44, 13, ASFALTO, (2, 4, 7, 11, 13, 10, 8, 6, 4, 3))
+        t.r(x - 19, y - 66, 38, 5, NERO), t.r(x - 18, y - 65, 36, 4, c(ASFALTO, 7)), t.r(x - 18, y - 65, 36, 1, c(ASFALTO, 13)), t.r(x - 6, y - 71, 13, 6, NERO), t.r(x - 5, y - 70, 11, 2, c(CROMO, 14)), t.r(x - 2, y - 70, 5, 5, c(CROMO, 9)), t.r(x - 14, y - 58, 28, 7, c(PAGLIA, 13)), t.r(x - 11, y - 56, 22, 1, c(TERRA, 4)), t.r(x - 11, y - 54, 15, 1, c(TERRA, 4))
     else:          # l'S.Co.T.: due rotori in una carcassa piccola tutta alette, due cinghie, due Stromberg sopra
         t.r(x - 44, y - 6, 88, 6, c(CROMO, 6)), t.r(x - 44, y - 6, 88, 1, c(CROMO, 13))
         t.p(NERO, (x - 48, y - 12), (x - 48, y - 38), (x - 40, y - 47), (x + 40, y - 47), (x + 48, y - 38), (x + 48, y - 12), (x + 40, y - 5), (x - 40, y - 5))
@@ -1975,7 +2025,7 @@ def quadricorpo_basso(t, x, y):
     t.r(x - 20, y - 21, 40, 21, NERO), t.r(x - 19, y - 20, 38, 20, c(PAGLIA, 7)), t.r(x - 19, y - 20, 38, 2, c(PAGLIA, 12)), t.r(x + 16, y - 20, 3, 20, c(PAGLIA, 10)), t.r(x - 15, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x + 1, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x - 15, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x + 1, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x - 19, y - 3, 38, 3, c(CROMO, 7)), t.r(x - 24, y - 10, 6, 3, c(CROMO, 11))
 
 
-PRESE = 28          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
+PRESE = 33          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
 
 
 def presa_aria(quale):
@@ -2124,7 +2174,7 @@ def main():
                     t.posa(q, X - ax, Y - ay + 40)
                 t.posa(base, 0, 40), t.posa(giro[4 + 9 * k][0], -giro[4 + 9 * k][1], -giro[4 + 9 * k][2] + 40)
                 xf, yf = flangia_aria(m)
-                q, ax, ay = cose[{"chevrolet_327": "presa_3", "mopar_426": "presa_12", "mopar_350": "presa_12", "pontiac_389": "presa_15", "chevrolet_348": "presa_16", "chevrolet_216": "presa_17", "ford_170": "presa_18", "oldsmobile_303": "presa_20", "chevrolet_396": "presa_0", "ford_428": "presa_19", "ford_312": "presa_23", "mercury_256": "presa_21"}.get(nome, f"presa_{k}")]
+                q, ax, ay = cose[{"chevrolet_327": "presa_3", "mopar_426": "presa_12", "mopar_350": "presa_12", "pontiac_389": "presa_15", "chevrolet_348": "presa_16", "chevrolet_216": "presa_17", "ford_170": "presa_18", "oldsmobile_303": "presa_20", "chevrolet_396": "presa_0", "ford_428": "presa_19", "ford_312": "presa_23", "mercury_256": "presa_21", "dodge_270": "presa_31", "oldsmobile_400": "presa_29"}.get(nome, f"presa_{k}")]
                 t.posa(q, round(xf - ax), round(yf - ay) + 40)
                 Image.fromarray(PAL[t.arr()]).save(dove / f"vista_{nome}.png")
     if prova:

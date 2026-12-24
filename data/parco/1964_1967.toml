@@ -1133,12 +1133,12 @@ dos = [{ gioco = 2, pilota = "PHYLLIS", annuncio_usd = 3100 }]
 [auto.motore]
 sigla = "V8 400 L69 TRI-CARB"
 schema = "V8 a valvole in testa"
-cc = 6555
+cc = 6547
 cilindri = 8
 compressione = 10.5
 hp = 360
-hp_giri = 5400
-lbft = 435
+hp_giri = 5000
+lbft = 440
 lbft_giri = 3600
 alimentazione = "tre doppio corpo Rochester 2GC con presa d'aria dal paraurti"
 
@@ -1215,7 +1215,7 @@ testo = "Completa un percorso di collina sotto il tempo limite senza mai staccar
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2023/12/30/1966-oldsmobile-mid-size-cars-fact-sheet", "https://en.wikipedia.org/wiki/Oldsmobile_442"]
-note = "Coppia 435 o 440 secondo le fonti. Altre prove: Car and Driver 15,0 a 98; Car Life automatica 14,8 a 97. Massa, freni e prezzo stimati (C); 2129 L69 è la cifra citata di solito, la scheda ne conta 1411 fra hardtop e cabrio."
+note = "In gioco con tre prove della L69: Motor Trend, giugno 1966, Popular Hot Rodding, luglio, e Car Life, agosto (A): da 14,8 a 15,2 s. Coppia 435 o 440 secondo le fonti. Altre prove: Car and Driver 15,0 a 98; Car Life automatica 14,8 a 97. Massa, freni e prezzo stimati (C); 2129 L69 è la cifra citata di solito, la scheda ne conta 1411 fra hardtop e cabrio."
 
 [[auto]]
 id = "dodge_charger_1966"

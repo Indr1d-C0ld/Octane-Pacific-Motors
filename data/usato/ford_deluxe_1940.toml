@@ -1,0 +1,168 @@
+# Ford De Luxe Tudor 1940. Fascia dal progetto del parco (C); difetti e stranezze da conoscenza generale del modello: grado C.
+# Hanno una fonte (B): baule e coda rinforzata dei contrabbandieri (ebay.com/motors/blog), pavimenti e quarti che marciscono e bobina da rifare (jalopyjournal.com), positivo a massa (carnut.com).
+versione = 1
+fascia = [500, 2500]
+rarita = 2
+km = [70000, 240000]
+
+[[difetto]]
+id = "mozzo_conico"
+nome = "MOZZO ALLENTATO"
+zona = "prova"
+segno = "Passando dal gas al rilascio, da dietro a sinistra arriva un toc solo, secco, come una nocca su una porta."
+testo = "La ruota sta su un cono con una chiavetta, e il dado non era stretto. Prima batte, poi mangia il semiasse."
+costo = 45
+cambia = ["trasmissione.rendimento * 0.96", "gomme.coda * 0.95"]
+
+[[difetto]]
+id = "blocco_crepato"
+nome = "CREPA FRA LE VALVOLE"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Due cilindri vicini segnano ottanta libbre, gli altri sei centodieci."
+testo = "Lo scarico passa dentro il monoblocco e lo cuoce fra una sede e l'altra. Si cuce a freddo, con pazienza."
+costo = 140
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.93", "liquidi.radiatore * 0.80"]
+
+[[difetto]]
+id = "telaio_rattoppato"
+nome = "TELAIO RISALDATO"
+zona = "sotto"
+segno = "Sopra il ponte ci sono due piastre dipinte di nero, e il nero è più giovane di tutto il resto."
+testo = "Anni di carichi che non risultano da nessuna parte: i longheroni si sono aperti e qualcuno li ha chiusi in fretta."
+costo = 95
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.5", "gomme.aderenza * 0.96", "telaio.massa_kg + 14"]
+
+[[difetto]]
+id = "cilindretti"
+nome = "CILINDRETTI BLOCCATI"
+zona = "prova"
+segno = "Il pedale va giù bene la seconda volta. La prima serve ad avvisarlo."
+testo = "Liquido vecchio e pistoncini arrugginiti: due ruote frenano, due ascoltano. Kit di gomme e una lucidata."
+costo = 28
+cambia = ["freni.decelerazione_g * 0.86", "freni.ripartizione_ant * 1.06"]
+
+[[difetto]]
+id = "bobina_cotta"
+nome = "BOBINA ORIGINALE COTTA"
+zona = "cofano"
+segno = "Parte al primo colpo. Dopo dieci minuti fermo al sole, prima di ripartire vuole un quarto d'ora di silenzio."
+testo = "Quella avvitata sullo spinterogeno si scalda e perde l'isolamento: agli alti regimi la scintilla resta a casa."
+costo = 24
+cambia = ["motore.massimo_giri * 0.90", "motore.potenza_hp * 0.95"]
+
+[[difetto]]
+id = "pavimento"
+nome = "PAVIMENTO MARCIO"
+zona = "dentro"
+attrezzo = "torcia"
+segno = "I tappetini di gomma sono nuovi, e sotto quello di chi guida si vede passare un filo di luce."
+testo = "Lamiera e sottoporta se ne sono andati insieme. I piedi tengono compagnia alla strada."
+costo = 65
+
+[[difetto]]
+id = "snodi_leva"
+nome = "RINVII OVALIZZATI"
+zona = "dentro"
+segno = "In folle la leva al volante fa un giro largo come un piatto prima di trovare qualcosa."
+testo = "I fori delle aste sotto il piantone si sono consumati. Ogni tanto due marce si presentano insieme."
+costo = 16
+cambia = ["trasmissione.tempo_cambiata_s * 1.30"]
+
+[[difetto]]
+id = "quarti_stucco"
+nome = "PARAFANGO DI LATTA"
+zona = "fuori"
+segno = "Bussando dietro la ruota posteriore il suono cambia tre volte in un palmo."
+testo = "Sotto la vernice c'è un cartello stradale rivettato e un chilo di piombo. Il lavoro è bello, il cartello diceva STOP."
+costo = 58
+
+[[normale]]
+zona = "fuori"
+segno = "I fanalini dietro sembrano due freccette che indicano il cielo."
+testo = "È il disegno del 1940, e solo di quello. Da vent'anni la gente li svita per metterli su altre auto."
+
+[[normale]]
+zona = "fuori"
+segno = "Quando è vuota, la coda sta più alta del muso di quattro dita."
+testo = "Qualche foglia in più nella balestra. Con il baule pieno torna orizzontale, e nessuno si volta."
+
+[[normale]]
+zona = "cofano"
+segno = "Dal radiatore partono due manicotti sopra e due sotto, come se i motori fossero due."
+testo = "Ogni bancata ha la sua pompa e il suo giro d'acqua. Il V8 Ford è fatto così fino al 1953."
+
+[[normale]]
+zona = "cofano"
+segno = "Il cavo che va dalla batteria al telaio è attaccato al polo col segno più."
+testo = "Positivo a massa, sei volt: a Dearborn la pensavano così. Chi lo gira per correggerlo brucia la radio."
+
+[[normale]]
+zona = "sotto"
+segno = "Una balestra sola per asse, messa di traverso, con le punte appese a due anellini."
+testo = "Lo schema della Modello T, arrivato fin qui senza una ruga. Funziona, purché gli anellini abbiano il grasso."
+
+[[normale]]
+zona = "dentro"
+segno = "Sotto la plancia, a sinistra, c'è una levetta che va girata prima della chiave, altrimenti niente."
+testo = "È il blocco dello sterzo con l'interruttore: prima si libera il volante, poi si accende. Un antifurto del '40."
+
+[[normale]]
+zona = "prova"
+segno = "Partendo in salita l'auto saltella due o tre volte sul posto, poi si decide."
+testo = "Il tubo di spinta spinge contro i gommini del motore. Un filo di gas in più e fa la signora."
+
+[[normale]]
+zona = "prova"
+segno = "La seconda grida fino a quarantacinque miglia, e in terza sembra di avere spento."
+testo = "Prima e seconda sono più corte di quelle del '39. La terza è diretta: è silenzio, non un guasto."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "FORD '40 con CADILLAC. Zephyr, Bendix, Wide Oval, tutto fatto. Chi sa, telefona. Chi chiede quanto consuma, no."
+stato = [0.80, 0.97]
+colore = "nero"
+storia = "Tre inverni in un garage di Santa Paula, con il motore di un'ambulanza e la pazienza di una moglie."
+pezzi = { monoblocco = "331 DA AMBULANZA", aspirazione = "CARTER A QUATTRO GOLE", scarico = "STEELPACK DA 24", radiatore = "MASSA DA TRE PULLMAN", frizione = "UNDICI DA FURGONE", cambio = "GRUPPO ZEPHYR A 26", gomme = "WIDE OVAL F70-15", freni = "BENDIX DELLA LINCOLN", assetto = "ASSALE STAMPATO DAGO", ammortizzatori = "DUE PER RUOTA" }
+stile = { ruote = "CROMATE E MEZZA LUNA", interni = "ROTOLI BIANCHI E NERI", pedane = "IN TINTA" }
+prezzo = 2450
+
+[[annuncio]]
+chi = "contadino"
+testo = "Ford 1940, molle buone, baule grande. Ha portato mangime. Solo mangime. Si vede di giorno, dopo mezzogiorno."
+stato = [0.25, 0.60]
+colore = "grigio_folkstone"
+storia = "Targata in California nel '58. Prima, dice il libretto, un po' in Virginia e un po' non si sa."
+pezzi = { carico = "TRE FOGLIE IN PIÙ", baule = "SECONDO SERBATOIO", ammortizzatori = "DUE PER RUOTA" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Berlina Ford del 1940, marrone, sempre al coperto. Mio marito la chiamava per nome. Il nome non glielo dico."
+stato = [0.65, 0.92]
+colore = "marrone_mandarino"
+storia = "Un proprietario, una rimessa a Ojai, ventinove Natali e nessun graffio."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "'40 FORD DE LUXE. I fanalini li ho già promessi. Il resto è tutto lì, più o meno dove stava."
+stato = [0.06, 0.32]
+colore = "grigio_primer"
+storia = "Ritirata da un fosso con una multa del 1961 ancora sul parabrezza."
+
+[[annuncio]]
+chi = "studente"
+testo = "Vendo TUDOR '40 per tasse universitarie. Due carburatori, ruote rosse, fa girare la gente. Anche me, dal meccanico."
+stato = [0.40, 0.72]
+colore = "blu_como"
+storia = "Presa a Fresno a duecento dollari e portata a casa in due giorni. Sono trecentocinquanta chilometri."
+pezzi = { aspirazione = "DUE 94 SU EDELBROCK", scarico = "DOPPIO DA FAMIGLIA", assetto = "FOGLIE TOLTE" }
+stile = { ruote = "DISCO VERMIGLIO", fascia = "BIANCHI DA PARATA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FORD 1940 ex contea, porte bianche, motore revisionato. Garanzia trenta giorni, o trenta miglia. Facciamo miglia."
+stato = [0.45, 0.80]
+colore = "nero"
+storia = "Sei anni di servizio nella polizia della contea, poi il garage municipale, poi l'asta."
+pezzi = { monoblocco = "MERCURY 239", freni = "FERODI DA CORRIERE" }
+stile = { porte = "BIANCHE DA SCERIFFO" }

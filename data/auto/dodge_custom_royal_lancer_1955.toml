@@ -1,0 +1,148 @@
+[auto]
+nome = "Custom Royal Lancer"
+marca = "Dodge"
+allestimento = "V8 270 Super Red Ram Hemi, un doppio corpo Stromberg, PowerFlite a due marce con la levetta in plancia"
+anno = 1955
+indice = 80
+
+[motore]
+sigla = "V8 270 Super Red Ram"
+cilindrata_cc = 4418
+cilindri = 8
+compressione = 7.6
+potenza_hp = 183
+potenza_giri = 4400
+coppia_lbft = 245
+coppia_giri = 2400
+resa = 0.80
+inerzia_kgm2 = 0.25
+minimo_giri = 475
+massimo_giri = 5100
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [1.72, 1.00]
+retromarcia = 2.39
+ponte = 3.54
+rendimento = 0.88
+tempo_cambiata_s = 0.70
+stallo_giri = 1500
+moltiplicazione = 2.6
+cambiate_giri = [4700]
+
+[telaio]
+massa_kg = 1676
+ripartizione_ant = 0.55
+passo_mm = 3048
+carreggiata_ant_mm = 1496
+carreggiata_post_mm = 1501
+baricentro_mm = 590
+lunghezza_mm = 5387
+larghezza_mm = 1892
+altezza_mm = 1505
+sbalzo_ant_mm = 998
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21
+barra_n_mm = 3.5
+compressione_ns_m = 1050
+estensione_ns_m = 2300
+corsa_mm = 95
+centro_rollio_mm = 40
+antiaffondamento = 0.10
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 15.8
+compressione_ns_m = 900
+estensione_ns_m = 2050
+corsa_mm = 105
+centro_rollio_mm = 290
+antiaffondamento = 0.30
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "7.10-15"
+tipo = "tele incrociate senza camera"
+raggio_mm = 347
+carico_nominale_n = 5700
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 190
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.82
+ripartizione_ant = 0.60
+massa_ant_kg = 10
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.31
+portanza_ant = 0.15
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 27.1
+angolo_massimo_gradi = 35
+
+[liquidi]
+serbatoio_l = 64.4
+acqua_l = 18.9
+termostato_c = 73
+ebollizione_c = 111
+olio_minimo_bar = 1.0
+olio_valvola_bar = 4.1
+
+[prove]
+da_0_a_60_s = [13.8, 16.2]
+massima_mph = [101.8, 105.2]
+tempi_mph = [30, 60]
+tempi_s = [4.95, 13.8]
+
+[fonti]
+motore = "A questionario AMA della Dodge, 1/11/1954 rivisto l'8/4/1955, modello D-55-3: 3,63 x 3,256 pollici, 7,6:1, 183 CV a 4400, 245 libbre-piede a 2400, un doppio corpo Stromberg WW3-120, valvole in testa inclinate: https://over-drive-magazine.com/wp-content/uploads/2026/02/1955-Dodge-Rev-AMA-1-24.pdf"
+"motore.sigla" = "A è il 270 emisferico: il foglio AMA dice valvole inclinate solo per il D-55-3 (183 e 193 CV). Il 270 da 175 CV di Coronet e Royal (D-55-1 e D-55-2) è quello polisferico (B, https://over-drive-magazine.com/2026/02/27/1955-dodge-fact-sheet/)"
+"motore.cilindrata_cc" = "A 269,6 pollici cubi, da alesaggio e corsa"
+"motore.resa" = "C valore comune, 0,80, non tarato"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore"
+"motore.minimo_giri" = "A 450-500 giri, foglio AMA"
+"motore.massimo_giri" = "C stima: punterie idrauliche"
+trasmissione = "A rapporti 1,72 e 1,00, retromarcia 2,39, ponte 3,54, convertitore 2,6 a 1 con stallo a 1500 giri: foglio AMA, pagine 13-15"
+"trasmissione.rendimento" = "C stima: due rapporti e il convertitore sempre in presa, senza blocco"
+"trasmissione.tempo_cambiata_s" = "C stima"
+"trasmissione.cambiate_giri" = "A dalla prova di Motor Life, febbraio 1955: con il pedale a fondo passava in presa diretta fra 60 e 70 miglia/h"
+telaio = "A passo 120 pollici, carreggiate 58,9 e 59,1, lunghezza 212,1 con i rostri, larghezza 74,5: foglio AMA, pagine 1, 21 e 22"
+"telaio.massa_kg" = "B somma: 3480 libbre a secco per l'hardtop (https://www.conceptcarz.com/s14237/dodge-custom-royal-lancer-lafemme.aspx; il foglio AMA dà 3485 alla berlina, A) più benzina e acqua dai litri del foglio AMA e circa 70 libbre stimate per il PowerFlite"
+"telaio.altezza_mm" = "C 59,3 pollici, misurati sulla fotografia di profilo di una pubblicità del 1955: https://over-drive-magazine.com/wp-content/uploads/2026/02/1955-Dodge-Print-Ads-1-7.pdf. I 60,6 del foglio AMA (A) sono della berlina carica; l'hardtop è più basso"
+"telaio.ripartizione_ant" = "C stima, dal carico delle molle anteriori del foglio AMA"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "A 39,3 pollici con i rostri, foglio AMA, pagina 21"
+sospensioni_ant = "C molle elicoidali da 445 libbre per pollice (A, foglio AMA) riportate alla ruota con un braccio stimato; barra, ammortizzatori e corse stimati"
+sospensioni_post = "C balestre a cinque foglie da 90 libbre per pollice (A, foglio AMA), niente barra; il resto stimato"
+gomme = "C coefficienti comuni alle tele incrociate"
+"gomme.misura" = "A 7.10 x 15 senza camera d'aria, foglio AMA"
+"gomme.raggio_mm" = "A 739 giri per miglio a 30 miglia/h, foglio AMA"
+freni = "C decelerazione stimata; tamburi da 11 x 2 pollici, foglio AMA"
+"freni.ripartizione_ant" = "A 40 per cento della frenata dietro, foglio AMA, pagina 15"
+aerodinamica = "C stima; area dalla regola comune 0,81 x larghezza x altezza"
+sterzo = "A 27,1 totale senza servosterzo, cinque giri di volante, foglio AMA; con il servo 20,1 e tre giri e mezzo"
+"sterzo.angolo_massimo_gradi" = "C stima, dai 42,3 piedi di diametro di volta del foglio AMA"
+liquidi = "C pressioni dell'olio al minimo e valvola stimate: 50-65 libbre a 1500 giri nel foglio AMA"
+"liquidi.serbatoio_l" = "A 17 galloni, foglio AMA"
+"liquidi.acqua_l" = "A 20 quarti con il riscaldamento, foglio AMA"
+"liquidi.termostato_c" = "A si apre a 160-165 gradi Fahrenheit, foglio AMA"
+"liquidi.ebollizione_c" = "A tappo da 7 libbre per pollice quadrato, foglio AMA"
+prove = "A Motor Life, febbraio 1955, pp. 24-27, berlina Custom Royal con lo stesso 270 da 183 CV e PowerFlite, servosterzo, servofreno, sedili e vetri elettrici: 0-30 in 4,95 s, 0-60 in 13,8 s, 103,3 e 105,2 miglia/h nei due sensi: https://over-drive-magazine.com/wp-content/uploads/2026/02/1955-02-ML-1955-Dodge-Custom-Royal-Test-1-4.pdf"
+"prove.da_0_a_60_s" = "A 13,8 s di Motor Life; B 16,2 s di Motor Trend, 1955, citata da https://over-drive-magazine.com/2026/02/27/1955-dodge-fact-sheet/ senza dire quale 270 avesse l'auto"
+"prove.massima_mph" = "A 103,3 e 105,2 di Motor Life, misurate; B 101,8 di Motor Trend, che la fonte dice calcolata"

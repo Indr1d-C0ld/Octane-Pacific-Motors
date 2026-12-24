@@ -1,0 +1,170 @@
+# Corvette Coupe 427 del 1968. Fascia: grado B e C (prezzo di listino con il 435, 5.300 dollari, meno un anno; progetto del parco). Difetti e stranezze: grado C, salvo
+# carburatori laterali che non aprono insieme, infiltrazioni e sportello dei tergicristalli che non chiude (A, Motor Trend, marzo 1968), leva del freno a mano contro il pomello, botole dietro i
+# sedili e lunotto che si toglie (A, Car and Driver, maggio 1968).
+versione = 1
+fascia = [2700, 4700]
+rarita = 4
+km = [6000, 42000]
+
+[[difetto]]
+id = "muso_bollente"
+nome = "RADIATORE INTASATO"
+zona = "prova"
+segno = "Dopo il terzo semaforo la lancetta dell'acqua è a duecentoventi, e il cofano davanti al parabrezza non si tocca."
+testo = "Il 427 riempie il vano e la massa è mezza chiusa da insetti e calcare. In marcia respira, da ferma cuoce."
+costo = 90
+cambia = ["liquidi.radiatore * 0.76", "motore.resa * 0.96"]
+
+[[difetto]]
+id = "membrane"
+nome = "MEMBRANE SPACCATE"
+zona = "cofano"
+segno = "A gas spalancato le farfalle del carburatore di mezzo si aprono; quelle davanti e dietro restano ferme."
+testo = "I due Holley esterni li apre il vuoto, e il vuoto se ne va da una crepa. Va avanti con un terzo dei carburatori."
+costo = 42
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.95", "motore.ritardo_gas_s * 1.40"]
+
+[[difetto]]
+id = "pinze_aria"
+nome = "PINZE CORROSE"
+zona = "sotto"
+segno = "Sul fianco interno delle ruote dietro c'è un velo umido, e il pedale alla seconda pompata è più alto che alla prima."
+testo = "Ferma tutto l'inverno: la ghisa si è butterata, il liquido esce e l'aria entra. Vanno alesate tutte e quattro."
+costo = 150
+cambia = ["freni.decelerazione_g * 0.88"]
+
+[[difetto]]
+id = "crociere_finite"
+nome = "CROCIERE FINITE"
+zona = "sotto"
+segno = "Prendendo la ruota dietro in alto e in basso si muove di un dito, e attorno al semiasse c'è polvere color ruggine."
+testo = "Qui il semiasse regge anche la ruota: se balla lui, la campanatura cambia a ogni buca e la coda decide da sola."
+costo = 65
+cambia = ["sospensioni_post.sterzata_rollio + 0.030", "trasmissione.rendimento * 0.975", "gomme.coda * 0.93"]
+
+[[difetto]]
+id = "resina_rifatta"
+nome = "MUSO RICOSTRUITO"
+zona = "fuori"
+attrezzo = "torcia"
+segno = "Da sotto, dietro la griglia, la superficie passa di colpo da liscia e grigia a ruvida e verdolina."
+testo = "La punta non si vede da dentro, e qualcuno l'ha trovata con un muro. Vetroresina e resina, stese in un cortile."
+costo = 190
+
+[[difetto]]
+id = "tubicini"
+nome = "PERDITA DI DEPRESSIONE"
+zona = "dentro"
+segno = "Girando l'interruttore dei fari un occhio si apre, l'altro si ferma a metà e sotto la plancia si sente soffiare."
+testo = "Metri di tubicini di gomma, e uno è secco. Oltre a fare l'occhiolino, smagrisce il minimo e lo fa zoppicare."
+costo = 45
+cambia = ["motore.resa * 0.97", "motore.minimo_giri * 0.93"]
+
+[[difetto]]
+id = "pannelli_acqua"
+nome = "PIANALE FRADICIO"
+zona = "dentro"
+segno = "Il tappeto è più scuro vicino alla soglia, e premendolo con il pollice resta un'impronta lucida."
+testo = "Entra dagli angoli del tetto, scende nel montante e marcisce il nido della batteria, dietro chi guida."
+costo = 70
+
+[[difetto]]
+id = "punterie_scavate"
+nome = "CAMMA CONSUMATA"
+zona = "prova"
+segno = "Uno dei sedici ticchettii è più sordo degli altri, e oltre i cinquemila sale il rumore ma non la spinta."
+testo = "Un lobo si è spianato: olio cambiato tardi e molle dure. Quella valvola ormai si apre per cortesia."
+costo = 160
+cambia = ["motore.potenza_hp * 0.91", "motore.massimo_giri * 0.93"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le fessure fra cofano e parafanghi non sono pari: a sinistra passa una moneta da cinque, a destra da dieci."
+testo = "Uscivano così da St. Louis, il primo anno più di tutti. Lo scrissero anche i giornali, e nessuno restituì la sua."
+
+[[normale]]
+zona = "fuori"
+segno = "Davanti al parabrezza c'è uno sportello lungo quanto il vetro, e i tergicristalli non si vedono da nessuna parte."
+testo = "Dormono lì sotto. Quando piove lo sportello si alza, loro escono e tutti al semaforo vogliono rivederlo."
+
+[[normale]]
+zona = "cofano"
+segno = "Al minimo tutto il motore dondola, e gli scarichi battono come un tamburo suonato da un principiante."
+testo = "Trecentosedici gradi di aspirazione: sotto i mille giri le valvole litigano. Se girasse liscio, sarebbe un altro motore."
+
+[[normale]]
+zona = "cofano"
+segno = "Le candele tolte in città sono nere e vellutate, tutte e otto uguali."
+testo = "Le AC43N sono fredde, pensate per correre. Due tirate in seconda e tornano color biscotto."
+
+[[normale]]
+zona = "sotto"
+segno = "Dietro c'è una balestra sola, messa di traverso da una ruota all'altra, con un bullone lungo per parte."
+testo = "Regge tutte e due le ruote, ed è così dal '63. Non è un pezzo di camion: è l'idea di Duntov."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla plancia, davanti a chi viaggia accanto, c'è solo imbottitura: nessuno sportello, nessun cassetto."
+testo = "Il '68 non ce l'ha. I guanti vanno in una botola dietro i sedili, accanto a quella della batteria."
+
+[[normale]]
+zona = "dentro"
+segno = "Passando in quarta le nocche sfiorano la leva del freno a mano, e la vernice della leva lì è già lucida."
+testo = "È montata fra i sedili e punta dritta al pomello. Ci si abitua, oppure si guida con i guanti."
+
+[[normale]]
+zona = "prova"
+segno = "Lasciando e riprendendo il gas, da dietro arriva un clonc smorzato, sempre uguale."
+testo = "Differenziale fisso al telaio e tanti giunti che riprendono il gioco. Finché è uno solo e sordo, è la sua voce."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "CORVETTE 427 '68, tre carburatori, 435 cavalli. Unico proprietario, tetto smontabile, gomme nuove. Astenersi minorenni."
+stato = [0.86, 0.98]
+storia = "Resa dopo undici mesi da un dentista che ha ricevuto il preventivo dell'assicurazione. Ha pagato, poi ha venduto."
+colore = "rosso_rally"
+pezzi = { gomme = "F70-15 POLYGLAS", scarico = "FUORISTRADA N11", freni = "SERVOFRENO J50", radiatore = "GUARNIZIONI E LABBRO", pannelli = "GUARNIZIONI RIFATTE" }
+stile = { interni = "TABACCO", vetri = "SFUMATI A01" }
+prezzo = 4500
+
+[[annuncio]]
+chi = "dottore"
+testo = "Corvette 1968, argento. Splendida. Cedo per sciatica: si sale con dignità, si scende con un infermiere."
+stato = [0.76, 0.94]
+storia = "Usata per andare in ospedale, sempre dalla parte dei medici. Tagliandi in ordine, sedile inclinato di sette gradi."
+colore = "argento_silverstone"
+pezzi = { ruote = "COPPE P01", sterzo = "SERVO N40", freni = "SERVOFRENO J50" }
+stile = { fascia = "BIANCA" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "CORVETTE L71, blu, 11.000 miglia. Me l'ero promessa a Da Nang. Adesso vorrei una casa, e lei non ha finestre."
+stato = [0.60, 0.86]
+storia = "Ordinata per posta dal Vietnam con lo sconto militare. Ritirata al porto con la divisa ancora addosso."
+colore = "blu_international"
+pezzi = { ammortizzatori = "BILSTEIN A GAS" }
+stile = { portafortuna = "BUSSOLA D'AEREO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "VETTE 427 da pista, targata per dispetto. Laterali aperti, ponte 4,11. Non chiedete della radio: non c'è mai stata."
+stato = [0.52, 0.80]
+storia = "Corre a Lions il sabato e va a lavorare il lunedì. I vicini hanno firmato una petizione, lui l'ha incorniciata."
+colore = "nero_tuxedo"
+pezzi = { aspirazione = "HOLLEY 850 DELLA L88", camme = "L88 DA PISTA", scarico = "HOOKER E LATERALI", ponte = "4,11", assetto = "SOSPENSIONE F41", peso = "SENZA COMODITÀ", ruote = "ANSEN SPRINT" }
+stile = { lancia = "GIALLO SAFARI", fascia = "SENZA RIGA", interni = "ALLUMINIO E TELA" }
+
+[[annuncio]]
+chi = "padre"
+testo = "Vendesi Corvette di mio figlio, per decisione di mio figlio, che ancora non lo sa. Prezzo trattabile entro venerdì."
+stato = [0.58, 0.84]
+storia = "Comprata con l'eredità della nonna, che guidava una Rambler e non avrebbe approvato. Quattro multe in nove settimane."
+colore = "giallo_safari"
+stile = { portafortuna = "DADI NERI", volante = "BIANCO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CORVETTE '68, vetroresina da ripensare, meccanica intera. Il muro è rimasto dov'era. Portare un rimorchio."
+stato = [0.14, 0.40]
+storia = "Ha cercato di entrare in una lavanderia di Torrance dalla parte sbagliata. Il numero del motore è quello giusto."
+colore = "grigio_primer"

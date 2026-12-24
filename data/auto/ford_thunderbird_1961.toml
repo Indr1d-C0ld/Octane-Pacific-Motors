@@ -1,0 +1,148 @@
+[auto]
+nome = "Thunderbird"
+marca = "Ford"
+allestimento = "tetto rigido, 390 Special da 300 CV, Cruise-O-Matic, ponte 3,00, radio, alzavetri e volante Swing-Away"
+anno = 1961
+indice = 81
+
+[motore]
+sigla = "V8 390 SPECIAL"
+cilindrata_cc = 6384
+cilindri = 8
+compressione = 9.6
+potenza_hp = 300
+potenza_giri = 4600
+coppia_lbft = 427
+coppia_giri = 2800
+resa = 0.62
+inerzia_kgm2 = 0.31
+minimo_giri = 490
+massimo_giri = 5000
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.40, 1.47, 1.00]
+retromarcia = 2.00
+ponte = 3.00
+rendimento = 0.90
+tempo_cambiata_s = 0.50
+stallo_giri = 1850
+moltiplicazione = 2.1
+cambiate_giri = [4350, 4270]
+
+[telaio]
+massa_kg = 1896
+ripartizione_ant = 0.55
+passo_mm = 2870
+carreggiata_ant_mm = 1549
+carreggiata_post_mm = 1524
+baricentro_mm = 550
+lunghezza_mm = 5207
+larghezza_mm = 1928
+altezza_mm = 1334
+sbalzo_ant_mm = 970
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.4
+barra_n_mm = 4.5
+compressione_ns_m = 950
+estensione_ns_m = 2100
+corsa_mm = 95
+centro_rollio_mm = 40
+antiaffondamento = 0.20
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.4
+compressione_ns_m = 850
+estensione_ns_m = 1900
+corsa_mm = 100
+centro_rollio_mm = 275
+antiaffondamento = 0.32
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "8.00-14"
+tipo = "tele incrociate"
+raggio_mm = 330
+carico_nominale_n = 6000
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.72
+ripartizione_ant = 0.555
+massa_ant_kg = 10
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.08
+portanza_ant = 0.16
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 20.3
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 19.4
+termostato_c = 80
+ebollizione_c = 119
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.9
+
+[prove]
+da_0_a_60_s = [9.7, 10.8]
+quarto_miglio_s = [17.6, 18.2]
+quarto_miglio_mph = 78
+massima_mph = 118
+frenata_60_piedi = 177
+tempi_mph = [30, 40, 50, 60, 70, 80]
+tempi_s = [4.1, 5.3, 6.9, 9.7, 13.2, 18.5]
+
+[fonti]
+motore = "A V8 390, alesaggio e corsa 4,05 x 3,78 pollici, compressione 9,6, 300 CV a 4.600 giri, 427 libbre-piede a 2.800, minimo fra 475 e 500 in Drive: questionario AMA della casa, 10/11/1960, pagine 1 e 2, https://over-drive-magazine.com/wp-content/uploads/2026/01/1961-Ford-Thunderbird-AMA-1-28.pdf. Car Life, luglio 1961, ripete gli stessi numeri"
+"motore.resa" = "C tarata su un'auto sorella: la decappottabile di Car Life, luglio 1961 (4.515 libbre in ordine di marcia, 4.860 in prova), rifatta a parte con le cambiate a 5.000 giri del suo grafico. Con 0,62 esce dal quarto di miglio a 79,6 miglia/h in 17,8 s (rivista: 78,1 in 17,6) e tocca le 118. È un compromesso: con 0,60 l'uscita è 78,7 ma lo 0-60 passa da 11,0 a 11,4 s, contro i 9,7 della rivista. Car Life si chiese se una parte dei 300 cavalli non fosse di carta"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore; un poco meno del 413 dell'Imperial"
+"motore.massimo_giri" = "A Car Life tirò prima e seconda fino a 5.000 giri (54 e 88 miglia/h); punterie idrauliche, AMA, pagina 4"
+trasmissione = "A 2,40 / 1,47 / 1, retromarcia 2,00, ponte 3,00, moltiplicazione massima 2,1: AMA, pagine 14 e 15"
+"trasmissione.cambiate_giri" = "A la seconda finisce al massimo a 75 miglia/h, cioè 4.270 giri (AMA, pagina 14); la prima è stimata poco sopra. Motor Life, maggio 1961, dà le velocità nelle marce a 4.200 giri"
+"trasmissione.stallo_giri" = "C stima, fra i convertitori del 352 e del 413"
+"trasmissione.rendimento" = "C regola comune degli automatici, come il tempo di cambiata"
+telaio = "A passo 113,0 pollici, carreggiate 61,0 e 60,0, lunghezza 205,0, larghezza 75,9, altezza 52,5 a carico di progetto, sbalzo davanti 38,2: AMA, pagine 1, 22, 23 e 24"
+"telaio.massa_kg" = "A 4.117 libbre in ordine di marcia per il tetto rigido, più radio 9, alzavetri 21, volante mobile 10, sedile elettrico 20, lavavetri 3 e orologio 1: 4.181 libbre. AMA, pagina 27. Il progetto del parco diceva 4.195 e la rivista, con la decappottabile e il condizionatore, 4.515"
+"telaio.ripartizione_ant" = "B dedotta: la decappottabile di Car Life aveva il 54% davanti, ma con l'equipaggio a bordo e il meccanismo della capote nel baule; senza, un punto in più"
+"telaio.baricentro_mm" = "C stima: tre centimetri sotto l'Imperial, che è più alta di dieci e ha il telaio separato"
+sospensioni_ant = "A molle in alto, 105 libbre per pollice alla ruota, barra da 0,66 pollici, geometria contro l'affondamento: AMA, pagine 17 e 18"
+"sospensioni_ant.barra_n_mm" = "C stima dal diametro della barra, come corsa, centro di rollio e cedevolezza"
+"sospensioni_ant.compressione_ns_m" = "C stima bassa, come l'estensione: Car Life trovò gli ammortizzatori troppo fiacchi per l'auto e consigliò di cambiarli prima di ogni altra cosa"
+sospensioni_post = "A balestre da 60 x 2,5 pollici a quattro foglie, 105 libbre per pollice, nessuna barra: AMA, pagina 19. Il resto è stimato"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta (0,85 / 0,87)"
+"gomme.misura" = "A 8.00 x 14 a quattro tele, cerchi da 5,5 pollici, 24 libbre: AMA, pagina 16"
+"gomme.raggio_mm" = "A dai 777 giri per miglio a 30 miglia/h: AMA, pagina 16"
+freni = "A tamburi autoavvolgenti da 11,03 pollici, larghi 3,0 davanti e 2,5 dietro, servofreno di serie, 55,5% dell'effetto davanti: AMA, pagina 16"
+"freni.decelerazione_g" = "B dai 177 piedi da 60 miglia/h misurati da Motor Life, maggio 1961, sulla decappottabile"
+"freni.massa_ant_kg" = "C stima, come quella di dietro. Car Life e Motor Life scrissero tutte e due che dopo poche frenate i tamburi, chiusi fra coppe piene e lamiera, si arrendono"
+aerodinamica = "C area 0,81 per larghezza per altezza, 2,08 metri quadrati: Car Life ne dava 22,5 piedi quadrati, cioè 2,09"
+"aerodinamica.cx" = "C dalle 164 libbre di resistenza totale a 60 miglia/h di Car Life, tolto il rotolamento comune: viene 0,50, ed è della decappottabile"
+"aerodinamica.portanza_ant" = "C stima"
+"aerodinamica.portanza_post" = "C stima"
+sterzo = "A 20,31 a 1 in tutto, 3,6 giri da un estremo all'altro, servosterzo di serie e nessuna alternativa: AMA, pagina 18; angolo stimato"
+liquidi = "A serbatoio 20 galloni, acqua 20,5 quarti con il riscaldamento, termostato fra 175 e 180 gradi Fahrenheit, tappo da 12-15 libbre, olio fra 52 e 62 libbre a 2.000 giri: AMA, pagine 6 e 7"
+"liquidi.olio_minimo_bar" = "C stima"
+prove = "A di due decappottabili, più pesanti di questa di circa 150 chili: Car Life, luglio 1961, 9,7 s, 17,6 s a 78,1 miglia/h (https://over-drive-magazine.com/wp-content/uploads/2026/01/1961-07-CL-1961-Ford-Thunderbird-Test-1-5.pdf); Motor Life, maggio 1961, due persone a bordo, 10,8 s, 18,2 s a 78 miglia/h, 177 piedi (https://over-drive-magazine.com/wp-content/uploads/2023/06/1961-05-ML-1961-Thunderbird-Convert-Test-1-6.pdf). Del tetto rigido non ho trovato un quarto di miglio d'epoca: The Autocar, 27/1/1961, dà 9,3 s da 0 a 60 e 26,3 da 0 a 100 (B, letto solo nel riassunto di una ricerca)"
+"prove.massima_mph" = "A Car Life: è il regime di potenza in terza, calcolato e non misurato"
+"prove.tempi_s" = "A Car Life, luglio 1961, tabella: decappottabile, cambiate a mano a 5.000 giri"

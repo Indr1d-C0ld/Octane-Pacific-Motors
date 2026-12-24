@@ -1,0 +1,146 @@
+# Oldsmobile 4-4-2 L69 del 1966. Fascia: grado B, dal progetto del parco. Difetti e stranezze: ingranaggio di nylon, camma diversa, stabilizzatore dietro, piastrine del
+# calore e telaio a C aperta dalle schede AMA e dal dépliant 1966 (A); Anti-Spin ceduto e contagiri starato da Car and Driver 3/1966 e Car Life 8/1966 (A); il resto è grado C.
+versione = 1
+fascia = [1700, 3100]
+rarita = 4
+km = [15000, 85000]
+
+[[difetto]]
+id = "asta_storta"
+nome = "CARBURATORI FUORI PASSO"
+zona = "cofano"
+segno = "Tirando a mano l'asta delle farfalle, quella davanti si muove un dito prima di quella dietro."
+testo = "Il rinvio è storto: i tre corpi non si aprono insieme, e a tutto gas uno arriva a cose fatte."
+costo = 70
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.97", "motore.ritardo_gas_s * 1.35"]
+
+[[difetto]]
+id = "ingranaggio_nylon"
+nome = "INGRANAGGIO SBRICIOLATO"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "L'ago sale uguale su tutti e otto i cilindri, ma si ferma venti libbre sotto il numero del libretto."
+testo = "La ruota della distribuzione è d'alluminio con i denti di nylon: ne mancano, e la fasatura è in ritardo."
+costo = 75
+cambia = ["motore.potenza_hp * 0.91", "motore.coppia_lbft * 0.96"]
+
+[[difetto]]
+id = "coni_finiti"
+nome = "ANTI-SPIN CEDUTO"
+zona = "prova"
+segno = "Partendo sulla ghiaia resta una riga sola, e nelle svolte strette da dietro arriva un ringhio basso."
+testo = "I coni sono lisci e il ponte lavora da aperto. Capitò perfino a quella data a una rivista."
+costo = 95
+cambia = ["trasmissione.precarico_nm * 0.10", "trasmissione.rampa * 0.20", "trasmissione.rendimento * 0.97"]
+
+[[difetto]]
+id = "barra_libera"
+nome = "ATTACCHI BARRA STRAPPATI"
+zona = "sotto"
+segno = "Il tondino che passa sotto il ponte balla nei suoi fori, e intorno ai quattro bulloni il metallo è lucido."
+testo = "I bracci inferiori si sono ovalizzati: la barra dietro non tiene più niente, e la 4-4-2 si inclina come una Cutlass."
+costo = 48
+cambia = ["sospensioni_post.barra_n_mm * 0.20", "sospensioni_post.sterzata_rollio * 1.60", "gomme.coda * 0.94"]
+
+[[difetto]]
+id = "telaio_fessurato"
+nome = "LONGHERONE CREPATO"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Dove il telaio sale per scavalcare il ponte, la luce radente trova un filo di ruggine dritto come un capello."
+testo = "Il telaio è una C aperta, e la coppia lo torce. Si salda una piastra per parte, poi si chiude la C."
+costo = 120
+cambia = ["sospensioni_post.cedevolezza_gradi_kn + 0.05", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "servo_molle"
+nome = "SERVOFRENO BUCATO"
+zona = "prova"
+segno = "Premendo il pedale di mezzo a motore acceso si sente un soffio sotto la plancia, e il minimo sale."
+testo = "La membrana del servo perde: si spinge il doppio per fermarsi la metà. E la miscela intanto smagrisce."
+costo = 52
+cambia = ["freni.decelerazione_g * 0.86", "motore.minimo_giri + 90"]
+
+[[difetto]]
+id = "vaschette_lunotto"
+nome = "SPALLETTE MARCE"
+zona = "fuori"
+segno = "Ai due angoli bassi del vetro di dietro la vernice è gonfia come carta bagnata."
+testo = "Le foglie si fermano nelle spallette ai lati del lunotto, l'acqua resta lì, e poi scende sulla ruota di scorta."
+costo = 105
+
+[[normale]]
+zona = "fuori"
+segno = "Sul parafango c'è scritto 442 e sul libretto Cutlass, F-85."
+testo = "Nel '66 la sigla è ancora un pacchetto a richiesta: 152 dollari, su cinque carrozzerie diverse."
+
+[[normale]]
+zona = "fuori"
+segno = "Le due asole nel paraurti davanti sono chiuse in fondo da un lamierino nero."
+testo = "Si aprono solo con il kit W-30. Su tutte le altre servono alle luci di posizione e a raccogliere farfalle."
+
+[[normale]]
+zona = "cofano"
+segno = "Accanto al carburatore di mezzo ci sono due piastrine con una vite sola consumata."
+testo = "Chiudono il passaggio del calore. Qualcuno le girava d'estate e le rimetteva a posto per Natale, come da libretto."
+
+[[normale]]
+zona = "cofano"
+segno = "I filtri dell'aria sono tre spugne unte che sporcano le dita."
+testo = "Devono essere oliate: l'olio ferma la polvere. Asciutte sarebbero un guaio."
+
+[[normale]]
+zona = "sotto"
+segno = "Le molle davanti hanno il filo più grosso di quelle di una Cutlass parcheggiata accanto."
+testo = "Sono da 425 libbre per pollice, quasi il quaranta per cento in più. È metà del motivo per comprarla."
+
+[[normale]]
+zona = "dentro"
+segno = "Il contagiri è un orologino nell'angolo sinistro e segna trecento giri più del motore."
+testo = "Accessorio da 52 dollari, tarato con ottimismo da nuovo. Lo scrisse anche Car Life."
+
+[[normale]]
+zona = "dentro"
+segno = "Fra i sedili c'è uno strumento che, accelerando, scende verso il rosso."
+testo = "È il vacuometro della consolle: misura quanto si beve, non quanto si va. Verso il rosso vuol dire allegria."
+
+[[normale]]
+zona = "prova"
+segno = "Affondando il gas, a tre quarti della corsa il pedale fa uno scalino e il motore cambia voce."
+testo = "Si sono aperti i due carburatori esterni. Lo scalino è voluto: avverte chi guida, e il benzinaio."
+
+[[annuncio]]
+chi = "dottore"
+testo = "OLDSMOBILE 4-4-2, 1966, tre carburatori, kit W-30 montato con ricevuta. Un esemplare così non si discute, si guarda."
+stato = [0.82, 0.98]
+storia = "Ordinata per lettera, consegnata a Palo Alto. Il kit arrivò dopo, in sette scatole numerate."
+colore = "nero_ebony"
+pezzi = { aria = "W-30 COMPLETO", camme = "57-D, 308 GRADI", freni = "DELCO MORAINE 81", ruote = "HURST A CINQUE RAZZE" }
+stile = { banda = "ROSSA" }
+prezzo = 3100
+
+[[annuncio]]
+chi = "maestra"
+testo = "Olds '66 rossa, quattro marce. L'ho presa per il nome, che ai bambini serve per contare. Beve più della scuola."
+stato = [0.60, 0.88]
+storia = "Usata per andare in classe, sei miglia al giorno. La domenica, dicono, un po' di più."
+
+[[annuncio]]
+chi = "aviere"
+testo = "4-4-2 del '66, motore L69, ponte 3,90. Parto per la base di Guam. Chiavi al bar davanti al cancello."
+stato = [0.50, 0.80]
+storia = "Due anni nel parcheggio di March Field, sotto un telo della Air Force con il numero ancora leggibile."
+pezzi = { ponte = "3,90", cambio = "4 MARCE CORTE" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "OLDSMOBILE 4-4-2 Holiday Coupe 1966, revisionata dal nostro reparto. Un'auto da persone serie, con un motore che non lo è."
+stato = [0.70, 0.92]
+storia = "Ritirata in permuta per una Toronado. Il cliente voleva le stesse prestazioni, ma da seduto più comodo."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "OLDS da pista: collettori Doug's, slick nel baule, 4,11. A Lions la conoscono. Targa e fanali funzionano, quasi sempre."
+stato = [0.38, 0.72]
+storia = "Quattordici mesi di venerdì sera a Long Beach. I tempi sono scritti a matita dietro l'aletta parasole."
+pezzi = { scarico = "COLLETTORI DOUG'S", ponte = "4,11", gomme = "CASLER LISCE" }

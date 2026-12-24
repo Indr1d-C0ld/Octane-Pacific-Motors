@@ -1,0 +1,160 @@
+[auto]
+nome = "Savoy 413"
+marca = "Plymouth"
+allestimento = "berlina due porte, V8 413 Super Stock da 410 cavalli, due quadricorpi incrociati, TorqueFlite a pulsanti, ponte 3,91 Sure-Grip, niente radio e niente riscaldamento"
+anno = 1962
+indice = 84
+
+[motore]
+sigla = "V8 413 SUPER STOCK"
+cilindrata_cc = 6770
+cilindri = 8
+compressione = 11.0
+potenza_hp = 410
+potenza_giri = 5400
+coppia_lbft = 460
+coppia_giri = 4400
+resa = 0.76
+inerzia_kgm2 = 0.29
+minimo_giri = 950
+massimo_giri = 6500
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.91
+rendimento = 0.90
+tempo_cambiata_s = 0.40
+stallo_giri = 2300
+moltiplicazione = 2.2
+cambiate_giri = [5600, 5600]
+autobloccante = true
+
+[telaio]
+massa_kg = 1560
+carico_prova_kg = 145
+ripartizione_ant = 0.565
+passo_mm = 2946
+carreggiata_ant_mm = 1509
+carreggiata_post_mm = 1460
+baricentro_mm = 555
+lunghezza_mm = 5131
+larghezza_mm = 1920
+altezza_mm = 1372
+sbalzo_ant_mm = 860
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.3
+compressione_ns_m = 1200
+estensione_ns_m = 2800
+corsa_mm = 90
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.16
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 26.3
+compressione_ns_m = 1200
+estensione_ns_m = 2900
+corsa_mm = 100
+centro_rollio_mm = 280
+antiaffondamento = 0.45
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "7.50-14"
+tipo = "tele incrociate"
+raggio_mm = 330
+carico_nominale_n = 5400
+aderenza = 0.95
+quota_laterale = 0.78
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 22
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.79
+ripartizione_ant = 0.60
+massa_ant_kg = 9
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.49
+area_m2 = 2.100
+portanza_ant = 0.14
+portanza_post = 0.07
+
+[sterzo]
+rapporto = 28.7
+angolo_massimo_gradi = 37
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 15.1
+olio_minimo_bar = 1.4
+olio_valvola_bar = 3.8
+
+[prove]
+da_0_a_60_s = 5.8
+quarto_miglio_s = 14.4
+quarto_miglio_mph = 101
+frenata_60_piedi = 172
+tempi_mph = [30, 45, 60]
+tempi_s = [2.7, 4.3, 5.8]
+
+[fonti]
+motore = "A scheda AMA «Plymouth V-8 High Performance Options», 11/1961: 410 CV a 5400, 460 libbre-piede a 4400, 11 a 1, due Carter AFB 2903-S: https://over-drive-magazine.com/wp-content/uploads/2023/10/1962-Plymouth-High-Performance-AMA-1-14.pdf"
+"motore.cilindrata_cc" = "A 4,1875 x 3,75 pollici (Hot Rod, maggio 1962), calcolata: 6770 cc, 413 pollici cubi: https://over-drive-magazine.com/wp-content/uploads/2025/07/1962-05-HR-1962-410-HP-413-Short-Ram-MOPAR-1-13.pdf"
+"motore.resa" = "C tarata sulle uscite delle due corse di Motor Trend (8/1962): 316 CV. La rivista ne calcolava 320-325 con l'accelerometro, tappi chiusi"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore, un poco più del 361 della Polara"
+"motore.minimo_giri" = "A circa 1000 giri in Motor Trend, 8/1962; fra 800 e 1000 in Hot Rod, 5/1962. La scheda AMA, più vecchia, dice 700-800"
+"motore.massimo_giri" = "A linea rossa consigliata a 6500 (Motor Trend, 8/1962); distribuzione provata a 6500 (Hot Rod, 5/1962)"
+trasmissione = "A rapporti 2,45 e 1,45, TorqueFlite irrobustito e Sure-Grip di serie con il 413 (Hot Rod, 5/1962; Motor Trend, 8/1962)"
+"trasmissione.retromarcia" = "C come la Polara 500, stesso cambio"
+"trasmissione.ponte" = "A 3,91 (11 e 43 denti), di serie col 413 a due quadricorpi: scheda AMA delle alte prestazioni, pagina 15"
+"trasmissione.rendimento" = "C stima comune"
+"trasmissione.tempo_cambiata_s" = "C stima: 0,40 invece di 0,50 perché Motor Trend descrive passaggi secchi, senza lo slittamento solito"
+"trasmissione.stallo_giri" = "C stima, dai 2050 della Polara e dalla radice della coppia, che qui arriva alta"
+"trasmissione.moltiplicazione" = "C come la Polara 500"
+"trasmissione.cambiate_giri" = "A taratura di fabbrica a 5600 a gas aperto; l'auto di Motor Trend saliva invece fra 4600 e 4800, e le marce migliori si facevano con i pulsanti a 5800-6000 (8/1962)"
+telaio = "A passo 116,0, carreggiate 59,4 e 57,5, lunghezza 202 pollici: Car Life, novembre 1961, Savoy V8: https://over-drive-magazine.com/wp-content/uploads/2023/10/1961-11-CL-1962-Plymouth-Savoy-V-8-Test-1-4.pdf"
+"telaio.massa_kg" = "A 3440 libbre pesate da Motor Trend (8/1962) con mezzo serbatoio, senza riscaldamento: è la Dart due porte con lo stesso motore, cambio e scocca. Una Savoy 318 quattro porte ne pesava 3335 (Car Life). Le 3200 del progetto erano il peso di spedizione"
+"telaio.carico_prova_kg" = "A 320 libbre a bordo nella prova di Motor Trend, 8/1962"
+"telaio.ripartizione_ant" = "A 56,5 su 43,5 la Dart 330 col 413 di Car Life, 3/1962; 56 su 44 la Savoy 318, 11/1961"
+"telaio.larghezza_mm" = "A 75,6 pollici, scheda di fabbrica trascritta da Over-Drive; 75,4 in Car Life"
+"telaio.altezza_mm" = "A 54,0 pollici, Car Life, 11/1961"
+"telaio.sbalzo_ant_mm" = "C misurato sulla fotografia di fianco di Car Life"
+"telaio.baricentro_mm" = "C stima: mezzo centimetro sopra la hardtop, per il tetto della berlina"
+sospensioni_ant = "C ammortizzatori, corsa e cedevolezze stimati, un poco più rigidi della Polara (pacchetto da polizia)"
+"sospensioni_ant.molla_n_mm" = "A 110 libbre per pollice alla ruota, nessuna barra antirollio: scheda AMA Plymouth 1962, https://over-drive-magazine.com/wp-content/uploads/2023/10/1962-Plymouth-AMA-1-41.pdf, come già letta per la Polara"
+sospensioni_post = "C ammortizzatori, centro di rollio e antiaffondamento stimati; balestre e ammortizzatori da polizia di serie col 413 (Hot Rod, 5/1962)"
+"sospensioni_post.molla_n_mm" = "A 150 libbre per pollice alla ruota, balestre a sei foglie: scheda AMA Plymouth 1962; che col 413 siano sei foglie lo dice Motor Trend, 8/1962"
+gomme = "C coefficienti stimati, comuni alle tele incrociate"
+"gomme.aderenza" = "C tarata sui due quarti di miglio di Motor Trend (8/1962), con le gomme di serie e con le Bucron. È più della media del 1962: la quota laterale è abbassata perché la tenuta in curva resti quella di una berlina, 0,67 g"
+"gomme.misura" = "A 7.50 x 14 di serie nel pacchetto 413, Goodyear sull'auto provata (Motor Trend, 8/1962). La scheda AMA di novembre 1961 metteva 7.00 x 14 e dava le 7.50 a richiesta"
+"gomme.raggio_mm" = "A ricavato da 19,8 miglia/h ogni 1000 giri in terza con il 3,91 (Motor Trend, 8/1962)"
+freni = "A tamburi da 10 x 2,5 pollici, 195,2 pollici quadrati, senza servofreno (Motor Trend, 8/1962)"
+"freni.decelerazione_g" = "C ricavata dai 39 piedi da 30 miglia/h e dai 172 da 60 di Motor Trend, 8/1962: quindi la frenata non è una verifica"
+"freni.ripartizione_ant" = "A 60 per cento davanti, scheda AMA Plymouth 1962"
+"freni.massa_ant_kg" = "C stima"
+"freni.massa_post_kg" = "C stima"
+aerodinamica = "C portanze stimate"
+"aerodinamica.area_m2" = "A 22,6 piedi quadrati, Car Life, 11/1961"
+"aerodinamica.cx" = "C dalle 147 libbre di resistenza totale a 60 miglia/h di Car Life, 11/1961, tolto il rotolamento: come la Polara"
+sterzo = "A 28,7 senza servosterzo, scheda AMA Plymouth 1962; Car Life scrive 29,0 e cinque giri e tre decimi"
+"sterzo.angolo_massimo_gradi" = "C calcolato dai 40,3 piedi di diametro di Car Life"
+liquidi = "C stime comuni: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "A 20 galloni, come la Polara, stessa scocca"
+"liquidi.acqua_l" = "A 16 quarti, senza il quarto in più del riscaldamento che qui non c'è"
+"liquidi.olio_valvola_bar" = "A 55 libbre ai giri alti (Hot Rod, 5/1962)"
+prove = "A Motor Trend, agosto 1962, Dart 413 due porte: stesso motore, TorqueFlite e 3,91. Su strada, gomme di serie, tappi di scarico chiusi, 320 libbre a bordo: 14,4 s a 101. Sulla pista di Stanton, stessa auto con le Bucron da 9.00 e i tappi tolti: 13,44 s a 109,76 (non è il dato qui sopra): https://over-drive-magazine.com/wp-content/uploads/2022/11/1962-08-MT-1962-410-HP-Ramcharger-413-V8-Test-1-6.pdf"
+"prove.da_0_a_60_s" = "A Motor Trend, 8/1962, pagina 22, ripetuto nella scheda in fondo all'articolo: 2,7, 4,3 e 5,8 s stanno nella stessa tabella del 14,4 a 101, tutti su strada pubblica con gomme di serie, tappi chiusi e 320 libbre a bordo. Non sono del giro con le Bucron: per la pista l'autore stima circa 2,2 s da 0 a 30 e poco meno di 5 da 0 a 60. La simulazione torna sul quarto di miglio e sull'uscita ma fa 6,6 s da 0 a 60: metà circa dello scarto viene da come parte il pilota automatico"
+"prove.frenata_60_piedi" = "A Motor Trend, 8/1962, usata per ricavare la decelerazione"

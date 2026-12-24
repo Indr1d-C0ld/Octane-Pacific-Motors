@@ -1,0 +1,156 @@
+# Thunderbird 1961: 62.535 tetti rigidi usciti da Wixom (Over-Drive, A). Fascia e prezzi dei difetti: grado C.
+# La scocca portante, i relè dei vetri, i ganci del cofano e i freni che scaldano sono i lamenti di chi la provò (Car Life, luglio 1961) e di chi la restaura.
+versione = 1
+fascia = [500, 1500]
+rarita = 2
+km = [60000, 165000]
+
+[[difetto]]
+id = "sottoporta"
+nome = "SCOCCA MARCIA"
+zona = "sotto"
+segno = "Aperta la portiera, scende di un dito. Per richiuderla bisogna sollevarla con il ginocchio."
+testo = "Non c'è un telaio sotto: ci sono i sottoporta, e questi sono cartone. In curva la cassa si torce come uno straccio."
+costo = 135
+cambia = ["gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn * 1.20"]
+attrezzo = "calamita"
+
+[[difetto]]
+id = "rele"
+nome = "MOTORINI MORTI"
+zona = "dentro"
+segno = "Premendo l'interruttore si sente un clic dietro il fianchetto, poi più niente. Il cristallo resta giù."
+testo = "Relè incollati e motorini fermi in due portiere su due. Quando piove si guida con l'ombrello."
+costo = 50
+
+[[difetto]]
+id = "freni_cotti"
+nome = "TAMBURI OVALI"
+zona = "prova"
+segno = "Alla terza discesa il pedale trema sotto la scarpa e l'auto chiede altri venti metri."
+testo = "Le gonne e le coppe chiuse hanno tenuto dentro il caldo per otto anni: i tamburi non sono più tondi."
+costo = 72
+cambia = ["freni.decelerazione_g * 0.91", "freni.massa_ant_kg * 0.85"]
+
+[[difetto]]
+id = "pompa_servo"
+nome = "SERVOSTERZO A SECCO"
+zona = "cofano"
+segno = "Sotto la puleggia bassa c'è una barba rossa e umida, e il tappo del barattolo ha perso l'astina."
+testo = "Il tubo di mandata trasuda e la pompa mastica aria. Senza di lei il volante diventa un mestiere."
+costo = 48
+cambia = ["sterzo.rapporto * 1.10", "motore.potenza_hp * 0.97"]
+
+[[difetto]]
+id = "bracci_finiti"
+nome = "BRACCI SENZA GOMMA"
+zona = "sotto"
+segno = "Una delle ruote davanti è consumata solo dalla parte interna, come limata con pazienza."
+testo = "Le boccole dei bracci sono polvere: la ruota va dove preferisce lei, soprattutto in frenata."
+costo = 64
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.40", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "valvola_calore"
+nome = "FARFALLA BLOCCATA"
+zona = "cofano"
+segno = "Un collettore di scarico è azzurro e l'altro è rimasto grigio, come se lavorasse uno solo."
+testo = "La valvola che scalda l'aspirazione è inchiodata chiusa: mezzo V8 respira attraverso l'altro mezzo."
+costo = 32
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "cambio_stanco"
+nome = "FRIZIONI VETRIFICATE"
+zona = "prova"
+segno = "L'astina rossa odora di toast, e fra una marcia e la successiva passa il tempo di un sospiro."
+testo = "Dentro la ghisa del Cruise-O-Matic i dischi sono lucidi come specchi: trascinano due tonnellate e scivolano."
+costo = 118
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.45"]
+
+[[difetto]]
+id = "stucco"
+nome = "CODA RIFATTA MALE"
+zona = "fuori"
+segno = "Di taglio, contro sole, la cresta di destra fa un'onda proprio prima della pinna."
+testo = "Un tamponamento alle luci tonde, raddrizzato a martello e tre chili di stucco. Tiene, finché nessuno ci si appoggia."
+costo = 58
+attrezzo = "calamita"
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote dietro si vedono a metà: il parafango scende a coprirle."
+testo = "Sono le gonne avvolgenti, di disegno. Per cambiare una gomma si alza la cassa e si aspetta che la ruota penzoli."
+
+[[normale]]
+zona = "fuori"
+segno = "Il cofano si apre dalla parte sbagliata: la cerniera sta davanti ai piedi del parabrezza e la leva è di fuori."
+testo = "Tutto regolare. Se un angolo balla in autostrada, sono i ganci da registrare: lo facevano anche da nuove."
+
+[[normale]]
+zona = "cofano"
+segno = "Il filtro dell'aria è dorato, come la cornice di un quadro."
+testo = "Oro di fabbrica, con la scritta Thunderbird Special. È vernice: grattarla non rende."
+
+[[normale]]
+zona = "sotto"
+segno = "Si cerca il telaio con la torcia e non si trova."
+testo = "È monoscocca: pavimento, fianchi e tetto sono un pezzo solo. Pesa comunque come se il telaio ci fosse."
+
+[[normale]]
+zona = "dentro"
+segno = "Il volante si sposta verso il centro appena si tira, e il motore non ne vuole sapere di ingranare."
+testo = "È lo Swing-Away: si muove solo in Park, e finché non torna al suo posto la leva resta bloccata. Pensato bene, per una volta."
+
+[[normale]]
+zona = "dentro"
+segno = "Nessuna lancetta per l'olio, nessuna per la dinamo: due vetrini spenti e un orologio grande come il contamiglia."
+testo = "Solo spie. Ford riteneva che l'ora interessasse di più, e l'orologio, caso raro, funziona."
+
+[[normale]]
+zona = "prova"
+segno = "Con la leva sul secondo pallino parte pigra, come in salita."
+testo = "Quella posizione parte in seconda, per la neve. Il pallino verde è l'altro: spostata la leva, si risveglia."
+
+[[annuncio]]
+chi = "vedova"
+testo = "Thunderbird 1961, tetto rigido. Lui la lucidava la domenica invece di venire a messa. Io a messa ci vado a piedi."
+stato = [0.72, 0.95]
+storia = "Ventiquattro alette per coppa, lucidate una a una con lo spazzolino da denti."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "BULLET BIRD del '61! Stava nella parata del Presidente! Non questa. Ma una uguale, ci metto la mano sul fuoco."
+stato = [0.45, 0.80]
+storia = "Terzo proprietario in due anni. I primi due hanno cambiato numero di telefono."
+colore = "rosso_monte_carlo"
+
+[[annuncio]]
+chi = "studente"
+testo = "VENDO T-BIRD 390. Fa 11 miglia con un gallone e io ne faccio 9 a piedi per pagarglielo. Prezzo onesto, 800 dollari."
+stato = [0.52, 0.74]
+storia = "Comprata con la borsa di studio. La facoltà ha poi chiesto dove fosse finita la borsa, e lo studio."
+prezzo = 800
+pezzi = { ammortizzatori = "PIÙ DURI DEL NORMALE", scarico = "MARMITTE DI VETRO" }
+stile = { fascia = "TUTTO NERO", interni = "TURCHESE DI SERIE" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Ford Thunderbird, cuoio, aria condizionata, volante mobile. Consigliata a schiene delicate. La mia è guarita: cedo."
+stato = [0.80, 0.97]
+storia = "Tagliandi ogni tremila miglia, archiviati fra le cartelle cliniche alla lettera T."
+colore = "bianco_corinthian"
+stile = { interni = "CUOIO NATURALE" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "T-BIRD con le tre Holley del codice M. Le quattro poltrone sono originali, i passeggeri scendono pallidi."
+stato = [0.48, 0.78]
+storia = "Preparata per la spiaggia di Daytona, arrivata fino a Barstow."
+pezzi = { aspirazione = "TRE HOLLEY, CODICE M", ponte = "3,50", ruote = "KELSEY-HAYES" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "THUNDERBIRD 61 in piedi sulle sue ruote, quasi tutte. Le luci dietro valgono da sole metà del prezzo."
+stato = [0.10, 0.40]
+storia = "Da due anni fa da ufficio al guardiano del piazzale: poltrone comode, orologio esatto."

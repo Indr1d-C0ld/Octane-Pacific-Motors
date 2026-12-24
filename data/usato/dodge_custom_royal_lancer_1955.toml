@@ -1,0 +1,156 @@
+# Dodge Custom Royal Lancer 1955, Hemi 270 e PowerFlite. Fascia: grado C, stima; difetti: grado C; stranezze: foglio AMA e pieghevole Dodge 1955 (A) salvo quella a mano.
+# I 625 dollari sono il prezzo dell'annuncio del gioco DOS; il testo è nostro.
+versione = 1
+fascia = [150, 550]
+rarita = 3
+km = [85000, 190000]
+
+[[difetto]]
+id = "tubi_candela"
+nome = "GOMMINI DEI TUBI"
+zona = "cofano"
+segno = "Tolta la tegola di lamiera, la chiave lunga torna su bagnata e fuma se la appoggi sul collettore."
+testo = "Gli anelli dei pozzi hanno ceduto: l'olio dei bilancieri affoga le candele. Venticinque dollari, e una serata."
+costo = 25
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.96"]
+
+[[difetto]]
+id = "nastri_powerflite"
+nome = "FASCE DEL CAMBIO FINITE"
+zona = "prova"
+segno = "Fra la prima e la seconda c'è un attimo in cui il motore canta da solo e l'auto ascolta."
+testo = "I nastri del PowerFlite sono al ferro. Finché slitta si guida; quando smette di slittare si spinge."
+costo = 120
+cambia = ["trasmissione.rendimento * 0.93", "trasmissione.tempo_cambiata_s * 1.8"]
+
+[[difetto]]
+id = "fari_tondi"
+nome = "RUGGINE NEI PARAFANGHI"
+zona = "fuori"
+segno = "Intorno alle palpebre cromate la vernice è più lucida che altrove, e sotto le nocche suona sorda."
+testo = "Dietro i fari c'è una tasca che raccoglie fango da quattordici anni. Qualcuno l'ha chiusa con lo stucco."
+costo = 90
+attrezzo = "calamita"
+
+[[difetto]]
+id = "bilancieri"
+nome = "ALBERI DEI BILANCIERI"
+zona = "prova"
+segno = "A freddo un ticchettio da macchina per cucire, solo da una parte, che a caldo si abbassa senza sparire."
+testo = "Quattro alberi, sedici bracci e un forellino dell'olio che si tappa. Le valvole di quel lato si aprono a metà."
+costo = 65
+cambia = ["motore.potenza_hp * 0.91", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "perni_fusi"
+nome = "PERNI DEI FUSI CONSUMATI"
+zona = "sotto"
+segno = "Con il muso sul cric, la ruota sinistra balla di mezzo dito se la prendi in alto e in basso."
+testo = "Niente snodi sferici, nel '55: perni e bronzine da ingrassare ogni mille miglia. Qui l'ultimo grasso è di fabbrica."
+costo = 58
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.8", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "foglie"
+nome = "FOGLIE ROTTE"
+zona = "sotto"
+segno = "Dietro, a destra, il fascio d'acciaio ha una riga più chiara delle altre, vicino al cavallotto."
+testo = "La seconda foglia è spezzata da un pezzo. L'auto si siede da quella parte e allo stacco saltella."
+costo = 42
+attrezzo = "torcia"
+cambia = ["sospensioni_post.molla_n_mm * 0.88", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "cilindretti"
+nome = "CILINDRETTI BLOCCATI"
+zona = "prova"
+segno = "Il pedale è duro come un gradino, e la fermata arriva un incrocio dopo."
+testo = "Due per ruota davanti, e uno per parte non si muove più. Si frena con mezza Dodge."
+costo = 34
+cambia = ["freni.decelerazione_g * 0.88"]
+
+[[difetto]]
+id = "voltaggio"
+nome = "DINAMO STANCA"
+zona = "dentro"
+segno = "La lancetta più a sinistra sta sempre un pelo sotto il centro, e con la radio accesa scende ancora."
+testo = "Non carica più: con sei volt soli, di sera, bisogna scegliere fra i fari e la musica."
+costo = 28
+
+[[normale]]
+zona = "fuori"
+segno = "Sopra i fanali posteriori ci sono due alette staccate, solo di metallo lucido, avvitate sul parafango."
+testo = "Sono le pinne della Lancer, un accessorio di serie. La lamiera vera le farà l'anno dopo."
+
+[[normale]]
+zona = "cofano"
+segno = "Per quanto si guardi, dal V8 non spunta nemmeno una candela."
+testo = "Stanno in fondo a otto tubi, sotto un coperchio lungo quanto la testa. Così nascevano gli Hemi."
+
+[[normale]]
+zona = "cofano"
+segno = "Il cavo grosso che va a massa parte dal polo con il segno più."
+testo = "Sei volt e positivo a massa: la Chrysler faceva così. Chi li inverte per correggerli brucia la radio."
+
+[[normale]]
+zona = "sotto"
+segno = "Il freno a mano non arriva alle ruote: il cavo finisce su un tamburo dietro al cambio."
+testo = "Lavora sull'albero di trasmissione. Tiene ferma l'auto benissimo, purché le ruote dietro tocchino terra."
+
+[[normale]]
+zona = "dentro"
+segno = "La leva del cambio è un bastoncino che spunta dalla plancia, a destra del volante."
+testo = "È il comando del PowerFlite, solo per il 1955. L'anno dopo arrivarono i pulsanti."
+
+[[normale]]
+zona = "dentro"
+segno = "Sul selettore ci sono R, N, D ed L. La P non c'è, e non c'è il segno di dove stava."
+testo = "Il PowerFlite non ha il parcheggio. In salita: freno a mano, e una ruota contro il marciapiede."
+
+[[normale]]
+zona = "prova"
+segno = "Da un'estremità all'altra il volante fa cinque giri tondi, e a ogni giro sembra finito."
+testo = "Lo sterzo senza servo è demoltiplicato così: leggero da fermi, lungo in curva. Non c'è niente di lasco."
+
+[[normale]]
+zona = "prova"
+segno = "Parte piano, poi urla in prima fino ai cento all'ora, come se si fosse dimenticata del resto."
+testo = "Ha due marce sole: la prima finisce lì. Il convertitore fa quello che può nei primi dieci metri."
+
+[[annuncio]]
+chi = "maestra"
+testo = "DODGE 1955 due tinte, automatica. Mai superato le cinquanta miglia. Vendesi con catene, plaid e libretto compilato a penna."
+stato = [0.55, 0.88]
+storia = "Quattordici anni fra casa e scuola elementare. Ogni pieno è segnato, con la data e un commento sul benzinaio."
+colore = "azzurro_halo"
+
+[[annuncio]]
+chi = "vedova"
+testo = "Dodge rosa e bianca, modello da signora, 1955. Mio marito la comprò per me e poi la guidò sempre lui. Borsetta compresa."
+stato = [0.60, 0.90]
+storia = "Una La Femme vera, dice il cartellino. Ne fecero poche, e quasi nessuno a Los Angeles sa che cos'è."
+colore = "rosa_heather"
+stile = { la_femme = "LA FEMME 1955" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "'55 Dodge Lancer, Hemi con quadricorpo e doppio scarico, sterzo servoassistito. Freni rifatti da me. Prezzo fermo: seicentoventicinque."
+stato = [0.80, 0.95]
+storia = "Il pacchetto da 193 cavalli montato un pezzo per volta, in tre inverni, da chi la usava per andare al lavoro."
+colore = "rosso_cameo"
+pezzi = { aspirazione = "POWER PACK WCFB", scarico = "DOPPIO POWER PACK", sterzo = "SERVO COASSIALE", freni = "SINTERIZZATE", tubi = "ANELLI DA AEREO" }
+stile = { tre_toni = "ROSSO, NERO E BIANCO" }
+prezzo = 625
+
+[[annuncio]]
+chi = "demolitore"
+testo = "DODGE '55. Il motore è un Hemi, e me lo chiedono tutti i giorni quelli dei dragster. Portatevela via intera, che mi fa pena."
+stato = [0.10, 0.40]
+storia = "Salvata il giorno prima che le togliessero il motore. Sul vetro c'è ancora il gessetto con il prezzo a pezzi."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Tre colori al prezzo di uno! Dodge Custom Royal, levetta in plancia come sui jet, cromo a volontà! Oggi soltanto, fino a sabato!"
+stato = [0.25, 0.55]
+storia = "Permuta di un rappresentante che voleva qualcosa di meno vistoso. Ha preso una Rambler beige."
+stile = { tre_toni = "GIALLO, NERO E GIALLO" }

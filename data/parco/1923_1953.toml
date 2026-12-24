@@ -630,7 +630,7 @@ ponte = 3.78
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2930
+massa_lb = 3064
 passo_in = 112.0
 lunghezza_in = 188.3
 altezza_in = 68.0
@@ -688,7 +688,7 @@ testo = "Porta duecento libbre di carico oltre il passo di notte senza urtare ni
 [auto.fonti]
 tecnica = "C"
 link = ["https://www.conceptcarz.com/s7517/Ford-Deluxe.aspx", "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine"]
-note = "Rapporti, ponte 3,78 e colori da memoria (C). Larghezza omessa. Annuncio DOS $2450."
+note = "In gioco: rapporti confermati dai denti degli ingranaggi, 3064 lb in ordine di marcia. Nessuna prova d'epoca trovata di questo modello. Rapporti, ponte 3,78 e colori da memoria (C). Larghezza omessa. Annuncio DOS $2450."
 
 [[auto]]
 id = "lincoln_zephyr_1940"

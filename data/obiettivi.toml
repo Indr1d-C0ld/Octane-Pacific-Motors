@@ -227,7 +227,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 25]
+soglie = [1, 4, 8, 31]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -330,7 +330,7 @@ id = "passo_cordata"
 categoria = "montagna"
 conta = "passo_vinte:*"
 nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
-soglie = [3, 8, 15, 25]
+soglie = [3, 8, 18, 31]
 testo = "Batti {n} rivali diversi sul Passo."
 
 [[serie]]
@@ -338,7 +338,7 @@ id = "passo_arca"
 categoria = "montagna"
 conta = "modelli:passo_corse:1"
 nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
-soglie = [2, 6, 12, 24]
+soglie = [2, 6, 15, 30]
 testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
 
 [[serie]]
@@ -681,6 +681,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti Johnny {n} volte."
 uno = "Batti Johnny, la voce della radio di notte."
 
+[[serie]]
+id = "jeb"
+categoria = "rivali"
+conta = "vinte:jeb"
+nomi = ["Primo assaggio", "Salta il tappo", "Consegna notturna", "Riserva del nonno"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Jeb {n} volte."
+uno = "Batti Jeb, distillatore in pensione."
+
+[[serie]]
+id = "tom"
+categoria = "rivali"
+conta = "vinte:tom"
+nomi = ["Due minuti, signora", "Firmi qui", "Franchigia alta", "Sinistro totale"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Tom {n} volte."
+uno = "Batti Tom, che vende assicurazioni."
+
+[[serie]]
+id = "juan"
+categoria = "rivali"
+conta = "vinte:juan"
+nomi = ["Imbastitura", "Punto dritto", "Trapunta a rombi", "Su misura"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Juan {n} volte."
+uno = "Batti Juan, il tappezziere."
+
+[[serie]]
+id = "phyllis"
+categoria = "rivali"
+conta = "vinte:phyllis"
+nomi = ["Scheda compilata", "Silenzio in sala", "Prestito scaduto", "Edizione rara"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Phyllis {n} volte."
+uno = "Batti Phyllis, la bibliotecaria."
+
+[[serie]]
+id = "patty"
+categoria = "rivali"
+conta = "vinte:patty"
+nomi = ["Cinture allacciate", "Carrello delle bibite", "Turbolenza", "Prima classe"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Patty {n} volte."
+uno = "Batti Patty, la hostess."
+
+[[serie]]
+id = "sarge"
+categoria = "rivali"
+conta = "vinte:sarge"
+nomi = ["In triplice copia", "Cassa sbagliata", "Cronometro fermo", "Inventario completo"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Sarge {n} volte."
+uno = "Batti Sarge, il magazzino della base."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -712,7 +766,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 8, 24]
+soglie = [1, 3, 10, 30]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -866,7 +920,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 10, 24]
+soglie = [2, 5, 12, 30]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -1752,6 +1806,207 @@ categoria = "marche"
 nome = "La cugina con le strisce"
 conta = "mercury_cougar_1967|vinte:jill"
 testo = "Batti la Shelby di Jill con la Cougar: stesso telaio, altre amicizie."
+
+# ---------------------------------------------------------------- Ford De Luxe Tudor del 1940
+
+[[serie]]
+id = "deluxe_km"
+categoria = "marche"
+conta = "ford_deluxe_1940|km"
+nomi = ["Consegna a domicilio", "Strada bianca", "Fari spenti", "Oltre la contea"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la De Luxe."
+
+[[serie]]
+id = "deluxe_cavalli"
+categoria = "marche"
+conta = "ford_deluxe_1940|banco_cv_max"
+nomi = ["Ottantacinque, dichiarati", "Teste d'alluminio", "Due carburatori", "Motore da fuga"]
+soglie = [85, 110, 150, 200]
+testo = "Tira fuori {n} CV al banco dalla De Luxe."
+
+[[impresa]]
+id = "deluxe_sceriffo"
+categoria = "marche"
+nome = "Semina lo sceriffo"
+conta = "ford_deluxe_1940|passo_vinte"
+soglia = 5
+testo = "Vinci 5 gare sul Passo con la De Luxe: strade così sono state la sua scuola."
+
+[[impresa]]
+id = "deluxe_dora"
+categoria = "marche"
+nome = "Otto anni dopo"
+conta = "ford_deluxe_1940|vinte:dora"
+testo = "Batti la Ford '32 di Dora con la De Luxe: stesso V8, otto anni di esperienza."
+
+# ---------------------------------------------------------------- Dodge Custom Royal Lancer del 1955
+
+[[serie]]
+id = "lancer_colori"
+categoria = "marche"
+conta = "dodge_custom_royal_lancer_1955|stile_max"
+nomi = ["Un colore", "Due colori", "Tre colori", "Tutto il campionario"]
+soglie = [3, 6, 9, 11]
+testo = "Porta la Lancer ad avere {n} voci di stile cambiate insieme."
+
+[[serie]]
+id = "lancer_quarto"
+categoria = "marche"
+conta = "dodge_custom_royal_lancer_1955|quarto_min"
+sotto = true
+nomi = ["Agnellino", "Corna corte", "Testa bassa", "Ariete rosso"]
+soglie = [18, 16.8, 15.6, 14.4]
+testo = "Copri i 400 metri in meno di {n} secondi con la Lancer."
+
+[[impresa]]
+id = "lancer_levetta"
+categoria = "marche"
+nome = "Levetta in plancia"
+conta = "dodge_custom_royal_lancer_1955|km_abitacolo"
+soglia = 55
+testo = "Guida la Lancer dall'abitacolo per 55 km: nel '55 il cambio spuntava dal cruscotto."
+
+[[impresa]]
+id = "lancer_rossetto"
+categoria = "marche"
+nome = "Rossetto nel cruscotto"
+conta = "dodge_custom_royal_lancer_1955|vinte:dora"
+testo = "Batti Dora con la Lancer: nel '55 ne fecero una rosa, La Femme, con rossetto e ombrello di serie."
+
+# ---------------------------------------------------------------- Ford Thunderbird del 1961
+
+[[serie]]
+id = "bird_salotto"
+categoria = "marche"
+conta = "ford_thunderbird_1961|km_abitacolo"
+nomi = ["Volante da parte", "Poltrona avvolgente", "Console nel mezzo", "Atterraggio morbido"]
+soglie = [10, 40, 120, 300]
+testo = "Guida la Thunderbird del '61 dall'abitacolo per {n} km."
+
+[[serie]]
+id = "bird_decollo"
+categoria = "marche"
+conta = "ford_thunderbird_1961|kmh_max"
+nomi = ["Rullaggio", "Ruote su", "Quota di crociera", "Cono di vapore"]
+soglie = [160, 185, 205, 225]
+testo = "Raggiungi i {n} km/h con la Thunderbird del '61."
+
+[[impresa]]
+id = "bird_parata"
+categoria = "marche"
+nome = "La parata"
+conta = "ford_thunderbird_1961|uscite_strada"
+soglia = 50
+testo = "Esci in strada 50 volte con la Thunderbird del '61: a gennaio cinquanta sfilarono a Washington."
+
+[[impresa]]
+id = "bird_quattro"
+categoria = "marche"
+nome = "Due posti in più"
+conta = "ford_thunderbird_1961|vinte:bill"
+testo = "Batti la Thunderbird a due posti di Bill con quella del '61, che ne ha quattro."
+
+# ---------------------------------------------------------------- Plymouth Savoy Max Wedge del 1962
+
+[[serie]]
+id = "savoy_quarto"
+categoria = "marche"
+conta = "plymouth_savoy_1962|quarto_min"
+sotto = true
+nomi = ["Auto da rappresentante", "Radio? No", "Il cuneo", "Lampo bianco"]
+soglie = [14.2, 13.4, 12.8, 12.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Savoy."
+
+[[serie]]
+id = "savoy_vinte"
+categoria = "marche"
+conta = "plymouth_savoy_1962|vinte"
+nomi = ["Sembrava un taxi", "Lupo in grembiule", "Chi l'ha invitata?", "Terrore del semaforo"]
+soglie = [3, 10, 25, 60]
+testo = "Vinci {n} gare con la Savoy."
+
+[[impresa]]
+id = "savoy_incrocio"
+categoria = "marche"
+nome = "Otto trombe incrociate"
+conta = "plymouth_savoy_1962|banco_cv_max"
+soglia = 460
+testo = "Tira fuori 460 CV al banco dalla Savoy: ogni carburatore soffia nei cilindri dell'altra parte."
+
+[[impresa]]
+id = "savoy_cugina"
+categoria = "marche"
+nome = "Cugine di listino"
+conta = "plymouth_savoy_1962|vinte:charlie"
+testo = "Batti la Polara di Charlie con la Savoy: sotto la lamiera sono sorelle, sul cartellino no."
+
+# ---------------------------------------------------------------- Oldsmobile 4-4-2 del 1966
+
+[[serie]]
+id = "olds_km"
+categoria = "marche"
+conta = "oldsmobile_442_1966|km"
+nomi = ["Quattro corpi", "Quattro marce", "Due scarichi", "Quattro-quattro-due"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la 4-4-2."
+
+[[serie]]
+id = "olds_passo"
+categoria = "marche"
+conta = "oldsmobile_442_1966|passo_vinte"
+nomi = ["Piatta in curva", "Barra dietro", "Regina dei tornanti", "Su due binari"]
+soglie = [1, 5, 15, 30]
+testo = "Vinci {n} gare sul Passo con la 4-4-2."
+
+[[impresa]]
+id = "olds_tre"
+categoria = "marche"
+nome = "Tre per due"
+conta = "oldsmobile_442_1966|banco_cv_max"
+soglia = 360
+testo = "Tira fuori 360 CV al banco dalla 4-4-2: tre carburatori da due, e la sigla L69."
+
+[[impresa]]
+id = "olds_tigre"
+categoria = "marche"
+nome = "Tigre al guinzaglio"
+conta = "oldsmobile_442_1966|vinte:andy"
+testo = "Batti la GTO di Andy con la 4-4-2: vengono dalla stessa casa e non si salutano."
+
+# ---------------------------------------------------------------- Chevrolet Corvette del 1968
+
+[[serie]]
+id = "squalo_velocita"
+categoria = "marche"
+conta = "chevrolet_corvette_1968|kmh_max"
+nomi = ["Pinna in vista", "Acqua alta", "Mare aperto", "In cima alla catena"]
+soglie = [200, 222, 240, 260]
+testo = "Raggiungi i {n} km/h con la Corvette del '68."
+
+[[serie]]
+id = "squalo_quarto"
+categoria = "marche"
+conta = "chevrolet_corvette_1968|quarto_min"
+sotto = true
+nomi = ["Via il tetto", "Fari su", "Triangolo cromato", "Quattrocentotrentacinque"]
+soglie = [13.9, 13.2, 12.4, 11.6]
+testo = "Copri i 400 metri in meno di {n} secondi con la Corvette del '68."
+
+[[impresa]]
+id = "squalo_sportello"
+categoria = "marche"
+nome = "Lo sportellino"
+conta = "chevrolet_corvette_1968|km_abitacolo"
+soglia = 68
+testo = "Guida la Corvette del '68 dall'abitacolo per 68 km: i tergicristalli dormono sotto uno sportello."
+
+[[impresa]]
+id = "squalo_razza"
+categoria = "marche"
+nome = "Razza contro squalo"
+conta = "chevrolet_corvette_1968|vinte:nina"
+testo = "Batti la Sting Ray di Nina con la Corvette del '68, che ne ha ereditato il telaio."
 
 # ---------------------------------------------------------------- imprese
 

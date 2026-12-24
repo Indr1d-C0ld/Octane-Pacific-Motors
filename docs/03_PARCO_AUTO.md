@@ -4,14 +4,14 @@ Progetto del 24/12/2026, chiesto dall'utente: un parco vasto e vario, con tutti 
 
 Siamo in California nel 1969. Le auto vanno dal 1923 al 1969: quelle che allora si trovavano sul giornale, nei campi, nei lotti dell'usato e, le ultime, in vetrina.
 
-**Stato: si guidano ventiquattro auto su 120.** Alle prime sei si sono aggiunte il 24/12/2026 tre ondate, tutte da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; infine Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967. Questa pagina e le schede dicono che cosa saranno le altre 96.
+**Stato: si guidano trenta auto su 120.** Alle prime sei si sono aggiunte il 24/12/2026 quattro ondate, tutte da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; infine De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968. Questa pagina e le schede dicono che cosa saranno le altre 90.
 
 <!-- numeri -->
 | | |
 |---|--:|
 | Auto previste in tutto | 120 |
-| Si guidano già | 24 |
-| Progettate qui, comprese 18 che si guidano | 114 |
+| Si guidano già | 30 |
+| Progettate qui, comprese 24 che si guidano | 114 |
 | Pezzi di officina (diversi fra loro) | 1100 (912) |
 | Motori e trapianti | 433 |
 | Ricambi | 571 |
@@ -41,14 +41,14 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | I | 1938 Chevrolet Master De Luxe Town Sedan | Ernie | $1.755 | [progettata](schede/1923_1953.md#chevrolet-master-de-luxe-town-sedan-1938) |
 | I | 1940 Chevrolet Master 85 Business Coupe | – | $400 | [progettata](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) |
 | I | 1940 Chevrolet Special De Luxe Cabriolet | George | $2.865 | [progettata](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) |
-| I | 1940 Ford De Luxe Tudor Sedan | – | $2.450 | [progettata](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) |
+| I | 1940 Ford De Luxe Tudor Sedan | – | $2.450 | **in gioco**: [progetto](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) |
 | I | 1949 Chevrolet Styleline De Luxe 2-Door Sedan | Dick | $475 | **in gioco**: [progetto](schede/1923_1953.md#chevrolet-styleline-de-luxe-2-door-sedan-1949) |
 | I | 1949 Oldsmobile 88 Club Coupe | John | $1.850 | **in gioco**: [progetto](schede/1923_1953.md#oldsmobile-88-club-coupe-1949) |
 | I | 1950 Pontiac Chieftain Eight Coupe | Wally | $3.100 | [progettata](schede/1923_1953.md#pontiac-chieftain-eight-coupe-1950) |
 | I | 1952 Oldsmobile Super 88 Club Coupe | – | $2.055 | [progettata](schede/1923_1953.md#oldsmobile-super-88-club-coupe-1952) |
 | I | 1954 Mercury Monterey Hardtop | Ralph | $900 | **in gioco**: [progetto](schede/1954_1958.md#mercury-monterey-hardtop-1954) |
 | I | 1955 Chevrolet Bel Air Sport Coupe | Butch | $950 | **in gioco**: [progetto](schede/1954_1958.md#chevrolet-bel-air-sport-coupe-1955) |
-| I | 1955 Dodge Custom Royal Lancer | Tom | $625 | [progettata](schede/1954_1958.md#dodge-custom-royal-lancer-1955) |
+| I | 1955 Dodge Custom Royal Lancer | Tom | $625 | **in gioco**: [progetto](schede/1954_1958.md#dodge-custom-royal-lancer-1955) |
 | I | 1955 Ford Fairlane Victoria | Erica | $1.950 | [progettata](schede/1954_1958.md#ford-fairlane-victoria-1955) |
 | I | 1956 Chevrolet Corvette | Clyde | $1.450 | **in gioco**: [progetto](schede/1954_1958.md#chevrolet-corvette-1956) |
 | I | 1956 Mercury Custom Due Porte | Steve | $455 | [progettata](schede/1954_1958.md#mercury-custom-due-porte-1956) |
@@ -58,7 +58,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | I | 1961 Chevrolet Corvette | Chip | $2.250 | [progettata](schede/1959_1963.md#chevrolet-corvette-1961) |
 | I | 1961 Valiant V-200 | Jim | $1.350 | **in gioco** (Plymouth Valiant V-200 1961) |
 | I | 1962 Dodge Polara 500 | Charlie | $2.050 | **in gioco**: [progetto](schede/1959_1963.md#dodge-polara-500-1962) |
-| I | 1962 Plymouth Savoy Max Wedge | – | $1.200 | [progettata](schede/1959_1963.md#plymouth-savoy-max-wedge-1962) |
+| I | 1962 Plymouth Savoy Max Wedge | – | $1.200 | **in gioco**: [progetto](schede/1959_1963.md#plymouth-savoy-max-wedge-1962) |
 | I | 1963 Corvette | Kirk | $3.770 | **in gioco** (Corvette Sting Ray 1963) |
 | I | 1963 Corvette | The King | – | **in gioco** (Corvette Sting Ray 1963) |
 | I | 1963 Plymouth Valiant V100 | Spike | $1.575 | [progettata](schede/1959_1963.md#plymouth-valiant-v100-1963) |
@@ -66,7 +66,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | II | 1958 Plymouth Belvedere Sport Coupe | Frank | $2.300 | **in gioco**: [progetto](schede/1954_1958.md#plymouth-belvedere-sport-coupe-1958) |
 | II | 1960 Mercury Monterey Hardtop Coupe | Betty | $600 | [progettata](schede/1959_1963.md#mercury-monterey-hardtop-coupe-1960) |
 | II | 1961 Chrysler Imperial | Edgar | $1.650 | **in gioco** (Chrysler Imperial 1961) |
-| II | 1961 Ford Thunderbird | Juan | $800 | [progettata](schede/1959_1963.md#ford-thunderbird-1961) |
+| II | 1961 Ford Thunderbird | Juan | $800 | **in gioco**: [progetto](schede/1959_1963.md#ford-thunderbird-1961) |
 | II | 1962 Plymouth Fury Hardtop | Mitch | $530 | [progettata](schede/1959_1963.md#plymouth-fury-hardtop-1962) |
 | II | 1963 Corvette | Richard | $1.150 | **in gioco** (Corvette Sting Ray 1963) |
 | II | 1963 Ford Falcon Futura | Robert | $550 | **in gioco**: [progetto](schede/1959_1963.md#ford-falcon-futura-1963) |
@@ -74,12 +74,12 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | II | 1965 Ford Mustang | Tom | $2.000 | **in gioco** (Ford Mustang Fastback 1965) |
 | II | 1966 Dodge Charger 426 Hemi | William | $4.200 | **in gioco**: [progetto](schede/1964_1967.md#dodge-charger-426-hemi-1966) |
 | II | 1966 Ford Galaxie 500 7-Litre | Phil | $975 | [progettata](schede/1964_1967.md#ford-galaxie-500-7-litre-1966) |
-| II | 1966 Oldsmobile 4-4-2 L69 | Phyllis | $3.100 | [progettata](schede/1964_1967.md#oldsmobile-4-4-2-l69-1966) |
+| II | 1966 Oldsmobile 4-4-2 L69 | Phyllis | $3.100 | **in gioco**: [progetto](schede/1964_1967.md#oldsmobile-4-4-2-l69-1966) |
 | II | 1966 Pontiac GTO Hardtop | Andy | $2.600 | **in gioco**: [progetto](schede/1964_1967.md#pontiac-gto-hardtop-1966) |
 | II | 1967 Chevrolet Camaro SS 350 | Lawrence | $2.500 | **in gioco**: [progetto](schede/1964_1967.md#chevrolet-camaro-ss-350-1967) |
 | II | 1967 Mercury Cougar XR-7 GT | John | $1.900 | **in gioco**: [progetto](schede/1964_1967.md#mercury-cougar-xr-7-gt-1967) |
 | II | 1968 Chevrolet Chevelle SS 396 | Chris | $2.750 | **in gioco**: [progetto](schede/1968_1969.md#chevrolet-chevelle-ss-396-1968) |
-| II | 1968 Chevrolet Corvette Coupe | Patty | $4.500 | [progettata](schede/1968_1969.md#chevrolet-corvette-coupe-1968) |
+| II | 1968 Chevrolet Corvette Coupe | Patty | $4.500 | **in gioco**: [progetto](schede/1968_1969.md#chevrolet-corvette-coupe-1968) |
 | II | 1968 Ford Torino GT Fastback | Sam | $2.950 | [progettata](schede/1968_1969.md#ford-torino-gt-fastback-1968) |
 | II | 1969 Pontiac Firebird 400 | Wendell | $2.300 | [progettata](schede/1968_1969.md#pontiac-firebird-400-1969) |
 | II | 1969 Shelby GT500 Fastback | Jill | $4.600 | **in gioco**: [progetto](schede/1968_1969.md#shelby-gt500-fastback-1969) |
@@ -102,7 +102,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Chevrolet Master De Luxe Town Sedan 1938](schede/1923_1953.md#chevrolet-master-de-luxe-town-sedan-1938) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 85 | 1 320 | – | $200-$900 | 2 | Ernie |
 | [Chevrolet Master 85 Business Coupe 1940](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) ¹ | hot rod | L6 a valvole in testa, 3,5 l | 85 | 1 365 | – | $200-$800 | 3 | Hank |
 | [Chevrolet Special De Luxe Cabriolet 1940](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 85 | 1 435 | – | $600-$2.200 | 4 | George |
-| [Ford De Luxe Tudor Sedan 1940](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) ¹ | hot rod | V8 a valvole laterali, 3,6 l | 85 | 1 330 | – | $500-$2.500 | 2 | Jeb |
+| [**Ford De Luxe Tudor Sedan 1940**](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) ¹ | hot rod | V8 a valvole laterali, 3,6 l | 85 | 1 390 | – | $500-$2.500 | 2 | Jeb |
 | [Lincoln-Zephyr V-12 Coupe 1940](schede/1923_1953.md#lincoln-zephyr-v-12-coupe-1940) | lead sled | V12 a valvole laterali, 4,8 l | 120 | 1 520 | – | $500-$2.600 | 4 | Vivian |
 | [Willys Americar Coupe 1941](schede/1923_1953.md#willys-americar-coupe-1941) | gasser | L4 a valvole laterali, 2,2 l | 63 | 1 045 | – | $600-$3.000 | 4 | Stubby |
 | [Ford Super De Luxe Station Wagon 1948](schede/1923_1953.md#ford-super-de-luxe-station-wagon-1948) | station wagon | V8 a valvole laterali, 3,9 l | 100 | 1 585 | – | $350-$1.800 | 3 | Sunny |
@@ -125,7 +125,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Mercury Monterey Hardtop 1954**](schede/1954_1958.md#mercury-monterey-hardtop-1954) ¹ | lead sled | V8 a valvole in testa, 4,2 l | 161 | 1 685 | – | $150-$550 | 2 | Ralph |
 | [**Chevrolet Bel Air Sport Coupe 1955**](schede/1954_1958.md#chevrolet-bel-air-sport-coupe-1955) ¹ | tri-five | V8 a valvole in testa, 4,3 l | 180 | 1 440 | 17,4 s | $300-$800 | 1 | Butch |
 | [Chevrolet Bel Air Nomad 1955](schede/1954_1958.md#chevrolet-bel-air-nomad-1955) | station wagon | V8 a valvole in testa, 4,3 l | 162 | 1 485 | – | $450-$1.200 | 4 | Lorna Jo |
-| [Dodge Custom Royal Lancer 1955](schede/1954_1958.md#dodge-custom-royal-lancer-1955) ¹ | lead sled | V8 HEMI, 4,4 l | 183 | 1 580 | – | $150-$500 | 3 | Tom |
+| [**Dodge Custom Royal Lancer 1955**](schede/1954_1958.md#dodge-custom-royal-lancer-1955) ¹ | lead sled | V8 HEMI, 4,4 l | 183 | 1 675 | – | $150-$500 | 3 | Tom |
 | [Ford Fairlane Victoria 1955](schede/1954_1958.md#ford-fairlane-victoria-1955) ¹ | hot rod | V8 a valvole in testa, 4,5 l | 182 | 1 445 | – | $250-$700 | 2 | Erica |
 | [Buick Century Due Porte 1955](schede/1954_1958.md#buick-century-due-porte-1955) | ammiraglia | V8 a valvole in testa, 5,3 l | 236 | 1 725 | – | $150-$600 | 4 | Hollis |
 | [Chrysler C-300 1955](schede/1954_1958.md#chrysler-c-300-1955) | muscle | V8 HEMI, 5,4 l | 300 | 1 965 | 17,6 s | $400-$1.300 | 4 | Sinclair |
@@ -153,10 +153,10 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Mercury Monterey Hardtop Coupe 1960](schede/1959_1963.md#mercury-monterey-hardtop-coupe-1960) ² | ammiraglia | V8 a valvole in testa, 6,3 l | 280 | 1 860 | – | $250-$750 | 2 | Betty |
 | [Chrysler 300F 1960](schede/1959_1963.md#chrysler-300f-1960) | muscle | V8 a valvole in testa con camere a cuneo, 6,8 l | 375 | 1 935 | 16,0 s | $500-$1.600 | 4 | Harlan |
 | [Chevrolet Corvette 1961](schede/1959_1963.md#chevrolet-corvette-1961) ¹ | sportiva | V8 a valvole in testa, 4,6 l | 315 | 1 375 | 14,2 s | $1.200-$2.600 | 3 | Chip |
-| [Ford Thunderbird 1961](schede/1959_1963.md#ford-thunderbird-1961) ² | coupé di lusso | V8 a valvole in testa (serie FE), 6,4 l | 300 | 1 905 | – | $500-$1.500 | 2 | Juan |
+| [**Ford Thunderbird 1961**](schede/1959_1963.md#ford-thunderbird-1961) ² | coupé di lusso | V8 a valvole in testa (serie FE), 6,4 l | 300 | 1 895 | – | $500-$1.500 | 2 | Juan |
 | [Lincoln Continental Sedan 1961](schede/1959_1963.md#lincoln-continental-sedan-1961) | ammiraglia | V8 a valvole in testa, 7,0 l | 300 | 2 235 | – | $700-$1.900 | 3 | Sterling |
 | [**Dodge Polara 500 1962**](schede/1959_1963.md#dodge-polara-500-1962) ¹ | muscle | V8 a valvole in testa con camere a cuneo (serie B), 5,9 l | 305 | 1 565 | – | $350-$1.000 | 3 | Charlie |
-| [Plymouth Savoy Max Wedge 1962](schede/1959_1963.md#plymouth-savoy-max-wedge-1962) ¹ | factory drag | V8 a valvole in testa con camere a cuneo (serie RB), 6,8 l | 410 | 1 450 | – | $700-$1.700 | 4 | Sarge |
+| [**Plymouth Savoy Max Wedge 1962**](schede/1959_1963.md#plymouth-savoy-max-wedge-1962) ¹ | factory drag | V8 a valvole in testa con camere a cuneo (serie RB), 6,8 l | 410 | 1 560 | – | $700-$1.700 | 4 | Sarge |
 | [Plymouth Fury Hardtop 1962](schede/1959_1963.md#plymouth-fury-hardtop-1962) ² | berlina | V8 a valvole in testa (serie A, 5,2 l | 230 | 1 450 | – | $180-$650 | 2 | Mitch |
 | [Pontiac Catalina 421 Super Duty 1962](schede/1959_1963.md#pontiac-catalina-421-super-duty-1962) | muscle | V8 a valvole in testa, 6,9 l | 405 | 1 700 | 13,9 s | $900-$2.200 | 4 | Wade |
 | [Chevrolet Bel Air Sport Coupe 409 1962](schede/1959_1963.md#chevrolet-bel-air-sport-coupe-409-1962) | muscle | V8 a valvole in testa, 6,7 l | 409 | 1 720 | – | $1.000-$2.500 | 4 | Duane |
@@ -189,7 +189,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Dodge A100 Pickup 1965](schede/1964_1967.md#dodge-a100-pickup-1965) | furgone | V8 a valvole in testa, 4,5 l | 174 | 1 360 | – | $500-$1.200 | 3 | Tiny |
 | [Ford Galaxie 500 7-Litre 1966](schede/1964_1967.md#ford-galaxie-500-7-litre-1966) ² | ammiraglia | V8 FE a valvole in testa, 7,0 l | 345 | 1 815 | 16,4 s | $975-$2.100 | 2 | Phil |
 | [**Pontiac GTO Hardtop 1966**](schede/1964_1967.md#pontiac-gto-hardtop-1966) ² | muscle | V8 a valvole in testa, 6,4 l | 360 | 1 650 | 15,5 s | $1.500-$2.600 | 2 | Andy |
-| [Oldsmobile 4-4-2 L69 1966](schede/1964_1967.md#oldsmobile-4-4-2-l69-1966) ² | muscle | V8 a valvole in testa, 6,6 l | 360 | 1 680 | 15,16 s | $1.700-$3.100 | 4 | Phyllis |
+| [**Oldsmobile 4-4-2 L69 1966**](schede/1964_1967.md#oldsmobile-4-4-2-l69-1966) ² | muscle | V8 a valvole in testa, 6,5 l | 360 | 1 680 | 15,16 s | $1.700-$3.100 | 4 | Phyllis |
 | [**Dodge Charger 426 Hemi 1966**](schede/1964_1967.md#dodge-charger-426-hemi-1966) ² | muscle | V8 HEMI a valvole in testa, 7,0 l | 425 | 1 885 | 14,16 s | $2.400-$4.200 | 4 | William |
 | [Chevrolet Chevy II Nova SS 1966](schede/1964_1967.md#chevrolet-chevy-ii-nova-ss-1966) | compatta sportiva | V8 a valvole in testa, 5,4 l | 350 | 1 425 | 15,1 s | $1.300-$2.400 | 3 | Bonnie |
 | [Chevrolet Biscayne 427 1966](schede/1964_1967.md#chevrolet-biscayne-427-1966) | muscle | V8 a valvole in testa, 7,0 l | 425 | 1 770 | – | $900-$2.100 | 4 | Manny |
@@ -207,7 +207,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 | Auto | Classe | Motore | hp | kg | Quarto | Usata nel 1969 | Rarità | Rivale |
 |---|---|---|--:|--:|--:|--:|:-:|---|
-| [Chevrolet Corvette Coupe 1968](schede/1968_1969.md#chevrolet-corvette-coupe-1968) ² | sportiva | V8 a valvole in testa, 7,0 l | 435 | 1 480 | 13,8 s | $3.900-$4.800 | 3 | Patty |
+| [**Chevrolet Corvette Coupe 1968**](schede/1968_1969.md#chevrolet-corvette-coupe-1968) ² | sportiva | V8 a valvole in testa, 7,0 l | 435 | 1 555 | 14,1 s | $3.900-$4.800 | 3 | Patty |
 | [**Chevrolet Chevelle SS 396 1968**](schede/1968_1969.md#chevrolet-chevelle-ss-396-1968) ² | muscle | V8 a valvole in testa, 6,5 l | 375 | 1 700 | 14,8 s | $2.300-$3.000 | 3 | Chris |
 | [Ford Torino GT Fastback 1968](schede/1968_1969.md#ford-torino-gt-fastback-1968) ² | muscle | V8 a valvole in testa, 7,0 l | 335 | 1 655 | 14,2 s | $2.300-$3.000 | 3 | Sam |
 | [Dodge Dart GTS 340 1968](schede/1968_1969.md#dodge-dart-gts-340-1968) | compatta sportiva | V8 a valvole in testa, 5,6 l | 275 | 1 440 | 14,4 s | $2.100-$2.800 | 2 | Teddy |
@@ -233,7 +233,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 ## 3. Che cosa deve avere un'auto per dirsi finita
 
-Le ventiquattro di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
+Le trenta di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
 
 1. **Scheda tecnica** con fonti, e il collaudo che rifà le prove d'epoca e mostra lo scarto. Dove una prova non esiste, il risultato si confronta con un'auto simile e il grado resta C.
 2. **Carrozzeria** disegnata dalle sue linee, con 1.428 vedute, e i suoi colori di listino.
@@ -266,7 +266,7 @@ Comprare è un gioco nel gioco: due auto uguali non lo sono mai. *In gioco dal 2
 
 ## 5. Rivali e sfide
 
-Centoquattordici rivali, uno per auto: diciotto corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
+Centoquattordici rivali, uno per auto: ventiquattro corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
 
 Non tutti vogliono il quarto di miglio, ed è questo che rende utile un'auto diversa.
 
@@ -313,11 +313,11 @@ A ondate di sei auto, ognuna completa in tutto prima di passare alla successiva.
 1. **Si guidano con il nucleo di adesso**: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966, Charger 1966. *Fatta il 24/12/2026: scheda, carrozzeria, posto di guida, motore in sezione, officina, stile, rivale e obiettivi. Annunci e difetti sono arrivati lo stesso giorno, con l'usato.*
 2. **I due estremi**: Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon 1963, Chevelle SS 1968, Shelby GT500 1969. *Fatta il 24/12/2026, completa di usato.*
 3. **Cruiser e pony car**: Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 1962, Camaro 1967, Cougar 1967. *Fatta il 24/12/2026, con i due motori Ford a Y in sezione, il compressore centrifugo che spinge con i giri e gli automatici che partono in seconda.*
-4. **Il resto dei due giochi**, in quattro ondate.
+4. **Il resto dei due giochi**, in quattro ondate. La prima: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Thunderbird 1961, Savoy 1962, Oldsmobile 4-4-2 1966, Corvette 1968. *Fatta il 24/12/2026, con il piccolo Hemi della Dodge e il 400 Oldsmobile a tre carburatori in sezione.*
 5. **Fisica nuova**: Maggiolino, 356, Mini, Toronado, Jetfire, Bronco, una per ogni voce della tabella qui sopra.
 6. **Le altre**, seguendo le classi rimaste corte.
 
-**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 43 MB le ventiquattro, circa 220 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
+**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 54 MB le trenta, circa 220 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
 
 L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con diciotto auto il giornale ha qualcosa da dire.
 
@@ -326,7 +326,14 @@ L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con dici
 - **74 auto hanno dati tecnici di grado B, 40 di grado C, nessuna di grado A.** Diverse pagine non si lasciavano leggere per intero e molti numeri vengono dai riassunti delle ricerche. Rapporti, ponti, pesi, carreggiate e prezzi dell'usato sono spesso stime.
 - **57 auto non hanno una prova d'epoca.** Alcune delle altre sono di un allestimento vicino, e la scheda lo dice.
 - **Difetti, pezzi e colori** vengono da conoscenza generale del modello: vanno riletti con un manuale o un catalogo quando si disegna l'officina.
-- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. E con la terza: la Thunderbird aveva il ponte 3,56 e non 3,70, la Polara era compressa 9 a 1 e non 10, la Camaro pesava settantacinque chili di meno. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
+- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. E con la terza: la Thunderbird aveva il ponte 3,56 e non 3,70, la Polara era compressa 9 a 1 e non 10, la Camaro pesava settantacinque chili di meno. Con la quarta: i 5,4 secondi della Corvette, attribuiti a Car Life, in quel numero non ci sono, e la Savoy montava gomme da 7.50 e non da 6.50. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
+
+**Dove la quarta ondata non torna.** Le prove d'epoca sono la meta, non un vincolo da forzare:
+
+- la Savoy fa il quarto di miglio nei 14,4 s della rivista, ma arriva a 60 miglia orarie in 6,6 s contro 5,8;
+- la 4-4-2 torna sul quarto di miglio e parte più piano: 3,3 s contro 2,5 fino a 30 miglia orarie;
+- la Corvette frena da 60 miglia orarie in 143 piedi contro 119;
+- della De Luxe 1940 non si è trovata una prova: i suoi tempi si confrontano solo con quelli delle Ford vicine.
 
 **Scelte e dubbi.**
 

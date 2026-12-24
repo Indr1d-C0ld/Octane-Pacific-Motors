@@ -1,0 +1,75 @@
+# Posto di guida della Ford Thunderbird 1961. Misure in pixel della tela, 960 × 540.
+# La plancia parte bassa al centro, si apre in due e gira nelle portiere: imbottitura sopra, lamierino satinato sotto. Davanti a chi guida tre coppe sotto un'unica palpebra:
+# benzina e temperatura a sinistra, contamiglia in mezzo, orologio a destra (Motor Life, maggio 1961, e le fotografie di Car Life e del dépliant: A).
+# Olio e dinamo hanno soltanto una spia, benzina e acqua lancette elettriche: questionario AMA, pagina 10 (A). Contagiri nessuno, nemmeno a pagamento.
+# Nella coppa di sinistra le due lancette stanno una sopra l'altra: qui sono due quadrantini sovrapposti, perché si leggano. La radio sta in testa alla console, la leva sul piantone.
+# Lo specchietto non pende dal tetto: è incollato al vetro, una novità del '61 (Motor Life, A). Il cassetto vero è fra i sedili: la targhetta a destra copre solo lamierino.
+# Posizioni a occhio da fotografie: grado C. Il volante vero ha tre razze e il piantone si sposta di lato a leva in Park.
+sguardo = [440, 200, 626]
+occhio = [0.05, 0.0, 0.06]
+esterno = [48, 306, 20]
+specchio = [620, 70, 164, 42]
+plancia = "nero"
+sopra = 348
+sotto = 474
+gruppo = [214, 366, 352, 100]
+gruppo_materia = "alluminio"
+cassetto = [744, 396, 202, 64]
+scritta = "THUNDERBIRD"
+radio = [642, 394, 86, 46]
+leva = [614, 410]
+statuina_x = 800
+
+[volante]          # sedici pollici, tre razze di cromo, mezzo anello del clacson, corona bianca
+x = 390
+y = 512
+r = 188
+spessore = 9
+corona = "bianco"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+clacson = true
+stemma = "T"
+
+[[vetro]]          # il montante adesso scappa all'indietro: niente più ginocchiate
+punti = [[214, 44, 46], [1010, 36], [1010, 342], [150, 352, 22]]
+spessore = 8
+
+[[vetro]]          # deflettore
+punti = [[118, 330, 12], [176, 96, 16], [96, 60, 10], [84, 344, 8]]
+spessore = 6
+
+[[vetro]]          # cristallo della porta
+punti = [[-20, 50], [76, 56, 8], [66, 350, 8], [-20, 384]]
+spessore = 6
+
+[[cupola]]         # la palpebra sola sopra le tre coppe
+punti = [[196, 392], [206, 352, 24], [262, 330, 30], [390, 318, 60], [520, 330, 30], [576, 352, 24], [586, 392], [560, 376, 12], [390, 352], [220, 376, 12]]
+[[cupola]]         # e la gobba lunga davanti a chi viaggia accanto, che scende verso la console
+punti = [[640, 398], [664, 356, 26], [800, 338, 40], [1010, 334], [1010, 398]]
+
+[[strumento]]
+tipo = "velocita"
+x = 390
+y = 400
+r = 44
+massimo = 140
+
+[[strumento]]
+tipo = "benzina"
+x = 298
+y = 387
+r = 19
+
+[[strumento]]
+tipo = "acqua"
+x = 319
+y = 423
+r = 19
+
+[[strumento]]
+tipo = "orologio"
+x = 482
+y = 402
+r = 36

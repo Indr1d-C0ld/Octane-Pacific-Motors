@@ -428,7 +428,7 @@ void Garage::disegna_pista(Tela& t) {
     fascia(t, "PACIFIC DRAGSTRIP");
     // il rettilineo vero, visto dal bordo: le due auto stanno muso contro muso nella corsia di qua
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };
-    const float insieme = lunga(e) + (r ? lunga(*lei) : 0.0f), misura = scala_sprite::misura(insieme * scala_sprite::misura(1) > W - 20 ? 2 : 1), via = Pista::PARTENZA - 11.0f;
+    const float insieme = lunga(e) + (r ? lunga(*lei) : 0.0f), misura = scala_sprite::misura(insieme * scala_sprite::misura(1) > W - 64 ? 2 : 1), via = Pista::PARTENZA - 11.0f;
     Sguardo g;
     g.campo = {0, SCENA, W, QUADRO - SCENA};
     g.cx = W / 2, g.dir = static_cast<float>(PI) / 2, g.pos = dritto_->punto_a(via, -Pista::CORSIA - g.focale / misura), g.pos.z = dritto_->in(1).p.z + scala_sprite::QUOTA_BASSA;

@@ -1,0 +1,136 @@
+[auto]
+nome = "De Luxe Tudor Sedan"
+marca = "Ford"
+allestimento = "Model 01A De Luxe, V8 221 da 85 CV, tre marce al piantone, ponte 3,78"
+anno = 1940
+indice = 40
+
+[motore]
+sigla = "V8 221 valvole laterali"
+cilindrata_cc = 3622
+cilindri = 8
+compressione = 6.15
+potenza_hp = 85
+potenza_giri = 3800
+coppia_lbft = 155
+coppia_giri = 2200
+resa = 0.90
+inerzia_kgm2 = 0.29
+minimo_giri = 500
+massimo_giri = 4500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.00]
+retromarcia = 4.00
+ponte = 3.78
+rendimento = 0.90
+tempo_cambiata_s = 0.80
+frizione_nm = 285
+
+[telaio]
+massa_kg = 1390
+ripartizione_ant = 0.48
+passo_mm = 2845
+carreggiata_ant_mm = 1416
+carreggiata_post_mm = 1480
+baricentro_mm = 615
+lunghezza_mm = 4782
+larghezza_mm = 1765
+altezza_mm = 1727
+sbalzo_ant_mm = 830
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 21
+barra_n_mm = 7
+compressione_ns_m = 800
+estensione_ns_m = 1650
+corsa_mm = 80
+centro_rollio_mm = 480
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 22
+compressione_ns_m = 800
+estensione_ns_m = 1700
+corsa_mm = 95
+centro_rollio_mm = 500
+antiaffondamento = 0.22
+
+[gomme]
+misura = "6.00-16"
+tipo = "tele incrociate a quattro tele"
+raggio_mm = 345
+carico_nominale_n = 5200
+aderenza = 0.75
+quota_laterale = 0.88
+coda = 0.81
+deriva_picco_gradi = 12.8
+scorrimento_picco = 0.15
+sensibilita_carico = 0.14
+rotolamento = 0.0135
+rigidezza_n_mm = 175
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.76
+ripartizione_ant = 0.54
+massa_ant_kg = 9
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.55
+area_m2 = 2.13
+portanza_ant = 0.08
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 18.2
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 53.0
+acqua_l = 20.8
+termostato_c = 0
+ebollizione_c = 102
+calore_acqua = 0.33
+radiatore = 0.55
+olio_minimo_bar = 0.6
+olio_valvola_bar = 2.1
+
+[fonti]
+motore = "B 3 1/16 x 3 3/4 pollici, compressione 6,15, ordine 1-5-4-8-6-3-7-2: https://carnut.com/specs/gen/ford40.html ; 85 CV: https://macsmotorcitygarage.com/pride-of-the-v8-class-1939-ford/"
+"motore.potenza_hp" = "B 85 CV per Mac's Motor City Garage, Wikipedia e Hagerty; la tabella di carnut.com scrive 90 per il 1940, il numero del 1941: tenuto 85"
+"motore.potenza_giri" = "B 3.800 giri: carnut.com e https://www.carsales.com.au/research/ford/de-luxe/1940/no-badge"
+"motore.coppia_lbft" = "B 155 libbre-piede con il doppio corpo invertito del 1939: https://www.classicandsportscar.com/node/53375 ; 213 Nm (157) per carsales.com.au"
+"motore.coppia_giri" = "B 2.200 giri, carsales.com.au"
+"motore.resa" = "C valore comune degli anni Trenta (0,90), non tarato"
+"motore.inerzia_kgm2" = "C stima, un filo meno della Ford 1932"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima; Motor Sport usò circa 4.200 giri su una V8 del 1936 (https://www.motorsportmagazine.com/archive/article/april-1936/16/the-1936-v8-ford/)"
+trasmissione = "C tempo di cambiata, frizione e rendimento stimati; leva al piantone novità del 1940: https://www.jalopyjournal.com/?p=55226"
+"trasmissione.rapporti" = "B calcolati dai denti: primario 15, ausiliario 29-24-18-14 (https://cwmoss.com/products/cluster-gear-1939-48); 3,114 in prima citato su fordbarn.com. Nella seconda la ruota da 22 denti è dedotta dai 2,82 e 1,604 pubblicati nel 1937"
+"trasmissione.retromarcia" = "C la 3,625 del 1937 (Motor Sport 5/1937) riportata sul primario da 15 denti"
+"trasmissione.ponte" = "C 3,78 a memoria, dal progetto del parco. La V8 del 1937 venduta in Inghilterra aveva il 4,11 (Motor Sport 5/1937)"
+telaio = "C ripartizione e baricentro stimati"
+"telaio.massa_kg" = "C stima: 2.927 libbre alla spedizione, a memoria, più circa 135 di benzina e acqua. Fa da controllo la Fordor: 2.936 Standard e 2.966 De Luxe, da un riassunto di ricerca; carnut.com dà da 2.791 a 3.262 per tutta la serie 01A"
+"telaio.passo_mm" = "B 112 pollici: carnut.com e https://en.wikipedia.org/wiki/1940_Ford"
+"telaio.carreggiata_ant_mm" = "C 55 3/4 pollici a memoria; Conceptcarz scrive 55,5"
+"telaio.carreggiata_post_mm" = "B 58,25 pollici sulla 1937, stesso passo: Motor Sport 5/1937, https://www.motorsportmagazine.com/archive/article/may-1937/30/motor-sport/ ; 58,3 per Conceptcarz"
+"telaio.lunghezza_mm" = "C 188 1/4 pollici con i paraurti, dal progetto del parco; i 179,5 di Conceptcarz sono la misura della 1939"
+"telaio.larghezza_mm" = "C 69 1/2 pollici della berlina 1937 (Motor Sport 5/1937, lettura incerta della scansione): stessa famiglia di carrozzerie"
+"telaio.altezza_mm" = "C 68 pollici, dal progetto del parco; Conceptcarz dà 68,6 per la 1939"
+"telaio.sbalzo_ant_mm" = "C stima, con il paraurti"
+sospensioni_ant = "C assale rigido e balestra trasversale (B, https://www.conceptcarz.com/profile/35410,7517/1940-ford-deluxe.aspx); la barra stabilizzatrice del 1940 è a memoria, tutte le rigidezze sono stimate"
+sospensioni_post = "C balestra trasversale e tubo di spinta; rigidezze stimate"
+gomme = "C coefficienti a metà fra quelli comuni degli anni Trenta e quelli di fine anni Quaranta"
+"gomme.misura" = "B 6.00 x 16: carnut.com"
+freni = "C idraulici dal 1939 (B, Mac's Motor City Garage); forza, ripartizione e masse stimate. Motor Sport fermò in 57 piedi da 40 miglia/h una 1936 con i freni a cavo, 0,94 g: non la prendo a misura"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati; Cx e portanza stimati, non tarati"
+sterzo = "B 18,2 a 1 e volta di 39 piedi e 2 pollici sulla 1937 con lo stesso passo (Motor Sport 5/1937); angolo ricavato dalla volta"
+liquidi = "C serbatoio da 14 galloni e 22 quarti d'acqua, a memoria e uguali al libretto del 1932; radiatore, tappo, olio e calore stimati"
+prove = "C nessuna prova d'epoca di una V8 del 1940 trovata, quindi nessuna sezione [prove]. Parenti: Motor Sport 4/1936, una V8 del 1936, 83,7 miglia/h e da 10 a 50 in circa 9 secondi e mezzo; Road & Track, una 1947 da 100 CV e più pesante, 21 s sullo 0-60 e 81,3 miglia/h (https://autos.ca/?p=43968)"

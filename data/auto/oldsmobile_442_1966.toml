@@ -1,0 +1,166 @@
+[auto]
+nome = "4-4-2 Holiday Coupe L69"
+marca = "Oldsmobile"
+allestimento = "400 Tri-Carb L69 da 360 CV, 4 marce a rapporti larghi, ponte 3,55 Anti-Spin, servosterzo"
+anno = 1966
+indice = 83
+
+[motore]
+sigla = "V8 400 L69 Tri-Carb"
+cilindrata_cc = 6547
+cilindri = 8
+compressione = 10.5
+potenza_hp = 360
+potenza_giri = 5000
+coppia_lbft = 440
+coppia_giri = 3600
+resa = 0.80
+inerzia_kgm2 = 0.28
+minimo_giri = 600
+massimo_giri = 5600
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.00]
+retromarcia = 2.60
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.42
+frizione_nm = 800
+autobloccante = true
+
+[telaio]
+massa_kg = 1642
+carico_prova_kg = 154
+ripartizione_ant = 0.579
+passo_mm = 2921
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1473
+baricentro_mm = 535
+lunghezza_mm = 5187
+larghezza_mm = 1915
+altezza_mm = 1361
+sbalzo_ant_mm = 960
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21.7
+barra_n_mm = 8.0
+compressione_ns_m = 1350
+estensione_ns_m = 3000
+corsa_mm = 85
+centro_rollio_mm = 45
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 22.8
+barra_n_mm = 6.0
+compressione_ns_m = 1200
+estensione_ns_m = 2700
+corsa_mm = 95
+centro_rollio_mm = 330
+antiaffondamento = 0.58
+sterzata_rollio = 0.03
+
+[gomme]
+misura = "7.75-14"
+tipo = "U.S. Royal a tele incrociate, nailon, riga rossa"
+raggio_mm = 327
+carico_nominale_n = 6150
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.86
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 195
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.77
+ripartizione_ant = 0.60
+massa_ant_kg = 7
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.08
+portanza_ant = 0.24
+portanza_post = 0.06
+
+[sterzo]
+rapporto = 17.5
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 16.0
+termostato_c = 82
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.1
+
+[prove]
+da_0_a_60_s = [6.3, 7.2]
+quarto_miglio_s = [14.8, 15.16]
+quarto_miglio_mph = [96.56, 97.0]
+massima_mph = 121
+frenata_60_piedi = 169.5
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.5, 3.4, 4.7, 6.3, 8.2, 10.3, 12.8, 15.8]
+
+[fonti]
+motore = "A dépliant Oldsmobile 4-4-2 del 1966 (Tri-Carb: 360 CV a 5.000 giri, 440 libbre-piede a 3.600, 10,50:1): https://over-drive-magazine.com/wp-content/uploads/2023/03/1966-442-Tri-fold-Brochure-1-6C.pdf ; stessi valori in Car Life 8/1966, che però scrive 10,25:1, e in Motor Trend 6/1966. Una tabella moderna dà 5.400 giri e 435 libbre-piede ( https://over-drive-magazine.com/2023/12/30/1966-oldsmobile-mid-size-cars-fact-sheet ): vale di più il dépliant"
+"motore.cilindrata_cc" = "A calcolata da alesaggio e corsa di fabbrica, 4,000 x 3,975 pollici: scheda AMA della 4-4-2, https://over-drive-magazine.com/wp-content/uploads/2023/12/1966-Oldsmobile-AMA-Specs-442-1-20.pdf"
+"motore.resa" = "C regola comune alle auto degli anni Sessanta, 0,80: non è stata tarata"
+"motore.inerzia_kgm2" = "C stima, un po' sopra la 389 Pontiac: albero forgiato e corsa più lunga"
+"motore.minimo_giri" = "A 600 giri in folle con il cambio a mano: scheda AMA della 4-4-2"
+"motore.massimo_giri" = "A 5.600 è il regime a cui Car Life cambiava marcia: https://over-drive-magazine.com/wp-content/uploads/2023/12/1966-08-CL-1966-442-Tri-Carb-1-5.pdf ; Popular Hot Rodding 7/1966 dice che le punterie idrauliche si gonfiano sopra i 5.800"
+trasmissione = "A 2,52 / 1,88 / 1,46 / 1 e retromarcia 2,60, ponte 3,55 di serie con il cambio a mano: scheda AMA della 4-4-2; sono anche i rapporti delle auto provate da Motor Trend 6/1966 e Car Life 8/1966"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima, come la GTO: anche qui la leva è una Hurst"
+"trasmissione.frizione_nm" = "C calcolo: disco da 11 pollici e 2.450 libbre di carico (A, scheda AMA), attrito stimato"
+"trasmissione.autobloccante" = "A l'Anti-Spin era un accessorio, montato su entrambe le auto provate: Motor Trend 6/1966, Car Life 8/1966"
+telaio = "A passo 115, lunghezza 204,2, larghezza 75,4, altezza 53,6, carreggiate 58,0 pollici: scheda AMA della F-85, https://over-drive-magazine.com/wp-content/uploads/2023/12/1966-Oldsmobile-F85-Cutlass-AMA-Specs-1-39.pdf . Il dépliant dei modelli sportivi scrive 59 per la carreggiata dietro"
+"telaio.massa_kg" = "A 3.620 libbre in ordine di marcia, con servosterzo, servofreno, consolle e tetto in vinile: Car Life 8/1966. Popular Hot Rodding 7/1966 ne pesò 3.625 sulla bilancia di Lions, Motor Trend ne scrive 3.600"
+"telaio.carico_prova_kg" = "A 3.960 libbre in prova meno 3.620: Car Life 8/1966"
+"telaio.ripartizione_ant" = "A 57,9% davanti: Car Life 8/1966"
+"telaio.baricentro_mm" = "C stima, un dito sotto la GTO perché il tetto è più basso di sei decimi di pollice"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "A 124 libbre/pollice alla ruota, barra da 0,937 pollici: scheda AMA della 4-4-2"
+"sospensioni_ant.barra_n_mm" = "C calcolo dal diametro della barra, lo stesso della GTO, con bracci e gommini stimati"
+"sospensioni_ant.compressione_ns_m" = "C stima: smorzatori rinforzati e molle più dure"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+sospensioni_post = "A 130 libbre/pollice alla ruota: scheda AMA della 4-4-2"
+"sospensioni_post.barra_n_mm" = "C calcolo: barra di serie da 0,875 pollici (A, dépliant 1966) avvitata ai bracci inferiori, più la torsione dei bracci sui gommini"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima dai bracci superiori obliqui, come la GTO"
+"sospensioni_post.antiaffondamento" = "C stima, più alta della GTO: Car and Driver 3/1966 dice che la Oldsmobile spostò gli attacchi dei bracci superiori e fu la sola delle sei senza saltellamento, https://over-drive-magazine.com/wp-content/uploads/2023/01/1966-03-CD-6-Super-Cars-Test-1-14.pdf"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle tele incrociate sportive (0,92 / 0,88)"
+"gomme.coda" = "C stima, un po' sopra la GTO (0,80): per Car and Driver 3/1966 il ponte della 4-4-2 non saltella e la potenza arriva a terra meglio che sulle altre cinque"
+"gomme.misura" = "A 7.75-14 in nailon su cerchi 14 x 6K: scheda AMA della 4-4-2"
+"gomme.tipo" = "A U.S. Royal a riga rossa sull'auto di Motor Trend 6/1966; quella di Car Life aveva le Goodyear Power Cushion"
+"gomme.raggio_mm" = "A ricavato dalle 21,6 miglia/h per mille giri in quarta di Car Life; i 775 giri per miglio della scheda AMA danno 330 mm"
+freni = "A forza di frenata dalle prove: 23 piedi/s² da 80 miglia/h per Car Life 8/1966 e 169 piedi e mezzo da 60 per Motor Trend 6/1966, cioè 0,71 g; tamburi da 9,5 pollici. Il valore a pedale pieno è tarato su quelle"
+"freni.ripartizione_ant" = "C valore comune agli anni Sessanta"
+"freni.massa_ant_kg" = "C stima, come la GTO: stessi tamburi"
+"freni.massa_post_kg" = "C stima"
+aerodinamica = "C Cx e portanze stimati"
+"aerodinamica.area_m2" = "A 22,4 piedi quadrati: Car Life 8/1966"
+sterzo = "A scatola con il servosterzo 17,5:1, com'erano le auto provate: scheda AMA della F-85 e Car Life 8/1966. Senza servo 24:1, o 20:1 quella rinforzata (A, dépliant 1966); angolo stimato (C)"
+liquidi = "C olio: 30-45 libbre a 50 miglia/h dalla scheda AMA (A), il minimo è una stima"
+"liquidi.serbatoio_l" = "A 20 galloni: scheda AMA"
+"liquidi.acqua_l" = "A 16,9 quarti con il riscaldamento: scheda AMA"
+"liquidi.termostato_c" = "A 180 gradi Fahrenheit: scheda AMA"
+prove = "A due riviste, tutte e due con la L69 a quattro marce e ponte 3,55. Motor Trend 6/1966, due persone a bordo: 7,2 s; 15,16 s a 96,56 miglia/h ( https://over-drive-magazine.com/wp-content/uploads/2023/12/1966-06-MT-1966-Olds-442-Road-Test-1-3.pdf ). Car Life 8/1966: 6,3 s; 14,8 s a 97; i tempi parziali sono suoi. Popular Hot Rodding 7/1966, stesso allestimento: 14,80 s a 97 ( https://over-drive-magazine.com/wp-content/uploads/2022/12/1966-07-PHR-1966-442-Performance-Test-1-5.pdf ). Non usata Car and Driver 3/1966: 14,59 s a 100,55, ma con il quadricorpo da 350 CV"
+"prove.massima_mph" = "A Car Life 8/1966, al regime di 5.600 giri: sembra calcolata, non misurata"
+"prove.frenata_60_piedi" = "A Motor Trend 6/1966, con le guarnizioni metalliche a richiesta"

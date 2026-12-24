@@ -1,0 +1,67 @@
+# Posto di guida della Oldsmobile 4-4-2 del 1966. Misure in pixel della tela, 960 × 540.
+# Una plancia lunga e bassa sotto una palpebra imbottita: fascia chiara e satinata da una porta all'altra, nero sotto, due quadranti tondi uguali a cavallo del bordo (tachimetro a sinistra, a destra
+# quello con benzina e spie attorno a un cono lucido), l'orologio elettrico quadrato in fondo dal lato del passeggero, radio in basso, tutta a destra.
+# Il contagiri a richiesta è un orologino in un guscio suo, nell'angolo a sinistra della palpebra: Car Life 8/1966 lo trovò troppo piccolo, Car and Driver 3/1966 al posto giusto.
+# Il vacuometro della consolle non si disegna: il gioco non ha quello strumento. Disposizione dalla foto del dépliant dei modelli sportivi 1966 (A), misure a occhio (C).
+sguardo = [440, 208, 614]
+occhio = [0.09, 0.0, 0.07]
+esterno = [68, 300, 21]
+specchio = [686, 54, 188, 50]
+plancia = "nero"
+sopra = 348
+sotto = 472
+gruppo = [200, 362, 740, 52]
+gruppo_materia = "bianco"
+cassetto = [770, 475, 168, 52]
+scritta = "4-4-2"
+radio = [776, 428, 136, 30]
+leva = [694, 484]
+statuina_x = 650
+
+[volante]           # due razze larghe d'acciaio satinato con una feritoia ciascuna, e il razzo rosso nel mozzo
+x = 404
+y = 518
+r = 192
+spessore = 10
+corona = "nero"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+fori = 1
+stemma = "OLDS"
+
+[[vetro]]   # parabrezza
+punti = [[174, 50, 58], [1010, 44], [1010, 344], [224, 352, 26]]
+spessore = 7
+
+[[vetro]]   # deflettore e finestrino
+punti = [[14, 48, 14], [103, 101, 32], [149, 329, 30], [14, 424, 10]]
+spessore = 6
+
+[[strumento]]   # il contagiri a richiesta, nel suo guscio
+tipo = "giri"
+x = 222
+y = 338
+r = 24
+massimo = 6000
+
+[[strumento]]
+tipo = "velocita"
+x = 334
+y = 408
+r = 45
+massimo = 120
+
+[[strumento]]   # il secondo quadrante: benzina, e il cono lucido in mezzo
+tipo = "benzina"
+x = 466
+y = 408
+r = 45
+fondo = "cono"
+
+[[strumento]]   # l'orologio elettrico, da quindici dollari
+tipo = "orologio"
+x = 880
+y = 388
+r = 19
+incassato = true

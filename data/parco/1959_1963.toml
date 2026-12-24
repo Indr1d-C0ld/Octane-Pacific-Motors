@@ -462,7 +462,7 @@ dos = [{ gioco = 2, pilota = "JUAN", annuncio_usd = 800 }]
 [auto.motore]
 sigla = "V8 390 Thunderbird Special"
 schema = "V8 a valvole in testa (serie FE)"
-cc = 6390
+cc = 6384
 cilindri = 8
 compressione = 9.6
 hp = 300
@@ -478,7 +478,7 @@ ponte = 3.00
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 4195
+massa_lb = 4180
 passo_in = 113.0
 lunghezza_in = 205.0
 larghezza_in = 75.9
@@ -523,9 +523,9 @@ costo_usd = 70
 
 [auto.rivale]
 nome = "JUAN"
-chi = "BARBIERE CON LA BRILLANTINA MIGLIORE DELLA VALLE"
-sfida = "Ti aspetta davanti al cinema all'aperto: la sua T-Bird parte piano, ma dice che a lui le ragazze guardano comunque."
-frase = "Con calma, hermano. Gli uccelli arrivano sempre."
+chi = "TAPPEZZIERE, TRAPUNTA SEDILI E PADIGLIONI"
+sfida = "Ti aspetta davanti al cinema all'aperto: la sua T-Bird parte piano, ma vuole che tutti vedano i sedili che ha cucito."
+frase = "Con calma, hermano. Si misura due volte e si taglia una."
 
 [auto.impresa]
 titolo = "SERATA DI GALA"
@@ -535,7 +535,7 @@ testo = "Attraversa il centro fino al teatro in meno di sei minuti senza mai far
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2026/01/03/1961-ford-thunderbird-fact-sheet/", "https://www.supercars.net/blog/1961-ford-thunderbird-2/"]
-note = "DOS: annuncio a $800. La coppia 427 lb-ft è quella della scheda Over-Drive, altre fonti danno 381. Listino e prova d'epoca non confermati."
+note = "In gioco con le prove del 1961: da 9,7 a 10,8 s da 0 a 60, da 17,6 a 18,2 s sul quarto di miglio, 118 mph. DOS: annuncio a $800. La coppia 427 lb-ft è quella della scheda Over-Drive, altre fonti danno 381. Listino e prova d'epoca non confermati."
 
 [[auto]]
 id = "lincoln_continental_1961"
@@ -717,7 +717,7 @@ dos = [{ gioco = 1, pilota = "", annuncio_usd = 1200 }]
 [auto.motore]
 sigla = "V8 413 Super Stock (Max Wedge)"
 schema = "V8 a valvole in testa con camere a cuneo (serie RB)"
-cc = 6771
+cc = 6770
 cilindri = 8
 compressione = 11.0
 hp = 410
@@ -729,18 +729,18 @@ alimentazione = "due quadricorpi Carter AFB su collettore corto incrociato"
 [auto.trasmissione]
 tipo = "automatico"
 rapporti = [2.45, 1.45, 1.0]
-ponte = 3.90
+ponte = 3.91
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3200
+massa_lb = 3440
 passo_in = 116.0
 lunghezza_in = 202.0
 larghezza_in = 75.6
 altezza_in = 54.0
 carreggiata_ant_in = 59.4
 carreggiata_post_in = 57.5
-gomme = "6.50-14"
+gomme = "7.50-14"
 freni = "tamburi"
 sospensioni = "barre di torsione davanti, balestre Super Stock dietro, scocca portante"
 
@@ -779,7 +779,7 @@ costo_usd = 220
 [auto.rivale]
 nome = "SARGE"
 chi = "MAGAZZINIERE DELLA BASE, CRONOMETRO AL COLLO"
-sfida = "Corre solo al quarto di miglio e solo di notte sulla pista di rullaggio: la Savoy non sa fare altro, e lui nemmeno."
+sfida = "Corre solo al quarto di miglio e solo di notte, sulla pista di rullaggio: la Savoy non sa fare altro, e chi la guida nemmeno."
 frase = "Allinea. Verde. Ciao."
 
 [auto.impresa]
@@ -790,7 +790,7 @@ testo = "Chiudi un quarto di miglio in meno di 12,8 secondi."
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2023/10/06/1962-plymouth-mid-size-cars-fact-sheet", "https://www.Wikipedia.org/wiki/Max_Wedge", "https://www.dodgegarage.com/news-api/?p=80168"]
-note = "DOS: annuncio a $1200. Massa stimata (C): una fonte parla di 3100 lb. Produzione di tutte le Savoy due porte, le Max Wedge sono poche. Regime della potenza 5200 o 5400 secondo la fonte. Listino non trovato; il motore Super Stock costava $375. Le prove note (12,37 s) sono di auto preparate: omesse."
+note = "In gioco con la prova di Motor Trend, agosto 1962, di una Dodge Dart 413 con la stessa meccanica: 14,4 s a 101 mph (A). Lo 0-60 in 5,8 s nella simulazione non torna: ne viene 6,6. DOS: annuncio a $1200. Massa stimata (C): una fonte parla di 3100 lb. Produzione di tutte le Savoy due porte, le Max Wedge sono poche. Regime della potenza 5200 o 5400 secondo la fonte. Listino non trovato; il motore Super Stock costava $375. Le prove note (12,37 s) sono di auto preparate: omesse."
 
 [[auto]]
 id = "plymouth_fury_1962"

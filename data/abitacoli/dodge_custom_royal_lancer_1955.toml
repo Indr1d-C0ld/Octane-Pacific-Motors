@@ -1,0 +1,84 @@
+# Posto di guida della Dodge Custom Royal Lancer 1955. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera con il dorso nero opaco contro i riflessi e una fascia in tinta: tachimetro grande che sporge in alto sotto la sua gobba, quadranti piccoli
+# e tondi in fila ai lati, orologio in fondo a destra. Sotto, il pannello cromato con la radio. Volante bicolore, bianco sopra e nero sotto: qui tutto bianco.
+# Il PowerFlite si comanda con la levetta cromata che esce dalla plancia a destra del piantone, solo per il 1955: R in alto, poi N, D, L.
+# Disposizione dalla fotografia del pieghevole Dodge 1955 e da Motor Life, febbraio 1955, che elenca da sinistra corrente, benzina, tachimetro, temperatura,
+# posacenere tondo e orologio (A). Il manometro dell'olio c'era, a tubo di Bourdon (A, foglio AMA), ma il suo posto nella fila è un'ipotesi (C). Niente contagiri.
+sguardo = [440, 198, 625]
+occhio = [0.05, 0.0, 0.05]
+esterno = [40, 306, 20]
+specchio = [660, 58, 190, 46]
+plancia = "nero"
+sopra = 348
+sotto = 486
+gruppo = [196, 368, 520, 58]
+gruppo_materia = "vernice"
+cassetto = [784, 384, 164, 74]
+scritta = "CUSTOM ROYAL"
+radio = [652, 440, 122, 40]
+leva = [626, 446]
+statuina_x = 700
+
+[volante]
+x = 414
+y = 518
+r = 200
+spessore = 9
+corona = "bianco"
+razze = 2
+razze_giro_gradi = 12
+razze_materia = "cromo"
+clacson = true
+stemma = "DODGE"
+
+[[vetro]]   # New Horizon: gira ai lati in basso e in alto, con il montante inclinato all'indietro
+punti = [[166, 40, 60], [540, 24, 60], [1010, 30], [1010, 344], [190, 350, 36]]
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[70, 70, 8], [120, 84, 22], [148, 334, 20], [70, 372, 8]]
+spessore = 5
+
+[[vetro]]   # cristallo della porta, senza montante dietro
+punti = [[8, 42, 10], [58, 64, 8], [58, 384, 8], [8, 428, 8]]
+spessore = 5
+
+[[cupola]]  # la gobba sul tachimetro
+punti = [[342, 372], [354, 340, 22], [384, 318, 22], [444, 318, 22], [474, 340, 22], [486, 372]]
+
+[[strumento]]
+tipo = "velocita"
+x = 414
+y = 370
+r = 44
+massimo = 120
+
+[[strumento]]
+tipo = "ampere"
+x = 218
+y = 397
+r = 20
+
+[[strumento]]
+tipo = "benzina"
+x = 298
+y = 397
+r = 20
+
+[[strumento]]
+tipo = "olio"
+x = 345
+y = 397
+r = 20
+
+[[strumento]]
+tipo = "acqua"
+x = 488
+y = 397
+r = 20
+
+[[strumento]]
+tipo = "orologio"
+x = 680
+y = 397
+r = 20

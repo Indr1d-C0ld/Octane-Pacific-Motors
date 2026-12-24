@@ -1,0 +1,78 @@
+# Posto di guida della Plymouth Savoy 1962, la più povera del listino. Misure in pixel della tela, 960 × 540.
+# Lamiera verniciata da un montante all'altro e, davanti a chi guida, uno scudo d'alluminio più largo in alto: tachimetro tondo e grande a destra, tre quadrantini a sinistra.
+# Forma e strumenti dalle fotografie della Savoy V8 di Car Life, novembre 1961 (A); posizioni a occhio: grado C.
+# L'orologio costava 16 dollari a parte e qui non c'è: al suo posto la spia dell'olio (C). Niente radio e niente riscaldamento, come sull'auto col 413 di Motor Trend 8/1962 (A):
+# dove andava l'autoradio resta la griglia dell'altoparlante che nessuno ha comprato. La posizione dei cinque tasti, in colonna a sinistra, è a memoria: grado C.
+# Il contagiri non era in listino: chi correva lo aggiungeva sul piantone, e Motor Trend lo consiglia.
+sguardo = [446, 200, 620]
+occhio = [0.05, 0.0, 0.06]
+specchio = [668, 58, 184, 44]
+plancia = "vernice"
+sopra = 340
+sotto = 470
+gruppo = [214, 338, 392, 118]
+gruppo_materia = "alluminio"
+cassetto = [764, 404, 180, 50]
+scritta = "SAVOY"
+statuina_x = 690
+
+[volante]
+x = 410
+y = 512
+r = 190
+spessore = 10
+corona = "nero"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "nero"
+stemma = "P"
+
+[[vetro]]   # parabrezza
+punti = [[176, 36, 50], [1010, 28], [1010, 332], [222, 340, 24]]
+spessore = 7
+
+[[vetro]]   # deflettore
+punti = [[116, 60, 12], [140, 312, 18], [96, 332, 8], [82, 60, 8]]
+spessore = 5
+
+[[vetro]]   # vetro della porta, dentro il suo telaio di lamiera
+punti = [[-40, 44], [70, 44, 10], [82, 336, 10], [-40, 380]]
+cornice = "vernice"
+spessore = 7
+
+[[cupola]]  # lo spigolo sopra gli strumenti, più alto dalla parte del tachimetro
+punti = [[196, 344], [214, 322, 16], [300, 312, 18], [588, 300, 18], [618, 318, 14], [628, 344]]
+
+[[tastiera]]   # TorqueFlite: una colonna, dal basso in alto come le marce
+posto = [226, 350, 26, 92]
+tasti = ["R", "N", "D", "2", "1"]
+cambio = true
+
+[[tastiera]]   # la spia dell'olio, dove andava l'orologio
+posto = [334, 408, 40, 20]
+tasti = ["OIL"]
+
+[[strumento]]
+tipo = "benzina"
+x = 292
+y = 370
+r = 22
+
+[[strumento]]
+tipo = "acqua"
+x = 354
+y = 370
+r = 22
+
+[[strumento]]
+tipo = "ampere"
+x = 292
+y = 420
+r = 22
+
+[[strumento]]
+tipo = "velocita"
+x = 468
+y = 392
+r = 52
+massimo = 120
