@@ -134,7 +134,7 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con sette rivali e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono sei, tutte da guidare e da vincere. Mancano ancora le altre strade, il traffico e l'usato. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio con sette rivali e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono sei, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [114 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Mancano ancora le altre strade, il traffico e l'usato. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
@@ -184,6 +184,7 @@ La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di 
 | Su e giù | cambiano auto o variante |
 | Invio, Esc | entra, monta o paga; torna indietro |
 | Q, E | girano l'auto sul piazzale |
+| F10 | i comandi, da ogni schermata |
 | Mouse | un clic su pulsanti, icone, frecce e prezzo |
 
 ### La pista
@@ -246,7 +247,48 @@ Le altre auto si vincono. Dopo i 100 dollari, l'ultima posta è il libretto: chi
 | V | cambia vista |
 | F1 | aiuti, solo prima dell'albero |
 | Spazio, dopo il traguardo | salta la frenata |
-| Esc | ritiro |
+| Esc | pausa; da lì ci si ritira |
+
+### I comandi
+
+![La schermata COMANDI con il Trust GXT 542 Muta: ogni tasto con la sua funzione, le leve che si muovono dal vivo](docs/img/comandi.png)
+
+Si collega un pad e si gioca. Il gioco lo riconosce, carica il suo profilo e cambia le scritte di tutte le schermate con i simboli di quel pad. Si può staccare e riattaccare quando si vuole: in strada il gioco va in pausa da solo.
+
+- **Quattordici profili pronti**: Trust GXT 542 Muta, Xbox 360, Xbox One e Series, PlayStation 3, 4 e 5, Switch Pro, 8BitDo, Logitech F310 e F710, Stadia, Steam Deck, ShanWan e cloni, volante, generico. Il formato è in [data/comandi](data/comandi/LEGGIMI.md).
+- **Ogni azione si sposta**, fino a due tasti per una, sul pad e sulla tastiera. Se un tasto serve già altrove il gioco scambia i due, e non lascia mai un'azione necessaria senza tasto.
+- **Le leve si regolano**: zona morta, fondo corsa, curva dello sterzo e dei pedali, dolcezza. Un disegno mostra la curva mentre si muove la leva vera.
+- **La taratura** in due passi misura centro, tremolio e corsa di quel pad, anche se è consumato.
+- **La vibrazione** racconta l'auto: il motore al minimo, la gomma che scivola, la marcia che entra, l'urto. Ognuna ha la sua forza.
+- **Un pad o un volante mai visto** si insegna una volta sola, premendo quello che la schermata chiede.
+- **Un profilo si esporta** in un file di testo da passare a un altro.
+
+| Con il pad, di serie | In strada e in pista | Nei menu |
+|---|---|---|
+| Grilletti | gas e freno | |
+| Levetta sinistra | sterzo | scelta |
+| Dorsali | marcia su e giù | gira l'auto, cambia reparto |
+| Tasto in basso | freno a mano; in pista, partenza | conferma |
+| Tasto a destra | | indietro |
+| Tasto a sinistra, tasto in alto | frizione, vista | |
+| Croce | aiuti, soccorso, strumenti, guida da sola | scelta |
+| Start, Back | pausa, comandi | |
+
+![Le azioni e i loro tasti](docs/img/comandi_azioni.png)
+
+![Le regolazioni, con la curva dello sterzo che si vede mentre cambia](docs/img/comandi_regolazioni.png)
+
+![La pausa sulla Litoranea, con i simboli di un pad PlayStation](docs/img/comandi_pausa.png)
+
+I profili sono preparati sui dati tecnici. Una prova automatica attraversa tutto il gioco con un Muta virtuale, ma **nessun profilo è ancora stato provato con il pad vero in mano**. Le zone morte sono una partenza prudente, la taratura le corregge.
+
+### Il parco auto
+
+Il progetto prevede **120 modelli dal 1923 al 1969**: le sei di adesso e altre 114. Ci sono tutte le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
+
+Per ognuna sono scritti motore e prove su strada, pezzi e trapianti che esistevano davvero, ricambi e tarature, colori e personalizzazioni, prezzo da usata nel 1969, difetti da scoprire prima di comprarla, un rivale con la sua sfida e un'impresa. In tutto oltre mille pezzi di officina e quattrocento difetti.
+
+Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). **È un progetto: queste 114 auto non si guidano ancora**, e i loro numeri, di grado B e C, vanno riverificati una per una.
 
 ### Il suono
 
@@ -272,7 +314,7 @@ engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965
 - urti fra auto e contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira. I danni restano finché non la si ripara, e il nucleo sa rimetterli su un'auto ricaricata;
 - un collaudo che rifà le prove su strada delle riviste e scrive lo scarto.
 
-Le schede sono sei su sessanta: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
+Le schede tecniche complete sono sei: Ford V8 Tudor 1932, Plymouth Valiant V-200 1961, Chrysler Imperial 1961, Chevrolet Corvette Sting Ray 1963, Ford Mustang Fastback 1965 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
 ### La grafica
 
@@ -328,9 +370,11 @@ Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fian
 | V | cambia vista: da dietro, abitacolo, di fianco |
 | G | guida automatica |
 | R | rimette l'auto in corsia con le ruote dritte e almeno dieci litri di benzina; le ammaccature si pagano in officina |
-| Esc | torna al garage |
+| Esc | pausa; da lì si torna al garage |
 | F1 | aiuti: Turismo, Sportivo, Esperto |
-| F2, F11, P, M | strumenti, schermo intero, pausa, suono |
+| F2, F10, F11, M | strumenti, comandi, schermo intero, suono |
+
+Questi sono i tasti di serie: dalla schermata [COMANDI](#i-comandi) si cambiano tutti, e ogni riga di aiuto del gioco si aggiorna da sola.
 
 Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede in media 6 ms da dietro, 5 ms di fianco e 15 ms dall'abitacolo, da 3 a 7 ms in pista, 2 ms nel garage; con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
 

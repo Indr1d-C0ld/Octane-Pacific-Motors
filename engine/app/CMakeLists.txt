@@ -1,9 +1,9 @@
 # I programmi: octane (il gioco) e officina (le fotografie da cui nascono gli sprite)
 find_package(Threads REQUIRED)
-add_library(scene STATIC guida.cpp strumenti.cpp pezzi.cpp partita.cpp banco.cpp garage.cpp garage_officina.cpp garage_diario.cpp garage_pista.cpp gara.cpp piloti.cpp suono.cpp diario.cpp telemetria.cpp notifiche.cpp)
+add_library(scene STATIC guida.cpp strumenti.cpp pezzi.cpp partita.cpp banco.cpp garage.cpp garage_officina.cpp garage_diario.cpp garage_pista.cpp gara.cpp piloti.cpp suono.cpp diario.cpp telemetria.cpp notifiche.cpp comandi.cpp legenda.cpp comandi_schermo.cpp)
 target_link_libraries(scene PUBLIC nucleo grafica Threads::Threads)
 target_include_directories(scene SYSTEM PRIVATE ../terzi/tomlplusplus)
-target_include_directories(scene PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(scene PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ../piattaforma/include)   # di là usa solo ingressi.hpp, che non conosce SDL
 target_compile_definitions(scene PUBLIC OCTANE_DATI="${OCTANE_DATI}")
 
 # L'officina degli sprite: serve solo a chi rifà i fogli (tools/stile/fogli.py), non al gioco
@@ -27,7 +27,8 @@ enable_testing()
 add_executable(prove_grafica ../test/prove_grafica.cpp $<TARGET_OBJECTS:doctest_main>)
 target_include_directories(prove_grafica SYSTEM PRIVATE ../terzi)
 target_link_libraries(prove_grafica PRIVATE scene)
-foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi pezzi officina diario obiettivi telemetria partita gara piloti garage libretto suono)
+target_compile_definitions(prove_grafica PRIVATE OCTANE_SORGENTI="${CMAKE_CURRENT_SOURCE_DIR}")
+foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi pezzi officina diario obiettivi telemetria partita gara piloti garage libretto suono comandi)
   add_test(NAME grafica_${gruppo} COMMAND prove_grafica "--test-case=${gruppo}:*")
   set_tests_properties(grafica_${gruppo} PROPERTIES FAIL_REGULAR_EXPRESSION "test cases: +0 ")   # un gruppo vuoto non è un gruppo riuscito
 endforeach()
@@ -37,3 +38,30 @@ foreach(id ford_v8_tudor_1932 plymouth_valiant_v200_1961 chrysler_imperial_1961 
   add_test(NAME grafica_stile_${id} COMMAND prove_grafica "--test-case=stile:*")
   set_tests_properties(grafica_stile_${id} PROPERTIES ENVIRONMENT "OCTANE_AUTO=${id}")
 endforeach()
+
+# Le periferiche vere, con un pad finto attaccato a SDL: senza finestra e senza toccare quelli collegati al computer
+if(TARGET piattaforma)
+  add_executable(prove_pad ../test/prove_pad.cpp $<TARGET_OBJECTS:doctest_main>)
+  target_include_directories(prove_pad SYSTEM PRIVATE ../terzi)
+  target_link_libraries(prove_pad PRIVATE scene piattaforma)
+  get_target_property(DOVE octane BUILD_RPATH)
+  if(DOVE)
+    set_target_properties(prove_pad PROPERTIES BUILD_RPATH "${DOVE}")
+    target_link_options(prove_pad PRIVATE "-Wl,--disable-new-dtags" "-Wl,-rpath-link,${DOVE}")
+  endif()
+  add_test(NAME pad COMMAND prove_pad)
+  # Il gioco intero, senza finestra e in una partita da buttare: un pad finto passa da ogni schermata e il programma dice dove si trova
+  set(PROVA_CASA ${CMAKE_CURRENT_BINARY_DIR}/prova_casa)
+  add_test(NAME giro_pulizia COMMAND ${CMAKE_COMMAND} -E rm -rf ${CMAKE_CURRENT_BINARY_DIR}/prova_casa)
+  add_test(NAME giro COMMAND octane --partita ${PROVA_CASA}/partita.toml --copione "20 back 20 rb 10 b 20 destra*3 a 30 rt:600 start 10 giu*6 a 15 b 10 giu a 30 sinistra a 15 sinistra a 30 start 10 giu*4 a 15 b 20")
+  set_tests_properties(giro_pulizia PROPERTIES FIXTURES_SETUP casa_pulita)
+  string(REPLACE ">" "[^>]*> " GIRO ">PIAZZALE>COMANDI 0>COMANDI 1>PIAZZALE>STRADA>STRADA, SI VA>PAUSA>COMANDI 0>PAUSA>PIAZZALE>GARAGE 3>IN PISTA>PAUSA IN PISTA>GARAGE 3>PIAZZALE")
+  set_tests_properties(giro PROPERTIES FIXTURES_REQUIRED casa_pulita TIMEOUT 120 PASS_REGULAR_EXPRESSION "${GIRO}" ENVIRONMENT "XDG_DATA_HOME=${PROVA_CASA};HOME=${PROVA_CASA};SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;SDL_JOYSTICK_HIDAPI=0;SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1")
+  set_tests_properties(pad PROPERTIES ENVIRONMENT "SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;SDL_JOYSTICK_HIDAPI=0;SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1")
+endif()
+
+# Il parco auto progettato: dati completi, nomi unici, numeri che stanno in piedi
+find_program(PYTHON3 python3)
+if(PYTHON3)
+  add_test(NAME parco COMMAND ${PYTHON3} ${CMAKE_CURRENT_SOURCE_DIR}/../../tools/stile/parco.py --controlla)
+endif()

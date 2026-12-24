@@ -42,13 +42,12 @@ Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $
 - **Persone**: legami con i piloti, inviti durante i viaggi, preparatori con quattro proposte di assetto, giacche e colori del personaggio.
 - **Meccanica**: scarico, camme, pastiglie, frizione, cofano, radiatore, dischi, pressione e mescola delle gomme, benzina Regular o High Octane, dieci interventi di riparazione, usura e danni per zona.
 - **Memoria** (nel simulatore: 314 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
-- **Comandi**: tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
+- **Comandi** (nel simulatore: **ci sono**, con profili, taratura e tasti da scegliere): tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
 
-## Le sessanta auto
+## Il parco auto
 
-Quarantotto vengono dai due giochi originali, dodici sono aggiunte nostre. Fra le quarantotto ci sono tre coppie simili da distinguere bene:
-- le Corvette 1963 di serie (5 e 36) e quella di The King (25);
-- le Shelby GT500 1969 di serie (32) e di The King (47);
-- le Oldsmobile 88 del 1949 (18) e del 1952 (19).
+La versione Python ha sessanta auto: quarantotto dai due giochi originali e dodici aggiunte. Nel simulatore ne sono previste 120: i 57 modelli diversi di quelle sessanta e altri 63. Elenco, schede e ordine di lavoro sono in [03_PARCO_AUTO.md](03_PARCO_AUTO.md).
+
+Fra le quarantotto ci sono gruppi simili da distinguere bene: le Corvette 1963 dei due giochi e quella di The King, le Shelby GT500 1969 di Jill e di The King, le Oldsmobile 88 del 1949 e del 1952.
 
 L'ordine di lavoro segue la distanza fra le auto, non il catalogo: prima sei molto diverse, poi le famiglie che si assomigliano.

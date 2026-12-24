@@ -1,0 +1,36 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+# 2563:0526 è il cavo: SDL 3.2 non lo conosce e la mappa sta qui, presa da come il pad si presenta a Linux (https://www.sthu.org/misc/trust-gxt-452.html).
+# 045e:02e0 è il Bluetooth: il Muta usa il numero dell'Xbox One S e SDL ne sa già i tasti. Il ricevitore 2,4 GHz non è documentato: se il gioco lo prende per un altro pad,
+# il preset si sceglie a mano. Le levette sono a effetto Hall e da ferme non tremano: la zona morta può essere piccola. Valori da confermare con il pad vero (grado C)
+nome = "TRUST GXT 542 MUTA"
+breve = "MUTA"
+foggia = "muta"
+nota = "CON IL CAVO SI RICONOSCE DA SOLO E NON VIBRA. VIA BLUETOOTH DICE DI ESSERE UN XBOX ONE S: SE IL TUO È DAVVERO UN XBOX, SCEGLI XBOX ONE"
+riconosce = ["2563:0526", "045e:02e0"]
+mappa = "a:b0,b:b1,x:b3,y:b4,leftshoulder:b6,rightshoulder:b7,back:b10,start:b11,guide:b12,leftstick:b13,rightstick:b14,leftx:a0,lefty:a1,rightx:a2,righty:a3,righttrigger:a4,lefttrigger:a5,dpup:h0.1,dpright:h0.2,dpdown:h0.4,dpleft:h0.8"
+
+[etichette]
+a = "A"
+b = "B"
+x = "X"
+y = "Y"
+lb = "L"
+rb = "R"
+lt = "ZL"
+rt = "ZR"
+back = "-"
+start = "+"
+home = "HOME"
+ls = "LS"
+rs = "RS"
+
+[regole]
+zona_sinistra = 0.04
+zona_destra = 0.04
+fondo_levette = 0.97
+curva_sterzo = 1.8
+zona_grilletti = 0.03
+fondo_grilletti = 0.97
+curva_gas = 1.2
+curva_freno = 1.3

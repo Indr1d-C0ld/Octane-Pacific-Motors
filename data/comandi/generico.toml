@@ -1,0 +1,32 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "PAD GENERICO"
+breve = "PAD"
+foggia = "generico"
+nota = "PER TUTTI GLI ALTRI. SE I TASTI NON TORNANO, INSEGNALI"
+riconosce = []
+
+[etichette]
+a = "A"
+b = "B"
+x = "X"
+y = "Y"
+lb = "LB"
+rb = "RB"
+lt = "LT"
+rt = "RT"
+back = "BACK"
+start = "START"
+home = "HOME"
+ls = "LS"
+rs = "RS"
+
+[regole]
+zona_sinistra = 0.12
+zona_destra = 0.12
+fondo_levette = 0.95
+curva_sterzo = 1.8
+zona_grilletti = 0.06
+fondo_grilletti = 0.95
+curva_gas = 1.2
+curva_freno = 1.3

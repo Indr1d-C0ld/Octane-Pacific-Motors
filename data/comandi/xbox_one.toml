@@ -1,0 +1,37 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "XBOX ONE E SERIES"
+breve = "XBOX"
+foggia = "xboxone"
+nota = "VALE PER ONE, ONE S, ELITE, SERIES S E SERIES X"
+riconosce = ["045e:02d1", "045e:02dd", "045e:02e3", "045e:02ea", "045e:02fd", "045e:0b00", "045e:0b05", "045e:0b12", "045e:0b13", "045e:0b20"]
+
+[etichette]
+a = "A"
+b = "B"
+x = "X"
+y = "Y"
+lb = "LB"
+rb = "RB"
+lt = "LT"
+rt = "RT"
+back = "VISTA"
+start = "MENU"
+home = "XBOX"
+ls = "LS"
+rs = "RS"
+extra = "COND."
+p1 = "P1"
+p2 = "P3"
+p3 = "P2"
+p4 = "P4"
+
+[regole]
+zona_sinistra = 0.12
+zona_destra = 0.12
+fondo_levette = 0.97
+curva_sterzo = 1.8
+zona_grilletti = 0.05
+fondo_grilletti = 0.98
+curva_gas = 1.2
+curva_freno = 1.3

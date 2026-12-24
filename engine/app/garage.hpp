@@ -15,6 +15,7 @@
 #include "grafica/caratteri.hpp"
 #include "grafica/foglio.hpp"
 #include "grafica/pista.hpp"
+#include "legenda.hpp"
 #include "partita.hpp"
 #include "piloti.hpp"
 
@@ -24,11 +25,13 @@ class Garage {
 public:
     enum class Stanza { piazzale, officina, banco, pista, diario };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
-    enum class Uscita { resta, da_solo, con_rivale, gara, chiudi };
+    enum class Uscita { resta, da_solo, con_rivale, gara, comandi, chiudi };
 
     explicit Garage(Partita& p);
 
+    void legenda(const Legenda& l) { legenda_ = &l; }   // i tasti di chi gioca, per le righe di aiuto
     void premi(Tasto t);
+    void ruota(double gradi);                   // l'auto nel piazzale, finché si tiene premuto
     void clicca(int x, int y);
     void avanza(double dt);
     void disegna(Tela& t);
@@ -129,6 +132,7 @@ private:
     void zona(Rettangolo r, std::function<void()> f) { zone_.emplace_back(r, std::move(f)); }
 
     Partita& partita_;
+    const Legenda* legenda_ = &Legenda::di_serie();
     Palette palette_;
     Tinte tinte_{}, ombra_{}, buio_{}, riflesso_{};
     Carattere piccolo_, doppio_, grande_, medio_;
@@ -176,7 +180,7 @@ private:
     bool tirata_ = false;
     std::string avviso_;
     bool avviso_male_ = false;
-    double avviso_fino_ = 0;
+    double avviso_fino_ = 0, esce_fino_ = 0;
 };
 
 }  // namespace octane

@@ -63,7 +63,7 @@ void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitac
     const int decimi = static_cast<int>(std::floor(q.tempo * 10 + 1e-6));   // si contano i decimi interi: mai «00:60.0»
     std::snprintf(s, sizeof s, "%02d:%02d.%d", decimi / 600, decimi / 10 % 60, decimi % 10);
     doppio.disegna(t, W - 18, y + 56, s, tinta::AVORIO, Allinea::destra);
-    piccolo.disegna(t, W / 2, y + 86, "FRECCE GUIDA   E/Q MARCIA   SPAZIO FRENO A MANO   V VISTA   F1 AIUTI: " + q.aiuti + "   R SOCCORSO   P PAUSA   ESC ESCE", tinta::GRIGIO, Allinea::centro);
+    q.legenda->riga(t, W / 2, y + 86, "{sterzo_sinistra}{sterzo_destra} STERZO   {gas} GAS   {freno} FRENO   {marcia_giu}{marcia_su} MARCIA   {freno_a_mano} FRENO A MANO   {vista} VISTA   {aiuti} AIUTI: " + q.aiuti + "   {soccorso} SOCCORSO   {pausa} PAUSA", tinta::GRIGIO);
 }
 
 }  // namespace octane

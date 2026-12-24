@@ -1,0 +1,41 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "PLAYSTATION 5 · DUALSENSE"
+breve = "DS5"
+foggia = "dualsense"
+nota = "I GRILLETTI NON FANNO RESISTENZA: IL GIOCO USA SOLO LA VIBRAZIONE"
+riconosce = ["054c:0ce6", "054c:0df2"]
+
+[etichette]
+a = "CROCE"
+b = "CERCHIO"
+x = "QUADRATO"
+y = "TRIANGOLO"
+lb = "L1"
+rb = "R1"
+lt = "L2"
+rt = "R2"
+ls = "L3"
+rs = "R3"
+home = "PS"
+back = "CREATE"
+start = "OPTIONS"
+toccato = "TAPPETINO"
+extra = "MUTO"
+p1 = "RB"
+p2 = "LB"
+p3 = "FN DX"
+p4 = "FN SX"
+
+[regole]
+zona_sinistra = 0.08
+zona_destra = 0.08
+fondo_levette = 0.97
+curva_sterzo = 1.8
+zona_grilletti = 0.04
+fondo_grilletti = 0.98
+curva_gas = 1.3
+curva_freno = 1.4
+
+[azioni]
+strumenti = ["destra", "toccato"]

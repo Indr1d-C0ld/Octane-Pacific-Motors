@@ -9,6 +9,7 @@
 #include <random>
 #include <set>
 
+#include "comandi_schermo.hpp"
 #include "doctest/doctest.h"
 #include "gara.hpp"
 #include "garage.hpp"
@@ -685,13 +686,13 @@ TEST_CASE("garage: dai tasti alla partita") {
     CHECK(g.stanza() == Garage::Stanza::piazzale);
     // con il mouse: il quarto pulsante porta in strada, l'ultimo paga la giornata
     g.disegna(prima);
-    g.clicca(850, 480);
+    g.clicca(749, 480);
     CHECK(p.cassa == Partita::CASSA_INIZIALE - 160 + Partita::PAGA);
     CHECK(g.uscita() == Garage::Uscita::resta);
-    g.clicca(560, 480);
+    g.clicca(488, 480);
     CHECK(g.uscita() == Garage::Uscita::da_solo);
     p.attiva().benzina = 0;
-    g.clicca(560, 480);
+    g.clicca(488, 480);
     CHECK(g.uscita() == Garage::Uscita::resta);   // a secco non si parte
     CHECK(g.compagno().id != p.attiva().tipo->id);
 }
@@ -918,7 +919,7 @@ TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontri
     Partita p = Partita::nuova();                            // la Mustang di serie
     Garage g(p);
     Tela a, b;
-    g.disegna(a), g.clicca(420, 480);
+    g.disegna(a), g.clicca(359, 480);
     REQUIRE(g.stanza() == Garage::Stanza::pista);
     REQUIRE(g.sfidante());
     CHECK(g.sfidante()->id == "milo");
@@ -1400,4 +1401,344 @@ TEST_CASE("strada: tutta la Litoranea senza uscire") {
     CHECK(g.rientri() == 0);
     CHECK(prima > 4300);
     CHECK(massimo < 1.6f);
+}
+
+// ---------------------------------------------------------------- comandi
+
+namespace {
+Apparecchio muta() { Apparecchio a; a.id = 1, a.vid = 0x2563, a.pid = 0x0526, a.nome = "Trust GXT 542 Muta", a.noto = a.vibra = true; return a; }
+
+struct Mani {   // libro, lettore e ingressi di uno che ha il pad in mano, un quadro alla volta
+    LibroComandi libro = LibroComandi::carica("");
+    Lettore l{libro};
+    Ingressi i;
+    explicit Mani(Contesto c) { i.pad = true, l.profilo(&libro.profilo(muta())), l.contesto(c), passa(); }
+    void passa(int quadri = 1) { for (int k = 0; k < quadri; ++k) l.leggi(i, 1.0 / 60), i.quadro_nuovo(); }
+};
+}  // namespace
+
+TEST_CASE("comandi: ogni preset è completo, ha il suo disegno e scritte che entrano a schermo") {
+    const LibroComandi libro = LibroComandi::carica("");
+    CHECK(libro.libreria().size() >= 14);
+    std::set<std::string> nomi, sigle;
+    const Legenda l(libro);
+    for (const Preset& p : libro.libreria()) {
+        CAPTURE(p.id);
+        CHECK(quante_mancano(p.pad) == 0);
+        CHECK(nomi.insert(p.nome).second);
+        for (const std::string& s : p.riconosce) { CAPTURE(s); CHECK(s.size() == 9); CHECK(s[4] == ':'); CHECK_MESSAGE(sigle.insert(s).second, "lo stesso numero in due preset"); }
+        CHECK(std::filesystem::exists(DATI + "/sprite/comandi/" + p.foggia + ".png"));
+        for (std::size_t i = 0; i < AZIONI; ++i)
+            for (const Controllo c : p.pad[i]) if (c != Controllo::nessuno) CHECK(l.largo(c, p) <= 108);
+        for (const unsigned dove : {STRADA, PISTA, MENU}) {   // due azioni che si incontrano non stanno sullo stesso tasto
+            std::set<Controllo> presi;
+            for (std::size_t i = 0; i < AZIONI; ++i)
+                if (dati(static_cast<Azione>(i)).contesti & dove) for (const Controllo c : p.pad[i]) if (c != Controllo::nessuno) { CAPTURE(id_controllo(c)); CHECK(presi.insert(c).second); }
+        }
+    }
+    CHECK(libro.riconosci(muta()).id == "trust_gxt_542_muta");
+    Apparecchio a;
+    a.vid = 0x045e, a.pid = 0x028e, a.nome = "Xbox 360 Controller";
+    CHECK(libro.riconosci(a).id == "xbox_360");
+    a.vid = 1, a.pid = 2, a.nome = "Sony PS4 clone";
+    CHECK(libro.riconosci(a).id == "playstation_4");
+    a.nome = "Qualunque cosa";
+    CHECK(libro.riconosci(a).id == "generico");
+}
+
+TEST_CASE("comandi: si salva e si rilegge tutto, e un file rovinato non perde niente") {
+    const auto dove = std::filesystem::temp_directory_path() / ("octane_comandi_" + solo_mio());
+    const std::string f = (dove / "comandi.toml").string();
+    LibroComandi a = LibroComandi::carica(f);
+    a.tasti[idx(Azione::gas)] = {tasto("I"), tasto("TN 8")}, a.tasti[idx(Azione::suono)] = {tasto("À"), 0}, a.mano.andata = 3.4;
+    Profilo& p = a.profilo(muta());
+    p.regole.curva_sterzo = 2.4, p.regole.vibra = 0.35, p.pad[idx(Azione::suono)] = {Controllo::ls, Controllo::nessuno};
+    p.taratura.fatta = true, p.taratura.centro = {0.02, -0.03, 0, 0, 0, 0}, p.taratura.alto[LX] = 0.91, p.mappa = "a:b1,b:b0";
+    a.salva();
+    LibroComandi b = LibroComandi::carica(f);
+    CHECK(b.avviso().empty());
+    CHECK(b.tasti == a.tasti);
+    CHECK(b.mano.andata == doctest::Approx(3.4));
+    const Profilo& q = b.profilo(muta());
+    CHECK(q.pad == p.pad);
+    CHECK(q.preset == "trust_gxt_542_muta");
+    CHECK(q.mappa == p.mappa);
+    for (const Regola& r : regole()) { CAPTURE(r.id); CHECK(q.regole.*(r.campo) == doctest::Approx(p.regole.*(r.campo))); }
+    CHECK(q.taratura.fatta);
+    CHECK(q.taratura.centro[LY] == doctest::Approx(-0.03));
+    CHECK(q.taratura.alto[LX] == doctest::Approx(0.91));
+    // esportato, è un preset come gli altri: lo riconosce chi ha lo stesso pad
+    const std::string mio = b.esporta(muta());
+    CHECK(std::filesystem::exists(mio));
+    LibroComandi c = LibroComandi::carica("", (dove / "comandi").string());
+    CHECK(c.riconosci(muta()).mio);
+    CHECK(c.profilo(muta()).regole.curva_sterzo == doctest::Approx(2.4));
+    CHECK(c.profilo(muta()).pad == p.pad);
+    // un preset di un altro che non si legge si salta e si dice; i comandi rovinati si mettono da parte
+    std::ofstream(dove / "comandi" / "rotto.toml") << "versione = 1\nnome = \"X\"\nbreve = \"X\"\n[azioni]\nvolare = [\"a\"]\n";
+    CHECK(!LibroComandi::carica(f).avviso().empty());
+    std::ofstream(f) << "questo non è [ toml";
+    const LibroComandi d = LibroComandi::carica(f);
+    CHECK(d.tasti == tasti_di_serie());
+    CHECK(!d.avviso().empty());
+    CHECK(std::filesystem::exists(f + ".rovinato"));
+    std::filesystem::remove_all(dove);
+}
+
+TEST_CASE("comandi: cambiare un tasto non lascia mai senza quello che serve") {
+    Disposizione d = disposizione_di_serie();
+    CHECK(assegna(d, Azione::vista, 0, Controllo::rb).fatto);      // era marcia su: se lo scambiano
+    CHECK(d[idx(Azione::vista)][0] == Controllo::rb);
+    CHECK(d[idx(Azione::marcia_su)][0] == Controllo::y);
+    CHECK(d[idx(Azione::gira_destra)][0] == Controllo::rb);         // nei menu resta: strada e menu non si incontrano
+    const Disposizione prima = d;
+    CHECK(!assegna(d, Azione::vista, 1, Controllo::rt).fatto);     // toglierebbe il gas senza dargli niente in cambio
+    CHECK(d == prima);
+    CHECK(!libera(d, Azione::gas, 0).fatto);
+    CHECK(libera(d, Azione::vista, 0).fatto);
+    CHECK(quante_mancano(d) == 0);
+    // mille cambi a caso, a mani di bambino: niente di quello che serve si perde, niente si raddoppia
+    std::mt19937 caso(7);
+    DisposizioneTasti k = tasti_di_serie();
+    for (int i = 0; i < 1000; ++i) {
+        const auto a = static_cast<Azione>(caso() % AZIONI);
+        const std::size_t posto = caso() % 2;
+        if (caso() % 4) assegna(d, a, posto, static_cast<Controllo>(caso() % CONTROLLI)), assegna(k, a, posto, static_cast<int>(4 + caso() % 60));
+        else libera(d, a, posto), libera(k, a, posto);
+        REQUIRE(quante_mancano(d) == 0);
+        for (std::size_t x = 0; x < AZIONI; ++x) {
+            const DatiAzione& q = dati(static_cast<Azione>(x));
+            REQUIRE((!q.serve || k[x][0] || k[x][1]));
+            for (std::size_t y = x + 1; y < AZIONI; ++y)
+                if (q.contesti & dati(static_cast<Azione>(y)).contesti)
+                    for (const int v : k[x]) REQUIRE((!v || (v != k[y][0] && v != k[y][1])));
+        }
+    }
+}
+
+TEST_CASE("comandi: la tastiera guida come ha sempre guidato") {
+    Mani m(STRADA);
+    m.i.premi(82), m.i.premi(80), m.passa();                      // su e sinistra
+    CHECK(m.l.mani().gas == 1);
+    CHECK(m.l.mani().sterzo == doctest::Approx(2.6 / 60));
+    m.passa(30);
+    CHECK(m.l.mani().sterzo == 1);
+    m.i.lascia(80), m.passa(6);
+    CHECK(m.l.mani().sterzo == doctest::Approx(1 - 5.5 * 6 / 60));
+    m.passa(30);
+    CHECK(m.l.mani().sterzo == 0);
+    m.i.premi(8), m.passa();
+    CHECK(m.l.mani().cambio == 1);
+    m.passa();
+    CHECK(m.l.mani().cambio == 0);                                 // tenuta giù non cambia due volte
+    CHECK(!m.l.dal_pad());
+}
+
+TEST_CASE("comandi: levette e grilletti si dosano, e il centro è fermo") {
+    Mani m(STRADA);
+    const Regole& r = m.libro.profilo(muta()).regole;
+    m.i.assi[LX] = r.zona_sinistra * 0.9, m.i.assi[RT] = r.zona_grilletti * 0.9, m.passa();
+    CHECK(m.l.mani().sterzo == 0);
+    CHECK(m.l.mani().gas == 0);
+    double prima = 0;
+    for (double v = 0.1; v <= 1.0; v += 0.1) {                     // sempre crescente, mai a scalini
+        m.i.assi[LX] = v, m.i.assi[RT] = v, m.passa();
+        const double s = -m.l.mani().sterzo;                       // sinistra è positiva
+        CHECK(s > prima);
+        CHECK(s - prima < 0.25);
+        CHECK(s <= v + 1e-9);                                      // la curva addolcisce il centro
+        prima = s;
+    }
+    CHECK(prima == doctest::Approx(1));
+    CHECK(m.l.mani().gas == doctest::Approx(1));
+    CHECK(m.l.dal_pad());
+    m.i.assi = {}, m.passa(2);
+    m.i.premi(Controllo::x), m.passa();                            // la frizione è un tasto: giù subito, su piano
+    CHECK(m.l.mani().frizione == 1);
+    m.i.lascia(Controllo::x), m.passa(10);
+    CHECK(m.l.mani().frizione > 0.3);
+    CHECK(m.l.mani().frizione < 0.7);
+    m.passa(20);
+    CHECK(m.l.mani().frizione == 0);
+}
+
+TEST_CASE("comandi: quello che si tiene premuto non passa da una scena all'altra") {
+    Mani m(MENU);
+    m.i.premi(82), m.i.premi(Controllo::a), m.i.assi[LX] = 1, m.passa();
+    CHECK(m.l.scatta(Azione::conferma));
+    m.l.contesto(STRADA), m.passa(3);
+    CHECK(m.l.mani().gas == 0);                                     // la freccia del menu non è ancora il gas
+    CHECK(m.l.mani().freno_a_mano == 0);
+    CHECK(m.l.mani().sterzo == 0);
+    m.i.lascia(82), m.i.lascia(Controllo::a), m.i.assi[LX] = 0, m.passa();
+    m.i.premi(82), m.i.premi(Controllo::a), m.i.assi[LX] = 1, m.passa();
+    CHECK(m.l.mani().gas == 1);
+    CHECK(m.l.mani().freno_a_mano == 1);
+    CHECK(m.l.mani().sterzo < 0);
+    // nei menu le frecce ripetono: subito, poi dopo un attimo, poi svelte. Confermare no
+    Mani n(MENU);
+    int giu = 0, si = 0;
+    n.i.premi(81), n.i.premi(40);
+    for (int k = 0; k < 60; ++k) n.passa(), giu += n.l.scatta(Azione::giu), si += n.l.scatta(Azione::conferma);
+    CHECK(si == 1);
+    CHECK(giu >= 6);
+    CHECK(giu <= 8);
+}
+
+TEST_CASE("comandi: la taratura trova centro ed estremi di un pad consumato") {
+    Taratore t;
+    Ingressi i;
+    std::mt19937 caso(3);
+    const auto trema = [&] { return (static_cast<int>(caso() % 2001) - 1000) / 1000.0 * 0.015; };
+    for (int k = 0; k < 200 && t.passo() == Taratore::Passo::riposo; ++k) i.assi = {0.07 + trema(), -0.05 + trema(), trema(), trema(), 0.02, 0}, t.guarda(i, 1.0 / 60);
+    REQUIRE(t.passo() == Taratore::Passo::giro);
+    CHECK(t.rumore() > 0.008);
+    for (int k = 0; k < 240; ++k) { const double a = k * 0.06; i.assi = {0.07 + 0.80 * std::cos(a), -0.05 + 0.85 * std::sin(a), std::cos(a), std::sin(a), k > 100 ? 0.9 : 0, k > 100 ? 1.0 : 0}, t.guarda(i, 1.0 / 60); }
+    CHECK(t.completa());
+    t.chiudi();
+    const TaraturaPad p = t.risultato();
+    CHECK(p.corretto(LX, 0.07) == doctest::Approx(0).epsilon(0.02));
+    CHECK(p.corretto(LX, 0.87) == 1);
+    CHECK(p.corretto(LX, -0.73) == -1);
+    CHECK(p.corretto(LT, 0.9) == 1);
+    CHECK(p.corretto(LT, 0.02) == 0);
+    // una levetta che non si è mossa resta com'è di serie
+    Taratore u;
+    i.assi = {};
+    for (int k = 0; k < 120; ++k) u.guarda(i, 1.0 / 60);
+    u.chiudi();
+    CHECK(u.risultato().corretto(RX, 1) == 1);
+    CHECK(u.risultato().corretto(RX, -0.5) == doctest::Approx(-0.5));
+}
+
+TEST_CASE("comandi: un volante mai visto si insegna e ne esce una mappa") {
+    Grezzo g;                                                       // sterzo sull'asse 0, pedali che partono da +1 e scendono, una croce
+    g.assi = {0, 1, 1}, g.pulsanti.assign(8, false), g.croci = {0};
+    Insegnante x(g);
+    const auto tieni = [&](double s) { for (double t = 0; t < s; t += 1.0 / 60) x.guarda(g, 1.0 / 60); };
+    const auto asse = [&](std::size_t k, double v) { const double r = g.assi[k]; g.assi[k] = v, tieni(0.3), g.assi[k] = r, tieni(0.3); };
+    const auto pulsante = [&](std::size_t k) { g.pulsanti[k] = true, tieni(0.7), g.pulsanti[k] = false, tieni(0.3); };
+    asse(0, 0.9), asse(1, -1), asse(2, -1);
+    for (std::size_t k = 0; k < 4; ++k) pulsante(k);
+    x.indietro(), tieni(0.2), pulsante(3);                         // ci si ripensa: l'ultimo si rifà
+    pulsante(5), pulsante(4), pulsante(6);
+    CHECK(x.qui() == 10);
+    x.salta();
+    for (const int c : {1, 2, 4, 8}) g.croci[0] = c, tieni(0.3), g.croci[0] = 0, tieni(0.3);
+    while (!x.finito()) { const auto q = x.qui(); x.salta(); REQUIRE(x.qui() == q + 1); }
+    CHECK(x.mappa() == "leftx:a0,righttrigger:a1~,lefttrigger:a2~,a:b0,b:b1,x:b2,y:b3,rightshoulder:b5,leftshoulder:b4,start:b6,dpup:h0.1,dpright:h0.2,dpdown:h0.4,dpleft:h0.8");
+}
+
+TEST_CASE("comandi: la vibrazione racconta motore, cambio e colpi, e a zero tace") {
+    Regole r;
+    QuadroSonoro q;
+    SuonoAuto& a = q.auto_[0];
+    a.acceso = true, a.omega = 300, a.volume = 1;
+    Vibrazione v;
+    const auto dopo = [&](int marcia) { return v.avanza(1.0 / 60, q, marcia, r); };
+    dopo(1);
+    CHECK(dopo(1).basso + dopo(1).alto < 0.02);                    // a mezzo regime il pad sta zitto
+    CHECK(dopo(2).basso > 0.1);
+    for (int i = 0; i < 20; ++i) dopo(2);
+    q.urti = 1, q.colpo = 12;
+    const Scossa forte = dopo(2);
+    CHECK(forte.basso > 0.5);
+    for (int i = 0; i < 60; ++i) dopo(2);
+    CHECK(dopo(2).basso < 0.05);
+    a.gomme = 1;
+    CHECK(dopo(2).alto > 0.2);
+    a.gomme = 0, a.omega = a.massimo, a.carico = 1;
+    CHECK(dopo(2).alto > 0.1);
+    r.vibra = 0, q.urti = 2;
+    CHECK(dopo(3).basso == 0);
+    CHECK(dopo(3).alto == 0);
+}
+
+TEST_CASE("comandi: le righe di aiuto dicono i tasti veri") {
+    LibroComandi libro = LibroComandi::carica("");
+    Legenda l(libro);
+    CHECK(l.testo("{partenza} PER PARTIRE") == "SPAZIO PER PARTIRE");
+    libro.tasti[idx(Azione::partenza)] = {tasto("P"), 0};
+    CHECK(l.testo("{partenza} PER PARTIRE") == "P PER PARTIRE");
+    l.mostra(&libro.profilo(muta()), true);
+    CHECK(l.testo("{partenza} PER PARTIRE") == "A PER PARTIRE");
+    CHECK(l.misura("{suono} SUONO") == 0);                         // sul pad il suono non ha un tasto: la voce sparisce
+    CHECK(l.misura("{suono} SUONO   {vista} VISTA") == l.misura("{vista} VISTA"));
+    l.mostra(nullptr, false);
+    CHECK(l.misura("{suono} SUONO") > 0);
+}
+
+TEST_CASE("comandi: la schermata si usa tutta con il pad, e un tasto cambiato resta cambiato") {
+    Mani m(MENU);
+    const Apparecchio a = muta();
+    const Legenda leg(m.libro);
+    SchermataComandi s(m.libro, m.l, leg);
+    Tela t;
+    const auto quadro = [&] { m.l.leggi(m.i, 1.0 / 60), s.avanza(1.0 / 60, m.i, &a, {}), m.i.quadro_nuovo(); };
+    const auto batti = [&](Controllo c) { m.i.premi(c), quadro(), m.i.lascia(c), quadro(), quadro(); };
+    quadro(), s.disegna(t);
+    batti(Controllo::rb);
+    REQUIRE(s.pagina() == SchermataComandi::Pagina::azioni);
+    for (int i = 0; i < static_cast<int>(idx(Azione::vista)); ++i) batti(Controllo::giu);
+    REQUIRE(s.riga() == static_cast<int>(idx(Azione::vista)));
+    m.i.premi(Controllo::a), quadro();
+    REQUIRE(s.cattura());
+    quadro(), s.disegna(t);
+    m.i.lascia(Controllo::a), quadro();                             // l'A che apre la cattura non è la risposta
+    REQUIRE(s.cattura());
+    m.i.premi(Controllo::rs), quadro(), m.i.lascia(Controllo::rs), quadro();
+    CHECK(!s.cattura());
+    CHECK(m.libro.profilo(a).pad[idx(Azione::vista)][0] == Controllo::rs);
+    m.i.premi(40), quadro(), m.i.lascia(40), quadro(), quadro();    // dalla tastiera, poi si lascia scadere
+    REQUIRE(s.cattura());
+    for (int i = 0; i < 380; ++i) quadro();
+    CHECK(!s.cattura());
+    CHECK(!s.finita());
+    batti(Controllo::rb);
+    REQUIRE(s.pagina() == SchermataComandi::Pagina::regolazioni);
+    const double prima = m.libro.profilo(a).regole.curva_sterzo;
+    batti(Controllo::destra), s.disegna(t);
+    CHECK(m.libro.profilo(a).regole.curva_sterzo == doctest::Approx(prima + 0.1));
+    batti(Controllo::a);                                            // conferma rimette il valore del preset
+    CHECK(m.libro.profilo(a).regole.curva_sterzo == doctest::Approx(prima));
+    // si scorre tutto senza cadere fuori, con e senza pad
+    for (int i = 0; i < 40; ++i) batti(Controllo::giu), s.disegna(t);
+    m.l.profilo(nullptr), m.i = {};
+    for (const auto p : {SchermataComandi::Pagina::pad, SchermataComandi::Pagina::azioni, SchermataComandi::Pagina::regolazioni}) {
+        s.vai(p);
+        for (int i = 0; i < 6; ++i) { m.l.leggi(m.i, 1.0 / 60), s.avanza(1.0 / 60, m.i, nullptr, {}), s.disegna(t), m.i.quadro_nuovo(); if (i % 2) m.i.lascia(81); else m.i.premi(81); }
+    }
+    m.i = {}, m.i.premi(41), m.l.leggi(m.i, 1.0 / 60), s.avanza(1.0 / 60, m.i, nullptr, {});
+    CHECK(s.finita());
+}
+
+TEST_CASE("comandi: con il pad dal gioco non si esce per sbaglio") {
+    Partita p = Partita::nuova();
+    LibroComandi libro = LibroComandi::carica("");
+    Legenda l(libro);
+    Garage g(p);
+    g.legenda(l), l.mostra(&libro.profilo(muta()), true);
+    g.premi(Garage::Tasto::indietro);
+    CHECK(g.uscita() == Garage::Uscita::resta);
+    g.premi(Garage::Tasto::indietro);
+    CHECK(g.uscita() == Garage::Uscita::chiudi);
+    Tela t;
+    g.disegna(t), g.clicca(920, 480);
+    CHECK(g.uscita() == Garage::Uscita::comandi);
+    // le righe di aiuto più lunghe stanno nello schermo, da tastiera e con ogni pad
+    std::vector<std::string> righe;
+    for (const char* f : {"garage.cpp", "garage_diario.cpp", "garage_officina.cpp", "garage_pista.cpp", "strumenti.cpp", "gara.cpp", "comandi_schermo.cpp"}) {
+        std::ifstream in(std::string(OCTANE_SORGENTI) + "/" + f);
+        REQUIRE(in);
+        for (std::string r; std::getline(in, r);)
+            for (std::size_t i = r.find("\"{"); i != std::string::npos; i = r.find("\"{", i + 1)) righe.push_back(r.substr(i + 1, r.find('"', i + 1) - i - 1));
+    }
+    CHECK(righe.size() > 12);
+    for (const Preset& q : libro.libreria()) {
+        Apparecchio a = muta();
+        a.vid = static_cast<std::uint16_t>(1 + (&q - libro.libreria().data())), libro.usa(a, q.id), l.mostra(&libro.profilo(a), true);
+        for (const auto& r : righe) { CAPTURE(q.id); CAPTURE(r); CHECK(l.misura(r) < 950); }
+    }
+    l.mostra(nullptr, false);
+    for (const auto& r : righe) { CAPTURE(r); CHECK(l.misura(r) < 950); }
 }

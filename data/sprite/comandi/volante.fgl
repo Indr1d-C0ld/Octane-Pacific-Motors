@@ -1,0 +1,15 @@
+# nome misura(1 = a grandezza naturale)  x y larghezza altezza  ancora_x ancora_y (dal bordo del ritaglio)
+base 1 0 0 248 248 124 128
+a 1 508 0 22 21 -51 1
+b 1 530 0 22 21 -69 14
+x 1 442 0 22 22 -33 15
+y 1 552 0 21 21 -52 28
+back 1 464 0 22 22 83 21
+start 1 486 0 22 22 63 9
+home 1 414 0 28 28 14 18
+lb 1 287 0 35 51 99 65
+rb 1 248 0 39 51 -60 65
+lt_su 1 322 0 26 44 -123 -88
+lt 1 348 0 26 44 -123 -88
+rt_su 1 374 0 20 44 -164 -88
+rt 1 394 0 20 44 -164 -88

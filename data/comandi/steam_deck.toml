@@ -1,0 +1,41 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "VALVE STEAM DECK"
+breve = "DECK"
+foggia = "generico"
+nota = "LE PALETTE DIETRO FANNO FRIZIONE E SOCCORSO"
+riconosce = ["28de:1205", "28de:11ff"]
+
+[etichette]
+a = "A"
+b = "B"
+x = "X"
+y = "Y"
+lb = "L1"
+rb = "R1"
+lt = "L2"
+rt = "R2"
+ls = "L3"
+rs = "R3"
+back = "VISTA"
+start = "MENU"
+home = "STEAM"
+extra = "..."
+p1 = "R4"
+p2 = "L4"
+p3 = "R5"
+p4 = "L5"
+
+[regole]
+zona_sinistra = 0.08
+zona_destra = 0.08
+fondo_levette = 0.97
+curva_sterzo = 1.8
+zona_grilletti = 0.04
+fondo_grilletti = 0.98
+curva_gas = 1.2
+curva_freno = 1.3
+
+[azioni]
+frizione = ["x", "p2"]
+soccorso = ["giu", "p3"]

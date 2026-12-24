@@ -389,12 +389,12 @@ void Garage::disegna_officina(Tela& t) {
     }
     if (!nota.empty()) doppio_.disegna(t, libero - 14, 466, nota, tono_nota, Allinea::destra), libero -= 26 + doppio_.misura(nota);
     if (guarda(Genere::taratura) && libero - dopo > 90) cursore(t, c.tarature[i], variante_, std::max(dopo + 20, x + 130), libero - 8, 477);
-    int y = 490;
-    for (const std::string& r : a_capo(doppio_, testo, W - 68)) doppio_.disegna(t, 34, y, r, tinta::GRIGIO), y += 17;
+    int y = 487;
+    for (const std::string& r : a_capo(doppio_, testo, W - 68)) doppio_.disegna(t, 34, y, r, tinta::GRIGIO), y += 16;
     if (tempo_ >= avviso_fino_ && !(serve.empty() && toglie.empty())) {
         t.rettangolo_pieno(0, 524, W, 16, tinta::NOTTE);
         piccolo_.disegna(t, W / 2, 528, serve.empty() ? "CON QUESTO TORNA DI SERIE: " + toglie : "PRIMA SERVE " + serve, serve.empty() ? tinta::SABBIA : tinta::ARANCIO, Allinea::centro);
-    } else aiuto(t, "DESTRA E SINISTRA VOCE   SU E GIÙ VARIANTE   Q/E REPARTO   INVIO MONTA   ESC PIAZZALE");
+    } else aiuto(t, "{sinistra}{destra} VOCE   {su}{giu} VARIANTE   {gira_sinistra}{gira_destra} REPARTO   {conferma} MONTA   {indietro} PIAZZALE");
 }
 
 // Il gesso sulla lavagna: come va l'auto adesso e come andrebbe con il pezzo che si guarda

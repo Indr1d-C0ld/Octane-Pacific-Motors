@@ -15,7 +15,12 @@ namespace octane {
 inline int I(double v) { return static_cast<int>(std::lround(v)); }
 
 inline std::string grande_scritto(std::string s) {   // le chiavi dei colori e i nomi delle schede
-    for (char& c : s) c = c == '_' ? ' ' : static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    bool accento = false;                               // à, è, ì, ò, ù occupano due byte: 0xC3 e la lettera, che da maiuscola vale 0x20 in meno
+    for (char& c : s) {
+        const auto b = static_cast<unsigned char>(c);
+        c = accento && b >= 0xA0 && b != 0xB7 && b != 0xBF ? static_cast<char>(b - 0x20) : c == '_' ? ' ' : static_cast<char>(std::toupper(b));
+        accento = b == 0xC3;
+    }
     return s;
 }
 

@@ -1,0 +1,1912 @@
+# Parco auto OCTANE: 1923-1953. Schede di progetto.
+# tecnica = "C" dove cambio, ponte o parte delle misure vengono da memoria, anche se il motore è da fonte: vedi le note di ogni auto.
+
+[[auto]]
+id = "ford_model_t_roadster_1923"
+nome = "FORD T-BUCKET 1923"
+anno = 1923
+allestimento = "vasca da roadster T 1923 su telaio accorciato, V8 Ford 239 a valvole laterali del 1948, cambio del '39"
+classe = "hot rod"
+carattere = "Un motore, due sedili e quasi niente intorno: scatta come un gatto, saltella sulle buche e sopra le settanta miglia chiede due mani e una preghiera."
+
+[auto.motore]
+sigla = "Ford 239 flathead 59A (1948)"
+schema = "V8 a valvole laterali"
+cc = 3923
+cilindri = 8
+compressione = 6.8
+hp = 100
+hp_giri = 3600
+lbft = 180
+lbft_giri = 2000
+alimentazione = "un doppio corpo Holley 94 (di partenza)"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.0]
+ponte = 3.78
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 1900
+passo_in = 98.0
+lunghezza_in = 135.0
+larghezza_in = 64.0
+altezza_in = 56.0
+carreggiata_ant_in = 56.0
+carreggiata_post_in = 57.0
+gomme = "5.60-15 davanti, 8.20-15 dietro"
+freni = "tamburi idraulici Ford solo quanto basta"
+sospensioni = "assale rigido e balestra trasversale davanti, ponte rigido e balestra trasversale dietro"
+
+[auto.mercato]
+usato_1969_usd = [900, 2400]
+rarita = 3
+dove = "bacheca del negozio di ricambi: lo vende chi l'ha costruito e adesso mette su famiglia"
+
+[auto.officina]
+motori = ["255 da albero Mercury (corsa 4 pollici)", "Cadillac 331 in testa del 1949-54", "Chevrolet 283 con adattatore al cambio", "Chevrolet 327 con tre doppi corpi"]
+pezzi = ["collettore Edelbrock o Offenhauser per due o tre Stromberg 97", "testate d'alluminio Offenhauser o Edelbrock", "albero a camme Isky 3/4", "scarichi a tubi liberi Lakes", "volano alleggerito e frizione rinforzata", "ponte Halibrand a cambio rapido", "assale anteriore tubolare o sagomato ribassato", "freni idraulici Lincoln Bendix sull'anteriore", "serbatoio a vista dietro i sedili", "cromatura di assale e puntoni"]
+ricambi = ["pompe dell'acqua", "guarnizioni delle testate", "semiassi e chiavette dei mozzi posteriori", "supporti del radiatore, che si crepa con le vibrazioni", "gomme posteriori"]
+tarature = ["anticipo allo spinterogeno Ford a doppio ruttore", "sincronizzazione dei carburatori doppi", "pressione delle gomme posteriori per non saltellare", "convergenza e incidenza dell'assale per fermare lo sfarfallio"]
+
+[auto.stile]
+colori = ["ROSSO VERMIGLIO", "NERO LUCIDO", "GIALLO CROMO", "BLU METALLIZZATO CANDY", "ARANCIO CANDY", "BIANCO PERLA", "GRIGIO PRIMER", "VERDE MELA METALFLAKE"]
+personalizzazioni = ["capote a tendina alta da roadster", "parabrezza verticale a cornice d'ottone", "tappezzeria a rotoli (tuck and roll) bianca", "fiamme sul cofanetto e sulla vasca", "cofano assente, filtri cromati a vista", "cerchi a raggi davanti e acciaio largo dietro", "fanali d'ottone del Model T", "pinstriping fatto a mano sul cassonetto"]
+interni = "Plancia di lamiera con due o tre strumenti Stewart-Warner, volante a quattro razze inclinato basso e una panchetta imbottita in casa."
+
+[[auto.difetti]]
+cosa = "Telaio accorciato con saldature fatte in garage"
+segno = "cordoni irregolari e ruggine a filo delle giunte, la vasca non sta in bolla"
+costo_usd = 120
+[[auto.difetti]]
+cosa = "Surriscaldamento da valvole laterali con radiatore piccolo"
+segno = "vapore dal tappo dopo due partenze di fila"
+costo_usd = 60
+[[auto.difetti]]
+cosa = "Sfarfallio dell'assale anteriore"
+segno = "il volante trema da solo passando un tombino verso le quaranta miglia"
+costo_usd = 45
+[[auto.difetti]]
+cosa = "Crepa nel blocco fra sede valvola e cilindro"
+segno = "bolle nel radiatore a motore al minimo, olio color caffelatte"
+costo_usd = 150
+
+[auto.rivale]
+nome = "RUSTY"
+chi = "SALDATORE AL CANTIERE NAVALE, SE L'È COSTRUITA DA SOLO"
+sfida = "Sfida sui duecento metri davanti al drive-in: chi ha meno ferro addosso parte prima."
+frase = "Parafanghi? Pesano."
+
+[auto.impresa]
+titolo = "IL SECCHIO NON PERDE"
+testo = "Vinci sul quarto di miglio con il T-bucket senza che la temperatura tocchi il rosso."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/Ford_flathead_V8_engine", "https://www.conceptcarz.com/z20111/ford-model-t.aspx"]
+note = "È un'auto trasformata: massa, misure, cambio e ponte sono stime (C). La coppia di 180 lb-ft a 2000 è il dato comunemente pubblicato per il 239 del dopoguerra, ricordato e non riverificato. Colori: scelta kustom, non listino Ford (nel 1923 la T era in pratica solo nera). Non c'è prezzo di listino né produzione per l'auto composta."
+
+[[auto]]
+id = "ford_model_a_roadster_1929"
+nome = "FORD MODEL A ROADSTER 1929"
+anno = 1929
+allestimento = "di serie, quattro cilindri 201, tre marce"
+classe = "hot rod"
+carattere = "Lenta, onesta e indistruttibile: tira da bassissimo come un trattore e frena a tiranti, quindi si guida guardando lontano."
+
+[auto.motore]
+sigla = "Model A 201"
+schema = "L4 a valvole laterali"
+cc = 3285
+cilindri = 4
+compressione = 4.22
+hp = 40
+hp_giri = 2200
+lbft = 128
+lbft_giri = 1000
+alimentazione = "un monocorpo Zenith a gravità"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [3.12, 1.85, 1.0]
+ponte = 3.77
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2265
+passo_in = 103.5
+lunghezza_in = 165.0
+larghezza_in = 67.0
+altezza_in = 68.0
+carreggiata_ant_in = 56.0
+carreggiata_post_in = 56.0
+gomme = "4.75-19"
+freni = "quattro tamburi meccanici a tiranti"
+sospensioni = "assale rigido davanti e ponte rigido dietro, una balestra trasversale per capo"
+
+[auto.mercato]
+prezzo_nuovo_usd = 385
+usato_1969_usd = [500, 2200]
+rarita = 2
+dove = "fienile di un agricoltore della valle, con le galline dentro"
+
+[auto.officina]
+motori = ["Model B 201 del 1932 da 50 hp", "V8 Ford 239 a valvole laterali", "V8 Chevrolet 283", "V8 Chevrolet 327 con telaio scatolato"]
+pezzi = ["testata ad alta compressione Winfield o Cyclone", "collettore per due carburatori", "camme maggiorata Winfield", "collettore di scarico sdoppiato", "freni idraulici Ford del 1940", "cambio del 1939 con gli ingranaggi Zephyr", "ponte Ford del 1940 con rapporto lungo", "assale anteriore ribassato", "kit telaio scatolato e traverse per il V8", "parafanghi e predellini tolti"]
+ricambi = ["cuscinetti di banco e di biella colati in metallo bianco", "giunto della pompa dell'acqua", "puntine e condensatore", "tiranti e perni dei freni", "cinghia della dinamo"]
+tarature = ["anticipo con la levetta al volante", "getto regolabile del Zenith dal cruscotto", "registrazione dei quattro freni perché tirino insieme", "gioco delle punterie non regolabili: si lima lo stelo"]
+
+[auto.stile]
+colori = ["VERDE BALSAM", "BLU ANDALUSA", "BEIGE ARABIAN SAND", "GRIGIO DAWN", "BLU NIAGARA", "NERO", "ROSSO VERMIGLIO DEI CERCHI", "GRIGIO PRIMER"]
+personalizzazioni = ["capote Carson rigida imbottita", "parabrezza tagliato e abbassato", "parafanghi a moto", "sedile del posto di dietro (rumble seat) rifatto in rosso", "cerchi Kelsey a raggi da 16", "statuetta Quail sul tappo del radiatore", "pedane di legno verniciato"]
+interni = "Serbatoio dentro la plancia, pannellino ovale con amperometro, tachimetro a tamburo e livello a vista, panchetta in similpelle."
+
+[[auto.difetti]]
+cosa = "Bronzine di metallo bianco stanche"
+segno = "un battito sordo quando si lascia il gas"
+costo_usd = 75
+[[auto.difetti]]
+cosa = "Freni a tiranti consumati e disuguali"
+segno = "frenando l'auto tira da un lato e il pedale va quasi a fondo"
+costo_usd = 35
+[[auto.difetti]]
+cosa = "Sottofondo del serbatoio e paratia arrugginiti"
+segno = "odore di benzina in abitacolo e macchie sul tappeto lato passeggero"
+costo_usd = 50
+[[auto.difetti]]
+cosa = "Gioco nella scatola sterzo"
+segno = "un quarto di giro di volante prima che le ruote si muovano"
+costo_usd = 30
+
+[auto.rivale]
+nome = "CLEM"
+chi = "VECCHIO MECCANICO DI CAMPAGNA"
+sfida = "Gara di salita sulla strada del canyon: a lui interessa chi arriva su, non chi arriva primo."
+frase = "Questa è più vecchia di tua madre e parte al primo colpo."
+
+[auto.impresa]
+titolo = "IL CUORE NUOVO"
+testo = "Trapianta un V8 nella Model A e chiudi il quarto di miglio sotto i 16 secondi."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)", "https://www.conceptcarz.com/s7504/info/vehicle/vehicle/specifications.aspx", "https://www.thehenryford.org/collections/explore/artifact/174601"]
+note = "Henry Ford Museum dà 2050 lb, Wikipedia 2265-2465 in ordine di marcia: preso 2265. Larghezza e lunghezza da Wikipedia (serie). Rapporti, compressione, altezza, carreggiata, gomme, colori e prezzo $385 (fascia Wikipedia) in parte da memoria (C). Produzione del solo roadster 1929 omessa."
+
+[[auto]]
+id = "ford_deuce_coupe_1932"
+nome = "FORD V8 FIVE-WINDOW COUPE 1932"
+anno = 1932
+allestimento = "V8 221, cinque finestrini, tre marce"
+classe = "hot rod"
+carattere = "La Deuce: corta, leggera, muso alto, con il V8 che borbotta; sul dritto è allegra, in frenata e sullo sconnesso ricorda di essere del 1932."
+dos = [{ gioco = 1, pilota = "MIKE", annuncio_usd = 1700 }]
+
+[auto.motore]
+sigla = "Ford 221 flathead (1932)"
+schema = "V8 a valvole laterali"
+cc = 3622
+cilindri = 8
+compressione = 5.5
+hp = 65
+hp_giri = 3400
+lbft = 130
+lbft_giri = 1250
+alimentazione = "un monocorpo Detroit Lubricator"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.82, 1.6, 1.0]
+ponte = 4.11
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2398
+passo_in = 106.0
+lunghezza_in = 165.5
+larghezza_in = 67.0
+altezza_in = 68.0
+carreggiata_ant_in = 56.0
+carreggiata_post_in = 56.0
+gomme = "5.25-18"
+freni = "quattro tamburi meccanici"
+sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali, tubo di spinta"
+
+[auto.mercato]
+prezzo_nuovo_usd = 490
+usato_1969_usd = [600, 1900]
+rarita = 3
+dove = "annuncio sul giornale di chi l'ha già mezza fatta e ha finito i soldi"
+
+[auto.officina]
+motori = ["239 flathead 59A del 1946-48", "Mercury 255 con albero a corsa lunga", "Oldsmobile Rocket 303", "Chevrolet 283", "Chevrolet 327 con compressore GMC 6-71"]
+pezzi = ["tettuccio abbassato di tre pollici", "doppio o triplo Stromberg 97", "testate d'alluminio Edelbrock", "camme Winfield o Isky", "ignizione a magnete o doppio ruttore", "cambio del 1939 con prima e seconda Zephyr", "freni idraulici del 1940", "assale anteriore forato e ribassato", "radiatore e calandra sezionati", "ponte a cambio rapido Halibrand"]
+ricambi = ["pompa benzina meccanica sull'asta", "pompe dell'acqua nelle testate", "bobina, che cuoce accanto allo scarico", "frizione", "tamburi ovalizzati"]
+tarature = ["anticipo sullo spinterogeno frontale", "vaschette dei 97 e getti", "tiranti dei freni", "altezza del muso con le balestre ridotte di fogli"]
+
+[auto.stile]
+colori = ["NERO", "BLU WASHINGTON", "VERDE BREWSTER", "GRIGIO TUNIS", "GRIGIO OLD CHESTER", "MARRONE FORD MAROON", "MARRONE WINTER LEAF", "ROSSO CANDY"]
+personalizzazioni = ["fiamme tradizionali sul cofano", "cofano senza fiancate", "senza parafanghi (highboy)", "parafanghi in stile moto neri", "cerchi d'acciaio con coppe lucide e fasce bianche", "pinstriping sulla coda", "fanali posteriori a goccia del 1938-39", "interno a rotoli rosso"]
+interni = "Plancia con pannello ovale lavorato al centro, tachimetro a tamburo, volante a tre razze e panchetta unica."
+
+[[auto.difetti]]
+cosa = "Blocco incrinato del primo V8"
+segno = "acqua nell'olio e una riparazione a punti di ghisa accanto alle valvole"
+costo_usd = 160
+[[auto.difetti]]
+cosa = "Telaio crepato dietro il supporto anteriore"
+segno = "porte che si chiudono bene solo su strada piana"
+costo_usd = 80
+[[auto.difetti]]
+cosa = "Longheroni di legno del tetto e delle porte marci"
+segno = "la porta cigola e il montante cede a spingerlo"
+costo_usd = 90
+[[auto.difetti]]
+cosa = "Freni meccanici sregolati"
+segno = "la pedalata cambia a ogni fermata e l'auto scarta"
+costo_usd = 30
+
+[auto.rivale]
+nome = "MIKE"
+chi = "IL RAGAZZO CON LA DEUCE CHE TUTTI GUARDANO"
+sfida = "Partenza da fermi sulla statale: la sua è una deuce con quattro marce e quadricorpo, e vuole vedere se la tua è un soprammobile."
+frase = "Little deuce? Vieni a dirlo al semaforo."
+
+[auto.impresa]
+titolo = "TRENTADUE CONTRO TUTTI"
+testo = "Con la tua deuce batti di fila tre rivali diversi senza montare un motore più moderno del 1953."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/1932_Ford", "https://macsmotorcitygarage.com/little-deuce-coupe/", "https://ophelia.sdsu.edu:8443/henryford_org/03-25-2015/exhibits/showroom/1932/specs.html", "https://fordgarage.com/pages/rearaxleratios.htm"]
+note = "Peso: Mac's dà 2261 lb per la five-window standard, il Henry Ford 2398 per un V8: preso 2398. Coppia, compressione, ponte 4,11, larghezza e altezza da memoria (C); rapporti 2,82/1,60 presi dalla tabella Model B di Ford Garage. Produzione della sola five-window V8 non certa: omessa. Annuncio DOS $1700, già elaborata e a quattro marce, è l'auto di MIKE."
+
+[[auto]]
+id = "ford_coupe_1934"
+nome = "FORD V8 DE LUXE THREE-WINDOW COUPE 1934"
+anno = 1934
+allestimento = "V8 221 da 85 hp, tre finestrini De Luxe"
+classe = "hot rod"
+carattere = "Più lunga e più tonda della Deuce, con venti cavalli in più e le porte a suicidio: scorre meglio in velocità e si scompone meno."
+
+[auto.motore]
+sigla = "Ford 221 flathead 40 (1934)"
+schema = "V8 a valvole laterali"
+cc = 3622
+cilindri = 8
+compressione = 6.3
+hp = 85
+hp_giri = 3800
+lbft = 150
+lbft_giri = 2200
+alimentazione = "un doppio corpo Stromberg 48"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.82, 1.6, 1.0]
+ponte = 4.11
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2540
+passo_in = 112.0
+lunghezza_in = 182.9
+larghezza_in = 68.0
+altezza_in = 68.0
+carreggiata_ant_in = 55.2
+carreggiata_post_in = 56.7
+gomme = "5.50-17"
+freni = "quattro tamburi meccanici"
+sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali"
+
+[auto.mercato]
+prezzo_nuovo_usd = 555
+prodotte = 26348
+usato_1969_usd = [500, 1700]
+rarita = 4
+dove = "vedova in collina: il marito la teneva sotto un telo dal dopoguerra"
+
+[auto.officina]
+motori = ["239 flathead del 1946-48", "Cadillac 331 del 1949", "Lincoln 337", "Chevrolet 327"]
+pezzi = ["tettuccio abbassato e porte accorciate", "collettore a due Stromberg 97", "testate in alluminio Navarro", "camme Isky 3/4", "scarico a doppio tubo con silenziatori Smithy", "cambio del 1939", "freni idraulici Lincoln", "barra di rinforzo al telaio a X", "assale anteriore sagomato", "calandra cromata allungata verso il basso"]
+ricambi = ["cerniere delle porte posteriori all'apertura", "pompe dell'acqua", "raddrizzatore e cavi dell'impianto a 6 volt", "semiassi", "guarnizione del collettore di aspirazione"]
+tarature = ["livello del galleggiante dello Stromberg 48", "gioco delle punterie", "anticipo sul distributore frontale", "registro dei tiranti dei freni"]
+
+[auto.stile]
+colori = ["NERO", "BLU WASHINGTON", "GRIGIO CORDOBA", "VERDE VINEYARD", "BEIGE CORDOBA TAN", "BLU COACH MEDIO", "ROSSO VERMIGLIO DEI CERCHI", "PRUGNA CANDY"]
+personalizzazioni = ["porte a suicidio conservate", "tetto abbassato di quattro pollici", "lamiera piena al posto delle feritoie del cofano", "maniglie esterne tolte", "cerchi del 1940 con coppe lisce", "fiamme sottili in stile anni Cinquanta", "capote di finta tela sul tetto"]
+interni = "Plancia in finto legno con strumenti in un ovale al centro, volante a tre razze e un bagagliaio con sedile di fortuna."
+
+[[auto.difetti]]
+cosa = "Cerniere delle porte posteriori imbarcate"
+segno = "la porta si aggancia solo al secondo colpo e vibra in corsa"
+costo_usd = 45
+[[auto.difetti]]
+cosa = "Inserto del tetto in tela marcio"
+segno = "macchie d'acqua sul cielo e odore di muffa"
+costo_usd = 40
+[[auto.difetti]]
+cosa = "Surriscaldamento in coda"
+segno = "lancetta che sale al minimo, residui di ruggine nel radiatore"
+costo_usd = 55
+[[auto.difetti]]
+cosa = "Traversa posteriore della balestra criccata"
+segno = "la coda pende da un lato a serbatoio pieno"
+costo_usd = 70
+
+[auto.rivale]
+nome = "DUKE"
+chi = "BARBIERE, SUONA IL SASSOFONO IL SABATO"
+sfida = "Gara sul lago asciutto a chi tiene il gas più a lungo: la sua tre finestrini è fatta per filare."
+frase = "Tre finestrini bastano. Tanto indietro non guardo."
+
+[auto.impresa]
+titolo = "LA VELOCITÀ DEL BARBIERE"
+testo = "Supera le 100 miglia orarie sul lago asciutto con la '34 ancora a valvole laterali."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.conceptcarz.com/w10892/ford-model-40.aspx", "https://auto.howstuffworks.com/1934-ford-deluxe-five-window-coupe.htm", "https://en.wikipedia.org/wiki/1932_Ford"]
+note = "HowStuffWorks dà 90 hp, conceptcarz 75 e 85: preso 85. Peso, compressione, rapporti, ponte, larghezza, altezza e colori da memoria (C). Carreggiate dalla scheda conceptcarz citata nel risultato di ricerca."
+
+[[auto]]
+id = "chevrolet_master_deluxe_1938"
+nome = "CHEVROLET MASTER DE LUXE TOWN SEDAN 1938"
+anno = 1938
+allestimento = "216 Stovebolt, due porte Town Sedan, tre marce, Knee-Action davanti"
+classe = "lead sled"
+carattere = "Pesante e morbida: le ginocchia anteriori galleggiano, il sei tira da fermo e si spegne presto. Si va di coppia, mai di giri."
+dos = [{ gioco = 1, pilota = "ERNIE", annuncio_usd = 1755 }]
+
+[auto.motore]
+sigla = "Stovebolt 216"
+schema = "L6 a valvole in testa"
+cc = 3548
+cilindri = 6
+compressione = 6.25
+hp = 85
+hp_giri = 3200
+lbft = 170
+lbft_giri = 1200
+alimentazione = "un monocorpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.0]
+ponte = 4.22
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2915
+passo_in = 112.25
+gomme = "6.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "ruote indipendenti Dubonnet (Knee-Action) davanti, ponte rigido a balestre dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 750
+prodotte = 186233
+usato_1969_usd = [200, 900]
+rarita = 2
+dove = "lotto dell'usato in fondo alla Main Street"
+
+[auto.officina]
+motori = ["235 del 1941-49 da camion", "235 del 1954 a pressione piena", "GMC 270 sei cilindri", "Chevrolet 283", "Chevrolet 327"]
+pezzi = ["collettore doppio per due carburatori Carter o Rochester", "testata del 235 con valvole grandi", "camme Howard per sei in linea", "collettori di scarico sdoppiati con doppio tubo", "conversione alla coppa e bielle a pressione del 235", "ponte del 1950 con rapporto 3,70", "rimozione del Dubonnet a favore di un assale o di bracci del dopoguerra", "freni del 1951", "balestre posteriori abbassate", "tettuccio abbassato"]
+ricambi = ["ammortizzatori-bracci Dubonnet che perdono", "bronzine di biella lubrificate a sbattimento", "tubo di spinta e giunto cardanico unico", "puntine", "tergicristallo a depressione"]
+tarature = ["regolazione delle punterie a motore caldo", "registro delle vaschette d'olio delle bielle", "olio e precarico dei bracci Knee-Action", "anticipo con il selettore di ottano sullo spinterogeno"]
+
+[auto.stile]
+colori = ["NERO", "GRIGIO GRANITE", "VERDE GLEN", "BLU MEDITERRANEO", "MARRONE TUSCAN", "BORDEAUX EMPIRE", "VERDE MELA CANDY", "GRIGIO PRIMER"]
+personalizzazioni = ["coperture complete sulle ruote posteriori (fender skirts)", "maniglie tolte e sportello benzina incassato", "coppe a disco", "parasole esterno", "fasce bianche larghe", "fanali incassati nei parafanghi", "tappezzeria a rotoli bicolore", "calandra della LaSalle trapiantata"]
+interni = "Plancia simmetrica in finto legno con strumenti quadrati, leva lunga dal pavimento e divani in panno."
+
+[[auto.difetti]]
+cosa = "Knee-Action scarico"
+segno = "il muso affonda da un lato e tracce d'olio dentro le ruote anteriori"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Bronzina di biella fusa per lubrificazione a sbattimento"
+segno = "battito secco dopo le curve lunghe o una tirata"
+costo_usd = 90
+[[auto.difetti]]
+cosa = "Struttura in legno delle porte allentata"
+segno = "porta che sbatte a vuoto e fessure in alto"
+costo_usd = 50
+[[auto.difetti]]
+cosa = "Predellini e fondo bagagliaio passati"
+segno = "la moquette umida e scaglie sotto il piede"
+costo_usd = 65
+
+[auto.rivale]
+nome = "ERNIE"
+chi = "GARZONE DEL GOMMISTA, TUTTO BOMBOLETTE E CROMO"
+sfida = "Prima si guarda chi ha l'auto più bella, poi si corre fino al deposito del grano."
+frase = "Il sei in linea lo senti arrivare. E quando lo senti è tardi."
+
+[auto.impresa]
+titolo = "SEI BASTANO"
+testo = "Batti un V8 sul quarto di miglio con il sei in linea Chevrolet ancora al suo posto."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.conceptcarz.com/s22027/chevrolet-master-deluxe.aspx", "https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine"]
+note = "HowStuffWorks e conceptcarz concordano su 2915 lb e 186.233 per la Town Sedan. Ponte 4,22 e rapporti 2,94/1,68 da fonti secondarie viste solo nei risultati di ricerca. Lunghezza, larghezza, altezza e carreggiate omesse. Colori e Dubonnet da memoria (C). Annuncio DOS $1755, customizzata (auto di ERNIE)."
+
+[[auto]]
+id = "chevrolet_coupe_1940"
+nome = "CHEVROLET MASTER 85 BUSINESS COUPE 1940"
+anno = 1940
+allestimento = "216 Stovebolt, business coupe Master 85, assale rigido, leva al volante"
+classe = "hot rod"
+carattere = "L'auto del commesso viaggiatore: baule enorme, coda leggera e assale rigido davanti; secca, rumorosa e più svelta delle sorelle ricche."
+dos = [{ gioco = 1, pilota = "", annuncio_usd = 400 }]
+
+[auto.motore]
+sigla = "Stovebolt 216"
+schema = "L6 a valvole in testa"
+cc = 3548
+cilindri = 6
+compressione = 6.25
+hp = 85
+hp_giri = 3400
+lbft = 170
+lbft_giri = 1200
+alimentazione = "un monocorpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.0]
+ponte = 4.11
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3005
+passo_in = 113.0
+gomme = "6.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "assale rigido a balestre davanti e dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 659
+prodotte = 25537
+usato_1969_usd = [200, 800]
+rarita = 3
+dove = "demolizione di Route 99, in fondo alla fila, ancora con la scritta di una ditta di spazzole"
+
+[auto.officina]
+motori = ["235 da camion", "GMC 302 sei cilindri", "Chevrolet 283", "Chevrolet 327"]
+pezzi = ["collettore per tre monocorpo", "testata del 235", "camme Isky per Stovebolt", "scarico sdoppiato con due tubi che scoppiettano", "conversione a leva sul pavimento", "ponte 3,55 del dopoguerra", "apertura del giunto e albero di trasmissione scoperto per il V8", "assale anteriore forato", "zavorra nel baule per scaricare a terra"]
+ricambi = ["perni fuso dell'assale anteriore", "rinvii della leva al volante con assistenza a depressione", "bronzine di biella", "balestre posteriori", "dinamo a 6 volt"]
+tarature = ["punterie a caldo", "rinvii del cambio al piantone", "convergenza dell'assale", "getto del Carter per il caldo della valle"]
+
+[auto.stile]
+colori = ["NERO", "GRIGIO DUSK", "VERDE CAMBRIDGE", "BLU ROYAL", "BEIGE BRAZIL TAN", "BORDEAUX SWISS", "BIANCO SPORCO DA DITTA", "GRIGIO PRIMER"]
+personalizzazioni = ["primer opaco a chiazze da officina", "scritta di una ditta inventata sulle porte", "cerchi verniciati di rosso senza coppe", "tetto abbassato", "parafango posteriore allargato per gomme grosse", "fiammelle bianche sul cofano", "cofano a coccodrillo senza modanature"]
+interni = "Un solo divano, dietro un pianale per il campionario, plancia verniciata con tachimetro grande e nessun lusso."
+
+[[auto.difetti]]
+cosa = "Perni fuso usurati"
+segno = "con l'avantreno sollevato la ruota dondola e le gomme sono mangiate a scalini"
+costo_usd = 40
+[[auto.difetti]]
+cosa = "Cambio al volante che si incastra fra due marce"
+segno = "la leva resta a metà strada scalando in fretta"
+costo_usd = 30
+[[auto.difetti]]
+cosa = "Testata crepata dopo anni di bollite"
+segno = "goccioline d'acqua sotto il coperchio punterie"
+costo_usd = 85
+[[auto.difetti]]
+cosa = "Base dei montanti del baule arrugginita"
+segno = "il cofano posteriore non chiude a filo"
+costo_usd = 45
+
+[auto.rivale]
+nome = "HANK"
+chi = "RAPPRESENTANTE DI ASPIRAPOLVERE, SEMPRE IN RITARDO"
+sfida = "Da un paese all'altro contro l'orologio: chi arriva dopo paga la benzina."
+frase = "Ho tre clienti prima di cena. Muoviti."
+
+[auto.impresa]
+titolo = "IL GIRO DEL CAMPIONARIO"
+testo = "Copri il giro dei tre paesi della valle con meno di un pieno e sotto il tempo del cartello."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.carfolio.com/chevrolet-master-85-coupe-290983", "https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "http://wildaboutcarsonline.com/cgi-bin/pub9990262549620.cgi?categoryid=9970570154905&action=viewad&itemid=9990570114355"]
+note = "Peso 3005 lb di carfolio (alto rispetto ai pesi di spedizione ricordati, intorno a 2850). Giri di potenza: Wikipedia 3200, conceptcarz 3400 per il 1940. Rapporti e ponte, colori da memoria o fonti viste solo in sommario (C). Annuncio DOS $400."
+
+[[auto]]
+id = "chevrolet_cabriolet_1940"
+nome = "CHEVROLET SPECIAL DE LUXE CABRIOLET 1940"
+anno = 1940
+allestimento = "216 Stovebolt, Special De Luxe Cabriolet, ruote anteriori indipendenti"
+classe = "lead sled"
+carattere = "La scoperta da passeggio: telaio irrigidito e perciò pesante, morbida e composta davanti, fatta per cruising più che per scattare."
+dos = [{ gioco = 1, pilota = "GEORGE", annuncio_usd = 2865 }]
+
+[auto.motore]
+sigla = "Stovebolt 216"
+schema = "L6 a valvole in testa"
+cc = 3548
+cilindri = 6
+compressione = 6.25
+hp = 85
+hp_giri = 3400
+lbft = 170
+lbft_giri = 1200
+alimentazione = "un monocorpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.0]
+ponte = 4.11
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3160
+passo_in = 113.0
+gomme = "6.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle elicoidali davanti (Knee-Action), ponte rigido a balestre dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 898
+prodotte = 11820
+usato_1969_usd = [600, 2200]
+rarita = 4
+dove = "concessionario di auto d'occasione sul lungomare"
+
+[auto.officina]
+motori = ["235 del 1954", "GMC 270 sei cilindri", "Chevrolet 283 con Power Pack", "Chevrolet 327 (il «V-8 caldo» dell'annuncio)"]
+pezzi = ["capote Carson rigida imbottita", "doppio carburatore e coperchio punterie cromato", "cambio da corsa a tre marce con ingranaggi ravvicinati e leva Hurst", "ponte 3,73 di serie successiva", "rinforzo del telaio a X per reggere il V8", "freni Bendix del 1951", "molle anteriori tagliate", "blocchetti di ribassamento dietro", "radiatore maggiorato per il V8"]
+ricambi = ["tela e cuciture della capote", "boccole dei bracci anteriori", "bronzine di biella", "guarnizioni dei finestrini", "frizione con il V8"]
+tarature = ["punterie a caldo", "campanatura con le piastrine", "tensione della capote sugli archi", "carburatori in sincrono"]
+
+[auto.stile]
+colori = ["NERO", "ROSSO SWISS", "BEIGE BRAZIL TAN", "BLU ROYAL", "VERDE CAMBRIDGE", "GRIGIO DUSK", "BORDEAUX CANDY", "BIANCO PERLA"]
+personalizzazioni = ["capote Carson bianca", "copriruota posteriori", "scarichi a punta cromati doppi", "faretti Appleton sul montante", "fasce bianche larghe", "parabrezza abbassato", "interno a rotoli bianco e rosso", "radio con antenna doppia"]
+interni = "Plancia verniciata a finto legno con orologio al centro, leva al volante e divano in pelle, più due strapuntini."
+
+[[auto.difetti]]
+cosa = "Telaio a X arrugginito dove si raccoglie l'acqua"
+segno = "le porte si toccano il montante quando l'auto è sul cric"
+costo_usd = 110
+[[auto.difetti]]
+cosa = "Capote e archi piegati"
+segno = "spifferi e un arco che non si allinea al parabrezza"
+costo_usd = 75
+[[auto.difetti]]
+cosa = "Fondo marcio sotto i tappeti bagnati"
+segno = "odore di stantio e tappeto nuovo sospetto"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Bronzine stanche"
+segno = "pressione dell'olio bassa e battito in rilascio"
+costo_usd = 90
+
+[auto.rivale]
+nome = "GEORGE"
+chi = "BAGNINO D'ESTATE, DONGIOVANNI TUTTO L'ANNO"
+sfida = "Sotto il cofano ha un V8 che non dice a nessuno: propone una corsa sul lungomare a capote aperta."
+frase = "Tranquillo, è solo una decappottabile."
+
+[auto.impresa]
+titolo = "IL SEGRETO SOTTO IL COFANO"
+testo = "Monta un V8 senza cambiare l'aspetto esterno e vinci una sfida partendo da sfavorito."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.conceptcarz.com/z31023/chevrolet-special-deluxe.aspx", "https://motor-car.net/chevrolet/item/21204-chevrolet-special-deluxe"]
+note = "Produzione 11.820 da conceptcarz. Peso e prezzo ($898) non confermati in rete: memoria (C). Misure esterne omesse. Nel gioco DOS è la «Roadster» di GEORGE, già elaborata, $2865."
+
+[[auto]]
+id = "ford_deluxe_1940"
+nome = "FORD DE LUXE TUDOR SEDAN 1940"
+anno = 1940
+allestimento = "V8 221 da 85 hp, due porte Tudor De Luxe, leva al volante"
+classe = "hot rod"
+carattere = "La preferita dei contrabbandieri: baricentro basso per l'epoca, freni idraulici, V8 elastico e coda pronta a partire di traverso."
+dos = [{ gioco = 1, pilota = "", annuncio_usd = 2450 }]
+
+[auto.motore]
+sigla = "Ford 221 flathead (1939-40)"
+schema = "V8 a valvole laterali"
+cc = 3622
+cilindri = 8
+compressione = 6.15
+hp = 85
+hp_giri = 3800
+lbft = 155
+lbft_giri = 2200
+alimentazione = "un doppio corpo Ford 94"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.0]
+ponte = 3.78
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2930
+passo_in = 112.0
+lunghezza_in = 188.3
+altezza_in = 68.0
+carreggiata_ant_in = 55.8
+carreggiata_post_in = 58.3
+gomme = "6.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali, barra stabilizzatrice"
+
+[auto.mercato]
+prezzo_nuovo_usd = 762
+prodotte = 171368
+usato_1969_usd = [500, 2500]
+rarita = 2
+dove = "asta dei sequestri della contea: ha ancora il doppio fondo nel baule"
+
+[auto.officina]
+motori = ["239 Mercury del 1946-48 a testate alte", "Mercury 255 da 276 pollici con corsa lunga e alesaggio maggiorato", "Cadillac 331", "Oldsmobile 303", "Chevrolet 327"]
+pezzi = ["collettore Edelbrock a due carburatori", "testate Offenhauser", "camme Isky 1007 o Winfield", "scarico doppio con silenziatori a camera rumorosa", "ponte Columbia a due velocità", "ingranaggi Zephyr nel cambio", "molle posteriori rinforzate e ammortizzatori doppi da carico", "freni Lincoln autoenergizzanti", "serbatoio supplementare nel baule", "paraurti lisci del 1946"]
+ricambi = ["semiassi e mozzi conici", "rinvii della leva al volante", "pompe dell'acqua", "boccole della barra di spinta", "bobina e condensatore"]
+tarature = ["anticipo del distributore con la piastra a banco", "galleggiante del Ford 94 e getti", "gioco punterie", "tiranti del cambio al piantone", "pressione posteriore per il carico"]
+
+[auto.stile]
+colori = ["NERO", "BLU LYON", "GRIGIO FOLKSTONE", "VERDE CLOUD MIST", "ROSSO MANDARINO", "ROSSO VERMIGLIO", "BEIGE CADRE", "BORDEAUX ACADIA"]
+personalizzazioni = ["assetto sobrio da auto di famiglia, per non farsi notare", "coppe lisce e fasce bianche", "parafanghi posteriori coperti", "fanali a goccia con lenti blu", "calandra a lama verticale conservata", "scarichi nascosti sotto il paraurti", "volante col pomello", "faro cercatore sul montante"]
+interni = "Plancia simmetrica con tachimetro davanti al volante a due razze, leva al piantone e sedili in panno."
+
+[[auto.difetti]]
+cosa = "Mozzo posteriore allentato sul cono del semiasse"
+segno = "un colpo secco cambiando marcia e la chiavetta segnata"
+costo_usd = 45
+[[auto.difetti]]
+cosa = "Telaio rattoppato per i carichi pesanti"
+segno = "balestre con fogli aggiunti e la coda che sta alta a vuoto"
+costo_usd = 90
+[[auto.difetti]]
+cosa = "Blocco crepato fra le sedi delle valvole di scarico"
+segno = "perdita d'acqua senza pozza e tappo che sbuffa"
+costo_usd = 140
+[[auto.difetti]]
+cosa = "Pavimento e sottoporta arrugginiti"
+segno = "tappetini di gomma nuovi su un'auto vecchia"
+costo_usd = 60
+
+[auto.rivale]
+nome = "JEB"
+chi = "DISTILLATORE IN PENSIONE, DICE LUI"
+sfida = "Di notte sulla strada di montagna, a fari spenti fino al ponte: la '40 è nata per quello."
+frase = "Il baule è vuoto. Stasera."
+
+[auto.impresa]
+titolo = "CONSEGNA NOTTURNA"
+testo = "Porta duecento libbre di carico oltre il passo di notte senza urtare niente e senza farti fermare."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.conceptcarz.com/s7517/Ford-Deluxe.aspx", "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine"]
+note = "Rapporti, ponte 3,78 e colori da memoria (C). Larghezza omessa. Annuncio DOS $2450."
+
+[[auto]]
+id = "lincoln_zephyr_1940"
+nome = "LINCOLN-ZEPHYR V-12 COUPE 1940"
+anno = 1940
+allestimento = "V12 292, coupé a tre finestrini, tre marce al volante"
+classe = "lead sled"
+carattere = "Dodici cilindri piccoli che girano come seta: nessuno strappo, una spinta lunga e silenziosa, ma guai a lasciarla scaldare."
+
+[auto.motore]
+sigla = "Lincoln-Zephyr V12 292"
+schema = "V12 a valvole laterali"
+cc = 4785
+cilindri = 12
+compressione = 7.2
+hp = 120
+hp_giri = 3500
+lbft = 220
+lbft_giri = 2000
+alimentazione = "un doppio corpo Holley"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.33, 1.58, 1.0]
+ponte = 4.44
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3350
+passo_in = 125.0
+lunghezza_in = 209.5
+larghezza_in = 73.0
+altezza_in = 69.0
+carreggiata_ant_in = 55.5
+carreggiata_post_in = 60.5
+gomme = "7.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1360
+prodotte = 1256
+usato_1969_usd = [500, 2600]
+rarita = 4
+dove = "garage di una villa all'asta: partita solo di domenica fino al 1955"
+
+[auto.officina]
+motori = ["V12 rialesato con collettore doppio", "Mercury 255 a valvole laterali", "Cadillac 331 del 1949", "Lincoln 337", "Chevrolet 327"]
+pezzi = ["collettore per due doppi corpi", "testate Edelbrock per V12", "scarico doppio a sei tubi per bancata", "conversione a un solo spinterogeno moderno", "overdrive Columbia", "radiatore maggiorato", "freni del 1946-48", "tetto abbassato nello stile Carson", "molle allungate e ribassate", "fari incassati"]
+ricambi = ["pistoni e fasce per ventilazione del basamento scarsa", "pompe dell'acqua", "bobina doppia nel distributore frontale", "punterie idrauliche", "guarnizioni delle testate"]
+tarature = ["fasatura delle due serie di puntine", "temperatura con termostati puliti", "sincronizzazione dei carburatori se doppi", "olio e filtro a intervalli stretti"]
+
+[auto.stile]
+colori = ["NERO", "GRIGIO GUNMETAL", "BORDEAUX ZEPHYR", "VERDE OLIVA SCURO", "BLU NOTTE", "BEIGE CHAMPAGNE", "PRUGNA CANDY", "BIANCO PERLA"]
+personalizzazioni = ["tetto abbassato e montanti inclinati", "coperture alle ruote posteriori", "parafanghi fusi con la carrozzeria", "maniglie tolte e apertura a solenoide", "calandra verticale a lame", "luci posteriori sottili in plexiglas rosso", "interni in pelle a rotoli"]
+interni = "Grande strumento centrale tondo su una colonna di plancia, volante color avorio e divano largo."
+
+[[auto.difetti]]
+cosa = "Surriscaldamento e morchia nel basamento"
+segno = "fumo azzurro dallo sfiato e fondo del tappo dell'olio nero e denso"
+costo_usd = 220
+[[auto.difetti]]
+cosa = "Punterie idrauliche incollate"
+segno = "ticchettio a freddo che non sparisce"
+costo_usd = 80
+[[auto.difetti]]
+cosa = "Ruggine sotto i fari e nei parafanghi posteriori"
+segno = "bolle nella vernice seguendo la curva"
+costo_usd = 120
+[[auto.difetti]]
+cosa = "Vapor lock nelle giornate calde"
+segno = "si spegne al semaforo e non riparte per dieci minuti"
+costo_usd = 25
+
+[auto.rivale]
+nome = "VIVIAN"
+chi = "PIANISTA DEL NIGHT CLUB SULLA COSTA"
+sfida = "Un'andatura lunga da un lido all'altro: perde chi fa bollire l'acqua."
+frase = "Dodici cilindri. Contali pure, io ti aspetto."
+
+[auto.impresa]
+titolo = "DODICI SENZA SUDARE"
+testo = "Percorri cinquanta miglia sopra le 60 orarie con il V12 senza superare la temperatura di guardia."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/Lincoln-Zephyr", "https://www.conceptcarz.com/s1935/lincoln-zephyr.aspx"]
+note = "Peso generico di Wikipedia; produzione del coupé 2 posti (1.256) da conceptcarz; prezzo, coppia, compressione, rapporti, ponte, larghezza, carreggiate e colori da memoria."
+
+[[auto]]
+id = "willys_americar_1941"
+nome = "WILLYS AMERICAR COUPE 1941"
+anno = 1941
+allestimento = "coupé, quattro cilindri Go-Devil 134, tre marce"
+classe = "gasser"
+carattere = "Piccola, leggera e sgraziata: col motore di serie è un macinino allegro, col V8 diventa un animale che si impenna e va dove vuole."
+
+[auto.motore]
+sigla = "Willys Go-Devil 134"
+schema = "L4 a valvole laterali"
+cc = 2199
+cilindri = 4
+compressione = 6.48
+hp = 63
+hp_giri = 3800
+lbft = 105
+lbft_giri = 2000
+alimentazione = "un monocorpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.67, 1.56, 1.0]
+ponte = 4.3
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2300
+passo_in = 104.0
+lunghezza_in = 170.0
+gomme = "5.50-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "assale rigido a balestre davanti e dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 634
+usato_1969_usd = [600, 3000]
+rarita = 4
+dove = "scambio fra dragster al bordo della pista: le carrozzerie buone non le lascia nessuno"
+
+[auto.officina]
+motori = ["Oldsmobile 303 Rocket", "Chevrolet 327", "Chevrolet 283 a iniezione", "Chrysler Hemi 354 con 6-71", "Chrysler Hemi 392 a iniezione Hilborn"]
+pezzi = ["assale dritto tubolare davanti, muso alto", "iniezione Hilborn o compressore GMC 6-71", "frontale in vetroresina apribile", "ponte Oldsmobile o Pontiac accorciato", "cambio B&M Hydro-Stick o quattro marce con leva Hurst", "barre di trazione posteriori", "slick posteriori e cerchi a raggi sottili davanti", "campana paraschegge e volano d'acciaio", "roll bar", "vetri di plexiglas"]
+ricambi = ["mozzi e semiassi posteriori col V8", "scatola del cambio di serie", "giunti cardanici", "frizione", "radiatore piccolo"]
+tarature = ["ugello di dosaggio dell'iniezione secondo l'aria", "pressione degli slick", "altezza e precarico delle balestre per il trasferimento di carico", "anticipo fisso per la corsa"]
+
+[auto.stile]
+colori = ["NERO", "ROSSO CANDY", "BLU CANDY", "ARANCIO MANDARINO", "VIOLA METALFLAKE", "ORO METALFLAKE", "BIANCO", "GRIGIO PRIMER"]
+personalizzazioni = ["muso alto da gasser", "nome dipinto sulla porta", "numero e classe lettera sui finestrini col lucido da scarpe", "paracadute (per chi esagera)", "fiamme sul frontale in vetroresina", "cofano assente con trombette a vista", "cerchi cromati a cinque razze Torq Thrust", "sponsor di officina inventata"]
+interni = "Plancia piatta con pochi strumenti al centro e divanetto; nelle gasser due sedili di alluminio, contagiri sul piantone e leva lunga."
+
+[[auto.difetti]]
+cosa = "Telaio leggero svergolato dal V8 di chi c'era prima"
+segno = "rinforzi saldati a caso e porte che non stanno in squadra"
+costo_usd = 200
+[[auto.difetti]]
+cosa = "Trasmissione di serie sdentata"
+segno = "la seconda salta in rilascio"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Sfarfallio davanti con l'assale dritto montato male"
+segno = "il volante sbatte sopra le cinquanta miglia"
+costo_usd = 60
+[[auto.difetti]]
+cosa = "Lamiera del pavimento marcia o tagliata"
+segno = "toppe rivettate sotto i sedili"
+costo_usd = 90
+
+[auto.rivale]
+nome = "STUBBY"
+chi = "BENZINAIO CHE DORME NEL FURGONE ACCANTO ALLA PISTA"
+sfida = "Gara di classe al drag strip: chi alza le ruote per primo offre da bere."
+frase = "Guarda dove vai tu. Io vado su."
+
+[auto.impresa]
+titolo = "LE RUOTE IN ARIA"
+testo = "Stacca le ruote anteriori alla partenza e chiudi il quarto di miglio sotto i 12 secondi."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/Willys_Americar", "https://www.conceptcarz.com/s17252/willys-americar.aspx.aspx"]
+note = "Wikipedia dà 60 hp, conceptcarz 63: preso 63. Peso circa (fonte appassionata). Coppia, compressione, rapporti, ponte, gomme da memoria; altre misure omesse."
+
+[[auto]]
+id = "ford_super_deluxe_woodie_1948"
+nome = "FORD SUPER DE LUXE STATION WAGON 1948"
+anno = 1948
+allestimento = "V8 239 da 100 hp, station wagon con fiancate di legno"
+classe = "station wagon"
+carattere = "Un mobile su ruote: pesante dietro, cigola in curva e rolla come una barca, ma porta tavole, amici e motore elastico."
+
+[auto.motore]
+sigla = "Ford 239 flathead 59A"
+schema = "V8 a valvole laterali"
+cc = 3923
+cilindri = 8
+compressione = 6.75
+hp = 100
+hp_giri = 3800
+lbft = 180
+lbft_giri = 2000
+alimentazione = "un doppio corpo Holley 94"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.0]
+ponte = 3.78
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3490
+passo_in = 114.0
+lunghezza_in = 198.0
+gomme = "6.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1972
+prodotte = 8912
+usato_1969_usd = [350, 1800]
+rarita = 3
+dove = "parcheggio della spiaggia, con il cartello scritto su un pezzo di tavola"
+
+[auto.officina]
+motori = ["Mercury 255", "239 con collettore doppio", "Oldsmobile 303", "Chevrolet 283"]
+pezzi = ["collettore doppio Offenhauser", "testate ad alta compressione", "camme da coppia bassa", "overdrive o ponte Columbia per la costiera", "doppio scarico", "balestre posteriori rinforzate per il carico", "ammortizzatori telescopici maggiorati", "freni Lincoln", "portatavole sul tetto", "pannelli di legno rifatti in frassino e mogano"]
+ricambi = ["vernice marina e guarnizioni del legno", "tela del tetto", "balestre posteriori", "pompe dell'acqua", "cerniere del portellone"]
+tarature = ["serraggio delle viti del legno a inizio stagione", "anticipo", "gioco punterie", "carburatore per l'aria umida di mare"]
+
+[auto.stile]
+colori = ["MARRONE MONSOON", "BORDEAUX BARCELONA", "BLU MONSOON", "VERDE GLADE", "GRIGIO TAFFY TAN", "NERO", "CREMA SPIAGGIA", "ROSSO VERMIGLIO"]
+personalizzazioni = ["legno lucidato a specchio", "tavole da surf sul tetto", "tendine hawaiane", "parasole esterno", "materasso nel vano dietro", "fasce bianche larghe", "adesivi di negozi di surf inventati"]
+interni = "Sedili in similpelle su tre file, interno di legno a vista e strumenti raccolti davanti a chi guida."
+
+[[auto.difetti]]
+cosa = "Legno marcio negli incastri"
+segno = "macchie nere agli angoli e unghia che affonda"
+costo_usd = 300
+[[auto.difetti]]
+cosa = "Ruggine da salsedine su pavimento e telaio"
+segno = "sabbia nei longheroni e scaglie rosse"
+costo_usd = 100
+[[auto.difetti]]
+cosa = "Portellone e posteriore che cigolano e si allentano"
+segno = "luce fra il legno e la lamiera"
+costo_usd = 80
+[[auto.difetti]]
+cosa = "Raffreddamento debole del V8 a pieno carico"
+segno = "bolle in salita"
+costo_usd = 55
+
+[auto.rivale]
+nome = "SUNNY"
+chi = "SHAPER DI TAVOLE, SCALZO TUTTO L'ANNO"
+sfida = "Dalla baia al molo per prendersi l'onda: chi arriva dopo aspetta in spiaggia."
+frase = "Niente fretta. Però muoviti, che l'onda non aspetta."
+
+[auto.impresa]
+titolo = "PRIMA DELL'ALBA"
+testo = "Raggiungi la spiaggia a nord con tre tavole sul tetto prima delle sei senza perderne una."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://auto.howstuffworks.com/1941-1948-ford-super-deluxe7.htm", "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine", "https://www.hagerty.com/valuation-tools/ford/super_deluxe/1948"]
+note = "Prezzo e produzione confermati. Peso, misure, coppia, rapporti, ponte, colori da memoria (C). Larghezza, altezza e carreggiate omesse."
+
+[[auto]]
+id = "chevrolet_styleline_1949"
+nome = "CHEVROLET STYLELINE DE LUXE 2-DOOR SEDAN 1949"
+anno = 1949
+allestimento = "216 Stovebolt da 90 hp, due porte Styleline, tre marce"
+classe = "lead sled"
+carattere = "La prima Chevrolet del dopoguerra: bassa, piantata e finalmente composta, con un sei tranquillo che non ha nessuna voglia di correre."
+dos = [{ gioco = 1, pilota = "DICK", annuncio_usd = 475 }]
+
+[auto.motore]
+sigla = "Stovebolt 216 Thriftmaster (1949)"
+schema = "L6 a valvole in testa"
+cc = 3548
+cilindri = 6
+compressione = 6.6
+hp = 90
+hp_giri = 3300
+lbft = 174
+lbft_giri = 1200
+alimentazione = "un monocorpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.0]
+ponte = 4.11
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3075
+passo_in = 115.0
+lunghezza_in = 197.0
+larghezza_in = 73.9
+gomme = "6.70-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle elicoidali davanti, ponte rigido a balestre dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1415
+prodotte = 147347
+usato_1969_usd = [150, 700]
+rarita = 1
+dove = "annuncio sul giornale: «della nonna, va»"
+
+[auto.officina]
+motori = ["235 del 1950-52 da Powerglide", "235 a pressione piena del 1954", "Chevrolet 265", "Chevrolet 327"]
+pezzi = ["collettore Offenhauser con due monocorpo", "scarico sdoppiato «split manifold»", "testata 235 abbassata", "camme per sei in linea", "coperchi punterie e laterale cromati", "ponte 3,55", "molle accorciate davanti e blocchetti dietro", "sportelli e maniglie lisciati", "parabrezza in pezzo unico", "calandra da un'altra marca"]
+ricambi = ["bronzine di biella", "frizione", "ammortizzatori", "cuscinetti delle ruote davanti", "pompa dell'acqua"]
+tarature = ["punterie a 0,006 e 0,013 a caldo", "i due carburatori in sincrono", "anticipo col numero di ottano", "campanatura con spessori"]
+
+[auto.stile]
+colori = ["NERO", "GRIGIO OXFORD", "VERDE FOREST", "BLU GRECIAN", "BEIGE SATIN", "BORDEAUX LIVE OAK", "VERDE SURF", "GRIGIO PRIMER"]
+personalizzazioni = ["assetto basso dietro (tail dragger)", "tubi lunghi (lake pipes)", "coperture alle ruote posteriori", "coppe a razze da Caddy", "fanali frenchati", "parasole esterno blu", "interno a rotoli turchese e bianco", "numero di club sul lunotto"]
+interni = "Plancia con tachimetro tondo davanti al volante a due razze, griglia radio centrale e divani in panno grigio."
+
+[[auto.difetti]]
+cosa = "Bronzine di biella del 216 sfinite"
+segno = "battito dopo una tirata e olio denso per coprirlo"
+costo_usd = 80
+[[auto.difetti]]
+cosa = "Canaline e sottoporta marci"
+segno = "acqua ai piedi quando piove"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Sincronizzatori consumati"
+segno = "la seconda gratta in scalata"
+costo_usd = 40
+[[auto.difetti]]
+cosa = "Perni e boccole dell'avantreno"
+segno = "l'auto galleggia e le gomme si consumano dentro"
+costo_usd = 35
+
+[auto.rivale]
+nome = "DICK"
+chi = "COMMESSO DEL FERRAMENTA, COMINCIA ADESSO"
+sfida = "La prima corsa per tutti e due: un quarto di miglio dietro il magazzino, pochi soldi in palio."
+frase = "Mica è lenta. È prudente."
+
+[auto.impresa]
+titolo = "IL SEI DELLA NONNA"
+testo = "Con la Styleline ancora col 216 batti tre rivali di fila e non spendere più di cento dollari in pezzi."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "https://macsmotorcitygarage.com/chevrolets-first-new-postwar-cars-1949-fleetline-and-styleline/", "https://www.hagerty.com/apps/valuationtools/1949-chevrolet-styleline-deluxe"]
+note = "Passo 115 (Mac's scrive 114). Peso, lunghezza, prezzo e produzione visti nel sommario di ricerca. Rapporti, ponte, coppia, larghezza e colori in parte da memoria. Annuncio DOS $475."
+
+[[auto]]
+id = "oldsmobile_88_1949"
+nome = "OLDSMOBILE 88 CLUB COUPE 1949"
+anno = 1949
+allestimento = "Rocket 303 V8, club coupe, Hydra-Matic a quattro rapporti"
+classe = "muscle"
+carattere = "Carrozzeria piccola e motore grosso in testa: parte pigra con l'automatico poi spinge senza fine, con un muso che vuole andare dritto."
+dos = [{ gioco = 1, pilota = "JOHN", annuncio_usd = 1850 }]
+
+[auto.motore]
+sigla = "Rocket 303"
+schema = "V8 a valvole in testa"
+cc = 4974
+cilindri = 8
+compressione = 7.25
+hp = 135
+hp_giri = 3600
+lbft = 263
+lbft_giri = 1800
+alimentazione = "un doppio corpo Carter WGD"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [3.82, 2.63, 1.45, 1.0]
+ponte = 3.23
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3580
+passo_in = 119.5
+lunghezza_in = 202.0
+larghezza_in = 73.2
+altezza_in = 63.6
+carreggiata_ant_in = 57.0
+carreggiata_post_in = 59.0
+gomme = "7.60-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle davanti, ponte rigido con molle elicoidali dietro"
+
+[auto.prove]
+da_0_a_60_s = 12.2
+quarto_miglio_s = 19.9
+massima_mph = 97
+prova_di = "dati citati da Hagerty e Gold Eagle; la stampa del 1949-50 dava 12-13 s"
+
+[auto.mercato]
+prodotte = 11561
+usato_1969_usd = [250, 1300]
+rarita = 3
+dove = "lotto dell'usato accanto alla base militare"
+
+[auto.officina]
+motori = ["303 con quadricorpo del 1952", "Oldsmobile 324 del 1954", "Oldsmobile 371 J-2 a tre doppi corpi", "Oldsmobile 394"]
+pezzi = ["collettore a tre carburatori J-2", "collettore Edelbrock a quattro doppi corpi", "camme Isky", "molle valvole e punterie meccaniche", "doppio scarico", "cambio manuale LaSalle a tre marce", "ponte 3,90 o 4,10", "Hydra-Matic B&M rinforzato", "molle posteriori da stock car", "ganasce maggiorate con prese d'aria"]
+ricambi = ["bande e frizioni dell'Hydra-Matic", "pompa dell'olio", "tamburi e ganasce", "supporti motore", "molle posteriori stanche"]
+tarature = ["pressione e rinvio dell'acceleratore dell'Hydra-Matic", "bande del cambio", "anticipo", "getti del Carter"]
+
+[auto.stile]
+colori = ["BORDEAUX GARNET", "BEIGE TAWNEE", "BLU CREST", "BLU SERGE", "MARRONE PRALINE", "GRIGIO SILVER", "VERDE IVY", "ROSSO CHARIOT"]
+personalizzazioni = ["numero da stock car dipinto sulla porta", "fiancata liscia senza il razzo cromato", "coppe a disco lisce", "doppio scarico cromato", "fanali posteriori frenchati", "statuina Rocket sul cofano conservata", "fasce bianche", "tappezzeria a rombi"]
+interni = "Plancia Futuramic con strumenti raccolti in un arco davanti al volante e leva del selettore al piantone."
+
+[[auto.difetti]]
+cosa = "Hydra-Matic che slitta"
+segno = "il motore sale di giri fra seconda e terza"
+costo_usd = 150
+[[auto.difetti]]
+cosa = "Freni insufficienti e tamburi ovali"
+segno = "pedale che pulsa e sterzo che tira"
+costo_usd = 60
+[[auto.difetti]]
+cosa = "Consumo d'olio dalle guide valvole"
+segno = "sbuffo azzurro in rilascio"
+costo_usd = 85
+[[auto.difetti]]
+cosa = "Parafanghi posteriori arrugginiti dietro le ruote"
+segno = "cromature aggiunte proprio lì"
+costo_usd = 75
+
+[auto.rivale]
+nome = "JOHN"
+chi = "SERGENTE IN LICENZA CON LA PAGA IN TASCA"
+sfida = "Rettilineo davanti alla base, da fermi: la Rocket non ha ancora perso."
+frase = "Si chiama Rocket. Il resto lo capisci da solo."
+
+[auto.impresa]
+titolo = "IL RAZZO DI SERIE"
+testo = "Vinci tre gare di fila con la 88 senza aprire il motore."
+
+[auto.fonti]
+tecnica = "B"
+prove = "B"
+link = ["https://over-drive-magazine.com/2024/06/29/1949-oldsmobile-fact-sheet/", "https://www.conceptcarz.com/s2096/Oldsmobile-Rocket-88.aspx", "https://www.hagerty.com/valuation-tools/oldsmobile/futuramic_88/1949"]
+note = "Peso 3580 lb di serie (conceptcarz), non del solo coupé. Produzione: conceptcarz 11.561 club coupé, over-drive 28.707 (probabilmente con le berline club). Ponte 3,23 da over-drive. Prezzo omesso (fonti discordi). Annuncio DOS $1850."
+
+[[auto]]
+id = "mercury_eight_1949"
+nome = "MERCURY EIGHT SPORT COUPE 1949"
+anno = 1949
+allestimento = "255 V8 a valvole laterali, coupé, tre marce con overdrive"
+classe = "lead sled"
+carattere = "Un blocco di piombo elegante: lenta a muoversi, stabile e silenziosa in crociera, nata per essere abbassata e guardata."
+
+[auto.motore]
+sigla = "Mercury 255 flathead"
+schema = "V8 a valvole laterali"
+cc = 4185
+cilindri = 8
+compressione = 6.8
+hp = 110
+hp_giri = 3600
+lbft = 200
+lbft_giri = 2000
+alimentazione = "un doppio corpo Holley"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.0]
+ponte = 4.27
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3385
+passo_in = 118.0
+lunghezza_in = 206.8
+larghezza_in = 76.9
+gomme = "7.10-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "ruote indipendenti con molle davanti, ponte rigido a balestre longitudinali dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1979
+prodotte = 120616
+usato_1969_usd = [300, 1800]
+rarita = 2
+dove = "carrozziere kustom che ha un tetto tagliato a metà e mai richiuso"
+
+[auto.officina]
+motori = ["255 con albero e pistoni da 276 pollici", "255 con compressore McCulloch", "Lincoln 337", "Cadillac 331", "Chevrolet 327"]
+pezzi = ["tetto abbassato di quattro pollici", "parafanghi fusi e spalla liscia", "collettore a due carburatori Edelbrock", "testate Edmunds", "camme Harman & Collins", "scarichi lunghi con punte cromate", "molle accorciate e balestre rovesciate", "molle idrauliche di ribassamento", "overdrive Borg-Warner", "freni Lincoln"]
+ricambi = ["cuscinetti dell'overdrive e relè", "pompe dell'acqua", "boccole dell'avantreno", "ammortizzatori affaticati dall'assetto basso", "marmitte che toccano terra"]
+tarature = ["relè e solenoide dell'overdrive", "anticipo", "carburatori doppi", "altezza da terra dopo il taglio delle molle"]
+
+[auto.stile]
+colori = ["NERO", "BORDEAUX ROYAL", "BLU ATLANTIC", "VERDE MARINE", "PRUGNA CANDY", "VERDE LIME ORO", "BIANCO PERLA", "GRIGIO PRIMER"]
+personalizzazioni = ["tetto abbassato (chop) e montante B inclinato", "fari e fanali frenchati", "cofano a filo, senza fregi e allungato", "calandra dalla DeSoto a denti", "coppie di faretti Appleton", "maniglie tolte", "coperture posteriori", "scallop e pinstriping"]
+interni = "Plancia con grande tachimetro semicircolare in stile aeronautico, divano largo, di solito rifatto a rotoli."
+
+[[auto.difetti]]
+cosa = "Stucco al piombo crepato del vecchio kustom"
+segno = "linee sottili nella vernice lungo le saldature del tetto"
+costo_usd = 180
+[[auto.difetti]]
+cosa = "Surriscaldamento del flathead grosso"
+segno = "ventola che non basta nel traffico del sabato sera"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Molle tagliate e sbattute"
+segno = "le gomme strisciano nei passaruota"
+costo_usd = 45
+[[auto.difetti]]
+cosa = "Sottofondo arrugginito dietro le ruote posteriori"
+segno = "gusci di vernice gonfi"
+costo_usd = 90
+
+[auto.rivale]
+nome = "RICO"
+chi = "CARROZZIERE KUSTOM, LIMA PIOMBO DI NOTTE"
+sfida = "Prima la giuria del parcheggio, poi la corsa lenta sul viale: chi tocca terra con le marmitte ha perso."
+frase = "Più bassa non si può. Ho provato."
+
+[auto.impresa]
+titolo = "PIOMBO E SCINTILLE"
+testo = "Abbassala al massimo, taglia il tetto e percorri il viale del sabato senza strisciare più di tre volte."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.conceptcarz.com/s9527/mercury-series-9cm.aspx", "https://www.automobile-catalog.com/car/1949/1783940/mercury_coupe.html", "https://www.classiccardatabase.com/specs.php?series=4746&year=1949&model=27186"]
+note = "Peso fonti 3375-3385 lb; prezzo 1945 o 1980 secondo la fonte. Numeri visti nel sommario di ricerca. Rapporti, ponte, compressione, larghezza e colori da memoria."
+
+[[auto]]
+id = "cadillac_series_62_1949"
+nome = "CADILLAC SERIES 62 COUPE DE VILLE 1949"
+anno = 1949
+allestimento = "331 V8, Coupe de Ville hardtop, Hydra-Matic"
+classe = "ammiraglia"
+carattere = "Il lusso con un motore serio: coppia enorme e leggera per la stazza, cambia da sola e ondeggia con gran dignità."
+
+[auto.motore]
+sigla = "Cadillac 331"
+schema = "V8 a valvole in testa"
+cc = 5424
+cilindri = 8
+compressione = 7.5
+hp = 160
+hp_giri = 3800
+lbft = 312
+lbft_giri = 1800
+alimentazione = "un doppio corpo Carter"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [3.82, 2.63, 1.45, 1.0]
+ponte = 3.36
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 4030
+passo_in = 126.0
+lunghezza_in = 215.1
+larghezza_in = 78.9
+altezza_in = 67.4
+carreggiata_ant_in = 59.0
+carreggiata_post_in = 63.0
+gomme = "8.00-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3496
+prodotte = 2150
+usato_1969_usd = [500, 2500]
+rarita = 4
+dove = "vedova di un venditore di terreni, con la ricevuta ancora nel cassetto"
+
+[auto.officina]
+motori = ["Cadillac 331 con quadricorpo del 1952", "Cadillac 365 Eldorado a due quadricorpi", "Cadillac 390 con tre doppi corpi"]
+pezzi = ["collettore a due quadricorpi Eldorado", "collettore Edelbrock a tre doppi corpi", "doppio scarico", "camme Isky", "Hydra-Matic rinforzato", "ponte 3,77 del cambio manuale", "molle anteriori più dure", "ammortizzatori pesanti", "freni del 1950 con alette", "ribassamento morbido da crociera"]
+ricambi = ["pompa e motorini dei finestrini elettrici idraulici", "bande dell'Hydra-Matic", "gomme 8.00-15", "boccole di sospensione", "paraolio del ponte"]
+tarature = ["rinvio dell'acceleratore dell'Hydra-Matic", "idraulica dei finestrini", "anticipo", "minimo col cambio in marcia"]
+
+[auto.stile]
+colori = ["NERO", "BLU TRIUMPH", "VERDE DARTMOUTH", "BEIGE EL PASO", "BORDEAUX MADEIRA", "AVORIO FIESTA", "ROSA CORALLO", "ORO CANDY"]
+personalizzazioni = ["pinne posteriori con lenti a proiettile", "coppe sombrero", "fasce bianche larghissime", "faretti doppi", "antenna posteriore", "maschera anteriore con denti più grossi", "interni in pelle bicolore a rotoli", "coperture delle ruote posteriori"]
+interni = "Pelle, finestrini elettrici di serie, archi cromati nel cielo che imitano la cappotta e plancia con un tachimetro a ventaglio."
+
+[[auto.difetti]]
+cosa = "Finestrini idraulici che perdono"
+segno = "macchie d'olio sotto i pannelli porta e vetri che scendono piano"
+costo_usd = 90
+[[auto.difetti]]
+cosa = "Cambio automatico stanco"
+segno = "strattone fra le marce a caldo"
+costo_usd = 175
+[[auto.difetti]]
+cosa = "Cromature punzecchiate e pinne marce"
+segno = "stucco attorno ai fanali posteriori"
+costo_usd = 140
+[[auto.difetti]]
+cosa = "Freni in affanno per il peso"
+segno = "pedale lungo dopo due fermate forti"
+costo_usd = 70
+
+[auto.rivale]
+nome = "MAXWELL"
+chi = "VENDITORE DI LOTTIZZAZIONI, SIGARO SEMPRE SPENTO"
+sfida = "Scommette grosso su un allungo in autostrada: lui non parte forte, arriva forte."
+frase = "Ragazzo, i soldi non fanno scatti. Passano avanti."
+
+[auto.impresa]
+titolo = "IL BICCHIERE PIENO"
+testo = "Porta un cliente da un capo all'altro della valle sotto il tempo stabilito senza superare 0,3 g in curva o in frenata."
+
+[auto.fonti]
+tecnica = "B"
+link = ["https://over-drive-magazine.com/2025/04/15/1949-cadillac-fact-sheet/", "https://www.conceptcarz.com/s9300/Cadillac-Series-62.aspx"]
+note = "Peso e colori extra (rosa, oro) da memoria o kustom. Hydra-Matic optional: rapporti da scheda."
+
+[[auto]]
+id = "pontiac_silver_streak_1950"
+nome = "PONTIAC CHIEFTAIN EIGHT COUPE 1950"
+anno = 1950
+allestimento = "otto in linea 268 da 108 hp, coupé Chieftain, tre marce"
+classe = "lead sled"
+carattere = "Un muso lunghissimo con otto cilindri in fila: regolare e vellutata, sente tutto il peso davanti e odia cambiare direzione."
+dos = [{ gioco = 1, pilota = "WALLY", annuncio_usd = 3100 }]
+
+[auto.motore]
+sigla = "Silver Streak Eight 268"
+schema = "L8 a valvole laterali"
+cc = 4398
+cilindri = 8
+compressione = 6.5
+hp = 108
+hp_giri = 3600
+lbft = 208
+lbft_giri = 1600
+alimentazione = "un doppio corpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.67, 1.66, 1.0]
+ponte = 4.1
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3385
+passo_in = 120.0
+lunghezza_in = 202.5
+larghezza_in = 75.7
+altezza_in = 65.0
+gomme = "7.10-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre dietro"
+
+[auto.mercato]
+usato_1969_usd = [200, 900]
+rarita = 2
+dove = "cortile di un'officina, lasciata in pegno per un conto mai pagato"
+
+[auto.officina]
+motori = ["268 con testata Edmunds e due carburatori", "Pontiac 287 V8 del 1955", "Pontiac 389 Tri-Power", "Oldsmobile 303", "Chevrolet 327"]
+pezzi = ["collettore per otto in linea a due doppi corpi", "testata ribassata", "camme maggiorata", "scarico sdoppiato quattro più quattro", "Hydra-Matic di serie optional", "ponte 3,63", "rinforzo del telaio per il V8", "molle anteriori per il peso diverso", "testa d'indiano illuminata", "coperture e fasce"]
+ricambi = ["albero motore lungo: supporto centrale", "guarnizione della testata lunga", "pompa dell'acqua", "boccole anteriori", "frizione"]
+tarature = ["punterie laterali", "puntine a doppia cura sugli otto cilindri", "anticipo", "coppie di serraggio della testata lunga"]
+
+[auto.stile]
+colori = ["NERO", "BLU SAPPHIRE", "VERDE BERKSHIRE", "GRIGIO SHEFFIELD", "BEIGE SIERRA", "BORDEAUX", "VERDE ACQUA CANDY", "BIANCO"]
+personalizzazioni = ["strisce cromate Silver Streak lasciate sole sul cofano liscio", "testa d'indiano d'ambra illuminata", "parasole esterno", "coperture ruote posteriori", "tubi lunghi laterali", "tetto abbassato", "fasce bianche e coppe a tre pale"]
+interni = "Plancia simmetrica con tachimetro tondo, radio a griglia verticale e volante con stemma dell'indiano."
+
+[[auto.difetti]]
+cosa = "Guarnizione di testata dell'otto in linea"
+segno = "bolle nell'acqua e minimo zoppo"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Testata o blocco deformato da surriscaldamento"
+segno = "bulloni diversi fra loro e acqua che cala"
+costo_usd = 130
+[[auto.difetti]]
+cosa = "Trapianto V8 fatto alla buona"
+segno = "supporti saldati, cofano che non chiude e radiatore spostato"
+costo_usd = 120
+[[auto.difetti]]
+cosa = "Ruggine nei longheroni posteriori"
+segno = "balestre appese storte"
+costo_usd = 85
+
+[auto.rivale]
+nome = "WALLY"
+chi = "MECCANICO CHE FA I TRAPIANTI A CONTO DEGLI ALTRI"
+sfida = "Dice che ha l'otto di serie: il cofano, però, non lo apre."
+frase = "Otto in fila. O forse no. Vieni a vedere dopo."
+
+[auto.impresa]
+titolo = "IL TRENO SILENZIOSO"
+testo = "Con l'otto in linea tieni le 70 miglia per venti miglia senza superare la temperatura di guardia."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.hagerty.com/valuation-tools/pontiac/chieftain/1950", "https://auto.howstuffworks.com/1950-1952-pontiac-catalina.htm", "https://www.carsized.com/en/cars/pontiac-chieftain-1950-coupe/"]
+note = "Peso e misure da carsized (sommario di ricerca). Coppia, compressione, rapporti, ponte e colori da memoria. Prezzo e produzione del solo coupé omessi. Annuncio DOS $3100 con V8 trapiantato: la scheda è l'auto di serie."
+
+[[auto]]
+id = "ford_victoria_1951"
+nome = "FORD CUSTOM DE LUXE VICTORIA 1951"
+anno = 1951
+allestimento = "V8 239 da 100 hp, Victoria senza montante, tre marce"
+classe = "lead sled"
+carattere = "Il primo hardtop di Ford: leggera per la mole, V8 che frulla e coda corta; allegra, rumorosa, con uno sterzo vago."
+dos = [{ gioco = 2, pilota = "BARBARA", annuncio_usd = 1050 }]
+
+[auto.motore]
+sigla = "Ford 239 flathead 8BA (1951)"
+schema = "V8 a valvole laterali"
+cc = 3923
+cilindri = 8
+compressione = 6.8
+hp = 100
+hp_giri = 3600
+lbft = 180
+lbft_giri = 2000
+alimentazione = "un doppio corpo Ford"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.0]
+ponte = 3.73
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3190
+passo_in = 114.0
+lunghezza_in = 196.6
+larghezza_in = 73.0
+gomme = "6.70-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre longitudinali dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1925
+prodotte = 110286
+usato_1969_usd = [250, 1100]
+rarita = 2
+dove = "annuncio sul giornale di una segretaria che passa a una Mustang"
+
+[auto.officina]
+motori = ["239 con collettore doppio", "Mercury 255", "Ford 292 Y-block", "Chevrolet 283"]
+pezzi = ["collettore Edelbrock o Offenhauser a due carburatori (testate piatte 8BA)", "testate d'alluminio", "camme Isky", "collettori di scarico a tubi Fenton", "doppio scarico con silenziatori Smithy", "overdrive", "ponte 4,10", "blocchetti di ribassamento e molle accorciate", "calandra con il «proiettile» centrale cromato o a tre", "coppe da Oldsmobile"]
+ricambi = ["pompe dell'acqua", "distributore a doppio vuoto", "guarnizioni del hardtop", "cuscinetto della frizione", "ammortizzatori"]
+tarature = ["anticipo: lo spinterogeno 1949-51 lavora solo a depressione", "galleggiante e getti", "gioco punterie", "vetri senza montante in registro"]
+
+[auto.stile]
+colori = ["NERO RAVEN", "BLU ALPINE", "VERDE SEA ISLAND", "GRIGIO SILVERTONE", "AVORIO HAWAIIAN", "ROSSO CORALLO", "VERDE HOLLY", "BIANCO SPRINGMINT"]
+personalizzazioni = ["bicolore con tetto avorio", "tubi lunghi (lake pipes)", "fanali posteriori da Lincoln frenchati", "coperture alle ruote", "maniglie tolte", "pinne aggiunte piccole", "interno bicolore a rotoli", "dadi di peluche"]
+interni = "Plancia con un grande strumento tondo davanti al volante, sedili in due colori e niente montante centrale."
+
+[[auto.difetti]]
+cosa = "Guarnizioni e registri dell'hardtop"
+segno = "fischio d'aria e tappezzeria macchiata in alto"
+costo_usd = 50
+[[auto.difetti]]
+cosa = "Ruggine sui predellini interni e ai parafanghi posteriori"
+segno = "bolle sotto la cromatura bassa"
+costo_usd = 75
+[[auto.difetti]]
+cosa = "Distributore a depressione con vuoti in ripresa"
+segno = "esita e poi parte quando si dà gas di colpo"
+costo_usd = 25
+[[auto.difetti]]
+cosa = "Surriscaldamento da radiatore intasato"
+segno = "lancetta alta in coda"
+costo_usd = 45
+
+[auto.rivale]
+nome = "BARBARA"
+chi = "CASSIERA DEL CINEMA ALL'APERTO, PIEDE PESANTE"
+sfida = "Dopo l'ultimo spettacolo, dal cinema al ponte: chi resta indietro porta a casa i popcorn."
+frase = "Ti sto davanti. Fattene una ragione."
+
+[auto.impresa]
+titolo = "PRIMA CHE FINISCA IL FILM"
+testo = "Vai e torna dal ponte vecchio nel tempo dell'intervallo senza graffiare la Victoria."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://www.conceptcarz.com/w10436/ford-custom-deluxe.aspx", "https://www.hagerty.com/valuation-tools/ford/custom_deluxe/1951", "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine"]
+note = "Peso, coppia, compressione, rapporti, ponte, larghezza e colori da memoria. La Victoria è l'auto di BARBARA, annuncio DOS $1050."
+
+[[auto]]
+id = "hudson_hornet_1951"
+nome = "HUDSON HORNET CLUB COUPE 1951"
+anno = 1951
+allestimento = "sei in linea 308 con doppio carburatore Twin H-Power (kit di fine 1951)"
+classe = "muscle"
+carattere = "Si scende dentro l'auto: baricentro basso, curve da regina, un sei lunghissimo che spinge da basso. La più stabile della sua epoca."
+
+[auto.motore]
+sigla = "Hudson 308 Twin H-Power"
+schema = "L6 a valvole laterali"
+cc = 5047
+cilindri = 6
+compressione = 7.2
+hp = 145
+hp_giri = 3800
+lbft = 257
+lbft_giri = 1800
+alimentazione = "due doppio corpo Carter (Twin H)"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.88, 1.82, 1.0]
+ponte = 4.1
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3600
+passo_in = 124.9
+lunghezza_in = 208.1
+larghezza_in = 77.7
+altezza_in = 60.4
+carreggiata_ant_in = 58.5
+carreggiata_post_in = 55.5
+gomme = "7.60-15"
+freni = "tamburi idraulici con comando meccanico di riserva"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre dietro, scocca step-down"
+
+[auto.prove]
+massima_mph = 97
+prova_di = "Motor Trend e Mechanix Illustrated, 1951, citate da fonte secondaria"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2543
+usato_1969_usd = [250, 1400]
+rarita = 4
+dove = "vecchio pilota di stock car che la tiene dietro il distributore"
+
+[auto.officina]
+motori = ["308 7-X da corsa", "308 con testata in alluminio e compressione alta", "308 con compressore McCulloch", "Chevrolet 327 (eresia)"]
+pezzi = ["kit Twin H-Power", "kit 7-X con camme e collettori da corsa", "testata in alluminio Power-Dome", "collettori di scarico sdoppiati", "doppio scarico", "ponte 3,58 per la velocità o 4,55 per lo sterrato", "pacchetto severe usage: mozzi e bracci rinforzati", "serbatoio maggiorato", "ammortizzatori doppi", "cinture e barra di protezione"]
+ricambi = ["bracci e mozzi anteriori sotto sforzo", "frizione a bagno di sughero", "guarnizione di testata", "pompa dell'acqua", "scatola del cambio"]
+tarature = ["sincronizzazione dei due carburatori", "olio nella frizione a sughero (Hudsonite)", "punterie laterali", "anticipo sul cercapasso del volano"]
+
+[auto.stile]
+colori = ["NERO", "BLU PACIFIC", "ROSSO REVUE", "BLU NORTHERN", "VERDE TOURIST", "GRIGIO BOSTON IVY", "BEIGE", "MARRONE TEXAS TAN"]
+personalizzazioni = ["numero da stock car e nome dell'officina", "fiancata liscia", "coppe lisce", "doppio scarico cromato", "faretti anteriori", "lunotto a due pezzi conservato", "tetto a contrasto", "parasole"]
+interni = "Divani profondi e bassi, plancia con strumenti rettangolari e un pavimento sotto il livello dei longheroni."
+
+[[auto.difetti]]
+cosa = "Longheroni che passano fuori delle ruote posteriori marci"
+segno = "ruggine sul bordo interno e porte che si abbassano"
+costo_usd = 200
+[[auto.difetti]]
+cosa = "Frizione a sughero senza olio"
+segno = "attacca a strappi in partenza"
+costo_usd = 50
+[[auto.difetti]]
+cosa = "Ricambi introvabili"
+segno = "pezzi di altre marche adattati sotto il cofano"
+costo_usd = 120
+[[auto.difetti]]
+cosa = "Blocco crepato fra le valvole"
+segno = "acqua nell'olio dopo una tirata lunga"
+costo_usd = 160
+
+[auto.rivale]
+nome = "BOONE"
+chi = "PILOTA DI STOCK CAR SENZA PIÙ UNA SQUADRA"
+sfida = "Giri sull'ovale di terra: nelle curve nessuno lo ha ancora passato."
+frase = "Il dritto è per chi non sa girare."
+
+[auto.impresa]
+titolo = "IL CALABRONE SULL'OVALE"
+testo = "Vinci dieci giri sull'ovale di terra con la Hornet senza mai frenare oltre metà pedale."
+
+[auto.fonti]
+tecnica = "B"
+prove = "B"
+link = ["https://over-drive-magazine.com/2022/07/29/1951-hudson-cars", "https://EN.wikipedia.com/wiki/Hudson_Hornet"]
+note = "145 hp e 257 lb-ft sono del sei di serie 1951; il guadagno del kit Twin H (venduto al banco, +20 hp secondo la scheda) non è sommato: in gioco si può contare come pezzo. Peso, prezzo e alcuni colori da memoria. Produzione del solo club coupé omessa (circa 12.000 stimate)."
+
+[[auto]]
+id = "henry_j_1951"
+nome = "HENRY J SIX 1951"
+anno = 1951
+allestimento = "due porte, sei Willys 161 da 80 hp, tre marce"
+classe = "gasser"
+carattere = "Un'utilitaria corta e storta senza nemmeno il baule di serie: scattante per quel che è, col V8 diventa leggerissima davanti e nervosa."
+
+[auto.motore]
+sigla = "Kaiser-Willys Supersonic 161"
+schema = "L6 a valvole laterali"
+cc = 2639
+cilindri = 6
+compressione = 7.0
+hp = 80
+hp_giri = 3800
+lbft = 125
+lbft_giri = 2000
+alimentazione = "un monocorpo Carter"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.61, 1.63, 1.0]
+ponte = 4.1
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 2341
+passo_in = 100.0
+lunghezza_in = 174.5
+larghezza_in = 70.0
+altezza_in = 59.6
+gomme = "5.90-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "molle elicoidali davanti, ponte rigido a balestre dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1499
+prodotte = 9931
+usato_1969_usd = [150, 900]
+rarita = 4
+dove = "demolizione, dove la davano per ferro"
+
+[auto.officina]
+motori = ["Studebaker 289", "Oldsmobile 303", "Chevrolet 283", "Chevrolet 327 a iniezione", "Chrysler Hemi 331 con compressore"]
+pezzi = ["assale dritto davanti", "frontale in vetroresina", "ponte Oldsmobile accorciato", "cambio quattro marce o Hydro-Stick", "barre di trazione", "radiatore dietro o maggiorato", "campana paraschegge", "sportello del baule aperto in lamiera", "roll bar", "cerchi stretti davanti e larghi dietro"]
+ricambi = ["semiassi", "giunti cardanici", "frizione", "boccole posteriori", "pompa dell'acqua"]
+tarature = ["carburatore singolo", "punterie laterali", "altezza del muso", "pressione degli slick"]
+
+[auto.stile]
+colori = ["NERO", "ROSSO INDIAN CERAMIC", "BLU ALOHA", "VERDE MIAMI", "GIALLO MANDARINO", "GRIGIO PRIMER", "ARANCIO METALFLAKE", "BIANCO"]
+personalizzazioni = ["assetto da gasser a muso alto", "nome scritto sul parafango", "cofano rialzato con presa", "finestrini di plexiglas", "cerchi a razze di magnesio", "parafanghi posteriori allargati", "scritte di classe sui vetri", "stemma inventato di un'officina"]
+interni = "Spartana: un tachimetro, quattro spie, sedile unico in panno e nessun cruscotto portaoggetti."
+
+[[auto.difetti]]
+cosa = "Scocca senza apertura del baule, adattata a mano"
+segno = "tagli irregolari sulla coda e cerniere di fortuna"
+costo_usd = 60
+[[auto.difetti]]
+cosa = "Ruggine a pavimento e longheroni"
+segno = "la porta cade di un dito quando la apri"
+costo_usd = 80
+[[auto.difetti]]
+cosa = "Ponte di serie che non regge"
+segno = "rumore di ingranaggi in rilascio"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Parti di carrozzeria introvabili"
+segno = "parafanghi in vetroresina di dubbia fattura"
+costo_usd = 110
+
+[auto.rivale]
+nome = "PEEWEE"
+chi = "RAGAZZO DEL CARROZZIERE, PESA CINQUANTA CHILI"
+sfida = "Scommette che un'auto che tutti deridono batte la tua sui duecento metri."
+frase = "Ridi pure. Ridi adesso, che dopo no."
+
+[auto.impresa]
+titolo = "LA RIVINCITA DEL NANO"
+testo = "Con la Henry J batti un'auto che pesa almeno mille libbre più della tua."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://carnut.com/specs/gen/kais50.html", "https://wikipedia.com/wiki/Henry_J"]
+note = "carnut dà 9.931 per il modello 514. Prezzo, rapporti, ponte, larghezza, altezza e colori da memoria."
+
+[[auto]]
+id = "oldsmobile_88_1952"
+nome = "OLDSMOBILE SUPER 88 CLUB COUPE 1952"
+anno = 1952
+allestimento = "Rocket 303 quadricorpo da 160 hp, club coupé, Hydra-Matic"
+classe = "muscle"
+carattere = "La 88 cresciuta: più lunga, più comoda e con il quadricorpo che si apre con un ruggito; arriva in velocità meglio di quanto parta."
+dos = [{ gioco = 1, pilota = "", annuncio_usd = 2055 }]
+
+[auto.motore]
+sigla = "Rocket 303 Super 88"
+schema = "V8 a valvole in testa"
+cc = 4974
+cilindri = 8
+compressione = 7.5
+hp = 160
+hp_giri = 3600
+lbft = 283
+lbft_giri = 1800
+alimentazione = "un quadricorpo"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [3.82, 2.63, 1.45, 1.0]
+ponte = 3.23
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3650
+passo_in = 120.0
+lunghezza_in = 203.7
+larghezza_in = 75.7
+altezza_in = 63.7
+carreggiata_ant_in = 59.0
+carreggiata_post_in = 59.0
+gomme = "7.60-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a molle elicoidali dietro"
+
+[auto.mercato]
+prodotte = 2050
+usato_1969_usd = [250, 1200]
+rarita = 4
+dove = "concessionario Oldsmobile, in fondo al piazzale delle permute"
+
+[auto.officina]
+motori = ["303 con tre doppi corpi", "Oldsmobile 324", "Oldsmobile 371 J-2", "Oldsmobile 394"]
+pezzi = ["collettore a sei doppi corpi Edelbrock o Offenhauser", "camme Isky da quadricorpo", "molle valvole", "doppio scarico", "cambio manuale a tre marce pesante", "ponte 3,64 o 3,90", "servofreno e tamburi alettati", "molle posteriori più dure", "barra anteriore più grossa", "servosterzo"]
+ricambi = ["Hydra-Matic", "servosterzo e cinghia", "tamburi", "pompa della benzina", "silenziatori"]
+tarature = ["pompa di ripresa e secondari del quadricorpo", "rinvio dell'acceleratore dell'automatico", "anticipo", "bande del cambio"]
+
+[auto.stile]
+colori = ["NERO", "ROSSO CHARIOT", "BORDEAUX REGENT", "VERDE CASCADE", "BLU ARCTIC", "GRIGIO DOVE", "CREMA CANTO", "BIANCO SWAN"]
+personalizzazioni = ["bicolore con tetto chiaro", "coppe a razze Fiesta", "fanali con pinnetta", "maniglie tolte", "fasce bianche", "tubi lunghi", "scritta Rocket sul fianco", "interno in pelle a rotoli"]
+interni = "Plancia con grande strumento semicircolare, volante a due razze con anello clacson e divani in pelle e panno."
+
+[[auto.difetti]]
+cosa = "Secondari del quadricorpo bloccati o sporchi"
+segno = "in fondo al pedale non succede nulla"
+costo_usd = 35
+[[auto.difetti]]
+cosa = "Automatico con bande consumate"
+segno = "slitta a caldo"
+costo_usd = 160
+[[auto.difetti]]
+cosa = "Morchia nelle punterie idrauliche"
+segno = "ticchettio a freddo"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Fondo del baule marcio"
+segno = "tappeto nero e ruota di scorta arrugginita"
+costo_usd = 65
+
+[auto.rivale]
+nome = "OTIS"
+chi = "RAPPRESENTANTE DI BIRRA, CONOSCE OGNI SCORCIATOIA"
+sfida = "Lunga volata in autostrada fino al deposito: lui parte dietro e conta di passarti."
+frase = "Quattro bocche. Senti quando si aprono."
+
+[auto.impresa]
+titolo = "LE QUATTRO BOCCHE"
+testo = "Tocca le 100 miglia orarie sul lago asciutto con la Super 88 e il carburatore di serie."
+
+[auto.fonti]
+tecnica = "B"
+link = ["https://over-drive-magazine.com/2025/12/31/1952-oldsmobile-fact-sheet/", "https://www.conceptcarz.com/w13453/oldsmobile-super-eighty-eight.aspx"]
+note = "Coppia discorde fra le fonti (265-284): presa 283 della scheda. Produzione 2.050 del club coupé secondo over-drive (bassa, da verificare). Peso da memoria; prezzo omesso. Ponte 3,23 per l'automatico. Annuncio DOS $2055."
+
+[[auto]]
+id = "chevrolet_3100_1953"
+nome = "CHEVROLET 3100 PICKUP 1953"
+anno = 1953
+allestimento = "mezza tonnellata, 216 Thriftmaster, tre marce"
+classe = "furgone"
+carattere = "Un mulo con la coda vuota: tira da fermo, saltella scarico, sterza lento e perdona tutto tranne la fretta."
+
+[auto.motore]
+sigla = "Thriftmaster 216 (autocarro)"
+schema = "L6 a valvole in testa"
+cc = 3548
+cilindri = 6
+compressione = 6.6
+hp = 92
+hp_giri = 3400
+lbft = 176
+lbft_giri = 1500
+alimentazione = "un monocorpo"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.0]
+ponte = 4.11
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3200
+passo_in = 116.0
+lunghezza_in = 196.0
+gomme = "6.00-16"
+freni = "quattro tamburi idraulici"
+sospensioni = "assale rigido a balestre davanti e dietro"
+
+[auto.mercato]
+prezzo_nuovo_usd = 1407
+usato_1969_usd = [200, 900]
+rarita = 1
+dove = "fattoria: serve ancora fino al giorno della vendita"
+
+[auto.officina]
+motori = ["235 a pressione piena del 1954", "GMC 270", "GMC 302", "Chevrolet 283", "Chevrolet 327"]
+pezzi = ["collettore a due monocorpo", "scarico sdoppiato", "cambio a quattro marce da autocarro SM420", "ponte 3,90 o 3,38 da autostrada", "assale ribassato e balestre smontate di foglie", "freni maggiorati da tre quarti di tonnellata", "cassone con doghe nuove in quercia", "guida servoassistita di recupero", "zavorra o serbatoio nel cassone", "apertura del giunto e albero scoperto per il V8"]
+ricambi = ["balestre", "perni fuso", "giunto del tubo di spinta", "frizione", "pompa dell'acqua"]
+tarature = ["punterie a caldo", "gioco dello sterzo", "registro dei tamburi", "carburatore per il carico"]
+
+[auto.stile]
+colori = ["VERDE JUNIPER", "NERO", "BLU COMMERCIAL", "ROSSO COMMERCIAL", "GRIGIO YUKON", "CREMA OCRA", "ARANCIO OMAHA", "GRIGIO PRIMER"]
+personalizzazioni = ["patina lasciata com'è", "scritta di un'azienda agricola inventata", "cassone in legno lucidato", "tubo laterale verticale dietro la cabina", "cerchi con coppe piccole cromate", "assetto basso da negozio di ricambi", "visiera esterna", "fiamme sul muso per i più coraggiosi"]
+interni = "Plancia di lamiera verniciata con quadro a quadrante unico, volante grande a quattro razze e un solo divano."
+
+[[auto.difetti]]
+cosa = "Angoli della cabina e predellini marci"
+segno = "fessure di luce ai piedi delle porte"
+costo_usd = 80
+[[auto.difetti]]
+cosa = "Cassone e doghe sfondati"
+segno = "tavole nuove sopra quelle vecchie"
+costo_usd = 70
+[[auto.difetti]]
+cosa = "Motore stanco da anni di carico"
+segno = "fumo dallo sfiato e compressione disuguale"
+costo_usd = 110
+[[auto.difetti]]
+cosa = "Sterzo con gioco enorme"
+segno = "il furgone vaga e si corregge di continuo"
+costo_usd = 45
+
+[auto.rivale]
+nome = "MAGGIE"
+chi = "COLTIVATRICE DI PESCHE"
+sfida = "Prova di traino e di corsa sullo sterrato con il cassone pieno: a lei il mestiere non manca."
+frase = "Il mio porta le pesche. Il tuo che porta?"
+
+[auto.impresa]
+titolo = "LE PESCHE INTERE"
+testo = "Porta un carico di cassette al mercato prima delle sette senza superare 0,4 g in nessuna manovra."
+
+[auto.fonti]
+tecnica = "C"
+link = ["https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "https://www.conceptcarz.com/s23573/chevrolet-model-3100.aspx"]
+note = "conceptcarz indica 235, ma nel 1953 il 3100 montava il 216 (235 dal 1954). Coppia 176 (Wikipedia) contro 170. Peso, lunghezza, prezzo, rapporti, ponte e colori da memoria."
+
+[[auto]]
+id = "studebaker_commander_starliner_1953"
+nome = "STUDEBAKER COMMANDER STARLINER 1953"
+anno = 1953
+allestimento = "V8 232, hardtop Starliner, tre marce"
+classe = "sportiva"
+carattere = "La linea più filante d'America: poca cavalleria ma poca aria da spostare; in alto continua a salire quando le altre si fermano."
+
+[auto.motore]
+sigla = "Studebaker 232 V8"
+schema = "V8 a valvole in testa"
+cc = 3811
+cilindri = 8
+compressione = 7.0
+hp = 120
+hp_giri = 4000
+lbft = 190
+lbft_giri = 2000
+alimentazione = "un doppio corpo Stromberg"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.57, 1.55, 1.0]
+ponte = 4.09
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3025
+passo_in = 120.5
+lunghezza_in = 201.9
+larghezza_in = 71.0
+altezza_in = 56.3
+carreggiata_ant_in = 56.5
+carreggiata_post_in = 55.5
+gomme = "7.10-15"
+freni = "quattro tamburi idraulici"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre dietro, telaio flessibile"
+
+[auto.prove]
+da_0_a_60_s = 17.9
+prova_di = "Popular Mechanics, 1953, citata da fonte secondaria"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2374
+usato_1969_usd = [200, 1100]
+rarita = 3
+dove = "professore che parte per l'est e la vende in fretta"
+
+[auto.officina]
+motori = ["Studebaker 259", "Studebaker 289", "Studebaker R2 289 con compressore Paxton", "Studebaker R3 304.5 da lago salato", "Chevrolet 327"]
+pezzi = ["collettore a quattro doppi corpi Edelbrock o a quadricorpo", "camme Isky", "compressore McCulloch", "doppio scarico", "overdrive Borg-Warner", "ponte 3,07 da velocità", "rinforzo del telaio", "coperture ruota e paraurti tolti da lago", "cerchi lisci a disco", "cofano chiuso con cinghie"]
+ricambi = ["distributore e rinvio", "pompa dell'acqua", "punterie meccaniche", "boccole e perni anteriori", "parafanghi anteriori"]
+tarature = ["punterie meccaniche", "anticipo", "rapporto del ponte per la pista lunga", "assetto basso e rastrello per l'aria"]
+
+[auto.stile]
+colori = ["NERO", "BLU STRATO", "VERDE CHIPPEWA", "GRIGIO SAHARA SAND", "CREMA IVORY MIST", "ROSSO CORONADO", "VERDE CLOVE", "BIANCO DA SALE"]
+personalizzazioni = ["numero e classe da Bonneville", "calandra chiusa da lago salato", "dischi lisci alle ruote", "paraurti tolti", "tetto abbassato", "fiamme sottili", "bicolore con tetto avorio", "fanali sotto plexiglas"]
+interni = "Plancia bassa con strumenti allineati, volante a due razze e sedili in vinile e tessuto."
+
+[[auto.difetti]]
+cosa = "Parafanghi anteriori e sottoporta mangiati"
+segno = "bolle subito dietro le ruote davanti"
+costo_usd = 100
+[[auto.difetti]]
+cosa = "Telaio che flette"
+segno = "crepe nello stucco e portiere che scricchiolano sui dossi"
+costo_usd = 130
+[[auto.difetti]]
+cosa = "Perdite d'olio dal V8"
+segno = "macchie sotto il muso dove è parcheggiata"
+costo_usd = 40
+[[auto.difetti]]
+cosa = "Camme e punterie consumate"
+segno = "ticchettio e minimo irregolare"
+costo_usd = 90
+
+[auto.rivale]
+nome = "PROF"
+chi = "INSEGNANTE DI FISICA CON IL CRONOMETRO AL COLLO"
+sfida = "Sul lago asciutto vale solo la velocità di punta: tre passaggi a testa."
+frase = "L'aria è il vero avversario. Tu sei secondo."
+
+[auto.impresa]
+titolo = "LA LAMA SUL SALE"
+testo = "Supera le 130 miglia orarie sul lago salato con un motore Studebaker."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.conceptcarz.com/vehicle/z4326/Studebaker-Commander-Starliner.aspx", "https://en.wikipedia.org/wiki/Studebaker_Commander", "https://www.oldride.com/library/1953_studebaker_commander.html"]
+note = "Peso discorde (3025-3250 lb): preso 3025. Coppia vista nel sommario. Rapporti, ponte, compressione, larghezza, altezza, carreggiate e colori da memoria. Produzione del solo Starliner omessa."

@@ -445,7 +445,7 @@ std::string Guida::messaggio() const {
     const auto& st = io_.veicolo->stato();
     char b[96];
     if (!annuncio_.empty()) return annuncio_;
-    if (st.liquidi.benzina <= 0) return "SENZA BENZINA: TASTO R";
+    if (st.liquidi.benzina <= 0) return legenda_->testo("SENZA BENZINA: SOCCORSO CON {soccorso}");
     if (st.liquidi.bolle) return "L'ACQUA BOLLE";
     if (const auto& u = st.urto; u.urti > 0 && u.libera < 3.0) {   // per tre secondi la riga racconta il colpo
         const double lamiera = *std::max_element(u.ammaccatura.begin(), u.ammaccatura.end());
@@ -556,7 +556,7 @@ void Guida::disegna(Tela& t, bool strumenti) {
     if (!strumenti || vista_ == Inquadratura::abitacolo) return;
     const std::string dove = maiuscole(percorso_.nome);
     const Abitacolo::Lettura l = lettura();
-    disegna_strumenti(t, *io_.veicolo, io_.ultimi, l, {dove.c_str(), io_.posto.s / percorso_.lunghezza(), rivale_ ? rivale_->modello.nome : std::string{}, messaggio(), nome_aiuti(), distacco(), rivale_ != nullptr, tempo_},
+    disegna_strumenti(t, *io_.veicolo, io_.ultimi, l, {dove.c_str(), io_.posto.s / percorso_.lunghezza(), rivale_ ? rivale_->modello.nome : std::string{}, messaggio(), nome_aiuti(), distacco(), rivale_ != nullptr, tempo_, legenda_},
                       piccolo_, doppio_, grande_);
 }
 

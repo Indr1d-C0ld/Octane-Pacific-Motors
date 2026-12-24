@@ -21,6 +21,9 @@
 !/gioco/suoni/FONTI.md
 /docs/*
 !/docs/*.md
+!/docs/schede/
+/docs/schede/*
+!/docs/schede/*.md
 !/docs/img/
 /docs/img/*
 !/docs/img/*.png
@@ -39,12 +42,14 @@
 /data/*
 !/data/abitacoli/
 !/data/auto/
+!/data/comandi/
 !/data/caratteri/
 !/data/luoghi/
 !/data/modelli/
 !/data/obiettivi.toml
 !/data/officina/
 !/data/palette/
+!/data/parco/
 !/data/piloti.toml
 !/data/sprite/
 !/tools/

@@ -16,8 +16,8 @@ constexpr int W = LARGHEZZA_TELA, SCENA = 36, QUADRO = 400, PONTE_X = 436;   // 
 constexpr float GIRO = 360.0f;
 
 struct Bottone { const char *icona, *nome, *sotto; int larga; };
-constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 156}, {"icona_camme", "BANCO", "MOTORE E PROVE", 142}, {"icona_ponte", "PISTA", "SFIDE E PREMI", 134},
-                               {"icona_gomme", "STRADA", "DA SOLI", 130}, {"icona_cambio", "IN DUE", "CON UN RIVALE", 134}, {"icona_testate", "LAVORA", "$50 AL GIORNO", 134}, {"icona_diario", "", "", 82}};
+constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 156}, {"icona_camme", "BANCO", "MOTORE", 120}, {"icona_ponte", "PISTA", "LE SFIDE", 120}, {"icona_gomme", "STRADA", "DA SOLI", 130},
+                               {"icona_cambio", "IN DUE", "CON RIVALE", 130}, {"icona_testate", "LAVORA", "$50 AL DÌ", 130}, {"icona_diario", "", "DIARIO", 66}, {"", "", "COMANDI", 66}};   // senza nome: stretto, con la scritta sotto
 
 }  // namespace
 
@@ -101,17 +101,17 @@ void Garage::premi(Tasto t) {
     if (lato && stanza_ == Stanza::officina) return cambia_linguetta(lato);
     if (lato && stanza_ == Stanza::banco) return cambia_auto(lato);
     if (lato && stanza_ == Stanza::diario) return premi_diario(t);
-    if (lato) {
-        angolo_ = std::remainder(angolo_ + (t == Tasto::gira_a_sinistra ? 5.0f : -5.0f), GIRO);
-        return;
-    }
+    if (lato) return ruota(-5.0 * lato);
     const int oriz = t == Tasto::destra ? 1 : t == Tasto::sinistra ? -1 : 0, vert = t == Tasto::giu ? 1 : t == Tasto::su ? -1 : 0;
     switch (stanza_) {
         case Stanza::piazzale: {
             constexpr int n = static_cast<int>(std::size(BOTTONI));
             bottone_ = (bottone_ + oriz + n) % n;
             if (vert) cambia_auto(vert);
-            if (t == Tasto::indietro) uscita_ = Uscita::chiudi;
+            if (t == Tasto::indietro) {         // sul pad il tasto per tornare indietro si preme anche per sbaglio
+                if (!legenda_->dal_pad() || tempo_ < esce_fino_) uscita_ = Uscita::chiudi;
+                else esce_fino_ = tempo_ + 2.6, avvisa("ANCORA UNA VOLTA PER USCIRE DAL GIOCO", false);
+            }
             if (t != Tasto::conferma) return;
             if (bottone_ == 0) stanza_ = Stanza::officina, fermo_da_ = 0, variante_ = std::max(0, montata()), rivernicia();
             if (bottone_ == 1) stanza_ = Stanza::banco, provata_ = 0, giri_ = 0, tirata_ = false;
@@ -121,6 +121,7 @@ void Garage::premi(Tasto t) {
                 else uscita_ = bottone_ == 3 ? Uscita::da_solo : Uscita::con_rivale;
             }
             if (bottone_ == 6) vai(Stanza::diario);
+            if (bottone_ == 7) uscita_ = Uscita::comandi;
             if (bottone_ == 5) partita_.lavora(), partita_.salva(), avvisa("UN GIORNO DI LAVORO: +$" + std::to_string(Partita::PAGA), false);
             return;
         }
@@ -145,6 +146,8 @@ void Garage::premi(Tasto t) {
         case Stanza::diario: return premi_diario(t);
     }
 }
+
+void Garage::ruota(double gradi) { angolo_ = std::remainder(angolo_ + static_cast<float>(gradi), GIRO); }
 
 void Garage::clicca(int x, int y) {
     for (const auto& [r, f] : zone_)
@@ -219,7 +222,7 @@ void Garage::fascia(Tela& t, const std::string& titolo) {
 
 void Garage::aiuto(Tela& t, const std::string& s) {
     if (tempo_ < avviso_fino_) t.rettangolo_pieno(0, 520, W, 20, tinta::NOTTE), doppio_.disegna(t, W / 2, 523, avviso_, avviso_male_ ? tinta::ARANCIO : tinta::VERDE, Allinea::centro);
-    else piccolo_.disegna(t, W / 2, 528, s, tinta::GRIGIO, Allinea::centro);
+    else legenda_->riga(t, W / 2, 527, s, tinta::GRIGIO, Allinea::centro);
 }
 
 void Garage::incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua, int zero_acqua, bool dall_alto) {
@@ -317,24 +320,25 @@ void Garage::disegna_piazzale(Tela& t) {
     if (e.danneggiata()) r = "DA RIPARARE   " + r;
     piccolo_.disegna(t, W - 18, 432, r, e.danneggiata() ? tinta::ARANCIO : tinta::GRIGIO, Allinea::destra);
 
-    int bx = 9;
+    int bx = 7;
     for (int i = 0; i < static_cast<int>(std::size(BOTTONI)); ++i) {
         const Rettangolo b{bx, 450, BOTTONI[i].larga, 62};
-        bx += b.w + 5;
+        bx += b.w + 4;
         const bool qui = i == bottone_;
         t.rettangolo_pieno(b.x, b.y, b.w, b.h, qui ? tinta::BOTTIGLIA : tinta::NOTTE), t.cornice(b.x, b.y, b.w, b.h, qui ? tinta::TURCHESE : tinta::FUMO);
         if (qui) t.cornice(b.x + 1, b.y + 1, b.w - 2, b.h - 2, tinta::TURCHESE);
         Posa_sprite p;
-        const bool stretto = !*BOTTONI[i].nome;   // il diario: l'icona, il nome sotto
-        p.x = static_cast<float>(stretto ? b.x + b.w / 2 : b.x + 27), p.y = static_cast<float>(b.y + (stretto ? 25 : 31));
-        icona(t, BOTTONI[i].icona, p);
-        if (stretto) piccolo_.disegna(t, b.x + b.w / 2, b.y + 51, "DIARIO", qui ? tinta::AVORIO : tinta::SABBIA, Allinea::centro);
-        doppio_.disegna(t, b.x + 53, b.y + 16, BOTTONI[i].nome, qui ? tinta::AVORIO : tinta::SABBIA);
-        piccolo_.disegna(t, b.x + 53, b.y + 39, BOTTONI[i].sotto, qui ? tinta::SABBIA : tinta::GRIGIO);
+        const bool stretto = !*BOTTONI[i].nome;
+        p.x = static_cast<float>(stretto ? b.x + b.w / 2 : b.x + 24), p.y = static_cast<float>(b.y + (stretto ? 25 : 31));
+        if (*BOTTONI[i].icona) icona(t, BOTTONI[i].icona, p);
+        else legenda_->icona(t, b.x + b.w / 2, b.y + 25);
+        doppio_.disegna(t, b.x + 52, b.y + 16, BOTTONI[i].nome, qui ? tinta::AVORIO : tinta::SABBIA);
+        if (stretto) piccolo_.disegna(t, b.x + b.w / 2, b.y + 51, BOTTONI[i].sotto, qui ? tinta::AVORIO : tinta::SABBIA, Allinea::centro);
+        else piccolo_.disegna(t, b.x + 52, b.y + 39, BOTTONI[i].sotto, qui ? tinta::SABBIA : tinta::GRIGIO);
         zona(b, [this, i] { bottone_ = i, premi(Tasto::conferma); });
     }
     zona({cx - lunga / 2, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_sinistra); }), zona({cx, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_destra); });
-    aiuto(t, "DESTRA E SINISTRA SCEGLI   INVIO ENTRA   SU E GIÙ CAMBIA AUTO   Q/E GIRA L'AUTO   M SUONO   F11 SCHERMO INTERO   ESC ESCE");
+    aiuto(t, "{sinistra}{destra} SCEGLI   {conferma} ENTRA   {su}{giu} CAMBIA AUTO   {gira_sinistra}{gira_destra} GIRA L'AUTO   {suono} SUONO   {schermo_intero} SCHERMO INTERO   {comandi} COMANDI   {indietro} ESCE");
 }
 
 // Il motore in sezione, con sopra e ai lati i pezzi scelti
@@ -444,7 +448,7 @@ void Garage::disegna_banco(Tela& t) {
         x += 133;
     }
     zona({500, SCENA + 24, 436, 316}, [this] { premi(Tasto::conferma); });
-    aiuto(t, "INVIO TIRATA A TUTTO GAS   DESTRA E SINISTRA REGISTRO   SU E GIÙ GIRA LA VITE   Q/E AUTO   ESC PIAZZALE   IL MOTORE GIRA 25 VOLTE PIÙ LENTO DEL VERO");
+    aiuto(t, "{conferma} TIRATA A TUTTO GAS   {sinistra}{destra} REGISTRO   {su}{giu} GIRA LA VITE   {gira_sinistra}{gira_destra} AUTO   {indietro} PIAZZALE   IL MOTORE GIRA 25 VOLTE PIÙ LENTO DEL VERO");
 }
 
 void Garage::disegna(Tela& t) {

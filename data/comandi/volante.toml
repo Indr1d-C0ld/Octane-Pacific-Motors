@@ -1,0 +1,32 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "VOLANTE E PEDALIERA"
+breve = "VOLANTE"
+foggia = "volante"
+nota = "MAI PROVATO CON UN VOLANTE VERO. VA INSEGNATO UNA VOLTA: STERZO, GAS, FRENO E QUALCHE TASTO. NIENTE RITORNO DI FORZA"
+riconosce = ["046d:c24f", "046d:c29b", "046d:c262", "046d:c266", "044f:b66e", "044f:b677"]
+
+[etichette]
+a = "1"
+b = "2"
+x = "3"
+y = "4"
+lb = "LEVA SX"
+rb = "LEVA DX"
+lt = "FRENO"
+rt = "GAS"
+back = "SELECT"
+start = "START"
+home = "HOME"
+lx_meno = "STERZO"
+lx_piu = "STERZO"
+
+[regole]
+zona_sinistra = 0.0
+zona_destra = 0.1
+fondo_levette = 1.0
+curva_sterzo = 1.0
+zona_grilletti = 0.02
+fondo_grilletti = 0.98
+curva_gas = 1.0
+curva_freno = 1.4

@@ -124,8 +124,16 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 
 ![Le icone degli obiettivi](img/obiettivi.png)
 
-## 11. Da correggere
+## 11. La schermata dei comandi
+
+- **Il pad è un oggetto**, disegnato come i pezzi dell'officina: tredici fogge, una per famiglia, con la plastica che prende luce e la zigrinatura delle impugnature. Non è un'icona.
+- **Si muove con quello vero.** Levette, grilletti e tasti sono pezzi separati del foglio: le levette si spostano, i grilletti affondano quanto li si preme, un tasto premuto si accende.
+- **I tasti si chiamano come sul pad che si ha in mano.** A, croce o B sono lo stesso posto con tre disegni: `data/sprite/comandi/glifi.png`. Le righe di aiuto di tutto il gioco cambiano da tastiera a pad appena si tocca l'uno o l'altra.
+- **Nessun logo.** Le fogge ricordano i modelli veri, i marchi non si copiano.
+- Fogli rifatti da `tools/stile/pad.py`.
+
+## 12. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
-- I fogli pesano da 4 a 6 MB per auto, e un'auto aperta occupa circa 90 MB di memoria. Con sessanta auto servirà ridurli, per esempio specchiando le vedute simmetriche.
+- I fogli pesano da 5,5 a 7,5 MB per auto, e un'auto aperta occupa circa 90 MB di memoria. Con 120 auto servirà ridurli, per esempio specchiando le vedute simmetriche: va fatto prima della seconda ondata del [parco auto](03_PARCO_AUTO.md).
 - Esiste solo il tramonto.

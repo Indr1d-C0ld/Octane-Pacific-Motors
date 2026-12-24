@@ -1,0 +1,32 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "LOGITECH F310, F510 E F710"
+breve = "F310"
+foggia = "logitech"
+nota = "INTERRUTTORE SOTTO IL PAD SU X"
+riconosce = ["046d:c21d", "046d:c21e", "046d:c21f"]
+
+[etichette]
+a = "A"
+b = "B"
+x = "X"
+y = "Y"
+lb = "LB"
+rb = "RB"
+lt = "LT"
+rt = "RT"
+back = "BACK"
+start = "START"
+home = "LOGI"
+ls = "LS"
+rs = "RS"
+
+[regole]
+zona_sinistra = 0.12
+zona_destra = 0.12
+fondo_levette = 0.95
+curva_sterzo = 1.8
+zona_grilletti = 0.05
+fondo_grilletti = 0.96
+curva_gas = 1.2
+curva_freno = 1.3

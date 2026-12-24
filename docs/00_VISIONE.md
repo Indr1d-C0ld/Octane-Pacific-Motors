@@ -62,11 +62,11 @@ Sigle: **[L]** letto nel codice o nei dati, **[P]** proposta da confermare gioca
 3. **L'officina**: garage, motore e telaio da smontare, banco prova; ogni pezzo cambia la scheda. *Fatta il 24/12/2026 per le sei auto: 19–22 gruppi di pezzi ciascuna, tarature, ricambi che si consumano, stile visibile dentro e fuori, banco prova, taccuino con statistiche, registro e telemetria, 314 obiettivi. Mancano la diagnosi a orecchio, i kit, lo smontaggio pezzo per pezzo e la regolazione dell'assetto angolo per angolo.*
 4. **La costa**: Collina, Passo, Passo Alto, Acquedotto, traffico, pattuglia, stazione di servizio, meteo, notte.
 5. **La vita**: Club, raduni a piedi, legami, scuderie, Grudge Night, stagione, usato, aste, passaporto.
-6. **Le sessanta**: schede e carrozzerie complete, trofei e leggende.
+6. **Il parco intero**: 120 modelli, i 48 di Street Rod I e II e gli altri, a ondate di sei. *Progettato il 24/12/2026 in [03_PARCO_AUTO.md](03_PARCO_AUTO.md): per ogni auto motore, prove, usato, difetti, officina, stile, rivale e impresa.*
 
 Tre lavori attraversano le tappe, chiesti il 23/12/2026. Vengono subito dopo l'officina.
 
-- **I comandi**: una schermata per il gamepad con prova dal vivo di leve e grilletti, zona morta, curva dello sterzo, corsa dei pedali, vibrazione e rimappa di ogni azione. Una libreria di profili pronti: Trust GXT 542 Muta, Xbox 360 e successivi, PlayStation 3, 4 e 5, altri modelli e un generico. Ogni profilo si copia, si cambia, si salva e si esporta. Il profilo del Muta va confermato con quello vero collegato.
+- **I comandi**: *fatti il 24/12/2026.* Schermata COMANDI con prova dal vivo, rimappa di ogni azione, zona morta, curva e fondo corsa di levette e grilletti, vibrazione, taratura in due passi. Quattordici profili pronti in [`data/comandi`](../data/comandi/LEGGIMI.md): Trust GXT 542 Muta, Xbox 360 e One, PlayStation 3, 4 e 5, Switch Pro, 8BitDo, Logitech, Stadia, Steam Deck, ShanWan, volante e generico. Ogni profilo si copia, si cambia, si esporta. Il profilo del Muta va confermato con quello vero collegato.
 - **L'editor di missioni e scenari**: luogo, ora, auto e pezzi ammessi, rivali, percorso, obiettivi, premi, condizioni di vittoria e di sconfitta, testi e scene. Ogni creazione si prova subito, si salva, si esporta in un file solo e si importa.
 - **Le mod**: cartelle con gli stessi file di dati del gioco (auto, officine, stili, rivali, obiettivi, luoghi, missioni, sprite, profili), un cartellino che dice nome, autore, versione e che cosa serve, un elenco in gioco per accenderle, spegnerle e ordinarle. Una mod porta dati e non programmi, così applicare quella di un altro non mette a rischio il computer. Una mod sbagliata si spegne da sola e dice dove sta l'errore.
 

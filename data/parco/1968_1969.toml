@@ -1,0 +1,2046 @@
+# Parco auto OCTANE: muscle car, pony car e sportive 1968-1969
+
+[[auto]]
+id = "chevrolet_corvette_1968"
+nome = "CHEVROLET CORVETTE COUPE 1968"
+anno = 1968
+allestimento = "427 L71 da 435 hp, tre doppio corpo, 4 marce ravvicinate, ponte 3,70"
+classe = "sportiva"
+carattere = "La più leggera e corta del gruppo: ruote indipendenti, quattro dischi e un muso che scalda. Velocissima, nervosa sullo stretto e con la coda pronta a partire."
+dos = [{ gioco = 2, pilota = "PATTY", annuncio_usd = 4500 }]
+
+[auto.motore]
+sigla = "V8 427 Turbo-Jet L71"
+schema = "V8 a valvole in testa, big block"
+cc = 6996
+cilindri = 8
+compressione = 11.0
+hp = 435
+hp_giri = 5800
+lbft = 460
+lbft_giri = 4000
+alimentazione = "tre doppio corpo Holley"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.64, 1.27, 1.0]
+ponte = 3.70
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3260
+passo_in = 98.0
+lunghezza_in = 182.1
+larghezza_in = 69.2
+altezza_in = 47.8
+carreggiata_ant_in = 58.3
+carreggiata_post_in = 59.0
+gomme = "F70-15"
+freni = "quattro dischi ventilati"
+sospensioni = "ruote indipendenti sulle quattro: molle elicoidali davanti, balestra trasversale dietro"
+
+[auto.prove]
+da_0_a_60_s = 5.4
+quarto_miglio_s = 13.8
+quarto_miglio_mph = 104
+prova_di = "Car Life, 1968"
+
+[auto.mercato]
+prezzo_nuovo_usd = 4663
+prodotte = 2898
+usato_1969_usd = [3900, 4800]
+rarita = 3
+dove = "annuncio sul giornale"
+
+[auto.officina]
+motori = ["427 L68 da 400 hp", "427 L89 con testate d'alluminio", "427 L88 da corsa", "427 ZL1 tutto d'alluminio (1969)"]
+pezzi = ["collettore d'alluminio e Holley unico al posto dei tre carburatori", "testate d'alluminio L89", "albero a camme a punterie meccaniche L88", "scarichi laterali", "collettori tubolari Hooker", "cambio M22 a denti dritti", "ponte 4,11 con Positraction", "radiatore maggiorato e convogliatore aria", "pinze J56 da competizione", "parafanghi allargati da gara in vetroresina", "cofano alto L88"]
+ricambi = ["cuscinetti e semiassi posteriori", "pinze dei freni che perdono e pescano aria", "tubazioni a depressione dei fari a scomparsa", "candele dei sei carburatori spenti in città", "tubi del radiatore e cinghia della ventola", "boccole del braccio posteriore"]
+tarature = ["sincronia e apertura progressiva dei tre doppio corpo", "gioco delle punterie meccaniche", "convergenza e camber posteriori con le piastrine", "anticipo e curva dello spinterogeno a transistor"]
+
+[auto.stile]
+colori = ["NERO TUXEDO", "BIANCO POLAR", "ROSSO RALLY", "BLU LE MANS", "BLU INTERNATIONAL", "VERDE BRITISH", "GIALLO SAFARI", "ARGENTO SILVERSTONE", "AMARANTO CORDOVAN", "BRONZO CORVETTE"]
+personalizzazioni = ["pannelli del tetto smontati e lunotto tolto", "scarichi laterali cromati", "cofano con la gobba dello stinger", "cerchi Cragar S/S o Torq Thrust", "fasce da corsa sul cofano", "fiancate con prese d'aria allargate", "vernice metalflake", "gomme con la riga rossa"]
+interni = "Abitacolo avvolgente con contagiri e tachimetro davanti, cinque strumenti in consolle, volante a tre razze e due sedili alti."
+
+[[auto.difetti]]
+cosa = "Surriscaldamento nel traffico"
+segno = "la lancetta dell'acqua sale ai semafori e il cofano ha la vernice cotta"
+costo_usd = 90
+
+[[auto.difetti]]
+cosa = "Vetroresina crepata e pannelli mal allineati di fabbrica"
+segno = "fessure a ragnatela sugli spigoli, luci disuguali fra cofano e parafanghi"
+costo_usd = 140
+
+[[auto.difetti]]
+cosa = "Fari e tergicristalli a depressione che non salgono"
+segno = "un faro resta a metà, si sente un soffio sotto la plancia"
+costo_usd = 45
+
+[[auto.difetti]]
+cosa = "Fischi e infiltrazioni dai pannelli del tetto"
+segno = "tappeti umidi e guarnizioni schiacciate"
+costo_usd = 35
+
+[auto.rivale]
+nome = "PATTY"
+chi = "FIGLIA DEL CONCESSIONARIO, PIEDE PESANTE"
+sfida = "Propone un miglio lanciato fuori città, dove la sua coda corta respira."
+frase = "Me l'hanno regalata. Andare forte l'ho imparato da sola."
+
+[auto.impresa]
+titolo = "SEI BOCCHE"
+testo = "Superare le 140 miglia orarie sulla strada del deserto e tornare con l'acqua sotto il rosso."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://corvettereport.com/car-life-magazine-1968-corvette-road-test-pdf/", "https://www.corvsport.com/1968-corvette-specifications/", "https://corvetteactioncenter.com/specs/c3/1968/68prod.html", "https://uniquecarsandparts.com.au/chevy_corvette_1968_technical_specifications"]
+note = "Peso dato fra 3210 e 3260 lb (prove 1969 più accessoriate arrivano a 3560). Rapporti del cambio, ponte, compressione e gomme a memoria. prodotte = sole L71."
+
+[[auto]]
+id = "chevrolet_chevelle_ss_1968"
+nome = "CHEVROLET CHEVELLE SS 396 1968"
+anno = 1968
+allestimento = "396 L78 da 375 hp, 4 marce ravvicinate, ponte 3,55, doppio scarico"
+classe = "muscle"
+carattere = "Berlinetta media col muso lungo e la coda corta: pesante davanti, spinge forte in alto e chiede gas dosato in partenza."
+dos = [{ gioco = 2, pilota = "CHRIS", annuncio_usd = 2750 }]
+
+[auto.motore]
+sigla = "V8 396 Turbo-Jet L78"
+schema = "V8 a valvole in testa, big block"
+cc = 6489
+cilindri = 8
+compressione = 11.0
+hp = 375
+hp_giri = 5600
+lbft = 415
+lbft_giri = 3600
+alimentazione = "un quadricorpo Holley"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.64, 1.27, 1.0]
+ponte = 3.55
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3800
+passo_in = 112.0
+lunghezza_in = 197.1
+larghezza_in = 76.0
+altezza_in = 52.7
+carreggiata_ant_in = 59.0
+carreggiata_post_in = 59.0
+gomme = "F70-14"
+freni = "tamburi 9,5 in; dischi anteriori a richiesta"
+sospensioni = "molle elicoidali sulle quattro, assale rigido dietro con quattro bracci"
+
+[auto.prove]
+da_0_a_60_s = 6.6
+quarto_miglio_s = 14.8
+quarto_miglio_mph = 98.8
+prova_di = "Car Life, aprile 1968"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2899
+prodotte = 4751
+usato_1969_usd = [2300, 3000]
+rarita = 3
+dove = "lotto dell'usato"
+
+[auto.officina]
+motori = ["396 L35 da 325 hp", "396 L34 da 350 hp", "427 L72 da 425 hp", "427 ZL1 d'alluminio da ordine speciale"]
+pezzi = ["collettore d'alluminio Edelbrock e Holley più grande", "albero a camme Crane o Crower", "collettori tubolari a quattro in uno", "ponte 4,10 o 4,88 a dodici bulloni", "Positraction", "cambio M22", "leva Hurst", "bracci posteriori scatolati e barre anti-saltellamento", "ammortizzatori Lakewood da accelerazione", "slick Casler", "cofano a induzione"]
+ricambi = ["frizione", "supporti motore (il motore alza e rompe)", "punterie e molle valvole oltre i 6000", "cuscinetto reggispinta", "boccole dei bracci posteriori"]
+tarature = ["gioco delle punterie meccaniche", "getti e valvole di potenza dell'Holley", "anticipo totale", "molla del secondario"]
+
+[auto.stile]
+colori = ["NERO TUXEDO", "BIANCO ERMINE", "ROSSO MATADOR", "BLU LE MANS", "BLU FATHOM", "VERDE SEQUOIA", "TURCHESE TRIPOLI", "GIALLO BUTTERNUT", "ORO ASH"]
+personalizzazioni = ["coda nera dello SS", "tetto in vinile nero", "cofano a due gobbe", "fascia bassa in contrasto", "cerchi Rally o Cragar", "muso abbassato in stile strada", "posteriore rialzato con gomme larghe", "contagiri sul piantone"]
+interni = "Plancia con tachimetro largo, sedili anteriori a panchetta o singoli in vinile, contagiri e consolle a richiesta."
+
+[[auto.difetti]]
+cosa = "Supporto motore sinistro spezzato"
+segno = "il motore sussulta accelerando e il gas si blocca aperto"
+costo_usd = 25
+
+[[auto.difetti]]
+cosa = "Telaio posteriore piegato dalle partenze"
+segno = "l'auto cammina di traverso, gomme posteriori consumate diverse"
+costo_usd = 180
+
+[[auto.difetti]]
+cosa = "Ruggine sotto il lunotto e nei passaruota"
+segno = "bolle sulla vernice al bordo del vetro, baule umido"
+costo_usd = 80
+
+[[auto.difetti]]
+cosa = "Sincronizzatori della seconda consumati"
+segno = "grattata nelle cambiate tirate"
+costo_usd = 75
+
+[auto.rivale]
+nome = "CHRIS"
+chi = "MECCANICO DI UNA STAZIONE DI SERVIZIO"
+sfida = "Due scarichi aperti e un quarto di miglio dietro i magazzini, dopo la chiusura."
+frase = "Senti che voce. Il resto lo vedi da dietro."
+
+[auto.impresa]
+titolo = "TURNO DI NOTTE"
+testo = "Vincere tre gare sul quarto in una sera senza far slittare la frizione oltre l'usura del dieci per cento."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.chevellestuff.net/1968/engines/index.htm", "https://www.supercars.net/blog/?p=171369", "https://www.wikipedia.com/wiki/Chevrolet_L78"]
+note = "Peso: fonti fra 3350 e 4160 lb, scelta una stima 3800 (C). Listino 2899, misure, coppia, compressione e rapporti a memoria. Il peso di prova di Car Life riportato è 4530 lb con equipaggio. prodotte = L78."
+
+[[auto]]
+id = "ford_torino_1968"
+nome = "FORD TORINO GT FASTBACK 1968"
+anno = 1968
+allestimento = "428 Cobra Jet Ram Air, automatico C6, ponte 3,91"
+classe = "muscle"
+carattere = "Lunga, filante e pesante sul muso: parte con la coppia, ama le curve larghe veloci e sottosterza in quelle strette."
+dos = [{ gioco = 2, pilota = "SAM", annuncio_usd = 2950 }]
+
+[auto.motore]
+sigla = "V8 428 Cobra Jet"
+schema = "V8 a valvole in testa, famiglia FE"
+cc = 7014
+cilindri = 8
+compressione = 10.6
+hp = 335
+hp_giri = 5200
+lbft = 440
+lbft_giri = 3400
+alimentazione = "un quadricorpo Holley con presa Ram Air"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.46, 1.46, 1.0]
+ponte = 3.91
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3650
+passo_in = 116.0
+lunghezza_in = 201.0
+larghezza_in = 74.5
+altezza_in = 53.3
+carreggiata_ant_in = 58.8
+carreggiata_post_in = 58.5
+gomme = "F70-14"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali sopra il braccio superiore davanti, assale rigido a balestre dietro"
+
+[auto.prove]
+quarto_miglio_s = 14.2
+quarto_miglio_mph = 98.9
+prova_di = "Car and Driver, 1968"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2747
+usato_1969_usd = [2300, 3000]
+rarita = 3
+dove = "lotto dell'usato"
+
+[auto.officina]
+motori = ["390 GT da 325 hp", "428 Cobra Jet senza Ram Air", "427 a media alzata da gara", "429 Boss dei superspeedway (1969)"]
+pezzi = ["collettore e doppio quadricorpo Holley", "testate 427 Low Riser lucidate", "albero a camme della 427", "collettori tubolari", "kit di taratura per il C6 e convertitore ad alto stallo", "ponte 4,30 Traction-Lok", "barre di reazione sulle balestre", "molle anteriori rigide e barra più grossa", "cerchi larghi da stock car", "cofano in vetroresina"]
+ricambi = ["cuscinetti di biella se l'olio scarseggia in curva", "torri degli ammortizzatori e molle anteriori", "tamburi posteriori", "gomme posteriori", "collettori di ghisa crepati"]
+tarature = ["getti dell'Holley", "cavo del kickdown del C6", "anticipo iniziale", "pressione del modulatore a depressione"]
+
+[auto.stile]
+colori = ["NERO RAVEN", "BIANCO WIMBLEDON", "ROSSO CANDYAPPLE", "BLU ACAPULCO", "BLU PRESIDENTIAL", "VERDE HIGHLAND", "ORO SUNLIT", "GIALLO MEADOWLARK", "AMARANTO ROYAL"]
+personalizzazioni = ["fascia a C del GT in colore diverso", "numeri da stock car sulle portiere", "cofano nero opaco", "perni del cofano", "cerchi Magnum 500", "coda rialzata con balestre invertite", "muso basso da superspeedway", "interni in vinile nero trapuntato"]
+interni = "Plancia orizzontale con strumenti in fila, sedili avvolgenti bassi e leva del C6 in consolle."
+
+[[auto.difetti]]
+cosa = "Sospensione anteriore stanca"
+segno = "il muso sta basso e le gomme davanti si consumano all'interno"
+costo_usd = 90
+
+[[auto.difetti]]
+cosa = "Ruggine nei passaruota posteriori e nei longheroni"
+segno = "tappetini umidi e stucco fresco dietro le portiere"
+costo_usd = 120
+
+[[auto.difetti]]
+cosa = "Perdite d'olio dai coperchi valvole e dal paraolio posteriore"
+segno = "goccia sotto la campana del cambio e fumo dai collettori"
+costo_usd = 40
+
+[auto.rivale]
+nome = "SAM"
+chi = "COMMESSO DI RICAMBI CHE TIFA NASCAR"
+sfida = "Vuole il giro lungo sulla statale, dove il fastback taglia l'aria."
+frase = "In rettilineo lungo non ho fretta. Arrivo lo stesso prima."
+
+[auto.impresa]
+titolo = "CODA DA OVALE"
+testo = "Tenere più di 110 miglia orarie per due miglia sulla statale senza toccare i freni."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://EN.wikipedia.com/wiki/Ford_Torino", "https://www.encycarpedia.com/us/ford/68-torino-gt-390-fastback", "https://decodethis.com/web/vin/8A42F207605"]
+note = "Il gioco DOS parla di 429, che sulla Torino arriva dopo: qui c'è il 428 CJ dell'aprile 1968. Peso preso dalla 390 GT fastback. Coppia, compressione, rapporti, carreggiate, gomme a memoria; potenza a 5200 giri (altre fonti 5400)."
+
+[[auto]]
+id = "dodge_dart_gts_1968"
+nome = "DODGE DART GTS 340 1968"
+anno = 1968
+allestimento = "340 da 275 hp, 4 marce A833, ponte 3,23"
+classe = "compatta sportiva"
+carattere = "Compatta, leggera e con un piccolo blocco che gira volentieri: la sorpresa del semaforo, agile dove i big block arrancano."
+
+[auto.motore]
+sigla = "V8 340 LA"
+schema = "V8 a valvole in testa, small block"
+cc = 5562
+cilindri = 8
+compressione = 10.5
+hp = 275
+hp_giri = 5000
+lbft = 340
+lbft_giri = 3200
+alimentazione = "un quadricorpo Carter AVS"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.66, 1.91, 1.39, 1.0]
+ponte = 3.23
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3177
+passo_in = 111.0
+lunghezza_in = 196.0
+larghezza_in = 69.7
+altezza_in = 53.3
+carreggiata_ant_in = 57.4
+carreggiata_post_in = 55.6
+gomme = "E70-14"
+freni = "tamburi 10 in; dischi anteriori a richiesta"
+sospensioni = "barre di torsione davanti, assale rigido a balestre dietro"
+
+[auto.prove]
+da_0_a_60_s = 6.0
+quarto_miglio_s = 14.4
+quarto_miglio_mph = 99
+massima_mph = 114
+prova_di = "Car and Driver, 1968"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3189
+prodotte = 8745
+usato_1969_usd = [2100, 2800]
+rarita = 2
+dove = "lotto dell'usato"
+
+[auto.officina]
+motori = ["318 per chi torna alla pace", "383 Magnum (versione di listino, muso pesante)", "440 Magnum infilato a forza", "426 Hemi da accelerazione, serie limitata per le gare"]
+pezzi = ["collettore Edelbrock e Carter più grande", "doppio quadricorpo sei-pack fai da te", "albero a camme Mopar Performance dell'epoca", "collettori Hooker", "frizione rinforzata", "ponte 3,91 o 4,10 con Sure Grip", "barre di torsione più grosse", "molle posteriori Super Stock asimmetriche", "cofano alleggerito in vetroresina", "paraurti in alluminio e via il riscaldamento"]
+ricambi = ["leveraggi del cambio", "giunti dello sterzo", "ponte da 8,75 sotto strappo con slick", "tamburi anteriori che sfumano", "balestre posteriori"]
+tarature = ["altezza con le barre di torsione", "molla della valvola d'aria del Carter AVS", "getti e aste di dosaggio", "anticipo"]
+
+[auto.stile]
+colori = ["NERO", "ROSSO BRIGHT", "BLU MEDIO METALLIZZATO", "VERDE SCURO METALLIZZATO", "ARGENTO METALLIZZATO", "BIANCO", "ORO MEDIO", "GIALLO", "AMARANTO"]
+personalizzazioni = ["fascia bumblebee sulla coda", "cofano con le finte feritoie", "tetto in vinile", "cerchi d'acciaio neri senza coppe", "Cragar S/S", "posteriore alto da gara", "numero da classe stock sul finestrino", "vernice grigia di fondo da officina"]
+interni = "Plancia semplice a strumenti tondi, sedili singoli in vinile e leva a pavimento."
+
+[[auto.difetti]]
+cosa = "Ruggine dietro le ruote e sul fondo del baule"
+segno = "l'attacco delle balestre si sfoglia"
+costo_usd = 90
+
+[[auto.difetti]]
+cosa = "Boccole e tiranti dello sterzo allentati"
+segno = "gioco al volante e muso che vaga"
+costo_usd = 45
+
+[[auto.difetti]]
+cosa = "Motore fuori giri da un precedente proprietario"
+segno = "battito di punterie e compressione disuguale"
+costo_usd = 160
+
+[[auto.difetti]]
+cosa = "Freni a tamburo sottodimensionati e ovalizzati"
+segno = "pedale che pulsa e auto che tira da un lato"
+costo_usd = 40
+
+[auto.rivale]
+nome = "TEDDY"
+chi = "STUDENTE COI RISPARMI DEL GIORNALE"
+sfida = "Scatti brevi da semaforo a semaforo: poco peso e niente prigionieri."
+frase = "È piccola, sì. Guardala bene, da dietro."
+
+[auto.impresa]
+titolo = "AMMAZZAGIGANTI"
+testo = "Battere tre auto con almeno 100 hp in più partendo dal semaforo."
+
+[auto.fonti]
+tecnica = "B"
+prove = "B"
+link = ["https://www.qsl.net/kc0jex/68dart/perfspecs.html", "https://www.hagerty.com/valuation-tools/dodge/dart/1968", "https://www.conceptcarz.com/s27524/dodge-dart.aspx", "https://www.forabodiesonly.com/mopar/threads/the-quickest-a-body-small-blocks.287935/post-1970554602"]
+note = "Peso da un elenco di appassionati. Rapporti, ponte, coppia, carreggiate, altezza, gomme a memoria. Produzione 8745 (altra fonte circa 8295)."
+
+[[auto]]
+id = "dodge_charger_rt_1968"
+nome = "DODGE CHARGER R/T 1968"
+anno = 1968
+allestimento = "440 Magnum da 375 hp, TorqueFlite, ponte 3,23"
+classe = "muscle"
+carattere = "Grande, larga, con i fari nascosti: coppia enorme dal basso e molto peso. Stabile da autostrada, lenta a cambiare idea."
+
+[auto.motore]
+sigla = "V8 440 Magnum"
+schema = "V8 a valvole in testa, blocco RB"
+cc = 7206
+cilindri = 8
+compressione = 10.1
+hp = 375
+hp_giri = 4600
+lbft = 480
+lbft_giri = 3200
+alimentazione = "un quadricorpo Carter AVS"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.0]
+ponte = 3.23
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3979
+passo_in = 117.0
+lunghezza_in = 208.0
+larghezza_in = 76.6
+altezza_in = 53.2
+carreggiata_ant_in = 59.5
+carreggiata_post_in = 59.2
+gomme = "F70-14"
+freni = "tamburi 11 in rinforzati; dischi anteriori a richiesta"
+sospensioni = "barre di torsione davanti, assale rigido a balestre dietro"
+
+[auto.prove]
+da_0_a_60_s = 6.5
+quarto_miglio_s = 15.0
+quarto_miglio_mph = 93
+prova_di = "dato generale del 440 Magnum, guida Autotrader"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3506
+prodotte = 17665
+usato_1969_usd = [2700, 3500]
+rarita = 2
+dove = "concessionario, reparto usato"
+
+[auto.officina]
+motori = ["383 Magnum", "440 con tre doppio corpo del 1969", "426 Hemi"]
+pezzi = ["collettore a tre doppio corpo Edelbrock", "albero a camme più spinto", "collettori tubolari", "riscrittura del corpo valvole del TorqueFlite", "convertitore ad alto stallo", "ponte Dana 60 da 4,10", "dischi anteriori Bendix", "barre di torsione da 0,92 pollici e barra antirollio", "balestre da Hemi", "cerchi Magnum 500 più larghi"]
+ricambi = ["gomme posteriori", "tamburi e ganasce", "giunto cardanico", "depressione dei coperchi dei fari", "ghiera di avviamento e motorino"]
+tarature = ["altezza e precarico delle barre di torsione", "cinghie interne del TorqueFlite", "aste di dosaggio del Carter", "curva dello spinterogeno"]
+
+[auto.stile]
+colori = ["NERO", "BIANCO", "ROSSO BRIGHT", "BLU MEDIO METALLIZZATO", "VERDE FOREST", "ARGENTO", "BRONZO", "GIALLO"]
+personalizzazioni = ["doppia fascia bumblebee sulla coda", "tetto in vinile nero", "tappo benzina cromato a sgancio rapido", "cerchi Magnum 500 con riga rossa", "fari sempre scoperti", "spoiler in coda", "tinta unica nera senza fasce", "luci posteriori tonde lucidate"]
+interni = "Plancia piena di strumenti tondi, contagiri con orologio, quattro sedili avvolgenti divisi da consolle."
+
+[[auto.difetti]]
+cosa = "Coperchi dei fari che restano chiusi"
+segno = "un occhio solo aperto all'accensione"
+costo_usd = 40
+
+[[auto.difetti]]
+cosa = "Montaggio approssimativo di fabbrica"
+segno = "fruscii dal lunotto incassato e acqua nel baule"
+costo_usd = 70
+
+[[auto.difetti]]
+cosa = "Freni a tamburo cotti"
+segno = "tamburi bluastri e pedale lungo dopo due frenate"
+costo_usd = 60
+
+[auto.rivale]
+nome = "VINCE"
+chi = "AGENTE ASSICURATIVO IN GIACCA NERA"
+sfida = "Di notte, sulla statale, da cinquanta miglia in su: lì il peso non conta."
+frase = "Spengo i fari quando ti ho perso."
+
+[auto.impresa]
+titolo = "OCCHI CHIUSI"
+testo = "Andare da un capo all'altro della statale in meno tempo del record senza urtare nulla."
+
+[auto.fonti]
+tecnica = "C"
+prove = "C"
+link = ["https://classics.autotrader.com/articles/1966-1970-dodge-charger-guide", "https://auto.howstuffworks.com/1968-1969-dodge-charger.htm", "https://www.ultimatespecs.com/car-specs/Dodge/M12853/Charger-R-T-(XS29)-1969"]
+note = "Peso fra 3616 e 3979 lb secondo le fonti. Coppia, compressione, rapporti e ponte a memoria. I tempi non sono di una prova precisa."
+
+[[auto]]
+id = "oldsmobile_hurst_1968"
+nome = "HURST/OLDS 1968"
+anno = 1968
+allestimento = "455 da 390 hp, Turbo 400 con leva Hurst Dual Gate, ponte 3,91"
+classe = "muscle"
+carattere = "La coppia più grossa del gruppo in un vestito da signore: parte come una locomotiva e frena meglio delle altre medie, ma a giri alti si siede."
+
+[auto.motore]
+sigla = "V8 455 Rocket, Force Air"
+schema = "V8 a valvole in testa, big block"
+cc = 7456
+cilindri = 8
+compressione = 10.5
+hp = 390
+hp_giri = 5000
+lbft = 500
+lbft_giri = 3600
+alimentazione = "un quadricorpo Rochester Quadrajet con prese sotto il paraurti"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.48, 1.48, 1.0]
+ponte = 3.91
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3900
+passo_in = 112.0
+lunghezza_in = 201.6
+larghezza_in = 76.2
+altezza_in = 52.8
+carreggiata_ant_in = 59.1
+carreggiata_post_in = 59.0
+gomme = "G70-14"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali sulle quattro, assale rigido con barre antirollio davanti e dietro"
+
+[auto.prove]
+da_0_a_60_s = 5.4
+quarto_miglio_s = 13.71
+quarto_miglio_mph = 102.2
+prova_di = "Super Stock & Drag Illustrated, agosto 1968"
+
+[auto.mercato]
+prodotte = 515
+usato_1969_usd = [3600, 4500]
+rarita = 4
+dove = "vedova, garage di un collezionista"
+
+[auto.officina]
+motori = ["400 della 4-4-2", "455 da turismo della Toronado", "455 con testate lavorate W-30"]
+pezzi = ["albero a camme W-30", "collettori W/Z", "collettore d'alluminio e Quadrajet ritarato", "convertitore ad alto stallo", "kit di cambiata sul Turbo 400", "ponte 4,33 Anti-Spin", "bracci posteriori rinforzati", "ammortizzatori da accelerazione", "radiatore a quattro file"]
+ricambi = ["gomme posteriori", "cuscinetti di banco oltre i 5500", "catena di distribuzione con ingranaggio in nylon", "cuscinetti del ponte", "condotti d'aria sotto il paraurti"]
+tarature = ["chiusura della valvola d'aria del Quadrajet", "cavo e fermi della leva Dual Gate", "anticipo", "galleggiante del carburatore"]
+
+[auto.stile]
+colori = ["ARGENTO PERU E NERO", "NERO EBANO", "BIANCO PROVINCIAL", "ROSSO MATADOR", "BLU MIDNIGHT", "VERDE JADE", "ORO SAFFRON"]
+personalizzazioni = ["ritorno alla livrea argento e nero con filetti bianchi", "stemmi H/O", "plancia in finto legno", "volante in legno", "cerchi Super Stock", "gomme con riga rossa", "tettuccio in vinile nero", "contagiri sul cofano aggiunto"]
+interni = "Plancia in radica, sedili singoli, consolle con la leva a due corsie e volante in finto legno."
+
+[[auto.difetti]]
+cosa = "Catena di distribuzione allungata"
+segno = "minimo irregolare e anticipo che balla sulla pistola"
+costo_usd = 65
+
+[[auto.difetti]]
+cosa = "Ruggine attorno al lunotto"
+segno = "bolle sotto la vernice argento e moquette del baule umida"
+costo_usd = 90
+
+[[auto.difetti]]
+cosa = "Leva Dual Gate maltrattata"
+segno = "non resta nella corsia di destra, cambiate mancate"
+costo_usd = 30
+
+[auto.rivale]
+nome = "HOWARD"
+chi = "DENTISTA CHE NON PERDE VOLENTIERI"
+sfida = "Accetta solo gare per soldi veri: la sua è una delle cinquecento."
+frase = "Cinquecento libbre-piede. Vuole che gliele ripeta?"
+
+[auto.impresa]
+titolo = "NUMERO DI SERIE"
+testo = "Completare il quarto di miglio sotto i 13,8 secondi tenendo le vernici originali intatte."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.oldcarsweekly.com/features/hurst-olds-1968", "https://en.wikipedia.com/wiki/Oldsmobile_Hurst/Olds", "https://www.hurstolds.com/tips/1968%20Hurst%20Spotters%20tips.pdf", "https://auto.howstuffworks.com/1968-1969-oldsmobile-hurst-olds.htm"]
+note = "Di serie usciva solo argento e nero: le altre vernici sono del listino Oldsmobile, per chi riverniciava. Peso, misure, rapporti, ponte, compressione a memoria. Listino omesso."
+
+[[auto]]
+id = "shelby_gt500_1969"
+nome = "SHELBY GT500 FASTBACK 1969"
+anno = 1969
+allestimento = "428 Cobra Jet Ram Air da 335 hp, 4 marce ravvicinate, ponte 3,50"
+classe = "pony car"
+carattere = "Gran turismo da pony car: lunga di muso, piena di prese d'aria, comoda e pesante. Spinge forte e frena bene, ma davanti porta il peso di tutto il blocco FE."
+dos = [{ gioco = 2, pilota = "JILL", annuncio_usd = 4600 }, { gioco = 2, pilota = "THE KING" }]
+
+[auto.motore]
+sigla = "V8 428 Cobra Jet Ram Air"
+schema = "V8 a valvole in testa, famiglia FE"
+cc = 7014
+cilindri = 8
+compressione = 10.6
+hp = 335
+hp_giri = 5200
+lbft = 440
+lbft_giri = 3400
+alimentazione = "un quadricorpo Holley da 735 con presa Ram Air"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.0]
+ponte = 3.50
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3850
+passo_in = 108.0
+lunghezza_in = 190.6
+larghezza_in = 71.9
+altezza_in = 50.5
+carreggiata_ant_in = 58.5
+carreggiata_post_in = 58.5
+gomme = "E70-15"
+freni = "dischi davanti, tamburi posteriori maggiorati"
+sospensioni = "molle elicoidali davanti, assale rigido a balestre dietro, ammortizzatori Gabriel regolabili"
+
+[auto.mercato]
+prezzo_nuovo_usd = 4709
+prodotte = 1157
+usato_1969_usd = [3900, 4700]
+rarita = 4
+dove = "concessionario Shelby, pronta consegna o appena rientrata"
+
+[auto.officina]
+motori = ["428 Super Cobra Jet con Drag Pack", "427 a media alzata con due quadricorpi", "289 Hi-Po per il peso sul muso", "429 Boss (lavoro da carrozziere)"]
+pezzi = ["collettore Cobra Jet lucidato e Holley più grande", "doppio quadricorpo Holley", "albero a camme della 427", "collettori tubolari Hooker", "scarico centrale libero", "ponte 4,30 Detroit Locker", "barre di rinforzo tra le torri anteriori (Monte Carlo)", "barre di reazione alle balestre", "cerchi Shelby con canale largo", "radiatore dell'olio anteriore"]
+ricambi = ["gomme posteriori", "torri degli ammortizzatori crepate", "condotti e guarnizioni delle prese d'aria", "parti in vetroresina del muso", "frizione"]
+tarature = ["getti dell'Holley e galleggianti", "ammortizzatori Gabriel a tre posizioni", "anticipo iniziale e curva", "gioco del pedale frizione"]
+
+[auto.stile]
+colori = ["NERO GIADA", "VERDE PASTELLO", "BLU ACAPULCO", "BLU GULFSTREAM", "GIALLO GRABBER", "ARANCIO GRABBER", "BIANCO", "ROSSO CANDYAPPLE", "VERDE GRABBER"]
+personalizzazioni = ["fasce laterali Shelby in bianco o nero", "fanali posteriori sequenziali lucidati", "scarico centrale cromato", "cerchi a cinque razze in alluminio", "cofano con le prese in tinta", "fascia sul cofano in nero opaco", "stemmi del cobra", "gomme con filetto bianco"]
+interni = "Plancia avvolgente con strumenti tondi, contagiri, roll bar imbottito e sedili alti in vinile."
+
+[[auto.difetti]]
+cosa = "Vetroresina del muso montata male o crepata"
+segno = "fessure fra cofano, parafanghi e calandra disuguali"
+costo_usd = 120
+
+[[auto.difetti]]
+cosa = "Calore nell'abitacolo e vapor lock"
+segno = "pavimento che scotta e avviamento difficile a motore caldo"
+costo_usd = 50
+
+[[auto.difetti]]
+cosa = "Uso da noleggio della domenica: frizione bruciata"
+segno = "odore al distacco e giri che salgono in terza"
+costo_usd = 110
+
+[[auto.difetti]]
+cosa = "Olio insufficiente nelle curve lunghe"
+segno = "spia o lancetta che cala in appoggio, battito di bielle"
+costo_usd = 220
+
+[auto.rivale]
+nome = "JILL"
+chi = "EREDITIERA CHE CORRE PER NOIA"
+sfida = "Mette in palio tutto quello che hai, nell'ultima corsa: dal semaforo al molo."
+frase = "Ha tutto, è veloce, ed è mia. Per ora basta."
+
+[auto.impresa]
+titolo = "L'ULTIMA CORSA"
+testo = "Battere JILL tre volte di fila, due sul quarto e una sulla strada, senza rotture."
+
+[auto.fonti]
+tecnica = "C"
+prove = "C"
+link = ["https://carmemories.com/shelby-mustang-articles/specifications/1969-70-shelby-mustang.html", "https://www.encycarpedia.com/us/ford/69-shelby-gt500-fastback", "https://musclecarclub.com/shelby-gt500-history-and-specs/", "https://jalopnik.com/2099986/every-car-powered-by-ford-cobra-jet-v8/"]
+note = "Nessuna prova d'epoca letta: omessa (schede moderne danno 0-60 in 6,0 e quarto fra 16 e 17 s). Potenza a 5200 giri, rapporti, ponte, misure e gomme a memoria. prodotte = 1157 fastback indicate per il modello 1969."
+
+[[auto]]
+id = "pontiac_firebird_1969"
+nome = "PONTIAC FIREBIRD 400 1969"
+anno = 1969
+allestimento = "400 Ram Air III da 335 hp, 4 marce Muncie, ponte 3,55"
+classe = "pony car"
+carattere = "Corta, larga e con un 400 che pieno di coppia spinge il muso: divertente, sterzo pronto, coda che scodinzola sullo sconnesso."
+dos = [{ gioco = 2, pilota = "WENDELL", annuncio_usd = 2300 }]
+
+[auto.motore]
+sigla = "V8 400 Ram Air III"
+schema = "V8 a valvole in testa"
+cc = 6554
+cilindri = 8
+compressione = 10.75
+hp = 335
+hp_giri = 5000
+lbft = 430
+lbft_giri = 3400
+alimentazione = "un quadricorpo Rochester Quadrajet con cofano Ram Air"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.0]
+ponte = 3.55
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3550
+passo_in = 108.1
+lunghezza_in = 191.1
+larghezza_in = 73.9
+altezza_in = 49.6
+carreggiata_ant_in = 60.0
+carreggiata_post_in = 60.0
+gomme = "F70-14"
+freni = "tamburi 9,5 in; dischi anteriori a richiesta"
+sospensioni = "molle elicoidali davanti, assale rigido su balestre monofoglia o multifoglia dietro"
+
+[auto.mercato]
+usato_1969_usd = [2300, 3100]
+rarita = 2
+dove = "annuncio sul giornale, primo proprietario"
+
+[auto.officina]
+motori = ["350 HO", "400 Ram Air IV da 345 hp", "428 HO", "428 da corsa con testate Ram Air IV"]
+pezzi = ["collettore d'alluminio Ram Air IV", "testate Ram Air IV a condotti tondi", "albero a camme 068 o 041", "collettori Ram Air o tubolari", "bilancieri a rapporto 1,65", "ponte 3,90 o 4,33 Safe-T-Track", "barre anti-saltellamento", "kit Trans Am: barre antirollio e molle", "cambio M21", "dischi anteriori"]
+ricambi = ["balestre posteriori", "boccole del sottotelaio anteriore", "radiatore e tappo", "frizione", "cuscinetti di biella sopra i 5500"]
+tarature = ["molla di richiamo della valvola d'aria del Quadrajet", "contrappesi dello spinterogeno", "bilancieri idraulici a mezzo giro dal contatto", "presa del cofano e guarnizione"]
+
+[auto.stile]
+colori = ["BIANCO CAMEO", "ROSSO MATADOR", "BLU LIBERTY", "BLU WARWICK", "VERDE VERDORO", "ORO ANTIQUE", "NERO STARLIGHT", "ARGENTO PALLADIUM", "ARANCIO CARNIVAL", "GIALLO GOLDENROD"]
+personalizzazioni = ["contagiri sul cofano", "cofano Ram Air a due prese", "tetto in vinile", "cerchi Rally II", "spoiler posteriore Trans Am", "doppia striscia sul cofano", "paraurti in gomma verniciata in tinta", "fanalini oscurati"]
+interni = "Plancia con strumenti tondi, contagiri sul cofano a richiesta, sedili singoli in vinile."
+
+[[auto.difetti]]
+cosa = "Saltellamento posteriore che ha stirato le balestre"
+segno = "coda bassa da un lato e colpi secchi in partenza"
+costo_usd = 80
+
+[[auto.difetti]]
+cosa = "Sottotelaio anteriore con boccole molli"
+segno = "portiere che cambiano gioco e volante che vibra"
+costo_usd = 70
+
+[[auto.difetti]]
+cosa = "Acqua calda d'estate"
+segno = "tracce di antigelo secco sul radiatore"
+costo_usd = 55
+
+[auto.rivale]
+nome = "WENDELL"
+chi = "CONTABILE CHE NON HA MAI SFIORATO UN GUARDRAIL"
+sfida = "Una gara pulita di giorno, stessa strada, niente contatti."
+frase = "Mai un graffio. Se la riga, la paga lei."
+
+[auto.impresa]
+titolo = "MAI INCIDENTATA"
+testo = "Finire cinque gare di fila senza un solo urto e con la carrozzeria al cento per cento."
+
+[auto.fonti]
+tecnica = "C"
+prove = "C"
+link = ["https://firstgenfirebird.org/firebird-old/1969/ama/ama_page2.html", "https://over-drive-magazine.com/2024/05/22/1969-pontiac-firebird-fact-sheet/", "https://www.supercars.net/blog/all-brands/pontiac/pontiac-firebird-guide/"]
+note = "Quasi tutti i numeri a memoria: nessuna prova d'epoca del Ram Air III non Trans Am, omessa. Listino e produzione omessi."
+
+[[auto]]
+id = "amc_amx_1969"
+nome = "AMC AMX 390 1969"
+anno = 1969
+allestimento = "390 da 315 hp, 4 marce, ponte 3,54"
+classe = "sportiva"
+carattere = "Due soli posti, passo cortissimo e motore grosso: scatta e gira come poche, ma in velocità vuole attenzione perché si mette di traverso presto."
+
+[auto.motore]
+sigla = "V8 390 AMX"
+schema = "V8 a valvole in testa"
+cc = 6392
+cilindri = 8
+compressione = 10.2
+hp = 315
+hp_giri = 4600
+lbft = 425
+lbft_giri = 3200
+alimentazione = "un quadricorpo Carter AFB"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.23, 1.77, 1.35, 1.0]
+ponte = 3.54
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3200
+passo_in = 97.0
+lunghezza_in = 177.2
+larghezza_in = 71.6
+altezza_in = 51.7
+carreggiata_ant_in = 59.7
+carreggiata_post_in = 57.0
+gomme = "E70-14"
+freni = "dischi anteriori a richiesta, tamburi dietro"
+sospensioni = "molle elicoidali davanti, assale rigido a balestre dietro, barre di reazione col Go Package"
+
+[auto.prove]
+quarto_miglio_s = 14.7
+quarto_miglio_mph = 95
+prova_di = "Car Life, 1968"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3297
+prodotte = 8293
+usato_1969_usd = [2400, 3100]
+rarita = 3
+dove = "concessionario AMC"
+
+[auto.officina]
+motori = ["290 di base", "343 quadricorpo", "390 con il collettore a due quadricorpi del gruppo 19", "390 da Super Stock con testate speciali e due Holley"]
+pezzi = ["collettore Edelbrock e doppio quadricorpo", "albero a camme AMC del gruppo 19", "collettori tubolari Doug Thorley", "ponte 4,44 Twin-Grip", "semiassi rinforzati", "frizione Schiefer", "leva Hurst", "molle anteriori rigide e barra più grossa", "cofano con presa d'aria", "dischi anteriori Bendix"]
+ricambi = ["semiassi e chiavetta dei mozzi", "pompa dell'olio", "giunti del cardano corto", "gomme posteriori", "frizione"]
+tarature = ["pompa di ripresa e aste del Carter", "anticipo", "altezza e gioco della pompa dell'olio", "pressione gomme posteriori"]
+
+[auto.stile]
+colori = ["ROSSO MATADOR", "BIANCO FROST", "NERO CLASSIC", "ARANCIO BIG BAD", "VERDE BIG BAD", "BLU BIG BAD", "ARGENTO", "ORO"]
+personalizzazioni = ["colori Big Bad con paraurti verniciati", "fasce da corsa sul cofano e sul tetto", "scarichi laterali", "cerchi Magnum 500", "finti sfoghi d'aria sul cofano", "placca numerata sul cruscotto", "coda nera", "parabrezza con visiera da corsa"]
+interni = "Plancia a due quadranti grandi con contagiri, placca numerata, due sedili e vano per i bagagli dietro."
+
+[[auto.difetti]]
+cosa = "Lubrificazione debole del vecchio disegno della pompa"
+segno = "pressione dell'olio bassa al minimo caldo"
+costo_usd = 70
+
+[[auto.difetti]]
+cosa = "Mozzi posteriori a chiavetta allentati"
+segno = "colpo secco quando si inserisce la marcia o si parte"
+costo_usd = 60
+
+[[auto.difetti]]
+cosa = "Ruggine nei longheroni e nel sottoporta"
+segno = "vernice gonfia sotto le porte"
+costo_usd = 100
+
+[auto.rivale]
+nome = "PORTER"
+chi = "MARINAIO IN LICENZA CON LA PAGA ARRETRATA"
+sfida = "Uno scatto da fermo nel parcheggio del porto, subito, prima che riparta."
+frase = "Due posti. Uno per me e uno per i tuoi soldi."
+
+[auto.impresa]
+titolo = "PASSO CORTO"
+testo = "Percorrere la strada dei tornanti senza testacoda e sotto il tempo della Corvette di PATTY più due secondi."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://en.wikipedia.com/wiki/AMC_AMX", "https://www.amx-perience.com/articles/1968_Car_Life.php", "https://www.ebay.com/motors/blog/the-nearly-forgotten-amc-amx-outshines-its-pony-car-competitors"]
+note = "Peso fra 3100 e 3400 lb secondo le fonti. La prova è sul modello 1968, stesso motore. Coppia, rapporti, ponte, misure, listino e produzione (totale 1969) a memoria."
+
+[[auto]]
+id = "ford_mustang_mach_1_1969"
+nome = "FORD MUSTANG MACH 1 1969"
+anno = 1969
+allestimento = "428 Super Cobra Jet, Drag Pack, 4 marce, ponte 3,91"
+classe = "pony car"
+carattere = "Quasi il sessanta per cento del peso davanti: in rettilineo è un proiettile se le gomme reggono, in curva vuole andare dritta."
+
+[auto.motore]
+sigla = "V8 428 Super Cobra Jet"
+schema = "V8 a valvole in testa, famiglia FE"
+cc = 7014
+cilindri = 8
+compressione = 10.5
+hp = 335
+hp_giri = 5200
+lbft = 440
+lbft_giri = 3400
+alimentazione = "un quadricorpo Holley da 735 con presa Shaker"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.0]
+ponte = 3.91
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3600
+passo_in = 108.0
+lunghezza_in = 187.4
+larghezza_in = 71.8
+altezza_in = 50.3
+carreggiata_ant_in = 58.5
+carreggiata_post_in = 58.5
+gomme = "F70-14"
+freni = "tamburi; dischi anteriori a richiesta"
+sospensioni = "molle elicoidali davanti, balestre dietro con ammortizzatori sfalsati"
+
+[auto.prove]
+quarto_miglio_s = 14.9
+quarto_miglio_mph = 96
+prova_di = "Car Life, marzo 1969 (428 Cobra Jet)"
+
+[auto.mercato]
+usato_1969_usd = [2900, 3700]
+rarita = 3
+dove = "lotto dell'usato"
+
+[auto.officina]
+motori = ["351 Windsor", "390 S", "428 Cobra Jet normale", "427 da gara a sei bulloni"]
+pezzi = ["albero a camme più spinto con molle doppie", "collettori Hooker", "collettore doppio quadricorpo", "ponte 4,30 Detroit Locker", "barre di reazione Traction Master", "molle anteriori da accelerazione 90/10", "batteria nel baule", "cofano in vetroresina", "cambio a innesti rinforzati Hurst"]
+ricambi = ["gomme posteriori", "torri anteriori e braccetti", "frizione", "supporti motore", "bielle e bronzine se tirato"]
+tarature = ["getti secondari dell'Holley", "anticipo totale", "ammortizzatori anteriori molli", "pressione delle gomme dietro"]
+
+[auto.stile]
+colori = ["NERO RAVEN", "BIANCO WIMBLEDON", "ROSSO CANDYAPPLE", "BLU ACAPULCO", "BLU GULFSTREAM", "ARANCIO CALYPSO CORAL", "GIALLO BRIGHT", "VERDE BLACK JADE", "GRIGIO SILVER JADE"]
+personalizzazioni = ["presa Shaker che esce dal cofano", "cofano nero opaco", "spoiler posteriore regolabile", "persiane sul lunotto", "fasce Mach 1 sui fianchi", "perni del cofano", "cerchi cromati Magnum", "tappo benzina a sgancio"]
+interni = "Plancia a doppia palpebra in finto legno, sedili avvolgenti, contagiri a destra e volante a tre razze."
+
+[[auto.difetti]]
+cosa = "Torri degli ammortizzatori crepate"
+segno = "pieghe nella lamiera accanto al motore e camber sfasato"
+costo_usd = 120
+
+[[auto.difetti]]
+cosa = "Gomme e ponte maltrattati in concessionaria"
+segno = "battistrada finito dietro con poche miglia"
+costo_usd = 100
+
+[[auto.difetti]]
+cosa = "Lamiera e stucco sotto il lunotto del fastback"
+segno = "acqua nel baule e bordo del vetro arrugginito"
+costo_usd = 60
+
+[[auto.difetti]]
+cosa = "Surriscaldamento col radiatore piccolo"
+segno = "ebollizione dopo due passaggi ravvicinati"
+costo_usd = 60
+
+[auto.rivale]
+nome = "CHET"
+chi = "BENZINAIO CHE SPENDE TUTTO IN SLICK"
+sfida = "Vieni al rettilineo del canale: burnout, semaforo, quarto."
+frase = "Se gira le gomme, ho già vinto io."
+
+[auto.impresa]
+titolo = "DRAG PACK"
+testo = "Staccare un quarto sotto i 13,8 secondi con gomme da strada."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.curbsideclassic.com/vintage-reviews/1960s-vintage-reviews/ford-brands-1960s-vintage-reviews/vintage-car-life-review-1969-ford-mustang-428-mach-1-faster-than-a-hemi", "https://www.curbsideclassic.com/vintage-reviews/vintage-cd-review-1969-mustang-mach1-428-cobra-jet-59-3-of-its-weight-on-the-front-wheels", "https://auto.howstuffworks.com/1969-ford-mustang-grande-mach-1.htm"]
+note = "La prova è sul Cobra Jet senza Drag Pack. Car and Driver misurò il 59,3 per cento davanti. Peso, misure, rapporti a memoria; listino e produzione dell'allestimento omessi."
+
+[[auto]]
+id = "plymouth_road_runner_1969"
+nome = "PLYMOUTH ROAD RUNNER 1969"
+anno = 1969
+allestimento = "383 da 335 hp, 4 marce A833, ponte 4,10"
+classe = "muscle"
+carattere = "Muscle spartana da operaio: panchetta, moquette economica, molto motore per il prezzo e il clacson che fa bip bip."
+
+[auto.motore]
+sigla = "V8 383 Road Runner"
+schema = "V8 a valvole in testa, blocco B"
+cc = 6276
+cilindri = 8
+compressione = 10.0
+hp = 335
+hp_giri = 5200
+lbft = 425
+lbft_giri = 3400
+alimentazione = "un quadricorpo Carter AVS"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.66, 1.91, 1.39, 1.0]
+ponte = 4.10
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3540
+passo_in = 116.0
+lunghezza_in = 202.7
+larghezza_in = 76.4
+altezza_in = 52.7
+carreggiata_ant_in = 59.5
+carreggiata_post_in = 59.2
+gomme = "F70-14"
+freni = "tamburi 11 in rinforzati; dischi anteriori a richiesta"
+sospensioni = "barre di torsione davanti, assale rigido a balestre dietro"
+
+[auto.prove]
+quarto_miglio_s = 14.35
+quarto_miglio_mph = 101.58
+prova_di = "Motor Trend, 1969"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2945
+prodotte = 81125
+usato_1969_usd = [2200, 2900]
+rarita = 1
+dove = "lotto dell'usato"
+
+[auto.officina]
+motori = ["440 quadricorpo", "440 Six Barrel A12", "426 Hemi"]
+pezzi = ["cofano Air Grabber", "collettore Edelbrock a tre doppio corpo", "albero a camme dell'Hemi stradale adattato", "collettori Hooker", "ponte Dana 60", "frizione da 11 in", "balestre Super Stock", "ammortizzatori anteriori 90/10", "cerchi d'acciaio neri da 15", "rimozione dell'antirombo"]
+ricambi = ["leveraggi del cambio", "cuscinetti a sfere del ponte", "tamburi", "boccole delle barre di torsione", "pompa dell'acqua"]
+tarature = ["barre di torsione per l'altezza", "getti e aste del Carter", "anticipo iniziale alto", "gioco dei leveraggi del cambio"]
+
+[auto.stile]
+colori = ["ROSSO SCORCH", "GIALLO SUNFIRE", "BIANCO ALPINE", "NERO", "BLU B5", "VERDE FOREST", "BRONZO SIGNET", "BLU JAMAICA"]
+personalizzazioni = ["decalcomanie dell'uccello corridore", "cofano nero opaco", "coprimozzi tolti", "tetto in vinile", "presa d'aria Air Grabber con i denti dipinti", "numero di classe sul vetro", "posteriore alzato", "clacson bip bip rifatto a nuovo"]
+interni = "Panchetta in vinile, strumenti essenziali a nastro, leva lunga a pavimento e niente di superfluo."
+
+[[auto.difetti]]
+cosa = "Leveraggi del cambio che si impuntano"
+segno = "seconda e terza bloccate dopo una cambiata violenta"
+costo_usd = 45
+
+[[auto.difetti]]
+cosa = "Ruggine dei passaruota posteriori e del baule"
+segno = "lamiera che sfoglia dietro le ruote"
+costo_usd = 90
+
+[[auto.difetti]]
+cosa = "Finiture povere e scricchiolii"
+segno = "pannelli che vibrano, sedile che ondeggia"
+costo_usd = 30
+
+[auto.rivale]
+nome = "EARL"
+chi = "OPERAIO DEL CANTIERE NAVALE"
+sfida = "Il venerdì sera, paga in tasca, tre semafori di fila."
+frase = "Bip bip. Poi non mi senti più."
+
+[auto.impresa]
+titolo = "IL VENERDÌ DI PAGA"
+testo = "Vincere tre gare di semaforo spendendo in officina meno di 150 dollari."
+
+[auto.fonti]
+tecnica = "B"
+prove = "B"
+link = ["https://www.forabodiesonly.com/mopar/posts/1970188045/", "https://www.slashgear.com/1543039/all-about-1969-plymouth-road-runner-engines", "https://www.wikipedia.org/wiki/Plymouth_Roadrunner"]
+note = "prodotte = tutte le Road Runner 1969. Peso da un elenco di appassionati. Potenza a 5200 giri, rapporti e misure a memoria."
+
+[[auto]]
+id = "pontiac_gto_judge_1969"
+nome = "PONTIAC GTO THE JUDGE 1969"
+anno = 1969
+allestimento = "400 Ram Air III da 366 hp, 4 marce, ponte 3,55"
+classe = "muscle"
+carattere = "La GTO in costume da circo: media pesante e ben educata, coppia piena a tutti i regimi, un po' molle sulle curve strette."
+
+[auto.motore]
+sigla = "V8 400 Ram Air III"
+schema = "V8 a valvole in testa"
+cc = 6554
+cilindri = 8
+compressione = 10.75
+hp = 366
+hp_giri = 5100
+lbft = 445
+lbft_giri = 3600
+alimentazione = "un quadricorpo Rochester Quadrajet con prese sul cofano"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.0]
+ponte = 3.55
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3700
+passo_in = 112.0
+lunghezza_in = 201.2
+larghezza_in = 75.8
+altezza_in = 52.3
+carreggiata_ant_in = 61.0
+carreggiata_post_in = 60.0
+gomme = "G70-14"
+freni = "tamburi 9,5 in; dischi anteriori a richiesta"
+sospensioni = "molle elicoidali sulle quattro, assale rigido con quattro bracci"
+
+[auto.prove]
+da_0_a_60_s = 6.6
+quarto_miglio_s = 14.53
+quarto_miglio_mph = 99.7
+prova_di = "Car Life, GTO 400 Ram Air 4 marce, 1969"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3161
+prodotte = 6833
+usato_1969_usd = [2900, 3600]
+rarita = 3
+dove = "concessionario, reparto usato"
+
+[auto.officina]
+motori = ["400 base da 350 hp", "400 Ram Air IV", "428 HO della Grand Prix"]
+pezzi = ["collettore e albero Ram Air IV", "collettori tubolari", "contagiri sul cofano e Ram Air aperto", "ponte 3,90 o 4,33", "cambio M21 ravvicinato", "bracci posteriori scatolati", "barra antirollio posteriore", "ammortizzatori da accelerazione", "frizione rinforzata"]
+ricambi = ["ingranaggio della distribuzione in nylon", "guarnizioni dei coperchi valvole", "frizione", "gomme posteriori", "attacchi dei bracci posteriori"]
+tarature = ["valvola d'aria del Quadrajet", "curva d'anticipo", "registro dei bilancieri", "guarnizione delle prese sul cofano"]
+
+[auto.stile]
+colori = ["ARANCIO CARIOCA", "BIANCO CAMEO", "ROSSO MATADOR", "BLU LIBERTY", "BLU WARWICK", "VERDE VERDORO", "NERO STARLIGHT", "ARGENTO PALLADIUM"]
+personalizzazioni = ["decalcomanie The Judge", "fasce tricolori sopra i parafanghi", "alettone in coda a tutta larghezza", "calandra nera", "fari a scomparsa", "cerchi Rally II senza cornice", "contagiri sul cofano", "paraurti anteriore Endura verniciato"]
+interni = "Plancia in finto legno con tre quadranti, sedili singoli, leva Hurst a T in consolle."
+
+[[auto.difetti]]
+cosa = "Ingranaggio di distribuzione in nylon sgretolato"
+segno = "anticipo instabile e pezzetti bianchi nella coppa"
+costo_usd = 75
+
+[[auto.difetti]]
+cosa = "Fari a scomparsa pigri per perdite di depressione"
+segno = "una palpebra resta indietro"
+costo_usd = 35
+
+[[auto.difetti]]
+cosa = "Longheroni posteriori arrugginiti sotto il baule"
+segno = "scaglie vicino agli attacchi dei bracci"
+costo_usd = 130
+
+[auto.rivale]
+nome = "CLAY"
+chi = "DISC JOCKEY DELLA RADIO LOCALE"
+sfida = "Vuole che la radio racconti la gara: corre davanti al drive-in, con il pubblico."
+frase = "La corte è aperta. Ti condanno a mangiare polvere."
+
+[auto.impresa]
+titolo = "LA SENTENZA"
+testo = "Vincere davanti al drive-in cinque sfide di fila senza perdere un libretto."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://auto.howstuffworks.com/1969-pontiac-gto-judge.htm", "https://www.motorious.com/articles/news/1969-pontiac-gto-judge-still-rules-the-streets-in-san-diego", "https://musclecarsillustrated.com/pontiac-gto-judge-1969-1970-1971/"]
+note = "La prova è su una GTO Ram Air non Judge; per la Judge le fonti vanno da 13,88 a 14,77 s. Peso, misure, rapporti e listino (GTO più pacchetto) a memoria."
+
+[[auto]]
+id = "dodge_super_bee_1969"
+nome = "DODGE SUPER BEE 440 SIX PACK 1969"
+anno = 1969
+allestimento = "440 Six Pack A12 da 390 hp, TorqueFlite, Dana 60 da 4,10"
+classe = "muscle"
+carattere = "Un pezzo da dragstrip venduto con la targa: cofano nero che si solleva a mano, ruote nude e una botta di coppia quando si aprono i tre carburatori."
+
+[auto.motore]
+sigla = "V8 440 Six Pack"
+schema = "V8 a valvole in testa, blocco RB"
+cc = 7206
+cilindri = 8
+compressione = 10.5
+hp = 390
+hp_giri = 4700
+lbft = 490
+lbft_giri = 3200
+alimentazione = "tre doppio corpo Holley su collettore Edelbrock"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.0]
+ponte = 4.10
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3800
+passo_in = 117.0
+lunghezza_in = 206.6
+larghezza_in = 76.7
+altezza_in = 54.0
+carreggiata_ant_in = 59.5
+carreggiata_post_in = 59.2
+gomme = "G70-15"
+freni = "tamburi 11 in rinforzati"
+sospensioni = "barre di torsione rigide davanti, assale Dana su balestre da Hemi dietro"
+
+[auto.prove]
+quarto_miglio_s = 13.8
+quarto_miglio_mph = 104.2
+prova_di = "Car Life, 1969 (automatica), citata da Classic & Sports Car"
+
+[auto.mercato]
+prodotte = 1907
+usato_1969_usd = [3200, 4100]
+rarita = 4
+dove = "concessionario, fondo magazzino"
+
+[auto.officina]
+motori = ["383 Magnum della Super Bee normale", "440 Magnum quadricorpo", "426 Hemi"]
+pezzi = ["cofano di vetroresina con perni (già montato, ricambio da pista)", "albero a camme Mopar Purple da gara", "collettori Hooker", "scarico a tubi liberi", "convertitore ad alto stallo", "ponte 4,56", "slick con cerchi da 15", "ammortizzatori anteriori 90/10", "barra di reazione sulla balestra destra", "batteria nel baule"]
+ricambi = ["molle e punterie con la camma spinta", "gomme posteriori", "guarnizioni e membrane dei carburatori laterali", "perni e cerniere del cofano", "tamburi"]
+tarature = ["apertura a depressione dei due carburatori esterni (molla)", "getti del carburatore centrale", "anticipo totale", "precarico delle barre di torsione"]
+
+[auto.stile]
+colori = ["ROSSO VITAMINA C", "GIALLO BANANA", "VERDE BRIGHT", "ROSSO SCURO METALLIZZATO", "BIANCO", "NERO", "BLU B5", "ARANCIO HEMI"]
+personalizzazioni = ["cofano nero opaco con scritta Six Pack", "medaglione dell'ape", "fascia sulla coda", "cerchi d'acciaio neri con dadi cromati", "senza coprimozzi", "numeri di classe in gesso sui vetri", "posteriore alto", "cofano tenuto in tinta per non farsi notare"]
+interni = "Panchetta in vinile, plancia Coronet a strumenti tondi, contagiri a richiesta e leva sul tunnel."
+
+[[auto.difetti]]
+cosa = "Carburatori laterali sporchi o fuori sincrono"
+segno = "buco quando si affonda e odore di benzina cruda"
+costo_usd = 70
+
+[[auto.difetti]]
+cosa = "Cofano a sgancio crepato"
+segno = "crepe attorno ai quattro perni e vibrazione in velocità"
+costo_usd = 120
+
+[[auto.difetti]]
+cosa = "Vita da garaetta: ponte e convertitore spremuti"
+segno = "ululato dal differenziale e gomma fusa nei passaruota"
+costo_usd = 150
+
+[[auto.difetti]]
+cosa = "Camma nuova rovinata da rodaggio sbagliato"
+segno = "ticchettio e un cilindro pigro al minimo"
+costo_usd = 160
+
+[auto.rivale]
+nome = "SKEETER"
+chi = "GOMMISTA DA DOMENICA IN PISTA"
+sfida = "Quarto di miglio soltanto, con il cofano appoggiato al muro."
+frase = "Curve? Quali curve? Io vado dritto."
+
+[auto.impresa]
+titolo = "TRE PER DUE"
+testo = "Scendere sotto i 13,6 secondi sul quarto dopo aver registrato da sé i tre carburatori."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.classicandsportscar.com/node/47846", "https://www.dodgegarage.com/news/article/product/2018/12/they-are-not-race-cars", "https://musclecars.howstuffworks.com/classic-muscle-cars/1969-dodge-super-bee-six-pack.htm"]
+note = "Ponte 4,10 di serie anche con l'automatico. Peso, misure e compressione a memoria. Opzione A12 a circa 463 $ sul listino base: prezzo complessivo omesso."
+
+[[auto]]
+id = "chevrolet_el_camino_ss_1969"
+nome = "CHEVROLET EL CAMINO SS 396 1969"
+anno = 1969
+allestimento = "396 da 325 hp, Turbo Hydra-Matic 400, ponte 3,31"
+classe = "furgone"
+carattere = "Mezza Chevelle e mezzo furgone: coda vuota e leggera che slitta facilmente, ma col cassone carico diventa un'altra auto."
+
+[auto.motore]
+sigla = "V8 396 Turbo-Jet"
+schema = "V8 a valvole in testa, big block"
+cc = 6489
+cilindri = 8
+compressione = 10.25
+hp = 325
+hp_giri = 4800
+lbft = 410
+lbft_giri = 3200
+alimentazione = "un quadricorpo Rochester"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.48, 1.48, 1.0]
+ponte = 3.31
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3800
+passo_in = 116.0
+lunghezza_in = 206.8
+larghezza_in = 76.0
+altezza_in = 54.4
+carreggiata_ant_in = 59.0
+carreggiata_post_in = 59.0
+gomme = "F70-14"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali sulle quattro, ammortizzatori posteriori ad aria"
+
+[auto.prove]
+da_0_a_60_s = 7.4
+quarto_miglio_s = 15.7
+quarto_miglio_mph = 90
+prova_di = "Motor Trend, 1969 (396 da 325 hp)"
+
+[auto.mercato]
+prodotte = 48385
+usato_1969_usd = [2500, 3300]
+rarita = 2
+dove = "annuncio sul giornale, piccolo impresario"
+
+[auto.officina]
+motori = ["307 o 350 da lavoro", "396 L34 da 350 hp", "396 L78 da 375 hp", "427 L72 da ordine speciale"]
+pezzi = ["collettore d'alluminio e Holley", "albero a camme L78", "collettori tubolari", "kit di cambiata sul TH400", "ponte 4,10 Positraction", "cambio Muncie 4 marce al posto dell'automatico", "sacchi di zavorra o batteria nel cassone", "bracci posteriori scatolati", "compressore per gli ammortizzatori ad aria", "cerchi SS larghi"]
+ricambi = ["gomme posteriori", "ammortizzatori ad aria e tubicini", "paraurti e sponda del cassone", "giunti cardanici", "modulatore del TH400"]
+tarature = ["pressione degli ammortizzatori posteriori secondo il carico", "valvola d'aria del Quadrajet", "cavo del kickdown", "anticipo"]
+
+[auto.stile]
+colori = ["BIANCO DOVER", "NERO TUXEDO", "ROSSO GARNET", "BLU LE MANS", "BLU DUSK", "VERDE FATHOM", "ARGENTO CORTEZ", "ARANCIO HUGGER", "GIALLO DAYTONA"]
+personalizzazioni = ["copertura rigida del cassone", "coperta di vinile a bottoni", "fasce sul cofano e sulla coda", "cofano a induzione", "cerchi Cragar", "cassone rivestito in legno", "fiamme sui parafanghi", "insegna dipinta sulla portiera"]
+interni = "Abitacolo da Chevelle con panchetta o sedili singoli, spazio dietro lo schienale per gli attrezzi."
+
+[[auto.difetti]]
+cosa = "Ruggine nel pianale del cassone"
+segno = "ondulazioni che si sfondano col cacciavite"
+costo_usd = 110
+
+[[auto.difetti]]
+cosa = "Ammortizzatori ad aria che perdono"
+segno = "coda seduta da un lato la mattina"
+costo_usd = 35
+
+[[auto.difetti]]
+cosa = "Usato da lavoro: telaio e balestre del gancio"
+segno = "fori nel paraurti e telaio con saldature fresche"
+costo_usd = 90
+
+[auto.rivale]
+nome = "NORM"
+chi = "IDRAULICO CON I TUBI ANCORA NEL CASSONE"
+sfida = "Gara a pieno carico: chi arriva senza perdere la merce."
+frase = "Lavora di giorno e corre di sera, come me."
+
+[auto.impresa]
+titolo = "CONSEGNA URGENTE"
+testo = "Portare un motore V8 nel cassone da un'officina all'altra entro il tempo senza superare gli urti consentiti."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.musclecarfacts.com/chevrolet-el-camino/233-1969-el-camino", "https://www.conceptcarz.com/w7057/chevrolet-el-camino.aspx"]
+note = "La prova non dice il cambio. Misure, rapporti, coppia, peso a memoria (una fonte dà lunghezza 201,6 e passo 117,1). prodotte = tutte le El Camino 1969; listino omesso."
+
+[[auto]]
+id = "plymouth_barracuda_1969"
+nome = "PLYMOUTH BARRACUDA FORMULA S 340 1969"
+anno = 1969
+allestimento = "340 da 275 hp, fastback, 4 marce, ponte 3,23"
+classe = "pony car"
+carattere = "La più equilibrata delle compatte: piccolo blocco vivace, lunotto enorme, assetto Formula S che sulle strade storte fa la differenza."
+
+[auto.motore]
+sigla = "V8 340 LA"
+schema = "V8 a valvole in testa, small block"
+cc = 5562
+cilindri = 8
+compressione = 10.5
+hp = 275
+hp_giri = 5000
+lbft = 340
+lbft_giri = 3200
+alimentazione = "un quadricorpo Carter AVS"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.66, 1.91, 1.39, 1.0]
+ponte = 3.23
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3350
+passo_in = 108.0
+lunghezza_in = 192.8
+larghezza_in = 69.6
+altezza_in = 52.8
+carreggiata_ant_in = 57.4
+carreggiata_post_in = 55.6
+gomme = "E70-14"
+freni = "tamburi 10 in; dischi anteriori a richiesta"
+sospensioni = "barre di torsione maggiorate davanti, balestre rinforzate dietro, barra antirollio"
+
+[auto.prove]
+da_0_a_60_s = 7.1
+quarto_miglio_s = 14.93
+quarto_miglio_mph = 96.6
+prova_di = "Car Life, 1968 (modello dell'anno prima)"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2999
+prodotte = 1431
+usato_1969_usd = [2300, 3000]
+rarita = 3
+dove = "concessionario, reparto usato"
+
+[auto.officina]
+motori = ["318", "383 Super Commando", "440 della 'Cuda da ordine speciale", "426 Hemi da Super Stock"]
+pezzi = ["collettore Edelbrock e Carter più grande", "albero a camme a punterie meccaniche", "collettori a quattro tubi", "ponte 3,91 Sure Grip", "dischi anteriori Kelsey-Hayes", "barre di torsione da competizione", "rapporto sterzo veloce", "ammortizzatori Koni", "cerchi larghi da 15", "paraurti e cofano alleggeriti"]
+ricambi = ["boccole del biellismo di sterzo", "guarnizione del lunotto", "frizione", "pompa dell'acqua", "tamburi anteriori"]
+tarature = ["convergenza e incidenza", "altezza con le barre di torsione", "molla del secondario del Carter", "anticipo"]
+
+[auto.stile]
+colori = ["ROSSO SCORCH", "GIALLO SUNFIRE", "BIANCO ALPINE", "NERO", "BLU JAMAICA", "VERDE LIMELIGHT", "BRONZO SIGNET", "ARGENTO"]
+personalizzazioni = ["doppio filetto Formula S", "stemmi Formula S", "cofano con prese finte 340", "fascia Mod Top floreale sul tetto in vinile", "cerchi Rallye", "tappo benzina a sgancio", "fari supplementari da rally", "coda nera"]
+interni = "Plancia a quadranti tondi, sedili singoli, consolle e sedile posteriore ribaltabile sotto il grande lunotto."
+
+[[auto.difetti]]
+cosa = "Infiltrazioni dal lunotto del fastback"
+segno = "moquette posteriore che sa di muffa"
+costo_usd = 40
+
+[[auto.difetti]]
+cosa = "Ruggine sui parafanghi posteriori"
+segno = "bolle sopra l'arco ruota"
+costo_usd = 85
+
+[[auto.difetti]]
+cosa = "Tiranti e boccole di sterzo stanchi"
+segno = "gioco al volante e gomme anteriori consumate a dente di sega"
+costo_usd = 50
+
+[auto.rivale]
+nome = "JOAN"
+chi = "MAESTRA CHE FA I RALLY LA DOMENICA"
+sfida = "La strada dei canyon, andata e ritorno: conta la mano, non i cavalli."
+frase = "Tu hai il motore. Io ho studiato le curve."
+
+[auto.impresa]
+titolo = "COMPITI IN CLASSE"
+testo = "Completare la strada dei canyon senza mai uscire dall'asfalto e senza toccare i freni più di dieci volte."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.sportscarmarket.com/?p=768115", "https://forabodiesonly.com/mopar/threads/the-quickest-a-body-small-blocks.287935/page-2", "https://curbsideclassic.com/vintage-reviews/1960s-vintage-reviews/chrysler-brands-1960s-vintage-reviews/vintage-cl-road-test-1968-plymouth-barracuda-340-s-best-yet-of-the-barracuda-brigade"]
+note = "Produzione e listino da un annuncio di rivenditore. Peso stimato (spedizione circa 3144 lb). Rapporti, ponte, misure a memoria."
+
+[[auto]]
+id = "amc_javelin_1969"
+nome = "AMC JAVELIN SST 390 1969"
+anno = 1969
+allestimento = "SST, 390 da 315 hp, Go Package, 4 marce, ponte 3,54"
+classe = "pony car"
+carattere = "La pony car fuori dal coro: quattro posti veri, motore generoso e freni a disco col Go Package; meno grintosa della sorella corta, più stabile."
+
+[auto.motore]
+sigla = "V8 390"
+schema = "V8 a valvole in testa"
+cc = 6392
+cilindri = 8
+compressione = 10.2
+hp = 315
+hp_giri = 4600
+lbft = 425
+lbft_giri = 3200
+alimentazione = "un quadricorpo Carter AFB"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.23, 1.77, 1.35, 1.0]
+ponte = 3.54
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3350
+passo_in = 109.0
+lunghezza_in = 189.2
+larghezza_in = 71.9
+altezza_in = 51.8
+carreggiata_ant_in = 57.9
+carreggiata_post_in = 57.0
+gomme = "E70-14"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali davanti, assale rigido a balestre dietro, barra anteriore maggiorata"
+
+[auto.prove]
+da_0_a_60_s = 7.6
+quarto_miglio_s = 15.2
+quarto_miglio_mph = 91.9
+prova_di = "Car and Driver, marzo 1968"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2633
+usato_1969_usd = [2100, 2800]
+rarita = 3
+dove = "concessionario AMC"
+
+[auto.officina]
+motori = ["232 sei in linea", "290", "343 quadricorpo", "390 con doppio quadricorpo del gruppo 19"]
+pezzi = ["collettore Edelbrock R4B e Holley", "albero a camme del gruppo 19", "collettori Doug Thorley", "ponte 4,10 o 4,44 Twin-Grip", "kit da Trans-Am: spoiler sul tetto", "barre di reazione", "leva Hurst", "frizione da competizione", "molle anteriori rigide"]
+ricambi = ["pompa dell'olio", "pompa della benzina", "boccole dello sterzo", "semiassi con chiavetta", "marmitte"]
+tarature = ["getti e aste del carburatore", "anticipo", "gioco della frizione", "convergenza"]
+
+[auto.stile]
+colori = ["ROSSO MATADOR", "BIANCO FROST", "NERO CLASSIC", "ARANCIO BIG BAD", "VERDE BIG BAD", "BLU BIG BAD", "ARGENTO", "VERDE HUNTER"]
+personalizzazioni = ["colori Big Bad", "strisce a C sui fianchi", "spoiler sul tetto", "cofano con due finte prese", "tetto in vinile", "cerchi Magnum 500", "scarichi laterali", "calandra nera"]
+interni = "Plancia imbottita, sedili avvolgenti, contagiri sul piantone e volante sportivo a tre razze."
+
+[[auto.difetti]]
+cosa = "Pompa dell'olio che perde pressione"
+segno = "spia che lampeggia al minimo a caldo"
+costo_usd = 65
+
+[[auto.difetti]]
+cosa = "Ruggine nei parafanghi anteriori e sottoporta"
+segno = "bolle dietro le ruote davanti"
+costo_usd = 95
+
+[[auto.difetti]]
+cosa = "Finiture che si staccano"
+segno = "fruscii dai vetri e pannelli lenti"
+costo_usd = 25
+
+[auto.rivale]
+nome = "MURRAY"
+chi = "VENDITORE DI ASPIRAPOLVERE CON L'ORGOGLIO FERITO"
+sfida = "Sostiene che la marca che tutti deridono batte la tua sulla strada provinciale."
+frase = "Ridi pure. Ridevano anche quando vendevo porta a porta."
+
+[auto.impresa]
+titolo = "LA SFAVORITA"
+testo = "Battere una Mustang, una Camaro e una Firebird nello stesso fine settimana."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://javelinamx.com/javhome/articles/shotout1.htm", "https://blog.consumerguide.com/photo-feature-1969-amc-javelin-sst/", "https://Www.wikipedia.org/wiki/AMC_Javelin"]
+note = "Prova del marzo 1968, stesso motore. Listino SST base, peso, rapporti, ponte e misure a memoria."
+
+[[auto]]
+id = "mercury_cyclone_spoiler_1969"
+nome = "MERCURY CYCLONE SPOILER II 1969"
+anno = 1969
+allestimento = "Muso lungo da omologazione, 351 Windsor da 290 hp, automatico al volante, ponte 3,25"
+classe = "muscle"
+carattere = "Nata per gli ovali: muso allungato e calandra a filo che oltre le cento miglia fanno il lavoro dei cavalli. In città è lunga e goffa."
+
+[auto.motore]
+sigla = "V8 351 Windsor 4V"
+schema = "V8 a valvole in testa, small block"
+cc = 5752
+cilindri = 8
+compressione = 10.7
+hp = 290
+hp_giri = 4800
+lbft = 385
+lbft_giri = 3200
+alimentazione = "un quadricorpo Autolite"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.46, 1.46, 1.0]
+ponte = 3.25
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3750
+passo_in = 116.0
+lunghezza_in = 208.0
+larghezza_in = 74.5
+altezza_in = 53.0
+carreggiata_ant_in = 58.8
+carreggiata_post_in = 58.5
+gomme = "F70-14"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali davanti, assale rigido a balestre dietro"
+
+[auto.mercato]
+prodotte = 503
+usato_1969_usd = [3200, 4000]
+rarita = 5
+dove = "concessionario di provincia, invenduta"
+
+[auto.officina]
+motori = ["302 da turismo", "390", "428 Cobra Jet", "429 Boss dei superspeedway"]
+pezzi = ["collettore d'alluminio e Holley", "albero a camme più spinto", "collettori tubolari", "cambio toploader a 4 marce a pavimento", "ponte 3,00 da velocità massima", "molle abbassate da stock car", "ammortizzatori pesanti", "radiatore maggiorato", "cerchi d'acciaio larghi"]
+ricambi = ["calandra e pannelli del muso (su misura)", "radiatore, che respira poco da fermo", "gomme ad alta velocità", "boccole delle balestre", "guarnizioni del carburatore"]
+tarature = ["getti per la velocità lanciata", "anticipo", "convergenza per i lunghi rettilinei", "kickdown del C6"]
+
+[auto.stile]
+colori = ["BIANCO CON TETTO ROSSO", "BIANCO CON TETTO BLU", "ROSSO CALYPSO", "BLU PRESIDENTIAL", "NERO RAVEN", "GIALLO BRIGHT"]
+personalizzazioni = ["livrea a due colori da corsa", "firma di un pilota dipinta sulla fiancata (inventata)", "alettone in coda", "numeri da stock car", "cerchi neri senza coppe", "perni sul cofano", "paraurti anteriore tagliato a filo", "roll bar a vista"]
+interni = "Panchetta anteriore in vinile, leva al volante e strumenti da berlina: l'aria da corsa finisce al parabrezza."
+
+[[auto.difetti]]
+cosa = "Muso saldato a mano con stucco abbondante"
+segno = "linee di giunzione che affiorano sui parafanghi"
+costo_usd = 130
+
+[[auto.difetti]]
+cosa = "Raffreddamento scarso a bassa velocità"
+segno = "lancetta alta in coda al drive-in"
+costo_usd = 50
+
+[[auto.difetti]]
+cosa = "Ruggine ai passaruota posteriori"
+segno = "scaglie dentro il baule ai lati"
+costo_usd = 85
+
+[auto.rivale]
+nome = "LEE"
+chi = "COLLAUDATORE SENZA PIÙ UNA SCUDERIA"
+sfida = "La sfida è sul lago asciutto: velocità massima, un tentativo a testa."
+frase = "Sotto le cento non mi sveglio nemmeno."
+
+[auto.impresa]
+titolo = "ARIA DA SUPERSPEEDWAY"
+testo = "Raggiungere le 135 miglia orarie sul lago asciutto."
+
+[auto.fonti]
+tecnica = "C"
+prove = "C"
+link = ["https://en.wikipedia.com/wiki/Mercury_Cyclone_Spoiler_II", "https://musclecars.howstuffworks.com/classic-muscle-cars/1969-mercury-cyclone-spoiler-ii.htm", "https://www.talladegaspoilerregistry.com/2019/07/01/1969-mercury-cyclone-spoiler-ii/trackback/"]
+note = "Nessuna prova d'epoca trovata. Coppia, compressione, rapporti, ponte, peso e misure a memoria. Le due versioni firmate portavano nomi di piloti veri: nel gioco vanno omessi. Listino omesso."
+
+[[auto]]
+id = "chevrolet_camaro_z28_1969"
+nome = "CHEVROLET CAMARO Z/28 1969"
+anno = 1969
+allestimento = "302 DZ da 290 hp, Muncie 4 marce, ponte 3,73"
+classe = "pony car"
+carattere = "Un motore da Trans-Am sotto la targa: sotto i quattromila dorme, oltre canta fino a settemila. Frena e gira meglio di tutte le americane in lista."
+
+[auto.motore]
+sigla = "V8 302 DZ"
+schema = "V8 a valvole in testa, small block da alti giri"
+cc = 4949
+cilindri = 8
+compressione = 11.0
+hp = 290
+hp_giri = 5800
+lbft = 290
+lbft_giri = 4200
+alimentazione = "un quadricorpo Holley da 780"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.64, 1.27, 1.0]
+ponte = 3.73
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3296
+passo_in = 108.0
+lunghezza_in = 186.0
+larghezza_in = 74.0
+altezza_in = 51.1
+carreggiata_ant_in = 59.6
+carreggiata_post_in = 59.5
+gomme = "E70-15"
+freni = "dischi davanti, tamburi dietro; quattro dischi a richiesta"
+sospensioni = "molle elicoidali davanti, balestre multifoglia rigide dietro, barra antirollio"
+
+[auto.prove]
+quarto_miglio_s = 15.12
+quarto_miglio_mph = 94.8
+massima_mph = 133
+prova_di = "Car Life, 1969"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3185
+prodotte = 20302
+usato_1969_usd = [2800, 3600]
+rarita = 3
+dove = "concessionario, permuta di un corridore"
+
+[auto.officina]
+motori = ["350 da 300 hp", "327", "396 L78 della SS", "427 ZL1 da ordine speciale"]
+pezzi = ["collettore cross-ram con due Holley (kit da concessionario)", "collettori tubolari con scarichi a camera", "cofano a induzione", "ponte 4,10 o 4,88", "cambio M22", "dischi posteriori JL8", "sterzo veloce", "balestre e barra posteriore da corsa", "coppa dell'olio con paratie", "cerchi Minilite larghi"]
+ricambi = ["molle valvole e punterie", "frizione", "candele in città", "cuscinetti di biella oltre i 7000", "pastiglie anteriori"]
+tarature = ["gioco delle punterie meccaniche", "sincronia dei due carburatori del cross-ram", "getti per la quota", "limitatore dello spinterogeno"]
+
+[auto.stile]
+colori = ["ARANCIO HUGGER", "BIANCO DOVER", "NERO TUXEDO", "ROSSO GARNET", "BLU LE MANS", "VERDE FATHOM", "GIALLO DAYTONA", "ARGENTO CORTEZ", "BLU DUSK"]
+personalizzazioni = ["doppia striscia larga su cofano e baule", "spoiler anteriore e posteriore", "cofano a induzione", "fari a scomparsa RS", "cerchi Rally da 15x7", "numeri da Trans-Am", "calandra nera", "gomme con scritta bianca"]
+interni = "Plancia a due grandi quadranti, gruppo di strumenti in consolle, contagiri e leva Hurst."
+
+[[auto.difetti]]
+cosa = "Fuori giri ripetuti da un proprietario corridore"
+segno = "battito di punterie, compressione disuguale"
+costo_usd = 200
+
+[[auto.difetti]]
+cosa = "Balestre posteriori sfiancate e saltellamento"
+segno = "coda bassa e segni a tratti sull'asfalto"
+costo_usd = 70
+
+[[auto.difetti]]
+cosa = "Ruggine sul bordo del lunotto e sui parafanghi"
+segno = "bolle agli angoli del vetro"
+costo_usd = 80
+
+[[auto.difetti]]
+cosa = "Motore scambiato con un 350 qualunque"
+segno = "la sigla sul blocco non finisce in DZ e il contagiri non sale"
+costo_usd = 400
+
+[auto.rivale]
+nome = "KIT"
+chi = "ASPIRANTE PILOTA DI TRANS-AM"
+sfida = "Cinque giri del circuito del vecchio aeroporto, con i freni che fumano."
+frase = "Sotto i quattromila non conta. Io sto sempre sopra."
+
+[auto.impresa]
+titolo = "SETTEMILA"
+testo = "Vincere una gara su strada tenendo il motore oltre i 5000 giri per metà del tempo, senza romperlo."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://newportcarmuseum.org/2276-2/", "https://auto.howstuffworks.com/30002-1969-chevy-camaro-z28.htm", "https://uniquecarsandparts.com.au/chevy_camaro_1969_technical_specifications"]
+note = "Altre prove: 14,8 s a 101 mph; si sceglie Car Life 1969. Peso altrove 3455 lb. Rapporti, ponte, misure a memoria."
+
+[[auto]]
+id = "pontiac_grand_prix_1969"
+nome = "PONTIAC GRAND PRIX SJ 1969"
+anno = 1969
+allestimento = "SJ, 428 da 370 hp, Turbo Hydra-Matic 400, ponte 3,23"
+classe = "coupé di lusso"
+carattere = "Cofano interminabile e plancia che abbraccia chi guida: comoda, silenziosa, con una coppia enorme. Veloce sul dritto, pesante nel resto."
+
+[auto.motore]
+sigla = "V8 428"
+schema = "V8 a valvole in testa"
+cc = 7014
+cilindri = 8
+compressione = 10.5
+hp = 370
+hp_giri = 4800
+lbft = 472
+lbft_giri = 3200
+alimentazione = "un quadricorpo Rochester Quadrajet"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.48, 1.48, 1.0]
+ponte = 3.23
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 4000
+passo_in = 118.0
+lunghezza_in = 210.2
+larghezza_in = 75.7
+altezza_in = 52.3
+carreggiata_ant_in = 63.0
+carreggiata_post_in = 62.0
+gomme = "G78-14"
+freni = "dischi davanti, tamburi alettati dietro"
+sospensioni = "molle elicoidali sulle quattro, livellamento automatico posteriore"
+
+[auto.mercato]
+usato_1969_usd = [3600, 4500]
+rarita = 3
+dove = "vedova, garage di un dirigente"
+
+[auto.officina]
+motori = ["400 da 350 hp della Grand Prix J", "428 HO da 390 hp"]
+pezzi = ["collettore e camma del 428 HO", "collettori tubolari", "doppio scarico libero", "cambio Muncie 4 marce di listino", "ponte 3,55 Safe-T-Track", "convertitore ad alto stallo", "barra antirollio posteriore", "ammortizzatori pesanti", "cerchi Rally II da 15"]
+ricambi = ["compressore del livellamento", "gomme", "tamburi posteriori", "ingranaggio della distribuzione", "alzacristalli elettrici"]
+tarature = ["valvola d'aria del Quadrajet", "modulatore del TH400", "curva d'anticipo", "altezza del livellamento"]
+
+[auto.stile]
+colori = ["VERDE VERDORO", "BLU LIBERTY", "AMARANTO BURGUNDY", "ORO ANTIQUE", "NERO STARLIGHT", "ARGENTO PALLADIUM", "BIANCO CAMEO", "ROSSO MATADOR"]
+personalizzazioni = ["tetto in vinile", "filetti dipinti a mano", "vernice candy sopra fondo oro", "cerchi a raggi cromati", "gomme con fascia bianca sottile", "assetto basso da lead sled moderno", "interni in pelle trapuntata", "fanalini incassati"]
+interni = "Plancia avvolgente rivolta verso chi guida, legno, strumenti in cupole, sedili singoli e consolle alta."
+
+[[auto.difetti]]
+cosa = "Livellamento posteriore che non tiene"
+segno = "coda bassa dopo la sosta e compressore che non stacca"
+costo_usd = 60
+
+[[auto.difetti]]
+cosa = "Accessori elettrici guasti"
+segno = "un vetro che scende storto o non risale"
+costo_usd = 45
+
+[[auto.difetti]]
+cosa = "Ingranaggio in nylon della distribuzione consumato"
+segno = "avviamento stentato e anticipo ballerino"
+costo_usd = 75
+
+[[auto.difetti]]
+cosa = "Ruggine attorno al lunotto incassato"
+segno = "vinile del tetto gonfio agli angoli"
+costo_usd = 90
+
+[auto.rivale]
+nome = "FLOYD"
+chi = "BOOKMAKER IN CAMICIA DI SETA"
+sfida = "Gara sulla statale fino al casinò, posta alta, aria condizionata accesa."
+frase = "Io non sudo. Pago quando perdo, e non perdo."
+
+[auto.impresa]
+titolo = "SENZA ROVESCIARE"
+testo = "Arrivare al casinò sopra le 100 miglia orarie di media lanciata senza una sola sbandata."
+
+[auto.fonti]
+tecnica = "C"
+prove = "C"
+link = ["https://www.hagerty.com/media/?p=84346", "https://over-drive-magazine.com/2025/01/21/1969-pontiac-grand-prix-fact-sheet/", "https://barnfinds.com/370hp-428-power-1969-pontiac-grand-prix-sj"]
+note = "Prove d'epoca discordi o di altre motorizzazioni: omesse. Coppia, rapporti, ponte, peso e misure a memoria. Listino e produzione dell'allestimento omessi."
+
+[[auto]]
+id = "amc_sc_rambler_1969"
+nome = "AMC HURST SC/RAMBLER 1969"
+anno = 1969
+allestimento = "390 da 315 hp, 4 marce Borg-Warner, ponte 3,54 autobloccante"
+classe = "compatta sportiva"
+carattere = "Una berlinetta da nonno con un 390 dentro e i colori della bandiera: leggera, cattiva in partenza, rozza in tutto il resto."
+
+[auto.motore]
+sigla = "V8 390 AMX"
+schema = "V8 a valvole in testa"
+cc = 6392
+cilindri = 8
+compressione = 10.2
+hp = 315
+hp_giri = 4600
+lbft = 425
+lbft_giri = 3200
+alimentazione = "un quadricorpo Carter con presa sul cofano"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.23, 1.77, 1.35, 1.0]
+ponte = 3.54
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3160
+passo_in = 106.0
+lunghezza_in = 181.0
+larghezza_in = 70.8
+altezza_in = 53.3
+carreggiata_ant_in = 57.0
+carreggiata_post_in = 56.0
+gomme = "E70-14"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali davanti, balestre e barre di reazione dietro"
+
+[auto.prove]
+da_0_a_60_s = 6.3
+quarto_miglio_s = 14.2
+quarto_miglio_mph = 100.8
+prova_di = "Car Life, maggio 1969"
+
+[auto.mercato]
+prezzo_nuovo_usd = 2998
+prodotte = 1512
+usato_1969_usd = [2500, 3100]
+rarita = 4
+dove = "concessionario AMC"
+
+[auto.officina]
+motori = ["232 sei in linea della Rambler d'origine", "343 quadricorpo", "390 col doppio quadricorpo"]
+pezzi = ["collettore Edelbrock R4B", "albero a camme del gruppo 19", "collettori Doug Thorley", "ponte 4,44", "frizione Schiefer", "slick con passaruota rifilati", "batteria nel baule", "molle anteriori da accelerazione", "semiassi rinforzati", "volante e contagiri più leggibili"]
+ricambi = ["semiassi", "frizione", "boccole delle barre di reazione", "supporti motore", "leveraggio Hurst"]
+tarature = ["getti del Carter", "anticipo", "pressione delle gomme posteriori", "fermi della leva Hurst"]
+
+[auto.stile]
+colori = ["BIANCO CON FIANCATE ROSSE E BLU", "BIANCO CON FILETTI ROSSI E BLU", "BIANCO FROST", "ROSSO MATADOR", "BLU", "NERO CLASSIC"]
+personalizzazioni = ["freccia sul cofano che indica la presa", "presa d'aria a scatola", "poggiatesta tricolori", "cerchi Magnum dipinti di blu", "specchietti da corsa", "coda nera", "perni del cofano", "via la livrea: berlinetta grigia da imbroglio"]
+interni = "Abitacolo da utilitaria con sedili grigi, poggiatesta rosso-bianco-blu e un contagiri legato al piantone."
+
+[[auto.difetti]]
+cosa = "Ponte e semiassi strapazzati sul quarto"
+segno = "battito in ripresa e olio sui tamburi"
+costo_usd = 110
+
+[[auto.difetti]]
+cosa = "Scocca leggera che si torce"
+segno = "portiere che non chiudono pari, pieghe sul tetto"
+costo_usd = 140
+
+[[auto.difetti]]
+cosa = "Ruggine sui parafanghi anteriori"
+segno = "vernice sollevata sopra i fari"
+costo_usd = 70
+
+[auto.rivale]
+nome = "MAE"
+chi = "CASSIERA CHE HA SPESO TUTTA L'EREDITÀ"
+sfida = "Aspetta al semaforo chi la scambia per la macchina della spesa."
+frase = "Sì, è una Rambler. Ridi dopo."
+
+[auto.impresa]
+titolo = "LA FRECCIA"
+testo = "Fare il quarto di miglio sotto i 14 secondi senza togliere la livrea."
+
+[auto.fonti]
+tecnica = "C"
+prove = "B"
+link = ["https://www.oldcarsweekly.com/features/car-of-the-week-1969-amc-sc-rambler", "https://musclecars.howstuffworks.com/classic-muscle-cars/1969-amc-hurst-sc-rambler.htm", "https://www.sportscarmarket.com/?p=768241", "https://www.curbsideclassic.com/vintage-reviews/1969-car-life-supercar-performance-figures-how-fast-were-these-vintage-muscle-cars"]
+note = "Peso fra 3000 e 3300 lb secondo le fonti, scelto 3160. Coppia, compressione, rapporti e misure a memoria."
+
+[[auto]]
+id = "ford_mustang_boss_429_1969"
+nome = "FORD MUSTANG BOSS 429 1969"
+anno = 1969
+allestimento = "Boss 429 da 375 hp, 4 marce ravvicinate, ponte 3,91"
+classe = "pony car"
+carattere = "Un motore da NASCAR incastrato a forza: strozzata di serie e pigra in basso, ma con testate che chiedono solo di essere liberate."
+
+[auto.motore]
+sigla = "V8 Boss 429"
+schema = "V8 a valvole in testa con camere semiemisferiche"
+cc = 7030
+cilindri = 8
+compressione = 10.5
+hp = 375
+hp_giri = 5200
+lbft = 450
+lbft_giri = 3400
+alimentazione = "un quadricorpo Holley da 735"
+
+[auto.trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.0]
+ponte = 3.91
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3580
+passo_in = 108.0
+lunghezza_in = 187.4
+larghezza_in = 71.8
+altezza_in = 50.4
+carreggiata_ant_in = 59.5
+carreggiata_post_in = 58.8
+gomme = "F60-15"
+freni = "dischi davanti, tamburi dietro"
+sospensioni = "molle elicoidali davanti con torri allargate, balestre e barra posteriore, batteria nel baule"
+
+[auto.prove]
+da_0_a_60_s = 7.1
+quarto_miglio_s = 14.09
+quarto_miglio_mph = 102.85
+prova_di = "Car Life, luglio 1969"
+
+[auto.mercato]
+prezzo_nuovo_usd = 4798
+prodotte = 857
+usato_1969_usd = [4200, 5000]
+rarita = 5
+dove = "concessionario, in vetrina"
+
+[auto.officina]
+motori = ["429 Cobra Jet a teste normali", "428 Cobra Jet", "429 Boss da corsa con albero e bielle NASCAR"]
+pezzi = ["carburatore Holley più grande o doppio quadricorpo", "albero a camme da gara al posto di quello tranquillo di serie", "collettori Hooker", "rimozione del limitatore", "scarico libero", "ponte 4,30 Detroit Locker", "cambio toploader rinforzato"]
+ricambi = ["candele difficili da raggiungere", "bronzine di biella (serie con bielle pesanti)", "guarnizioni di testa a O-ring", "gomme posteriori", "radiatore dell'olio e tubi"]
+tarature = ["gioco delle punterie", "getti e pompa di ripresa", "anticipo senza superare il limite del distributore", "tubi dell'olio delle teste"]
+
+[auto.stile]
+colori = ["NERO RAVEN", "BIANCO WIMBLEDON", "ROSSO CANDYAPPLE", "AMARANTO ROYAL", "VERDE BLACK JADE", "BLU ACAPULCO (solo riverniciata)"]
+personalizzazioni = ["presa sul cofano in tinta e a manovella", "spoiler anteriore basso", "cerchi Magnum 500 cromati", "targhetta numerata sulla portiera", "alettone posteriore regolabile", "scritta Boss sui parafanghi", "nessuna fascia: aspetto sobrio", "cofano nero opaco"]
+interni = "Interni Decor in vinile con finto legno, sedili avvolgenti e contagiri di serie."
+
+[[auto.difetti]]
+cosa = "Bielle e bronzine della prima serie deboli"
+segno = "battito sordo a caldo e pressione che scende"
+costo_usd = 350
+
+[[auto.difetti]]
+cosa = "Candele posteriori dimenticate nei tagliandi"
+segno = "un cilindro che spara a vuoto, candele incrostate"
+costo_usd = 40
+
+[[auto.difetti]]
+cosa = "Carburazione magra e prestazioni spente da nuova"
+segno = "esitazione in ripresa, meno spinta di una 428"
+costo_usd = 80
+
+[auto.rivale]
+nome = "RUDY"
+chi = "COSTRUTTORE EDILE CON LA COLLEZIONE IN TESTA"
+sfida = "Corre solo contro chi mette sul tavolo il libretto."
+frase = "Ne hanno fatte meno di mille. Di te, per fortuna, una."
+
+[auto.impresa]
+titolo = "LIBERARE IL BOSS"
+testo = "Montare camma, carburatore e scarico da gara e superare i 110 mph sul quarto."
+
+[auto.fonti]
+tecnica = "B"
+prove = "B"
+link = ["https://wikipedia.com/wiki/Boss_429", "https://www.mustangspecs.com/?p=18542", "https://www.curbsideclassic.com/vintage-reviews/1969-car-life-supercar-performance-figures-how-fast-were-these-vintage-muscle-cars", "https://silodrome.com/1969-ford-musta"]
+note = "Coppia 450 (Car Life riporta 410); peso fra 3560 e 3870 lb. Di serie cinque sole tinte: la sesta è una riverniciatura. Rapporti, ponte e misure a memoria."
+
+[[auto]]
+id = "buick_gs_400_1969"
+nome = "BUICK GS 400 STAGE 1 1969"
+anno = 1969
+allestimento = "Stage 1 da 345 hp, Turbo Hydra-Matic 400, ponte 3,64 autobloccante"
+classe = "muscle"
+carattere = "La muscle del notaio: silenziosa, morbida, con un 400 leggero per la sua taglia che spinge molto più di quanto dichiara."
+
+[auto.motore]
+sigla = "V8 400 Stage 1"
+schema = "V8 a valvole in testa"
+cc = 6571
+cilindri = 8
+compressione = 10.25
+hp = 345
+hp_giri = 5000
+lbft = 440
+lbft_giri = 3200
+alimentazione = "un quadricorpo Rochester Quadrajet ad aria fredda"
+
+[auto.trasmissione]
+tipo = "automatico"
+rapporti = [2.48, 1.48, 1.0]
+ponte = 3.64
+trazione = "posteriore"
+
+[auto.misure]
+massa_lb = 3800
+passo_in = 112.0
+lunghezza_in = 200.7
+larghezza_in = 75.6
+altezza_in = 52.9
+carreggiata_ant_in = 59.0
+carreggiata_post_in = 59.0
+gomme = "F70-14"
+freni = "tamburi anteriori alettati in alluminio; dischi a richiesta"
+sospensioni = "molle elicoidali sulle quattro, assale rigido con quattro bracci, taratura rinforzata"
+
+[auto.mercato]
+prezzo_nuovo_usd = 3181
+prodotte = 1468
+usato_1969_usd = [3000, 3800]
+rarita = 4
+dove = "vedova, garage ordinato"
+
+[auto.officina]
+motori = ["350 della GS 350", "400 da 340 hp", "430 della Riviera"]
+pezzi = ["albero a camme e molle Stage 1 più spinti", "collettori tubolari", "kit di cambiata sul TH400", "convertitore ad alto stallo", "ponte 3,91 o 4,30", "cambio Muncie 4 marce", "bracci posteriori scatolati e barra", "dischi anteriori", "cerchi Buick cromati da 15"]
+ricambi = ["pompa dell'olio e ingranaggi nel coperchio", "cuscinetti di biella", "supporti motore", "ventola e giunto viscoso", "gomme posteriori"]
+tarature = ["molla della valvola d'aria del Quadrajet", "punto di cambiata del TH400", "anticipo", "gioco della pompa dell'olio"]
+
+[auto.stile]
+colori = ["BIANCO POLAR", "NERO REGAL", "ROSSO FIRE", "BLU TWILIGHT", "VERDE VERDEMIST", "ORO BAMBOO", "ARGENTO", "AMARANTO BURGUNDY"]
+personalizzazioni = ["filetti sui fianchi", "cofano con la presa a doppia bocca", "tetto in vinile", "cerchi cromati Buick", "gomme con riga rossa o bianca", "stemmi GS in rosso", "baffo cromato sulla fiancata", "aspetto da famiglia senza scritte"]
+interni = "Plancia imbottita con strumenti orizzontali, sedili in vinile morbido e contagiri a richiesta."
+
+[[auto.difetti]]
+cosa = "Lubrificazione marginale se trascurata"
+segno = "spia dell'olio al minimo caldo e punterie rumorose"
+costo_usd = 90
+
+[[auto.difetti]]
+cosa = "Ruggine nel telaio posteriore e nel baule"
+segno = "scaglie sopra il ponte"
+costo_usd = 110
+
+[[auto.difetti]]
+cosa = "Freni a tamburo che sfumano"
+segno = "pedale che affonda alla seconda frenata forte"
+costo_usd = 45
+
+[auto.rivale]
+nome = "IVY"
+chi = "NOTAIA IN TAILLEUR CHE NON ALZA LA VOCE"
+sfida = "Una gara sola, di sera, senza pubblico e con la posta scritta."
+frase = "Metta a verbale che l'avevo avvertita."
+
+[auto.impresa]
+titolo = "SOTTOVALUTATA"
+testo = "Battere una GTO Judge e una Chevelle SS con lo scarico di serie."
+
+[auto.fonti]
+tecnica = "C"
+prove = "C"
+link = ["https://www.wikipedia.org/wiki/Buick_GS", "https://musclecars.howstuffworks.com/classic-muscle-cars/1969-buick-gs-400.htm", "https://www.autoevolution.com/news/1969-buick-gs-400-stage-1-the-street-slayer-that-packed-far-more-muscle-than-advertised-232537.html"]
+note = "Potenza data fra 340 e 350 hp. Regime di potenza, rapporti, ponte, listino base, peso e misure a memoria. Prova d'epoca non trovata."

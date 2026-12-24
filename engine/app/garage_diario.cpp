@@ -132,7 +132,7 @@ void Garage::pagina_statistiche(Tela& t) {
         }
         x += 304;
     }
-    aiuto(t, "DESTRA E SINISTRA AUTO   Q/E PAGINA   ESC PIAZZALE");
+    aiuto(t, "{sinistra}{destra} AUTO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- la scheda di un'auto
@@ -210,7 +210,7 @@ void Garage::pagina_auto(Tela& t) {
         while (piccolo_.misura(nome) > 124) nome.pop_back();
         riga(x1 + meta + 16, meta, yy, nome, r.scritto(e.montati.tarature[i]), e.montati.tarature[i] == r.di_serie() ? MATITA : BLU), yy += RIGA;
     }
-    aiuto(t, "DESTRA E SINISTRA AUTO   Q/E PAGINA   ESC PIAZZALE");
+    aiuto(t, "{sinistra}{destra} AUTO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- il registro
@@ -228,7 +228,7 @@ void Garage::pagina_registro(Tela& t) {
         piccolo_.disegna(t, SINISTRA + 116, y, grande_scritto(n.tipo), MATITA), piccolo_.disegna(t, SINISTRA + 196, y, n.testo, tono);
     }
     if (!note.empty()) piccolo_.disegna(t, DESTRA - 24, CIMA + 12, std::to_string(da + 1) + " DI " + std::to_string(note.size()), MATITA, Allinea::destra);
-    aiuto(t, "SU E GIÙ SCORRI   DESTRA E SINISTRA VENTI RIGHE   Q/E PAGINA   ESC PIAZZALE");
+    aiuto(t, "{su}{giu} SCORRI   {sinistra}{destra} VENTI RIGHE   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- la telemetria
@@ -237,7 +237,7 @@ void Garage::pagina_telemetria(Tela& t) {
     const auto& tutte = partita_.tracce.tracce();
     if (tutte.empty()) {
         doppio_.disegna(t, W / 2, 270, "NESSUNA TRACCIA: IL REGISTRATORE PARTE CON L'AUTO", CORREZIONE, Allinea::centro);
-        return aiuto(t, "Q/E PAGINA   ESC PIAZZALE");
+        return aiuto(t, "{gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
     }
     const int q = std::min(riga_[TELEMETRIA], static_cast<int>(tutte.size()) - 1);
     const Traccia& a = tutte[static_cast<std::size_t>(q)];
@@ -256,7 +256,7 @@ void Garage::pagina_telemetria(Tela& t) {
         piccolo_.disegna(t, SINISTRA + 14, y + 10, sotto, MATITA), piccolo_.disegna(t, SINISTRA + 216, y + 10, "G" + std::to_string(x.giorno) + (x.tempo > 0 ? "  " + (x.gara ? numero(x.tempo, 2) + " S" : durata(x.tempo)) : ""), MATITA, Allinea::destra);
         zona({SINISTRA + 8, y - 4, 214, 25}, [this, i] { riga_[TELEMETRIA] = i; });
     }
-    if (a.punti.size() < 2) return aiuto(t, "TRACCIA TROPPO CORTA   SU E GIÙ USCITA   ESC PIAZZALE");
+    if (a.punti.size() < 2) return aiuto(t, "TRACCIA TROPPO CORTA   {su}{giu} USCITA   {indietro} PIAZZALE");
 
     const auto ascissa = [&](const Campione& c) { return a.gara ? static_cast<double>(c.metri) : static_cast<double>(c.t); };
     const double x_da = ascissa(a.punti.front()), x_a = std::max(x_da + 1, ascissa(a.punti.back()));
@@ -305,7 +305,7 @@ void Garage::pagina_telemetria(Tela& t) {
     const std::string posto = a.gara ? numero(static_cast<double>(qui.metri - a.punti.front().metri)) + " M,  " + numero(static_cast<double>(qui.t - a.punti.front().t), 2) + " S" : durata(static_cast<double>(qui.t)) + " " + std::to_string(static_cast<int>(qui.t) % 60) + " S,  " + numero(static_cast<double>(qui.metri) / 1000, 2) + " KM";
     piccolo_.disegna(t, g1, CIMA + 8, posto + (meglio ? "   TRATTEGGIO: LA MIGLIORE, " + numero(meglio->tempo, 2) + " S" : ""), PENNA, Allinea::destra);
     zona({g0, CIMA + 22, g1 - g0, FONDO - CIMA - 24}, [this] { colonna_[TELEMETRIA] = (colonna_[TELEMETRIA] + 10) % 101; });
-    aiuto(t, "SU E GIÙ USCITA   DESTRA E SINISTRA SPOSTA IL CURSORE   Q/E PAGINA   ESC PIAZZALE");
+    aiuto(t, "{su}{giu} USCITA   {sinistra}{destra} SPOSTA IL CURSORE   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- gli obiettivi
@@ -376,7 +376,7 @@ void Garage::pagina_obiettivi(Tela& t) {
     const auto tutti = Obiettivi::del_gioco().tutti.size();
     doppio_.disegna(t, DESTRA - 14, y + 4, std::to_string(d.sbloccati.size()) + "/" + std::to_string(tutti), tinta::TURCHESE, Allinea::destra);
     piccolo_.disegna(t, DESTRA - 14, y + 24, "OBIETTIVI", tinta::GRIGIO, Allinea::destra);
-    aiuto(t, "FRECCE SCEGLI   Q/E PAGINA   ESC PIAZZALE");
+    aiuto(t, "{su}{giu}{sinistra}{destra} SCEGLI   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 }  // namespace octane

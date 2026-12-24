@@ -334,7 +334,7 @@ void Garage::disegna_firma(Tela& t) {
         doppio_.disegna(t, b.x + b.w / 2, b.y + 14, si ? "FIRMA E CORRI" : "NON FIRMO", qui ? tinta::AVORIO : si ? tinta::ARANCIO : tinta::SABBIA, Allinea::centro);
         zona(b, [this, si] { si_ = si, premi(Tasto::conferma); });
     }
-    aiuto(t, "DESTRA E SINISTRA SCEGLI   INVIO CONFERMA   ESC LASCIA STARE");
+    aiuto(t, "{sinistra}{destra} SCEGLI   {conferma} CONFERMA   {indietro} LASCIA STARE");
 }
 
 void Garage::disegna_pista(Tela& t) {
@@ -427,7 +427,7 @@ void Garage::disegna_pista(Tela& t) {
         if (fatto) t.rettangolo_pieno(c.x + c.w - 11, c.y + 6, 5, 5, tinta::VERDE);
         if (!scontrino_) zona(c, [this, i] { chi_ = static_cast<std::size_t>(i), parla_da_ = tempo_; });
     }
-    if (scontrino_) return zona({0, SCENA, W, ALTEZZA_TELA - SCENA}, [this] { premi(Tasto::conferma); }), aiuto(t, "INVIO CONTINUA");
+    if (scontrino_) return zona({0, SCENA, W, ALTEZZA_TELA - SCENA}, [this] { premi(Tasto::conferma); }), aiuto(t, "{conferma} CONTINUA");
     if (r) {
         const int massimo = tetto(), messi = posta(), scelta = scelta_posta();
         const std::string niente = niente_libretto();
@@ -460,7 +460,7 @@ void Garage::disegna_pista(Tela& t) {
         doppio_.disegna(t, 18, 466, "PROVA LIBERA CONTRO IL CRONOMETRO", tinta::AVORIO);
         piccolo_.disegna(t, 18, 494, "NIENTE PREMI E NIENTE GIORNI PERSI: SI CONSUMA SOLO BENZINA. IL TEMPO MIGLIORE RESTA SCRITTO", tinta::GRIGIO);
     }
-    aiuto(t, "DESTRA E SINISTRA RIVALE   SU E GIÙ POSTA   INVIO IN GRIGLIA   ESC PIAZZALE");
+    aiuto(t, "{sinistra}{destra} RIVALE   {su}{giu} POSTA   {conferma} IN GRIGLIA   {indietro} PIAZZALE");
 }
 
 }  // namespace octane

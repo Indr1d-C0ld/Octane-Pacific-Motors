@@ -9,16 +9,22 @@
 //                                   [--vista diario] [--pagina 0-4] [--riga n] [--partita file] il taccuino, di quella partita
 //                                   [--notifica obiettivo] con il cartellino di un obiettivo
 //                                   [--vista pista] [--sfida pilota|cronometro] [--scontrino] [--libretto] la schermata della sfida, prima o dopo averla corsa; con il libretto, il documento da firmare
+//                                   [--vista comandi] [--pagina 0-2] [--riga n] [--dita a,rt=0.6,lx_meno=0.4] [--ignoto] [--clic x,y] la schermata dei comandi
+//                                   [--pad preset] con un pad di quel tipo in mano: le righe di aiuto dicono i suoi tasti [--pausa] con il menu di pausa
+//   octane --copione "a 5 giu*3 rt:40 a" [--partita file]    un pad finto gioca da solo: controlli da premere, «:n» tenuti per n quadri, «*n» più volte, un numero aspetta. Dice dove passa. Per le prove
 //   octane --wav file.wav [--pista] [--auto id] [--monta ...] [--rivale id|nessuno] [--vista nome]    il suono di una tirata al banco o di una gara
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <chrono>
 #include <ctime>
 #include <filesystem>
+#include <functional>
 #include <iostream>
 #include <sstream>
 
+#include "comandi_schermo.hpp"
 #include "gara.hpp"
 #include "garage.hpp"
 #include "guida.hpp"
@@ -26,6 +32,7 @@
 #include "telemetria.hpp"
 #include "piattaforma/altoparlante.hpp"
 #include "piattaforma/finestra.hpp"
+#include "piattaforma/periferiche.hpp"
 
 using namespace octane;
 
@@ -39,217 +46,337 @@ struct Suono {
     void zitto() { muto = !muto, uscita.muto(muto); }
 };
 
-struct Pad {
-    SDL_Gamepad* p = nullptr;
-    ~Pad() { if (p) SDL_CloseGamepad(p); }
-    void segui(const SDL_Event& e) {
-        if (e.type == SDL_EVENT_GAMEPAD_ADDED && !p) p = SDL_OpenGamepad(e.gdevice.which);
-        if (e.type == SDL_EVENT_GAMEPAD_REMOVED && p && SDL_GetGamepadID(p) == e.gdevice.which) SDL_CloseGamepad(p), p = nullptr;
+// Un Trust GXT 542 Muta che non esiste, attaccato a SDL come se fosse vero: preme da solo quello che dice il copione
+class Copione {
+public:
+    explicit Copione(const std::string& s) {
+        std::stringstream ss(s);
+        for (std::string v; ss >> v;) {
+            if (std::isdigit(static_cast<unsigned char>(v[0]))) { passi_.push_back({Controllo::nessuno, 0, std::stoi(v)}); continue; }
+            const auto due = v.find(':'), per = v.find('*');
+            const Controllo c = controllo(v.substr(0, std::min(due, per)));
+            if (c == Controllo::nessuno) throw std::runtime_error("copione: controllo sconosciuto " + v);
+            for (int i = per == std::string::npos ? 1 : std::stoi(v.substr(per + 1)); i > 0; --i) passi_.push_back({c, due == std::string::npos ? 4 : std::stoi(v.substr(due + 1)), 4});
+        }
+        SDL_VirtualJoystickDesc d;
+        SDL_INIT_INTERFACE(&d);
+        d.type = SDL_JOYSTICK_TYPE_UNKNOWN, d.vendor_id = 0x2563, d.product_id = 0x0526, d.name = "MUTA FINTO", d.naxes = 6, d.nbuttons = 15, d.nhats = 1;
+        dita_ = SDL_OpenJoystick(id_ = SDL_AttachVirtualJoystick(&d));
+        if (!dita_) throw std::runtime_error(std::string("copione: ") + SDL_GetError());
+        premi(Controllo::nessuno, false);
     }
-    double asse(SDL_GamepadAxis a) const {
-        const double v = p ? SDL_GetGamepadAxis(p, a) / 32767.0 : 0.0;
-        return std::abs(v) < 0.10 ? 0.0 : (v - (v > 0 ? 0.10 : -0.10)) / 0.90;
-    }
-};
+    ~Copione() { if (dita_) SDL_CloseJoystick(dita_), SDL_DetachVirtualJoystick(id_); }
+    Copione(const Copione&) = delete;
+    Copione& operator=(const Copione&) = delete;
 
-// Volante e pedali, da tastiera o da pad
-ComandiGiocatore mani(const Pad& pad, double& sterzo, double dt) {
-    ComandiGiocatore c;
-    const bool* k = SDL_GetKeyboardState(nullptr);
-    const double voluto = (k[SDL_SCANCODE_LEFT] || k[SDL_SCANCODE_A] ? 1.0 : 0.0) - (k[SDL_SCANCODE_RIGHT] || k[SDL_SCANCODE_D] ? 1.0 : 0.0);
-    const double passo = (voluto == 0.0 || voluto * sterzo < 0 ? 5.5 : 2.6) * dt;   // il tasto è tutto o niente, le mani no
-    sterzo += std::clamp(voluto - sterzo, -passo, passo);
-    const double stick = -pad.asse(SDL_GAMEPAD_AXIS_LEFTX);
-    c.sterzo = stick != 0.0 ? stick * std::abs(stick) : sterzo;
-    c.gas = std::max(k[SDL_SCANCODE_UP] || k[SDL_SCANCODE_W] ? 1.0 : 0.0, pad.asse(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER));
-    c.freno = std::max(k[SDL_SCANCODE_DOWN] || k[SDL_SCANCODE_S] ? 1.0 : 0.0, pad.asse(SDL_GAMEPAD_AXIS_LEFT_TRIGGER));
-    c.freno_a_mano = k[SDL_SCANCODE_SPACE] || (pad.p && SDL_GetGamepadButton(pad.p, SDL_GAMEPAD_BUTTON_SOUTH)) ? 1.0 : 0.0;
-    c.frizione = k[SDL_SCANCODE_LSHIFT] ? 1.0 : 0.0;
-    return c;
-}
+    void quadro() {                                      // prima di raccogliere gli eventi
+        if (qui_ == passi_.size()) { SDL_Event e{}; e.type = SDL_EVENT_QUIT, SDL_PushEvent(&e); return; }
+        const Passo& p = passi_[qui_];
+        if (conto_ == 0 && p.giu) premi(p.c, true);
+        if (conto_ == p.giu && p.giu) premi(p.c, false);
+        if (++conto_ >= p.giu + p.dopo) ++qui_, conto_ = 0;
+    }
+
+private:
+    struct Passo { Controllo c; int giu, dopo; };
+    void premi(Controllo c, bool si) {                   // i numeri sono quelli della mappa in data/comandi/trust_gxt_542_muta.toml
+        static const std::map<Controllo, int> TASTI{{Controllo::a, 0}, {Controllo::b, 1}, {Controllo::x, 3}, {Controllo::y, 4}, {Controllo::lb, 6}, {Controllo::rb, 7}, {Controllo::back, 10}, {Controllo::start, 11}};
+        static const std::map<Controllo, Uint8> CROCE{{Controllo::su, SDL_HAT_UP}, {Controllo::giu, SDL_HAT_DOWN}, {Controllo::sinistra, SDL_HAT_LEFT}, {Controllo::destra, SDL_HAT_RIGHT}};
+        if (const auto q = TASTI.find(c); q != TASTI.end()) SDL_SetJoystickVirtualButton(dita_, q->second, si);
+        if (const auto q = CROCE.find(c); q != CROCE.end()) SDL_SetJoystickVirtualHat(dita_, 0, si ? q->second : Uint8{SDL_HAT_CENTERED});
+        SDL_SetJoystickVirtualAxis(dita_, 0, static_cast<Sint16>(!si ? 0 : c == Controllo::lx_meno ? -32768 : c == Controllo::lx_piu ? 32767 : 0));
+        SDL_SetJoystickVirtualAxis(dita_, 4, static_cast<Sint16>(si && c == Controllo::rt ? 32767 : -32768)), SDL_SetJoystickVirtualAxis(dita_, 5, static_cast<Sint16>(si && c == Controllo::lt ? 32767 : -32768));
+    }
+    std::vector<Passo> passi_;
+    std::size_t qui_ = 0;
+    int conto_ = 0;
+    SDL_JoystickID id_ = 0;
+    SDL_Joystick* dita_ = nullptr;
+};
+std::string copione;                                     // quello chiesto con --copione
+
+// Quello che chi gioca ha in mano: periferiche, comandi salvati, azioni del quadro, tasti da scrivere a schermo, vibrazione
+class Postazione {
+public:
+    Periferiche periferiche;
+    LibroComandi libro = LibroComandi::carica(LibroComandi::percorso_normale());
+    Lettore lettore{libro};
+    Legenda legenda{libro};
+    double dt = 0;                                       // s: quanto è durato il quadro
+
+    Postazione() {                                       // i tasti dei preset, e sopra quelli insegnati da chi gioca
+        for (const Preset& p : libro.libreria()) for (const std::string& s : p.riconosce) periferiche.mappa(s, p.mappa);
+        for (const auto& [s, p] : libro.visti) periferiche.mappa(s, p.mappa);
+        if (!copione.empty()) finto_.emplace(copione);
+    }
+
+    // Con un copione dice dove si è: così una prova sa che cosa è successo
+    void siamo(const std::string& dove) { if (finto_ && dove != dove_) std::cout << "> " << (dove_ = dove) << std::endl; }
+
+    // Raccoglie un quadro di eventi e ne fa azioni; falso se si è chiusa la finestra. Con `liberi` suono e schermo intero rispondono da soli
+    bool quadro(Finestra& f, Suono& suono, const std::function<void(int, int)>& clic = {}, bool liberi = true) {
+        const Apparecchio* a = periferiche.attivo();
+        const std::string prima = a ? a->nome : "";
+        periferiche.quadro_nuovo();
+        if (finto_) finto_->quadro();
+        for (SDL_Event e; SDL_PollEvent(&e);) {
+            if (e.type == SDL_EVENT_QUIT) return false;
+            periferiche.segui(e);
+            if (clic && e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT) f.sulla_tela(e), clic(static_cast<int>(e.button.x), static_cast<int>(e.button.y));
+        }
+        const double ora = Finestra::secondi();
+        dt = std::min(0.05, ora - prima_), prima_ = ora;
+        const Ingressi& i = periferiche.leggi();
+        a = periferiche.attivo();
+        const Profilo* p = a && a->noto ? &libro.profilo(*a) : nullptr;
+        lettore.profilo(p), lettore.leggi(i, dt), legenda.mostra(p, lettore.dal_pad());
+        if (liberi && lettore.scatta(Azione::schermo_intero)) f.schermo_intero();
+        if (liberi && lettore.scatta(Azione::suono)) suono.zitto();
+        if (periferiche.arrivato() && a) annuncia(p ? libro.preset(p->preset).nome + ": PRONTO" : "UN PAD CHE NON CONOSCO: INSEGNAMELO IN COMANDI", p ? 2.6 : 5);
+        else if (periferiche.perso() && !a && !prima.empty()) annuncia("PAD SCOLLEGATO", 2.6);
+        eta_ += dt;
+        return true;
+    }
+
+    void senti(const QuadroSonoro& q, int marcia) {      // la vibrazione è per chi ha il pad in mano, non per quello posato sul tavolo
+        const Apparecchio* a = periferiche.attivo();
+        if (!a || !a->noto || !lettore.dal_pad()) return fermo();
+        const Scossa s = vibrazione_.avanza(dt, q, marcia, libro.profilo(*a).regole);
+        periferiche.vibra(s.basso, s.alto);
+    }
+    void fermo() { vibrazione_.ferma(), periferiche.vibra(0, 0); }
+    void annuncia(const std::string& s, double quanto) { detto_ = s, eta_ = 0, quanto_ = quanto; }
+    void disegna(Tela& t) const { if (eta_ < quanto_) legenda.annuncio(t, detto_, std::min(eta_, quanto_ - eta_)); }
+
+private:
+    std::optional<Copione> finto_;
+    std::string dove_;
+    Vibrazione vibrazione_;
+    double prima_ = Finestra::secondi(), eta_ = 0, quanto_ = 0;
+    std::string detto_;
+};
 
 enum class Fine { esce, chiude };   // si torna indietro, o si chiude la finestra
 
-// `partita` e `cartelli` mancano quando si prova un'auto senza partita
-Fine guida(Finestra& f, Pad& pad, Suono& suono, Guida& g, Partita* partita = nullptr, Notifiche* cartelli = nullptr, Osservatore* occhio = nullptr) {
+// La schermata COMANDI, da qualunque posto si apra
+Fine comandi(Finestra& f, Postazione& m, Suono& suono) {
+    const Contesto prima = m.lettore.contesto();
+    m.lettore.contesto(MENU), m.fermo(), suono.sintesi.ricevi(QuadroSonoro{});
+    SchermataComandi s(m.libro, m.lettore, m.legenda);
     Tela t;
-    double prima = Finestra::secondi(), sterzo = 0;
-    bool automatico = false, pausa = false, strumenti = true;
+    while (!s.finita()) {
+        if (!m.quadro(f, suono, [&](int x, int y) { s.clicca(x, y); }, false)) return Fine::chiude;
+        const auto& tutti = m.periferiche.collegati();
+        s.quanti_pad(tutti.size());
+        s.avanza(m.dt, m.periferiche.leggi(), m.periferiche.attivo(), m.periferiche.grezzo());
+        if (const auto n = s.mappa_nuova()) m.periferiche.mappa(n->sigla, n->tasti);
+        if (s.altro_pad() && tutti.size() > 1) {
+            const auto q = std::find_if(tutti.begin(), tutti.end(), [&](const Apparecchio& a) { return &a == m.periferiche.attivo(); });
+            m.periferiche.usa(q == tutti.end() || q + 1 == tutti.end() ? tutti.front().id : (q + 1)->id);
+        }
+        const Scossa x = s.scossa();
+        m.periferiche.vibra(x.basso, x.alto);
+        s.disegna(t), m.disegna(t);
+        f.presenta(t, s.palette());
+        m.siamo("COMANDI " + std::to_string(static_cast<int>(s.pagina())));
+    }
+    m.fermo(), m.lettore.contesto(prima);
+    return Fine::esce;
+}
+
+const char* nome_vista(Inquadratura i) { return i == Inquadratura::abitacolo ? "POSTO DI GUIDA" : i == Inquadratura::fianco ? "DI FIANCO" : "DA DIETRO"; }
+
+// `partita` e `cartelli` mancano quando si prova un'auto senza partita
+Fine guida(Finestra& f, Postazione& m, Suono& suono, Guida& g, Partita* partita = nullptr, Notifiche* cartelli = nullptr, Osservatore* occhio = nullptr) {
+    Tela t;
+    bool automatico = false, strumenti = true;
+    std::optional<Pausa> pausa;
     struct Conto {   // alla chiusura dice com'è andata
         long quadri = 0;
         double somma = 0, migliore = 1e9, peggiore = 0;
         ~Conto() { if (quadri) std::cout << quadri << " quadri, disegno in media " << somma / static_cast<double>(quadri) << " ms, migliore " << migliore << ", peggiore " << peggiore << " ms\n"; }
     } conto;
+    const Lettore& l = m.lettore;
+    g.legenda(m.legenda), m.lettore.contesto(STRADA);
+    const auto ferma = [&](bool si) { if (si) pausa.emplace(false), m.fermo(); else pausa.reset(); m.lettore.contesto(si ? MENU : STRADA); };
     while (true) {
-        int leva = 0;
-        for (SDL_Event e; SDL_PollEvent(&e);) {
-            if (e.type == SDL_EVENT_QUIT) return Fine::chiude;
-            pad.segui(e);
-            if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER) ++leva;
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER) --leva;
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_NORTH) g.cambia_inquadratura();
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_START) pausa = !pausa;
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_BACK) return Fine::esce;
-            }
-            if (e.type != SDL_EVENT_KEY_DOWN || e.key.repeat) continue;
-            switch (e.key.key) {
-                case SDLK_ESCAPE: return Fine::esce;
-                case SDLK_E: ++leva; break;
-                case SDLK_Q: --leva; break;
-                case SDLK_V: g.cambia_inquadratura(); break;
-                case SDLK_F1: g.cambia_aiuti(); break;
-                case SDLK_F2: strumenti = !strumenti; break;
-                case SDLK_F11: f.schermo_intero(); break;
-                case SDLK_G: automatico = !automatico; break;
-                case SDLK_R: g.soccorso(); break;
-                case SDLK_P: pausa = !pausa; break;
-                case SDLK_M: suono.zitto(); break;
-                default: break;
-            }
+        std::optional<Pausa::Voce> voce;
+        if (!m.quadro(f, suono, [&](int x, int y) { if (pausa) voce = pausa->clicca(x, y); })) return Fine::chiude;
+        const double ora = Finestra::secondi();
+        ComandiGiocatore c = l.mani();
+        if (pausa) { if (!voce) voce = pausa->premi(l); }
+        else {
+            if (l.scatta(Azione::vista)) g.cambia_inquadratura();
+            if (l.scatta(Azione::aiuti)) g.cambia_aiuti();
+            if (l.scatta(Azione::strumenti)) strumenti = !strumenti;
+            if (l.scatta(Azione::da_sola)) automatico = !automatico;
+            if (l.scatta(Azione::soccorso)) g.soccorso();
+            if (automatico) { const int leva = c.cambio; c = g.pilota_automatico(27.0), c.cambio = leva; }
+            if (l.scatta(Azione::comandi)) voce = Pausa::Voce::comandi;
+            else if (l.scatta(Azione::pausa) || (m.periferiche.perso() && !automatico)) ferma(true);
         }
-        const double ora = Finestra::secondi(), dt = std::min(0.05, ora - prima);
-        prima = ora;
-        ComandiGiocatore c;
-        if (automatico) c = g.pilota_automatico(27.0);
-        else c = mani(pad, sterzo, dt);
-        c.cambio = std::clamp(leva, -1, 1);
-        if (!pausa) g.avanza(dt, c);
+        if (voce) switch (*voce) {
+            case Pausa::Voce::riprendi: ferma(false); break;
+            case Pausa::Voce::vista: g.cambia_inquadratura(); break;
+            case Pausa::Voce::aiuti: g.cambia_aiuti(); break;
+            case Pausa::Voce::strumenti: strumenti = !strumenti; break;
+            case Pausa::Voce::soccorso: g.soccorso(), ferma(false); break;
+            case Pausa::Voce::suono: suono.zitto(); break;
+            case Pausa::Voce::comandi: if (comandi(f, m, suono) == Fine::chiude) return Fine::chiude; continue;
+            case Pausa::Voce::esci: return m.fermo(), Fine::esce;
+        }
+        if (!pausa) g.avanza(m.dt, c);
         if (!pausa && occhio) occhio->guarda();
-        if (cartelli) cartelli->avanza(dt, *partita);
+        if (cartelli) cartelli->avanza(m.dt, *partita);
         QuadroSonoro q = pausa ? QuadroSonoro{} : g.suono();
+        if (!pausa) m.senti(q, g.veicolo().stato().marcia);
         q.rintocchi = cartelli ? cartelli->rintocchi() : 0;
         suono.sintesi.ricevi(q);
         g.disegna(t, strumenti);
+        if (pausa) pausa->disegna(t, m.legenda, nome_vista(g.inquadratura()), g.nome_aiuti(), suono.muto);
         if (cartelli) cartelli->disegna(t);
+        m.disegna(t);
         const double ms = 1000 * (Finestra::secondi() - ora);
         ++conto.quadri, conto.somma += ms, conto.migliore = std::min(conto.migliore, ms), conto.peggiore = std::max(conto.peggiore, ms);
         f.presenta(t, g.palette());
+        m.siamo(pausa ? "PAUSA" : g.veicolo().velocita() > 3 ? "STRADA, SI VA" : "STRADA");
     }
 }
 
 // Una gara, dalla linea alla frenata. Chi si ritira prima che l'albero parta non ha corso
-Fine corri(Finestra& f, Pad& pad, Suono& suono, Gara& gara, const std::string& nome, Partita& partita, Notifiche& cartelli) {
+Fine corri(Finestra& f, Postazione& m, Suono& suono, Gara& gara, const std::string& nome, Partita& partita, Notifiche& cartelli) {
     Tela t;
-    double prima = Finestra::secondi(), sterzo = 0;
     std::optional<Osservatore> occhio;          // si accende con il verde
-    const auto spegni = [&](Fine come) { if (occhio) occhio->chiudi(gara.mio().valida() ? gara.mio().tempo() : 0); return come; };
+    std::optional<Pausa> pausa;
+    const Lettore& l = m.lettore;
+    const auto spegni = [&](Fine come) { m.fermo(); if (occhio) occhio->chiudi(gara.mio().valida() ? gara.mio().tempo() : 0); return come; };
+    const auto ferma = [&](bool si) { if (si) pausa.emplace(true), m.fermo(); else pausa.reset(); m.lettore.contesto(si ? MENU : PISTA); };
+    gara.guida().legenda(m.legenda), m.lettore.contesto(PISTA);
     while (!gara.finita()) {
-        int leva = 0;
+        std::optional<Pausa::Voce> voce;
+        if (!m.quadro(f, suono, [&](int x, int y) { if (pausa) voce = pausa->clicca(x, y); })) return spegni(Fine::chiude);
+        ComandiGiocatore c = l.mani();
         bool molla = false;
-        for (SDL_Event e; SDL_PollEvent(&e);) {
-            if (e.type == SDL_EVENT_QUIT) return spegni(Fine::chiude);
-            pad.segui(e);
-            if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER) ++leva;
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_LEFT_SHOULDER) --leva;
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_NORTH) gara.guida().cambia_inquadratura();
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_SOUTH) molla = true, gara.salta();
-                if (e.gbutton.button == SDL_GAMEPAD_BUTTON_BACK) return spegni(Fine::esce);
-            }
-            if (e.type != SDL_EVENT_KEY_DOWN || e.key.repeat) continue;
-            switch (e.key.key) {
-                case SDLK_ESCAPE: return spegni(Fine::esce);
-                case SDLK_SPACE: case SDLK_RETURN: molla = true, gara.salta(); break;
-                case SDLK_E: ++leva; break;
-                case SDLK_Q: --leva; break;
-                case SDLK_V: gara.guida().cambia_inquadratura(); break;
-                case SDLK_M: suono.zitto(); break;
-                case SDLK_F1: if (gara.fase() == Gara::Fase::in_linea) gara.guida().cambia_aiuti(); break;
-                case SDLK_F11: f.schermo_intero(); break;
-                default: break;
+        if (pausa) { if (!voce) voce = pausa->premi(l); }
+        else {
+            if (l.scatta(Azione::partenza)) molla = true, gara.salta();
+            if (l.scatta(Azione::vista)) gara.guida().cambia_inquadratura();
+            if (l.scatta(Azione::aiuti) && gara.fase() == Gara::Fase::in_linea) gara.guida().cambia_aiuti();
+            if (l.scatta(Azione::comandi)) voce = Pausa::Voce::comandi;
+            else if (l.scatta(Azione::pausa) || m.periferiche.perso()) ferma(true);
+        }
+        if (voce) switch (*voce) {
+            case Pausa::Voce::riprendi: ferma(false); break;
+            case Pausa::Voce::vista: gara.guida().cambia_inquadratura(); break;
+            case Pausa::Voce::suono: suono.zitto(); break;
+            case Pausa::Voce::comandi: if (comandi(f, m, suono) == Fine::chiude) return spegni(Fine::chiude); continue;
+            case Pausa::Voce::esci: return spegni(Fine::esce);
+            default: break;
+        }
+        if (!pausa) {
+            c.freno_a_mano = 0;
+            gara.avanza(m.dt, c, molla);
+            if (gara.fase() == Gara::Fase::corsa || gara.fase() == Gara::Fase::frenata) {
+                if (!occhio) occhio.emplace(partita, gara.guida(), nome.empty() ? "400 M A CRONOMETRO" : "400 M CONTRO " + nome, true);
+                occhio->guarda(gara.mio().tempo() <= 0);   // la traccia finisce al traguardo
             }
         }
-        const double ora = Finestra::secondi(), dt = std::min(0.05, ora - prima);
-        prima = ora;
-        ComandiGiocatore c = mani(pad, sterzo, dt);
-        c.freno_a_mano = 0, c.cambio = std::clamp(leva, -1, 1);
-        gara.avanza(dt, c, molla);
-        if (gara.fase() == Gara::Fase::corsa || gara.fase() == Gara::Fase::frenata) {
-            if (!occhio) occhio.emplace(partita, gara.guida(), nome.empty() ? "400 M A CRONOMETRO" : "400 M CONTRO " + nome, true);
-            occhio->guarda(gara.mio().tempo() <= 0);   // la traccia finisce al traguardo
-        }
-        cartelli.avanza(dt, partita);
-        QuadroSonoro q = gara.suono();
+        cartelli.avanza(m.dt, partita);
+        QuadroSonoro q = pausa ? QuadroSonoro{} : gara.suono();
+        if (!pausa) m.senti(q, gara.guida().veicolo().stato().marcia);
         q.rintocchi = cartelli.rintocchi();
         suono.sintesi.ricevi(q);
-        gara.disegna(t, nome), cartelli.disegna(t);
+        gara.disegna(t, nome);
+        if (pausa) pausa->disegna(t, m.legenda, nome_vista(gara.guida().inquadratura()), gara.guida().nome_aiuti(), suono.muto);
+        cartelli.disegna(t), m.disegna(t);
         f.presenta(t, gara.guida().palette());
+        m.siamo(pausa ? "PAUSA IN PISTA" : "IN PISTA");
     }
     return spegni(Fine::esce);
 }
 
 int garage(const std::string& salvataggio) {
     using Tasto = Garage::Tasto;
+    static constexpr std::pair<Azione, Tasto> TASTI_GARAGE[] = {{Azione::su, Tasto::su}, {Azione::giu, Tasto::giu}, {Azione::sinistra, Tasto::sinistra}, {Azione::destra, Tasto::destra},
+                                                                {Azione::conferma, Tasto::conferma}, {Azione::indietro, Tasto::indietro}, {Azione::gira_sinistra, Tasto::gira_a_sinistra}, {Azione::gira_destra, Tasto::gira_a_destra}};
     Partita partita = Partita::carica(salvataggio);
     Garage g(partita);
     Notifiche cartelli;
     Finestra f("OCTANE");
-    Pad pad;
+    Postazione m;
     Suono suono;
     Tela t;
-    double prima = Finestra::secondi();
+    const Lettore& l = m.lettore;
+    g.legenda(m.legenda);
     while (true) {
-        for (SDL_Event e; SDL_PollEvent(&e);) {
-            if (e.type == SDL_EVENT_QUIT) return partita.salva(), 0;
-            pad.segui(e);
-            if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT) f.sulla_tela(e), g.clicca(static_cast<int>(e.button.x), static_cast<int>(e.button.y));
-            if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
-                switch (e.gbutton.button) {
-                    case SDL_GAMEPAD_BUTTON_DPAD_UP: g.premi(Tasto::su); break;
-                    case SDL_GAMEPAD_BUTTON_DPAD_DOWN: g.premi(Tasto::giu); break;
-                    case SDL_GAMEPAD_BUTTON_DPAD_LEFT: g.premi(Tasto::sinistra); break;
-                    case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: g.premi(Tasto::destra); break;
-                    case SDL_GAMEPAD_BUTTON_SOUTH: g.premi(Tasto::conferma); break;
-                    case SDL_GAMEPAD_BUTTON_EAST: if (g.stanza() != Garage::Stanza::piazzale) g.premi(Tasto::indietro); break;
-                    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: g.premi(Tasto::gira_a_sinistra); break;
-                    case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: g.premi(Tasto::gira_a_destra); break;
-                    default: break;
-                }
-            if (e.type != SDL_EVENT_KEY_DOWN) continue;
-            switch (e.key.key) {   // la ripetizione serve a girare l'auto e a scorrere; non a comprare due volte
-                case SDLK_UP: g.premi(Tasto::su); break;
-                case SDLK_DOWN: g.premi(Tasto::giu); break;
-                case SDLK_LEFT: g.premi(Tasto::sinistra); break;
-                case SDLK_RIGHT: g.premi(Tasto::destra); break;
-                case SDLK_Q: g.premi(Tasto::gira_a_sinistra); break;
-                case SDLK_E: g.premi(Tasto::gira_a_destra); break;
-                case SDLK_RETURN: case SDLK_KP_ENTER: case SDLK_SPACE: if (!e.key.repeat) g.premi(Tasto::conferma); break;
-                case SDLK_ESCAPE: if (!e.key.repeat) g.premi(Tasto::indietro); break;
-                case SDLK_F11: if (!e.key.repeat) f.schermo_intero(); break;
-                case SDLK_M: if (!e.key.repeat) suono.zitto(); break;
-                default: break;
-            }
-        }
-        const double ora = Finestra::secondi();
-        const double dt = std::min(0.05, ora - prima);
-        g.avanza(dt), cartelli.avanza(dt, partita), prima = ora;
+        m.lettore.contesto(MENU);
+        if (!m.quadro(f, suono, [&](int x, int y) { g.clicca(x, y); })) return partita.salva(), 0;
+        const bool piazzale = g.stanza() == Garage::Stanza::piazzale;
+        for (const auto& [a, k] : TASTI_GARAGE)
+            if (l.scatta(a) && !(piazzale && (a == Azione::gira_sinistra || a == Azione::gira_destra))) g.premi(k);
+        if (piazzale) g.ruota(150 * m.dt * (l.vale(Azione::gira_sinistra) - l.vale(Azione::gira_destra)));   // l'auto gira finché si tiene premuto
+        g.avanza(m.dt), cartelli.avanza(m.dt, partita);
         QuadroSonoro q = g.suono();
         q.rintocchi = cartelli.rintocchi();
         suono.sintesi.ricevi(q);
         const auto u = g.uscita();
         if (u == Garage::Uscita::chiudi) return partita.salva(), 0;
-        g.disegna(t), cartelli.disegna(t);
+        g.disegna(t), cartelli.disegna(t), m.disegna(t);
         f.presenta(t, g.palette());
+        m.siamo(g.stanza() == Garage::Stanza::piazzale ? "PIAZZALE" : "GARAGE " + std::to_string(static_cast<int>(g.stanza())));
+        if (u == Garage::Uscita::comandi || (u == Garage::Uscita::resta && l.scatta(Azione::comandi))) {
+            if (comandi(f, m, suono) == Fine::chiude) return partita.salva(), 0;
+            continue;
+        }
         if (u == Garage::Uscita::resta) continue;
         if (u == Garage::Uscita::gara) {
             const Rivale* r = g.sfidante();
             Gara gara(partita.attiva().allestimento(), r ? std::optional<Allestimento>{auto_di(*r, partita).allestimento()} : std::nullopt, r ? r->mano : Mano{}, static_cast<std::uint32_t>(partita.giorno * 97 + partita.vinte * 13 + partita.perse * 7));
-            const Fine fine = corri(f, pad, suono, gara, r ? r->nome : "", partita, cartelli);
+            const Fine fine = corri(f, m, suono, gara, r ? r->nome : "", partita, cartelli);
             g.risultato(gara), partita.salva();
             if (fine == Fine::chiude) return 0;
-            prima = Finestra::secondi();
             continue;
         }
         Guida strada(partita.attiva().allestimento(), "litoranea", u == Garage::Uscita::con_rivale ? std::optional<Allestimento>{g.compagno()} : std::nullopt, 12.0f, 0.0, 15.0f);
         Osservatore occhio(partita, strada, u == Garage::Uscita::con_rivale ? "LITORANEA IN DUE" : "LITORANEA", false);
-        const Fine fine = guida(f, pad, suono, strada, &partita, &cartelli, &occhio);
+        const Fine fine = guida(f, m, suono, strada, &partita, &cartelli, &occhio);
         occhio.chiudi();
         partita.torna(strada), partita.salva(), g.rientra();
         if (fine == Fine::chiude) return 0;
-        prima = Finestra::secondi();
     }
 }
+
+// Un pad che non c'è, per le foto: riconosciuto come se fosse collegato, con addosso le dita che si chiedono («a,rt=0.6,lx_meno=0.4»)
+struct PadFinto {
+    LibroComandi libro = LibroComandi::carica("");
+    Lettore lettore{libro};
+    Legenda legenda{libro};
+    std::optional<Apparecchio> a;
+    Ingressi i;
+    PadFinto(const std::string& preset, const std::string& dita, bool noto) {
+        if (!preset.empty()) {
+            const Preset& p = libro.preset(preset);
+            if (p.id != preset) throw std::runtime_error("preset sconosciuto " + preset);
+            const std::string s = p.riconosce.empty() ? "0000:0000" : p.riconosce.front();
+            a.emplace(), a->id = 1, a->nome = p.nome, a->noto = noto, a->vibra = true, a->senza_fili = true, a->batteria = 80;
+            a->vid = static_cast<std::uint16_t>(std::stoi(s.substr(0, 4), nullptr, 16)), a->pid = static_cast<std::uint16_t>(std::stoi(s.substr(5, 4), nullptr, 16));
+            i.pad = true;
+            if (noto) libro.usa(*a, preset);
+        }
+        std::stringstream ss(dita);
+        for (std::string v; std::getline(ss, v, ',');) {
+            const auto q = v.find('=');
+            const Controllo c = controllo(v.substr(0, q));
+            if (c == Controllo::nessuno) throw std::runtime_error("controllo sconosciuto " + v);
+            const double k = q == std::string::npos ? 1.0 : std::stod(v.substr(q + 1));
+            if (idx(c) < PULSANTI) i.premi(c);
+            else if (c == Controllo::lt || c == Controllo::rt) i.assi[c == Controllo::lt ? LT : RT] = k;
+            else { const auto n = idx(c) - idx(Controllo::lx_meno); i.assi[n / 2] = n % 2 ? k : -k; }
+        }
+        const Profilo* p = a && noto ? &libro.profilo(*a) : nullptr;
+        lettore.profilo(p), legenda.mostra(p, p != nullptr);
+    }
+};
 
 // «nome:variante», con le varianti contate da zero come nel catalogo
 std::pair<std::string, int> pezzo_scritto(const std::string& s) {
@@ -261,10 +388,10 @@ std::pair<std::string, int> pezzo_scritto(const std::string& s) {
 }  // namespace
 
 int main(int argc, char** argv) try {
-    std::string auto_id = "ford_mustang_fastback_1965", colore, foto, vista = "inseguimento", istanti = "8", chi, wav, rivale = "dodge_charger_daytona_1969", salvataggio = Partita::percorso_normale(), pezzo, montati, stili, notifica;
+    std::string auto_id = "ford_mustang_fastback_1965", colore, foto, vista = "inseguimento", istanti = "8", chi, wav, rivale = "dodge_charger_daytona_1969", salvataggio = Partita::percorso_normale(), pezzo, montati, stili, notifica, preset, dita, clic;
     float da = 12.0f;
     double velocita = 100, lancio = 0;
-    bool pulita = false, subito = false, in_pista = false, scontrino = false, libretto = false, sua_partita = false;
+    bool pulita = false, subito = false, in_pista = false, scontrino = false, libretto = false, sua_partita = false, ignoto = false, in_pausa = false;
     int pagina = 0, riga = 0;
     float gradi = 90;
     double giri = 0;
@@ -294,14 +421,49 @@ int main(int argc, char** argv) try {
         else if (a == "--pagina") pagina = std::clamp(std::stoi(prossimo()), 0, 4);
         else if (a == "--riga") riga = std::stoi(prossimo());
         else if (a == "--notifica") notifica = prossimo();
+        else if (a == "--pad") preset = prossimo();
+        else if (a == "--dita") dita = prossimo();
+        else if (a == "--ignoto") ignoto = true;
+        else if (a == "--copione") copione = prossimo();
+        else if (a == "--clic") clic = prossimo();
+        else if (a == "--pausa") in_pausa = true;
         else if (a == "--gira") gradi = std::stof(prossimo());
         else if (a == "--giri") giri = std::stod(prossimo());
         else throw std::runtime_error("opzione sconosciuta " + a);
     }
     const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario"}, nomi{"inseguimento", "abitacolo", "fianco"};
     const auto stanza = std::find(stanze.begin(), stanze.end(), vista);
-    if (vista != "tutte" && std::find(nomi.begin(), nomi.end(), vista) == nomi.end() && stanza == stanze.end()) throw std::runtime_error("vista sconosciuta " + vista);
+    if (vista != "tutte" && vista != "comandi" && std::find(nomi.begin(), nomi.end(), vista) == nomi.end() && stanza == stanze.end()) throw std::runtime_error("vista sconosciuta " + vista);
     if (foto.empty() && !subito && wav.empty()) return garage(salvataggio);
+    if (ignoto && preset.empty()) preset = "generico";
+    const PadFinto finto(preset, dita, !ignoto);
+    if (vista == "comandi") {
+        if (foto.empty()) throw std::runtime_error("--vista comandi serve alle foto: in gioco si apre con F10");
+        PadFinto m(preset, dita, !ignoto);
+        SchermataComandi x(m.libro, m.lettore, m.legenda);
+        Grezzo z;
+        z.assi.assign(6, 0), z.pulsanti.assign(16, false), z.croci.assign(1, 0);
+        if (!preset.empty() && !m.a) x.scegli(preset);
+        x.avanza(1.0 / 60, {}, m.a ? &*m.a : nullptr, z);
+        x.vai(static_cast<SchermataComandi::Pagina>(std::min(pagina, 2)), riga);
+        x.avanza(1.0 / 60, m.i, m.a ? &*m.a : nullptr, z);
+        std::filesystem::create_directories(foto);
+        Tela t;
+        x.disegna(t);
+        if (const auto v = clic.find(','); v != std::string::npos) {   // un clic, e tre secondi di mani che provano tutto
+            x.clicca(std::stoi(clic.substr(0, v)), std::stoi(clic.substr(v + 1)));
+            for (int k = 0; k < 180; ++k) {
+                const double f = k / 60.0;
+                if (x.tara() && f > 1.7) m.i.assi[LX] = std::cos(f * 6), m.i.assi[LY] = std::sin(f * 6), m.i.assi[RT] = 0.5 - 0.5 * std::cos(f * 5);
+                z.pulsanti[0] = k > 30 && k < 40, z.pulsanti[1] = k > 70 && k < 80, z.croci[0] = 0;
+                x.avanza(1.0 / 60, m.i, m.a ? &*m.a : nullptr, z);
+            }
+            x.disegna(t);
+        }
+        t.salva_bmp(foto + "/comandi.bmp", x.palette());
+        std::cout << foto << "/comandi.bmp\n";
+        return 0;
+    }
     // L'auto delle foto e delle prove: in una partita nuova che non si salva, con addosso quello che si è chiesto
     const auto vestita = [&](Partita& p) {
         p.al_volante(auto_id);
@@ -330,7 +492,7 @@ int main(int argc, char** argv) try {
         if (!sua_partita) vestita(p);
         if (libretto) p.battuti.push_back(chi);     // chi non ha mai perso non si gioca l'auto
         Garage g(p);
-        g.vai(static_cast<Garage::Stanza>(stanza - stanze.begin())), g.gira(gradi);
+        g.legenda(finto.legenda), g.vai(static_cast<Garage::Stanza>(stanza - stanze.begin())), g.gira(gradi);
         if (vista == "diario") g.sfoglia(pagina, riga);
         if (!pezzo.empty()) { const auto [nome, k] = pezzo_scritto(pezzo); g.scegli(nome, k); }
         g.avanza(1.0 / 60);
@@ -389,6 +551,7 @@ int main(int argc, char** argv) try {
         Partita p = Partita::nuova();
         vestita(p);
         Gara gara(p.attiva().allestimento(), sua, {}, 7);
+        gara.guida().legenda(finto.legenda);
         Tela t;
         double tempo = 0;
         std::stringstream ss(istanti);
@@ -418,11 +581,12 @@ int main(int argc, char** argv) try {
     if (foto.empty()) {
         if (vista != "tutte") g.inquadra(vista == "abitacolo" ? Inquadratura::abitacolo : vista == "fianco" ? Inquadratura::fianco : Inquadratura::inseguimento);
         Finestra f("OCTANE");
-        Pad pad;
+        Postazione m;
         Suono suono;
-        guida(f, pad, suono, g);
+        guida(f, m, suono, g);
         return 0;
     }
+    g.legenda(finto.legenda);
 
     std::filesystem::create_directories(foto);
     Tela t;
@@ -437,6 +601,7 @@ int main(int argc, char** argv) try {
             const auto t0 = std::chrono::steady_clock::now();
             const std::clock_t c0 = std::clock();
             g.disegna(t, !pulita);
+            if (in_pausa) Pausa(false).disegna(t, finto.legenda, nome_vista(g.inquadratura()), g.nome_aiuti(), false);
             const double cpu = 1000.0 * static_cast<double>(std::clock() - c0) / CLOCKS_PER_SEC;   // somma dei fili: non dipende da chi altro usa la macchina
             const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
             const std::string nome = foto + "/" + nomi[i] + "_" + v + "s.bmp";

@@ -173,7 +173,7 @@ std::string Gara::messaggio() const {
         return s;
     }
     if (guida_.veicolo().stato().liquidi.benzina <= 0) return "SENZA BENZINA";
-    if (fase_ == Fase::in_linea || fase_ == Fase::albero) return guida_.aiuti() == 0 ? "TIENI IL GAS: COL VERDE PARTE DA SOLO" : "TIENI I GIRI COL GAS, SPAZIO PER PARTIRE";
+    if (fase_ == Fase::in_linea || fase_ == Fase::albero) return guida_.aiuti() == 0 ? "TIENI IL GAS: COL VERDE PARTE DA SOLO" : guida_.legenda().testo("TIENI I GIRI COL GAS, {partenza} PER PARTIRE");
     if (fase_ == Fase::corsa && !b.partita) return "VERDE: VIA!";
     if (b.partita && t_ < verde_ + b.reazione + 2.5) {
         std::snprintf(s, sizeof s, "REAZIONE %.3f S", b.reazione);
@@ -254,7 +254,7 @@ void Gara::disegna(Tela& t, const std::string& nome) {
         std::snprintf(s, sizeof s, "%s %.2f", NOMI[i], b.parziali[k]);
         piccolo.disegna(t, 722 + (i % 3) * 74, y + 58 + (i / 3) * 11, virgola(s), tinta::GRIGIO);
     }
-    piccolo.disegna(t, W / 2, y + 86, std::string("SU GAS   GIÙ FRENO   SPAZIO FRIZIONE   E/Q MARCIA   V VISTA   F1 AIUTI: ") + guida_.nome_aiuti() + "   M SUONO   ESC RITIRO", tinta::GRIGIO, Allinea::centro);
+    guida_.legenda().riga(t, W / 2, y + 86, std::string("{gas} GAS   {freno} FRENO   {partenza} PARTENZA   {marcia_giu}{marcia_su} MARCIA   {vista} VISTA   {aiuti} AIUTI: ") + guida_.nome_aiuti() + "   {pausa} PAUSA", tinta::GRIGIO);
 }
 
 }  // namespace octane

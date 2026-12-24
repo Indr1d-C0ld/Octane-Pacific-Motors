@@ -16,6 +16,7 @@
 #include "nucleo/aiuti.hpp"
 #include "nucleo/scontro.hpp"
 #include "nucleo/veicolo.hpp"
+#include "legenda.hpp"
 #include "pezzi.hpp"
 #include "suono.hpp"
 
@@ -107,6 +108,8 @@ public:
     ComandiGiocatore pilota_automatico(double velocita) const { return io_.pilota_automatico(velocita); }
     void disegna(Tela& t, bool strumenti = true);
 
+    void legenda(const Legenda& l) { legenda_ = &l; }          // i tasti di chi gioca, per le righe di aiuto
+    const Legenda& legenda() const { return *legenda_; }
     void cambia_inquadratura() { vista_ = static_cast<Inquadratura>((static_cast<int>(vista_) + 1) % static_cast<int>(Inquadratura::N)); }
     void inquadra(Inquadratura v) { vista_ = v; }
     void cambia_aiuti();
@@ -152,6 +155,7 @@ private:
     void fuma(const Mezzo& m, float h);
     void incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const;
 
+    const Legenda* legenda_ = &Legenda::di_serie();
     Percorso percorso_;
     std::unique_ptr<Luogo> luogo_;
     Direttore* direttore_ = nullptr;
@@ -185,7 +189,7 @@ Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Ra
 
 // Le due fasce delle viste esterne, come in gioco/: sopra il percorso e il rivale, sotto velocità, giri, livelli e messaggi
 inline constexpr int FASCIA_ALTA = 36, FASCIA_BASSA = 436;
-struct Quadro_corsa { const char* luogo; float percorso; std::string rivale, messaggio, aiuti; float distacco; bool c_e_rivale; double tempo; };
+struct Quadro_corsa { const char* luogo; float percorso; std::string rivale, messaggio, aiuti; float distacco; bool c_e_rivale; double tempo; const Legenda* legenda; };
 void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitacolo::Lettura& l, const Quadro_corsa& q, const Carattere& piccolo, const Carattere& doppio, const Carattere& grande);
 
 }  // namespace octane

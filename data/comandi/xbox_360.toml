@@ -1,0 +1,32 @@
+# Un preset di comandi. Il formato è spiegato in LEGGIMI.md
+versione = 1
+nome = "XBOX 360"
+breve = "360"
+foggia = "xbox360"
+nota = "LEVETTE MORBIDE DI FABBRICA: LA ZONA MORTA È LARGA. SE LE TUE STANNO FERME, STRINGILA"
+riconosce = ["045e:028e", "045e:028f", "045e:0291", "045e:0719", "045e:02a1"]
+
+[etichette]
+a = "A"
+b = "B"
+x = "X"
+y = "Y"
+lb = "LB"
+rb = "RB"
+lt = "LT"
+rt = "RT"
+back = "BACK"
+start = "START"
+home = "GUIDA"
+ls = "LS"
+rs = "RS"
+
+[regole]
+zona_sinistra = 0.2
+zona_destra = 0.22
+fondo_levette = 0.96
+curva_sterzo = 1.7
+zona_grilletti = 0.1
+fondo_grilletti = 0.97
+curva_gas = 1.2
+curva_freno = 1.3
