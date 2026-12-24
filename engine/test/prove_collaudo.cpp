@@ -91,6 +91,30 @@ TEST_CASE("curva: nessuna auto supera l'aderenza delle sue gomme") {
     }
 }
 
+TEST_CASE("preparate: con molta più coppia di quanta le gomme ne scaricano, la velocità massima resta una velocità massima") {
+    // Il doppio e mezzo del motore con le gomme di fabbrica: a volante fermo l'auto si gira, e si misurava il testacoda
+    for (const char* id : {MUSTANG, DAYTONA}) {
+        Scheda s = auto_(id);
+        s.motore.potenza *= 2.5;
+        s.motore.coppia *= 2.5;
+        s.motore.omega_massimo *= 1.4;
+        s.trasmissione.ponte *= 1.3;
+        INFO(id);
+        CHECK(prova_velocita(s) > 1.1 * prove().at(id).v_massima);
+    }
+}
+
+TEST_CASE("preparate: con una seconda cortissima la tenuta è quella delle gomme, non del limitatore") {
+    for (const char* id : {MUSTANG, CORVETTE, DAYTONA}) {
+        Scheda s = auto_(id);
+        s.trasmissione.ponte *= 2.1;
+        INFO(id);
+        double tenuta = 0, sottosterzo = 0;
+        prova_curva(s, 60.0, tenuta, sottosterzo);
+        CHECK(tenuta == doctest::Approx(prove().at(id).tenuta).epsilon(0.02));
+    }
+}
+
 TEST_CASE("determinismo: stessi comandi, stesso stato fino all'ultimo bit") {
     const auto corri = [](const Scheda& s) {
         Veicolo v(s);
@@ -177,22 +201,26 @@ TEST_CASE("carichi: la somma sulle ruote è il peso, e in partenza passa dietro"
     CHECK(v.stato().ruote[PS].carico + v.stato().ruote[PD].carico > 1.1 * (v.carico_statico(PS) + v.carico_statico(PD)));
 }
 
-TEST_CASE("aiuti: tutto gas e volante a fondo in curva, l'auto non si gira") {
-    for (const Scheda& s : catalogo()) {
-        Veicolo v(s);
-        v.lancia(18, 2);
-        Pilota p(Aiuti::turismo());
-        ComandiGiocatore g;
-        g.gas = 1;
-        g.sterzo = 1;
-        double peggiore = 0;
-        for (int i = 0; i < 240 * 12; ++i) {
-            if (i == 240 * 6) g.sterzo = -1;   // cambio di direzione improvviso
-            v.passo(p.traduci(g, v, PASSO));
-            if (v.stato().u > 3) peggiore = std::max(peggiore, std::abs(std::atan2(v.stato().v, v.stato().u)));
-        }
-        CHECK_MESSAGE(peggiore < 0.45, s.id << " " << peggiore * 57.3 << " gradi");
-    }
+TEST_CASE("aiuti: tutto gas e volante a fondo in curva, l'auto non si gira, asciutto e bagnato") {
+    for (const Scheda& s : catalogo())
+        for (const double da : {10.0, 14.0, 18.0, 22.0, 26.0, 32.0})
+            for (const double fondo : {1.0, 0.6}) {
+                Veicolo v(s);
+                v.lancia(da, 2);
+                Pilota p(Aiuti::turismo());
+                Fondo f;
+                f.aderenza.fill(fondo);
+                ComandiGiocatore g;
+                g.gas = 1;
+                g.sterzo = 1;
+                double peggiore = 0;
+                for (int i = 0; i < 240 * 12; ++i) {
+                    if (i == 240 * 6) g.sterzo = -1;   // cambio di direzione improvviso
+                    v.passo(p.traduci(g, v, PASSO, f), f);
+                    if (v.stato().u > 3) peggiore = std::max(peggiore, std::abs(std::atan2(v.stato().v, v.stato().u)));
+                }
+                CHECK_MESSAGE(peggiore < 0.45, s.id << " da " << da << " m/s, fondo " << fondo << ": " << peggiore * 57.3 << " gradi");
+            }
 }
 
 namespace {

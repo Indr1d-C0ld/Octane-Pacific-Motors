@@ -30,6 +30,10 @@ double Pilota::sterza(const ComandiGiocatore& g, const Veicolo& auto_, const Fon
     // Mai oltre l'angolo in cui l'avantreno rende di più
     const double direzione = std::atan2(st.v + auto_.braccio_ant() * st.r, u), utile = 0.95 * std::atan(s.gomme.deriva_picco);
     d = std::clamp(d, direzione - utile, direzione + utile);
+    // Se la coda è già partita, oltre l'angolo in cui le gomme dietro rendono di più, conta solo riprenderla: ruote verso dove va l'auto
+    const double coda = std::atan2(st.v - auto_.braccio_post() * st.r, u);
+    const double persa = std::clamp((std::abs(coda) / std::atan(s.gomme.deriva_picco) - 1.2) / 0.5, 0.0, 1.0);
+    d += persa * (std::clamp(direzione - 0.22 * st.r, -s.sterzo.angolo_massimo, s.sterzo.angolo_massimo) - d);
     const double peso = a_.sterzo * std::clamp((st.u - 1.0) / 3.0, 0.0, 1.0);
     return diretto * (1.0 - peso) + d * peso;
 }

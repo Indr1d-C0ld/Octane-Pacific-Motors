@@ -71,10 +71,16 @@ double prova_velocita(const Scheda& s) {
     for (int m = std::max(1, ultima - 1); m <= ultima; ++m) {
         Veicolo v(s, s.telaio.carico_prova);
         v.lancia(25.0, m);
-        Comandi c;
-        c.gas = 1.0;
-        c.marcia = m;
-        for (int i = 0; i < 240 * 150; ++i) v.passo(c);
+        // Con più coppia di quanta le gomme ne scaricano, a volante fermo e gas a fondo l'auto si gira. Il collaudatore la tiene dritta
+        Pilota p(Aiuti::turismo());
+        ComandiGiocatore g;
+        g.gas = 1.0;
+        for (int i = 0; i < 240 * 150; ++i) {
+            Comandi c = p.traduci(g, v, PASSO);
+            c.marcia = m;
+            c.frizione = 0.0;
+            v.passo(c);
+        }
         massima = std::max(massima, v.stato().u);
     }
     return massima;
@@ -111,8 +117,12 @@ double prova_frenata(const Scheda& s, double da, int ripetizioni) {
 
 void prova_curva(const Scheda& s, double raggio, double& tenuta, double& sottosterzo) {
     Veicolo v(s, s.telaio.carico_prova);
-    const int marcia = std::min<int>(2, static_cast<int>(s.trasmissione.rapporti.size()));
     const double passo = s.telaio.passo;
+    // In seconda, come sempre; ma se le gomme cedono solo oltre il fuorigiri si misurerebbe il limitatore, e allora si sale di marcia
+    const int ultima = static_cast<int>(s.trasmissione.rapporti.size());
+    const double al_limite = std::sqrt(s.gomme.aderenza * s.gomme.laterale * GRAVITA * raggio) / s.gomme.raggio;   // rad/s della ruota
+    int marcia = std::min(2, ultima);
+    while (marcia < ultima && al_limite * v.rapporto(marcia) > 0.95 * s.motore.omega_massimo) ++marcia;
     double u_meta = 5.0;
     v.lancia(u_meta, marcia);
     double integrale = 0.0, ay = 0.0, d_basso = 0.0, d_alto = 0.0, a_basso = 0.0, a_alto = 0.0;
