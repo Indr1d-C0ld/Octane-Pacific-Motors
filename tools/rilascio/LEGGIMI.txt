@@ -2,7 +2,7 @@ OCTANE · Pacific Motors @V@
 ===========================
 
 Simulatore di auto americane d'epoca in pixel art a 256 colori: 36 auto, 37 rivali,
-quattro posti dove correre, un'officina per ogni modello. Funziona senza rete e non
+cinque posti dove correre, un'officina per ogni modello. Funziona senza rete e non
 ha bisogno di altri file. I testi del gioco sono in italiano.
 
 Una partita comincia nel garage, con una Mustang del 1965, una Ford del 1932 e 950 dollari.
@@ -20,9 +20,9 @@ Una partita comincia nel garage, con una Mustang del 1965, una Ford del 1932 e 9
 
 @DOVE@
 
-È una versione di anteprima. Non ci sono ancora l'editor di missioni, le mod, il meteo
-e la guida di notte. Pad, suono e schermo sono stati provati quasi solo con prove
-automatiche: le segnalazioni sono utili.
+È una versione di anteprima. Non ci sono ancora l'editor di missioni, le mod, il traffico
+e il meteo. Di notte si guida solo sul Passo Alto. Pad, suono e schermo sono stati provati
+quasi solo con prove automatiche: le segnalazioni sono utili.
 
   https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues
 

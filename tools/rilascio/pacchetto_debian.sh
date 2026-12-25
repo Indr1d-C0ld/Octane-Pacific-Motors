@@ -49,7 +49,8 @@ Homepage: https://github.com/Indr1d-C0ld/Octane-Pacific-Motors
 Description: simulatore di auto americane d'epoca in pixel art
  Trentasei auto dal 1932 al 1969, ognuna con la sua scheda tecnica, i suoi
  interni e la sua officina. Quarto di miglio, strada di montagna, salita con
- dosso e canale dell'Acquedotto contro trentasette rivali.
+ dosso, canale dell'Acquedotto e Passo Alto di notte, contro trentasette
+ rivali.
  .
  Grafica a 960x540 e 256 colori, testi in italiano.
 F
