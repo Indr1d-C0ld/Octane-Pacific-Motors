@@ -26,7 +26,7 @@ namespace octane {
 
 class Garage {
 public:
-    enum class Stanza { piazzale, officina, banco, pista, diario, usato, passo, collina };
+    enum class Stanza { piazzale, officina, banco, pista, diario, usato, passo, collina, acquedotto };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
     enum class Uscita { resta, da_solo, con_rivale, gara, lassu, comandi, chiudi };
 
@@ -158,9 +158,9 @@ private:
     void timbro(Tela& t, const Rettangolo& q, const std::string& esito, bool buono);
     void in_posa(Tela& t, const Esemplare& chi, const Tinte& tinte, float gradi, int bordo, float misura, int terra);   // di fianco, ferma. bordo: dove finisce la coda; zero: in mezzo
     void ritratto(Tela& t, const Rivale& r, const Esemplare& lei, const std::string& frase, int esito, const std::string& nota, std::uint8_t tono);
-    std::string dove() const { return stanza_ == Stanza::collina ? "collina" : stanza_ == Stanza::passo ? "passo" : ""; }   // con che nome si tengono i conti
+    std::string dove() const { return stanza_ == Stanza::collina ? "collina" : stanza_ == Stanza::passo ? "passo" : stanza_ == Stanza::acquedotto ? "acquedotto" : ""; }   // con che nome si tengono i conti
     void fila(Tela& t);
-    // Il Passo (garage_passo.cpp) e la Collina (garage_collina.cpp): stessi rivali, stesse regole, due strade
+    // Il Passo, la Collina e l'Acquedotto (garage_passo.cpp): stessi rivali, stesse regole, tre strade
     int codice_del_giorno() const;
     Passo& monte();                             // la strada di oggi, nel verso scelto
     const Montagna::Giornata& strada_di_gara();
@@ -178,6 +178,8 @@ private:
     void foglio_dei_tempi(Tela& t);
     Collina& colle();
     void carta_della_collina(Tela& t);
+    Acquedotto& canale();                       // con i limiti, le pozze e i barili di oggi
+    void carta_dell_acquedotto(Tela& t);
     bool accetta() const;                       // il rivale scelto ci sta
     int tetto() const;                          // la posta più alta che accetta; -1 se i tempi non si sanno ancora
     void lavagna(Tela& t);
@@ -220,13 +222,14 @@ private:
     };
     std::optional<Scontrino> scontrino_;
 
-    struct Cronaca {                            // com'è andata sul Passo o sulla Collina
+    struct Cronaca {                            // com'è andata sul Passo, sulla Collina o sotto l'Acquedotto
         FoglioPasso io, lui;
         Incasso soldi;
         bool vinta = false, contro = false, ritirato = false, salita = true, record = false;
         std::string chi;
         int codice = 0, giorno = 0, barili = 0;
         double metri = 0, prima = 0;            // prima: il tempo da battere con quest'auto su questa strada
+        std::vector<Montagna::Varco> varchi;
         TempoMonte stradale;
         Esemplare mia, sua;
     };
@@ -234,10 +237,11 @@ private:
     std::array<std::unique_ptr<Passo>, 2> monti_;   // discesa e salita
     int monte_codice_ = -1;
     std::unique_ptr<Collina> colle_;
+    std::unique_ptr<Acquedotto> canale_;
     bool salita_ = true;
     std::map<std::string, std::shared_future<TempoMonte>> stime_;
-    int nuvola_ = -1;                           // nel piazzale: il bottone con la nuvoletta aperta. SALITE chiede dove, STRADA con chi
-    bool in_due_ = false, sul_colle_ = false;   // la voce di sotto di ognuna
+    int nuvola_ = -1;                           // nel piazzale: il bottone con la nuvoletta aperta. FUORI chiede dove, STRADA con chi
+    int con_chi_ = 0, dove_si_va_ = 0;          // la voce scelta di ognuna
 
     std::optional<Esemplare> ospite_;           // l'auto che si guarda quando non è quella attiva
     std::vector<Annuncio> annunci_;

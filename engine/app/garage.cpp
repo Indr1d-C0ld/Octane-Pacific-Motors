@@ -16,17 +16,19 @@ constexpr int W = LARGHEZZA_TELA, SCENA = 36, QUADRO = 400, PONTE_X = 436;   // 
 constexpr float GIRO = 360.0f;
 
 struct Bottone { const char *icona, *nome, *sotto; int larga; };
-constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 150}, {"icona_camme", "BANCO", "MOTORE", 111}, {"icona_ponte", "PISTA", "LE SFIDE", 110}, {"icona_passo", "SALITE", "DUE STRADE", 123},
+constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 150}, {"icona_camme", "BANCO", "MOTORE", 111}, {"icona_ponte", "PISTA", "LE SFIDE", 110}, {"icona_passo", "FUORI", "TRE STRADE", 123},
                                {"icona_gomme", "STRADA", "SUL MARE", 123}, {"icona_testate", "LAVORA", "$50 AL DÌ", 123}, {"icona_giornale", "", "GIORNALE", 58}, {"icona_diario", "", "DIARIO", 58}, {"", "", "COMANDI", 58}};   // senza nome: stretto, con la scritta sotto
 
-constexpr int SALITE = 3;                      // il suo posto nella riga
+constexpr int FUORI = 3;                     // il suo posto nella riga
+constexpr Garage::Stanza STRADE[] = {Garage::Stanza::passo, Garage::Stanza::collina, Garage::Stanza::acquedotto};
+constexpr int voci_di(int bottone) { return bottone == FUORI ? 3 : 2; }
 
 }  // namespace
 
 void Garage::vai(Stanza s) {
     stanza_ = s;
     if (s == Stanza::usato) return apri_usato(ANNUNCI);
-    if (s != Stanza::pista && s != Stanza::passo && s != Stanza::collina) return;
+    if (s != Stanza::pista && s != Stanza::passo && s != Stanza::collina && s != Stanza::acquedotto) return;
     parla_da_ = tempo_, scontrino_.reset(), cronaca_.reset();
     if (volti_.quante() == 0) volti_ = FoglioCose::carica(DATI + "/sprite/piloti");
     if (s != Stanza::pista) return;
@@ -117,13 +119,14 @@ void Garage::premi(Tasto t) {
     switch (stanza_) {
         case Stanza::piazzale: {
             constexpr int n = static_cast<int>(std::size(BOTTONI));
-            if (nuvola_ >= 0) {                 // sopra SALITE: il Passo o la Collina. Sopra STRADA: da soli, o con chi passa oggi
-                const bool salite = nuvola_ == SALITE;
-                bool& sotto = salite ? sul_colle_ : in_due_;
-                if (oriz || vert) sotto = !sotto;
+            if (nuvola_ >= 0) {                 // sopra FUORI: il Passo, la Collina o l'Acquedotto. Sopra STRADA: da soli, o con chi passa oggi
+                const bool altrove = nuvola_ == FUORI;
+                int& voce = altrove ? dove_si_va_ : con_chi_;
+                const int n_voci = voci_di(nuvola_);
+                if (oriz || vert) voce = (voce + (vert ? vert : oriz) + n_voci) % n_voci;
                 if (t == Tasto::indietro || t == Tasto::conferma) nuvola_ = -1;
-                if (t == Tasto::conferma && salite) vai(sotto ? Stanza::collina : Stanza::passo);
-                else if (t == Tasto::conferma) uscita_ = sotto ? Uscita::con_rivale : Uscita::da_solo;
+                if (t == Tasto::conferma && altrove) vai(STRADE[voce]);
+                else if (t == Tasto::conferma) uscita_ = voce ? Uscita::con_rivale : Uscita::da_solo;
                 return;
             }
             bottone_ = (bottone_ + oriz + n) % n;
@@ -170,7 +173,8 @@ void Garage::premi(Tasto t) {
         case Stanza::diario: return premi_diario(t);
         case Stanza::usato: return premi_usato(t);
         case Stanza::passo:
-        case Stanza::collina: return premi_lassu(t);
+        case Stanza::collina:
+        case Stanza::acquedotto: return premi_lassu(t);
     }
 }
 
@@ -378,19 +382,21 @@ void Garage::disegna_piazzale(Tela& t) {
         if (stretto) piccolo_.disegna(t, b.x + b.w / 2, b.y + 51, BOTTONI[i].sotto, qui ? tinta::AVORIO : tinta::SABBIA, Allinea::centro);
         else piccolo_.disegna(t, b.x + 49, b.y + 39, BOTTONI[i].sotto, qui ? tinta::SABBIA : tinta::GRIGIO);
         zona(b, [this, i] { bottone_ = i, nuvola_ = -1, premi(Tasto::conferma); });
-        if (i == nuvola_) {                     // la nuvoletta: due voci sopra il bottone
-            const Rettangolo f{b.x + b.w / 2 - 120, 338, 240, 96};
-            const bool salite = i == SALITE, scelta = salite ? sul_colle_ : in_due_;
-            const std::string voci[2][2] = {{salite ? "IL PASSO" : "DA SOLI", salite ? "TORNANTI, OGNI GIORNO DIVERSI" : "LA LITORANEA, IL MARE, NIENT'ALTRO"},
-                                            {salite ? "LA COLLINA" : "CON " + compagno_nome(), salite ? "MEZZO MIGLIO E UN DOSSO IN CIMA" : "OGGI PASSA DI QUI"}};
+        if (i == nuvola_) {                     // la nuvoletta: le voci sopra il bottone
+            const bool altrove = i == FUORI;
+            const int n_voci = voci_di(i), scelta = altrove ? dove_si_va_ : con_chi_, alta = 14 + 41 * n_voci;
+            const Rettangolo f{b.x + b.w / 2 - 120, 434 - alta, 240, alta};
+            const std::string voci[3][2] = {{altrove ? "IL PASSO" : "DA SOLI", altrove ? "TORNANTI, OGNI GIORNO DIVERSI" : "LA LITORANEA, IL MARE, NIENT'ALTRO"},
+                                            {altrove ? "LA COLLINA" : "CON " + compagno_nome(), altrove ? "MEZZO MIGLIO E UN DOSSO IN CIMA" : "OGGI PASSA DI QUI"},
+                                            {"L'ACQUEDOTTO", "SOTTO LE ARCATE, CON DUE VARCHI"}};
             t.rettangolo_pieno(f.x, f.y, f.w, f.h, tinta::INCHIOSTRO), t.cornice(f.x, f.y, f.w, f.h, tinta::TURCHESE);
             for (int j = 0; j < 9; ++j) t.linea_orizzontale(b.x + b.w / 2 - 8 + j, b.x + b.w / 2 + 8 - j, f.y + f.h - 1 + j, tinta::INCHIOSTRO), t.pixel(b.x + b.w / 2 - 8 + j, f.y + f.h - 1 + j, tinta::TURCHESE), t.pixel(b.x + b.w / 2 + 8 - j, f.y + f.h - 1 + j, tinta::TURCHESE);
-            for (const bool due : {false, true}) {
-                const Rettangolo v{f.x + 8, f.y + 8 + due * 41, f.w - 16, 37};
-                t.rettangolo_pieno(v.x, v.y, v.w, v.h, due == scelta ? tinta::BOTTIGLIA : tinta::NOTTE);
-                if (due == scelta) t.cornice(v.x, v.y, v.w, v.h, tinta::TURCHESE);
-                doppio_.disegna(t, v.x + 12, v.y + 7, voci[due][0], due == scelta ? tinta::AVORIO : tinta::SABBIA);
-                piccolo_.disegna(t, v.x + 12, v.y + 24, voci[due][1], tinta::GRIGIO);
+            for (int k = 0; k < n_voci; ++k) {
+                const Rettangolo v{f.x + 8, f.y + 8 + k * 41, f.w - 16, 37};
+                t.rettangolo_pieno(v.x, v.y, v.w, v.h, k == scelta ? tinta::BOTTIGLIA : tinta::NOTTE);
+                if (k == scelta) t.cornice(v.x, v.y, v.w, v.h, tinta::TURCHESE);
+                doppio_.disegna(t, v.x + 12, v.y + 7, voci[k][0], k == scelta ? tinta::AVORIO : tinta::SABBIA);
+                piccolo_.disegna(t, v.x + 12, v.y + 24, voci[k][1], tinta::GRIGIO);
             }
         }
     }
@@ -398,7 +404,8 @@ void Garage::disegna_piazzale(Tela& t) {
         int cx4 = 7 + BOTTONI[nuvola_].larga / 2;
         for (int i = 0; i < nuvola_; ++i) cx4 += BOTTONI[i].larga + 4;
         zone_.clear();
-        for (const bool due : {false, true}) zona({cx4 - 112, 346 + due * 41, 224, 37}, [this, due] { (nuvola_ == SALITE ? sul_colle_ : in_due_) = due, premi(Tasto::conferma); });
+        const int n_voci = voci_di(nuvola_);
+        for (int k = 0; k < n_voci; ++k) zona({cx4 - 112, 428 - 41 * (n_voci - k), 224, 37}, [this, k] { (nuvola_ == FUORI ? dove_si_va_ : con_chi_) = k, premi(Tasto::conferma); });
         zona({0, 0, W, ALTEZZA_TELA}, [this] { nuvola_ = -1; });
     }
     zona({cx - lunga / 2, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_sinistra); }), zona({cx, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_destra); });

@@ -1,5 +1,5 @@
 #pragma once
-// La corsa sul Passo e sulla Collina: dal via dato a braccia all'arrivo, 1.350 metri di tornanti o mezzo miglio con un dosso in mezzo, da soli o contro un rivale. Vince chi arriva prima. Chi finisce di sotto
+// La corsa sul Passo, sulla Collina e all'Acquedotto: dal via all'arrivo, 1.350 metri di tornanti, mezzo miglio con un dosso in mezzo o 1.800 metri con due varchi, da soli o contro un rivale. Vince chi arriva prima. Chi finisce di sotto
 // viene tirato su e riparte da fermo; chi parte prima del via paga due secondi. Il tempo di riferimento è quello della pattuglia della Stradale.
 
 #include <array>
@@ -8,6 +8,7 @@
 
 #include "gara.hpp"
 #include "monte.hpp"
+#include "grafica/acquedotto.hpp"
 #include "grafica/collina.hpp"
 #include "grafica/passo.hpp"
 
@@ -24,14 +25,20 @@ struct FoglioPasso {
     // sul dosso della Collina: a quanto ci è passato, e il volo più lungo
     double dosso_kmh = 0, volo_m = 0, volo_s = 0, volo_alto = 0;
     double botta = 0;                                         // la ricaduta: quante volte il suo peso è arrivato sulle ruote
-    double tempo() const { return arrivo > 0 ? arrivo + (falsa ? PENALE : 0) : 0; }
+    // ai due varchi dell'Acquedotto: a quanto ci è passato, e i secondi che gli sono costati
+    std::array<double, 2> varco_kmh{}, multa{};
+    double bagnato_kmh = 0;                                   // la velocità più alta tenuta in mezzo a una pozza
+    double tempo() const { return arrivo > 0 ? arrivo + (falsa ? PENALE : 0) + multa[0] + multa[1] : 0; }
     static constexpr double PENALE = 2;
+    // Chi passa un varco sopra il limite paga tre secondi, e uno ogni dieci km/h di troppo
+    static double multa_per(double kmh, int limite) { return kmh > limite ? 3 + 0.1 * (kmh - limite) : 0; }
 };
 
 class GaraPasso : public Direttore {
 public:
     enum class Fase { in_linea, braccia, corsa, frenata, finita };
 
+    static constexpr int ACQUEDOTTO = 2000;                  // più il codice del giorno: la strada è l'Acquedotto
     static constexpr int COLLINA = -1;                        // al posto del codice del giorno: la strada è la Collina, che è una sola
     // sua: chi corre contro, nessuno se si corre contro il tempo. curve e mano: come guida. seme: stessa corsa, stesso seme, stesso risultato
     GaraPasso(const Allestimento& mia, const std::optional<Allestimento>& sua, double curve, const Mano& mano, int codice, bool salita, std::uint32_t seme);
@@ -44,6 +51,7 @@ public:
     const Guida& guida() const { return guida_; }
     const Montagna::Giornata& giornata() const { return guida_.versante()->giornata(); }
     bool collina() const { return guida_.collina() != nullptr; }
+    bool acquedotto() const { return guida_.acquedotto() != nullptr; }
     Fase fase() const { return fase_; }
     bool finita() const { return fase_ == Fase::finita; }
     const FoglioPasso& mio() const { return fogli_[0]; }
@@ -80,6 +88,7 @@ private:
     std::array<std::size_t, 2> tornante_{}, barile_{};        // il prossimo
     struct Volo { int quanti = 0; double alto = 0, dopo = 9; bool migliore = false; };
     std::array<Volo, 2> voli_{};
+    std::array<int, 2> lampade_{};                            // dei due varchi: 0 spente, 1 verdi, 2 rosse
     int cifra_ = -1;                                          // quello che segna il tabellone
     std::string detto_;
     int aiuto_ = 2;
@@ -88,6 +97,9 @@ private:
 
 // La strada vista dall'alto, come su una carta topografica: tornanti, barili, partenza e arrivo. s_mio e s_suo negativi: nessuno
 void pianta(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float s_mio, float s_suo, const std::vector<Barile>* barili = nullptr);
+
+// L'Acquedotto dall'alto, sdraiato: la strada, le arcate, i due varchi, le pozze e i barili
+void pianta_del_canale(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float y, float s_mio, float s_suo, const Carattere* scrivi, const std::vector<Barile>* barili = nullptr);
 
 // La Collina di profilo: la salita, il dosso, la discesa
 void profilo(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float dosso, float s_mio, float s_suo);

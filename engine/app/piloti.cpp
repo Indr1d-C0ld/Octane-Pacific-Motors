@@ -65,7 +65,7 @@ std::vector<Rivale> carica_piloti(const std::string& percorso) {
             if (!(x.curve >= 0.7 && x.curve <= 1.0) || x.sfida.empty() || x.vince.empty() || x.perde.empty()) throw std::runtime_error(percorso + ": «" + r.id + "», " + luogo + ": curve va da 0,70 a 1,00 e servono sfida, vince e perde");
             return x;
         };
-        r.monte = lassu("passo"), r.colle = lassu("collina");
+        r.monte = lassu("passo"), r.colle = lassu("collina"), r.canale = lassu("acquedotto");
         r.borsa = static_cast<int>(numero("borsa", 0, 10000)), r.servono = q["servono"].value_or(0);
         v.push_back(std::move(r));
     }

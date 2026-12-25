@@ -36,16 +36,16 @@ std::vector<Misura> da_chi() {                  // una riga per venditore, dai d
     return m;
 }
 template <int LUOGO>
-std::vector<Misura> battuti_lassu() {           // una riga per rivale; 0 il Passo, 1 la Collina
+std::vector<Misura> battuti_lassu() {           // una riga per rivale; 0 il Passo, 1 la Collina, 2 l'Acquedotto
     static const std::vector<Rivale> R = carica_piloti(std::string(OCTANE_DATI) + "/piloti.toml");
     static std::vector<std::string> conti;
     std::vector<Misura> m;
     conti.reserve(R.size());
-    for (const Rivale& r : R) conti.push_back((LUOGO ? "collina_vinte:" : "passo_vinte:") + r.id), m.push_back({r.nome.c_str(), conti.back().c_str(), ""});
+    for (const Rivale& r : R) conti.push_back((LUOGO == 2 ? "acquedotto_vinte:" : LUOGO ? "collina_vinte:" : "passo_vinte:") + r.id), m.push_back({r.nome.c_str(), conti.back().c_str(), ""});
     return m;
 }
 using Facciata = std::vector<std::vector<Gruppo>>;   // tre colonne
-const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo; la Collina; comprare e vendere
+const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo; la Collina; l'Acquedotto; comprare e vendere
     static const Facciata STRADA{
         {{"SULLA STRADA", {{"CHILOMETRI", "km", "km", 1, 1}, {"SULLA LITORANEA", "km_litoranea", "km", 1, 1}, {"CON GLI OCCHI DEL PILOTA", "km_abitacolo", "km", 1, 1}, {"SENZA AIUTI", "km_esperto", "km", 1, 1}, {"TEMPO AL VOLANTE", "secondi", "t"}, {"OLTRE I 160", "km_oltre_160", "km", 1, 1},
                            {"USCITE IN STRADA", "uscite_strada", ""}, {"USCITA PIÙ LUNGA", "uscita_max", "km", 1, 1}, {"SULLO STERRATO", "sterrato_m", "m"}, {"SORPASSI", "sorpassi", ""}, {"SOCCORSI CHIAMATI", "soccorsi", ""}}},
@@ -75,6 +75,15 @@ const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo;
                                   {"DAL POSTO DI GUIDA", "collina_abitacolo", ""}, {"TUTTA DI SERIE", "collina_serie", ""}, {"VITTORIA PIÙ STRETTA", "collina_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "collina_false", ""}}},
          {"PRIMATI", {{"MEZZO MIGLIO", "collina_min", "s", 1, 2}, {"MEDIA", "collina_media_max", "km/h", 1, 1}, {"VELOCITÀ", "collina_kmh_max", "km/h", 1, 1}, {"CAPOSQUADRA SEMINATO", "collina_battuta", "volte"}, {"DI QUANTO", "collina_margine_max", "%", 1, 1}}}},
         {{"BATTUTI FRA I POZZI", battuti_lassu<1>()}}};
+    static const Facciata ACQUEDOTTO{
+        {{"SOTTO LE ARCATE", {{"CORSE ARRIVATE IN FONDO", "acquedotto_corse", ""}, {"GIORNATE DIVERSE", "acquedotto_codice:*", ""}, {"CHILOMETRI", "km_acquedotto", "km", 1, 1}, {"CORSE PULITE", "acquedotto_pulite", ""}, {"PULITE DI FILA", "acquedotto_pulite_serie_max", ""}, {"USCITE NEL CANALE", "uscite_acquedotto", ""},
+                              {"PIÙ FORTE NELL'ACQUA", "acquedotto_bagnato_max", "km/h", 1, 1}, {"IN DERAPATA", "acquedotto_derapata_m", "m"}}},
+         {"I VARCHI", {{"PASSATI IN REGOLA", "acquedotto_varchi", ""}, {"CORSE IN REGOLA DI FILA", "acquedotto_regola_serie_max", ""}, {"PRESI A FILO", "acquedotto_a_filo", ""}, {"IL PIÙ VICINO AL LIMITE", "acquedotto_filo_min", "km/h", 1, 1}, {"MULTE", "acquedotto_multe", ""}, {"SECONDI DI MULTA", "acquedotto_multa_s", "s", 1, 1},
+                       {"IL PASSAGGIO PIÙ SFACCIATO", "acquedotto_sgarro_max", "km/h", 1, 1}}}},
+        {{"LE SFIDE NEL CANALE", {{"GARE", "acquedotto_gare", ""}, {"VINTE", "acquedotto_vinte", ""}, {"PERSE", "acquedotto_perse", ""}, {"VITTORIE DI FILA", "acquedotto_serie_max", ""}, {"IN RIMONTA", "acquedotto_rimonte", ""}, {"SENZA AIUTI", "acquedotto_esperto", ""},
+                                  {"DAL POSTO DI GUIDA", "acquedotto_abitacolo", ""}, {"TUTTA DI SERIE", "acquedotto_serie", ""}, {"NONOSTANTE UNA MULTA", "acquedotto_vinta_con_multa", ""}, {"VITTORIA PIÙ STRETTA", "acquedotto_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "acquedotto_false", ""}}},
+         {"PRIMATI", {{"1.800 METRI", "acquedotto_min", "s", 1, 2}, {"MEDIA", "acquedotto_media_max", "km/h", 1, 1}, {"VELOCITÀ", "acquedotto_kmh_max", "km/h", 1, 1}, {"GUARDIANO SEMINATO", "acquedotto_battuta", "volte"}, {"DI QUANTO", "acquedotto_margine_max", "%", 1, 1}}}},
+        {{"BATTUTI QUAGGIÙ", battuti_lassu<2>()}}};
     static const Facciata USATO{
         {{"ANNUNCI E VISITE", {{"AUTO VISTE", "visite", ""}, {"DIFETTI MESSI SUL TAVOLO", "segni_giusti", ""}, {"SCAMBIATI PER DIFETTI", "segni_sbagliati", ""}, {"VISITE CON DORA", "amico", ""}, {"ATTREZZI COMPRATI", "attrezzi", ""},
                                {"OFFERTE FATTE", "offerte", ""}, {"MANDATO VIA", "trattative_rotte", ""}}},
@@ -83,7 +92,7 @@ const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo;
                       {"TACENDO QUALCOSA", "vendite_furbe", ""}, {"COMPRATORI TORNATI", "compratori_tornati", ""}}},
          {"DIFETTI", {{"REVISIONI", "revisioni", ""}, {"SCOPERTI", "difetti_scoperti", ""}, {"RIPARATI", "difetti_riparati", ""}}}},
         {{"COMPRATE DA", da_chi()}}};
-    static const std::vector<Facciata> C{STRADA, PASSO, COLLINA, USATO};
+    static const std::vector<Facciata> C{STRADA, PASSO, COLLINA, ACQUEDOTTO, USATO};
     return C;
 }
 }  // namespace
@@ -180,7 +189,7 @@ void Garage::pagina_statistiche(Tela& t) {
         }
         x += 304;
     }
-    aiuto(t, "{sinistra}{destra} AUTO   {su}{giu} STRADA E OFFICINA, PASSO, COLLINA, USATO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
+    aiuto(t, "{sinistra}{destra} AUTO   {su}{giu} STRADA, PASSO, COLLINA, ACQUEDOTTO, USATO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- la scheda di un'auto
@@ -290,7 +299,7 @@ void Garage::pagina_telemetria(Tela& t) {
     const int q = std::min(riga_[TELEMETRIA], static_cast<int>(tutte.size()) - 1);
     const Traccia& a = tutte[static_cast<std::size_t>(q)];
     const Traccia* meglio = nullptr;            // la gara migliore dello stesso modello, a matita rossa
-    const auto strada = [](const Traccia& x) { return x.titolo.starts_with("COLLINA") ? std::string("COLLINA") : x.titolo.starts_with("PASSO ") ? x.titolo.substr(0, x.titolo.find(" CONTRO ")) : std::string(); };
+    const auto strada = [](const Traccia& x) { return x.titolo.starts_with("COLLINA") ? std::string("COLLINA") : x.titolo.starts_with("PASSO ") || x.titolo.starts_with("ACQUEDOTTO ") ? x.titolo.substr(0, x.titolo.find(" CONTRO ")) : std::string(); };
     const bool monte = !strada(a).empty(), metro = a.gara || monte;   // sul Passo e sulla Collina si confronta la stessa strada, nello stesso verso, con qualunque auto
     for (const Traccia& x : tutte)
         if (&x != &a && x.tempo > 0 && x.punti.size() > 1 && (monte ? strada(x) == strada(a) : a.gara && x.gara && x.modello == a.modello) && (!meglio || x.tempo < meglio->tempo)) meglio = &x;

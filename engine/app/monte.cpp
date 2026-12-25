@@ -5,6 +5,7 @@
 #include <numbers>
 
 #include "gara.hpp"
+#include "gara_passo.hpp"
 #include "grafica/rumore.hpp"
 
 namespace octane {
@@ -16,10 +17,13 @@ constexpr float G = 9.81f;
 
 // Una strada senza niente ai lati: a chi fa solo un tempo non serve altro
 struct Nudo : Luogo {
-    Nudo() : Luogo({-1.62f, 1.62f, 8.6f, 0.86f, -7, 7, true}) {}
+    explicit Nudo(const Montagna::Giornata& g) : Luogo({-1.62f, 1.62f, 8.6f, 0.86f, -7, 7, true}), g_(g), cemento_(!g.varchi.empty()) {}
+    Suolo suolo(float s, float d) const override { return cemento_ ? Suolo{g_.tiene(s, d), 0.5f} : Suolo{}; }
     void carica_sprite(const std::string&) override {}
     void disegna(Tela&, const Sguardo&, float, double, const Tinte&, std::vector<Comparsa>) const override {}
     void disegna_fianco(Tela&, const Sguardo&, float, float, double, const Tinte&, std::vector<Comparsa>) const override {}
+    const Montagna::Giornata& g_;
+    bool cemento_;                              // sull'Acquedotto il fondo lo dice la giornata: ci sono le pozze
 };
 }  // namespace
 
@@ -35,7 +39,8 @@ Traiettoria linea_piu_dolce(const Montagna::Giornata& g, float destra, float sin
     std::vector<float> d(N), k(N), basso(N, destra), alto(N, sinistra);
     for (int i = 0; i < n; ++i) k[static_cast<std::size_t>(i)] = g.strada.in(static_cast<float>(i * METRI)).curva;
     for (const auto& b : g.barili) {            // da un barile si passa dalla parte dove c'è più posto
-        const bool a_destra = b.d > 0;
+        const float di_qua = b.d - giro - destra, di_la = sinistra - b.d - giro;   // il posto che resta dentro la metà che si tiene: solo se non ce n'è si va dall'altra
+        const bool a_destra = std::max(di_qua, di_la) > 0.15f ? di_qua > di_la : b.d > 0;
         for (int i = std::max(0, static_cast<int>(b.s - 5) / METRI); i <= std::min(n - 1, static_cast<int>(b.s + 5) / METRI + 1); ++i) {
             const auto j = static_cast<std::size_t>(i);
             if (a_destra) alto[j] = std::min(alto[j], b.d - giro), basso[j] = std::min(basso[j], alto[j] - 0.15f);
@@ -83,11 +88,16 @@ Scalatore::Scalatore(const Mezzo& m, const Montagna::Giornata& g, double curve, 
     for (Traiettoria& t : linee_) {
         for (std::size_t i = 0; i < t.v.size(); ++i) {
             const float oggi = 1 + 0.035f * (sorte(seme, static_cast<std::uint32_t>(i / 60)) - 0.5f) * (seme ? 1.0f : 0.0f);
-            t.v[i] = std::min(62.0f, oggi * std::sqrt(lato / std::max(std::abs(t.curva[i]), 1e-4f)));
+            // nell'acqua ci si va piano, e l'acqua comincia qualche metro prima di dove la si vede
+            const float s = static_cast<float>(i), acqua = std::max({g.bagnato(s - 4, t.d[i]), g.bagnato(s, t.d[i]), g.bagnato(s + 4, t.d[i])});
+            t.v[i] = std::min(62.0f, oggi * std::sqrt(lato * (1 - 0.40f * acqua) / std::max(std::abs(t.curva[i]), 1e-4f)));
             // un dosso: a coraggio uno ci passa con le ruote che sfiorano, sopra vola, e ognuno sa quanto se la sente
             const float gobba = g.strada.gobba(static_cast<float>(i)), coraggio = 0.75f + 3.0f * F(curve - 0.72);
             if (gobba < -0.004f) t.v[i] = std::min(t.v[i], oggi * std::sqrt(coraggio * G / -gobba));
         }
+        // ai varchi si rispetta il limite: tre secondi di multa non li vale nessuna frenata risparmiata
+        for (const auto& v : g.varchi)
+            for (int j = -5; j <= 3; ++j) { auto& w = t.v[static_cast<std::size_t>(v.s) + static_cast<std::size_t>(5 + j) - 5]; w = std::min(w, (static_cast<float>(v.kmh) - 3.0f) / 3.6f); }
         for (std::size_t i = t.v.size() - 1; i-- > 0;) {   // e prima di ogni curva bisogna aver già frenato: chi sta girando frena meno, chi scende pure
             const float gira = std::min(1.0f, t.v[i + 1] * t.v[i + 1] * std::abs(t.curva[i]) / F(g_lat_)), resta = std::sqrt(1 - gira * gira);
             const float frena = std::max(0.8f, freno * resta + G * std::sin(g.strada.in(static_cast<float>(i)).pendenza));
@@ -110,8 +120,12 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
     float d = 0, somma = 0;
     double voluta = 70;
     const float mira = s + 3.6f + 0.44f * u, presto = s + 0.20f * u;
+    // spostarsi costa aderenza: chi sta già girando forte cambia traiettoria piano
+    float gira = 0;
+    for (const auto& l : linee_) gira = std::max(gira, u * u * std::abs(l.piega(presto)) / F(g_lat_));
+    const float svelto = F(dt) * 0.8f * (1 - 0.75f * std::min(1.0f, gira));
     for (std::size_t i = 0; i < 3; ++i) {
-        peso_[i] = std::clamp(peso_[i] + F(dt) * (i == voglio ? 0.8f : -0.8f), 0.0f, 1.0f);
+        peso_[i] = std::clamp(peso_[i] + (i == voglio ? svelto : -svelto), 0.0f, 1.0f);
         d += peso_[i] * linee_[i].scarto(mira), somma += peso_[i];
         if (peso_[i] > 0.03f) voluta = std::min(voluta, static_cast<double>(linee_[i].velocita(presto)));
     }
@@ -121,7 +135,9 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
     const V3 dove = io.strada().punto_a(mira, d), qui = io.a_terra().t;
     const float avanti = std::hypot(dove.x - qui.x, dove.y - qui.y), ang = std::remainder(std::atan2(dove.y - qui.y, dove.x - qui.x) - io.imbardata(), 2 * std::numbers::pi_v<float>);
     const double curva = 2.0 * std::sin(static_cast<double>(ang)) / static_cast<double>(std::max(2.0f, avanti)), stretta = std::tan(sc.sterzo.angolo_massimo) / sc.telaio.passo;
-    g.sterzo = std::clamp(curva / std::min(stretta, 0.94 * g_lat_ / static_cast<double>(u * u)), -1.0, 1.0);
+    const double tutto = curva / std::min(stretta, 0.94 * g_lat_ / static_cast<double>(u * u));
+    g.sterzo = std::clamp(tutto, -1.0, 1.0);
+    if (altro && std::abs(tutto) > 1.15 && u > 7) voluta = std::min(voluta, static_cast<double>(u) * (1 - 0.3 * std::min(1.0, std::abs(tutto) - 1.0)));   // le ruote non girano più di così: chi allarga alza il piede
     const double errore = voluta - st.u;
     g.gas = std::clamp(0.30 + 0.7 * errore, 0.0, 1.0), g.freno = std::clamp(-0.40 * (errore + 0.5), 0.0, 0.95);
     if (g.freno > 0.02) g.gas = 0;
@@ -131,14 +147,14 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
 float intertempo(const Montagna::Giornata& g, int quale) { return g.partenza + (g.arrivo - g.partenza) * 0.25f * static_cast<float>(quale + 1); }
 
 TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme, double reazione, float corsia, float dosso) {
-    const Nudo nudo;
+    const Nudo nudo(g);
     Mezzo m(a, g.strada, nudo, corsia);
     m.colloca(g.partenza - F(m.veicolo->braccio_ant()), 0.0), m.in_linea = true;
     const double regime = m.regime_linea = regime_ideale(a.scheda);
     Scalatore pilota(m, g, curve, corsia, seme);
     TempoMonte t;
     std::size_t tornante = 0;
-    double minima = 1e9;
+    double minima = 1e9, multe = 0;
     for (double ora = -1.5; ora < 400; ora += PASSO) {
         if (ora >= reazione && m.in_linea) m.in_linea = false, m.pilota.regime_partenza(regime);
         ComandiGiocatore c = pilota.guida(m, nullptr);
@@ -149,15 +165,16 @@ TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double
         const float s = m.posto.s + F(m.veicolo->braccio_ant()), da = prima + F(m.veicolo->braccio_ant());
         for (int i = 0; i < 3; ++i) if (const float w = intertempo(g, i); da < w && s >= w) t.intertempi[static_cast<std::size_t>(i)] = ora;
         t.kmh_max = std::max(t.kmh_max, st.u * 3.6), t.freni = std::max({t.freni, st.ruote[0].freno, st.ruote[2].freno});
+        for (std::size_t i = 0; i < std::min<std::size_t>(2, g.varchi.size()); ++i) if (const float w = g.varchi[i].s; da < w && s >= w) t.varco_kmh[i] = std::hypot(st.u, st.v) * 3.6, multe += FoglioPasso::multa_per(t.varco_kmh[i], g.varchi[i].kmh);
         if (dosso > 0 && da < dosso && s >= dosso) t.dosso_kmh = std::hypot(st.u, st.v) * 3.6;
-        if (std::abs(m.posto.d) > 7) { ++t.usciti, m.colloca(m.posto.s - 3, 0.0); continue; }
+        if (std::abs(m.posto.d) > (g.varchi.empty() ? 7 : 13.6f)) { ++t.usciti, m.colloca(m.posto.s - 3, 0.0); continue; }
         if (tornante < g.tornanti.size()) {
             const auto& q = g.tornanti[tornante];
             const float mezzo = q.raggio * 1.2f;
             if (s > q.s - mezzo) minima = std::min(minima, st.u * 3.6);
             if (s > q.s + mezzo) t.tornante_max = std::max(t.tornante_max, minima), t.tornante_min = t.tornante_min == 0 ? minima : std::min(t.tornante_min, minima), minima = 1e9, ++tornante;
         }
-        if (da < g.arrivo && s >= g.arrivo) { t.tempo = ora; break; }
+        if (da < g.arrivo && s >= g.arrivo) { t.tempo = ora + multe; break; }
     }
     return t;
 }

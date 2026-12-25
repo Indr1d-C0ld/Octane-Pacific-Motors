@@ -798,8 +798,10 @@ TEST_CASE("garage: dai tasti alla partita") {
     g.clicca(452, 480), g.disegna(prima);
     CHECK(g.stanza() == Garage::Stanza::piazzale);
     g.clicca(452, 405);
-    CHECK(g.stanza() == Garage::Stanza::collina);
+    CHECK(g.stanza() == Garage::Stanza::acquedotto);
     g.premi(T::indietro), g.disegna(prima), g.clicca(452, 480), g.disegna(prima), g.clicca(452, 365);
+    CHECK(g.stanza() == Garage::Stanza::collina);
+    g.premi(T::indietro), g.disegna(prima), g.clicca(452, 480), g.disegna(prima), g.clicca(452, 322);
     CHECK(g.stanza() == Garage::Stanza::passo);
     g.premi(T::indietro);
     REQUIRE(g.stanza() == Garage::Stanza::piazzale);
@@ -1450,6 +1452,127 @@ TEST_CASE("collina: la corsa ha un via, un volo, un arrivo e un vincitore") {
     CHECK(g.suo().dosso_kmh < g.mio().dosso_kmh);
     CHECK(g.suo().volo_m == 0);
     CHECK(g.guida().veicolo().stato().u < 15);
+}
+
+TEST_CASE("acquedotto: milleottocento metri, quattro arcate, due varchi, e ogni giorno è diverso") {
+    std::set<std::pair<int, int>> limiti;
+    std::set<std::size_t> pozze;
+    for (const int codice : {0, 31, 106, 208, 555, 777, 999}) {
+        CAPTURE(codice);
+        const auto q = Acquedotto::leggi(Acquedotto::nome_di(codice), DATI + "/luoghi");
+        const auto& g = q.giornata;
+        CHECK(g.codice == codice);
+        CHECK(g.arrivo - g.partenza == doctest::Approx(1800).epsilon(0.002));
+        CHECK(q.sottopassi.size() == 4);
+        CHECK(g.barili.size() == 5);
+        CHECK(g.tornanti.empty());
+        REQUIRE(g.varchi.size() == 2);
+        for (const auto& v : g.varchi) CHECK((v.kmh >= 80 && v.kmh <= 110 && v.s > g.partenza + 200 && v.s < g.arrivo - 200));
+        CHECK(!g.pozze.empty());
+        limiti.insert({g.varchi[0].kmh, g.varchi[1].kmh}), pozze.insert(g.pozze.size());
+        for (const auto& p : g.pozze) {                      // l'acqua è sotto un'arcata, e tiene meno
+            CHECK(std::any_of(q.sottopassi.begin(), q.sottopassi.end(), [&](float s) { return std::abs(s - p.s) < 25; }));
+            CHECK(g.bagnato(p.s, 0) > 0.8f);
+            CHECK(g.tiene(p.s, 0) < 0.75f);
+        }
+        CHECK(g.tiene(g.partenza + 40, 0) == doctest::Approx(1));
+        CHECK(g.tiene(g.partenza + 40, 9) < 1);
+        const Acquedotto a(q);
+        const auto pilastri = a.ostacoli();
+        CHECK(pilastri.size() >= 8);
+        for (const auto& o : pilastri) CHECK(std::abs(o.d) - o.raggio > Acquedotto::LINEA);   // la strada passa libera sotto ogni arcata
+    }
+    CHECK(limiti.size() >= 4);
+    CHECK(pozze.size() >= 2);
+    CHECK_THROWS(Acquedotto::leggi("acquedotto_", DATI + "/luoghi"));
+}
+
+TEST_CASE("acquedotto: si dipinge identico due volte, da ogni vista, anche sotto le arcate") {
+    for (const float da : {80.0f, 345.0f, 600.0f, 1385.0f}) {
+        Guida g("pontiac_gto_1966", "", Acquedotto::nome_di(208), da, 22, "plymouth_belvedere_1958", 14);
+        REQUIRE(g.acquedotto());
+        Tela a, b;
+        for (int i = 0; i < 135; ++i) {
+            g.avanza(1.0 / 60, g.pilota_automatico(22));
+            if (i % 45) continue;
+            for (const auto v : {Inquadratura::inseguimento, Inquadratura::abitacolo, Inquadratura::fianco}) {
+                CAPTURE(da); CAPTURE(i);
+                g.inquadra(v), g.disegna(a), g.disegna(b);
+                CHECK(uguali(a, b));
+                if (v == Inquadratura::abitacolo) continue;
+                for (int y = 0; y < ALTEZZA_TELA; y += 3) for (int x = 0; x < LARGHEZZA_TELA; x += 3) if (a.at(x, y) == 0) { CAPTURE(x); CAPTURE(y); FAIL_CHECK("un buco nel quadro"); y = ALTEZZA_TELA; break; }
+            }
+        }
+    }
+}
+
+TEST_CASE("acquedotto: ai varchi si paga, e solo sopra il limite") {
+    CHECK(FoglioPasso::multa_per(80, 80) == 0);
+    CHECK(FoglioPasso::multa_per(79, 80) == 0);
+    CHECK(FoglioPasso::multa_per(81, 80) == doctest::Approx(3.1));
+    CHECK(FoglioPasso::multa_per(130, 80) == doctest::Approx(8));
+    FoglioPasso f;
+    f.arrivo = 60, f.multa = {3.5, 0};
+    CHECK(f.tempo() == doctest::Approx(63.5));
+    f.falsa = true;
+    CHECK(f.tempo() == doctest::Approx(65.5));
+    // chi non alza il piede prima del varco la multa la prende davvero
+    GaraPasso g(Allestimento::di_serie("dodge_charger_daytona_1969"), std::nullopt, 1, {}, GaraPasso::ACQUEDOTTO + 208, true, 7);
+    const auto& v = g.giornata().varchi[0];
+    for (int i = 0; i < 60 * 150 && !g.finita(); ++i) {
+        auto k = g.da_sola(1);
+        const float s = g.guida().mia().posto.s;
+        if (g.guida().mia().in_linea || (s > v.s - 110 && s < v.s)) k.gas = 1, k.freno = 0;
+        g.avanza(1.0 / 60, k, false);
+    }
+    CHECK(g.mio().varco_kmh[0] > v.kmh);
+    CHECK(g.mio().multa[0] == doctest::Approx(FoglioPasso::multa_per(g.mio().varco_kmh[0], v.kmh)));
+    CHECK(g.mio().multa[1] == 0);
+    CHECK(g.mio().tempo() == doctest::Approx(g.mio().arrivo + g.mio().multa[0] + (g.mio().falsa ? FoglioPasso::PENALE : 0)));
+}
+
+TEST_CASE("acquedotto: tutti arrivano in fondo, dentro i limiti, e chi ha più mano ci mette meno") {
+    const auto g = Acquedotto::leggi(Acquedotto::nome_di(208), DATI + "/luoghi").giornata;
+    for (const char* id : {"ford_mustang_fastback_1965", "dodge_charger_daytona_1969", "ford_v8_tudor_1932", "chrysler_imperial_1961"}) {
+        CAPTURE(id);
+        const Allestimento a = Allestimento::di_serie(id);
+        const TempoMonte forte = cronometra(a, g, 1.0, 0, 0.25, -2.3f), piano = cronometra(a, g, 0.7, 0, 0.25, -2.3f);
+        CHECK(forte.usciti == 0);
+        CHECK(piano.usciti == 0);
+        CHECK(forte.tempo > 50);
+        CHECK(piano.tempo < 100);
+        CHECK(forte.tempo < piano.tempo);
+        for (std::size_t i = 0; i < 2; ++i) CHECK((forte.varco_kmh[i] > 20 && forte.varco_kmh[i] <= g.varchi[i].kmh));
+    }
+}
+
+TEST_CASE("garage: all'Acquedotto si corre, si passano i varchi e i conti restano") {
+    using T = Garage::Tasto;
+    Partita p = Partita::nuova();
+    Garage g(p);
+    Tela a, b;
+    for (int i = 0; i < 3; ++i) g.premi(T::destra);
+    g.premi(T::conferma), g.premi(T::giu), g.premi(T::giu), g.premi(T::conferma);
+    REQUIRE(g.stanza() == Garage::Stanza::acquedotto);
+    g.sfida("milo"), g.assesta(), g.disegna(a), g.disegna(b);
+    CHECK(uguali(a, b));
+    g.premi(T::conferma);
+    REQUIRE(g.uscita() == Garage::Uscita::lassu);
+    const auto gara = g.corsa_lassu();
+    REQUIRE(gara->acquedotto());
+    corri(*gara, 0.95);
+    g.risultato(*gara);
+    CHECK(g.stanza() == Garage::Stanza::acquedotto);
+    g.disegna(a);
+    CHECK(p.giorno == 2);
+    CHECK(p.diario.di("", "acquedotto_corse") == 1);
+    CHECK(p.diario.di("", "acquedotto_gare") == 1);
+    CHECK(p.diario.di("", "passo_corse") == 0);
+    CHECK(p.diario.di("", gara->vinta() ? "acquedotto_vinte:milo" : "acquedotto_perse:milo") == 1);
+    CHECK(p.diario.di("", "acquedotto_min") == doctest::Approx(gara->mio().tempo()));
+    CHECK(p.diario.di("", "acquedotto_varchi") + p.diario.di("", "acquedotto_multe") == 2);
+    CHECK(p.diario.di("", "acquedotto_bagnato_max") == doctest::Approx(gara->mio().bagnato_kmh));
+    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara->vinta() ? g.sfidante()->colletta("acquedotto") : Partita::PRESENZA));
 }
 
 TEST_CASE("garage: sulla Collina si corre, si vola e i conti restano") {
@@ -2133,7 +2256,7 @@ TEST_CASE("obiettivi: tanti, con la loro icona, e contano cose che succedono") {
         const std::string cerca = due == std::string::npos ? "\"" + k + "\"" : "\"" + k.substr(0, due + 1);
         CAPTURE(cerca);
         bool conta = codice.find(cerca) != std::string::npos;
-        for (const std::string luogo : {"passo", "collina"})     // i conti che le due salite hanno in comune: il luogo si aggiunge contando
+        for (const std::string luogo : {"passo", "collina", "acquedotto"})     // i conti che le tre strade hanno in comune: il luogo si aggiunge contando
             if (cerca.rfind("\"" + luogo + "_", 0) == 0)
                 for (const char* prima : {"qui + \"", "luogo + \"_"}) conta = conta || codice.find(prima + cerca.substr(luogo.size() + 2)) != std::string::npos;
         CHECK(conta);

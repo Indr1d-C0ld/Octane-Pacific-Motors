@@ -1,0 +1,19 @@
+# L'Acquedotto: 1.800 metri nel letto di cemento del canale. L'acquedotto corre dritto su arcate alte, e la strada ci passa sotto quattro volte.
+# tratti: lunghezza m, raggio m (0 dritto, + curva a sinistra, - a destra), pendenza %
+nome = "Acquedotto"
+quota = 24.0          # m sul mare
+corsia = 4.6          # m
+banchina = 1.4        # m
+partenza = 60.0       # m dall'inizio
+arrivo = 1860.0       # 1.800 metri dopo
+varchi = [660.0, 1260.0]                   # 600 e 1.200 metri dopo la partenza
+limiti = [80, 90, 100, 110]                # km/h: ogni giorno se ne sorteggia uno per varco
+sottopassi = [386.0, 798.0, 1400.0, 1662.0]   # m lungo la strada: dove passa sotto l'acquedotto, nel mezzo di un'arcata
+barili = 5
+tratti = [
+  [330, 0, 0], [48,  58, 0], [16, 0, 0], [48, -58, 0], [300, 0, 0],
+  [ 48, -58, 0], [16, 0, 0], [48, 58, 0],
+  [120, 0, 0], [70, 400, 0], [140, -400, 0], [70, 400, 0], [90, 0, 0],
+  [ 48,  58, 0], [16, 0, 0], [48, -58, 0], [150, 0, 0],
+  [ 48, -58, 0], [16, 0, 0], [48, 58, 0], [442, 0, 0],
+]

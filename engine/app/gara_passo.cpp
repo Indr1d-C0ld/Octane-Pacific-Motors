@@ -21,7 +21,7 @@ float muso(const Mezzo& m) { return static_cast<float>(m.veicolo->braccio_ant())
 }  // namespace
 
 GaraPasso::GaraPasso(const Allestimento& mia, const std::optional<Allestimento>& sua, double curve, const Mano& mano, int codice, bool salita, std::uint32_t seme)
-    : guida_(mia, codice == COLLINA ? std::string(octane::Collina::NOME) : Passo::nome_di(codice, salita), sua, 60.0f, 0.0, 0.0f), mano_(mano), c_e_rivale_(sua.has_value()) {
+    : guida_(mia, codice == COLLINA ? std::string(octane::Collina::NOME) : codice >= ACQUEDOTTO ? Acquedotto::nome_di(codice - ACQUEDOTTO) : Passo::nome_di(codice, salita), sua, 60.0f, 0.0, 0.0f), mano_(mano), c_e_rivale_(sua.has_value()) {
     guida_.dirige(this), guida_.inquadra(Inquadratura::inseguimento);
     regime_mio_ = regime_ideale(mia.scheda);
     const auto& g = giornata();
@@ -92,6 +92,13 @@ void GaraPasso::segui(std::size_t k, Mezzo& m) {
     const auto quando = [&](float dove) { return t_ - via_ - PASSO * static_cast<double>((a - dove) / std::max(1e-6f, a - da)); };
     if (!f.partito && a > g.partenza + 0.25f) f.partito = true, f.reazione = t_ - via_, f.falsa = f.reazione < 0;
     if (collina()) vola(k, m, da, a);
+    if (f.arrivo == 0 && g.bagnato(m.posto.s, m.posto.d) > 0.5f) f.bagnato_kmh = std::max(f.bagnato_kmh, std::hypot(st.u, st.v) * 3.6);
+    for (std::size_t i = 0; i < g.varchi.size() && i < 2; ++i)
+        if (const auto& v = g.varchi[i]; passa(v.s) && f.varco_kmh[i] == 0) {
+            f.varco_kmh[i] = std::hypot(st.u, st.v) * 3.6, f.multa[i] = FoglioPasso::multa_per(f.varco_kmh[i], v.kmh);
+            lampade_[i] = f.multa[i] > 0 ? 2 : 1;
+            if (k == 0) annota("VARCO " + std::to_string(i + 1) + ": " + numero(f.varco_kmh[i]) + (f.multa[i] > 0 ? " SU " + std::to_string(v.kmh) + ", " + numero(f.multa[i], 1) + " SECONDI IN PIÙ" : ", IL GUARDIANO SALUTA"), 3.2);
+        }
     if (f.arrivo > 0) return;
     for (int i = 0; i < 3; ++i)
         if (const float w = intertempo(g, i); passa(w) && f.intertempi[static_cast<std::size_t>(i)] == 0) f.intertempi[static_cast<std::size_t>(i)] = quando(w);
@@ -114,7 +121,7 @@ void GaraPasso::segui(std::size_t k, Mezzo& m) {
     if (passa(g.arrivo)) f.arrivo = quando(g.arrivo);
     else if (std::abs(m.posto.d) > ciglio - 0.1f && f.partito) {      // oltre il ciglio
         giu_[k] = 1e-9, ++f.voli, f.pulita = false;
-        if (k == 0) annota(collina() ? "FUORI STRADA! ARRIVA IL CARRO ATTREZZI" : "DI SOTTO! ARRIVA IL CARRO ATTREZZI");
+        if (k == 0) annota(collina() || acquedotto() ? "FUORI STRADA! ARRIVA IL CARRO ATTREZZI" : "DI SOTTO! ARRIVA IL CARRO ATTREZZI");
     }
 }
 
@@ -150,7 +157,7 @@ void GaraPasso::dopo() {
         if (fermo_ > 2.5) giu_[1] = 1e-9, ++fogli_[1].soccorsi, fermo_ = 0;   // incastrato: lo tirano su, come chiunque
     }
     Luogo::Segnali s;
-    s.via = t_ < braccia_ ? 0 : t_ < via_ ? 1 : 2, s.folla = t_ < via_ ? 0.4f : 0.8f, s.cifra = cifra_;
+    s.via = t_ < braccia_ ? 0 : t_ < via_ ? 1 : 2, s.folla = t_ < via_ ? 0.4f : 0.8f, s.cifra = cifra_, s.varchi = lampade_;
     guida_.luogo().segnali(s);
     if (fase_ == Fase::in_linea && t_ >= braccia_) fase_ = Fase::braccia;
     if (fase_ == Fase::braccia && t_ >= via_) fase_ = Fase::corsa;
@@ -174,7 +181,7 @@ void GaraPasso::avanza(double dt, const ComandiGiocatore& g, bool molla) {
             static constexpr const char *DOVE[] = {"UN QUARTO", "METÀ STRADA", "TRE QUARTI"}, *QUI[] = {"A 200 METRI", "A 400 METRI", "A 600 METRI"};
             if (voli_[0].dopo < 2 || guida_.veicolo().stato().volo.aria > 0.05) continue;    // il volo conta di più
             std::string s = std::string((collina() ? QUI : DOVE)[i]) + ": " + numero(f.intertempi[i], 1) + " S";
-            if (const double x = stradale_.intertempi[i]; x > 0) s += (f.intertempi[i] < x ? ", -" : ", +") + numero(std::abs(f.intertempi[i] - x), 1) + (collina() ? " SUL CAPOSQUADRA" : " SULLA STRADALE");
+            if (const double x = stradale_.intertempi[i]; x > 0) s += (f.intertempi[i] < x ? ", -" : ", +") + numero(std::abs(f.intertempi[i] - x), 1) + (collina() ? " SUL CAPOSQUADRA" : acquedotto() ? " SUL GUARDIANO" : " SULLA STRADALE");
             annota(s, 3.4);
         }
 }
@@ -197,13 +204,16 @@ std::string GaraPasso::messaggio() const {
     if (f.arrivo > 0) {
         std::string s = numero(f.tempo(), 2) + " S";
         if (c_e_rivale_ && suo().tempo() > 0) s += (f.tempo() < suo().tempo() ? ": DAVANTI PER " : ": DIETRO PER ") + numero(std::abs(f.tempo() - suo().tempo()), 2) + " S";
-        else if (stradale_.tempo > 0) s += (f.tempo() < stradale_.tempo ? ", -" : ", +") + numero(std::abs(f.tempo() - stradale_.tempo), 2) + (collina() ? " SUL CAPOSQUADRA" : " SULLA STRADALE");
+        else if (stradale_.tempo > 0) s += (f.tempo() < stradale_.tempo ? ", -" : ", +") + numero(std::abs(f.tempo() - stradale_.tempo), 2) + (collina() ? " SUL CAPOSQUADRA" : acquedotto() ? " SUL GUARDIANO" : " SULLA STRADALE");
         return s;
     }
     if (t_ < detto_fino_) return detto_;
     if (guida_.veicolo().stato().liquidi.benzina <= 0) return "SENZA BENZINA";
     if (fase_ == Fase::in_linea || fase_ == Fase::braccia) return guida_.aiuti() == 0 ? "TIENI IL GAS: AL VIA PARTE DA SOLO" : guida_.legenda().testo("TIENI I GIRI COL GAS, {freno_a_mano} QUANDO ABBASSA ") + (collina() ? "LA LANTERNA" : "LE BRACCIA");
     if (!f.partito) return "VIA!";
+    for (std::size_t i = 0; i < giornata().varchi.size(); ++i)     // il preavviso, 165 metri prima
+        if (const auto& v = giornata().varchi[i]; f.varco_kmh[i] == 0 && s_[0] < v.s && s_[0] > v.s - 165) return "VARCO " + std::to_string(i + 1) + " FRA " + numero(static_cast<double>(v.s - s_[0])) + " M: MASSIMO " + std::to_string(v.kmh) + " KM/H";
+    for (const auto& p : giornata().pozze) if (s_[0] < p.s - p.mezza && s_[0] > p.s - 75) return "ACQUA SOTTO L'ARCATA";
     return {};
 }
 
@@ -244,6 +254,42 @@ void pianta(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float s_m
     if (s_mio >= 0) segno(std::clamp(s_mio, g.partenza, g.arrivo), tinta::TURCHESE, 3);
 }
 
+void pianta_del_canale(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float y, float s_mio, float s_suo, const Carattere* scrivi, const std::vector<Barile>* barili) {
+    const float x0 = g.strada.in(g.partenza - 25).p.x, x1 = g.strada.in(g.arrivo + 25).p.x, m = static_cast<float>(r.w - 12) / (x1 - x0);
+    const int mezzo = r.y + (scrivi ? r.h / 2 + 4 : r.h / 2);
+    const float alto = 11.0f / 25;                            // di traverso è allargata: in scala vera sarebbe un filo
+    const auto qui = [&](V3 p) { return std::pair{r.x + 6 + static_cast<int>(std::lround((p.x - x0) * m)), mezzo - static_cast<int>(std::lround((p.y - y) * alto))}; };
+    for (int x = r.x + 5; x < r.x + r.w - 5; ++x) {           // l'acquedotto: due righe e un pilastro ogni tanto
+        t.pixel(x, mezzo - 2, tinta::GRIGIO), t.pixel(x, mezzo + 2, tinta::GRIGIO);
+        if (x % 5 == 0) t.linea_verticale(x, mezzo - 1, mezzo + 1, tinta::FUMO);
+    }
+    for (const bool sotto : {true, false})
+        for (float s = g.partenza; s <= g.arrivo; s += 0.4f / m) {
+            const auto [x, yy] = qui(g.strada.in(s).p);
+            if (sotto) t.rettangolo_pieno(x - 2, yy - 2, 5, 5, tinta::INCHIOSTRO);
+            else t.rettangolo_pieno(x - 1, yy - 1, 2, 2, g.bagnato(s, 0) > 0.5f ? tinta::BLU : s <= s_mio ? tinta::TURCHESE : tinta::SABBIA);
+        }
+    for (std::size_t i = 0; i < g.barili.size(); ++i) {
+        const auto& b = g.barili[i];
+        if (barili && (*barili)[i].colpito >= 0) continue;
+        const auto [x, yy] = qui(g.strada.punto_a(b.s, b.d));
+        t.rettangolo_pieno(x - 1, yy - 1, 3, 3, Passo::pieno(b) ? static_cast<std::uint8_t>(MARE * 16 + 12) : tinta::ROSSO);
+    }
+    for (const auto& v : g.varchi) {
+        const auto [x, yy] = qui(g.strada.in(v.s).p);
+        t.linea_verticale(x, yy - 5, yy + 5, tinta::GIALLO), t.linea_verticale(x + 1, yy - 5, yy + 5, tinta::GIALLO);
+        if (scrivi) scrivi->disegna(t, x, mezzo + 18, std::to_string(v.kmh), tinta::GIALLO, Allinea::centro);
+    }
+    const auto segno = [&](float s, std::uint8_t c, int raggio) {
+        const auto [x, yy] = qui(g.strada.in(s).p);
+        for (int j = -raggio - 1; j <= raggio + 1; ++j) { const int w = raggio + 1 - std::abs(j); t.linea_orizzontale(x - w, x + w, yy + j, tinta::INCHIOSTRO); }
+        for (int j = -raggio; j <= raggio; ++j) { const int w = raggio - std::abs(j); t.linea_orizzontale(x - w, x + w, yy + j, c); }
+    };
+    segno(g.partenza, tinta::GRIGIO, 2), segno(g.arrivo, tinta::AVORIO, 3);
+    if (s_suo >= 0) segno(std::clamp(s_suo, g.partenza, g.arrivo), tinta::ARANCIO, 3);
+    if (s_mio >= 0) segno(std::clamp(s_mio, g.partenza, g.arrivo), tinta::TURCHESE, 3);
+}
+
 void profilo(Tela& t, const Rettangolo& r, const Montagna::Giornata& g, float dosso, float s_mio, float s_suo) {
     const float da = g.partenza - 20, a = g.arrivo + 20, basso = std::min(g.strada.in(da).p.z, g.strada.in(a).p.z), alto = g.strada.in(dosso).p.z;
     const int px = r.x + 6, w = r.w - 12, fondo = r.y + r.h - 8;
@@ -271,7 +317,7 @@ void GaraPasso::disegna(Tela& t, const std::string& nome, bool strumenti) {
     if (!strumenti || guida_.inquadratura() == Inquadratura::abitacolo) return;                 // dal posto di guida bastano la strada e gli strumenti
     const auto& g = giornata();
     const Mezzo* lui = guida_.sua();
-    const std::string dove = grande_scritto(g.strada.nome) + (collina() ? "" : g.salita ? " SU" : " GIÙ");
+    const std::string dove = grande_scritto(g.strada.nome) + (collina() || acquedotto() ? "" : g.salita ? " SU" : " GIÙ");
     const float lunga = g.arrivo - g.partenza;
     const Abitacolo::Lettura l = guida_.lettura();
     disegna_strumenti(t, guida_.veicolo(), guida_.mia().ultimi, l, {dove.c_str(), (s_[0] - g.partenza) / lunga, nome.empty() ? "" : nome + " 1969", messaggio(), guida_.nome_aiuti(), guida_.distacco(), lui != nullptr, mio().arrivo > 0 ? mio().tempo() : orologio(), &guida_.legenda()},
@@ -281,6 +327,12 @@ void GaraPasso::disegna(Tela& t, const std::string& nome, bool strumenti) {
         for (int y = r.y; y < r.y + r.h; ++y) for (int x = r.x; x < r.x + r.w; ++x) if ((x + y) % 2) t.pixel(x, y, tinta::INCHIOSTRO);
         t.cornice(r.x, r.y, r.w, r.h, tinta::NOTTE);
         return profilo(t, r, g, guida_.collina()->dosso(), s_[0], lui ? s_[1] : -1.0f);
+    }
+    if (acquedotto()) {
+        const Rettangolo r{12, FASCIA_ALTA + 10, 236, 42};
+        for (int y = r.y; y < r.y + r.h; ++y) for (int x = r.x; x < r.x + r.w; ++x) if ((x + y) % 2) t.pixel(x, y, tinta::INCHIOSTRO);
+        t.cornice(r.x, r.y, r.w, r.h, tinta::NOTTE);
+        return pianta_del_canale(t, r, g, guida_.acquedotto()->y(), s_[0], lui ? s_[1] : -1.0f, nullptr, &guida_.barili());
     }
     // la carta della strada, in alto a sinistra, su un fondo che lascia passare il paesaggio a scacchi
     const Rettangolo r{12, FASCIA_ALTA + 10, 118, 132};

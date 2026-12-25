@@ -101,6 +101,7 @@ public:
 
 class Passo;
 class Collina;
+class Acquedotto;
 class Versante;
 
 // Un barile in mezzo alla strada: i vuoti volano, quelli pieni d'acqua no
@@ -169,7 +170,8 @@ public:
     bool tocca(std::size_t chi) const;                         // sta toccando un barile o la testa di un muretto: 0 chi gioca, 1 il rivale
     const Passo* passo() const { return passo_; }             // nullo se la strada è un'altra
     const Collina* collina() const { return collina_; }
-    const Versante* versante() const { return versante_; }    // il Passo o la Collina: dove si corre da un via a un arrivo
+    const Acquedotto* acquedotto() const { return acquedotto_; }
+    const Versante* versante() const { return versante_; }    // il Passo, la Collina o l'Acquedotto: dove si corre da un via a un arrivo
     void tira_su(bool mia, float da);                          // finita di sotto: torna in corsia a quel punto della strada, ferma e con la lamiera segnata
     const Carattere& piccolo() const { return piccolo_; }
     const Carattere& doppio() const { return doppio_; }
@@ -201,6 +203,7 @@ private:
     std::unique_ptr<Mezzo> rivale_;
     const Passo* passo_ = nullptr;
     const Collina* collina_ = nullptr;
+    const Acquedotto* acquedotto_ = nullptr;
     const Versante* versante_ = nullptr;
     std::vector<Barile> barili_;
     std::vector<Testa> teste_;

@@ -17,6 +17,8 @@ public:
 
     struct Barile { float s, d; };                               // m lungo la strada e scarto dall'asse
     struct Tornante { float s, raggio; };                        // m: il punto di mezzo, e il raggio dell'asse
+    struct Varco { float s; int kmh; };                          // m, e la velocità da non superare: sull'Acquedotto
+    struct Pozza { float s, mezza; };                            // m: il punto di mezzo, e quanto è lunga di qua e di là
     struct Giornata {
         int codice = 0;
         bool salita = true;
@@ -24,6 +26,10 @@ public:
         float partenza = 0, arrivo = 0;                          // m lungo la strada
         std::vector<Barile> barili;                              // in ordine, come i tornanti
         std::vector<Tornante> tornanti;
+        std::vector<Varco> varchi;
+        std::vector<Pozza> pozze;
+        float bagnato(float s, float d) const;                   // da 0, asciutto, a 1
+        float tiene(float s, float d) const;                     // l'aderenza del fondo: 1 asfalto asciutto. Vale dove il letto è di cemento
     };
     Giornata traccia(int codice, bool salita) const;             // codice da 0 a 999
 

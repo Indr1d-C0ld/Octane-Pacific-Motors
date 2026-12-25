@@ -46,6 +46,13 @@ public:
     struct Bordo { int id; float d; bool guardrail; float da, a; bool pietra = false; };  // scarto della faccia verso la strada, m; altrimenti è una scarpata o un parapetto di pietra; tratto lungo la strada
     const std::vector<Bordo>& bordi() const { return bordi_; }
 
+    // Di che cosa è fatto il fondo, dove non è una strada con le banchine di terra. tiene: 1 asfalto asciutto; negativo: decide chi guida. mosso: quanto è irregolare
+    struct Suolo { float tiene = -1, mosso = 1; };
+    virtual Suolo suolo(float, float) const { return {}; }
+    // Pilastri e altra roba piantata in terra che ferma l'auto: un cerchio
+    struct Ostacolo { float s, d, raggio; };
+    virtual std::vector<Ostacolo> ostacoli() const { return {}; }
+
     // Come ci si guida e da dove si guarda
     struct Ripresa {
         float corsia_mia, corsia_sua;                                // scarto dall'asse, m
@@ -59,7 +66,8 @@ public:
     // Quello che cambia durante una gara. Lampade per corsia (destra, sinistra), un bit ciascuna, dal basso: rossa, verde, cinque gialle, in posizione, quasi in posizione
     // `via`: chi dà la partenza a braccia, sul Passo: negativo non c'è, 0 aspetta, 1 braccia alzate, 2 via
     // `cifra`: i km/h del tabellone dopo il dosso, sulla Collina; negativa se è spento
-    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; int via = -1, cifra = -1; };
+    // `varchi`: le lampade dei varchi, sull'Acquedotto: 0 spente, 1 verdi, 2 rosse
+    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; int via = -1, cifra = -1; std::array<int, 2> varchi{}; };
     virtual void segnali(const Segnali&) {}
 
     // Di fianco, dove la strada è curva come un dosso: di quanto sta più su, a `s`, della tangente in `centro`, m, e quanto pende rispetto a quella

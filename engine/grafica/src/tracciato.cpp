@@ -136,4 +136,21 @@ Montagna::Giornata Montagna::traccia(int codice, bool salita) const {
     throw std::runtime_error("nessuna strada per il codice " + std::to_string(codice));
 }
 
+// Una pozza ha il bordo frastagliato, e verso l'asse è più lunga: l'acqua cerca il punto più basso
+float Montagna::Giornata::bagnato(float s, float d) const {
+    float b = 0;
+    for (const Pozza& p : pozze) {
+        const float da = std::abs(s - p.s);
+        if (da > p.mezza + 3 || std::abs(d) > 9.5f) continue;
+        const float larga = p.mezza * (1 - 0.0035f * d * d) + 0.9f * std::sin(d * 1.7f + p.s) + 0.5f * std::sin(d * 4.1f + 2 * p.s);
+        b = std::max(b, std::clamp((larga - da) / 1.2f, 0.0f, 1.0f));
+    }
+    return b;
+}
+
+float Montagna::Giornata::tiene(float s, float d) const {
+    const float asciutto = std::abs(d) < strada.corsia + 0.08f ? 1.0f : 0.84f;   // fuori dalla corsia il cemento è lo stesso, ma pieno di polvere e di sabbia
+    return asciutto * (1 - 0.34f * bagnato(s, d));
+}
+
 }  // namespace octane

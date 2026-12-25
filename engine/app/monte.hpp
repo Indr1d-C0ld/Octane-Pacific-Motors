@@ -16,6 +16,7 @@ struct Traiettoria {
     std::vector<float> d, curva, v;
     float scarto(float s) const { return leggi(d, s); }
     float velocita(float s) const { return leggi(v, s); }
+    float piega(float s) const { return leggi(curva, s); }
 
 private:
     static float leggi(const std::vector<float>& q, float s);
@@ -39,7 +40,7 @@ private:
 
 // corsia: da dove parte, m dall'asse; dosso: dove si misura la velocità sul colmo, m lungo la strada (zero: non ce n'è)
 // Quanto ci mette un'auto a fare la strada del giorno da sola, dal via all'arrivo: s, e i tre intertempi. Senza disegnare niente: si può chiamare da un altro thread
-struct TempoMonte { double tempo = 0; std::array<double, 3> intertempi{}; double kmh_max = 0, tornante_min = 0, tornante_max = 0, dosso_kmh = 0, freni = 0; int usciti = 0; };
+struct TempoMonte { double tempo = 0; std::array<double, 3> intertempi{}; double kmh_max = 0, tornante_min = 0, tornante_max = 0, dosso_kmh = 0, freni = 0; int usciti = 0; std::array<double, 2> varco_kmh{}; };   // sull'Acquedotto il tempo comprende le multe dei varchi
 TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme = 0, double reazione = 0.25, float corsia = -1.62f, float dosso = 0);
 // Dove si prendono gli intertempi: a un quarto, a metà e a tre quarti di strada
 float intertempo(const Montagna::Giornata& g, int quale);

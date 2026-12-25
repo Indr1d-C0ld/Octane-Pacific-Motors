@@ -89,7 +89,7 @@ void Archivio::metti(Traccia t) {
 Osservatore::Osservatore(Partita& p, const Guida& g, std::string titolo, bool gara) : partita_(p), g_(g) {
     traccia_.titolo = std::move(titolo), traccia_.modello = p.attiva().tipo->id, traccia_.giorno = p.giorno, traccia_.gara = gara;
     prima_ = g.tempo(), marcia_ = g.veicolo().stato().marcia, imbardata_ = g.veicolo().stato().imbardata;
-    p.conta(gara ? "uscite_pista" : g.passo() ? "uscite_passo" : g.collina() ? "uscite_collina" : "uscite_strada");
+    p.conta(gara ? "uscite_pista" : g.passo() ? "uscite_passo" : g.collina() ? "uscite_collina" : g.acquedotto() ? "uscite_acquedotto" : "uscite_strada");
 }
 
 void Osservatore::guarda(bool traccia) {
@@ -108,9 +108,10 @@ void Osservatore::guarda(bool traccia) {
 
     piu("km", v * dt * 1e-3), piu("secondi", dt);
     const bool passo = g_.passo() != nullptr;
-    if (!traccia_.gara) piu(passo ? "km_passo" : g_.collina() ? "km_collina" : "km_litoranea", v * dt * 1e-3);
+    if (!traccia_.gara) piu(passo ? "km_passo" : g_.collina() ? "km_collina" : g_.acquedotto() ? "km_acquedotto" : "km_litoranea", v * dt * 1e-3);
     if (passo) massimo("passo_kmh_max", kmh), massimo("passo_freni_max", freni);
     if (g_.collina()) massimo("collina_kmh_max", kmh);
+    if (g_.acquedotto()) massimo("acquedotto_kmh_max", kmh);
     if (g_.inquadratura() == Inquadratura::abitacolo) piu("km_abitacolo", v * dt * 1e-3);
     if (g_.aiuti() == 2) piu("km_esperto", v * dt * 1e-3);
     massimo("kmh_max", kmh), massimo("giri_max", g_.veicolo().giri()), massimo("acqua_max", st.liquidi.acqua), massimo("freni_max", freni);
@@ -124,7 +125,7 @@ void Osservatore::guarda(bool traccia) {
     if (slitta > 3 && mani.gas > 0.4 && st.u > 0.3) piu("sgommata_m", v * dt), piu("fumo_s", dt);
     // la derapata: la coda che scorre davvero, a una velocità da strada
     const double deriva = v > 6 ? std::abs(std::atan2(st.v, std::max(1.0, st.u))) * 180 / PI : 0;
-    if (deriva > 9) derapata_ += v * dt, piu("derapata_m", v * dt), piu("passo_derapata_m", passo ? v * dt : 0), dritto_ = 0;
+    if (deriva > 9) derapata_ += v * dt, piu("derapata_m", v * dt), piu("passo_derapata_m", passo ? v * dt : 0), piu("acquedotto_derapata_m", g_.acquedotto() ? v * dt : 0), dritto_ = 0;
     else if (derapata_ > 0 && (dritto_ += dt) > 0.6) derapata_ = 0;
     massimo("derapata_max", derapata_);
     if (std::abs(std::remainder(st.imbardata - imbardata_, 2 * PI)) > PI / 2) { if (!girata_ && v < 25) piu("testacoda", 1); girata_ = true; }
@@ -132,7 +133,7 @@ void Osservatore::guarda(bool traccia) {
     if (!girata_ && v > 3) imbardata_ += std::remainder(st.imbardata - imbardata_, 2 * PI) * std::min(1.0, dt * 0.8);   // la direzione di marcia, che cambia piano con la strada
     veloce_ = kmh > 160 ? veloce_ + dt : 0, massimo("oltre_160_max", veloce_);
     if (kmh > 160) piu("km_oltre_160", v * dt * 1e-3);
-    if (std::abs(g_.scarto()) > (g_.collina() ? 6.4f : 5.6f)) piu("sterrato_m", v * dt);
+    if (!g_.acquedotto() && std::abs(g_.scarto()) > (g_.collina() ? 6.4f : 5.6f)) piu("sterrato_m", v * dt);
     if (st.acceso != acceso_) { if (!st.acceso && st.liquidi.benzina > 0) piu("spento", 1); acceso_ = st.acceso; }
     if (st.liquidi.benzina <= 0 && !secco_) piu("a_secco", 1), secco_ = true;
     if (st.liquidi.bolle && !caldo_) piu("bollita", 1);

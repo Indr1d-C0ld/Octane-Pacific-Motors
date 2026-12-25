@@ -9,6 +9,7 @@
 # Le frasi: sfida, vince, perde; per il libretto prende e cede (a fine gara), ha_la_tua e rivuole (alle sfide dopo).
 #   passo       in fondo a ognuno, per le corse in montagna: curve è quanta della tenuta della sua auto usa in curva, da 0,70 (ha paura) a 1,00 (tutta); poi le tre frasi di lassù
 #   collina     lo stesso per la Collina: lì curve dice anche quanto osa sul dosso. Sotto 0,80 resta a terra, da 0,90 in su vola
+#   acquedotto  lo stesso per l'Acquedotto. I limiti dei varchi li rispettano tutti
 versione = 1
 
 [[pilota]]
@@ -43,6 +44,11 @@ curve = 0.72
 sfida = "Il cartello dice centoventi. Io mi fermo a ottanta e saluto il cartello."
 vince = "Sono arrivato in fondo con tutte e quattro le ruote per terra. Sempre."
 perde = "Tu sei passato di sopra. Ho visto le coppe dell'olio, e perdi una goccia."
+[pilota.acquedotto]
+curve = 0.72
+sfida = "Due varchi, due limiti, due lampade verdi. Per una volta la legge è dalla mia parte."
+vince = "Novanta era il massimo. Io ho fatto sessantuno. Si vede che bastava."
+perde = "Le viti delle lampade sono allentate. Non dico che abbia perso per quello. Dico che sono allentate."
 
 [[pilota]]
 id = "milo"
@@ -76,6 +82,11 @@ curve = 0.92
 sfida = "Dicono che in cima si vola. Ho il grembiule: se si apre, è un paracadute."
 vince = "Hai visto? Hai visto? Digli che hai visto, domani, al bancone!"
 perde = "Ho chiuso gli occhi e ho aspettato il salto. Lo sto ancora aspettando."
+[pilota.acquedotto]
+curve = 0.88
+sfida = "Quanto fa novanta in miglia? No, non me lo dire. Lo scopro al varco."
+vince = "Verde! Tutti e due verdi! Mia madre deve saperlo."
+perde = "Il guardiano ha salutato te per primo. Con la lanterna, capisci? Con la lanterna!"
 
 [[pilota]]
 id = "ralph"
@@ -109,6 +120,11 @@ curve = 0.71
 sfida = "La mia è bassa davvero. Sul dosso resto appoggiato sulla pancia, a dondolo."
 vince = "Ha toccato solo tre volte. Le prime due non contano."
 perde = "Ho lasciato lo scarico in cima. Se lo trovi, è quello che fa scintille."
+[pilota.acquedotto]
+curve = 0.73
+sfida = "Sotto l'arco ci passo di misura. Quello in altezza, dico. Di larghezza vedremo."
+vince = "Il più basso del canale. L'acqua mi è entrata dai finestrini, ma con rispetto."
+perde = "Ho raccolto una pozza intera con il paraurti. La riporto dove stava."
 
 [[pilota]]
 id = "tom"
@@ -142,6 +158,11 @@ curve = 0.73
 sfida = "Decollare in automobile non rientra in nessuna polizza. Ho controllato stamattina."
 vince = "Visto? Ruote a terra e massimale intatto."
 perde = "Lei è volato. Tecnicamente è un sinistro aereo: cambia sportello."
+[pilota.acquedotto]
+curve = 0.73
+sfida = "Alluvione, pilastri, un controllo della velocità: qui sotto ho la polizza quasi intera."
+vince = "Nessuna infrazione. Il mio premio, lunedì, scende di quaranta centesimi."
+perde = "Il pilastro era fermo, vero? Allora la colpa non gliela posso dare."
 
 [[pilota]]
 id = "robert"
@@ -175,6 +196,11 @@ curve = 0.86
 sfida = "Ho fatto i conti: a centoventi si resta giù. A centoventuno servono altri fogli."
 vince = "Centodiciannove virgola otto. Tornava."
 perde = "Ho sbagliato una virgola. La sua era più avanti."
+[pilota.acquedotto]
+curve = 0.83
+sfida = "Tre secondi, più un decimo per ogni chilometro di troppo. Ho una tabella. Non conviene mai."
+vince = "Al varco ero nove decimi sotto. Mi rimprovero i nove decimi."
+perde = "La tabella è giusta. Sono io che ho letto la riga sotto."
 
 [[pilota]]
 id = "john"
@@ -208,6 +234,11 @@ curve = 0.90
 sfida = "Due lanci col paracadute, uno senza volerlo. Questo lo faccio seduto."
 vince = "Nessun lancio, oggi. Il paracadute lo riconsegno piegato."
 perde = "Lei sta in aria come un camion di patate. Però ci sta più a lungo."
+[pilota.acquedotto]
+curve = 0.89
+sfida = "Un ponte, l'acqua bassa, uno che ti cronometra. L'ho già fatto, con meno luce."
+vince = "Guado passato, colonna intatta. Riposo."
+perde = "Mi sono fermato a guardare le arcate. Abitudine: conto sempre dove metterei le cariche."
 
 [[pilota]]
 id = "eddie"
@@ -241,6 +272,11 @@ curve = 0.74
 sfida = "Con la capote aperta e un salto così, la mia pettinatura non la rifà nessuno."
 vince = "Neanche un capello fuori posto. Guardi pure, senza toccare."
 perde = "Lei si è spettinato e ha vinto. Contento lei."
+[pilota.acquedotto]
+curve = 0.74
+sfida = "Se lì gocciola, io la capote la chiudo. È brillantina importata."
+vince = "Asciutto dalla fronte alla nuca. Il resto non mi interessa."
+perde = "Una goccia. Una sola, in mezzo alla riga. Ho perso lì."
 
 [[pilota]]
 id = "jeb"
@@ -274,6 +310,11 @@ curve = 0.97
 sfida = "Di dossi ne avevamo uno uguale. Lo sceriffo lo prendeva piano, e noi no."
 vince = "Carico pieno, e non ne ho versata una goccia. Quale carico? Nessuno."
 perde = "Ragazzo, ai miei tempi ti avrei dato un lavoro."
+[pilota.acquedotto]
+curve = 0.96
+sfida = "Un canale asciutto, di sera, con uno che controlla. Ragazzo, qui ci ho comprato la casa."
+vince = "Al varco si va piano e si saluta. È dopo che nessuno ti conta più."
+perde = "Tenevi il limite meglio di un predicatore. Così non si fanno i soldi, però si vince."
 
 [[pilota]]
 id = "dora"
@@ -307,6 +348,11 @@ curve = 0.95
 sfida = "Ho stretto gli ammortizzatori apposta per la ricaduta. I tuoi chi li ha guardati?"
 vince = "È atterrata zitta. Quando non senti niente, ho lavorato bene."
 perde = "Hai vinto. Adesso portala da me: quel tonfo l'ho sentito fin qui."
+[pilota.acquedotto]
+curve = 0.95
+sfida = "I freni bagnati tirano da una parte. I miei no. I tuoi li ho sentiti arrivando."
+vince = "Asciugali con due colpi leggeri, prima della curva. Era questo il segreto, tutto qui."
+perde = "Hai frenato dritto, nell'acqua. Allora qualcosa l'hai imparata, da me."
 
 [[pilota]]
 id = "butch"
@@ -340,6 +386,11 @@ curve = 0.88
 sfida = "Qui sotto c'è benzina per dieci anni. E stasera non ne vendo un gallone."
 vince = "Il pieno te lo faccio lo stesso. Ma guidi piano, fino al distributore."
 perde = "Tu voli e io lavo i vetri. Va bene. Domani, però."
+[pilota.acquedotto]
+curve = 0.87
+sfida = "Qui l'acqua cade gratis. Io per lavare un vetro prendo dieci centesimi."
+vince = "Lavaggio compreso nel prezzo. La sconfitta anche."
+perde = "Mi hai schizzato tutto il parabrezza. E lo straccio ce l'ho al distributore."
 
 [[pilota]]
 id = "biff"
@@ -373,6 +424,11 @@ curve = 0.88
 sfida = "Vedi quella pompa? Fa sì con la testa. Le ho chiesto se vinco io."
 vince = "La pompa aveva ragione. Vai a dirle qualcosa, se hai coraggio."
 perde = "Quella pompa da stasera non entra più nel mio locale."
+[pilota.acquedotto]
+curve = 0.82
+sfida = "Quello con la lanterna ha chiesto il nome anche a me. Gli ho dato il tuo."
+vince = "Le multe le mandano a te. La vittoria no, quella la tengo."
+perde = "Al varco mi ha riconosciuto. Succede, quando uno ha un certo aspetto."
 
 [[pilota]]
 id = "juan"
@@ -406,6 +462,11 @@ curve = 0.84
 sfida = "La ricaduta si sente nei sedili. I miei hanno sei centimetri di crine. I suoi?"
 vince = "Morbido, vero? È il crine. La mano è un'altra cosa."
 perde = "Mi è saltata una cucitura. Una sola, ma la vedo."
+[pilota.acquedotto]
+curve = 0.84
+sfida = "Il cemento è come la tela grezza: si passa leggeri, se no tira il filo."
+vince = "Quattro curve, nessuna piega. Un lavoro pulito."
+perde = "Ho i tappeti bagnati. Domani li cucio di nuovo, uno per uno."
 
 [[pilota]]
 id = "luna"
@@ -439,6 +500,11 @@ curve = 0.97
 sfida = "L'ultima luce se ne va adesso, dietro il porto. Restano le nostre."
 vince = "In cima, per un secondo, non c'era più niente sotto. Era quello che volevo."
 perde = "Tenevi le luci spente in volo? No? Peccato, era più bello."
+[pilota.acquedotto]
+curve = 0.96
+sfida = "Spegni la radio quando passi sotto. Le arcate rispondono al motore, una per volta."
+vince = "L'ultima arcata ha detto il mio nome. L'hai sentita anche tu."
+perde = "Ti ha risposto prima. Forse eri tu che aspettava."
 
 [[pilota]]
 id = "frank"
@@ -472,6 +538,11 @@ curve = 0.92
 sfida = "Ne abbiamo costruiti di più pesanti, e volavano tutti. Vediamo il suo."
 vince = "Decollo, crociera, atterraggio. Turno finito."
 perde = "Il suo ha più autonomia. Glielo firmo."
+[pilota.acquedotto]
+curve = 0.91
+sfida = "Tubo di Pitot tarato stamattina. Se dice novanta, è novanta."
+vince = "Dentro le tolleranze, tutti e due i varchi. Può andare in volo."
+perde = "La strumentazione era a posto. Il pilota va revisionato."
 
 [[pilota]]
 id = "bill"
@@ -505,6 +576,11 @@ curve = 0.78
 sfida = "Una piscina quassù, con la città davanti: gliela faccio in trentasei rate. Dopo ne parliamo."
 vince = "Il bordo in ceramica glielo regalo. Per consolarla."
 perde = "Che tuffo, il suo. Pensi a farlo sopra l'acqua."
+[pilota.acquedotto]
+curve = 0.77
+sfida = "Lo vede questo canale? Cemento buono, già scavato. Lo riempio in due giorni e le do il trampolino."
+vince = "Asciutta, spaziosa, vista sulle arcate. E adesso anche con il trofeo."
+perde = "Ha preso la mia pozza più bella a cento all'ora. Così si rovina il bordo."
 
 [[pilota]]
 id = "axel"
@@ -538,6 +614,11 @@ curve = 0.82
 sfida = "Laggiù c'è il porto, con le navi vere. Io stasera ho questa. Si imbarca."
 vince = "Un'onda sola, presa di prua. Le macchine: ferme."
 perde = "Ho beccheggiato. Con due tonnellate si beccheggia a lungo."
+[pilota.acquedotto]
+curve = 0.81
+sfida = "Finalmente un canale. Pescaggio: scarso. Pazienza, si naviga a vista."
+vince = "Ormeggiati. Il pilota del porto può scendere."
+perde = "Mi sono arenato alla seconda arcata. Con onore, ma arenato."
 
 [[pilota]]
 id = "andy"
@@ -571,6 +652,11 @@ curve = 0.90
 sfida = "Velocità al quadrato fratto raggio. Se fa più di nove e otto, si vola. Ho portato il regolo."
 vince = "Teoria confermata. Lo scrivo nella tesina, senza la targa."
 perde = "Mi sono dimenticato la massa. No, la massa si semplifica. Allora non so."
+[pilota.acquedotto]
+curve = 0.87
+sfida = "L'arco scarica tutto sui pilastri. Quindi i pilastri non si muovono. Quindi giro io."
+vince = "Millottocento metri. Media rispettata, ipotesi verificata, penna finita."
+perde = "L'attrito sul bagnato cala di un terzo. Lo sapevo. Lo sapevo e non ho frenato."
 
 [[pilota]]
 id = "johnny"
@@ -604,6 +690,11 @@ curve = 0.88
 sfida = "In cima prendo tre stazioni insieme. Se mi vedi rallentare, è un pezzo che mi piace."
 vince = "Un minuto di silenzio per chi è arrivato secondo. Anzi, un disco."
 perde = "In volo si è sentito benissimo. Poi è atterrata anche la puntina."
+[pilota.acquedotto]
+curve = 0.85
+sfida = "Sotto le arcate la radio sparisce per due secondi. Ci ho già scelto il disco adatto."
+vince = "È rientrata sul ritornello, giusto all'arrivo. Non l'ho fatto apposta. Sì, l'ho fatto apposta."
+perde = "Il segnale va e viene. Tu invece andavi e basta."
 
 [[pilota]]
 id = "clyde"
@@ -637,6 +728,11 @@ curve = 0.99
 sfida = "Fuori dall'hangar i miei clienti li provano così: su, e poi si vede."
 vince = "Ruote giù, flap su. Puoi parcheggiare dove vuoi, sei secondo."
 perde = "Sei uscito dal dosso più dritto di me. Chi ti fa l'assetto?"
+[pilota.acquedotto]
+curve = 0.99
+sfida = "Volare sotto un ponte è vietato. Per questo i miei clienti lo chiedono sempre."
+vince = "Quattro passaggi sotto le arcate, e la vernice è tutta mia."
+perde = "Passi sotto meglio di gente con il brevetto. Se cerchi lavoro, l'hangar è aperto."
 
 [[pilota]]
 id = "mike"
@@ -670,6 +766,11 @@ curve = 0.96
 sfida = "È un'onda di terra, tutto qui. Il trucco è non remare quando sei in cresta."
 vince = "Presa in pieno. Giuro che ho visto il mare, da lassù."
 perde = "Tu l'hai presa più al largo. Rispetto, davvero."
+[pilota.acquedotto]
+curve = 0.94
+sfida = "Quando piove davvero, qui sotto viene giù un'onda sola. La aspetto da tre anni."
+vince = "L'acqua era poca, ma l'ho sentita. Ha detto di sì."
+perde = "Ti sei messo nel punto giusto e non hai forzato. Era tua, quella."
 
 [[pilota]]
 id = "lawrence"
@@ -703,6 +804,11 @@ curve = 0.70
 sfida = "Quella pompa schizza? Il bianco del tetto è originale. Quasi quasi parto prima."
 vince = "Naturalmente. Ora qualcuno mi porti un panno."
 perde = "Ho alzato il piede. In concessionaria i voli non si fanno in garanzia."
+[pilota.acquedotto]
+curve = 0.70
+sfida = "C'è dell'acqua per terra. Mi avevano detto un canale asciutto. Asciutto."
+vince = "Si vince anche girando attorno alle pozze. Basta che qualcuno, dopo, passi la pelle di daino."
+perde = "Calcare. Sul cromo. Lei non ha idea di cosa sia il calcare."
 
 [[pilota]]
 id = "phyllis"
@@ -736,6 +842,11 @@ curve = 0.95
 sfida = "Quota del dosso: quarantasette metri sulla partenza. L'ho letto. Il resto lo provo."
 vince = "Capitolo chiuso. Lo riporti entro quattordici giorni."
 perde = "Interessante. C'era una nota a piè di pagina, e l'aveva letta lei."
+[pilota.acquedotto]
+curve = 0.95
+sfida = "Costruito in cinque anni, inaugurato da un sindaco che poi finì in prigione. Scaffale sette."
+vince = "Silenzio, prego. Sotto le arcate anche un sussurro si sente fino all'arrivo."
+perde = "Il limite era scritto sul cartello. Lei lo ha letto, io l'ho corretto. Ha ragione lei."
 
 [[pilota]]
 id = "chris"
@@ -769,6 +880,11 @@ curve = 0.92
 sfida = "Dopo il volo si frena, e subito. Le pastiglie nuove le hai messe, spero."
 vince = "Un colpo solo di freno, prima della curva. Il resto lo fanno le gomme."
 perde = "Hai frenato dopo di me, e in discesa. Passa in officina, che ti guardo i dischi."
+[pilota.acquedotto]
+curve = 0.91
+sfida = "Al varco si alza il piede, non si inchioda. Chi inchioda poi viene da me."
+vince = "Dischi tiepidi. Ho frenato quattro volte in tutto, e le ho contate."
+perde = "Hai staccato tardi e sul bagnato. Le gomme che hai, me le fai vedere?"
 
 [[pilota]]
 id = "nina"
@@ -802,6 +918,11 @@ curve = 0.97
 sfida = "Mio padre lavorava a un pozzo come questi. A Bakersfield, prima delle corse. Partiamo."
 vince = "Questa era per lui. Tu hai corso bene."
 perde = "Hai vinto fra i miei pozzi. Me lo ricordo, io."
+[pilota.acquedotto]
+curve = 0.97
+sfida = "Le corse vere le ho imparate qui, prima che mettessero i varchi. Loro contano. Io vado."
+vince = "Novanta al varco, e poi tutto. È lì che si vince, nel poi."
+perde = "Pulito al varco e cattivo in uscita. Così correva chi mi ha insegnato."
 
 [[pilota]]
 id = "rex"
@@ -835,6 +956,11 @@ curve = 0.93
 sfida = "L'ala serve a stare giù. Tu che cosa hai, per stare giù?"
 vince = "Dal '66. E non comincio su una collina che puzza di nafta."
 perde = "Il tabellone è rotto. Fallo guardare."
+[pilota.acquedotto]
+curve = 0.91
+sfida = "I varchi sono per chi ha bisogno che gli dicano quanto va forte."
+vince = "Ho rispettato i limiti. Tutti. Così non hai nemmeno una scusa."
+perde = "Quel cronometro è suo cugino. Sono tutti cugini, quaggiù."
 
 [[pilota]]
 id = "charlie"
@@ -869,6 +995,11 @@ curve = 0.93
 sfida = "Sul 41 un dosso così lo prendevo piano. C'erano sempre le uova della signora Pratt."
 vince = "Capolinea. Si scende dalla porta davanti."
 perde = "Se avessi fatto così col 41, la signora Pratt mi scriveva alla direzione."
+[pilota.acquedotto]
+curve = 0.92
+sfida = "Ventidue anni di autobus e nemmeno una multa. Sul 41 il limite era la signora Pratt."
+vince = "In orario al varco, in orario all'arrivo. Biglietti, prego."
+perde = "Tre secondi di ritardo. Alla direzione scrivevo per molto meno."
 
 [[pilota]]
 id = "patty"
@@ -903,6 +1034,11 @@ curve = 0.96
 sfida = "Si prega di allacciare le cinture. Durante il volo non sarà servito niente."
 vince = "Grazie per aver volato con noi. Il secondo posto è in fondo, vicino alla toilette."
 perde = "Il comandante oggi eri tu. Io però atterro meglio."
+[pilota.acquedotto]
+curve = 0.93
+sfida = "Passeremo sotto quattro arcate. Tenere la testa e le mani all'interno del veicolo."
+vince = "Siamo atterrati con due minuti di anticipo. La temperatura al suolo è gradevole."
+perde = "C'è stata una leggera turbolenza alla terza arcata. Ero io."
 
 [[pilota]]
 id = "jill"
@@ -937,6 +1073,11 @@ curve = 0.98
 sfida = "La metà di queste pompe è di mio zio. L'altra metà anche. Vediamo se mi diverto."
 vince = "Tre secondi in cui non mi sono annoiata. Rifacciamo."
 perde = "Ah. Mi hai battuta. Finalmente succede qualcosa."
+[pilota.acquedotto]
+curve = 0.97
+sfida = "Mio nonno ha pagato metà delle arcate. Non mi ha mai portata a vederle. Rimediamo."
+vince = "Ai varchi sono stata una brava nipote. Dopo no. È il dopo che mi è piaciuto."
+perde = "Tu il limite lo rispetti e vinci lo stesso. Non sapevo che si potesse."
 
 [[pilota]]
 id = "william"
@@ -971,6 +1112,11 @@ curve = 0.76
 sfida = "Petrolio dappertutto. Sa quanto ci vuole a mandarlo via da una camicia? Io sì."
 vince = "Candido. Come nuovo. Ritiri giovedì."
 perde = "Ho una macchia. Lì, sul paraurti. E anche sull'orgoglio, ma quella va a freddo."
+[pilota.acquedotto]
+curve = 0.75
+sfida = "Acqua di canale, fango, alghe. Tre cicli e l'aceto, e non prometto niente."
+vince = "Nemmeno una goccia sul polsino. Guardi. Guardi pure."
+perde = "È verde. La macchia, dico. Una macchia verde non l'avevo ancora vista."
 
 [[pilota]]
 id = "sarge"
@@ -1005,6 +1151,11 @@ curve = 0.80
 sfida = "In piano faccio il tempo giusto al decimo. Qui c'è una gobba. Non l'ho autorizzata."
 vince = "Tempo registrato, copia in triplice. La sua è la rosa."
 perde = "Il cronometro dice lei. Il cronometro non si discute."
+[pilota.acquedotto]
+curve = 0.77
+sfida = "Due rilevamenti autorizzati, firmati e controfirmati. Finalmente un percorso serio."
+vince = "Limite rispettato al decimo. Protocollo in ordine. Può andare."
+perde = "Il guardiano ha firmato per lei. Conosco quella firma: è valida."
 
 [[pilota]]
 id = "vega"
@@ -1039,3 +1190,8 @@ curve = 1.00
 sfida = "Da qui si vede tutta la città. È mia quando i semafori sono verdi."
 vince = "Le ruote si sono staccate tutte e due le volte. Le tue sono scese prima."
 perde = "Hai tenuto giù più di me. Ci vediamo dove la strada è più larga."
+[pilota.acquedotto]
+curve = 0.99
+sfida = "Di giorno qui non c'è nessuno. Di notte ci sono io. Adesso ci sei anche tu."
+vince = "Verde, verde, traguardo. La città me li dà quando glieli chiedo."
+perde = "Al varco eri a un soffio dal limite. L'ho visto dallo specchietto. Poi non più dallo specchietto."

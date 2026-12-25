@@ -9,6 +9,7 @@
 # Sulla Litoranea comandano le curve: oltre i 250 all'ora si arriva solo in fondo al Drag.
 # Sul Passo i numeri sono ancora di stima: una corsa è 1.350 m, da 60 a 85 secondi, con 3-5 tornanti e 3-6 barili; una salita sono 91,4 m di dislivello. Freni, tornanti e barili in volo vanno tarati.
 # Sulla Collina sono misurati il 25/12/2026 sui trentuno rivali: da 23,4 a 36,6 secondi, da 92 a 157 all'ora sul dosso, voli fino a 49 m e 1,17 s, ricadute fra 1 e 10 volte il peso. Sotto i 110 non si stacca nessuna.
+# All'Acquedotto sono misurati lo stesso giorno sui trentuno rivali (giornata 208): da 59,1 a 79,1 secondi, punte da 116 a 170, nell'acqua da 83 a 113. Nessuno di loro prende multe: le prende solo chi guida.
 
 versione = 1
 
@@ -24,6 +25,9 @@ nome = "Pista"
 [[categoria]]
 id = "montagna"
 nome = "Montagna"
+[[categoria]]
+id = "canale"
+nome = "Acquedotto"
 [[categoria]]
 id = "rivali"
 nome = "Rivali"
@@ -2591,3 +2595,249 @@ conta = "dodge_charger_daytona_1969|collina_volo_max"
 soglia = 30
 segreta = true
 testo = "Vola per 30 metri con la Daytona: quell'ala doveva tenerla giù."
+
+# ---------------------------------------------------------------- acquedotto
+
+[[serie]]
+id = "canale_traguardo"
+categoria = "canale"
+conta = "acquedotto_vinte"
+nomi = ["Primo nella polvere", "Il canale ti conosce", "Capitano di magra", "La piena sei tu"]
+soglie = [1, 10, 35, 90]
+testo = "Vinci {n} corse all'Acquedotto."
+uno = "Vinci una corsa all'Acquedotto."
+
+[[serie]]
+id = "canale_giorni"
+categoria = "canale"
+conta = "acquedotto_codice:*"
+nomi = ["Il tempo cambia", "Lettore di pozzanghere", "Meteorologo di canale", "Tutta la stagione"]
+soglie = [3, 12, 40, 100]
+testo = "Arriva in fondo in {n} giornate diverse: limiti, acqua e barili non sono mai gli stessi."
+
+[[serie]]
+id = "canale_km"
+categoria = "canale"
+conta = "km_acquedotto"
+nomi = ["Un secchio", "Una cisterna", "Un serbatoio", "L'acqua di una città"]
+soglie = [10, 50, 200, 600]
+testo = "Percorri {n} km sotto le arcate."
+
+[[serie]]
+id = "canale_regola"
+categoria = "canale"
+conta = "acquedotto_varchi"
+nomi = ["Doppio verde", "Cittadino modello", "Amico del cronometro", "La legge sei tu"]
+soglie = [2, 20, 80, 240]
+testo = "Passa {n} varchi senza superare il limite."
+
+[[serie]]
+id = "canale_filo"
+categoria = "canale"
+conta = "acquedotto_a_filo"
+nomi = ["Un pelo sotto", "Piede di velluto", "Orefice", "Il limite è una corda tesa"]
+soglie = [1, 8, 30, 100]
+testo = "Passa {n} varchi a non più di 2 km/h sotto il limite."
+uno = "Passa un varco a non più di 2 km/h sotto il limite."
+
+[[serie]]
+id = "canale_multe"
+categoria = "canale"
+conta = "acquedotto_multe"
+nomi = ["Non avevo visto", "Cliente abituale", "Un taccuino tutto per te", "Gli hai pagato la pensione"]
+soglie = [1, 10, 30, 75]
+testo = "Prendi {n} multe ai varchi."
+uno = "Prendi una multa a un varco."
+
+[[serie]]
+id = "canale_acqua"
+categoria = "canale"
+conta = "acquedotto_bagnato_max"
+nomi = ["Piedi bagnati", "Schizzo", "Onda anomala", "Camminare sulle acque"]
+soglie = [80, 95, 105, 115]
+testo = "Attraversa l'acqua sotto un'arcata ad almeno {n} km/h."
+
+[[serie]]
+id = "canale_tempo"
+categoria = "canale"
+conta = "acquedotto_min"
+nomi = ["Prima del buio", "Più svelto dell'acqua", "Un minuto e un soffio", "Il tempo di una goccia"]
+soglie = [80, 70, 63, 58]
+sotto = true
+testo = "Percorri i 1.800 metri in non più di {n} secondi, multe comprese."
+
+[[serie]]
+id = "canale_battuti"
+categoria = "canale"
+conta = "acquedotto_vinte:*"
+nomi = ["Cinque nomi sul cemento", "Dodici graffiti", "Il muro è pieno", "Tutta la città qui sotto"]
+soglie = [5, 12, 22, 31]
+testo = "Batti {n} rivali diversi all'Acquedotto."
+
+[[serie]]
+id = "canale_guardiano"
+categoria = "canale"
+conta = "acquedotto_battuta"
+nomi = ["Il primo saluto", "La sua sedia è fredda", "Turno di notte", "Le chiavi del canale"]
+soglie = [1, 10, 30, 80]
+testo = "Batti da solo il tempo del guardiano {n} volte."
+uno = "Batti da solo il tempo del guardiano."
+
+[[serie]]
+id = "canale_pulite"
+categoria = "canale"
+conta = "acquedotto_pulite"
+nomi = ["Niente ruggine", "Cinque barili in piedi", "Birilli intatti", "Passa come l'acqua"]
+soglie = [1, 10, 35, 90]
+testo = "Fai {n} corse all'Acquedotto senza toccare niente."
+uno = "Fai una corsa all'Acquedotto senza toccare niente."
+
+[[serie]]
+id = "canale_modelli"
+categoria = "canale"
+conta = "modelli:acquedotto_corse:1"
+nomi = ["Due nel letto asciutto", "Sei sotto l'arco", "Sfilata di piena", "Tutta la rimessa a mollo"]
+soglie = [2, 6, 15, 30]
+testo = "Fai almeno una corsa all'Acquedotto con {n} modelli diversi."
+
+[[impresa]]
+id = "canale_vega"
+categoria = "canale"
+nome = "La città ti dà il verde"
+conta = "acquedotto_vinte:vega"
+testo = "Batti Vega all'Acquedotto, dove di notte non c'è nessun altro."
+
+[[impresa]]
+id = "canale_jeb"
+categoria = "canale"
+nome = "Rotta dei contrabbandieri"
+conta = "acquedotto_vinte:jeb"
+testo = "Batti Jeb all'Acquedotto: con questo canale si è comprato la casa."
+
+[[impresa]]
+id = "canale_phyllis"
+categoria = "canale"
+nome = "Restituito in ritardo"
+conta = "acquedotto_vinte:phyllis"
+testo = "Batti Phyllis all'Acquedotto. Lo scaffale è il sette."
+
+[[impresa]]
+id = "canale_imperial"
+categoria = "canale"
+nome = "Transatlantico in secca"
+conta = "chrysler_imperial_1961|acquedotto_vinte"
+testo = "Vinci all'Acquedotto con l'Imperial: di fianco, sotto l'arcata, ci passa appena."
+
+[[impresa]]
+id = "canale_tudor"
+categoria = "canale"
+nome = "Passa anche col cappello"
+conta = "ford_v8_tudor_1932|acquedotto_vinte"
+testo = "Vinci all'Acquedotto con la Tudor del '32."
+
+[[impresa]]
+id = "canale_doppio"
+categoria = "canale"
+nome = "Coppia di capelli"
+conta = "acquedotto_doppio_filo"
+testo = "Prendi a filo tutti e due i varchi nella stessa corsa."
+
+[[impresa]]
+id = "canale_decimo"
+categoria = "canale"
+nome = "Manca solo un sospiro"
+conta = "acquedotto_filo_min"
+soglia = 0.2
+sotto = true
+testo = "Passa un varco a non più di due decimi di km/h sotto il limite."
+
+[[impresa]]
+id = "canale_caro"
+categoria = "canale"
+nome = "Offro io"
+conta = "acquedotto_vinta_con_multa"
+testo = "Vinci una corsa pur avendo preso una multa."
+
+[[impresa]]
+id = "canale_regolare"
+categoria = "canale"
+nome = "Come un orologio svizzero"
+conta = "acquedotto_regola_serie_max"
+soglia = 15
+testo = "Fai 15 corse di fila con tutti e due i varchi sotto il limite."
+
+[[impresa]]
+id = "canale_fotofinish"
+categoria = "canale"
+nome = "Una goccia di vantaggio"
+conta = "acquedotto_scarto_min"
+soglia = 0.1
+sotto = true
+testo = "Vinci all'Acquedotto con non più di un decimo di vantaggio."
+
+[[impresa]]
+id = "canale_rimonta"
+categoria = "canale"
+nome = "La corrente è cambiata"
+conta = "acquedotto_rimonte"
+soglia = 5
+testo = "Vinci 5 corse all'Acquedotto dopo una rimonta di almeno 30 metri."
+
+[[impresa]]
+id = "canale_fabbrica"
+categoria = "canale"
+nome = "Acqua di rubinetto"
+conta = "acquedotto_serie"
+soglia = 10
+testo = "Vinci 10 corse all'Acquedotto con un'auto tutta di serie."
+
+[[impresa]]
+id = "canale_oblo"
+categoria = "canale"
+nome = "Vista dall'oblò"
+conta = "acquedotto_abitacolo"
+soglia = 5
+testo = "Vinci 5 corse all'Acquedotto guidando sempre dall'abitacolo."
+
+[[impresa]]
+id = "canale_esperto"
+categoria = "canale"
+nome = "Senza salvagente"
+conta = "acquedotto_esperto"
+soglia = 10
+testo = "Vinci 10 corse all'Acquedotto con gli aiuti su Esperto."
+
+[[impresa]]
+id = "canale_motoscafo"
+categoria = "canale"
+nome = "Motoscafo con l'ala"
+conta = "dodge_charger_daytona_1969|acquedotto_bagnato_max"
+soglia = 105
+testo = "Attraversa l'acqua ad almeno 105 km/h con la Daytona."
+
+[[impresa]]
+id = "canale_sfacciato"
+categoria = "canale"
+nome = "Venuto mosso"
+conta = "acquedotto_sgarro_max"
+soglia = 140
+segreta = true
+testo = "Passa un varco ad almeno 140 km/h. Il guardiano ha preso il cappello al volo."
+
+[[impresa]]
+id = "canale_lanterna"
+categoria = "canale"
+nome = "Era una zanzara"
+conta = "acquedotto_false"
+soglia = 5
+segreta = true
+testo = "Parti prima del via 5 volte all'Acquedotto: aveva solo mosso una mano."
+
+[[impresa]]
+id = "canale_alveo"
+categoria = "canale"
+nome = "Fuori dal letto"
+conta = "uscite_acquedotto"
+soglia = 10
+segreta = true
+testo = "Finisci 10 volte fuori strada nel canale. I fiumi almeno aspettano la piena."

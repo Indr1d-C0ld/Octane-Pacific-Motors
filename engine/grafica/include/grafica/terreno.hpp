@@ -22,6 +22,8 @@ class Versante : public Luogo {
 public:
     const Montagna::Giornata& giornata() const { return g_; }
     const Rilievo& rilievo() const { return r_; }
+    // Un barile dov'è finito: in piedi, o steso e girato di `giro` radianti. `misura` e il punto a terra li sa chi guarda. Quelli pieni d'acqua hanno le fasce azzurre
+    virtual void incolla_barile(Tela&, float, float, float, bool, double, bool, const Tinte&, int) const {}
 
 protected:
     Versante(Ripresa q, Montagna::Giornata g, std::uint32_t seme, float monte, const std::vector<Rilievo::Piazzola>& spazi) : Luogo(q), g_(std::move(g)), r_(g_.strada, seme, monte, spazi) {}

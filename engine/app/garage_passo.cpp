@@ -1,4 +1,4 @@
-// La stanza delle due salite, il Passo e la Collina: la strada sulla carta, chi si presenta stasera, quanto ci mette la Stradale (sulla Collina, il caposquadra dei pozzi). Dopo la corsa, il foglio dei tempi
+// La stanza delle tre strade fuori città, il Passo, la Collina e l'Acquedotto: la strada sulla carta, chi si presenta stasera, quanto ci mette la Stradale (sulla Collina il caposquadra dei pozzi, all'Acquedotto il guardiano). Dopo la corsa, il foglio dei tempi
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -13,7 +13,8 @@ namespace {
 const std::string DATI = OCTANE_DATI;
 constexpr int W = LARGHEZZA_TELA, SCENA = 36, QUADRO = 400, TERRA_Y = 378;
 constexpr std::array<int, 5> POSTE{0, 10, 25, 50, 100};
-constexpr double BUONA_MANO = 0.86, STRADALE = 0.90, CAPOSQUADRA = 0.92;
+constexpr double BUONA_MANO = 0.86, STRADALE = 0.90, CAPOSQUADRA = 0.92, GUARDIANO = 0.90;
+constexpr double FILO = 2;                       // km/h sotto il limite: chi passa il varco così lo ha preso a filo
 constexpr double PIUMA = 2.5;                    // sotto questa ricaduta, in pesi, il volo è finito da signori
 
 std::string tre_cifre(int n) { const std::string s = std::to_string(n); return std::string(3 - std::min<std::size_t>(3, s.size()), '0') + s; }
@@ -35,17 +36,23 @@ Collina& Garage::colle() {
     return *colle_;
 }
 
-const Montagna::Giornata& Garage::strada_di_gara() { return stanza_ == Stanza::collina ? colle().giornata() : monte().giornata(); }
+Acquedotto& Garage::canale() {
+    const int codice = cronaca_ ? cronaca_->codice : codice_del_giorno();
+    if (!canale_ || canale_->giornata().codice != codice) canale_ = std::make_unique<Acquedotto>(Acquedotto::leggi(Acquedotto::nome_di(codice), DATI + "/luoghi")), canale_->carica_sprite(DATI + "/sprite");
+    return *canale_;
+}
+
+const Montagna::Giornata& Garage::strada_di_gara() { return stanza_ == Stanza::acquedotto ? canale().giornata() : stanza_ == Stanza::collina ? colle().giornata() : monte().giornata(); }
 
 // Quanto ci mette quell'auto su questa strada: la prova gira in sottofondo, e finché non è finita non si sa
 const TempoMonte* Garage::stima(const std::string& chiave, const Allestimento& a, double curve, bool aspetta) {
-    const bool colle_qui = stanza_ == Stanza::collina;
-    const std::string k = chiave + (colle_qui ? " collina " : salita_ ? " su " : " giu ") + numero(curve, 3);
+    const bool colle_qui = stanza_ == Stanza::collina, canale_qui = stanza_ == Stanza::acquedotto;
+    const std::string k = chiave + (canale_qui ? " acquedotto " + tre_cifre(canale().giornata().codice) + " " : colle_qui ? " collina " : salita_ ? " su " : " giu ") + numero(curve, 3);
     auto q = stime_.find(k);
     if (q == stime_.end()) {
         const auto in_corso = std::count_if(stime_.begin(), stime_.end(), [](const auto& x) { return x.second.wait_for(std::chrono::seconds(0)) != std::future_status::ready; });
         if (in_corso >= 2 && !aspetta) return nullptr;
-        q = stime_.emplace(k, std::async(std::launch::async, [a, g = strada_di_gara(), curve, corsia = colle_qui ? colle().ripresa().corsia_mia : -1.62f, dosso = colle_qui ? colle().dosso() : 0.0f] { return cronometra(a, g, curve, 0, 0.25, corsia, dosso); }).share()).first;
+        q = stime_.emplace(k, std::async(std::launch::async, [a, g = strada_di_gara(), curve, corsia = canale_qui ? canale().ripresa().corsia_mia : colle_qui ? colle().ripresa().corsia_mia : -1.62f, dosso = colle_qui ? colle().dosso() : 0.0f] { return cronometra(a, g, curve, 0, 0.25, corsia, dosso); }).share()).first;
     }
     if (aspetta) q->second.wait();
     return q->second.wait_for(std::chrono::seconds(0)) == std::future_status::ready ? &q->second.get() : nullptr;
@@ -53,7 +60,8 @@ const TempoMonte* Garage::stima(const std::string& chiave, const Allestimento& a
 const TempoMonte* Garage::stima_mia(bool aspetta) { return stima(auto_().chiave(auto_().montati), auto_().allestimento(), BUONA_MANO, aspetta); }
 const TempoMonte* Garage::stima_sua(bool aspetta) { return sfidante() ? stima(sua().chiave(sua().montati), sua().allestimento(), sfidante()->su(dove()).curve, aspetta) : nullptr; }
 const TempoMonte* Garage::stima_stradale(bool aspetta) {
-    static const Allestimento PATTUGLIA = Allestimento::di_serie("dodge_polara_1962"), POZZI = Allestimento::di_serie("plymouth_belvedere_1958");
+    static const Allestimento PATTUGLIA = Allestimento::di_serie("dodge_polara_1962"), POZZI = Allestimento::di_serie("plymouth_belvedere_1958"), ACQUE = Allestimento::di_serie("chevrolet_impala_1958");
+    if (stanza_ == Stanza::acquedotto) return stima("guardiano", ACQUE, GUARDIANO, aspetta);
     if (stanza_ == Stanza::collina) return stima("caposquadra", POZZI, CAPOSQUADRA, aspetta);
     return stima("stradale", PATTUGLIA, STRADALE, aspetta);
 }
@@ -61,10 +69,10 @@ const TempoMonte* Garage::stima_stradale(bool aspetta) {
 bool Garage::accetta_lassu() const {
     const Rivale* r = sfidante();
     if (!r || partita_.battuto(r->id) || partita_.diario.di("", dove() + "_vinte:" + r->id) > 0) return true;
-    return std::max({static_cast<double>(partita_.battuti.size()), partita_.diario.quanto("passo_vinte:*"), partita_.diario.quanto("collina_vinte:*")}) >= r->servono;   // il nome che ci si è fatti in pista vale anche lassù, e viceversa
+    return std::max({static_cast<double>(partita_.battuti.size()), partita_.diario.quanto("passo_vinte:*"), partita_.diario.quanto("collina_vinte:*"), partita_.diario.quanto("acquedotto_vinte:*")}) >= r->servono;   // il nome che ci si è fatti in pista vale anche lassù, e viceversa
 }
 
-// La posta più alta che il rivale accetta, dai tempi delle due auto su questa strada: un minuto e più di corsa sul Passo vale quattro volte lo scatto della pista, la Collina una volta e mezza
+// La posta più alta che il rivale accetta, dai tempi delle due auto su questa strada: un minuto e più di corsa sul Passo o all'Acquedotto vale quattro volte lo scatto della pista, la Collina una volta e mezza
 int Garage::tetto_lassu() {
     if (!sfidante()) return 0;
     const TempoMonte *io = stima_mia(), *lui = stima_sua();
@@ -106,16 +114,16 @@ void Garage::premi_lassu(Tasto t) {
 std::unique_ptr<GaraPasso> Garage::corsa_lassu() {
     const bool colle_qui = stanza_ == Stanza::collina;
     const Rivale* r = sfidante();
-    auto g = std::make_unique<GaraPasso>(auto_().allestimento(), r ? std::optional<Allestimento>{sua().allestimento()} : std::nullopt, r ? r->su(dove()).curve : BUONA_MANO, r ? r->mano : Mano{}, colle_qui ? GaraPasso::COLLINA : codice_del_giorno(), colle_qui || salita_,
+    auto g = std::make_unique<GaraPasso>(auto_().allestimento(), r ? std::optional<Allestimento>{sua().allestimento()} : std::nullopt, r ? r->su(dove()).curve : BUONA_MANO, r ? r->mano : Mano{}, stanza_ == Stanza::acquedotto ? GaraPasso::ACQUEDOTTO + codice_del_giorno() : colle_qui ? GaraPasso::COLLINA : codice_del_giorno(), stanza_ != Stanza::passo || salita_,
                                          static_cast<std::uint32_t>(partita_.giorno * 97 + static_cast<int>(partita_.diario.di("", dove() + "_corse")) * 13 + 5));
     g->stradale(*stima_stradale(true));
     return g;
 }
 
 void Garage::risultato(const GaraPasso& g) {
-    stanza_ = g.collina() ? Stanza::collina : Stanza::passo, parla_da_ = tempo_;
+    stanza_ = g.acquedotto() ? Stanza::acquedotto : g.collina() ? Stanza::collina : Stanza::passo, parla_da_ = tempo_;
     const std::string qui = dove() + "_";
-    const bool colle_qui = g.collina();
+    const bool colle_qui = g.collina(), canale_qui = g.acquedotto(), passo_qui = !colle_qui && !canale_qui;
     const int messi = posta_lassu(), codice = g.giornata().codice;   // prima di toccare la cassa e l'auto
     const bool su = g.giornata().salita;
     const TempoMonte stradale = *stima_stradale(true);
@@ -125,9 +133,9 @@ void Garage::risultato(const GaraPasso& g) {
     if (!f.partito) return avvisa("RITIRATO PRIMA DEL VIA: NESSUNO HA CORSO", false);
     Cronaca c;
     c.io = f, c.lui = g.suo(), c.contro = r != nullptr, c.chi = r ? r->nome : "", c.ritirato = f.arrivo <= 0, c.codice = codice, c.salita = su, c.giorno = partita_.giorno, c.metri = static_cast<double>(g.giornata().arrivo - g.giornata().partenza), c.stradale = stradale, c.barili = static_cast<int>(g.giornata().barili.size());
-    c.vinta = !c.ritirato && g.vinta(), c.mia = auto_();
+    c.varchi = g.giornata().varchi, c.vinta = !c.ritirato && g.vinta(), c.mia = auto_();
     const auto conta = [&](const std::string& k, double q = 1) { if (q != 0) partita_.conta(k, q); };
-    const std::string tempo_di = colle_qui ? std::string("collina_min") : "passo_tempo:" + tre_cifre(codice) + (su ? "_su_min" : "_giu_min");
+    const std::string tempo_di = canale_qui ? "acquedotto_tempo:" + tre_cifre(codice) + "_min" : colle_qui ? std::string("collina_min") : "passo_tempo:" + tre_cifre(codice) + (su ? "_su_min" : "_giu_min");
     c.prima = partita_.diario.di(auto_().tipo->id, tempo_di);
     if (colle_qui) {
         const bool vola = f.volo_m > 0;
@@ -135,25 +143,41 @@ void Garage::risultato(const GaraPasso& g) {
         if (vola && !c.ritirato) conta("collina_botta_max", f.botta), conta("collina_piume", f.botta < PIUMA);
         if (!vola && !c.ritirato) conta("collina_a_terra"), conta("collina_a_terra_max", f.dosso_kmh);
     }
+    if (canale_qui) {
+        conta("acquedotto_bagnato_max", f.bagnato_kmh);
+        int regola = 0, a_filo = 0;
+        for (std::size_t i = 0; i < 2; ++i) {
+            const double v = f.varco_kmh[i], sotto = c.varchi[i].kmh - v;
+            if (v <= 0) continue;
+            conta("acquedotto_multe", f.multa[i] > 0), conta("acquedotto_multa_s", f.multa[i]);
+            if (f.multa[i] > 0) conta("acquedotto_sgarro_max", v);
+            else ++regola, a_filo += sotto <= FILO, conta("acquedotto_filo_min", std::max(0.01, sotto)), conta("acquedotto_limite:" + std::to_string(c.varchi[i].kmh));
+        }
+        conta("acquedotto_varchi", regola), conta("acquedotto_a_filo", a_filo), conta("acquedotto_doppio_filo", a_filo == 2);
+        double& in_regola = partita_.diario.conti["acquedotto_regola_fila"];
+        in_regola = regola == 2 ? in_regola + 1 : 0, partita_.diario.primato("", "acquedotto_regola_serie_max", in_regola);
+    }
     conta("tornanti", f.tornanti), conta("tornante_kmh_max", f.tornante_max), conta("barili_schivati", f.barili_schivati), conta("barili_presi", f.barili_presi), conta("passo_barile_max", g.volo_di_un_barile());
-    if (!colle_qui) conta("passo_voli", f.voli);
+    if (passo_qui) conta("passo_voli", f.voli);
     conta("soccorsi", f.soccorsi), conta(qui + "false", f.falsa);
     double& fila_pulite = partita_.diario.conti[qui + "pulite_fila"];
     if (c.ritirato || !f.pulita) fila_pulite = 0;
     if (!c.ritirato) {
         const double t = f.tempo();
         conta(qui + "corse"), conta(qui + "media_max", g.media());
-        if (!colle_qui) conta(su ? "passo_salite" : "passo_discese"), conta("passo_codice:" + tre_cifre(codice));
-        if (su && !colle_qui) conta("passo_dislivello_m", static_cast<double>(g.giornata().strada.in(g.giornata().arrivo).p.z - g.giornata().strada.in(g.giornata().partenza).p.z));
+        if (canale_qui) conta("acquedotto_min", t), conta("acquedotto_codice:" + tre_cifre(codice)), conta("acquedotto_regola", f.multa[0] + f.multa[1] == 0);
+        if (passo_qui) conta(su ? "passo_salite" : "passo_discese"), conta("passo_codice:" + tre_cifre(codice));
+        if (su && passo_qui) conta("passo_dislivello_m", static_cast<double>(g.giornata().strada.in(g.giornata().arrivo).p.z - g.giornata().strada.in(g.giornata().partenza).p.z));
         c.record = c.prima <= 0 || t < c.prima, conta(tempo_di, t);
-        if (!colle_qui) conta(su ? "passo_su_min" : "passo_giu_min", t);
+        if (passo_qui) conta(su ? "passo_su_min" : "passo_giu_min", t);
         if (t < stradale.tempo) conta(qui + "battuta"), conta(qui + "margine_max", 100 * (1 - t / stradale.tempo));
         if (f.pulita) conta(qui + "pulite"), partita_.diario.primato("", qui + "pulite_serie_max", ++fila_pulite);
     }
     if (r) {
         c.sua = sua(), conta(qui + "gare");
         if (c.vinta) {
-            if (!colle_qui) conta(su ? "passo_vinte_salita" : "passo_vinte_discesa");
+            if (canale_qui) conta("acquedotto_vinta_con_multa", f.multa[0] + f.multa[1] > 0);
+            if (passo_qui) conta(su ? "passo_vinte_salita" : "passo_vinte_discesa");
             if (g.aiuti_usati() == 2) conta(qui + "esperto");
             if (g.dal_posto_di_guida()) conta(qui + "abitacolo");
             if (auto_().modifiche() == 0) conta(qui + "serie");
@@ -161,8 +185,8 @@ void Garage::risultato(const GaraPasso& g) {
             if (g.suo().arrivo > 0) conta(qui + "scarto_min", g.suo().tempo() - f.tempo());
         }
     }
-    const std::string titolo = colle_qui ? std::string("COLLINA") : "PASSO " + tre_cifre(codice) + (su ? " IN SALITA" : " IN DISCESA");
-    partita_.annota("gara", titolo + ": " + (r ? (c.vinta ? "BATTUTO " : "BATTUTO DA ") + r->nome : c.ritirato ? std::string("RITIRATO") : c.vinta ? std::string(colle_qui ? "SEMINATO IL CAPOSQUADRA" : "SEMINATA LA STRADALE") : std::string("CONTRO IL TEMPO")) + (c.ritirato ? "" : ", " + minuti(f.tempo(), 2)));
+    const std::string titolo = canale_qui ? "ACQUEDOTTO " + tre_cifre(codice) : colle_qui ? std::string("COLLINA") : "PASSO " + tre_cifre(codice) + (su ? " IN SALITA" : " IN DISCESA");
+    partita_.annota("gara", titolo + ": " + (r ? (c.vinta ? "BATTUTO " : "BATTUTO DA ") + r->nome : c.ritirato ? std::string("RITIRATO") : c.vinta ? std::string(canale_qui ? "SEMINATO IL GUARDIANO" : colle_qui ? "SEMINATO IL CAPOSQUADRA" : "SEMINATA LA STRADALE") : std::string("CONTRO IL TEMPO")) + (c.ritirato ? "" : ", " + minuti(f.tempo(), 2)));
     if (r) c.soldi = partita_.corsa_su(dove(), r->id, r->colletta(dove()), messi, c.vinta, !c.ritirato);
     cronaca_ = std::move(c);
 }
@@ -223,36 +247,66 @@ void Garage::carta_della_collina(Tela& t) {
     if (volo > 0) piccolo_.disegna(t, xb, q.y + 154, "VOLO MIGLIORE " + numero(volo, 1) + " M", tinta::VERDE, Allinea::destra);
 }
 
+// E l'Acquedotto, sdraiato: le quattro arcate, i due varchi con il limite di oggi, dove c'è acqua
+void Garage::carta_dell_acquedotto(Tela& t) {
+    const auto& g = canale().giornata();
+    const Rettangolo q{16, SCENA + 14, 312, 170};
+    t.rettangolo_pieno(q.x, q.y, q.w, q.h, tinta::INCHIOSTRO), t.cornice(q.x, q.y, q.w, q.h, tinta::FUMO), t.linea_orizzontale(q.x, q.x + q.w - 1, q.y, tinta::TURCHESE);
+    const Rettangolo p{q.x + 8, q.y + 9, 296, 62};
+    t.rettangolo_pieno(p.x, p.y, p.w, p.h, tinta::NOTTE);
+    piccolo_.disegna(t, p.x + 6, p.y + 5, "1.800 M, QUATTRO ARCATE", tinta::SABBIA), piccolo_.disegna(t, p.x + p.w - 6, p.y + 5, "N. " + tre_cifre(g.codice), tinta::GRIGIO, Allinea::destra);
+    pianta_del_canale(t, p, g, canale().y(), -1, -1, &piccolo_);
+    const int x = q.x + 12, xb = q.x + q.w - 12;
+    piccolo_.disegna(t, x, q.y + 77, "VARCHI: " + std::to_string(g.varchi[0].kmh) + " E " + std::to_string(g.varchi[1].kmh) + " KM/H", tinta::GIALLO);
+    piccolo_.disegna(t, xb, q.y + 77, "ACQUA SOTTO " + std::to_string(g.pozze.size()) + (g.pozze.size() == 1 ? " ARCATA" : " ARCATE"), static_cast<std::uint8_t>(MARE * 16 + 12), Allinea::destra);
+    int y = q.y + 90;
+    const auto riga = [&](const std::string& nome, const std::string& v, std::uint8_t c) { piccolo_.disegna(t, x, y + 4, nome, tinta::GRIGIO), doppio_.disegna(t, xb, y, v, c, Allinea::destra), y += 18; };
+    const TempoMonte *io = stima_mia(), *lui = stima_sua(), *guardiano = stima_stradale();
+    const double mio = partita_.diario.di(auto_().tipo->id, "acquedotto_tempo:" + tre_cifre(g.codice) + "_min");
+    riga("IL GUARDIANO", guardiano ? minuti(guardiano->tempo) : "…", tinta::AVORIO);
+    if (sfidante()) riga(sfidante()->nome, lui ? minuti(lui->tempo) : "…", tinta::ARANCIO);
+    riga("TU, PREVISTO", io ? minuti(io->tempo) : "…", tinta::TURCHESE);
+    riga("TU, FINORA", mio > 0 ? minuti(mio) : "-", mio > 0 ? tinta::VERDE : tinta::GRIGIO);
+}
+
 std::string Garage::su_e_giu() const { return (cronaca_ ? cronaca_->salita : salita_) ? "IN SALITA" : "IN DISCESA"; }
 
 // Il foglio dei tempi, scritto sul cofano di chi teneva il cronometro
 void Garage::foglio_dei_tempi(Tela& t) {
     const Cronaca& s = *cronaca_;
-    const bool colle_qui = stanza_ == Stanza::collina;
+    const bool colle_qui = stanza_ == Stanza::collina, canale_qui = stanza_ == Stanza::acquedotto;
     const std::uint8_t nero = ASFALTO * 16 + 2, grigio = NEUTRO * 16 + 5;
     const Rettangolo q{330, SCENA + 10, 300, 342};
     foglietto(t, q);
     const int cx = q.x + q.w / 2, xa = q.x + 172, xb = q.x + q.w - 18;
     int y = q.y + 14;
-    doppio_.disegna(t, cx, y, colle_qui ? std::string("LA COLLINA") : "PASSO " + tre_cifre(s.codice) + " " + su_e_giu(), nero, Allinea::centro), y += 19;
-    piccolo_.disegna(t, cx, y, std::string(colle_qui ? "805" : "1.350") + " METRI   GIORNO " + std::to_string(s.giorno) + (s.contro ? "" : "   DA SOLI"), grigio, Allinea::centro), y += 15;
+    doppio_.disegna(t, cx, y, canale_qui ? "ACQUEDOTTO " + tre_cifre(s.codice) : colle_qui ? std::string("LA COLLINA") : "PASSO " + tre_cifre(s.codice) + " " + su_e_giu(), nero, Allinea::centro), y += 19;
+    piccolo_.disegna(t, cx, y, std::string(canale_qui ? "1.800" : colle_qui ? "805" : "1.350") + " METRI   GIORNO " + std::to_string(s.giorno) + (s.contro ? "" : "   DA SOLI"), grigio, Allinea::centro), y += 15;
     const auto trattini = [&] { for (int x = q.x + 14; x < q.x + q.w - 14; x += 6) t.linea_orizzontale(x, x + 3, y, grigio); y += 8; };
     trattini();
-    doppio_.disegna(t, xa, y, "TU", nero, Allinea::destra), doppio_.disegna(t, xb, y, s.contro ? s.chi : colle_qui ? "CAPO" : "STRADALE", nero, Allinea::destra), y += 19;
+    doppio_.disegna(t, xa, y, "TU", nero, Allinea::destra), doppio_.disegna(t, xb, y, s.contro ? s.chi : canale_qui ? "GUARDIANO" : colle_qui ? "CAPO" : "STRADALE", nero, Allinea::destra), y += 19;
     const auto riga = [&](const char* nome, const std::string& a, const std::string& b, bool forte = false) {
         const Carattere& c = forte ? doppio_ : piccolo_;
         c.disegna(t, q.x + 18, y, nome, forte ? nero : grigio), c.disegna(t, xa, y, a, nero, Allinea::destra), c.disegna(t, xb, y, b, nero, Allinea::destra), y += forte ? 19 : 13;
     };
     const auto o = [](double v, const std::string& scritto) { return v > 0 ? scritto : std::string("-"); };
     if (s.contro) riga("REAZIONE", numero(s.io.reazione, 2), s.lui.partito ? numero(s.lui.reazione, 2) : "-");
-    static constexpr const char *NOMI[] = {"UN QUARTO", "METÀ STRADA", "TRE QUARTI"}, *METRI[] = {"A 200 METRI", "A 400 METRI", "A 600 METRI"};
+    static constexpr const char *NOMI[] = {"UN QUARTO", "METÀ STRADA", "TRE QUARTI"}, *METRI[] = {"A 200 METRI", "A 400 METRI", "A 600 METRI"}, *CANALE[] = {"A 450 METRI", "A 900 METRI", "A 1.350 METRI"};
     for (std::size_t i = 0; i < 3; ++i) {
         const double a = s.io.intertempi[i], b = s.contro ? s.lui.intertempi[i] : s.stradale.intertempi[i];
-        riga((colle_qui ? METRI : NOMI)[i], o(a, minuti(a)), o(b, minuti(b)));
+        riga((canale_qui ? CANALE : colle_qui ? METRI : NOMI)[i], o(a, minuti(a)), o(b, minuti(b)));
     }
     const double punta = s.contro ? s.lui.kmh_max : s.stradale.kmh_max, giro = s.contro ? s.lui.tornante_max : s.stradale.tornante_max, suo = s.contro ? s.lui.tempo() : s.stradale.tempo;
     riga("PUNTA KM/H", numero(s.io.kmh_max), numero(punta));
-    if (colle_qui) {
+    if (canale_qui) {
+        for (std::size_t i = 0; i < 2; ++i) {
+            const int max = s.varchi[i].kmh;
+            const auto al_varco = [&](double v) { return v <= 0 ? std::string("-") : numero(v) + (v > max ? " (+" + numero(FoglioPasso::multa_per(v, max), 1) + " S)" : ""); };
+            riga(i ? "VARCO 2" : "VARCO 1", al_varco(s.io.varco_kmh[i]) , al_varco(s.contro ? s.lui.varco_kmh[i] : s.stradale.varco_kmh[i]));
+            piccolo_.disegna(t, q.x + 66, y - 13, "MAX " + std::to_string(max), grigio);
+        }
+        riga("NELL'ACQUA KM/H", o(s.io.bagnato_kmh, numero(s.io.bagnato_kmh)), s.contro ? o(s.lui.bagnato_kmh, numero(s.lui.bagnato_kmh)) : "-");
+    } else if (colle_qui) {
         const auto volo = [&](double v, const char* unita, int cifre) { return v > 0 ? numero(v, cifre) + unita : std::string("-"); };
         const double cima = s.contro ? s.lui.dosso_kmh : s.stradale.dosso_kmh;
         riga("SUL DOSSO KM/H", o(s.io.dosso_kmh, numero(s.io.dosso_kmh)), o(cima, numero(cima)));
@@ -265,10 +319,11 @@ void Garage::foglio_dei_tempi(Tela& t) {
     trattini();
     std::vector<std::string> righe;
     if (s.ritirato) righe.push_back("RITIRATO");
-    else if (suo > 0) righe.push_back(std::string(s.io.tempo() < suo ? "DAVANTI" : "DIETRO") + (s.contro ? "" : colle_qui ? " AL CAPOSQUADRA" : " ALLA STRADALE") + " PER " + numero(std::abs(s.io.tempo() - suo), 2) + " S");
+    else if (suo > 0) righe.push_back(std::string(s.io.tempo() < suo ? "DAVANTI" : "DIETRO") + (s.contro ? "" : canale_qui ? " AL GUARDIANO" : colle_qui ? " AL CAPOSQUADRA" : " ALLA STRADALE") + " PER " + numero(std::abs(s.io.tempo() - suo), 2) + " S");
     else righe.push_back(s.chi + " NON È ARRIVATO IN TEMPO");
     if (s.io.falsa) righe.push_back("PARTENZA ANTICIPATA: DUE SECONDI IN PIÙ");
-    if (s.io.voli && colle_qui) righe.push_back("FUORI STRADA: C'È VOLUTO IL CARRO ATTREZZI");
+    if (canale_qui && !s.ritirato) righe.push_back(s.io.multa[0] + s.io.multa[1] > 0 ? "MULTE AI VARCHI: " + numero(s.io.multa[0] + s.io.multa[1], 1) + " SECONDI, GIÀ NEL TEMPO" : std::string("TUTTI E DUE I VARCHI SOTTO IL LIMITE"));
+    if (s.io.voli && (colle_qui || canale_qui)) righe.push_back("FUORI STRADA: C'È VOLUTO IL CARRO ATTREZZI");
     else if (s.io.voli) righe.push_back(s.io.voli == 1 ? "FINITO DI SOTTO UNA VOLTA" : "FINITO DI SOTTO " + std::to_string(s.io.voli) + " VOLTE");
     righe.push_back(s.io.pulita && !s.ritirato ? "CORSA PULITA: NEMMENO UN GRAFFIO" : colle_qui ? std::string("QUALCHE GRAFFIO C'È") : "BARILI PRESI " + std::to_string(s.io.barili_presi) + ", SCHIVATI " + std::to_string(s.io.barili_schivati) + " SU " + std::to_string(s.barili));
     for (const std::string& r : righe) piccolo_.disegna(t, cx, y, r, nero, Allinea::centro), y += 13;
@@ -278,18 +333,18 @@ void Garage::foglio_dei_tempi(Tela& t) {
         if (s.soldi.borsa) soldi(!s.vinta ? "OFFRE LA CASA" : s.soldi.prima_volta ? "COLLETTA, PRIMA VITTORIA" : "COLLETTA", s.soldi.borsa);
         if (s.soldi.posta) soldi(s.vinta ? "POSTA DI " + s.chi : "LA TUA POSTA", s.soldi.posta);
         timbro(t, q, s.vinta ? "VINTA" : "PERSA", s.vinta);
-    } else if (s.vinta) timbro(t, q, colle_qui ? "SEMINATO" : "SEMINATA", true);
+    } else if (s.vinta) timbro(t, q, colle_qui || canale_qui ? "SEMINATO" : "SEMINATA", true);
 }
 
 void Garage::disegna_lassu(Tela& t) {
-    const bool colle_qui = stanza_ == Stanza::collina;
-    Versante& p = colle_qui ? static_cast<Versante&>(colle()) : monte();
+    const bool colle_qui = stanza_ == Stanza::collina, canale_qui = stanza_ == Stanza::acquedotto;
+    Versante& p = canale_qui ? static_cast<Versante&>(canale()) : colle_qui ? static_cast<Versante&>(colle()) : monte();
     const auto& giorno = p.giornata();
     const Esemplare& e = cronaca_ ? cronaca_->mia : auto_();
     const Rivale* r = sfidante();
     const Esemplare* lei = !r ? nullptr : cronaca_ ? &cronaca_->sua : &sua();
     if (cronaca_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile));
-    fascia(t, colle_qui ? std::string("LA COLLINA") : "PASSO " + tre_cifre(giorno.codice));
+    fascia(t, canale_qui ? "L'ACQUEDOTTO " + tre_cifre(giorno.codice) : colle_qui ? std::string("LA COLLINA") : "PASSO " + tre_cifre(giorno.codice));
     // la piazzola della partenza, o dell'arrivo se si è già corso, guardata dal lato del monte: dietro le auto c'è la valle
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };
     const float insieme = lunga(e) + (r ? lunga(*lei) : 0.0f), misura = scala_sprite::misura(insieme * scala_sprite::misura(1) > W - 20 ? 2 : 1), qui = cronaca_ ? giorno.arrivo + 6 : giorno.partenza - 6;
@@ -310,15 +365,15 @@ void Garage::disegna_lassu(Tela& t) {
     }});
     p.disegna_fianco(t, g, qui, lato * (corsia + g.focale / misura), tempo_, ombra_, std::move(scena));
 
-    if (!cronaca_) colle_qui ? carta_della_collina(t) : carta_del_passo(t);
+    if (!cronaca_) canale_qui ? carta_dell_acquedotto(t) : colle_qui ? carta_della_collina(t) : carta_del_passo(t);
     if (r) {
         const std::string& frase = !cronaca_ ? r->su(dove()).sfida : cronaca_->vinta ? r->su(dove()).perde : r->su(dove()).vince;
-        ritratto(t, *r, *lei, frase, cronaca_ ? cronaca_->vinta ? 1 : -1 : 0, partita_.diario.di("", dove() + "_vinte:" + r->id) > 0 ? "GIÀ BATTUTO QUASSÙ" : "", tinta::VERDE);
+        ritratto(t, *r, *lei, frase, cronaca_ ? cronaca_->vinta ? 1 : -1 : 0, partita_.diario.di("", dove() + "_vinte:" + r->id) > 0 ? canale_qui ? "GIÀ BATTUTO QUAGGIÙ" : "GIÀ BATTUTO QUASSÙ" : "", tinta::VERDE);
     }
     if (cronaca_) foglio_dei_tempi(t);
     fila(t);
     if (cronaca_) return zona({0, SCENA, W, ALTEZZA_TELA - SCENA}, [this] { premi(Tasto::conferma); }), aiuto(t, "{conferma} CONTINUA");
-    if (!colle_qui) zona({16, SCENA + 14, 312, 170}, [this] { premi(Tasto::gira_a_destra); });
+    if (stanza_ == Stanza::passo) zona({16, SCENA + 14, 312, 170}, [this] { premi(Tasto::gira_a_destra); });
     if (r) {
         const int massimo = tetto_lassu(), messi = posta_lassu();
         doppio_.disegna(t, 18, 466, "POSTA", tinta::TURCHESE);
@@ -334,14 +389,16 @@ void Garage::disegna_lassu(Tela& t) {
         const std::string conto = !accetta_lassu() ? "PRIMA NE VANNO BATTUTI " + std::to_string(r->servono) : massimo < 0 ? "SI PREPARANO LE AUTO…" : "SE VINCI +$" + std::to_string(r->colletta(dove()) / (gia ? 4 : 1) + messi) + ", SE PERDI " + (messi ? "-$" + std::to_string(messi) : "NIENTE");
         doppio_.disegna(t, W - 18, 466, conto, accetta_lassu() ? tinta::AVORIO : tinta::ARANCIO, Allinea::destra);
         if (massimo >= 0 && massimo < 100) piccolo_.disegna(t, 18, 494, r->nome + (massimo == 0 ? " NON SCOMMETTE: SU QUESTA STRADA QUEST'AUTO VA TROPPO PIÙ FORTE DELLA SUA" : " NON PUNTA PIÙ DI $" + std::to_string(massimo) + ": CONOSCE LA TUA AUTO"), tinta::ARANCIO);
+        else if (canale_qui) piccolo_.disegna(t, 18, 494, "SI PARTE QUANDO ABBASSA LE BRACCIA. CHI PASSA UN VARCO SOPRA IL LIMITE PAGA TRE SECONDI, E UNO OGNI DIECI KM/H DI TROPPO. LA CORSA PRENDE UN GIORNO", tinta::GRIGIO);
         else if (colle_qui) piccolo_.disegna(t, 18, 494, "SI PARTE QUANDO ABBASSA LA LANTERNA. SOPRA I 120 SUL DOSSO LE RUOTE SI STACCANO, E SUBITO DOPO C'È LA CURVA. LA CORSA PRENDE UN GIORNO", tinta::GRIGIO);
         else piccolo_.disegna(t, 18, 494, "SI PARTE QUANDO ABBASSA LE BRACCIA. I BARILI ROSSI SONO VUOTI, QUELLI AZZURRI PIENI D'ACQUA. LA CORSA PRENDE UN GIORNO", tinta::GRIGIO);
     } else {
-        doppio_.disegna(t, 18, 466, colle_qui ? "DA SOLI, CONTRO IL TEMPO DEL CAPOSQUADRA" : "DA SOLI, CONTRO IL TEMPO DELLA STRADALE", tinta::AVORIO);
-        if (colle_qui) piccolo_.disegna(t, 18, 494, "NIENTE PREMI E NIENTE GIORNI PERSI. TUTTE LE SERE IL CAPOSQUADRA DEI POZZI TORNA A CASA CON LA BELVEDERE DEL '58, E NON HA MAI FRETTA DI FRENARE", tinta::GRIGIO);
+        doppio_.disegna(t, 18, 466, canale_qui ? "DA SOLI, CONTRO IL TEMPO DEL GUARDIANO" : colle_qui ? "DA SOLI, CONTRO IL TEMPO DEL CAPOSQUADRA" : "DA SOLI, CONTRO IL TEMPO DELLA STRADALE", tinta::AVORIO);
+        if (canale_qui) piccolo_.disegna(t, 18, 494, "NIENTE PREMI E NIENTE GIORNI PERSI. IL GUARDIANO FA IL GIRO TUTTE LE SERE CON L'IMPALA DEL '58: I LIMITI LI SCRIVE LUI, E LI RISPETTA AL CHILOMETRO", tinta::GRIGIO);
+        else if (colle_qui) piccolo_.disegna(t, 18, 494, "NIENTE PREMI E NIENTE GIORNI PERSI. TUTTE LE SERE IL CAPOSQUADRA DEI POZZI TORNA A CASA CON LA BELVEDERE DEL '58, E NON HA MAI FRETTA DI FRENARE", tinta::GRIGIO);
         else piccolo_.disegna(t, 18, 494, "NIENTE PREMI E NIENTE GIORNI PERSI: LA STRADA RESTA QUESTA FINCHÉ NON PASSA IL GIORNO. I BARILI ROSSI SONO VUOTI, QUELLI AZZURRI PIENI D'ACQUA", tinta::GRIGIO);
     }
-    aiuto(t, std::string("{sinistra}{destra} RIVALE   {su}{giu} POSTA   ") + (colle_qui ? "" : "{gira_sinistra}{gira_destra} SALITA O DISCESA   ") + "{conferma} ALLA PARTENZA   {indietro} PIAZZALE");
+    aiuto(t, std::string("{sinistra}{destra} RIVALE   {su}{giu} POSTA   ") + (stanza_ != Stanza::passo ? "" : "{gira_sinistra}{gira_destra} SALITA O DISCESA   ") + "{conferma} ALLA PARTENZA   {indietro} PIAZZALE");
 }
 
 }  // namespace octane

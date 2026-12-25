@@ -74,6 +74,12 @@ Una codifica aritmetica che indovina ogni pixel da quelli già letti: i vicini, 
 - La finestra del `tabellone` è vuota: le cifre le scrive il gioco. In metri dal piede va da −1,50 a +1,50 di traverso e da 1,60 a 2,44 in altezza.
 - `collina_cielo.png`, 5120 × 300, e `collina_valle.png`, 5120 × 220: stesse regole di quelli del Passo. La città, il porto e i monti sono qui. Li fa `tools/stile/collina_sfondo.py`. Il terreno usa le tessiture del Passo e della Litoranea.
 
+## Acquedotto
+
+- `acquedotto.png` e `.fgl`: portali dei varchi, cartelli del limite e dei metri, traguardo, casotto e guardiano, canne, reti, rottami, capannoni, tralicci. I portali si chiamano `varco_<limite>`, i cartelli `limite_<limite>`: ce n'è uno per ogni limite di `data/luoghi/acquedotto.toml`. Le lampade le accende il gioco. Pilastri e arcate non sono sprite: li dipinge `acquedotto.cpp`.
+- `acquedotto_cielo.png`, 5120 × 300: stesse regole di quello del Passo, con la città davanti.
+- `acquedotto_suoli.png`, 512 × 128: quattro tessiture da 128 × 128, che si ripetono senza giunture: argine, letto, acqua, sponda. Fondali e suoli li fa `tools/stile/acquedotto_sfondo.py`.
+
 ## Volti: piloti e venditori
 
 - `piloti.png` e `.fgl`: `<id>_<umore>`, con umore `serio`, `ride`, `storto`, `chiusi` o `parla`. 168 × 164 pixel, misura 1. `<id>_fondo` è il posto dove sta, 168 × 166.
@@ -125,6 +131,14 @@ python3 tools/stile/collina.py
 
 ```bash
 python3 tools/stile/collina_sfondo.py
+```
+
+```bash
+python3 tools/stile/acquedotto.py
+```
+
+```bash
+python3 tools/stile/acquedotto_sfondo.py
 ```
 
 ```bash

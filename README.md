@@ -134,7 +134,7 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio, il [**Passo**](#il-passo) con i suoi tornanti, la [**Collina**](#la-collina) con il suo dosso, trentuno rivali da battere in tutti e tre i posti e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono trenta, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [90 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora Passo Alto, Acquedotto e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio, il [**Passo**](#il-passo) con i suoi tornanti, la [**Collina**](#la-collina) con il suo dosso, l'[**Acquedotto**](#lacquedotto) con i suoi varchi, trentuno rivali da battere in tutti e quattro i posti e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono trenta, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [90 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora il Passo Alto e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
@@ -142,7 +142,7 @@ OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. 
 
 ![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford Tudor del 1932 alla ringhiera](docs/img/garage.png)
 
-Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista, sul Passo o sulla Collina, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
+Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista, sul Passo, sulla Collina o all'Acquedotto, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
@@ -192,8 +192,8 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi, auto comprate e vendute.
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
-- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo o sulla Collina con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
-- **851 obiettivi**: centottantatré serie in bronzo, argento, oro e platino, più centodiciannove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo, sulla Collina o all'Acquedotto con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
+- **917 obiettivi**: centonovantacinque serie in bronzo, argento, oro e platino, più centotrentasette imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -373,9 +373,33 @@ Mezzo miglio fra i pozzi di petrolio, un'ora dopo il tramonto. Si sale verso il 
 
 ![Il dosso visto dal posto di guida](docs/img/collina_abitacolo.png)
 
-![Il piazzale: il bottone SALITE con il Passo e la Collina](docs/img/collina_piazzale.png)
+I comandi sono quelli del Passo. Il via lo dà una lanterna che si abbassa. Dal piazzale ci si arriva con FUORI.
 
-I comandi sono quelli del Passo. Il via lo dà una lanterna che si abbassa. Dal piazzale ci si arriva con SALITE.
+### L'Acquedotto
+
+![Sotto le arcate al tramonto: la strada piega nel letto di cemento e passa fra due pilastri](docs/img/acquedotto.png)
+
+Milleottocento metri nel letto asciutto di un canale, con il sole basso davanti. L'acquedotto corre dritto, la strada no: ci passa sotto quattro volte, fra pilastri di pietra veri, che non si spostano.
+
+![Il varco: il portale con il limite di oggi, le lampade, il casotto del guardiano](docs/img/acquedotto_varco.png)
+
+- **Due varchi con il limite.** A 600 e a 1.200 metri si passa sotto un portale che misura la velocità. Il limite cambia ogni giorno, fra 80 e 110 km/h, e un cartello lo annuncia 165 metri prima. Chi lo supera paga tre secondi, più uno ogni dieci km/h di troppo.
+- **L'acqua sotto le arcate.** Qualcuna gocciola, e non sempre la stessa. Sul bagnato le gomme tengono un terzo di meno, proprio dove la strada gira.
+- **Il cemento non è asfalto.** Chi allarga oltre la riga bianca trova meno presa, poi i sassi, poi la sponda.
+- **Cinque barili**, in posti diversi ogni giorno.
+- **Trentuno rivali, un'altra classifica.** Con le loro auto ci mettono da 59 a 79 secondi. Ai varchi alzano tutti il piede: la differenza la fanno la staccata, l'acqua e quello che c'è in mezzo.
+- **Da soli** si corre contro il guardiano, che fa il giro tutte le sere con l'Impala del '58 e i limiti li rispetta al chilometro, perché li scrive lui.
+- **Pagina sua nel [taccuino](#il-taccuino)** e 66 obiettivi: passare un varco a due decimi dal limite, vincere pagando la multa, traversare l'acqua a 115 all'ora.
+
+![La stanza dell'Acquedotto: la pianta con le arcate, i varchi e l'acqua di oggi, Nina e la sua Corvette](docs/img/acquedotto_sfida.png)
+
+![Il foglio dei tempi: la velocità ai due varchi e nell'acqua](docs/img/acquedotto_tempi.png)
+
+![L'arcata vista dal posto di guida](docs/img/acquedotto_abitacolo.png)
+
+![Il piazzale: il bottone FUORI con il Passo, la Collina e l'Acquedotto](docs/img/acquedotto_piazzale.png)
+
+I comandi sono quelli del Passo. Si parte quando chi dà il via abbassa le braccia. Dal piazzale ci si arriva con FUORI.
 
 ### I comandi
 
@@ -466,7 +490,7 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - **vernici, strisce, cerchi, vetri e luci dei freni** scambiando gli indici della tavolozza;
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP; quelli delle auto stanno in un formato nostro che pesa meno di un terzo ed è identico al pixel: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
-- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo e sulla Collina corre per vincere;
+- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo, sulla Collina e all'Acquedotto corre per vincere;
 - trenta auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
@@ -501,7 +525,7 @@ Si apre il garage. Per andare subito in strada con un'auto di serie, senza parti
 engine/build/app/octane --strada --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
 ```
 
-Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole; con `--luogo collina` sulla Collina.
+Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole; con `--luogo collina` sulla Collina, con `--luogo acquedotto_208` all'Acquedotto.
 
 | In strada | Effetto |
 |---|---|

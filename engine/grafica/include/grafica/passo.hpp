@@ -26,8 +26,7 @@ public:
 
     enum class Riparo : std::uint8_t { roccia, massi, guardrail, parapetto, varco };
     Riparo riparo(float s, bool sinistra) const { return ripari_[sinistra][static_cast<std::size_t>(std::clamp(s, 0.0f, static_cast<float>(ripari_[0].size()) - 1.0f))]; }
-    // Un barile dov'è finito: in piedi, o steso e girato di `giro` radianti. `misura` e il punto a terra li sa chi guarda. Quelli pieni d'acqua hanno le fasce azzurre
-    void incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo) const;
+    void incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo) const override;
     static bool pieno(const Montagna::Barile& b) { return static_cast<int>(b.s * 7.0f) % 4 == 0; }   // uno su quattro
 
     static constexpr float FILO_ROCCIA = 4.85f, FILO_GUARDRAIL = 4.75f, LINEA = 3.12f;

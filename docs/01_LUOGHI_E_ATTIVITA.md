@@ -11,7 +11,7 @@ Censimento di OCTANE 0.1.0, letto in `gioco/` e nel [manuale](MANUALE.md) il 22/
 | Passo | 1.350 m, curve diverse ogni giorno, da 3 a 6 barili, guardrail, contatti | **c'è**: da tre a cinque tornanti in salita o in discesa, mille strade, una al giorno con lo stesso sorteggio; barili vuoti e d'acqua, rivali, Stradale, carro attrezzi. Mancano meteo, usura delle gomme in corsa e notte |
 | Litoranea | 1.200 m, arrivo entro il tempo | strada sull'oceano, guida libera; il tratto a tempo è una parte |
 | Passo Alto | 1.550 m, zero urti e limite di usura delle gomme | l'usura nasce dallo scorrimento |
-| Acquedotto | 1.800 m, controlli a 600 e 1.200 m | invariato, con cartelli veri |
+| Acquedotto | 1.800 m, controlli a 600 e 1.200 m | **c'è**: quattro passaggi sotto le arcate, due varchi con il limite sorteggiato ogni giorno fra 80 e 110 km/h e la multa in secondi, acqua sotto le arcate, cemento che tiene meno dell'asfalto, cinque barili, pilastri che si urtano. Rivali e guardiano. Mancano meteo e pioggia |
 | Grudge Night | 402 m in notturna, 10 piloti, qualifica e quattro turni, quota $30, premi $150, $100 e $50, verdi sfalsati | fari, tribuna, semaforo ad albero, stessi avversari con la fisica del giocatore |
 
 Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $50 e $75, forature, stazione Pacific Service (sosta sotto i 35 km/h, pompa e ponte).
@@ -41,7 +41,7 @@ Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $
 - **Meteo**: sereno, pioggia, brezza.
 - **Persone**: legami con i piloti, inviti durante i viaggi, preparatori con quattro proposte di assetto, giacche e colori del personaggio.
 - **Meccanica**: scarico, camme, pastiglie, frizione, cofano, radiatore, dischi, pressione e mescola delle gomme, benzina Regular o High Octane, dieci interventi di riparazione, usura e danni per zona.
-- **Memoria** (nel simulatore: 851 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
+- **Memoria** (nel simulatore: 917 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
 - **Comandi** (nel simulatore: **ci sono**, con profili, taratura e tasti da scegliere): tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
 
 ## Il parco auto

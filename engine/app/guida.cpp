@@ -8,6 +8,7 @@
 #include <numbers>
 #include <stdexcept>
 
+#include "grafica/acquedotto.hpp"
 #include "grafica/costa.hpp"
 #include "grafica/collina.hpp"
 #include "grafica/passo.hpp"
@@ -28,10 +29,11 @@ std::unique_ptr<Luogo> apri(const std::string& nome, const Percorso& p) {
     if (nome == "litoranea") return std::make_unique<Costa>(p, 1965);
     if (nome == "pista") return std::make_unique<Pista>(p, 1965);
     if (nome == Collina::NOME) return std::make_unique<Collina>(Collina::leggi(DATI + "/luoghi"));
+    if (Acquedotto::e_un_acquedotto(nome)) return std::make_unique<Acquedotto>(Acquedotto::leggi(nome, DATI + "/luoghi"));
     if (Passo::e_un_passo(nome)) return std::make_unique<Passo>(Passo::giornata_di(nome, DATI + "/luoghi"));
     throw std::runtime_error("luogo sconosciuto «" + nome + "»");
 }
-Percorso percorso_di(const std::string& luogo) { return Passo::e_un_passo(luogo) ? Passo::giornata_di(luogo, DATI + "/luoghi").strada : Percorso::carica(DATI + "/luoghi/" + luogo + ".toml"); }
+Percorso percorso_di(const std::string& luogo) { return Passo::e_un_passo(luogo) ? Passo::giornata_di(luogo, DATI + "/luoghi").strada : Percorso::carica(DATI + "/luoghi/" + (Acquedotto::e_un_acquedotto(luogo) ? "acquedotto" : luogo) + ".toml"); }
 std::string maiuscole(std::string s) {
     for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     return s;
@@ -220,7 +222,8 @@ Fondo Mezzo::fondo() const {
         const float px = F(i < 2 ? veicolo->braccio_ant() : -veicolo->braccio_post()), py = F((i % 2 == 0 ? 0.5 : -0.5) * (i < 2 ? t.carreggiata_ant : t.carreggiata_post));
         const float d = posto.d + px * s + py * c, ss = posto.s + px * c - py * s;
         const float a = std::abs(d), onda = std::sin(ss * 0.71f) * 0.4f + std::sin(ss * 1.93f + d) * 0.35f + std::sin(ss * 4.7f + 2.0f * d) * 0.25f;
-        if (a < p_.corsia + 0.08f) f.aderenza[i] = 1.0, f.quota[i] = 0.0035 * static_cast<double>(onda);
+        if (const auto letto = bordi_.suolo(ss, d); letto.tiene >= 0) f.aderenza[i] = static_cast<double>(letto.tiene), f.quota[i] = (a < p_.corsia ? 0.0035 : 0.010 * static_cast<double>(letto.mosso)) * static_cast<double>(onda);
+        else if (a < p_.corsia + 0.08f) f.aderenza[i] = 1.0, f.quota[i] = 0.0035 * static_cast<double>(onda);
         else if (a < 5.6f) f.aderenza[i] = 0.62, f.quota[i] = 0.012 * static_cast<double>(onda) - 0.01;
         else f.aderenza[i] = 0.5, f.quota[i] = 0.03 * static_cast<double>(onda) - 0.03;
         f.quota[i] += 0.5 * k * static_cast<double>(px * px);    // sul colmo le ruote stanno già più in basso del mezzo dell'auto
@@ -299,9 +302,9 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
         rivale_->colloca(partenza + davanti, lancio);
     }
     io_.colloca(partenza, lancio);
-    passo_ = dynamic_cast<const Passo*>(luogo_.get()), collina_ = dynamic_cast<const Collina*>(luogo_.get()), versante_ = dynamic_cast<const Versante*>(luogo_.get());
-    if (passo_)
-        for (const auto& b : passo_->giornata().barili) {
+    passo_ = dynamic_cast<const Passo*>(luogo_.get()), collina_ = dynamic_cast<const Collina*>(luogo_.get()), acquedotto_ = dynamic_cast<const Acquedotto*>(luogo_.get()), versante_ = dynamic_cast<const Versante*>(luogo_.get());
+    if (versante_)
+        for (const auto& b : versante_->giornata().barili) {
             Barile x;
             const V3 p = percorso_.punto_a(b.s, b.d);
             x.pieno = Passo::pieno(b), x.posto = x.prima = {b.s, b.d};
@@ -373,7 +376,8 @@ void Guida::muovi_barili() {
         if (!qui[0] && !qui[1] && b.corpo.fermo()) continue;
         const auto q = percorso_.in(b.posto.s);
         const double c = std::cos(static_cast<double>(q.dir)), s = std::sin(static_cast<double>(q.dir)), sale = std::tan(static_cast<double>(q.pendenza)), pende = std::tan(static_cast<double>(q.inclinazione));
-        octane::avanza(b.corpo, {std::abs(b.posto.d) < percorso_.corsia ? 1.0 : 0.62, sale * c - pende * s, sale * s + pende * c});
+        const float letto = luogo_->suolo(b.posto.s, b.posto.d).tiene;
+        octane::avanza(b.corpo, {letto >= 0 ? static_cast<double>(letto) : std::abs(b.posto.d) < percorso_.corsia ? 1.0 : 0.62, sale * c - pende * s, sale * s + pende * c});
         for (const Luogo::Bordo& r : luogo_->bordi()) {
             if (r.a <= b.posto.s - 1.5f || r.da >= b.posto.s + 1.5f || std::abs(r.d - b.posto.d) > 2.0f) continue;
             const V3 w = percorso_.punto_a(b.posto.s, r.d);
@@ -421,6 +425,13 @@ void Guida::pianta_teste() {
             teste_.push_back(t);
         }
     }
+    for (const Luogo::Ostacolo& o : luogo_->ostacoli()) {      // i pilastri
+        Testa t;
+        t.corpo.dati = paracarro(), t.corpo.dati.altezza = 4, t.corpo.dati.raggio = static_cast<double>(o.raggio), t.posto = {o.s, o.d};
+        const V3 p = percorso_.punto_a(o.s, o.d);
+        t.corpo.x = static_cast<double>(p.x), t.corpo.y = static_cast<double>(p.y);
+        teste_.push_back(t);
+    }
 }
 
 void Guida::batti_teste() {
@@ -459,7 +470,7 @@ void Guida::metti_barili(std::vector<Luogo::Comparsa>& scena, const Sguardo& g, 
                 if (dist < 1.5f) return;
                 q.lontano = dist, q.misura = g.focale / dist, q.x = g.cx - lato * (b.posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + scala_sprite::QUOTA_BASSA * q.misura;
             }
-            if (q.lontano > 1.2f && std::abs(q.x) < 2000) passo_->incolla_barile(t, q.x, q.y, q.misura, b.corpo.caduta > 0.7, b.corpo.angolo, b.pieno, ombra_, fondo);
+            if (q.lontano > 1.2f && std::abs(q.x) < 2000) versante_->incolla_barile(t, q.x, q.y, q.misura, b.corpo.caduta > 0.7, b.corpo.angolo, b.pieno, ombra_, fondo);
         }, b.posto.d > io_.posto.d, b.posto.d, 0.45f});
     }
 }
