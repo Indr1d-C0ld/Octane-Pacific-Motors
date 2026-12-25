@@ -26,9 +26,9 @@ namespace octane {
 
 class Garage {
 public:
-    enum class Stanza { piazzale, officina, banco, pista, diario, usato, passo };
+    enum class Stanza { piazzale, officina, banco, pista, diario, usato, passo, collina };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
-    enum class Uscita { resta, da_solo, con_rivale, gara, passo, comandi, chiudi };
+    enum class Uscita { resta, da_solo, con_rivale, gara, lassu, comandi, chiudi };
 
     explicit Garage(Partita& p);
 
@@ -47,7 +47,7 @@ public:
     bool firma() const { return firma_; }       // il documento è sul tavolo, da firmare
     void risultato(const Gara& g);              // la gara è finita: si pagano i conti e si stampa lo scontrino
     const Palette& palette() const { return palette_; }
-    std::unique_ptr<GaraPasso> corsa_sul_passo();   // quella che si è scelta, pronta alla partenza
+    std::unique_ptr<GaraPasso> corsa_lassu();   // sul Passo o sulla Collina, dove si è: quella che si è scelta, pronta alla partenza
     void risultato(const GaraPasso& g);
     void verso(bool salita) { salita_ = salita; }
     QuadroSonoro suono() const;                 // il mare, la folla, il motore al banco
@@ -158,10 +158,12 @@ private:
     void timbro(Tela& t, const Rettangolo& q, const std::string& esito, bool buono);
     void in_posa(Tela& t, const Esemplare& chi, const Tinte& tinte, float gradi, int bordo, float misura, int terra);   // di fianco, ferma. bordo: dove finisce la coda; zero: in mezzo
     void ritratto(Tela& t, const Rivale& r, const Esemplare& lei, const std::string& frase, int esito, const std::string& nota, std::uint8_t tono);
-    void fila(Tela& t, bool passo);
-    // Il Passo (garage_passo.cpp)
+    std::string dove() const { return stanza_ == Stanza::collina ? "collina" : stanza_ == Stanza::passo ? "passo" : ""; }   // con che nome si tengono i conti
+    void fila(Tela& t);
+    // Il Passo (garage_passo.cpp) e la Collina (garage_collina.cpp): stessi rivali, stesse regole, due strade
     int codice_del_giorno() const;
     Passo& monte();                             // la strada di oggi, nel verso scelto
+    const Montagna::Giornata& strada_di_gara();
     const TempoMonte* stima(const std::string& chiave, const Allestimento& a, double curve, bool aspetta);
     const TempoMonte* stima_mia(bool aspetta = false);
     const TempoMonte* stima_sua(bool aspetta = false);
@@ -170,10 +172,12 @@ private:
     int tetto_lassu();
     int posta_lassu();
     std::string su_e_giu() const;
-    void premi_passo(Tasto t);
-    void disegna_passo(Tela& t);
+    void premi_lassu(Tasto t);
+    void disegna_lassu(Tela& t);
     void carta_del_passo(Tela& t);
     void foglio_dei_tempi(Tela& t);
+    Collina& colle();
+    void carta_della_collina(Tela& t);
     bool accetta() const;                       // il rivale scelto ci sta
     int tetto() const;                          // la posta più alta che accetta; -1 se i tempi non si sanno ancora
     void lavagna(Tela& t);
@@ -216,7 +220,7 @@ private:
     };
     std::optional<Scontrino> scontrino_;
 
-    struct Cronaca {                            // com'è andata sul Passo
+    struct Cronaca {                            // com'è andata sul Passo o sulla Collina
         FoglioPasso io, lui;
         Incasso soldi;
         bool vinta = false, contro = false, ritirato = false, salita = true, record = false;
@@ -229,9 +233,11 @@ private:
     std::optional<Cronaca> cronaca_;
     std::array<std::unique_ptr<Passo>, 2> monti_;   // discesa e salita
     int monte_codice_ = -1;
+    std::unique_ptr<Collina> colle_;
     bool salita_ = true;
     std::map<std::string, std::shared_future<TempoMonte>> stime_;
-    bool strada_ = false, in_due_ = false;      // nel piazzale: si sta scegliendo se uscire da soli o in due
+    int nuvola_ = -1;                           // nel piazzale: il bottone con la nuvoletta aperta. SALITE chiede dove, STRADA con chi
+    bool in_due_ = false, sul_colle_ = false;   // la voce di sotto di ognuna
 
     std::optional<Esemplare> ospite_;           // l'auto che si guarda quando non è quella attiva
     std::vector<Annuncio> annunci_;

@@ -35,6 +35,7 @@ struct Fondo {
     std::array<double, 4> aderenza{1.0, 1.0, 1.0, 1.0};   // 1 asfalto asciutto
     std::array<double, 4> quota{0.0, 0.0, 0.0, 0.0};      // m, irregolarità
     double pendenza = 0.0;             // rad, positiva in salita
+    double curvatura = 0.0;            // 1/m, di quanto cambia la pendenza per metro di strada: negativa su un dosso, positiva in una conca
     double inclinazione = 0.0;         // rad, positiva con il lato sinistro più alto
     double ambiente = 20.0;            // °C
     double densita_aria = 1.225;
@@ -48,6 +49,18 @@ struct StatoRuota {
     double impegno = 0.0;              // 1 al limite di aderenza
     double compressione = 0.0;         // m rispetto all'assetto statico, positiva se la molla è più schiacciata
     double freno = 20.0;               // °C
+};
+
+// Quando nessuna ruota tocca terra. I valori dell'ultimo volo restano fino al seguente
+struct StatoVolo {
+    double aria = 0.0;                 // s da quando l'auto si è staccata; zero a terra
+    int voli = 0;                      // quelli finiti, rimbalzi compresi: chi guarda vede da qui che ce n'è uno nuovo
+    double durata = 0.0;               // s
+    double metri = 0.0;                // m lungo la strada
+    double altezza = 0.0;              // m, quanto è salita la cassa dal punto in cui si è staccata, misurata dalla strada
+    double ricaduta = 0.0;             // m/s verso la strada, quando la prima ruota tocca
+    double picco_g = 0.0;              // il carico più alto sulle quattro ruote dopo la ricaduta, diviso il peso
+    double sotto = 0.0;                // N, adesso: cerchi e telaio che battono sull'asfalto. Per scintille, rumore e scossoni
 };
 
 struct StatoVeicolo {
@@ -73,6 +86,7 @@ struct StatoVeicolo {
     double carburante = 0.0;                            // litri consumati
     StatoLiquidi liquidi;
     StatoUrto urto;
+    StatoVolo volo;
 };
 
 struct PostoAuto;
@@ -118,6 +132,8 @@ private:
     void sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h);
     double coppia_motrice(const Comandi& c, const std::array<double, 4>& resistente, double h);
     void soffia(double farfalla, double h);                  // la pressione del turbo o del compressore
+    void segna_volo(double h);
+    void batti_sotto(int ruota, double botta);               // il cerchio a terra: oltre un certo colpo la ruota davanti si storce
 
     Scheda s_;
     Motore motore_;
@@ -126,13 +142,18 @@ private:
     Sagoma sagoma_;
     StatoVeicolo st_;
     double massa_ = 0.0, massa_cassa_ = 0.0;
+    std::array<double, 4> appesa_{};                         // kg che si muovono con ogni ruota
+    double giro_strada_ = 0.0;                               // rad/s, quanto in fretta la strada si inclina sotto l'auto
+    bool posata_ = false;                                    // falso finché non ha fatto un passo da dove è stata messa
+    std::array<double, 2> botta_prec_{};                     // N, il colpo più forte di questo contatto, ruote davanti
+    double stacco_z_ = 0.0, stacco_percorso_ = 0.0, cima_ = 0.0;
     double a_ = 0.0, b_ = 0.0;
     double jz_ = 0.0, jy_ = 0.0, jx_ = 0.0;
     double arco_ant_ = 0.0, arco_post_ = 0.0;                // molla e gomma in serie, N/m
     double inerzia_ruota_ = 0.0;
     double albero_post_ = 0.0;                               // Nm sull'albero che va al ponte dietro: è quello che torce la cassa
     std::array<double, 4> statico_{};
-    std::array<double, 4> compressione_prec_{};
+    std::array<double, 4> compressione_prec_{}, quota_prec_{};
 };
 
 }  // namespace octane

@@ -1,0 +1,14 @@
+# La Collina: mezzo miglio sopra la città, fra i pozzi di petrolio. Si sale fino al dosso, poi la strada scende e piega a destra.
+# tratti: lunghezza m, raggio m (0 dritto, + curva a sinistra, - a destra), pendenza %
+nome = "Collina"
+quota = 96.0          # m sul mare alla partenza
+corsia = 4.2          # m
+banchina = 1.4        # m
+raccordo_quota = 10   # m: quanto si arrotondano i cambi di pendenza. In cima fanno un raggio di circa 110 m: verso i 120 km/h le ruote si staccano
+partenza = 60.0       # m dall'inizio
+arrivo = 865.0        # 805 metri dopo: mezzo miglio
+dosso = 560.0         # 500 metri dopo la partenza
+tratti = [
+  [ 70,    0,   1.0], [ 90,    0,  3.5], [120,    0,  5.5], [130,    0,  7.5], [150,    0,  9.0],
+  [ 95,    0, -10.0], [145, -190, -10.0], [ 60,    0, -6.0], [ 70,    0, -2.0], [330,    0,  1.5], [ 90,    0,  2.5],
+]

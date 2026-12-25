@@ -35,6 +35,8 @@ struct Posa_sprite {
 void incolla(Tela& t, const Immagine& foglio, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra);
 void incolla(Tela& t, const Immagine& foglio, const std::vector<Vignetta>& strati, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra);   // uno sull'altro
 
+void incolla_ombra(Tela& t, const Immagine& foglio, const std::vector<Vignetta>& strati, const Posa_sprite& p, const Tinte& ombra);   // solo i pixel d'ombra: quello che resta a terra di un'auto in volo
+
 class FoglioAuto {
 public:
     // Un'auto intera sono 120 MB. Chi la guida la vuole tutta subito; chi la guarda da fermo legge solo le pagine che gli servono

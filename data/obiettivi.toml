@@ -8,6 +8,7 @@
 # Da dove vengono i numeri: tempi, velocità, cavalli, giri e temperature dei freni sono stati provati con il nucleo, di serie e con i pezzi migliori, il 23/12/2026.
 # Sulla Litoranea comandano le curve: oltre i 250 all'ora si arriva solo in fondo al Drag.
 # Sul Passo i numeri sono ancora di stima: una corsa è 1.350 m, da 60 a 85 secondi, con 3-5 tornanti e 3-6 barili; una salita sono 91,4 m di dislivello. Freni, tornanti e barili in volo vanno tarati.
+# Sulla Collina sono misurati il 25/12/2026 sui trentuno rivali: da 23,4 a 36,6 secondi, da 92 a 157 all'ora sul dosso, voli fino a 49 m e 1,17 s, ricadute fra 1 e 10 volte il peso. Sotto i 110 non si stacca nessuna.
 
 versione = 1
 
@@ -358,6 +359,109 @@ nomi = ["La scorciatoia", "Vista panoramica", "Deltaplano", "Residente a valle"]
 soglie = [1, 5, 15, 40]
 testo = "Finisci di sotto {n} volte."
 uno = "Finisci di sotto, oltre il guardrail del Passo."
+
+[[serie]]
+id = "collina_cima"
+categoria = "montagna"
+conta = "collina_vinte"
+nomi = ["Primo in cima", "Un pozzo tutto tuo", "Barone del petrolio", "La collina ha un padrone"]
+soglie = [1, 8, 25, 60]
+testo = "Vinci {n} corse sulla Collina."
+uno = "Vinci una corsa sulla Collina."
+
+[[serie]]
+id = "collina_volo"
+categoria = "montagna"
+conta = "collina_volo_max"
+nomi = ["Le ruote per aria", "Carta d'imbarco", "Livello di volo", "Permesso della torre"]
+soglie = [8, 18, 30, 55]
+testo = "Fai un volo di almeno {n} metri sul dosso della Collina."
+
+[[serie]]
+id = "collina_miglia"
+categoria = "montagna"
+conta = "collina_voli_m"
+nomi = ["Il primo volo dei Wright", "Il quarto volo dei Wright", "Un chilometro per aria", "Cambio di fuso orario"]
+soglie = [37, 260, 1000, 3000]
+testo = "Vola per {n} metri in tutto sul dosso della Collina, sommando ogni salto."
+
+[[serie]]
+id = "collina_piume"
+categoria = "montagna"
+conta = "collina_piume"
+nomi = ["Piuma", "Gatto dal davanzale", "Uovo nel portauovo", "Atterraggio con applauso"]
+soglie = [1, 10, 30, 75]
+testo = "Ricadi sulle ruote senza una botta per {n} volte, dopo un volo sulla Collina."
+uno = "Ricadi sulle ruote senza una botta dopo un volo sulla Collina."
+
+[[serie]]
+id = "collina_a_terra"
+categoria = "montagna"
+conta = "collina_a_terra"
+nomi = ["Coi piedi per terra", "Radici profonde", "Francobollo", "Incollata alla strada"]
+soglie = [1, 10, 30, 80]
+testo = "Arriva in fondo alla Collina {n} volte senza mai staccare le ruote."
+uno = "Arriva in fondo alla Collina senza mai staccare le ruote."
+
+[[serie]]
+id = "collina_dosso"
+categoria = "montagna"
+conta = "collina_dosso_max"
+nomi = ["Oltre il cartello", "Il tabellone non mente", "Tre cifre, belle grandi", "Il tabellone va rifatto"]
+soglie = [110, 130, 150, 170]
+testo = "Passa sul dosso della Collina ad almeno {n} km/h."
+
+[[serie]]
+id = "collina_miglio"
+categoria = "montagna"
+conta = "collina_min"
+sotto = true
+nomi = ["Mezzo miglio", "Mezzo miglio di corsa", "Mezzo miglio di volata", "Mezzo miglio e basta"]
+soglie = [32, 28, 25, 23.2]
+testo = "Arriva in fondo alla Collina in meno di {n} secondi."
+
+[[serie]]
+id = "collina_caposquadra"
+categoria = "montagna"
+conta = "collina_battuta"
+nomi = ["Buonasera, capo", "Fine del turno", "Straordinari pagati", "Il casco lo porti tu"]
+soglie = [1, 10, 30, 75]
+testo = "Batti {n} volte il tempo del caposquadra sulla Collina."
+uno = "Batti il tempo del caposquadra sulla Collina."
+
+[[serie]]
+id = "collina_pulite"
+categoria = "montagna"
+conta = "collina_pulite"
+nomi = ["Mani pulite", "Camicia bianca", "Nemmeno uno schizzo", "Smoking fra i pozzi"]
+soglie = [1, 10, 35, 80]
+testo = "Arriva in fondo alla Collina {n} volte senza toccare niente e nessuno."
+uno = "Arriva in fondo alla Collina senza toccare niente e nessuno."
+
+[[serie]]
+id = "collina_compagnia"
+categoria = "montagna"
+conta = "collina_vinte:*"
+nomi = ["Tre intorno al falò", "Mezza squadra", "Turno di notte al completo", "Tutti giù dalla collina"]
+soglie = [3, 8, 18, 31]
+testo = "Batti {n} rivali diversi sulla Collina."
+
+[[serie]]
+id = "collina_modelli"
+categoria = "montagna"
+conta = "modelli:collina_corse:1"
+nomi = ["Due al parcheggio", "Mezza dozzina di cofani", "Concessionaria con vista", "Tutta la rimessa in cima"]
+soglie = [2, 6, 15, 30]
+testo = "Fai almeno una corsa sulla Collina con {n} modelli diversi."
+
+[[serie]]
+id = "collina_esperto"
+categoria = "montagna"
+conta = "collina_esperto"
+nomi = ["Niente rete", "Trapezio", "Doppio salto", "Rullo di tamburi"]
+soglie = [1, 8, 25, 60]
+testo = "Vinci {n} corse sulla Collina con gli aiuti su Esperto."
+uno = "Vinci una corsa sulla Collina con gli aiuti su Esperto."
 
 [[impresa]]
 id = "passo_imperial"
@@ -2359,3 +2463,131 @@ conta = "compratori_tornati"
 soglia = 3
 segreta = true
 testo = "Fai tornare indietro 3 compratori arrabbiati."
+
+[[impresa]]
+id = "collina_vega"
+categoria = "montagna"
+nome = "Semafori verdi"
+conta = "collina_vinte:vega"
+testo = "Batti Vega sulla Collina: la città, per una notte, è tua."
+
+[[impresa]]
+id = "collina_nina"
+categoria = "montagna"
+nome = "Aria di Bakersfield"
+conta = "collina_vinte:nina"
+testo = "Batti Nina sulla Collina: fra i pozzi ci è cresciuta."
+
+[[impresa]]
+id = "collina_clyde"
+categoria = "montagna"
+nome = "Pista libera"
+conta = "collina_vinte:clyde"
+testo = "Batti Clyde sulla Collina: con le cose che volano ci lavora."
+
+[[impresa]]
+id = "collina_imperial"
+categoria = "montagna"
+nome = "Portaerei al decollo"
+conta = "chrysler_imperial_1961|collina_volo_max"
+soglia = 15
+testo = "Fai volare l'Imperial per 15 metri: due tonnellate, e nessuno le ha avvisate."
+
+[[impresa]]
+id = "collina_tudor"
+categoria = "montagna"
+nome = "La nonna con gli occhiali da aviatore"
+conta = "ford_v8_tudor_1932|collina_salti"
+testo = "Stacca da terra tutte e quattro le ruote della Tudor del '32."
+
+[[impresa]]
+id = "collina_filo"
+categoria = "montagna"
+nome = "Sul filo del cartello"
+conta = "collina_a_terra_max"
+soglia = 112
+testo = "Passa sul dosso ad almeno 112 km/h senza mai staccare le ruote."
+
+[[impresa]]
+id = "collina_secondo"
+categoria = "montagna"
+nome = "Il tempo di un respiro"
+conta = "collina_volo_s_max"
+soglia = 0.9
+testo = "Resta in aria per nove decimi di secondo, fra il dosso e l'asfalto."
+
+[[impresa]]
+id = "collina_fotofinish"
+categoria = "montagna"
+nome = "Un decimo di petrolio"
+conta = "collina_scarto_min"
+soglia = 0.1
+sotto = true
+testo = "Vinci una corsa sulla Collina con non più di un decimo di vantaggio."
+
+[[impresa]]
+id = "collina_rimonta"
+categoria = "montagna"
+nome = "Chi vola ultimo"
+conta = "collina_rimonte"
+soglia = 5
+testo = "Vinci 5 corse sulla Collina dopo una rimonta di almeno 30 metri."
+
+[[impresa]]
+id = "collina_vite"
+categoria = "montagna"
+nome = "Così come usciva dalla fabbrica"
+conta = "collina_serie"
+soglia = 10
+testo = "Vinci 10 corse sulla Collina con un'auto tutta di serie."
+
+[[impresa]]
+id = "collina_finestrino"
+categoria = "montagna"
+nome = "Posto finestrino"
+conta = "collina_abitacolo"
+soglia = 5
+testo = "Vinci 5 corse sulla Collina guidando sempre dall'abitacolo."
+
+[[impresa]]
+id = "collina_dozzina"
+categoria = "montagna"
+nome = "Dodici barili al giorno"
+conta = "collina_pulite_serie_max"
+soglia = 12
+testo = "Fai 12 corse di fila sulla Collina senza toccare niente."
+
+[[impresa]]
+id = "collina_lanterna"
+categoria = "montagna"
+nome = "Lucciole per lanterne"
+conta = "collina_false"
+soglia = 5
+segreta = true
+testo = "Parti prima del via 5 volte sulla Collina."
+
+[[impresa]]
+id = "collina_scorciatoia"
+categoria = "montagna"
+nome = "La via più breve per il porto"
+conta = "collina_fuori"
+segreta = true
+testo = "Finisci sotto il ciglio della Collina. La città era più vicina di quanto sembrava."
+
+[[impresa]]
+id = "collina_ammortizzatori"
+categoria = "montagna"
+nome = "Ammortizzatori cercasi"
+conta = "collina_botta_max"
+soglia = 8
+segreta = true
+testo = "Ricadi con addosso otto volte il peso dell'auto."
+
+[[impresa]]
+id = "collina_ala"
+categoria = "montagna"
+nome = "L'ala era montata al contrario"
+conta = "dodge_charger_daytona_1969|collina_volo_max"
+soglia = 30
+segreta = true
+testo = "Vola per 30 metri con la Daytona: quell'ala doveva tenerla giù."

@@ -84,6 +84,9 @@ Scalatore::Scalatore(const Mezzo& m, const Montagna::Giornata& g, double curve, 
         for (std::size_t i = 0; i < t.v.size(); ++i) {
             const float oggi = 1 + 0.035f * (sorte(seme, static_cast<std::uint32_t>(i / 60)) - 0.5f) * (seme ? 1.0f : 0.0f);
             t.v[i] = std::min(62.0f, oggi * std::sqrt(lato / std::max(std::abs(t.curva[i]), 1e-4f)));
+            // un dosso: a coraggio uno ci passa con le ruote che sfiorano, sopra vola, e ognuno sa quanto se la sente
+            const float gobba = g.strada.gobba(static_cast<float>(i)), coraggio = 0.75f + 3.0f * F(curve - 0.72);
+            if (gobba < -0.004f) t.v[i] = std::min(t.v[i], oggi * std::sqrt(coraggio * G / -gobba));
         }
         for (std::size_t i = t.v.size() - 1; i-- > 0;) {   // e prima di ogni curva bisogna aver già frenato: chi sta girando frena meno, chi scende pure
             const float gira = std::min(1.0f, t.v[i + 1] * t.v[i + 1] * std::abs(t.curva[i]) / F(g_lat_)), resta = std::sqrt(1 - gira * gira);
@@ -127,12 +130,12 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
 
 float intertempo(const Montagna::Giornata& g, int quale) { return g.partenza + (g.arrivo - g.partenza) * 0.25f * static_cast<float>(quale + 1); }
 
-TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme, double reazione) {
+TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme, double reazione, float corsia, float dosso) {
     const Nudo nudo;
-    Mezzo m(a, g.strada, nudo, -1.62f);
+    Mezzo m(a, g.strada, nudo, corsia);
     m.colloca(g.partenza - F(m.veicolo->braccio_ant()), 0.0), m.in_linea = true;
     const double regime = m.regime_linea = regime_ideale(a.scheda);
-    Scalatore pilota(m, g, curve, -1.62f, seme);
+    Scalatore pilota(m, g, curve, corsia, seme);
     TempoMonte t;
     std::size_t tornante = 0;
     double minima = 1e9;
@@ -146,6 +149,7 @@ TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double
         const float s = m.posto.s + F(m.veicolo->braccio_ant()), da = prima + F(m.veicolo->braccio_ant());
         for (int i = 0; i < 3; ++i) if (const float w = intertempo(g, i); da < w && s >= w) t.intertempi[static_cast<std::size_t>(i)] = ora;
         t.kmh_max = std::max(t.kmh_max, st.u * 3.6), t.freni = std::max({t.freni, st.ruote[0].freno, st.ruote[2].freno});
+        if (dosso > 0 && da < dosso && s >= dosso) t.dosso_kmh = std::hypot(st.u, st.v) * 3.6;
         if (std::abs(m.posto.d) > 7) { ++t.usciti, m.colloca(m.posto.s - 3, 0.0); continue; }
         if (tornante < g.tornanti.size()) {
             const auto& q = g.tornanti[tornante];

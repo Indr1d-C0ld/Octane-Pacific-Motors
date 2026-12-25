@@ -7,27 +7,23 @@
 #include <string>
 #include <vector>
 
-#include "grafica/luogo.hpp"
-#include "grafica/rilievo.hpp"
-#include "grafica/tracciato.hpp"
+#include "grafica/terreno.hpp"
 
 namespace octane {
 
-class Passo : public Luogo {
+class Passo : public Versante {
 public:
     // «passo_208_su» o «passo_208_giu»: il codice del giorno e il verso
     static std::string nome_di(int codice, bool salita);
     static bool e_un_passo(const std::string& nome) { return nome.starts_with("passo_"); }
     static Montagna::Giornata giornata_di(const std::string& nome, const std::string& cartella_luoghi);   // lancia std::runtime_error se il nome non va
 
-    explicit Passo(Montagna::Giornata g);
+    explicit Passo(const Montagna::Giornata& g);
     void carica_sprite(const std::string& cartella) override;
     void disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tinte& ombra, std::vector<Comparsa> scena) const override;
     void disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, double tempo, const Tinte& ombra, std::vector<Comparsa> scena) const override;
     void segnali(const Segnali& q) override { segnali_ = q; }
 
-    const Montagna::Giornata& giornata() const { return g_; }
-    const Rilievo& rilievo() const { return r_; }
     enum class Riparo : std::uint8_t { roccia, massi, guardrail, parapetto, varco };
     Riparo riparo(float s, bool sinistra) const { return ripari_[sinistra][static_cast<std::size_t>(std::clamp(s, 0.0f, static_cast<float>(ripari_[0].size()) - 1.0f))]; }
     // Un barile dov'è finito: in piedi, o steso e girato di `giro` radianti. `misura` e il punto a terra li sa chi guarda. Quelli pieni d'acqua hanno le fasce azzurre
@@ -44,12 +40,11 @@ private:
         int foglio = 0, id = -1, quanti = 1; float mezza = 3, alta = 3;   // m
     };
     struct Disegni { FoglioCose passo, paesaggio; Immagine cielo, valle, parapetto; std::array<Immagine, 4> suoli; std::array<std::array<Tinte, 4>, 3> toni; };
-    struct Vista;                                            // quello che si sa di un quadro mentre lo si dipinge
+    struct Terra;                                            // di che cosa è fatto il suolo, per chi dipinge le colonne
 
     void ripara();                                           // decide che cosa c'è ai lati, e quindi i bordi
     void arreda();
     void fondale(Tela& t, const Sguardo& g) const;
-    void colonne(Tela& t, const Sguardo& g, Vista& v) const;
     std::uint8_t piano(float s, float d, float qs, float qd, float lontano) const;   // il colore della strada e delle banchine
     struct Segno { Sguardo::Punto q; float largo; int alto; std::uint8_t colore; };
     void segni(const Sguardo& g, float s, std::vector<Segno>& v) const;
@@ -58,8 +53,6 @@ private:
     void incolla_cosa(Tela& t, const Cosa& c, float x, float y, float misura, float lontano, double tempo, const Tinte& ombra, int fondo) const;
     int fotogramma(const Cosa& c, double tempo) const;
 
-    Montagna::Giornata g_;
-    Rilievo r_;
     std::vector<Riparo> ripari_[2];                          // destra, sinistra: metro per metro
     std::vector<Cosa> cose_;
     std::vector<std::array<V3, 2>> fili_;                    // la linea elettrica che scavalca il pendio

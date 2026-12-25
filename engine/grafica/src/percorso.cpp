@@ -30,7 +30,7 @@ Percorso Percorso::carica(const std::string& file) {
         throw std::runtime_error(file + ": " + std::string(e.description()));
     }
     Fattura f;
-    f.quota = t["quota"].value_or(f.quota), f.corsia = t["corsia"].value_or(f.corsia), f.banchina = t["banchina"].value_or(f.banchina);
+    f.quota = t["quota"].value_or(f.quota), f.corsia = t["corsia"].value_or(f.corsia), f.banchina = t["banchina"].value_or(f.banchina), f.raccordo_quota = std::max(1, t["raccordo_quota"].value_or(f.raccordo_quota));
     std::vector<Tratto> tratti;
     if (const auto* a = t["tratti"].as_array())
         for (const auto& e : *a) {
@@ -81,6 +81,11 @@ Percorso::Sezione Percorso::in(float s) const {
 }
 
 float Percorso::raccolta(float s) const { return raccolta_[static_cast<std::size_t>(std::clamp(s / PASSO_ASSE, 0.0f, static_cast<float>(raccolta_.size()) - 1.0f))]; }
+
+float Percorso::gobba(float s) const {
+    static constexpr float LARGO = 1.5f;
+    return (in(s + LARGO).pendenza - in(s - LARGO).pendenza) / (2 * LARGO);
+}
 
 V3 Percorso::punto_a(float s, float d) const {
     const Sezione q = in(s);

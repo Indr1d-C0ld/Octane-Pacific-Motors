@@ -138,8 +138,9 @@ public:
     void torna(const Guida& g);                 // dalla strada: benzina, chilometri e danni restano
     // Dopo una gara contro `rivale`: il giorno passa, la posta cambia tasca. tempo in s, zero se non è arrivata
     Incasso corsa(const std::string& rivale, int borsa, int posta, bool vinta, double tempo, double kmh);
-    // Lo stesso sul Passo, dove si tengono conti a parte. arrivata: è arrivata in fondo
-    Incasso corsa_sul_passo(const std::string& rivale, int colletta, int posta, bool vinta, bool arrivata);
+    // Lo stesso sul Passo e sulla Collina, dove si tengono conti a parte. arrivata: è arrivata in fondo
+    // luogo: «passo» o «collina», ognuno con i suoi conti
+    Incasso corsa_su(const std::string& luogo, const std::string& rivale, int colletta, int posta, bool vinta, bool arrivata);
     // Il libretto passa di mano. Se `vinta`, `sua` entra in rimessa; se no l'auto attiva va al rivale con tutte le sue scorte, e si torna a casa con un'altra.
     // Perdere l'ultima auto non si può: lancia std::logic_error
     void passa_libretto(const std::string& rivale, Esemplare sua, bool vinta);

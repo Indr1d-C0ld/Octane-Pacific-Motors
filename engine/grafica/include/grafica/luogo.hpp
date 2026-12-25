@@ -58,8 +58,13 @@ public:
 
     // Quello che cambia durante una gara. Lampade per corsia (destra, sinistra), un bit ciascuna, dal basso: rossa, verde, cinque gialle, in posizione, quasi in posizione
     // `via`: chi dà la partenza a braccia, sul Passo: negativo non c'è, 0 aspetta, 1 braccia alzate, 2 via
-    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; int via = -1; };
+    // `cifra`: i km/h del tabellone dopo il dosso, sulla Collina; negativa se è spento
+    struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; int via = -1, cifra = -1; };
     virtual void segnali(const Segnali&) {}
+
+    // Di fianco, dove la strada è curva come un dosso: di quanto sta più su, a `s`, della tangente in `centro`, m, e quanto pende rispetto a quella
+    struct Gobba { float su = 0, pende = 0; };
+    virtual Gobba gobba(float, float) const { return {}; }
 
 protected:
     explicit Luogo(Ripresa r) : ripresa_(r) {}

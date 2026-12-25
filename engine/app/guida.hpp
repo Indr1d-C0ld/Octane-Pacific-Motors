@@ -65,6 +65,7 @@ public:
     ModelloAuto modello;
     std::array<double, 2> ribasso{0, 0};
     std::unique_ptr<Veicolo> veicolo;
+    float stacco() const;                                      // m: quanto le ruote stanno più su della strada; zero se anche una sola tocca
     Pilota pilota{Aiuti::turismo()};
     Comandi ultimi;
     Fatica fatica;                                             // quello che gomme, freni, frizione e motore hanno lavorato da quando è uscita
@@ -99,6 +100,8 @@ public:
 };
 
 class Passo;
+class Collina;
+class Versante;
 
 // Un barile in mezzo alla strada: i vuoti volano, quelli pieni d'acqua no
 struct Barile {
@@ -165,6 +168,8 @@ public:
     const std::vector<Testa>& teste() const { return teste_; }
     bool tocca(std::size_t chi) const;                         // sta toccando un barile o la testa di un muretto: 0 chi gioca, 1 il rivale
     const Passo* passo() const { return passo_; }             // nullo se la strada è un'altra
+    const Collina* collina() const { return collina_; }
+    const Versante* versante() const { return versante_; }    // il Passo o la Collina: dove si corre da un via a un arrivo
     void tira_su(bool mia, float da);                          // finita di sotto: torna in corsia a quel punto della strada, ferma e con la lamiera segnata
     const Carattere& piccolo() const { return piccolo_; }
     const Carattere& doppio() const { return doppio_; }
@@ -195,6 +200,8 @@ private:
     Mezzo io_;
     std::unique_ptr<Mezzo> rivale_;
     const Passo* passo_ = nullptr;
+    const Collina* collina_ = nullptr;
+    const Versante* versante_ = nullptr;
     std::vector<Barile> barili_;
     std::vector<Testa> teste_;
     int botti_ = 0;                                            // barili e teste di muretto presi da chi gioca, e quanto forte l'ultimo: per chi suona

@@ -23,6 +23,7 @@ public:
 
     struct Sezione { V3 p; float dir = 0, curva = 0, pendenza = 0, inclinazione = 0; };   // rad, 1/m, rad, rad (+ lato sinistro più alto)
     Sezione in(float s) const;
+    float gobba(float s) const;                             // 1/m: di quanto cambia la pendenza a ogni metro. Negativa su un dosso, positiva in un avvallamento
     V3 punto_a(float s, float d) const;                     // sul piano della strada
     struct Posto { float s, d; };
     Posto proietta(float x, float y, float s_vicino) const;

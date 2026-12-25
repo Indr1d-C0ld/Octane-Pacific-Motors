@@ -3,6 +3,7 @@
 // colonna per colonna, da vicino a lontano, come facevano gli elicotteri del 1992: ogni punto dello schermo sa su quale metro di terra cade.
 
 #include <cstdint>
+#include <functional>
 #include <vector>
 
 #include "grafica/percorso.hpp"
@@ -24,6 +25,10 @@ public:
     struct Piazzola { float s, mezza, largo; };              // dove la strada si allarga: per la gente, le auto ferme, il panorama
 
     Rilievo(const Percorso& p, std::uint32_t seme, float monte, const std::vector<Piazzola>& piazzole);
+
+    // Una terra modellata a mano: `forma` riceve ogni metro quadro entro `margine` dalla strada, con il suo posto lungo e di traverso, e gli dà quota, suolo e luce
+    using Forma = std::function<void(Cella& c, float x, float y, float s, float d)>;
+    Rilievo(const Percorso& p, float margine, const Forma& forma);
 
     // Fuori dalla griglia non c'è niente: là si vede il fondale
     bool dentro(float x, float y) const { return x >= x0_ && y >= y0_ && x < x1_ && y < y1_; }

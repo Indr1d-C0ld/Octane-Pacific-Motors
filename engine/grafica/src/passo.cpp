@@ -1,7 +1,6 @@
 #include "grafica/passo.hpp"
 
 #include <algorithm>
-#include <bit>
 #include <cmath>
 #include <cstdio>
 #include <map>
@@ -10,7 +9,6 @@
 #include <stdexcept>
 
 #include "grafica/palette.hpp"
-#include "grafica/resa.hpp"
 #include "grafica/rumore.hpp"
 
 namespace octane {
@@ -24,8 +22,6 @@ constexpr float CIGLIO = 4.55f;                              // m: dove finisce 
 
 std::uint8_t I(int rampa, int tono) { return static_cast<std::uint8_t>(rampa * 16 + std::clamp(tono, 0, 15)); }
 std::uint32_t U(int v) { return static_cast<std::uint32_t>(v); }
-int pavimento(float v) { const int i = static_cast<int>(v); return i - (static_cast<float>(i) > v); }   // std::floor qui costa una chiamata, e le chiamate sono milioni
-int soffitto(float v) { const int i = static_cast<int>(v); return i + (static_cast<float>(i) < v); }
 std::uint32_t U(float v) { return static_cast<std::uint32_t>(pavimento(v)); }
 const Tinte& uguali() { static const Tinte t = tinte_uguali(); return t; }
 int aria_a(float lontano) { return lontano < 75 ? 0 : lontano < 150 ? 1 : lontano < 290 ? 2 : 3; }
@@ -56,8 +52,8 @@ Montagna::Giornata Passo::giornata_di(const std::string& nome, const std::string
     return Montagna::carica(cartella + "/passo.toml").traccia(codice, std::string(verso) == "su");
 }
 
-Passo::Passo(Montagna::Giornata g)
-    : Luogo({-1.62f, 1.62f, 8.6f, 0.86f, -7.0f, 7.0f, true}), g_(std::move(g)), r_(g_.strada, static_cast<std::uint32_t>(g_.codice) * 31u + 1965u, Montagna::MONTE, piazzole(g_)) {
+Passo::Passo(const Montagna::Giornata& g)
+    : Versante({-1.62f, 1.62f, 8.6f, 0.86f, -7.0f, 7.0f, true}, g, static_cast<std::uint32_t>(g.codice) * 31u + 1965u, Montagna::MONTE, piazzole(g)) {
     for (int i = 0; i <= static_cast<int>(g_.strada.lunghezza()); ++i) {
         const auto q = g_.strada.in(static_cast<float>(i));
         Lato w{std::cos(q.dir), std::sin(q.dir)};
@@ -296,22 +292,7 @@ void Passo::carica_sprite(const std::string& cartella) {
             for (std::size_t l = 0; l < 3; ++l)
                 for (std::size_t a = 0; a < 4; ++a) {
                     static constexpr float LUME[3][3] = {{0.66f, 0.68f, 0.86f}, {1, 1, 1}, {1.42f, 1.18f, 0.98f}}, VELO[4] = {0, 0.20f, 0.36f, 0.52f}, ARIA[3] = {92, 58, 122};
-                    Tinte& t = d->toni[l][a];
-                    for (int i = 0; i < 256; ++i) {
-                        t[static_cast<std::size_t>(i)] = static_cast<std::uint8_t>(i);
-                        const int rampa = i / 16;
-                        if (i < 16 || (rampa >= VERNICE_A && rampa <= VERNICE_C) || (l == 1 && a == 0)) continue;
-                        const Rgb c = pal.rgb(i);
-                        std::array<float, 3> v{};
-                        for (std::size_t q = 0; q < 3; ++q) v[q] = mescola(std::min(255.0f, static_cast<float>(c[q]) * LUME[l][q]), ARIA[q], VELO[a]);
-                        float vicino = 1e18f;
-                        for (int j = 16; j < 256; ++j) {
-                            if (j / 16 >= VERNICE_A && j / 16 <= VERNICE_C) continue;
-                            const Rgb w = pal.rgb(j);
-                            const float dr = v[0] - static_cast<float>(w[0]), dg = v[1] - static_cast<float>(w[1]), db = v[2] - static_cast<float>(w[2]), e = 0.35f * dr * dr + 0.5f * dg * dg + 0.25f * db * db;
-                            if (e < vicino) vicino = e, t[static_cast<std::size_t>(i)] = static_cast<std::uint8_t>(j);
-                        }
-                    }
+                    d->toni[l][a] = l == 1 && a == 0 ? uguali() : velate(pal, {LUME[l][0], LUME[l][1], LUME[l][2]}, {ARIA[0], ARIA[1], ARIA[2]}, VELO[a]);
                 }
             letti[cartella] = d_ = d;
         }
@@ -345,20 +326,6 @@ void Passo::fondale(Tela& t, const Sguardo& g) const {
 }
 
 // ---------------------------------------------------------------- il terreno, una colonna alla volta
-
-// Una striscia verticale di schermo. Ogni filo dipinge la sua dal terreno alle auto, su una tela a parte: due fili che scrivono vicini si aspettano
-struct Passo::Vista {
-    std::vector<float> z;                                    // le distanze a cui si guarda il terreno
-    std::vector<std::int16_t> coperto;                       // per distanza e per colonna: da quale riga in giù è già dipinto quello che sta più vicino
-    Tela tela;
-    int x0 = 0, larga = 0;
-
-    // Il ritaglio di chi sta a questa distanza: si legge con la x dello schermo
-    const std::int16_t* taglia(float lontano) const {
-        const auto k = std::max<std::ptrdiff_t>(0, std::upper_bound(z.begin(), z.end(), lontano) - z.begin() - 1);
-        return coperto.data() + k * larga - x0;
-    }
-};
 
 // Asfalto, righe, ghiaia: di che colore è la strada in un punto. qs e qd: quanti metri copre un pixel lungo la strada e di traverso. La chiamano centinaia
 // di migliaia di pixel per quadro: il sorteggio si fa solo dove serve, e rappezzi e frenate sono già decisi
@@ -397,77 +364,17 @@ std::uint8_t Passo::piano(float s, float d, float qs, float qd, float lontano) c
     return q < 0.12f ? I(CIPRESSO, 2 + aria) : q > 0.93f ? I(PAGLIA, 6) : I(TERRA, 3 + alterna + aria);
 }
 
-void Passo::colonne(Tela& t, const Sguardo& g, Vista& v) const {
-    const std::size_t K = v.z.size(), quante = static_cast<std::size_t>(g.campo.w);
-    const float c = std::cos(g.dir), s = std::sin(g.dir), ultimo = g_.strada.lunghezza(), per_focale = 1 / g.focale;
-    const int su = g.campo.y, giu = g.campo.y + g.campo.h;
-    std::uint8_t* pix = t.riga(0);
-    const auto W = static_cast<std::size_t>(t.larghezza());
-    static thread_local std::vector<std::int16_t> mio;       // una colonna dopo l'altra: alla fine si gira, che chi incolla legge per righe
-    mio.resize(quante * K);
-    for (int x = g.campo.x; x < g.campo.x + g.campo.w; ++x) {
-        const float trav = (static_cast<float>(x) + 0.5f - g.cx) / g.focale, rx = c + s * trav, ry = s - c * trav;
-        std::int16_t* coperto = &mio[static_cast<std::size_t>(x - g.campo.x) * K];
-        int libero = giu;
-        Rilievo::Cella prima;
-        float yp = 0;
-        bool c_era = false, letta = false;                   // letta: di `prima` si sa tutto, e non solo la quota
-        std::size_t k = 0;
-        for (; k < K; ++k) {
-            const float z = v.z[k], px = g.pos.x + rx * z, py = g.pos.y + ry * z;
-            if (!r_.dentro(px, py)) { c_era = false, coperto[k] = static_cast<std::int16_t>(libero); continue; }
-            const float quota = r_.altezza(px, py), y = g.orizzonte + (g.pos.z - quota) * g.focale / z;
-            const int alto = std::max(su, soffitto(std::max(y, -9e8f) - 0.5f));
-            const bool si_vede = alto < libero;
-            if (si_vede) {
-                const Rilievo::Cella ora = r_.in(px, py);
-                if (!c_era) prima = ora, yp = y + 1;
-                else if (!letta) prima = r_.in(g.pos.x + rx * v.z[k - 1], g.pos.y + ry * v.z[k - 1]);
-                const float zp = c_era ? v.z[k - 1] : z - 0.2f, dz = z - zp, righe = std::max(1.0f, yp - y), per_riga = dz / righe, per_dz = 1 / dz, gr = (ora.z - prima.z) * per_dz;
-                const float larga = z * per_focale;          // m per pixel, di traverso
-                const int aria = aria_a(z);
-                bool strada = prima.d < Rilievo::LONTANO && ora.d < Rilievo::LONTANO && std::abs(ora.s - prima.s) < 30;
-                float qs = 1, qd = 1, limite = 0;
-                if (strada) {
-                    limite = r_.fianco(ora.s, ora.d > 0).largo;
-                    strada = std::min(std::abs(prima.d), std::abs(ora.d)) < limite || (prima.d > 0) != (ora.d > 0);
-                }
-                if (strada) {
-                    const Lato& l = lati_[static_cast<std::size_t>(std::clamp(ora.s, 0.0f, ultimo - 1))];
-                    const float tx = l.cx, ty = l.cy;
-                    const float ax = std::abs(s * tx - c * ty) * larga, ay = std::abs(rx * tx + ry * ty) * per_riga, bx = std::abs(-s * ty - c * tx) * larga, by = std::abs(-rx * ty + ry * tx) * per_riga;
-                    qs = std::max(ax, ay), qd = std::max(bx, by);
-                }
-                // la cella della tessitura è la potenza di due più vicina a quello che copre un pixel, nei due versi
-                const auto celle = [](float m) { return 1.0f / std::bit_cast<float>(std::bit_cast<std::uint32_t>(std::max(m, 0.011f) * 1.57f) & 0x7F800000u); };
-                const float cu = celle(std::max(std::abs(s) * larga, std::abs(rx) * per_riga)), cv = celle(std::max(std::abs(c) * larga, std::abs(ry + gr) * per_riga));
-                const std::uint8_t* const suolo = d_->suoli[ora.suolo].px.data();   // 128 × 128. Chi scrive un pixel può aver toccato qualunque cosa: gli indirizzi si tengono da parte
-                const std::uint8_t* const tono = d_->toni[ora.suolo == Rilievo::roccia ? std::min<std::size_t>(ora.luce, 1) : ora.luce][static_cast<std::size_t>(aria)].data();
-                const float alla_riga = g.pos.z - prima.z + gr * zp, x0 = g.pos.x, y0 = g.pos.y + prima.z;
-                std::uint8_t* pixel = pix + static_cast<std::size_t>(libero - 1) * W + static_cast<std::size_t>(x);
-                for (int riga = libero - 1; riga >= alto; --riga, pixel -= W) {
-                    const float sotto = (static_cast<float>(riga) + 0.5f - g.orizzonte) * per_focale + gr;
-                    const float zz = std::abs(sotto) < 1e-5f ? z : std::clamp(alla_riga / sotto, zp, z);
-                    if (strada) {
-                        const float q = (zz - zp) * per_dz, d = mescola(prima.d, ora.d, q);
-                        if (std::abs(d) < limite) { *pixel = piano(mescola(prima.s, ora.s, q), d, qs, qd, zz); continue; }
-                    }
-                    const float mx = x0 + rx * zz, my = y0 + ry * zz + gr * (zz - zp);
-                    *pixel = tono[suolo[static_cast<std::size_t>((pavimento(my * cv) & 127) * 128 + (pavimento(mx * cu) & 127))]];
-                }
-                libero = alto, prima = ora;
-            }
-            coperto[k] = static_cast<std::int16_t>(libero);
-            letta = si_vede, yp = y, c_era = true;
-            if (libero <= su) { ++k; break; }
-        }
-        for (; k < K; ++k) coperto[k] = static_cast<std::int16_t>(libero);
-    }
-    for (std::size_t k = 0; k < K; ++k) {
-        std::int16_t* riga = &v.coperto[k * quante];
-        for (std::size_t x = 0; x < quante; ++x) riga[x] = mio[x * K + k];
-    }
-}
+// Quello che il terreno del Passo dice a chi lo dipinge
+struct Passo::Terra {
+    const Passo& p;
+    float ultimo() const { return p.g_.strada.lunghezza(); }
+    std::array<float, 2> verso(float qui) const { const Lato& l = p.lati_[static_cast<std::size_t>(qui)]; return {l.cx, l.cy}; }
+    float limite(const Rilievo::Cella& c) const { return p.r_.fianco(c.s, c.d > 0).largo; }
+    int aria(float lontano) const { return aria_a(lontano); }
+    const std::uint8_t* suolo(const Rilievo::Cella& c) const { return p.d_->suoli[c.suolo].px.data(); }
+    const std::uint8_t* tono(const Rilievo::Cella& c, int aria) const { return p.d_->toni[c.suolo == Rilievo::roccia ? std::min<std::size_t>(c.luce, 1) : c.luce][static_cast<std::size_t>(aria)].data(); }
+    std::uint8_t piano(float qui, float d, float qs, float qd, float lontano) const { return p.piano(qui, d, qs, qd, lontano); }
+};
 
 // ---------------------------------------------------------------- quello che ci sta sopra
 
@@ -603,27 +510,9 @@ void Passo::disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tint
     }
     std::stable_sort(voci.begin(), voci.end(), [](const Voce& a, const Voce& b) { return a.z > b.z; });
 
-    const int fetta = piccolo ? 32 : 48;
     std::mutex turno_auto;
-    std::uint8_t* const quadro = t.riga(0);
-    const auto riga_quadro = static_cast<std::size_t>(t.larghezza());
-    in_parallelo((g.campo.w + fetta - 1) / fetta, [&](int i) {
-        static thread_local Vista v;
-        Sguardo q = g;                                       // lo stesso sguardo, ma si dipinge solo questa striscia
-        q.campo.x = g.campo.x + i * fetta, q.campo.w = std::min(fetta, g.campo.x + g.campo.w - q.campo.x);
-        v.z.clear(), v.x0 = q.campo.x, v.larga = q.campo.w;
-        for (float z = 1.1f; z < (piccolo ? 300.0f : VISTA); z += std::max(0.22f, (piccolo ? 0.028f : 0.015f) * z)) v.z.push_back(z);
-        v.coperto.resize(static_cast<std::size_t>(v.larga) * v.z.size());
-        Tela& mia = v.tela;
-        const auto ricopia = [&](bool andata) {
-            for (int y = q.campo.y; y < q.campo.y + q.campo.h; ++y) {
-                std::uint8_t *qui = mia.riga(y) + q.campo.x, *sua = quadro + static_cast<std::size_t>(y) * riga_quadro + q.campo.x;
-                if (andata) std::copy_n(sua, q.campo.w, qui);
-                else std::copy_n(qui, q.campo.w, sua);
-            }
-        };
-        ricopia(true), mia.imposta_ritaglio(q.campo);
-        colonne(mia, q, v);
+    a_strisce(t, g, VISTA, [&](Tela& mia, const Sguardo& q, Tenda& v) {
+        dipingi_colonne(mia, q, v, r_, Terra{*this});
         for (const Segno& w : a_terra) {
             if (w.q.x + w.largo < static_cast<float>(q.campo.x) || w.q.x - w.largo > static_cast<float>(q.campo.x + q.campo.w)) continue;
             const int fondo = v.taglia(w.q.lontano - 0.4f)[std::clamp(static_cast<int>(w.q.x), q.campo.x, q.campo.x + q.campo.w - 1)];
@@ -686,7 +575,6 @@ void Passo::disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tint
             }
             mia.imposta_fondi(nullptr);
         }
-        ricopia(false);
     });
     t.imposta_ritaglio(prima);
 }

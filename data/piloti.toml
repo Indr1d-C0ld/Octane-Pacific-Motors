@@ -8,6 +8,7 @@
 #   riserva     l'auto con cui si presenta quando ha perso il libretto della sua: è più lenta, e non la mette in palio
 # Le frasi: sfida, vince, perde; per il libretto prende e cede (a fine gara), ha_la_tua e rivuole (alle sfide dopo).
 #   passo       in fondo a ognuno, per le corse in montagna: curve è quanta della tenuta della sua auto usa in curva, da 0,70 (ha paura) a 1,00 (tutta); poi le tre frasi di lassù
+#   collina     lo stesso per la Collina: lì curve dice anche quanto osa sul dosso. Sotto 0,80 resta a terra, da 0,90 in su vola
 versione = 1
 
 [[pilota]]
@@ -37,6 +38,11 @@ curve = 0.72
 sfida = "I catarifrangenti lassù li ho avvitati io. Due viti l'uno. Contali: andando piano ci riesci."
 vince = "Ho frenato a tutte le curve. Anche a quelle che non c'erano. E sono arrivato prima?"
 perde = "Avevo il freno a mano tirato di due scatti. Per sicurezza. In montagna non si sa mai."
+[pilota.collina]
+curve = 0.72
+sfida = "Il cartello dice centoventi. Io mi fermo a ottanta e saluto il cartello."
+vince = "Sono arrivato in fondo con tutte e quattro le ruote per terra. Sempre."
+perde = "Tu sei passato di sopra. Ho visto le coppe dell'olio, e perdi una goccia."
 
 [[pilota]]
 id = "milo"
@@ -65,6 +71,11 @@ curve = 0.84
 sfida = "Mia zia dice che quassù c'è l'orso. Io dico che ci sono i barili, che è peggio."
 vince = "Non ho mai guardato giù. Nemmeno adesso. Siamo ancora in alto?"
 perde = "Un barile mi ha attraversato la strada, giuro. E il frappè è finito sul tappetino."
+[pilota.collina]
+curve = 0.92
+sfida = "Dicono che in cima si vola. Ho il grembiule: se si apre, è un paracadute."
+vince = "Hai visto? Hai visto? Digli che hai visto, domani, al bancone!"
+perde = "Ho chiuso gli occhi e ho aspettato il salto. Lo sto ancora aspettando."
 
 [[pilota]]
 id = "ralph"
@@ -93,6 +104,11 @@ curve = 0.74
 sfida = "È a due dita da terra, e lassù ci sono i sassi. Se fa scintille, almeno ci vediamo meglio."
 vince = "Ho lasciato un po' di granata sulla roccia. Non appoggiarti, è ancora fresca."
 perde = "Quel parapetto è stuccato male, sai? L'ho guardato da vicino. Molto da vicino."
+[pilota.collina]
+curve = 0.71
+sfida = "La mia è bassa davvero. Sul dosso resto appoggiato sulla pancia, a dondolo."
+vince = "Ha toccato solo tre volte. Le prime due non contano."
+perde = "Ho lasciato lo scarico in cima. Se lo trovi, è quello che fa scintille."
 
 [[pilota]]
 id = "tom"
@@ -121,6 +137,11 @@ curve = 0.73
 sfida = "Su questa strada liquidiamo undici sinistri l'anno. Io ho le gomme nuove. E lei?"
 vince = "Piano, a destra, con la freccia. Le tabelle danno sempre ragione a chi arriva."
 perde = "Lei è quello che noi chiamiamo un caso. Mi permetta di non rinnovarle niente."
+[pilota.collina]
+curve = 0.73
+sfida = "Decollare in automobile non rientra in nessuna polizza. Ho controllato stamattina."
+vince = "Visto? Ruote a terra e massimale intatto."
+perde = "Lei è volato. Tecnicamente è un sinistro aereo: cambia sportello."
 
 [[pilota]]
 id = "robert"
@@ -149,6 +170,11 @@ curve = 0.80
 sfida = "Ho contato i barili. Tre centimetri di margine per ciascuno. Il primo, per prudenza, quattro."
 vince = "Ho frenato undici volte su dodici preventivate. L'avanzo va a riserva."
 perde = "Mezzo secondo a tornante. In montagna, purtroppo, non è deducibile."
+[pilota.collina]
+curve = 0.86
+sfida = "Ho fatto i conti: a centoventi si resta giù. A centoventuno servono altri fogli."
+vince = "Centodiciannove virgola otto. Tornava."
+perde = "Ho sbagliato una virgola. La sua era più avanti."
 
 [[pilota]]
 id = "john"
@@ -177,6 +203,11 @@ curve = 0.88
 sfida = "Ho portato autocarri su passi peggiori, di notte e a fari spenti. Qui c'è perfino il guardrail."
 vince = "Quota presa, nessun barile disperso. Rompi le righe, ma adagio: c'è ghiaia."
 perde = "Conosci il terreno meglio di me. Domani lo rifaccio a piedi, con la bussola."
+[pilota.collina]
+curve = 0.90
+sfida = "Due lanci col paracadute, uno senza volerlo. Questo lo faccio seduto."
+vince = "Nessun lancio, oggi. Il paracadute lo riconsegno piegato."
+perde = "Lei sta in aria come un camion di patate. Però ci sta più a lungo."
 
 [[pilota]]
 id = "eddie"
@@ -205,6 +236,11 @@ curve = 0.74
 sfida = "In montagna è come in testa: la riga si tiene da una parte sola. Lei non mi venga sull'altra."
 vince = "Tornanti a rasoio, basette comprese. Un asciugamano caldo? La vedo sudare."
 perde = "Mi sono dato un'occhiata allo specchietto. La roccia, intanto, si è spettinata tutta."
+[pilota.collina]
+curve = 0.74
+sfida = "Con la capote aperta e un salto così, la mia pettinatura non la rifà nessuno."
+vince = "Neanche un capello fuori posto. Guardi pure, senza toccare."
+perde = "Lei si è spettinato e ha vinto. Contento lei."
 
 [[pilota]]
 id = "jeb"
@@ -233,6 +269,11 @@ curve = 0.95
 sfida = "A fari spenti fino al ponte, come ai bei tempi. No? Allora accendili tu, che vedo anch'io."
 vince = "In montagna si frena quando si sente l'odore dei pini. Dopo i pini c'è il vuoto."
 perde = "Vai più forte tu, d'accordo. Ma prova a farlo con dodici damigiane che ti spingono."
+[pilota.collina]
+curve = 0.97
+sfida = "Di dossi ne avevamo uno uguale. Lo sceriffo lo prendeva piano, e noi no."
+vince = "Carico pieno, e non ne ho versata una goccia. Quale carico? Nessuno."
+perde = "Ragazzo, ai miei tempi ti avrei dato un lavoro."
 
 [[pilota]]
 id = "dora"
@@ -261,6 +302,11 @@ curve = 0.94
 sfida = "Mio padre viene quassù a provare i freni. I tuoi li sento già adesso, e siamo fermi."
 vince = "Hai tenuto il piede sul pedale per tutta la strada. Senti che odore? Sono i tuoi ceppi."
 perde = "In uscita dai tornanti hai aperto prima di me. Voglio sapere come. Stasera."
+[pilota.collina]
+curve = 0.95
+sfida = "Ho stretto gli ammortizzatori apposta per la ricaduta. I tuoi chi li ha guardati?"
+vince = "È atterrata zitta. Quando non senti niente, ho lavorato bene."
+perde = "Hai vinto. Adesso portala da me: quel tonfo l'ho sentito fin qui."
 
 [[pilota]]
 id = "butch"
@@ -289,6 +335,11 @@ curve = 0.86
 sfida = "Lassù non c'è un lampione. Io la notte la faccio di mestiere. Tu portati una torcia."
 vince = "Quei barili li riempivo io, una volta. Si ricordano, e mi lasciano passare."
 perde = "Ho i tamburi così rossi che fanno luce. Vieni, ci leggiamo il giornale."
+[pilota.collina]
+curve = 0.88
+sfida = "Qui sotto c'è benzina per dieci anni. E stasera non ne vendo un gallone."
+vince = "Il pieno te lo faccio lo stesso. Ma guidi piano, fino al distributore."
+perde = "Tu voli e io lavo i vetri. Va bene. Domani, però."
 
 [[pilota]]
 id = "biff"
@@ -317,6 +368,11 @@ curve = 0.78
 sfida = "La strada è stretta: si passa uno alla volta. E chi passa lo decido io."
 vince = "All'ultimo tornante non eri in lista. Riprova domani, e vestiti meglio."
 perde = "Un barile non si è spostato. Di solito si spostano tutti."
+[pilota.collina]
+curve = 0.88
+sfida = "Vedi quella pompa? Fa sì con la testa. Le ho chiesto se vinco io."
+vince = "La pompa aveva ragione. Vai a dirle qualcosa, se hai coraggio."
+perde = "Quella pompa da stasera non entra più nel mio locale."
 
 [[pilota]]
 id = "juan"
@@ -345,6 +401,11 @@ curve = 0.83
 sfida = "Una strada è come una piega: se la forzi si vede. Seguila con la mano, e tieni il filo teso."
 vince = "Tutte le curve in un punto solo, senza mai staccare l'ago. Dentro non si è mosso nemmeno un cuscino."
 perde = "Ho perso il filo al terzo tornante. Tu no: bel lavoro, pulito anche sul rovescio."
+[pilota.collina]
+curve = 0.84
+sfida = "La ricaduta si sente nei sedili. I miei hanno sei centimetri di crine. I suoi?"
+vince = "Morbido, vero? È il crine. La mano è un'altra cosa."
+perde = "Mi è saltata una cucitura. Una sola, ma la vedo."
 
 [[pilota]]
 id = "luna"
@@ -373,6 +434,11 @@ curve = 0.95
 sfida = "Quassù il sole va via dieci minuti dopo. Bastano per una corsa, non per due."
 vince = "A metà strada si è accesa la valle. Io ho avuto il tempo di guardarla."
 perde = "All'ultimo tornante avevo già il buio negli occhi. Tu la luce l'hai tenuta fino in fondo."
+[pilota.collina]
+curve = 0.97
+sfida = "L'ultima luce se ne va adesso, dietro il porto. Restano le nostre."
+vince = "In cima, per un secondo, non c'era più niente sotto. Era quello che volevo."
+perde = "Tenevi le luci spente in volo? No? Peccato, era più bello."
 
 [[pilota]]
 id = "frank"
@@ -401,6 +467,11 @@ curve = 0.90
 sfida = "Duemila piedi. Vento di traverso. Andiamo."
 vince = "Virate pulite. Nessun contatto."
 perde = "Tamburi a trecento gradi. Li avevo previsti. Te, no."
+[pilota.collina]
+curve = 0.92
+sfida = "Ne abbiamo costruiti di più pesanti, e volavano tutti. Vediamo il suo."
+vince = "Decollo, crociera, atterraggio. Turno finito."
+perde = "Il suo ha più autonomia. Glielo firmo."
 
 [[pilota]]
 id = "bill"
@@ -429,6 +500,11 @@ curve = 0.76
 sfida = "Lassù piscine non ne ho mai vendute: l'acqua sta tutta da una parte. Però, che panorama."
 vince = "Ha visto quel tornante? È il mio modello a fagiolo. In cemento, con la scaletta."
 perde = "Ho preso un barile, e dentro era vuoto. Una vasca vuota mi stringe sempre il cuore."
+[pilota.collina]
+curve = 0.78
+sfida = "Una piscina quassù, con la città davanti: gliela faccio in trentasei rate. Dopo ne parliamo."
+vince = "Il bordo in ceramica glielo regalo. Per consolarla."
+perde = "Che tuffo, il suo. Pensi a farlo sopra l'acqua."
 
 [[pilota]]
 id = "axel"
@@ -457,6 +533,11 @@ curve = 0.80
 sfida = "Una nave a duemila piedi: in Marina non ci crederebbero. Mollo gli ormeggi."
 vince = "Tutta la barra a dritta, poi tutta a sinistra. Tu eri sempre lì, a poppa."
 perde = "Tornante a dritta, e l'ancora l'avevo lasciata a casa. La prossima volta la imbarco."
+[pilota.collina]
+curve = 0.82
+sfida = "Laggiù c'è il porto, con le navi vere. Io stasera ho questa. Si imbarca."
+vince = "Un'onda sola, presa di prua. Le macchine: ferme."
+perde = "Ho beccheggiato. Con due tonnellate si beccheggia a lungo."
 
 [[pilota]]
 id = "andy"
@@ -485,6 +566,11 @@ curve = 0.85
 sfida = "Fisica l'ho data a giugno. La forza centrifuga la so, più o meno fino al guardrail."
 vince = "La formula del raggio di curva era giusta. Ce l'avevo scritta sul polsino."
 perde = "Nel problema del libro la strada era senza attrito. E senza barili."
+[pilota.collina]
+curve = 0.90
+sfida = "Velocità al quadrato fratto raggio. Se fa più di nove e otto, si vola. Ho portato il regolo."
+vince = "Teoria confermata. Lo scrivo nella tesina, senza la targa."
+perde = "Mi sono dimenticato la massa. No, la massa si semplifica. Allora non so."
 
 [[pilota]]
 id = "johnny"
@@ -513,6 +599,11 @@ curve = 0.82
 sfida = "Dal secondo tornante la radio non prende più. Restiamo tu, io e il fruscio."
 vince = "Mando un lento per chi è rimasto in curva. Dura quanto il tuo distacco."
 perde = "Mi hai passato mentre cercavo la frequenza. Quassù prende solo il tuo scarico."
+[pilota.collina]
+curve = 0.88
+sfida = "In cima prendo tre stazioni insieme. Se mi vedi rallentare, è un pezzo che mi piace."
+vince = "Un minuto di silenzio per chi è arrivato secondo. Anzi, un disco."
+perde = "In volo si è sentito benissimo. Poi è atterrata anche la puntina."
 
 [[pilota]]
 id = "clyde"
@@ -541,6 +632,11 @@ curve = 1.00
 sfida = "Te l'avevo detto che la strada gira. Il rettilineo salutalo adesso: di qui non passa."
 vince = "Si frena a ruote dritte e si vira una volta sola. Vale per gli aerei e vale quassù."
 perde = "I freni da corsa vanno scaldati e la testa raffreddata. Ho fatto il contrario."
+[pilota.collina]
+curve = 0.99
+sfida = "Fuori dall'hangar i miei clienti li provano così: su, e poi si vede."
+vince = "Ruote giù, flap su. Puoi parcheggiare dove vuoi, sei secondo."
+perde = "Sei uscito dal dosso più dritto di me. Chi ti fa l'assetto?"
 
 [[pilota]]
 id = "mike"
@@ -569,6 +665,11 @@ curve = 0.93
 sfida = "Un tornante è un'onda che sta ferma. Bisogna solo salirci dal lato giusto."
 vince = "L'ultima curva l'ho tenuta lunga, fino a riva. Tu stavi ancora remando."
 perde = "Ho perso l'onda sul più bello. E qui sotto, di acqua, non ce n'è."
+[pilota.collina]
+curve = 0.96
+sfida = "È un'onda di terra, tutto qui. Il trucco è non remare quando sei in cresta."
+vince = "Presa in pieno. Giuro che ho visto il mare, da lassù."
+perde = "Tu l'hai presa più al largo. Rispetto, davvero."
 
 [[pilota]]
 id = "lawrence"
@@ -597,6 +698,11 @@ curve = 0.70
 sfida = "Ghiaia, resina, barili arrugginiti. Se trovo un segno sulla portiera, ti mando il conto."
 vince = "Neanche una goccia di resina. Adesso allontaniamoci da quel pino, per favore."
 perde = "Fra il parapetto e il paraurti restavano due dita. Io non scendo mai sotto le quattro."
+[pilota.collina]
+curve = 0.70
+sfida = "Quella pompa schizza? Il bianco del tetto è originale. Quasi quasi parto prima."
+vince = "Naturalmente. Ora qualcuno mi porti un panno."
+perde = "Ho alzato il piede. In concessionaria i voli non si fanno in garanzia."
 
 [[pilota]]
 id = "phyllis"
@@ -625,6 +731,11 @@ curve = 0.95
 sfida = "I pezzi da collezione si usano. Quassù c'è una barra dietro che vuole dire la sua."
 vince = "Silenzio in curva, per cortesia. Lei stridiva; io giravo pagina."
 perde = "Ha letto la strada meglio di me. Le farò la tessera."
+[pilota.collina]
+curve = 0.95
+sfida = "Quota del dosso: quarantasette metri sulla partenza. L'ho letto. Il resto lo provo."
+vince = "Capitolo chiuso. Lo riporti entro quattordici giorni."
+perde = "Interessante. C'era una nota a piè di pagina, e l'aveva letta lei."
 
 [[pilota]]
 id = "chris"
@@ -653,6 +764,11 @@ curve = 0.90
 sfida = "I freni li ho spurgati due volte. Se vuoi spurgo anche i tuoi: quassù servono."
 vince = "Liquido nuovo e ceppi registrati. Il tuo pedale invece va a fondo, vero? Domani, box tre."
 perde = "Quassù l'aria è poca e il carburatore ingrassa. L'ho capito in curva, senza cacciavite."
+[pilota.collina]
+curve = 0.92
+sfida = "Dopo il volo si frena, e subito. Le pastiglie nuove le hai messe, spero."
+vince = "Un colpo solo di freno, prima della curva. Il resto lo fanno le gomme."
+perde = "Hai frenato dopo di me, e in discesa. Passa in officina, che ti guardo i dischi."
 
 [[pilota]]
 id = "nina"
@@ -681,6 +797,11 @@ curve = 0.97
 sfida = "A Bakersfield è tutto piatto. Per imparare a girare sono venuta qui ogni notte, un anno intero."
 vince = "Il tempo l'ho scritto col gesso sulla roccia dell'ultimo tornante. Leggilo, scendendo."
 perde = "Ancora un tornante e ti prendevo. Ma la montagna finisce dove vuole lei."
+[pilota.collina]
+curve = 0.97
+sfida = "Mio padre lavorava a un pozzo come questi. A Bakersfield, prima delle corse. Partiamo."
+vince = "Questa era per lui. Tu hai corso bene."
+perde = "Hai vinto fra i miei pozzi. Me lo ricordo, io."
 
 [[pilota]]
 id = "rex"
@@ -709,6 +830,11 @@ curve = 0.88
 sfida = "Ti lascio il lato della valle. C'è un bel panorama, e a te serve qualcosa da guardare."
 vince = "La strada è stretta. In due non ci si stava."
 perde = "Nel '66 qui era tutto dritto. Ne sono quasi sicuro."
+[pilota.collina]
+curve = 0.93
+sfida = "L'ala serve a stare giù. Tu che cosa hai, per stare giù?"
+vince = "Dal '66. E non comincio su una collina che puzza di nafta."
+perde = "Il tabellone è rotto. Fallo guardare."
 
 [[pilota]]
 id = "charlie"
@@ -738,6 +864,11 @@ curve = 0.91
 sfida = "Questi tornanti li ho fatti col 22: quaranta persone in piedi, e una capra."
 vince = "In montagna si frena col motore. Lo spiego a tutti gli autisti. Annuiscono, e poi fumano."
 perde = "Hai saltato tutte le fermate, anche quella nel burrone. Al deposito un posto te lo trovo."
+[pilota.collina]
+curve = 0.93
+sfida = "Sul 41 un dosso così lo prendevo piano. C'erano sempre le uova della signora Pratt."
+vince = "Capolinea. Si scende dalla porta davanti."
+perde = "Se avessi fatto così col 41, la signora Pratt mi scriveva alla direzione."
 
 [[pilota]]
 id = "patty"
@@ -767,6 +898,11 @@ curve = 0.90
 sfida = "Le uscite di sicurezza sono due: a destra la roccia, a sinistra niente. Si parte."
 vince = "Qualche turbolenza in quota, atterraggio in orario. Il sacchetto è sotto il sedile."
 perde = "Ho servito il caffè dentro temporali più dritti di questa strada. Mi tolgo il cappellino."
+[pilota.collina]
+curve = 0.96
+sfida = "Si prega di allacciare le cinture. Durante il volo non sarà servito niente."
+vince = "Grazie per aver volato con noi. Il secondo posto è in fondo, vicino alla toilette."
+perde = "Il comandante oggi eri tu. Io però atterro meglio."
 
 [[pilota]]
 id = "jill"
@@ -796,6 +932,11 @@ curve = 0.96
 sfida = "Da quassù si vede casa mia. È quella con tutte le luci accese. Non c'è nessuno. Andiamo?"
 vince = "Il guardrail era a un dito. Finalmente qualcosa che mi tiene sveglia."
 perde = "Ho avuto paura di una curva. Io. Che meraviglia: ce n'è un'altra?"
+[pilota.collina]
+curve = 0.98
+sfida = "La metà di queste pompe è di mio zio. L'altra metà anche. Vediamo se mi diverto."
+vince = "Tre secondi in cui non mi sono annoiata. Rifacciamo."
+perde = "Ah. Mi hai battuta. Finalmente succede qualcosa."
 
 [[pilota]]
 id = "william"
@@ -825,6 +966,11 @@ curve = 0.75
 sfida = "Questa strada andrebbe stirata. Troppe pieghe. Ne parlo con papà."
 vince = "Polvere, resina, puzza di freni. Ti faccio avere un buono per il lavaggio a secco."
 perde = "Ho del rosso sulla fiancata. Barile, temo. Se ne occuperà qualcuno."
+[pilota.collina]
+curve = 0.76
+sfida = "Petrolio dappertutto. Sa quanto ci vuole a mandarlo via da una camicia? Io sì."
+vince = "Candido. Come nuovo. Ritiri giovedì."
+perde = "Ho una macchia. Lì, sul paraurti. E anche sull'orgoglio, ma quella va a freddo."
 
 [[pilota]]
 id = "sarge"
@@ -854,6 +1000,11 @@ curve = 0.74
 sfida = "Una pista che gira. Chi ha firmato il progetto? Va bene: cronometro pronto."
 vince = "Tempo registrato. Le curve le metto a verbale come ostacoli non segnalati."
 perde = "Il volante serve anche a questo, allora. Lo aggiungo all'inventario."
+[pilota.collina]
+curve = 0.80
+sfida = "In piano faccio il tempo giusto al decimo. Qui c'è una gobba. Non l'ho autorizzata."
+vince = "Tempo registrato, copia in triplice. La sua è la rosa."
+perde = "Il cronometro dice lei. Il cronometro non si discute."
 
 [[pilota]]
 id = "vega"
@@ -883,3 +1034,8 @@ curve = 0.98
 sfida = "Quassù si corre al buio. Io gli occhiali li tengo lo stesso."
 vince = "Hai frenato tu. La montagna non c'entra."
 perde = "C'era un ostacolo dove ieri non c'era. Non un barile: tu."
+[pilota.collina]
+curve = 1.00
+sfida = "Da qui si vede tutta la città. È mia quando i semafori sono verdi."
+vince = "Le ruote si sono staccate tutte e due le volte. Le tue sono scese prima."
+perde = "Hai tenuto giù più di me. Ci vediamo dove la strada è più larga."

@@ -9,6 +9,7 @@
 #include <stdexcept>
 
 #include "grafica/costa.hpp"
+#include "grafica/collina.hpp"
 #include "grafica/passo.hpp"
 #include "grafica/pista.hpp"
 #include "grafica/rumore.hpp"
@@ -26,6 +27,7 @@ float occhio_di_fianco(const Luogo& l, bool da_destra) { return l.ripresa().cors
 std::unique_ptr<Luogo> apri(const std::string& nome, const Percorso& p) {
     if (nome == "litoranea") return std::make_unique<Costa>(p, 1965);
     if (nome == "pista") return std::make_unique<Pista>(p, 1965);
+    if (nome == Collina::NOME) return std::make_unique<Collina>(Collina::leggi(DATI + "/luoghi"));
     if (Passo::e_un_passo(nome)) return std::make_unique<Passo>(Passo::giornata_di(nome, DATI + "/luoghi"));
     throw std::runtime_error("luogo sconosciuto «" + nome + "»");
 }
@@ -211,6 +213,8 @@ Fondo Mezzo::fondo() const {
     const float yaw = dir0 + F(st.imbardata), rel = yaw - q.dir, c = std::cos(rel), s = std::sin(rel);
     // pendenza e inclinazione della strada viste dall'auto, che può essere di traverso
     f.pendenza = q.pendenza * c + q.inclinazione * s, f.inclinazione = -q.pendenza * s + q.inclinazione * c;
+    const double k = static_cast<double>(p_.gobba(posto.s) * c * c);
+    f.curvatura = k;
     const auto& t = veicolo->scheda().telaio;
     for (std::size_t i = 0; i < 4; ++i) {
         const float px = F(i < 2 ? veicolo->braccio_ant() : -veicolo->braccio_post()), py = F((i % 2 == 0 ? 0.5 : -0.5) * (i < 2 ? t.carreggiata_ant : t.carreggiata_post));
@@ -219,6 +223,7 @@ Fondo Mezzo::fondo() const {
         if (a < p_.corsia + 0.08f) f.aderenza[i] = 1.0, f.quota[i] = 0.0035 * static_cast<double>(onda);
         else if (a < 5.6f) f.aderenza[i] = 0.62, f.quota[i] = 0.012 * static_cast<double>(onda) - 0.01;
         else f.aderenza[i] = 0.5, f.quota[i] = 0.03 * static_cast<double>(onda) - 0.03;
+        f.quota[i] += 0.5 * k * static_cast<double>(px * px);    // sul colmo le ruote stanno già più in basso del mezzo dell'auto
     }
     return f;
 }
@@ -241,6 +246,20 @@ ComandiGiocatore Mezzo::pilota_automatico(double velocita) const {
     const double errore = voluta - st.u;
     g.gas = std::clamp(0.25 + 0.6 * errore, 0.0, 1.0), g.freno = std::clamp(-0.22 * (errore + 0.8), 0.0, 0.8);
     return g;
+}
+
+float Mezzo::stacco() const {
+    const auto& st = veicolo->stato();
+    if (st.volo.aria <= 0) return 0;
+    const auto& sc = veicolo->scheda();
+    const float gira = std::cos(imbardata() - p_.in(posto.s).dir);
+    const double k = static_cast<double>(p_.gobba(posto.s) * gira * gira);
+    double su = 1e9;
+    for (std::size_t i = 0; i < 4; ++i) {                    // la ruota pende fin dove arriva la molla, poi viene su anche lei
+        const double x = i < 2 ? veicolo->braccio_ant() : veicolo->braccio_ant() - sc.telaio.passo, y = (i % 2 ? -0.5 : 0.5) * (i < 2 ? sc.telaio.carreggiata_ant : sc.telaio.carreggiata_post);
+        su = std::min(su, st.z - x * st.beccheggio + y * st.rollio - 0.5 * k * x * x - (i < 2 ? sc.ant.corsa : sc.post.corsa));
+    }
+    return F(std::max(0.0, su));
 }
 
 Posa Mezzo::a_terra() const {
@@ -280,7 +299,7 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
         rivale_->colloca(partenza + davanti, lancio);
     }
     io_.colloca(partenza, lancio);
-    passo_ = dynamic_cast<const Passo*>(luogo_.get());
+    passo_ = dynamic_cast<const Passo*>(luogo_.get()), collina_ = dynamic_cast<const Collina*>(luogo_.get()), versante_ = dynamic_cast<const Versante*>(luogo_.get());
     if (passo_)
         for (const auto& b : passo_->giornata().barili) {
             Barile x;
@@ -499,6 +518,8 @@ float Guida::centro_fianco() const {
     return io_.posto.s + std::lerp(std::clamp(2.4f + d * 0.5f, -3.8f, 4.2f), 2.0f, solo);     // un po' avanti: alla partenza il muso di chi sta dietro spunta
 }
 
+static constexpr float DIETRO_LA_LAMIERA = 4.6f;   // m dall'asse, sulla Collina: il guardrail sta a 5,75
+
 Sguardo Guida::sguardo() const {
     const V3 p = io_.a_terra().t;
     const auto& st = io_.veicolo->stato();
@@ -524,6 +545,10 @@ Sguardo Guida::sguardo() const {
     const float cd = std::cos(camera_dir_), sd = std::sin(camera_dir_), lato = (io_.posto.d - camera_d_);
     g.campo = {0, FASCIA_ALTA, LARGHEZZA_TELA, FASCIA_BASSA - FASCIA_ALTA}, g.focale = scala_sprite::FOCALE, g.dir = camera_dir_;
     g.pos = {c.x - cd * dist + sd * lato, c.y - sd * dist - cd * lato, quota + scala_sprite::QUOTA_ALTA};
+    if (collina_) {                                          // chi insegue resta fra i due guardrail, anche quando l'auto li sfiora
+        const float s_qui = io_.posto.s - dist, d = percorso_.proietta(g.pos.x, g.pos.y, s_qui).d, dentro = std::clamp(d, -DIETRO_LA_LAMIERA, DIETRO_LA_LAMIERA), dir = percorso_.in(s_qui).dir;
+        g.pos.x -= std::sin(dir) * (dentro - d), g.pos.y += std::cos(dir) * (dentro - d);
+    }
     const float pend = std::sin(q.pendenza) * std::cos(camera_dir_ - q.dir);
     g.pos.z -= pend * dist, g.orizzonte = 146 + g.focale * pend;
     return g;
@@ -548,23 +573,36 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     p.z = percorso_.in(m.posto.s).p.z - m.cade;
     auto q = g.proietta(p);
     if (q.lontano < 1.2f) return;
-    float ang = std::remainder(yaw - std::atan2(p.y - g.pos.y, p.x - g.pos.x), 2 * PIG);
+    float ang = std::remainder(yaw - std::atan2(p.y - g.pos.y, p.x - g.pos.x), 2 * PIG), curva = 0;
     if (vista_ == Inquadratura::fianco) {   // la strada è srotolata: conta solo quanto è lontano lungo e di traverso
         const float lato = da_destra() ? -1.0f : 1.0f, dist = lato * (occhio_di_fianco(*luogo_, da_destra()) - m.posto.d);
         if (dist < 1.5f) return;
-        q.misura = g.focale / dist, q.x = g.cx - lato * (m.posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + scala_sprite::QUOTA_BASSA * q.misura;
+        const auto gobba = luogo_->gobba(m.posto.s, centro_fianco());
+        q.misura = g.focale / dist, q.x = g.cx - lato * (m.posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + (scala_sprite::QUOTA_BASSA - gobba.su) * q.misura;
+        curva = lato * gobba.pende;                          // px in giù per ogni px verso destra
         ang = std::remainder(yaw - percorso_.in(m.posto.s).dir, 2 * PIG) + lato * PIG * 0.5f;
     }
     const auto s = m.sprite->scegli(alta, ang * 180 / PIG, q.misura);
     Posa_sprite posa{std::round(q.x), std::round(q.y), q.misura / s.misura, 0, fondo, false};
     if (std::abs(posa.scala - 1.0f) < 0.07f) posa.scala = 1.0f;
     const Tinte& tinte = m.ultimi.freno > 0.02 ? m.tinte_freno : m.tinte;
-    octane::incolla(t, *s.foglio, s.vista->ruote(m.cerchi, std::abs(st.u) > 6), posa, tinte, ombra_);
+    posa.pende = std::abs(curva) < 0.004f ? 0.0f : curva;
+    const auto& ruote = s.vista->ruote(m.cerchi, std::abs(st.u) > 6);
+    const float su = std::round(m.stacco() * q.misura);
+    if (su < 1) octane::incolla(t, *s.foglio, ruote, posa, tinte, ombra_);
+    else octane::incolla_ombra(t, *s.foglio, ruote, posa, ombra_);   // in volo l'ombra resta a terra, e le ruote no
     // la cassa sulle molle: su e giù, e inclinata a gradini. Da dietro si vede il rollio, di fianco il beccheggio
     const auto [z, becc] = m.assetto();
     const float roll = F(st.rollio), ca = std::cos(ang), sa = std::sin(ang);
+    const float limite = su < 1 ? 0.08f : 0.22f;
+    if (su >= 1) {                                           // in volo cassa e ruote sono una cosa sola: il muso resta su mentre la strada scende
+        static const Tinte SENZA = tinte_uguali();
+        const float terra = posa.y;
+        posa.y -= su, posa.pende = std::clamp(-becc * sa, -limite, limite) + curva;
+        octane::incolla(t, *s.foglio, ruote, posa, tinte, SENZA), posa.y = terra;
+    }
     posa.y -= std::round((z + becc * 1.35f * ca) * q.misura);
-    posa.pende = std::clamp(roll * ca - becc * sa, -0.08f, 0.08f);
+    posa.pende = std::clamp(roll * ca - becc * sa, -limite, limite) + curva;
     octane::incolla(t, *s.foglio, s.vista->scocca, posa, tinte, ombra_);
 }
 

@@ -118,7 +118,18 @@ Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e q
 - **Due pezzi di roccia uguali non stanno mai vicini.** Alberi, frenate, rappezzi e crepe nascono dal codice della strada: tornando sulla stessa si ritrova tutto al suo posto, in salita come in discesa.
 - Li dipingono `tools/stile/passo.py` (sprite) e `tools/stile/passo_sfondo.py` (fondali e tessiture).
 
-## 9. I volti
+## 9. La Collina
+
+![La salita fra i pozzi, prima del via](img/collina_salita.png)
+
+- **L'ora blu.** Il sole è già sotto: tutto è freddo e viola, e da destra arriva un filo arancio che accende solo gli orli. La luce calda la fanno lampade, falò e fiaccole.
+- **La sorpresa è costruita.** In salita si vedono solo asfalto e cielo; la città è dipinta sotto l'orizzonte e compare tutta insieme oltre il dosso.
+- **Il terreno si dipinge come quello del Passo**, con lo stesso codice.
+- **In volo l'ombra resta a terra.** Lo sprite si stacca, le ruote pendono, il muso resta alto. Di fianco la strada si incurva davvero sotto l'auto.
+- **I pozzi sono di una compagnia inventata**, come tutte le insegne. Le pompe si muovono in otto disegni, le cifre del tabellone le scrive il gioco.
+- Li dipingono `tools/stile/collina.py` e `tools/stile/collina_sfondo.py`.
+
+## 10. I volti
 
 ![I trentuno rivali, dal più lento al più veloce](img/piloti.png)
 
@@ -126,13 +137,13 @@ Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e q
 
 Busti di 168 × 164 pixel, trentuno piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
-## 10. I libretti
+## 11. I libretti
 
 ![I due documenti sul tavolo](img/pista_libretto.png)
 
 In California il certificato di proprietà era rosa: da lì «pink slip». I due fogli usano la rampa `VERNICE_C`, libera nel garage perché le seconde tinte passano ai colori fissi. La foto è lo sprite dell'auto. La firma nasce dal nome del pilota, sempre uguale; quella di chi gioca manca, perché tocca a lui.
 
-## 11. Il taccuino e gli obiettivi
+## 12. Il taccuino e gli obiettivi
 
 ![Le pagine del taccuino](img/taccuino.png)
 
@@ -140,7 +151,7 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 
 ![Le icone degli obiettivi](img/obiettivi.png)
 
-## 12. La schermata dei comandi
+## 13. La schermata dei comandi
 
 - **Il pad è un oggetto**, disegnato come i pezzi dell'officina: tredici fogge, una per famiglia, con la plastica che prende luce e la zigrinatura delle impugnature. Non è un'icona.
 - **Si muove con quello vero.** Levette, grilletti e tasti sono pezzi separati del foglio: le levette si spostano, i grilletti affondano quanto li si preme, un tasto premuto si accende.
@@ -148,8 +159,8 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 - **Nessun logo.** Le fogge ricordano i modelli veri, i marchi non si copiano.
 - Fogli rifatti da `tools/stile/pad.py`.
 
-## 13. Da correggere
+## 14. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
-- Esiste solo il tramonto.
+- Esistono solo il tramonto e, sulla Collina, l'ora blu.
 - Sul Passo la luce sulla roccia arriva sempre da destra, anche quando il sole è dall'altra parte.

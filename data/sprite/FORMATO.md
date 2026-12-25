@@ -68,6 +68,12 @@ Una codifica aritmetica che indovina ogni pixel da quelli già letti: i vicini, 
 - `passo_parapetto.png`, 1024 × 180: otto metri di muretto a 128, 64, 32 e 16 pixel per metro, dalle righe 0, 96, 144 e 168.
 - Fondali e tessiture li fa `tools/stile/passo_sfondo.py`.
 
+## Collina
+
+- `collina.png` e `.fgl`: pompe a bilanciere, torri, serbatoi, tubi, baracca, cartelli, tabellone, gente e chi dà il via con la lanterna. Ogni cosa parte dal gradino più grande che si vede davvero dalla strada: se in `collina.cpp` la si avvicina, va allargata la sua fetta di `MISURE` in `tools/stile/collina.py`.
+- La finestra del `tabellone` è vuota: le cifre le scrive il gioco. In metri dal piede va da −1,50 a +1,50 di traverso e da 1,60 a 2,44 in altezza.
+- `collina_cielo.png`, 5120 × 300, e `collina_valle.png`, 5120 × 220: stesse regole di quelli del Passo. La città, il porto e i monti sono qui. Li fa `tools/stile/collina_sfondo.py`. Il terreno usa le tessiture del Passo e della Litoranea.
+
 ## Volti: piloti e venditori
 
 - `piloti.png` e `.fgl`: `<id>_<umore>`, con umore `serio`, `ride`, `storto`, `chiusi` o `parla`. 168 × 164 pixel, misura 1. `<id>_fondo` è il posto dove sta, 168 × 166.
@@ -111,6 +117,14 @@ python3 tools/stile/passo.py
 
 ```bash
 python3 tools/stile/passo_sfondo.py
+```
+
+```bash
+python3 tools/stile/collina.py
+```
+
+```bash
+python3 tools/stile/collina_sfondo.py
 ```
 
 ```bash

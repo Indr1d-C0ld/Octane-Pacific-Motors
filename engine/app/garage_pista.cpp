@@ -394,20 +394,22 @@ void Garage::ritratto(Tela& t, const Rivale& r, const Esemplare& lei, const std:
 }
 
 // Chi si può sfidare, sette alla volta con chi è scelto in mezzo; l'ultima casella è sempre il cronometro
-void Garage::fila(Tela& t, bool passo) {
-    const auto vinto = [&](const Rivale& x) { return passo ? partita_.diario.di("", "passo_vinte:" + x.id) > 0 : partita_.battuto(x.id); };
-    const auto borsa = [&](const Rivale& x) { return passo ? x.colletta() : x.borsa; };
+void Garage::fila(Tela& t) {
+    const std::string luogo = dove();
+    const bool lassu = !luogo.empty();
+    const auto vinto = [&](const Rivale& x) { return lassu ? partita_.diario.di("", luogo + "_vinte:" + x.id) > 0 : partita_.battuto(x.id); };
+    const auto borsa = [&](const Rivale& x) { return lassu ? x.colletta(luogo) : x.borsa; };
     const int n = static_cast<int>(piloti_.size()) + 1, visti = std::min(n - 1, 7), primo = std::clamp(static_cast<int>(chi_) - visti / 2, 0, n - 1 - visti);
     for (int k = 0; k <= visti; ++k) {
         const int i = k < visti ? primo + k : n - 1;
         const Rettangolo c{16 + k * 117, 408, 111, 42};
         const bool qui = static_cast<std::size_t>(i) == chi_, crono = i == n - 1, fatto = !crono && vinto(piloti_[static_cast<std::size_t>(i)]);
         const auto l = crono ? partita_.libretti.end() : partita_.libretti.find(piloti_[static_cast<std::size_t>(i)].id);
-        const bool tua = !passo && l != partita_.libretti.end() && !l->second.presi.empty();
+        const bool tua = !lassu && l != partita_.libretti.end() && !l->second.presi.empty();
         t.rettangolo_pieno(c.x, c.y, c.w, c.h, qui ? tinta::BOTTIGLIA : tinta::NOTTE);
         if (qui) t.cornice(c.x, c.y, c.w, c.h, tinta::TURCHESE), t.cornice(c.x + 1, c.y + 1, c.w - 2, c.h - 2, tinta::TURCHESE);
         doppio_.disegna(t, c.x + 9, c.y + 7, crono ? "DA SOLI" : piloti_[static_cast<std::size_t>(i)].nome, qui ? tinta::AVORIO : tinta::SABBIA);
-        piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? (passo ? "LA STRADALE" : "CRONOMETRO") : tua ? "HA LA TUA AUTO" : (passo ? "COLLETTA $" : "BORSA $") + std::to_string(borsa(piloti_[static_cast<std::size_t>(i)]) / (fatto ? 4 : 1)), tua ? tinta::ARANCIO : tinta::GRIGIO);
+        piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? (stanza_ == Stanza::collina ? "CAPOSQUADRA" : lassu ? "LA STRADALE" : "CRONOMETRO") : tua ? "HA LA TUA AUTO" : (lassu ? "COLLETTA $" : "BORSA $") + std::to_string(borsa(piloti_[static_cast<std::size_t>(i)]) / (fatto ? 4 : 1)), tua ? tinta::ARANCIO : tinta::GRIGIO);
         if (fatto) t.rettangolo_pieno(c.x + c.w - 11, c.y + 6, 5, 5, tinta::VERDE);
         if (!scontrino_ && !cronaca_) zona(c, [this, i] { chi_ = static_cast<std::size_t>(i), parla_da_ = tempo_; });
     }
@@ -461,7 +463,7 @@ void Garage::disegna_pista(Tela& t) {
     }
     if (scontrino_) scontrino(t);
 
-    fila(t, false);
+    fila(t);
     if (scontrino_) return zona({0, SCENA, W, ALTEZZA_TELA - SCENA}, [this] { premi(Tasto::conferma); }), aiuto(t, "{conferma} CONTINUA");
     if (r) {
         const int massimo = tetto(), messi = posta(), scelta = scelta_posta();

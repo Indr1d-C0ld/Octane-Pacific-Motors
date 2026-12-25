@@ -15,6 +15,17 @@ bool sinistra(int i) { return i == AS || i == PS; }
 // Gomme inclinate dai semiassi oscillanti. Gradi C, da tele incrociate
 constexpr double SPINTA_CAMPANATURA = 0.20;   // un radiante di inclinazione spinge come questo di deriva
 constexpr double PERDITA_CAMPANATURA = 0.70;  // aderenza persa per radiante, quando la gomma è coricata dalla parte sbagliata
+
+// Una ricaduta forte finisce i tamponi e schiaccia le gomme fino al cerchio: lì toccano anche i longheroni. Gradi C
+constexpr double SCHIACCIATO = 0.035;         // m oltre la fine della corsa: più in là tampone e gomma non restituiscono tutto
+constexpr double RESA_TAMPONE = 0.45;
+constexpr double GOMMA_A_TERRA = 0.09;        // m oltre la fine della corsa
+constexpr double LUCE = 0.24;                 // m sotto i paraurti, ad auto ferma
+constexpr double DURO = 6.0e5;                // N/m per angolo
+constexpr double BOTTA_CHE_STORCE = 25.0e3;   // N su una ruota davanti
+constexpr double SOBBALZO = 0.03;             // s: sotto, le ruote hanno solo saltellato
+constexpr double RITORNO = 0.15;              // la parte che torna indietro: il resto piega e raschia
+constexpr double RIBALTATA = 32.0 * PI / 180.0;   // il modello non sa capottare: beccheggio e rollio si fermano qui
 }  // namespace
 
 Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(s_.motore), liquidi_(s_.liquidi, motore_) {
@@ -29,6 +40,7 @@ Veicolo::Veicolo(Scheda scheda, double carico) : s_(std::move(scheda)), motore_(
     if (s_.post.semiasse > 0.0) s_.post.centro_rollio = s_.gomme.raggio / s_.post.semiasse * t.carreggiata_post / 2.0;
     const double non_sospesa = 4.0 * s_.gomme.massa_ruota + (s_.post.rigido ? 70.0 : 35.0) + (s_.ant.rigido ? 45.0 : 25.0);
     massa_cassa_ = massa_ - non_sospesa;
+    for (int i = 0; i < 4; ++i) appesa_[i] = s_.gomme.massa_ruota + (davanti(i) ? (s_.ant.rigido ? 45.0 : 25.0) : (s_.post.rigido ? 70.0 : 35.0)) / 2.0;
     const double scala = massa_ / t.massa;
     // Stime dalle misure esterne, per un'auto a motore anteriore: raggi d'inerzia proporzionali agli ingombri
     jz_ = (t.inerzia_imbardata > 0.0 ? t.inerzia_imbardata : t.massa * t.passo * t.lunghezza * 0.23) * scala;
@@ -105,6 +117,7 @@ void Veicolo::lancia(double velocita, int marcia) {
     st_.v = st_.r = 0.0;
     st_.marcia = marcia;
     st_.cambiata = 0.0;
+    posata_ = false;
     for (StatoRuota& r : st_.ruote) {
         r.omega = velocita / s_.gomme.raggio;
         r.gomma.scorrimento = r.gomma.deriva = 0.0;
@@ -135,7 +148,9 @@ void Veicolo::passo(const Comandi& c, const Fondo& f, std::span<const Barriera> 
         st_.omega_motore = std::max(st_.omega_motore, s_.motore.omega_minimo);
     }
     const double consumati = st_.carburante;
+    if (!posata_) quota_prec_ = f.quota;
     for (int i = 0; i < SOTTOPASSI; ++i) sottopasso(c, f, barriere, PASSO / SOTTOPASSI);
+    quota_prec_ = f.quota;
     liquidi_.avanza(st_.liquidi, {st_.omega_motore, st_.carburante - consumati, st_.u, f.ambiente, st_.sovrapressione}, motore_, PASSO);
     if (st_.liquidi.benzina <= 0.0) st_.acceso = false;
     st_.tempo += PASSO;
@@ -222,6 +237,41 @@ void Veicolo::colpisci(const ForzaUrto& f, double h) {
     st_.vbeccheggio += h * f.my / jy_;
 }
 
+void Veicolo::batti_sotto(int i, double botta) {
+    const auto gradi = [](double n) { return 0.5 * std::clamp(n / BOTTA_CHE_STORCE - 1.0, 0.0, 4.0); };
+    double& prima = botta_prec_[i];
+    if (botta > prima) {   // come negli urti: il danno cresce con il colpo, e i bracci piegati aprono le ruote
+        double& a = st_.urto.storta[i];
+        a = std::clamp(a + (sinistra(i) ? 1.0 : -1.0) * (gradi(botta) - gradi(prima)) * PI / 180.0, -STORTA_MASSIMA, STORTA_MASSIMA);
+        prima = botta;
+    } else if (botta <= 0.0) prima = 0.0;
+}
+
+void Veicolo::segna_volo(double h) {
+    StatoVolo& w = st_.volo;
+    double carico = 0.0;
+    for (const StatoRuota& r : st_.ruote) carico += r.carico;
+    if (carico > 0.0) {
+        if (w.aria >= SOBBALZO) {   // la prima ruota che tocca
+            ++w.voli;
+            w.durata = w.aria;
+            w.metri = st_.percorso - stacco_percorso_;
+            w.altezza = cima_ - stacco_z_;
+            w.ricaduta = std::max(0.0, -st_.vz);
+            w.picco_g = 0.0;
+        }
+        w.aria = 0.0;
+        if (w.voli > 0) w.picco_g = std::max(w.picco_g, carico / (massa_ * GRAVITA));
+        return;
+    }
+    if (w.aria <= 0.0) {
+        stacco_z_ = cima_ = st_.z;
+        stacco_percorso_ = st_.percorso;
+    }
+    w.aria += h;
+    cima_ = std::max(cima_, st_.z);
+}
+
 void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barriera> barriere, double h) {
     const DatiTelaio& t = s_.telaio;
     const DatiGomme& g = s_.gomme;
@@ -232,11 +282,17 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
     const double meta = std::clamp(c.sterzo, -s_.sterzo.angolo_massimo, s_.sterzo.angolo_massimo);
     st_.sterzo += std::clamp(meta - st_.sterzo, -lento, lento);
 
+    // La strada che cambia pendenza accelera in verticale e gira: gli assi dell'auto le vanno dietro, la massa no
+    const double solleva = st_.u * st_.u * f.curvatura, giro = st_.u * f.curvatura;   // m/s² e rad/s, negativi su un dosso
+    if (posata_) st_.vbeccheggio += giro - giro_strada_;
+    giro_strada_ = giro;
+    posata_ = true;
+
     // Carichi verticali: molle, smorzatori, barre e trasferimenti che passano dai bracci
     std::array<double, 4> px{a_, a_, -b_, -b_}, py{t.carreggiata_ant / 2, -t.carreggiata_ant / 2, t.carreggiata_post / 2, -t.carreggiata_post / 2};
-    std::array<double, 4> comp{}, spinta{};
+    std::array<double, 4> comp{}, spinta{}, appoggio{};      // appoggio: quel che la molla, con l'ammortizzatore, lascia premere a terra
     for (int i = 0; i < 4; ++i) comp[i] = f.quota[i] - (st_.z - px[i] * st_.beccheggio + py[i] * st_.rollio);
-    double fx_tot = 0.0;
+    double fx_tot = 0.0, sotto = 0.0;
     std::array<double, 2> fy_asse{};
     for (int i = 0; i < 4; ++i) {
         const double d = davanti(i) ? st_.sterzo : 0.0;
@@ -249,13 +305,23 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
         const double vel = (comp[i] - compressione_prec_[i]) / h;
         const int altra = sinistra(i) ? i + 1 : i - 1;
         double forza = k * comp[i] + as.barra * (comp[i] - comp[altra]);
-        forza += vel * (vel > 0.0 ? as.smorz_compressione : as.smorz_estensione);
         const double oltre = std::abs(comp[i]) - as.corsa;
-        if (oltre > 0.0) forza += segno(comp[i]) * oltre * std::min(k * 8.0, g.rigidezza);   // tampone, poi la gomma
+        double tampone = oltre > 0.0 ? segno(comp[i]) * oltre * std::min(k * 8.0, g.rigidezza) : 0.0;   // poi la gomma
+        if (vel < 0.0 && comp[i] > as.corsa + SCHIACCIATO) tampone -= (1.0 - RESA_TAMPONE) * (oltre - SCHIACCIATO) * std::min(k * 8.0, g.rigidezza);
+        // La quota cambia una volta per passo e l'ammortizzatore ne sente il gradino; per sapere se la ruota si stacca conta la velocità vera
+        const double sale = (f.quota[i] - quota_prec_[i]) / PASSO - (st_.vz - px[i] * st_.vbeccheggio + py[i] * st_.vrollio);
+        const double a_terra = comp[i] - as.corsa - GOMMA_A_TERRA;
+        const double botta = a_terra > 0.0 ? DURO * a_terra * (vel > 0.0 ? 1.0 : RITORNO) : 0.0;
+        sotto += botta;
+        if (davanti(i)) batti_sotto(i, botta);
+        appoggio[i] = forza + tampone + std::min(0.0, sale) * as.smorz_estensione;
+        forza += vel * (vel > 0.0 ? as.smorz_compressione : as.smorz_estensione);
+        if (oltre > 0.0) forza += tampone + botta;
         spinta[i] = forza;
         st_.ruote[i].compressione = comp[i];
     }
     compressione_prec_ = comp;
+    st_.volo.sotto = sotto;
     const double h_asse = (s_.ant.centro_rollio * b_ + s_.post.centro_rollio * a_) / t.passo;
     // Le balestre dietro reggono la coda solo se la spinta passa di lì
     const double spinge = !motrice(PS) ? 0.0 : motrice(AS) ? 0.5 * s_.post.antiaffondamento : s_.post.antiaffondamento;
@@ -275,14 +341,23 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
         }
     const double q = 0.5 * f.densita_aria * st_.u * std::abs(st_.u);
     std::array<double, 4> carico{};
+    double massa_mossa = massa_cassa_;
     for (int i = 0; i < 4; ++i) {
         const double lato = sinistra(i) ? 1.0 : -1.0;
         const double trasf_y = davanti(i) ? fy_asse[0] * s_.ant.centro_rollio / t.carreggiata_ant
                                           : fy_asse[1] * s_.post.centro_rollio / t.carreggiata_post - torsione;
         const double di_lato = !davanti(i) && s_.post.semiasse > 0.0 ? alza[i - PS] : -lato * trasf_y;
-        carico[i] = std::max(0.0, statico_[i] * cosp + spinta[i] + di_lato + (davanti(i) ? -0.5 : 0.5) * trasf_x);
+        const double fermo = statico_[i] * cosp + appesa_[i] * solleva, trasf = (davanti(i) ? -0.5 : 0.5) * trasf_x;
+        carico[i] = std::max(0.0, fermo + spinta[i] + di_lato + trasf);
+        if (fermo + appoggio[i] + di_lato + trasf <= 0.0) {   // la strada non tira: la ruota si stacca e resta appesa alla cassa, che la porta con sé
+            spinta[i] = -(fermo + di_lato + trasf);
+            carico[i] = 0.0;
+            massa_mossa += appesa_[i];
+            st_.ruote[i].compressione = std::max(comp[i], -(davanti(i) ? s_.ant : s_.post).corsa);
+        }
         st_.ruote[i].carico = carico[i];
     }
+    segna_volo(h);
 
     // Gomme
     std::array<double, 4> resistente{}, freno{}, rotola{};
@@ -381,11 +456,22 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
     const double port_ant = q * s_.aero.area * s_.aero.cz_ant, port_post = q * s_.aero.area * s_.aero.cz_post;
     double somma = port_ant + port_post, my = -px[AS] * port_ant - px[PS] * port_post, mx = 0.0;
     for (int i = 0; i < 4; ++i) {
-        somma += spinta[i];
-        mx += py[i] * spinta[i];
-        my -= px[i] * spinta[i];
+        const double cassa = spinta[i] - (statico_[i] / GRAVITA - appesa_[i]) * solleva;   // con la sua parte di cassa, che non segue la strada
+        somma += cassa;
+        mx += py[i] * cassa;
+        my -= px[i] * cassa;
     }
-    mx += fy_gomme * (t.baricentro - h_asse) + massa_cassa_ * GRAVITA * (t.baricentro - h_asse) * st_.rollio;
+    const double pesa = st_.volo.aria > 0.0 ? 0.0 : GRAVITA + solleva;   // in volo niente la tiene, e niente la rovescia
+    for (const int i : {AS, PS}) {   // muso o coda sull'asfalto, quando l'auto ricade di punta
+        const double lungo = sagoma_.x[davanti(i) ? MUSO_S : CODA_S];
+        const double entra = 0.5 * (f.quota[i] + f.quota[i + 1]) - st_.z + lungo * st_.beccheggio - LUCE;
+        if (entra <= 0.0) continue;
+        const double n = 2.0 * DURO * entra * (lungo * st_.vbeccheggio > st_.vz ? 1.0 : RITORNO);
+        st_.volo.sotto += n;
+        somma += n;
+        my -= lungo * n;
+    }
+    mx += fy_gomme * (t.baricentro - h_asse) + massa_cassa_ * pesa * (t.baricentro - h_asse) * st_.rollio;
     if (s_.post.rigido) mx += albero_post_;
     if (s_.post.semiasse > 0.0) {
         for (const int i : {PS, PD}) {
@@ -398,12 +484,19 @@ void Veicolo::sottopasso(const Comandi& c, const Fondo& f, std::span<const Barri
     mx += botta.mx;
     my -= fx_tot * t.baricentro * (1.0 - rigido_long);
     my += botta.my;
-    st_.vz += h * somma / massa_cassa_;
+    st_.vz += h * somma / massa_mossa;
     st_.vrollio += h * mx / jx_;
     st_.vbeccheggio += h * my / jy_;
     st_.z += h * st_.vz;
     st_.rollio += h * st_.vrollio;
     st_.beccheggio += h * st_.vbeccheggio;
+    const auto ferma = [](double& angolo, double& gira) {
+        if (std::abs(angolo) <= RIBALTATA) return;
+        angolo = segno(angolo) * RIBALTATA;
+        gira = 0.0;
+    };
+    ferma(st_.beccheggio, st_.vbeccheggio);
+    ferma(st_.rollio, st_.vrollio);
 }
 
 }  // namespace octane

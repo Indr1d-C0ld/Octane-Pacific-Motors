@@ -149,8 +149,38 @@ Rilievo::Rilievo(const Percorso& p, std::uint32_t seme, float monte, const std::
     x1_ -= 1.01f, y1_ -= 1.01f;                              // l'ultima fila serve solo a sfumare
 }
 
+Rilievo::Rilievo(const Percorso& p, float margine, const Forma& forma) {
+    x0_ = y0_ = 1e9f, x1_ = y1_ = -1e9f;
+    for (float s = 0; s <= p.lunghezza(); s += 1) {
+        const V3 q = p.in(s).p;
+        x0_ = std::min(x0_, q.x), y0_ = std::min(y0_, q.y), x1_ = std::max(x1_, q.x), y1_ = std::max(y1_, q.y);
+    }
+    x0_ = std::floor(x0_ - margine), y0_ = std::floor(y0_ - margine), x1_ = std::ceil(x1_ + margine), y1_ = std::ceil(y1_ + margine);
+    larga_ = static_cast<std::size_t>(x1_ - x0_) + 1, alta_ = static_cast<std::size_t>(y1_ - y0_) + 1;
+    celle_.resize(larga_ * alta_);
+    for (std::size_t iy = 0; iy < alta_; ++iy) {
+        const float y = y0_ + static_cast<float>(iy);
+        float vicino = 1e18f, s = 0;                         // la strada più vicina all'inizio della fila; poi si segue
+        for (float q = 0; q <= p.lunghezza(); q += 8) if (const V3 w = p.in(q).p; (w.x - x0_) * (w.x - x0_) + (w.y - y) * (w.y - y) < vicino) vicino = (w.x - x0_) * (w.x - x0_) + (w.y - y) * (w.y - y), s = q;
+        for (std::size_t ix = 0; ix < larga_; ++ix) {
+            const float x = x0_ + static_cast<float>(ix);
+            const Percorso::Posto q = p.proietta(x, y, s);
+            s = q.s;
+            Cella& c = celle_[iy * larga_ + ix];
+            const V3 w = p.in(s).p;                          // oltre i due capi la strada finisce: conta la distanza vera
+            const float d = std::copysign(std::hypot(x - w.x, y - w.y), q.d);
+            forma(c, x, y, s, d);
+            if (std::abs(d) < VICINO && s > 0 && s < p.lunghezza()) c.s = s, c.d = d;
+        }
+    }
+    fianchi_[0].resize(1), fianchi_[1].resize(1);
+    quote_.reserve(celle_.size());
+    for (const Cella& c : celle_) quote_.push_back(c.z);
+    x1_ -= 1.01f, y1_ -= 1.01f;
+}
+
 float Rilievo::distanza(float x, float y) const {
-    if (!dentro(x, y)) return 1e6f;
+    if (!dentro(x, y) || lontana_.empty()) return 1e6f;
     return lontana_[static_cast<std::size_t>((y - y0_) / MAGLIA) * rada_ + static_cast<std::size_t>((x - x0_) / MAGLIA)];
 }
 

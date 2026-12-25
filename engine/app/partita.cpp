@@ -618,16 +618,16 @@ Incasso Partita::corsa(const std::string& rivale, int borsa, int posta, bool vin
     return i;
 }
 
-Incasso Partita::corsa_sul_passo(const std::string& rivale, int colletta, int posta, bool vinta, bool arrivata) {
+Incasso Partita::corsa_su(const std::string& luogo, const std::string& rivale, int colletta, int posta, bool vinta, bool arrivata) {
     Incasso i;
-    i.prima_volta = vinta && diario.di("", "passo_vinte:" + rivale) == 0;
+    i.prima_volta = vinta && diario.di("", luogo + "_vinte:" + rivale) == 0;
     i.borsa = i.prima_volta ? colletta : vinta ? colletta / 4 : arrivata ? PRESENZA : 0;
     i.posta = vinta ? posta : -std::min(posta, cassa);
     cassa += i.totale();
-    conta(vinta ? "passo_vinte" : "passo_perse"), conta((vinta ? "passo_vinte:" : "passo_perse:") + rivale), conta("incassi", std::max(0, i.totale()));
-    double& di_fila = diario.conti["passo_vinte_fila"];
+    conta(vinta ? luogo + "_vinte" : luogo + "_perse"), conta((vinta ? luogo + "_vinte:" : luogo + "_perse:") + rivale), conta("incassi", std::max(0, i.totale()));
+    double& di_fila = diario.conti[luogo + "_vinte_fila"];
     di_fila = vinta ? di_fila + 1 : 0;
-    diario.primato("", "passo_serie_max", di_fila), diario.primato("", "cassa_max", cassa), passa_giorno();
+    diario.primato("", luogo + "_serie_max", di_fila), diario.primato("", "cassa_max", cassa), passa_giorno();
     return i;
 }
 

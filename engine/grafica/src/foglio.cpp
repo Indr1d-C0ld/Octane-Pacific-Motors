@@ -19,7 +19,9 @@ Tinte tinte_uguali() {
     return t;
 }
 
-void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra) {
+namespace {
+template <bool SOLO_OMBRA>
+void stendi(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra) {
     const Rettangolo& r = t.ritaglio();
     const float s = p.scala, inv = 1.0f / s;
     // Da pixel dello schermo a pixel del disegno si passa contando dall'ancora: così gli strati di una stessa vista, ritagliati ognuno per conto suo, restano a registro a ogni scala
@@ -46,8 +48,8 @@ void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p
         dritta = dritta && giu[k] == 0;
     }
     const auto pixel = [&](std::uint8_t& d, std::uint8_t c) {
-        if (c > 1) d = tinte[c];
-        else if (c == 1) d = ombra[d];
+        if (c == 1) d = ombra[d];
+        else if (!SOLO_OMBRA && c > 1) d = tinte[c];
     };
     const std::int16_t* fondi = t.fondi();
     if (fondi && std::all_of(fondi + xa, fondi + xb, [&](int q) { return q <= y0 - 32; })) return;   // tutto dietro il terreno
@@ -73,6 +75,13 @@ void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p
         for (int y = std::max(r.y, y0 + giu[k]), yb = std::min({fondo, y1 + giu[k], fondi ? static_cast<int>(fondi[x]) : 1 << 20}); y < yb; ++y)
             pixel(t.riga(y)[x], f.at(col[k], v.y + std::clamp(riga(y - giu[k]), 0, v.h - 1)));
     }
+}
+}  // namespace
+
+void incolla(Tela& t, const Immagine& f, const Vignetta& v, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra) { stendi<false>(t, f, v, p, tinte, ombra); }
+
+void incolla_ombra(Tela& t, const Immagine& f, const std::vector<Vignetta>& strati, const Posa_sprite& p, const Tinte& ombra) {
+    for (const Vignetta& v : strati) stendi<true>(t, f, v, p, ombra, ombra);
 }
 
 void incolla(Tela& t, const Immagine& f, const std::vector<Vignetta>& strati, const Posa_sprite& p, const Tinte& tinte, const Tinte& ombra) {

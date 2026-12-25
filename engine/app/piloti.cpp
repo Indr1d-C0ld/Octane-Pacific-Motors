@@ -58,10 +58,14 @@ std::vector<Rivale> carica_piloti(const std::string& percorso) {
         r.riserva = esemplare(*s, (*s)["auto"].value_or(std::string{}), (*s)["colore"].value_or(std::string{}));
         r.ha_la_tua = testo("ha_la_tua"), r.rivuole = testo("rivuole"), r.prende = testo("prende"), r.cede = testo("cede");
         r.mano = {numero("stacco_s", 0, 2), numero("incerto_s", 0, 0.5), numero("giri", 0.4, 1.6), numero("piede", 0, 1)};
-        const auto* alto = q["passo"].as_table();
-        if (!alto) throw std::runtime_error(percorso + ": al pilota «" + r.id + "» manca passo");
-        r.monte = {(*alto)["curve"].value_or(0.0), (*alto)["sfida"].value_or(std::string{}), (*alto)["vince"].value_or(std::string{}), (*alto)["perde"].value_or(std::string{})};
-        if (!(r.monte.curve >= 0.7 && r.monte.curve <= 1.0) || r.monte.sfida.empty() || r.monte.vince.empty() || r.monte.perde.empty()) throw std::runtime_error(percorso + ": «" + r.id + "», passo: curve va da 0,70 a 1,00 e servono sfida, vince e perde");
+        const auto lassu = [&](const char* luogo) {
+            const auto* alto = q[luogo].as_table();
+            if (!alto) throw std::runtime_error(percorso + ": al pilota «" + r.id + "» manca " + luogo);
+            const Rivale::Lassu x{(*alto)["curve"].value_or(0.0), (*alto)["sfida"].value_or(std::string{}), (*alto)["vince"].value_or(std::string{}), (*alto)["perde"].value_or(std::string{})};
+            if (!(x.curve >= 0.7 && x.curve <= 1.0) || x.sfida.empty() || x.vince.empty() || x.perde.empty()) throw std::runtime_error(percorso + ": «" + r.id + "», " + luogo + ": curve va da 0,70 a 1,00 e servono sfida, vince e perde");
+            return x;
+        };
+        r.monte = lassu("passo"), r.colle = lassu("collina");
         r.borsa = static_cast<int>(numero("borsa", 0, 10000)), r.servono = q["servono"].value_or(0);
         v.push_back(std::move(r));
     }

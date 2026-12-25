@@ -1,4 +1,4 @@
-#include "grafica/luogo.hpp"
+#include "grafica/terreno.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -10,6 +10,24 @@ void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8
     if (a > b) std::swap(a, b);
     const int x0 = std::max(c.x, static_cast<int>(std::lround(std::max(a, -1e6f)))), x1 = std::min(c.x + c.w, static_cast<int>(std::lround(std::min(b, 1e6f))));
     if (x1 > x0) std::fill(r + x0, r + x1, col);
+}
+
+Tinte velate(const Palette& pal, const std::array<float, 3>& lume, const std::array<float, 3>& aria, float velo) {
+    Tinte t = tinte_uguali();
+    for (int i = 16; i < 256; ++i) {
+        if (i / 16 >= VERNICE_A && i / 16 <= VERNICE_C) continue;
+        const Rgb c = pal.rgb(i);
+        std::array<float, 3> v{};
+        for (std::size_t q = 0; q < 3; ++q) v[q] = mescola(std::min(255.0f, static_cast<float>(c[q]) * lume[q]), aria[q], velo);
+        float vicino = 1e18f;
+        for (int j = 16; j < 256; ++j) {
+            if (j / 16 >= VERNICE_A && j / 16 <= VERNICE_C) continue;
+            const Rgb w = pal.rgb(j);
+            const float dr = v[0] - static_cast<float>(w[0]), dg = v[1] - static_cast<float>(w[1]), db = v[2] - static_cast<float>(w[2]), e = 0.35f * dr * dr + 0.5f * dg * dg + 0.25f * db * db;
+            if (e < vicino) vicino = e, t[static_cast<std::size_t>(i)] = static_cast<std::uint8_t>(j);
+        }
+    }
+    return t;
 }
 
 void stendi_fondale(Tela& t, const Immagine& f, const Sguardo& g, float sole, bool sotto) {

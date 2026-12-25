@@ -134,7 +134,7 @@ La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in
 
 ## Il simulatore in lavorazione
 
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio, il [**Passo**](#il-passo) con i suoi tornanti, trentuno rivali da battere in tutti e due i posti e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono trenta, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [90 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora Collina, Passo Alto, Acquedotto e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
+OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio, il [**Passo**](#il-passo) con i suoi tornanti, la [**Collina**](#la-collina) con il suo dosso, trentuno rivali da battere in tutti e tre i posti e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono trenta, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [90 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora Passo Alto, Acquedotto e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
@@ -142,7 +142,7 @@ OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. 
 
 ![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford Tudor del 1932 alla ringhiera](docs/img/garage.png)
 
-Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista o sul Passo, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
+Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista, sul Passo o sulla Collina, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
@@ -192,8 +192,8 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi, auto comprate e vendute.
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
-- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
-- **787 obiettivi**: centosettantuno serie in bronzo, argento, oro e platino, più centotré imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo o sulla Collina con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
+- **851 obiettivi**: centottantatré serie in bronzo, argento, oro e platino, più centodiciannove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -333,7 +333,7 @@ Milletrecentocinquanta metri di montagna con novanta metri di dislivello, da far
 - **I rivali guidano davvero**, con la stessa fisica: scelgono la linea, frenano prima dei tornanti, schivano i barili, si mettono in coda se la strada è occupata.
 - **I barili sono oggetti**, non trappole. Quelli rossi sono vuoti e rotolano via; quelli azzurri sono pieni d'acqua, 175 chili, e accartocciano il muso.
 - **Guardrail e parapetti fermano l'auto**, ma non ci sono dappertutto: fra un guardrail e l'altro resta qualche varco, e in un tornante su tre circa manca un pezzo di muretto, segnato dai paletti bianchi e rossi. Il punto dove il muretto ricomincia è pietra piantata in terra: preso di punta, la corsa finisce lì. Chi arriva lungo in un varco scende fra gli alberi, aspetta il carro attrezzi, riparte da fermo e porta la lamiera segnata.
-- **Il foglio dei tempi** mette a confronto intertempi, punta, media e velocità dentro il tornante migliore. Tempi, record per strada e per auto restano nel [taccuino](#il-taccuino), con 72 obiettivi solo per la montagna.
+- **Il foglio dei tempi** mette a confronto intertempi, punta, media e velocità dentro il tornante migliore. Tempi, record per strada e per auto restano nel [taccuino](#il-taccuino), con 72 obiettivi solo per il Passo.
 
 ![Il foglio dei tempi dopo la corsa contro Milo](docs/img/passo_tempi.png)
 
@@ -350,6 +350,32 @@ Il terreno è una griglia di quote dipinta colonna per colonna, come negli elico
 | R | chiama il carro attrezzi: costa tempo |
 | V, F1, F2 | vista, aiuti, strumenti |
 | Esc | pausa; da lì ci si ritira |
+
+### La Collina
+
+![Il volo sul dosso, di fianco: la Shelby con le quattro ruote per aria davanti alla gente e alla luna](docs/img/collina_volo.png)
+
+Mezzo miglio fra i pozzi di petrolio, un'ora dopo il tramonto. Si sale verso il cielo per cinquecento metri, la strada finisce, e dall'altra parte c'è la città accesa.
+
+![Oltre il dosso: la discesa, la curva a destra, la città e il porto](docs/img/collina.png)
+
+- **Il dosso è vero.** Non c'è una regola che punisce chi va forte: la strada scende più in fretta di quanto l'auto riesca a cadere. Sotto i 110 km/h le molle si allungano e basta. A 125 una Mustang vola per sedici metri, a 150 per trentotto, a mezzo metro da terra. Con il gas a tavoletta le più forti passano i settanta.
+- **La ricaduta si paga.** In volo sterzo e freni non servono a niente. Poi il peso torna tutto insieme, anche dieci volte tanto, e novantacinque metri dopo il dosso comincia una curva a destra in discesa. Una botta troppo forte storce le ruote davanti.
+- **Ogni auto vola a modo suo.** Contano molle, corsa, peso davanti e dietro: la Tudor del '32 a 125 all'ora è ancora per terra.
+- **Trentuno rivali, un'altra classifica.** Ognuno ha il suo coraggio sul dosso: c'è chi alza il piede e chi no. Anche le frasi sono altre.
+- **Da soli** si corre contro il caposquadra dei pozzi, che torna a casa con la Belvedere del '58.
+- **Il tabellone** oltre la cima segna a quanto si è passati. Il foglio dei tempi mette a confronto velocità sul dosso, metri di volo e ricaduta.
+- **Pagina sua nel [taccuino](#il-taccuino)** e 64 obiettivi: volare per cinquantacinque metri, non staccarsi mai, far decollare l'Imperial.
+
+![La stanza della Collina: il profilo della strada, i tempi previsti, Nina e la sua Corvette](docs/img/collina_sfida.png)
+
+![Il foglio dei tempi: velocità sul dosso, volo e ricaduta](docs/img/collina_tempi.png)
+
+![Il dosso visto dal posto di guida](docs/img/collina_abitacolo.png)
+
+![Il piazzale: il bottone SALITE con il Passo e la Collina](docs/img/collina_piazzale.png)
+
+I comandi sono quelli del Passo. Il via lo dà una lanterna che si abbassa. Dal piazzale ci si arriva con SALITE.
 
 ### I comandi
 
@@ -440,7 +466,7 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - **vernici, strisce, cerchi, vetri e luci dei freni** scambiando gli indici della tavolozza;
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP; quelli delle auto stanno in un formato nostro che pesa meno di un terzo ed è identico al pixel: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
-- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista e sul Passo corre per vincere;
+- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo e sulla Collina corre per vincere;
 - trenta auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
@@ -475,7 +501,7 @@ Si apre il garage. Per andare subito in strada con un'auto di serie, senza parti
 engine/build/app/octane --strada --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
 ```
 
-Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole.
+Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole; con `--luogo collina` sulla Collina.
 
 | In strada | Effetto |
 |---|---|
