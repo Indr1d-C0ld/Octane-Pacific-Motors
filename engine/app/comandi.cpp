@@ -9,6 +9,7 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "cartelle.hpp"
 #include "scritte.hpp"
 #include "suono.hpp"
 #include "toml.hpp"
@@ -272,9 +273,7 @@ void Preset::scrivi(const std::string& file) const {
 }
 
 std::string LibroComandi::percorso_normale() {
-    if (const char* x = std::getenv("XDG_DATA_HOME"); x && *x) return std::string(x) + "/octane/comandi.toml";
-    const char* h = std::getenv("HOME");
-    return std::string(h ? h : ".") + "/.local/share/octane/comandi.toml";
+    return (cartella_personale() / "comandi.toml").string();
 }
 
 void LibroComandi::rileggi() {

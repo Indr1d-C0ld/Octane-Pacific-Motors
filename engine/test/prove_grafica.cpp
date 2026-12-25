@@ -8,6 +8,7 @@
 #include <map>
 #include <random>
 #include <set>
+#include <sstream>
 
 #include "comandi_schermo.hpp"
 #include "doctest/doctest.h"

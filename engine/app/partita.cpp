@@ -11,6 +11,7 @@
 #include <stdexcept>
 
 #include "toml.hpp"
+#include "cartelle.hpp"
 #include "scritte.hpp"
 #include "usato.hpp"
 
@@ -223,9 +224,7 @@ Partita Partita::nuova() {
 }
 
 std::string Partita::percorso_normale() {
-    const char *x = std::getenv("XDG_DATA_HOME"), *h = std::getenv("HOME");
-    const std::filesystem::path base = x && *x ? std::filesystem::path(x) : std::filesystem::path(h && *h ? h : ".") / ".local/share";
-    return (base / "octane" / "partita.toml").string();
+    return (cartella_personale() / "partita.toml").string();
 }
 
 Partita Partita::carica(const std::string& percorso) {

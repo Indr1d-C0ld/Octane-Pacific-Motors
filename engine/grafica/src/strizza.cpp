@@ -1,6 +1,7 @@
 #include "grafica/strizza.hpp"
 
 #include <algorithm>
+#include <bit>
 #include <array>
 #include <atomic>
 #include <cmath>

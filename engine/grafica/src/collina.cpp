@@ -13,7 +13,6 @@ namespace octane {
 
 namespace {
 
-constexpr float PIG = std::numbers::pi_v<float>;
 constexpr float SOLE = -0.25f;                               // rad: dov'è sceso, a destra di chi sale
 constexpr float VISTA = 520.0f;                              // m: oltre c'è il fondale
 constexpr float GHIAIA = 5.6f;                               // m: dove finisce la banchina

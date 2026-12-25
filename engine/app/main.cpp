@@ -517,6 +517,11 @@ int main(int argc, char** argv) try {
         else if (a == "--giri") giri = std::stod(prossimo());
         else throw std::runtime_error("opzione sconosciuta " + a);
     }
+    if (std::filesystem::path(OCTANE_DATI).is_relative()) {   // il gioco in una cartella da portare in giro: i dati stanno accanto al programma, i percorsi scritti a mano restano quelli di chi lo lancia
+        for (std::string* f : {&foto, &wav, &salvataggio}) if (!f->empty()) *f = std::filesystem::absolute(*f).string();
+        if (const char* qui = SDL_GetBasePath()) std::filesystem::current_path(qui);
+    }
+    if (!std::filesystem::exists(std::string(OCTANE_DATI) + "/obiettivi.toml")) throw std::runtime_error("manca la cartella dei dati: " + std::filesystem::absolute(OCTANE_DATI).string());
     const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario", "usato", "passo", "collina", "acquedotto"}, nomi{"inseguimento", "abitacolo", "fianco"};
     const auto stanza = std::find(stanze.begin(), stanze.end(), vista);
     if (vista != "tutte" && vista != "comandi" && std::find(nomi.begin(), nomi.end(), vista) == nomi.end() && stanza == stanze.end()) throw std::runtime_error("vista sconosciuta " + vista);
@@ -743,5 +748,8 @@ int main(int argc, char** argv) try {
     return 0;
 } catch (const std::exception& e) {
     std::cerr << "errore: " << e.what() << '\n';
+#ifdef _WIN32
+    if (argc == 1) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "OCTANE", e.what(), nullptr);   // lì chi apre il gioco con un clic non ha un terminale da leggere
+#endif
     return 1;
 }

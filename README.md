@@ -1,146 +1,69 @@
-![OCTANE · Pacific Motors, una Mustang Mach 1 sul lungomare al tramonto](docs/img/octane.png)
+![Il piazzale di Pacific Motors al tramonto, con la Mustang del 1965 fra le pozze](docs/img/garage.png)
 
 # OCTANE · Pacific Motors
 
-**Costruisci la tua auto, corri per il libretto e ritrova al raduno di domani la rivale che hai battuto oggi.**
+**Trentasei auto americane dal 1932 al 1969, un'officina per ognuna, quattro strade e trentasette rivali che vogliono i tuoi soldi e il tuo libretto.**
 
-OCTANE è un gioco di corse, meccanica e collezionismo ambientato sulla costa americana degli anni Sessanta. Si parte con una Ford Mustang Fastback del 1965 e 950 dollari. Si può inseguire il titolo, comprare un rottame all’asta o passare una serata a mettere a punto una trasmissione per guadagnare un decimo sui 402 metri.
+[![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-c0392b)](LICENSE)
+[![Ultima versione](https://img.shields.io/github/v/release/Indr1d-C0ld/Octane-Pacific-Motors?include_prereleases&label=versione&color=e67e22)](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-2c3e90)
+![SDL3](https://img.shields.io/badge/SDL-3-2c3e90)
+![960 × 540, 256 colori](https://img.shields.io/badge/pixel%20art-960%C3%97540%20%C2%B7%20256%20colori-8e44ad)
+![Windows e Debian](https://img.shields.io/badge/sistemi-Windows%20%C2%B7%20Debian-16a085)
 
-Il progetto riunisce in un’unica stagione i Club **Sunset** e **Starlite**. È una reinterpretazione indipendente di *Street Rod* e *Street Rod II*, scritta in Python e pygame. Funziona offline, con tastiera o gamepad.
+OCTANE è un simulatore di auto d'epoca ambientato sulla costa americana degli anni Sessanta. Si comincia con una Mustang, una vecchia Ford e 950 dollari: si gareggia, si smonta, si tratta sull'usato, si torna a casa con l'auto di un altro. È un tributo indipendente a *Street Rod* e *Street Rod II*: a schermo c'è pixel art a sprite, come nei giochi VGA fra gli anni Ottanta e Novanta; sotto c'è una simulazione vera, tarata sulle prove su strada delle riviste d'epoca quando esistono.
 
-> **Prima di clonare** · Per avviare il gioco servono quattro file delle edizioni DOS supportate. Il repository contiene il codice, gli effetti sonori e un importatore locale. I dischi, gli eseguibili, gli sprite estratti e le colonne sonore DOS rimangono fuori da Git.
+Funziona senza rete e **non ha bisogno dei file dei giochi originali**. I testi del gioco sono in italiano.
 
-[Installazione](#installazione) · [Primo giro](#primo-giro) · [Manuale completo](docs/MANUALE.md) · [Sviluppo](#sviluppo-e-test) · [Licenza](#licenza-e-crediti)
+[Scaricare](#scaricare) · [Primo giro](#primo-giro) · [Il gioco](#il-gioco) · [Il parco auto](#il-parco-auto) · [Compilare](#compilare) · [La versione in Python](#la-prima-versione-in-python) · [Licenza](#licenza-e-crediti)
+
+> **In English** · OCTANE is a simulator of classic American cars, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 36 cars, each with its own parts catalogue, interior and used-car quirks, plus 37 rivals and four places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
 
 | | |
 |---|---|
-| Parco auto | 60 modelli, 48 profili importati e 12 disegnati per OCTANE |
-| Piloti | 44 rivali, due Club e sei luoghi di ritrovo |
-| Collezione | Da 4 a 60 posti, scorte per vettura e passaporto del telaio |
-| Progressione | 132 traguardi, trofei, aste, qualificazioni e sfide con posta |
-| Motore grafico | 480 × 270, palette indicizzata a 256 colori, ingrandimento a pixel interi quando possibile |
-| Simulazione | Aggiornamento a 120 Hz, audio stereo a 44,1 kHz, 33 effetti campionati |
+| Auto | 36, ognuna con scheda tecnica, abitacolo, difetti da usata e stile suoi; altre 84 in progetto |
+| Officina | 769 gruppi di pezzi, 2.820 varianti, 1.983 scelte di stile |
+| Dove si corre | Pacific Dragstrip, il Passo, la Collina, l'Acquedotto; guida libera sulla Litoranea |
+| Rivali | 37, con ritratto, carattere, auto e classifica diversa per ogni strada |
+| Obiettivi | 1.001, ognuno con la sua icona |
+| Registri | statistiche, diario, scheda di ogni auto, telemetria a confronto |
+| Comandi | tastiera e pad, tutti da cambiare, con 14 profili pronti |
+| Grafica | 960 × 540, 256 colori, sprite in 1.428 vedute per auto |
 
-## Installazione
+## Scaricare
 
-Il percorso verificato è Linux con Python 3.13, pygame 2.6.1 e NumPy 2.2.4. Il progetto richiede Python 3.11 o successivo. Esegui i comandi da una cartella in cui puoi scrivere.
+I pacchetti sono nella pagina delle [**versioni**](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases), con le impronte SHA-256.
 
-```bash
-git clone https://github.com/Indr1d-C0ld/OCTANE.git
-cd OCTANE
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-```
-
-Prepara due cartelle separate a partire dalle tue copie dei giochi. Se possiedi immagini disco, estrai prima i file. L’importatore legge le cartelle, senza eseguire i programmi DOS.
-
-| Prima cartella · Street Rod | Seconda cartella · Street Rod II |
-|---|---|
-| `HOT_DATA` | `SR2_DATA` |
-| `LIB2` | `LIB2` |
-
-Sostituisci i due percorsi di esempio. L’ordine conta, le maiuscole dei nomi dei file sono indifferenti.
+| Sistema | File | Come si installa |
+|---|---|---|
+| Windows 10 (dal 1903) e 11, 64 bit | `Octane-Pacific-Motors-0.2.0-windows-x86_64.zip` | si estrae tutta la cartella e si apre `octane.exe` |
+| Debian 13 e derivate, 64 bit | `octane-pacific-motors_0.2.0_amd64.deb` | con il comando qui sotto |
 
 ```bash
-python3 importa.py "/percorso/StreetRod" "/percorso/StreetRod2"
-./Avvia.sh
+sudo apt install ./octane-pacific-motors_0.2.0_amd64.deb
 ```
 
-In alternativa avvia `python3 gioco/pacific.py`. Alle sessioni successive basta riattivare l’ambiente virtuale e avviare il gioco.
+Su Debian il gioco compare fra le applicazioni e si apre anche con `octane-pacific-motors`. Su Windows il programma non è firmato, quindi al primo avvio può comparire l'avviso di SmartScreen.
 
-**Se l’importazione si ferma** verifica di aver indicato le directory che contengono direttamente i file. [importa.py](importa.py) confronta le impronte SHA-256 prima di creare cinque archivi grafici in `gioco/`. Una revisione DOS diversa può avere un formato incompatibile. Per segnalare una variante indica nome, dimensione e impronta dei file, senza allegare gli archivi.
+La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/share/octane` su Linux.
+
+**È un'anteprima.** La versione Windows è compilata da Linux e provata con Wine, non ancora su un Windows vero. Suono, pad e fluidità su uno schermo vero sono da verificare: le [segnalazioni](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues) aiutano. Mancano ancora il Passo Alto, il traffico, l'editor di missioni, le mod, il meteo e la guida di notte. Le ammaccature si pagano ma non si vedono.
 
 ## Primo giro
 
-1. Premi **L** per esplorare il catalogo. Scegli un modello e premi **Invio** per una prova libera sul Passo. Puoi prendere confidenza con lo sterzo senza intaccare il budget di stagione.
-2. Torna al garage con **Esc**. Premi **3** e scegli la gara di accelerazione. Aspetta il via, poi tieni premuto **Spazio**. Una falsa partenza blocca la vettura per un secondo.
-3. Prova **F3** prima di comprare un pezzo. Confronta la vettura attuale con la configurazione proposta, poi osserva come cambiano accelerazione e velocità.
-4. Premi **R** dal garage per entrare nel Club. Premi ancora **R** per passeggiare fra le auto. Parla con un pilota, visita la sua scuderia o tratta il prezzo di un esemplare in vendita.
+1. Nel **garage** le frecce scelgono, **Invio** conferma, **Esc** torna indietro. In basso ci sono le attività.
+2. Vai in **STRADA**: frecce o WASD per guidare, **V** per cambiare vista, **F1** per gli aiuti. È il modo più tranquillo di conoscere la Mustang.
+3. Entra in **PISTA** e sfida Dick, il più lento. Tieni il gas, aspetta il verde. Chi parte prima ha perso.
+4. Con la borsa vai in **OFFICINA**: la lavagna misura ogni pezzo prima che tu lo compri. Al **BANCO** si regolano anticipo, getti e valvole, gratis.
+5. Il lunedì e il giovedì apri il **GIORNALE**: c'è sempre un'auto che sembra un affare.
 
-![La Litoranea vista da dietro la Mustang, fra il faro e il mare](docs/img/costa.png)
+## Il gioco
 
-## Una stagione tra due Club
-
-Sul **Drag** la partenza e i rapporti decidono i 402 metri. Sulla **Collina** la frenata prima del dosso cambia l’esito degli 805 metri. Il **Passo** combina curve, ostacoli e aderenza variabile su 1.350 metri. La **Grudge Night** aggiunge qualifiche e partenze sfalsate. Prima di mettere in palio il libretto controlla di avere una vettura di riserva.
-
-Per visitare l’altro Club apri la mappa con **C**. Puoi raggiungerlo direttamente oppure scegliere **G** e guidare lungo la Litoranea, il Passo Alto o l’Acquedotto. Premi **T** nella scelta dell’itinerario per alternare traffico attivo e strada libera. Le pattuglie effettuano controlli fissi. Gli inviti incontrati sulla costa possono portare a una gara con premio aggiuntivo.
-
-### Il piazzale cambia insieme alla stagione
-
-![Raduno allo Starlite durante la pioggia, con piloti, auto e riflessi sull’asfalto](docs/img/raduno.png)
-
-Ogni tre giorni cambia il programma dei raduni. La reputazione appartiene al Club, il rapporto personale resta legato al pilota. Una stretta di mano può aprire l’accesso a un ricambio scontato. Una provocazione può portare a una rivincita su un’altra pista.
-
-Le scuderie acquistano vetture alle aste, le restaurano, gareggiano e le rivendono. Segui una matricola dalla sezione **F1** fino a **Usato Club**. Se acquisti quella vettura, troverai nel suo passaporto i lavori e le gare precedenti. I piloti a figura intera condividono tratti e accessori con i ritratti. Per il giocatore sono disponibili quattro stili e sei tinte.
-
-### Dal banco alla strada
-
-| Prova delle sospensioni | Sosta a Pacific Service |
-|---|---|
-| ![Misura del rollio sul banco sospensioni](docs/img/assetto.png) | ![Mustang sul ponte di servizio con preventivo di riparazione](docs/img/officina.png) |
-
-- **Motore e trasmissione** · Configura aspirazione, camme, scarico, frizione, ponte e rapporti. Le scorte seguono l’auto. Puoi smontare un motore e conservarlo per una preparazione successiva.
-- **Assetto e ruote** · Confronta molle e smorzamento, regola pressioni e mescole, controlla il consumo delle singole gomme. Il banco simula dosso, pavé e curva con frenata.
-- **Usura** · Una geometria piegata cambia la traiettoria. Una perdita al radiatore riduce il margine termico. Il preventivo permette di riparare solo il gruppo interessato.
-- **Recupero** · Ispeziona un lotto, completa le parti mancanti oppure smonta i componenti utilizzabili. Un prezzo basso può nascondere un ripristino costoso.
-
-Quando compare la piazzola durante un trasferimento, rallenta a **35 km/h o meno** e premi **P**. Puoi camminare fino alla pompa o al ponte, scegliere l’intervento, pagare e ripartire dallo stesso tratto di strada.
-
-## Comandi essenziali
-
-| Contesto | Tastiera | Gamepad Xbox / compatibile |
-|---|---|---|
-| Menu | Frecce, Invio, Esc | Croce o stick, A, B |
-| Guida | Spazio, B, frecce orizzontali | RT, LT, stick sinistro |
-| Marce manuali | Su e giù | RB e LB |
-| Pausa | Esc | Start |
-| Azioni contestuali | Tasti indicati nella schermata | Back / Select |
-| Piazzale | Frecce, Tab, Invio | Stick, X, A |
-| Vestiti e tinta | V, X | LB, Y |
-| Entrata in sosta | P | X quando appare il segnale |
-
-**F2** apre la configurazione del controller. Il gioco supporta il layout Xbox 360 e la mappatura dei joystick generici. Per un Trust GXT 542 Muta controlla assi e zona morta nella schermata di taratura. I test automatizzati usano dispositivi SDL virtuali.
-
-| Scorciatoia | Funzione | Scorciatoia | Funzione |
-|---|---|---|---|
-| F1 | Scuderie, usato e legami | F7 | Traguardi |
-| F3 | Confronto prestazioni | F8 | Vetrina delle Leggende |
-| F4 | Angoli di sterzata e danni | F9 | Passaporto e perizia |
-| F5 / F6 | Musica e ascolto interno | F10 | Aste e recupero |
-| G | Rimessa | F11 | Schermo intero |
-
-Il [manuale di gioco](docs/MANUALE.md) descrive i comandi delle singole schermate, le condizioni di sblocco, la preparazione e le regole della stagione.
-
-## Suono e musica
-
-I 33 effetti in [effetti.dat](gioco/effetti.dat) comprendono motori, avviamenti, fondo stradale, pioggia, urti e rumori meccanici. **F6** cambia la prospettiva sonora. **M** attiva o disattiva tutto l’audio.
-
-Il gioco funziona senza musica. Per usare brani personali in formato Ogg Vorbis copiali in `gioco/suoni/`. La modalità AUTO usa le seguenti assegnazioni.
-
-| File facoltativo | Contesto |
-|---|---|
-| `MSRBEG.ogg` | Avvio |
-| `MSR2.ogg` | Officina |
-| `MSR21.ogg` | Mercato |
-| `MSR24.ogg` | Club |
-| `MSR20.ogg` | Vittoria |
-
-La sottocartella `gioco/suoni/mt32/` ha precedenza a parità di nome. **F5** scorre i brani disponibili. Le registrazioni, le ROM e le sequenze musicali DOS non sono distribuite.
-
-## Salvataggi
-
-La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in `gioco/controller.json`. Per fare un backup chiudi il gioco e copia entrambi i file. Per iniziare una nuova stagione rinomina solo `stagione.json`. Questi file restano esclusi dal controllo di versione.
-
-## Il simulatore in lavorazione
-
-OCTANE sta diventando un simulatore in C++20 e SDL3, a 960 × 540 e 256 colori. La versione Python resta quella con il gioco completo. Del simulatore esistono il **nucleo di simulazione**, il **garage**, la **pista** del quarto di miglio, il [**Passo**](#il-passo) con i suoi tornanti, la [**Collina**](#la-collina) con il suo dosso, l'[**Acquedotto**](#lacquedotto) con i suoi varchi, trentasette rivali da battere in tutti e quattro i posti e la **guida libera** sulla Litoranea, tutti con il suono. Le auto sono trentasei, tutte da guidare e da vincere. Si gioca con la tastiera o con il **pad che si ha in casa**: [quattordici profili pronti](#i-comandi), tasti e levette da regolare. Altre [84 auto sono progettate](#il-parco-auto), con tutti i modelli di Street Rod I e II. Le auto si comprano anche [usate](#lusato), con i loro difetti. Mancano ancora il Passo Alto e il traffico. Guardrail, scarpata e l'auto rivale si toccano davvero.
+Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, oppure in **guida libera** sulla Litoranea. I trentasette rivali corrono in tutti e quattro i posti. Le auto sono trentasei, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
 ### Il garage
-
-![Il piazzale di Pacific Motors al tramonto: la Mustang fra le pozze, la Ford Tudor del 1932 alla ringhiera](docs/img/garage.png)
 
 Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista, sul Passo, sulla Collina o all'Acquedotto, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
 
@@ -197,7 +120,7 @@ Tutto quello che si fa resta scritto, dal primo metro:
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
-La partita si salva da sola in `~/.local/share/octane/partita.toml`, un file di testo leggibile. Per ricominciare basta rinominarlo. Le partite cominciate prima del libretto si leggono ancora e tengono le loro tre auto.
+La partita si salva da sola in `partita.toml`, nella [cartella dei salvataggi](#scaricare): un file di testo leggibile. Per ricominciare basta rinominarlo. Le partite cominciate prima del libretto si leggono ancora e tengono le loro tre auto.
 
 | Nel garage | Effetto |
 |---|---|
@@ -515,7 +438,7 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 
 ![I trentasei posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
 
-### Provarlo
+## Compilare
 
 Progetto e tappe sono in [00_VISIONE.md](docs/00_VISIONE.md), il censimento di luoghi e attività in [01_LUOGHI_E_ATTIVITA.md](docs/01_LUOGHI_E_ATTIVITA.md).
 
@@ -557,7 +480,142 @@ Questi sono i tasti di serie: dalla schermata [COMANDI](#i-comandi) si cambiano 
 
 Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede sulla Litoranea in media 3 ms da dietro, 2 ms di fianco e 7 ms dall'abitacolo; sul Passo, dove il terreno si dipinge pixel per pixel, da 7 a 14 ms da dietro, 9 ms di fianco e da 17 a 21 ms dall'abitacolo; da 3 a 7 ms in pista, 2 ms nel garage. Con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
 
-## Sviluppo e test
+### I pacchetti
+
+Gli script in [`tools/rilascio`](tools/rilascio) rifanno i due pacchetti da una macchina Debian, senza sudo. Quello per Debian:
+
+```bash
+cmake -S engine -B build_deb -G Ninja -DOCTANE_DATI=/usr/share/games/octane-pacific-motors/data -DCMAKE_SKIP_RPATH=ON
+```
+
+```bash
+cmake --build build_deb --target octane && tools/rilascio/pacchetto_debian.sh build_deb rilascio
+```
+
+Per Windows servono [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) e la [SDL3](https://github.com/libsdl-org/SDL/releases) per MinGW, indicati come spiega [windows.cmake](tools/rilascio/windows.cmake); poi `pacchetto_windows.sh` fa lo zip e controlla che non manchi nessuna libreria.
+
+## La prima versione in Python
+
+![Una Mustang Mach 1 sul lungomare al tramonto, nella versione in Python](docs/img/octane.png)
+
+OCTANE è nato in Python e pygame, a 480 × 270. Quella versione è in [`gioco/`](gioco) ed è ancora giocabile: 60 modelli, 44 rivali e due Club, **Sunset** e **Starlite**, con la stagione, i raduni, le aste e il meteo che il simulatore non ha ancora. Non è nei pacchetti da scaricare.
+
+> **Servono i giochi originali** · Per avviarla occorrono quattro file delle edizioni DOS di Street Rod. Il repository contiene il codice, gli effetti sonori e un importatore locale. I dischi, gli eseguibili, gli sprite estratti e le colonne sonore DOS restano fuori da Git.
+
+Il manuale completo è in [MANUALE.md](docs/MANUALE.md).
+
+### Installazione
+
+Il percorso verificato è Linux con Python 3.13, pygame 2.6.1 e NumPy 2.2.4. Il progetto richiede Python 3.11 o successivo. Esegui i comandi da una cartella in cui puoi scrivere.
+
+```bash
+git clone https://github.com/Indr1d-C0ld/Octane-Pacific-Motors.git
+cd Octane-Pacific-Motors
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+```
+
+Prepara due cartelle separate a partire dalle tue copie dei giochi. Se possiedi immagini disco, estrai prima i file. L’importatore legge le cartelle, senza eseguire i programmi DOS.
+
+| Prima cartella · Street Rod | Seconda cartella · Street Rod II |
+|---|---|
+| `HOT_DATA` | `SR2_DATA` |
+| `LIB2` | `LIB2` |
+
+Sostituisci i due percorsi di esempio. L’ordine conta, le maiuscole dei nomi dei file sono indifferenti.
+
+```bash
+python3 importa.py "/percorso/StreetRod" "/percorso/StreetRod2"
+./Avvia.sh
+```
+
+In alternativa avvia `python3 gioco/pacific.py`. Alle sessioni successive basta riattivare l’ambiente virtuale e avviare il gioco.
+
+**Se l’importazione si ferma** verifica di aver indicato le directory che contengono direttamente i file. [importa.py](importa.py) confronta le impronte SHA-256 prima di creare cinque archivi grafici in `gioco/`. Una revisione DOS diversa può avere un formato incompatibile. Per segnalare una variante indica nome, dimensione e impronta dei file, senza allegare gli archivi.
+
+### Primo giro in Python
+
+1. Premi **L** per esplorare il catalogo. Scegli un modello e premi **Invio** per una prova libera sul Passo. Puoi prendere confidenza con lo sterzo senza intaccare il budget di stagione.
+2. Torna al garage con **Esc**. Premi **3** e scegli la gara di accelerazione. Aspetta il via, poi tieni premuto **Spazio**. Una falsa partenza blocca la vettura per un secondo.
+3. Prova **F3** prima di comprare un pezzo. Confronta la vettura attuale con la configurazione proposta, poi osserva come cambiano accelerazione e velocità.
+4. Premi **R** dal garage per entrare nel Club. Premi ancora **R** per passeggiare fra le auto. Parla con un pilota, visita la sua scuderia o tratta il prezzo di un esemplare in vendita.
+
+![La Litoranea vista da dietro la Mustang, fra il faro e il mare](docs/img/costa.png)
+
+### Una stagione tra due Club
+
+Sul **Drag** la partenza e i rapporti decidono i 402 metri. Sulla **Collina** la frenata prima del dosso cambia l’esito degli 805 metri. Il **Passo** combina curve, ostacoli e aderenza variabile su 1.350 metri. La **Grudge Night** aggiunge qualifiche e partenze sfalsate. Prima di mettere in palio il libretto controlla di avere una vettura di riserva.
+
+Per visitare l’altro Club apri la mappa con **C**. Puoi raggiungerlo direttamente oppure scegliere **G** e guidare lungo la Litoranea, il Passo Alto o l’Acquedotto. Premi **T** nella scelta dell’itinerario per alternare traffico attivo e strada libera. Le pattuglie effettuano controlli fissi. Gli inviti incontrati sulla costa possono portare a una gara con premio aggiuntivo.
+
+#### Il piazzale cambia insieme alla stagione
+
+![Raduno allo Starlite durante la pioggia, con piloti, auto e riflessi sull’asfalto](docs/img/raduno.png)
+
+Ogni tre giorni cambia il programma dei raduni. La reputazione appartiene al Club, il rapporto personale resta legato al pilota. Una stretta di mano può aprire l’accesso a un ricambio scontato. Una provocazione può portare a una rivincita su un’altra pista.
+
+Le scuderie acquistano vetture alle aste, le restaurano, gareggiano e le rivendono. Segui una matricola dalla sezione **F1** fino a **Usato Club**. Se acquisti quella vettura, troverai nel suo passaporto i lavori e le gare precedenti. I piloti a figura intera condividono tratti e accessori con i ritratti. Per il giocatore sono disponibili quattro stili e sei tinte.
+
+#### Dal banco alla strada
+
+| Prova delle sospensioni | Sosta a Pacific Service |
+|---|---|
+| ![Misura del rollio sul banco sospensioni](docs/img/assetto.png) | ![Mustang sul ponte di servizio con preventivo di riparazione](docs/img/officina.png) |
+
+- **Motore e trasmissione** · Configura aspirazione, camme, scarico, frizione, ponte e rapporti. Le scorte seguono l’auto. Puoi smontare un motore e conservarlo per una preparazione successiva.
+- **Assetto e ruote** · Confronta molle e smorzamento, regola pressioni e mescole, controlla il consumo delle singole gomme. Il banco simula dosso, pavé e curva con frenata.
+- **Usura** · Una geometria piegata cambia la traiettoria. Una perdita al radiatore riduce il margine termico. Il preventivo permette di riparare solo il gruppo interessato.
+- **Recupero** · Ispeziona un lotto, completa le parti mancanti oppure smonta i componenti utilizzabili. Un prezzo basso può nascondere un ripristino costoso.
+
+Quando compare la piazzola durante un trasferimento, rallenta a **35 km/h o meno** e premi **P**. Puoi camminare fino alla pompa o al ponte, scegliere l’intervento, pagare e ripartire dallo stesso tratto di strada.
+
+### Comandi essenziali
+
+| Contesto | Tastiera | Gamepad Xbox / compatibile |
+|---|---|---|
+| Menu | Frecce, Invio, Esc | Croce o stick, A, B |
+| Guida | Spazio, B, frecce orizzontali | RT, LT, stick sinistro |
+| Marce manuali | Su e giù | RB e LB |
+| Pausa | Esc | Start |
+| Azioni contestuali | Tasti indicati nella schermata | Back / Select |
+| Piazzale | Frecce, Tab, Invio | Stick, X, A |
+| Vestiti e tinta | V, X | LB, Y |
+| Entrata in sosta | P | X quando appare il segnale |
+
+**F2** apre la configurazione del controller. Il gioco supporta il layout Xbox 360 e la mappatura dei joystick generici. Per un Trust GXT 542 Muta controlla assi e zona morta nella schermata di taratura. I test automatizzati usano dispositivi SDL virtuali.
+
+| Scorciatoia | Funzione | Scorciatoia | Funzione |
+|---|---|---|---|
+| F1 | Scuderie, usato e legami | F7 | Traguardi |
+| F3 | Confronto prestazioni | F8 | Vetrina delle Leggende |
+| F4 | Angoli di sterzata e danni | F9 | Passaporto e perizia |
+| F5 / F6 | Musica e ascolto interno | F10 | Aste e recupero |
+| G | Rimessa | F11 | Schermo intero |
+
+Il [manuale di gioco](docs/MANUALE.md) descrive i comandi delle singole schermate, le condizioni di sblocco, la preparazione e le regole della stagione.
+
+### Suono e musica
+
+I 33 effetti in [effetti.dat](gioco/effetti.dat) comprendono motori, avviamenti, fondo stradale, pioggia, urti e rumori meccanici. **F6** cambia la prospettiva sonora. **M** attiva o disattiva tutto l’audio.
+
+Il gioco funziona senza musica. Per usare brani personali in formato Ogg Vorbis copiali in `gioco/suoni/`. La modalità AUTO usa le seguenti assegnazioni.
+
+| File facoltativo | Contesto |
+|---|---|
+| `MSRBEG.ogg` | Avvio |
+| `MSR2.ogg` | Officina |
+| `MSR21.ogg` | Mercato |
+| `MSR24.ogg` | Club |
+| `MSR20.ogg` | Vittoria |
+
+La sottocartella `gioco/suoni/mt32/` ha precedenza a parità di nome. **F5** scorre i brani disponibili. Le registrazioni, le ROM e le sequenze musicali DOS non sono distribuite.
+
+### Salvataggi
+
+La stagione viene salvata in `gioco/stagione.json`, i profili dei dispositivi in `gioco/controller.json`. Per fare un backup chiudi il gioco e copia entrambi i file. Per iniziare una nuova stagione rinomina solo `stagione.json`. Questi file restano esclusi dal controllo di versione.
+
+### Sviluppo e test in Python
 
 La simulazione usa passi di 1/120 di secondo. La scena è composta su una superficie indicizzata a 8 bit. Le viste posteriori sono ricostruzioni per famiglia e gli urti usano un modello semplificato. Prestazioni e prezzi sono valori di gioco.
 
@@ -586,6 +644,8 @@ Per segnalare un problema indica sistema, versioni di Python e pygame, schermata
 
 Il codice originale di OCTANE è pubblicato sotto **GNU General Public License versione 3** (`GPL-3.0-only`). Il testo integrale è in [LICENSE](LICENSE).
 
-Gli effetti sonori conservano le rispettive licenze CC0, CC BY 3.0 e CC BY 4.0. Il [registro delle fonti](gioco/suoni/FONTI.md) riporta autori, collegamenti e lavorazioni. I dati grafici ricostruiti dalle copie locali dei due giochi, i marchi e la musica di terzi non rientrano nella licenza del codice.
+Il simulatore usa [SDL3](https://www.libsdl.org) (licenza zlib) e [toml++](https://github.com/marzer/tomlplusplus) (MIT); le prove usano [doctest](https://github.com/doctest/doctest) (MIT). Lo zip per Windows contiene i testi delle licenze, compresi quelli delle librerie di LLVM e mingw-w64.
+
+Gli effetti sonori della versione in Python conservano le rispettive licenze CC0, CC BY 3.0 e CC BY 4.0. Il [registro delle fonti](gioco/suoni/FONTI.md) riporta autori, collegamenti e lavorazioni. I dati grafici ricostruiti dalle copie locali dei due giochi, i marchi e la musica di terzi non rientrano nella licenza del codice. Marche e modelli di auto sono citati per descriverli: OCTANE non ha rapporti con i loro proprietari, né con gli autori di *Street Rod*.
 
 Le immagini di questa pagina sono state composte con il motore di OCTANE usando i modelli aggiuntivi e le scene del progetto.

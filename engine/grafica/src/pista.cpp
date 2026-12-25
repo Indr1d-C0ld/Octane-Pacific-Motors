@@ -13,7 +13,6 @@ namespace octane {
 
 namespace {
 
-constexpr float PIG = std::numbers::pi_v<float>;
 constexpr float ASFALTO_A = 5.4f, CORDOLO = 5.95f, FILO = 5.05f, ALTO_PARAPETTO = 0.86f;
 constexpr float LAMPADE[9] = {0.62f, 0.90f, 1.18f, 1.46f, 1.74f, 2.02f, 2.30f, 2.56f, 2.76f};   // m da terra: gli stessi di tools/stile/pista.py
 

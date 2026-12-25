@@ -1,0 +1,30 @@
+OCTANE · Pacific Motors @V@
+===========================
+
+Simulatore di auto americane d'epoca in pixel art a 256 colori: 36 auto, 37 rivali,
+quattro posti dove correre, un'officina per ogni modello. Funziona senza rete e non
+ha bisogno di altri file. I testi del gioco sono in italiano.
+
+Una partita comincia nel garage, con una Mustang del 1965, una Ford del 1932 e 950 dollari.
+
+  Frecce e Invio     scegliere e confermare nel garage
+  Frecce o WASD      gas, freno e sterzo
+  Q, E               marcia sotto, marcia sopra
+  Spazio, Maiusc     freno a mano, frizione
+  V                  da dietro, abitacolo, di fianco
+  F1                 aiuti alla guida: Turismo, Sportivo, Esperto
+  F10                comandi: tastiera e pad si cambiano tutti
+  F11                schermo intero
+  M                  suono
+  Esc                pausa, indietro, uscita
+
+@DOVE@
+
+È una versione di anteprima. Non ci sono ancora l'editor di missioni, le mod, il meteo
+e la guida di notte. Pad, suono e schermo sono stati provati quasi solo con prove
+automatiche: le segnalazioni sono utili.
+
+  https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues
+
+Codice sotto GNU GPL versione 3, senza garanzie. Marchi e nomi dei modelli appartengono
+ai rispettivi proprietari, che non hanno rapporti con questo progetto.
