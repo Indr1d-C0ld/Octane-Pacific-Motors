@@ -70,6 +70,15 @@ public:
     struct Segnali { std::array<unsigned, 2> lampade{}; float folla = 0; int via = -1, cifra = -1; std::array<int, 2> varchi{}; };
     virtual void segnali(const Segnali&) {}
 
+    // Di notte: i fari delle auto, da impostare prima di disegnare, e quanta luce c'è in un punto. -1 è giorno; 0 solo la luna, poi 1, 2 e 3 sempre più in piena luce
+    struct Faro { V3 p; float dir = 0, pende = 0; };                 // fra i due fanali, nel mondo; rad: dove puntano, e quanto in su
+    virtual void fari(const std::vector<Faro>&) {}
+    virtual int chiaro(const V3&) const { return -1; }
+    virtual const Tinte* luce(int) const { return nullptr; }         // le tinte di quella luce, per chi incolla le sue cose; di giorno niente
+    // L'aria di quassù: densità rispetto al mare, e gradi
+    struct Aria { float densa = 1, gradi = 20; };
+    virtual Aria aria() const { return {}; }
+
     // Di fianco, dove la strada è curva come un dosso: di quanto sta più su, a `s`, della tangente in `centro`, m, e quanto pende rispetto a quella
     struct Gobba { float su = 0, pende = 0; };
     virtual Gobba gobba(float, float) const { return {}; }

@@ -2,7 +2,7 @@
 
 # OCTANE · Pacific Motors
 
-**Trentasei auto americane dal 1932 al 1969, un'officina per ognuna, quattro strade e trentasette rivali che vogliono i tuoi soldi e il tuo libretto.**
+**Trentasei auto americane dal 1932 al 1969, un'officina per ognuna, cinque strade e trentasette rivali che vogliono i tuoi soldi e il tuo libretto.**
 
 [![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-c0392b)](LICENSE)
 [![Ultima versione](https://img.shields.io/github/v/release/Indr1d-C0ld/Octane-Pacific-Motors?include_prereleases&label=versione&color=e67e22)](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases)
@@ -17,15 +17,15 @@ Funziona senza rete e **non ha bisogno dei file dei giochi originali**. I testi 
 
 [Scaricare](#scaricare) · [Primo giro](#primo-giro) · [Il gioco](#il-gioco) · [Il parco auto](#il-parco-auto) · [Compilare](#compilare) · [La versione in Python](#la-prima-versione-in-python) · [Licenza](#licenza-e-crediti)
 
-> **In English** · OCTANE is a simulator of classic American cars, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 36 cars, each with its own parts catalogue, interior and used-car quirks, plus 37 rivals and four places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
+> **In English** · OCTANE is a simulator of classic American cars, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 36 cars, each with its own parts catalogue, interior and used-car quirks, plus 37 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
 
 | | |
 |---|---|
 | Auto | 36, ognuna con scheda tecnica, abitacolo, difetti da usata e stile suoi; altre 84 in progetto |
 | Officina | 769 gruppi di pezzi, 2.820 varianti, 1.983 scelte di stile |
-| Dove si corre | Pacific Dragstrip, il Passo, la Collina, l'Acquedotto; guida libera sulla Litoranea |
+| Dove si corre | Pacific Dragstrip, il Passo, la Collina, l'Acquedotto, il Passo Alto di notte; guida libera sulla Litoranea |
 | Rivali | 37, con ritratto, carattere, auto e classifica diversa per ogni strada |
-| Obiettivi | 1.001, ognuno con la sua icona |
+| Obiettivi | 1.069, ognuno con la sua icona |
 | Registri | statistiche, diario, scheda di ogni auto, telemetria a confronto |
 | Comandi | tastiera e pad, tutti da cambiare, con 14 profili pronti |
 | Grafica | 960 × 540, 256 colori, sprite in 1.428 vedute per auto |
@@ -47,7 +47,7 @@ Su Debian il gioco compare fra le applicazioni e si apre anche con `octane-pacif
 
 La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/share/octane` su Linux.
 
-**È un'anteprima.** La versione Windows è compilata da Linux e provata con Wine, non ancora su un Windows vero. Suono, pad e fluidità su uno schermo vero sono da verificare: le [segnalazioni](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues) aiutano. Mancano ancora il Passo Alto, il traffico, l'editor di missioni, le mod, il meteo e la guida di notte. Le ammaccature si pagano ma non si vedono.
+**È un'anteprima.** La versione Windows è compilata da Linux e provata con Wine, non ancora su un Windows vero. Suono, pad e fluidità su uno schermo vero sono da verificare: le [segnalazioni](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues) aiutano. Il Passo Alto è arrivato dopo la 0.2.0: per ora si gioca [compilando](#compilare), entrerà nei prossimi pacchetti. Mancano ancora il traffico, l'editor di missioni, le mod e il meteo; di notte si guida solo sul Passo Alto. Le ammaccature si pagano ma non si vedono.
 
 ## Primo giro
 
@@ -59,13 +59,13 @@ La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/shar
 
 ## Il gioco
 
-Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, oppure in **guida libera** sulla Litoranea. I trentasette rivali corrono in tutti e quattro i posti. Le auto sono trentasei, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
+Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, sul [**Passo Alto**](#il-passo-alto) fra la neve e il ghiaccio, oppure in **guida libera** sulla Litoranea. I trentasette rivali corrono in tutti e cinque i posti. Le auto sono trentasei, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
 ### Il garage
 
-Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista, sul Passo, sulla Collina o all'Acquedotto, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
+Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le altre auto si vincono in pista o si comprano [usate](#lusato). Dal piazzale si gira attorno all'auto, si entra in officina, si va al banco prova, in pista, sul Passo, sulla Collina, all'Acquedotto o sul Passo Alto, si esce sulla Litoranea da soli o con chi passa quel giorno, o si lavora una giornata per 50 dollari.
 
 ![L'officina: la Mustang sul ponte, le icone dei pezzi e la lavagna con i tempi prima e dopo](docs/img/garage_officina.png)
 
@@ -115,8 +115,8 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi, auto comprate e vendute.
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
-- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo, sulla Collina o all'Acquedotto con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
-- **1.001 obiettivi**: duecentotredici serie in bronzo, argento, oro e platino, più centoquarantanove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo, sulla Collina, all'Acquedotto o sul Passo Alto con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
+- **1.069 obiettivi**: duecentoventicinque serie in bronzo, argento, oro e platino, più centosessantanove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -332,9 +332,36 @@ Milleottocento metri nel letto asciutto di un canale, con il sole basso davanti.
 
 ![L'arcata vista dal posto di guida](docs/img/acquedotto_abitacolo.png)
 
-![Il piazzale: il bottone FUORI con il Passo, la Collina e l'Acquedotto](docs/img/acquedotto_piazzale.png)
-
 I comandi sono quelli del Passo. Si parte quando chi dà il via abbassa le braccia. Dal piazzale ci si arriva con FUORI.
+
+### Il Passo Alto
+
+![In cima al Passo Alto, verso ovest: il rifugio acceso, le frecce della curva e la Mustang con i fari sulla neve](docs/img/passoalto.png)
+
+Millecinquecentocinquanta metri in cresta, a 2.798 metri sul mare, **di notte** e quattro gradi sotto zero. Si sale al valico e si scende dall'altra parte, verso est o verso ovest. La strada è sempre la stessa: ogni notte cambiano il ghiaccio, i barili e quanta gomma si può consumare.
+
+![La partenza: la GTO e la Oldsmobile di John fra i falò e la gente](docs/img/passoalto_partenza.png)
+
+- **Si vede quello che illuminano i fari.** Il resto lo fanno la luna, i falò e le finestre del rifugio. I cartelli si accendono quando il fascio li prende, e anche i fari dell'altro servono.
+- **Le gomme si contano.** All'arrivo un gommista misura il battistrada. Il limite di stanotte sta fra il 6 e il 10 per cento: chi lo passa paga tre secondi, più due ogni punto di troppo. Il consumo nasce da quanto le gomme strisciano davvero, quindi derapate e pattinate costano care. Un pannello lo mostra mentre si corre.
+- **Ogni urto costa due secondi**: ripari, roccia e barili. Contro l'altra auto no.
+- **Il ghiaccio è a lastre**, da due a quattro, e di fianco a ognuna resta un pezzo di strada asciutta. Chi le vede in tempo passa.
+- **L'aria è sottile.** Un motore aspirato perde quasi un quarto della potenza; un compressore ne recupera un po', un turbo quasi tutta.
+- **Trentasette rivali, un'altra classifica.** Con le loro auto ci mettono da 68 a 90 secondi, pagano le stesse penali e risparmiano le gomme quando il limite è vicino.
+- **Da soli** si corre contro il corriere, che porta la posta oltre il valico tutte le notti con l'Oldsmobile 88 del '49.
+- **Pagina sua nel [taccuino](#il-taccuino)** e 68 obiettivi: arrivare in fondo con il 2,2 per cento di gomme, pattinare a 90 all'ora, vincere su Esperto senza un urto.
+
+![La stanza del Passo Alto: la carta della cresta, il limite delle gomme, John e la sua Oldsmobile 88](docs/img/passoalto_sfida.png)
+
+![Il foglio dei tempi: gomme consumate, urti e velocità sul ghiaccio](docs/img/passoalto_tempi.png)
+
+![Il valico dal posto di guida: i quadranti accesi, il rifugio, la strada che gira](docs/img/passoalto_abitacolo.png)
+
+![Di fianco, sotto la luna: la Mustang insegue la Sting Ray di Nina](docs/img/passoalto_fianco.png)
+
+![Il piazzale: il bottone FUORI con le quattro strade](docs/img/acquedotto_piazzale.png)
+
+I comandi sono quelli del Passo. Q ed E, nella stanza, scelgono il verso. Dal piazzale ci si arriva con FUORI.
 
 ### I comandi
 
@@ -427,7 +454,7 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - **vernici, strisce, cerchi, vetri e luci dei freni** scambiando gli indici della tavolozza;
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP; quelli delle auto stanno in un formato nostro che pesa meno di un terzo ed è identico al pixel: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
-- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo, sulla Collina e all'Acquedotto corre per vincere;
+- un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo, sulla Collina, all'Acquedotto e sul Passo Alto corre per vincere;
 - trentasei auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
@@ -462,7 +489,7 @@ Si apre il garage. Per andare subito in strada con un'auto di serie, senza parti
 engine/build/app/octane --strada --auto dodge_charger_daytona_1969 --rivale ford_mustang_fastback_1965
 ```
 
-Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole; con `--luogo collina` sulla Collina, con `--luogo acquedotto_208` all'Acquedotto.
+Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fianco` si parte da un'altra vista. Con `--luogo passo_208_su` o `passo_208_giu` si va sul Passo, con il codice che si vuole; con `--luogo collina` sulla Collina, con `--luogo acquedotto_208` all'Acquedotto, con `--luogo passoalto_208_est` o `passoalto_208_ovest` sul Passo Alto.
 
 | In strada | Effetto |
 |---|---|

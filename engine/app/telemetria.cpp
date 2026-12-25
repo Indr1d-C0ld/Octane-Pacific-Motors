@@ -89,7 +89,7 @@ void Archivio::metti(Traccia t) {
 Osservatore::Osservatore(Partita& p, const Guida& g, std::string titolo, bool gara) : partita_(p), g_(g) {
     traccia_.titolo = std::move(titolo), traccia_.modello = p.attiva().tipo->id, traccia_.giorno = p.giorno, traccia_.gara = gara;
     prima_ = g.tempo(), marcia_ = g.veicolo().stato().marcia, imbardata_ = g.veicolo().stato().imbardata;
-    p.conta(gara ? "uscite_pista" : g.passo() ? "uscite_passo" : g.collina() ? "uscite_collina" : g.acquedotto() ? "uscite_acquedotto" : "uscite_strada");
+    p.conta(gara ? "uscite_pista" : g.passo_alto() ? "uscite_alto" : g.passo() ? "uscite_passo" : g.collina() ? "uscite_collina" : g.acquedotto() ? "uscite_acquedotto" : "uscite_strada");
 }
 
 void Osservatore::guarda(bool traccia) {
@@ -107,9 +107,10 @@ void Osservatore::guarda(bool traccia) {
     const double freni = std::max({st.ruote[0].freno, st.ruote[1].freno, st.ruote[2].freno, st.ruote[3].freno});
 
     piu("km", v * dt * 1e-3), piu("secondi", dt);
-    const bool passo = g_.passo() != nullptr;
-    if (!traccia_.gara) piu(passo ? "km_passo" : g_.collina() ? "km_collina" : g_.acquedotto() ? "km_acquedotto" : "km_litoranea", v * dt * 1e-3);
+    const bool alto = g_.passo_alto() != nullptr, passo = g_.passo() && !alto;
+    if (!traccia_.gara) piu(alto ? "km_alto" : passo ? "km_passo" : g_.collina() ? "km_collina" : g_.acquedotto() ? "km_acquedotto" : "km_litoranea", v * dt * 1e-3);
     if (passo) massimo("passo_kmh_max", kmh), massimo("passo_freni_max", freni);
+    if (alto) massimo("alto_kmh_max", kmh);
     if (g_.collina()) massimo("collina_kmh_max", kmh);
     if (g_.acquedotto()) massimo("acquedotto_kmh_max", kmh);
     if (g_.inquadratura() == Inquadratura::abitacolo) piu("km_abitacolo", v * dt * 1e-3);
@@ -125,7 +126,7 @@ void Osservatore::guarda(bool traccia) {
     if (slitta > 3 && mani.gas > 0.4 && st.u > 0.3) piu("sgommata_m", v * dt), piu("fumo_s", dt);
     // la derapata: la coda che scorre davvero, a una velocità da strada
     const double deriva = v > 6 ? std::abs(std::atan2(st.v, std::max(1.0, st.u))) * 180 / PI : 0;
-    if (deriva > 9) derapata_ += v * dt, piu("derapata_m", v * dt), piu("passo_derapata_m", passo ? v * dt : 0), piu("acquedotto_derapata_m", g_.acquedotto() ? v * dt : 0), dritto_ = 0;
+    if (deriva > 9) derapata_ += v * dt, piu("derapata_m", v * dt), piu("passo_derapata_m", passo ? v * dt : 0), piu("acquedotto_derapata_m", g_.acquedotto() ? v * dt : 0), piu("alto_derapata_m", alto ? v * dt : 0), dritto_ = 0;
     else if (derapata_ > 0 && (dritto_ += dt) > 0.6) derapata_ = 0;
     massimo("derapata_max", derapata_);
     if (std::abs(std::remainder(st.imbardata - imbardata_, 2 * PI)) > PI / 2) { if (!girata_ && v < 25) piu("testacoda", 1); girata_ = true; }

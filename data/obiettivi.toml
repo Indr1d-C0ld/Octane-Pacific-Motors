@@ -10,6 +10,7 @@
 # Sul Passo i numeri sono ancora di stima: una corsa è 1.350 m, da 60 a 85 secondi, con 3-5 tornanti e 3-6 barili; una salita sono 91,4 m di dislivello. Freni, tornanti e barili in volo vanno tarati.
 # Sulla Collina sono misurati il 25/12/2026 sui trentuno rivali: da 23,4 a 36,6 secondi, da 92 a 157 all'ora sul dosso, voli fino a 49 m e 1,17 s, ricadute fra 1 e 10 volte il peso. Sotto i 110 non si stacca nessuna.
 # All'Acquedotto sono misurati lo stesso giorno sui trentuno rivali (giornata 208): da 59,1 a 79,1 secondi, punte da 116 a 170, nell'acqua da 83 a 113. Nessuno di loro prende multe: le prende solo chi guida.
+# Sul Passo Alto sono misurati lo stesso giorno sui trentasette rivali, in tre notti (208, 31, 511): da 67,7 a 90 secondi, gomme fra il 3,1 e il 7,1 per cento, punte da 83 a 130. Da soli il ghiaccio lo scansano sempre, e toccano qualcosa in tre corse su 111.
 
 versione = 1
 
@@ -28,6 +29,9 @@ nome = "Montagna"
 [[categoria]]
 id = "canale"
 nome = "Acquedotto"
+[[categoria]]
+id = "vetta"
+nome = "Passo Alto"
 [[categoria]]
 id = "rivali"
 nome = "Rivali"
@@ -3097,3 +3101,262 @@ conta = "uscite_acquedotto"
 soglia = 10
 segreta = true
 testo = "Finisci 10 volte fuori strada nel canale. I fiumi almeno aspettano la piena."
+
+# ---------------------------------------------------------------- passo alto
+
+[[serie]]
+id = "vetta_traguardo"
+categoria = "vetta"
+conta = "alto_vinte"
+nomi = ["Primo sopra le nuvole", "La cresta ti riconosce", "Re delle nevi", "Il Passo Alto sei tu"]
+soglie = [1, 10, 35, 90]
+testo = "Vinci {n} corse sul Passo Alto."
+uno = "Vinci una corsa sul Passo Alto."
+
+[[serie]]
+id = "vetta_notti"
+categoria = "vetta"
+conta = "alto_codice:*"
+nomi = ["Tre lune", "Dodici notti in bianco", "Un inverno intero", "Cento lune piene"]
+soglie = [3, 12, 40, 100]
+testo = "Arriva in fondo in {n} notti diverse: ghiaccio, barili e limite delle gomme non sono mai gli stessi."
+
+[[serie]]
+id = "vetta_km"
+categoria = "vetta"
+conta = "km_alto"
+nomi = ["Un sacco di lettere", "Il giro del furgone", "Il treno della neve", "Posta aerea"]
+soglie = [10, 50, 200, 600]
+testo = "Percorri {n} km sul Passo Alto."
+
+[[serie]]
+id = "vetta_limite"
+categoria = "vetta"
+conta = "alto_limite"
+nomi = ["Ne avanza ancora", "Il gommista annuisce", "Salvadanaio di gomma", "Battistrada eterno"]
+soglie = [1, 15, 60, 150]
+testo = "Arriva in fondo {n} volte con le gomme dentro il limite."
+uno = "Arriva in fondo con le gomme dentro il limite."
+
+[[serie]]
+id = "vetta_gomme"
+categoria = "vetta"
+conta = "alto_usura_min"
+nomi = ["Mano leggera", "Sulle punte", "Passo di volpe", "Neve senza orme"]
+soglie = [5, 4, 3, 2.2]
+sotto = true
+testo = "Arriva in fondo consumando non più del {n} per cento di gomme."
+
+[[serie]]
+id = "vetta_ghiaccio"
+categoria = "vetta"
+conta = "alto_ghiaccio_max"
+nomi = ["Prima pattinata", "Filo della lama", "Doppio axel", "Il lago dei cigni"]
+soglie = [45, 60, 75, 90]
+testo = "Passa su una lastra di ghiaccio ad almeno {n} km/h."
+
+[[serie]]
+id = "vetta_lastre"
+categoria = "vetta"
+conta = "alto_lastre_schivate"
+nomi = ["Occhio alla lastra", "Slalom fra le paline", "Il rompighiaccio può attendere", "Senza ghiaccio, grazie"]
+soglie = [3, 25, 100, 300]
+testo = "Scansa {n} lastre di ghiaccio in corse arrivate in fondo."
+
+[[serie]]
+id = "vetta_tempo"
+categoria = "vetta"
+conta = "alto_min"
+nomi = ["Prima che finisca la candela", "Finché tiene la pila", "Il cronometro si è gelato", "Una stella cadente"]
+soglie = [90, 80, 73, 66]
+sotto = true
+testo = "Percorri i 1.550 metri in non più di {n} secondi, penali comprese."
+
+[[serie]]
+id = "vetta_battuti"
+categoria = "vetta"
+conta = "alto_vinte:*"
+nomi = ["Cinque firme sul libro", "Dodici guidoni", "Il palo dei cartelli", "Scolpiti nella montagna"]
+soglie = [5, 12, 22, 37]
+testo = "Batti {n} rivali diversi sul Passo Alto."
+
+[[serie]]
+id = "vetta_corriere"
+categoria = "vetta"
+conta = "alto_battuta"
+nomi = ["Posta espressa", "Raccomandata con ricevuta", "Suona sempre due volte", "L'ufficio postale sei tu"]
+soglie = [1, 10, 30, 80]
+testo = "Batti da solo il tempo del corriere {n} volte."
+uno = "Batti da solo il tempo del corriere."
+
+[[serie]]
+id = "vetta_pulite"
+categoria = "vetta"
+conta = "alto_pulite"
+nomi = ["Nemmeno un fiocco", "Le paline ringraziano", "Cristallo perfetto", "Sotto una campana di vetro"]
+soglie = [1, 10, 35, 90]
+testo = "Fai {n} corse sul Passo Alto senza toccare niente."
+uno = "Fai una corsa sul Passo Alto senza toccare niente."
+
+[[serie]]
+id = "vetta_modelli"
+categoria = "vetta"
+conta = "modelli:alto_corse:1"
+nomi = ["Due in cordata", "Sei al rifugio", "Carovana d'inverno", "Tutta la rimessa sotto la neve"]
+soglie = [2, 6, 15, 36]
+testo = "Fai almeno una corsa sul Passo Alto con {n} modelli diversi."
+
+[[impresa]]
+id = "vetta_quota"
+categoria = "vetta"
+nome = "In quota"
+conta = "alto_corse"
+testo = "Passa il valico a 9.180 piedi e arriva in fondo."
+
+[[impresa]]
+id = "vetta_alpinista"
+categoria = "vetta"
+nome = "Alpinista"
+conta = "alto_alpinista"
+testo = "Vinci sul Passo Alto con gli aiuti su Esperto e senza un solo urto."
+
+[[impresa]]
+id = "vetta_vega"
+categoria = "vetta"
+nome = "Occhiali da luna"
+conta = "alto_vinte:vega"
+testo = "Batti Vega sul Passo Alto. Il ghiaccio lui lo aveva visto."
+
+[[impresa]]
+id = "vetta_luna"
+categoria = "vetta"
+nome = "Eclissi"
+conta = "alto_vinte:luna"
+testo = "Batti Luna sul Passo Alto, in una notte che porta il suo nome."
+
+[[impresa]]
+id = "vetta_john"
+categoria = "vetta"
+nome = "Due razzi, una lettera"
+conta = "alto_vinte:john"
+testo = "Batti John sul Passo Alto: la sua Oldsmobile è la sorella di quella del corriere."
+
+[[impresa]]
+id = "vetta_jeb"
+categoria = "vetta"
+nome = "Per vent'anni la stessa curva"
+conta = "alto_vinte:jeb"
+testo = "Batti Jeb sul Passo Alto, dove per vent'anni è andato al lavoro."
+
+[[impresa]]
+id = "vetta_postino"
+categoria = "vetta"
+nome = "Supplente del corriere"
+conta = "oldsmobile_88_1949|alto_vinte"
+testo = "Vinci sul Passo Alto con l'Oldsmobile 88: la posta, stanotte, la porti tu."
+
+[[impresa]]
+id = "vetta_slitta"
+categoria = "vetta"
+nome = "Slitta imperiale"
+conta = "chrysler_imperial_1961|alto_vinte"
+testo = "Vinci sul Passo Alto con l'Imperial. Le renne non servono."
+
+[[impresa]]
+id = "vetta_sei"
+categoria = "vetta"
+nome = "Sei per cento"
+conta = "alto_limite:6"
+soglia = 10
+testo = "Arriva in fondo 10 volte dentro il limite più severo, il 6 per cento."
+
+[[impresa]]
+id = "vetta_filo"
+categoria = "vetta"
+nome = "L'ultimo tassello"
+conta = "alto_a_filo"
+soglia = 5
+testo = "Arriva 5 volte a non più di mezzo punto dal limite delle gomme, senza passarlo."
+
+[[impresa]]
+id = "vetta_penale"
+categoria = "vetta"
+nome = "Penale compresa nel biglietto"
+conta = "alto_vinta_con_pena"
+testo = "Vinci sul Passo Alto pur avendo pagato una penale."
+
+[[impresa]]
+id = "vetta_ragioniere"
+categoria = "vetta"
+nome = "Ragioniere del battistrada"
+conta = "alto_limite_serie_max"
+soglia = 15
+testo = "Fai 15 corse di fila con le gomme dentro il limite."
+
+[[impresa]]
+id = "vetta_ovest"
+categoria = "vetta"
+nome = "Verso l'oceano"
+conta = "alto_vinte_ovest"
+soglia = 15
+testo = "Vinci 15 corse verso ovest, dalla parte di casa."
+
+[[impresa]]
+id = "vetta_fotofinish"
+categoria = "vetta"
+nome = "Un fiocco di vantaggio"
+conta = "alto_scarto_min"
+soglia = 0.1
+sotto = true
+testo = "Vinci sul Passo Alto con non più di un decimo di vantaggio."
+
+[[impresa]]
+id = "vetta_rimonta"
+categoria = "vetta"
+nome = "Effetto valanga"
+conta = "alto_rimonte"
+soglia = 5
+testo = "Vinci 5 corse sul Passo Alto dopo una rimonta di almeno 30 metri."
+
+[[impresa]]
+id = "vetta_fabbrica"
+categoria = "vetta"
+nome = "Pupazzo di serie"
+conta = "alto_serie"
+soglia = 10
+testo = "Vinci 10 corse sul Passo Alto con un'auto tutta di serie."
+
+[[impresa]]
+id = "vetta_abitacolo"
+categoria = "vetta"
+nome = "Un cerchio nel vetro"
+conta = "alto_abitacolo"
+soglia = 5
+testo = "Vinci 5 corse sul Passo Alto guidando sempre dall'abitacolo."
+
+[[impresa]]
+id = "vetta_vuoto"
+categoria = "vetta"
+nome = "Scorciatoia per la valle"
+conta = "alto_voli"
+soglia = 10
+segreta = true
+testo = "Finisci di sotto 10 volte sul Passo Alto. Da lì, comunque, si arriva prima."
+
+[[impresa]]
+id = "vetta_fumo"
+categoria = "vetta"
+nome = "Gomme alla brace"
+conta = "alto_usura_max"
+soglia = 16
+segreta = true
+testo = "Arriva in fondo dopo aver lasciato sulla strada il 16 per cento di gomme."
+
+[[impresa]]
+id = "vetta_trottola"
+categoria = "vetta"
+nome = "Pattinaggio artistico"
+conta = "alto_derapata_m"
+soglia = 1000
+segreta = true
+testo = "Percorri in derapata 1.000 metri sul Passo Alto."

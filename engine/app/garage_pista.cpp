@@ -409,7 +409,7 @@ void Garage::fila(Tela& t) {
         t.rettangolo_pieno(c.x, c.y, c.w, c.h, qui ? tinta::BOTTIGLIA : tinta::NOTTE);
         if (qui) t.cornice(c.x, c.y, c.w, c.h, tinta::TURCHESE), t.cornice(c.x + 1, c.y + 1, c.w - 2, c.h - 2, tinta::TURCHESE);
         doppio_.disegna(t, c.x + 9, c.y + 7, crono ? "DA SOLI" : piloti_[static_cast<std::size_t>(i)].nome, qui ? tinta::AVORIO : tinta::SABBIA);
-        piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? (stanza_ == Stanza::collina ? "CAPOSQUADRA" : stanza_ == Stanza::acquedotto ? "IL GUARDIANO" : lassu ? "LA STRADALE" : "CRONOMETRO") : tua ? "HA LA TUA AUTO" : (lassu ? "COLLETTA $" : "BORSA $") + std::to_string(borsa(piloti_[static_cast<std::size_t>(i)]) / (fatto ? 4 : 1)), tua ? tinta::ARANCIO : tinta::GRIGIO);
+        piccolo_.disegna(t, c.x + 9, c.y + 27, crono ? (stanza_ == Stanza::collina ? "CAPOSQUADRA" : stanza_ == Stanza::acquedotto ? "IL GUARDIANO" : stanza_ == Stanza::alto ? "IL CORRIERE" : lassu ? "LA STRADALE" : "CRONOMETRO") : tua ? "HA LA TUA AUTO" : (lassu ? "COLLETTA $" : "BORSA $") + std::to_string(borsa(piloti_[static_cast<std::size_t>(i)]) / (fatto ? 4 : 1)), tua ? tinta::ARANCIO : tinta::GRIGIO);
         if (fatto) t.rettangolo_pieno(c.x + c.w - 11, c.y + 6, 5, 5, tinta::VERDE);
         if (!scontrino_ && !cronaca_) zona(c, [this, i] { chi_ = static_cast<std::size_t>(i), parla_da_ = tempo_; });
     }

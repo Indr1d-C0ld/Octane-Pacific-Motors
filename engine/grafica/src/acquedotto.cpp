@@ -64,6 +64,7 @@ Acquedotto::Strada Acquedotto::leggi(const std::string& nome, const std::string&
     if (!(g.partenza > 10 && g.arrivo > g.partenza + 200 && g.strada.lunghezza() > g.arrivo + 200)) throw std::runtime_error(file + ": partenza e arrivo vanno in quest'ordine, con 200 metri per fermarsi");
     if (q.sottopassi.empty() || varchi.size() != 2 || limiti.empty()) throw std::runtime_error(file + ": servono sottopassi, due varchi e almeno un limite");
     const auto seme = static_cast<std::uint32_t>(codice) * 7u + 3u;
+    g.fondo = true;
     for (std::size_t i = 0; i < 2; ++i) g.varchi.push_back({varchi[i], static_cast<int>(limiti[static_cast<std::size_t>(sorte(seme, U(static_cast<int>(i))) * 0.999f * static_cast<float>(limiti.size()))])});
     // gocciolano sempre almeno due arcate: la prima si sorteggia, le altre tirano a sorte
     const auto n = q.sottopassi.size(), prima = static_cast<std::size_t>(sorte(seme, 11) * 0.999f * static_cast<float>(n));
@@ -282,7 +283,7 @@ void Acquedotto::carica_sprite(const std::string& cartella) {
     via_[3] = passo.trova("via_dietro");
 }
 
-void Acquedotto::incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo) const {
+void Acquedotto::incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo, const V3&) const {
     static const Tinte AZZURRE = [] {                        // le fasce arancioni dei vuoti diventano azzurre, come sul Passo
         Tinte q = uguali();
         static constexpr int TONO[6] = {4, 5, 7, 9, 10, 12};

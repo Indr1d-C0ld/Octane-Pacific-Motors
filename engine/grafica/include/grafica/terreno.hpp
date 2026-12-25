@@ -22,8 +22,8 @@ class Versante : public Luogo {
 public:
     const Montagna::Giornata& giornata() const { return g_; }
     const Rilievo& rilievo() const { return r_; }
-    // Un barile dov'è finito: in piedi, o steso e girato di `giro` radianti. `misura` e il punto a terra li sa chi guarda. Quelli pieni d'acqua hanno le fasce azzurre
-    virtual void incolla_barile(Tela&, float, float, float, bool, double, bool, const Tinte&, int) const {}
+    // Un barile dov'è finito: in piedi, o steso e girato di `giro` radianti. `misura` e il punto a terra li sa chi guarda; `dove` sta nel mondo, per la luce. Quelli pieni d'acqua hanno le fasce azzurre
+    virtual void incolla_barile(Tela&, float, float, float, bool, double, bool, const Tinte&, int, const V3&) const {}
 
 protected:
     Versante(Ripresa q, Montagna::Giornata g, std::uint32_t seme, float monte, const std::vector<Rilievo::Piazzola>& spazi) : Luogo(q), g_(std::move(g)), r_(g_.strada, seme, monte, spazi) {}
@@ -36,7 +36,8 @@ inline int pavimento(float v) { const int i = static_cast<int>(v); return i - (s
 inline int soffitto(float v) { const int i = static_cast<int>(v); return i + (static_cast<float>(i) < v); }
 
 // Una rampa di luce e di lontananza: ogni colore della tavolozza moltiplicato per `lume`, spostato verso `aria` di `velo`, e riportato al più vicino. Le vernici non si toccano
-Tinte velate(const Palette& pal, const std::array<float, 3>& lume, const std::array<float, 3>& aria, float velo);
+// `grigio`: quanto si spengono i colori prima, che alla luna quasi non si vedono
+Tinte velate(const Palette& pal, const std::array<float, 3>& lume, const std::array<float, 3>& aria, float velo, float grigio = 0);
 
 // Una striscia verticale di schermo. Ogni filo dipinge la sua dal terreno alle auto, su una tela a parte: due fili che scrivono vicini si aspettano
 struct Tenda {                                               // quello che si sa di una striscia di quadro mentre la si dipinge
@@ -99,7 +100,10 @@ void dipingi_colonne(Tela& t, const Sguardo& g, Tenda& v, const Rilievo& r_, con
                 const auto celle = [](float m) { return 1.0f / std::bit_cast<float>(std::bit_cast<std::uint32_t>(std::max(m, 0.011f) * 1.57f) & 0x7F800000u); };
                 const float cu = celle(std::max(std::abs(s) * larga, std::abs(rx) * per_riga)), cv = celle(std::max(std::abs(c) * larga, std::abs(ry + gr) * per_riga));
                 const std::uint8_t* const suolo = terra.suolo(ora);   // 128 × 128. Chi scrive un pixel può aver toccato qualunque cosa: gli indirizzi si tengono da parte
-                const std::uint8_t* const tono = terra.tono(ora, aria);
+                const std::uint8_t* const tono = [&] {
+                    if constexpr (requires { terra.tono(ora, aria, px, py); }) return terra.tono(ora, aria, px, py);   // di notte conta anche dove si è
+                    else return terra.tono(ora, aria);
+                }();
                 const float alla_riga = g.pos.z - prima.z + gr * zp, x0 = g.pos.x, y0 = g.pos.y + prima.z;
                 std::uint8_t* pixel = pix + static_cast<std::size_t>(libero - 1) * W + static_cast<std::size_t>(x);
                 for (int riga = libero - 1; riga >= alto; --riga, pixel -= W) {

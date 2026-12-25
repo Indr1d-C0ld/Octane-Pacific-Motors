@@ -52,11 +52,13 @@ Montagna::Giornata Passo::giornata_di(const std::string& nome, const std::string
     return Montagna::carica(cartella + "/passo.toml").traccia(codice, std::string(verso) == "su");
 }
 
-Passo::Passo(const Montagna::Giornata& g)
-    : Versante({-1.62f, 1.62f, 8.6f, 0.86f, -7.0f, 7.0f, true}, g, static_cast<std::uint32_t>(g.codice) * 31u + 1965u, Montagna::MONTE, piazzole(g)) {
+Passo::Passo(const Montagna::Giornata& g) : Passo(g, static_cast<std::uint32_t>(g.codice) * 31u + 1965u, piazzole(g)) { ripara(piazzole(g)), arreda(); }
+
+Passo::Passo(const Montagna::Giornata& g, std::uint32_t seme, const std::vector<Rilievo::Piazzola>& spazi)
+    : Versante({-1.62f, 1.62f, 8.6f, 0.86f, -7.0f, 7.0f, true}, g, seme, Montagna::MONTE, spazi) {
     for (int i = 0; i <= static_cast<int>(g_.strada.lunghezza()); ++i) {
         const auto q = g_.strada.in(static_cast<float>(i));
-        Lato w{std::cos(q.dir), std::sin(q.dir)};
+        Lato w{std::cos(q.dir), std::sin(q.dir), q.p.x, q.p.y};
         const float s = static_cast<float>(i) + 0.5f;
         if (const auto fetta = U(s / 9.0f); std::abs(q.curva) > 0.02f && sorte(fetta, 23) < 0.55f) w.derapa = -2.6f + 5.2f * sorte(fetta, 21) + 0.9f * std::sin(s * 0.13f + 5 * sorte(fetta, 22));
         const auto toppa = U(s / 17.0f);
@@ -65,14 +67,12 @@ Passo::Passo(const Montagna::Giornata& g)
         w.crepa = sorte(U(s / 5.0f), 31) < 0.6f;
         lati_.push_back(w);
     }
-    ripara(), arreda();
 }
 
 // Metro per metro e lato per lato: la roccia a monte, guardrail o parapetto a valle, i massi dove non c'è né l'una né l'altra, e qualche varco
-void Passo::ripara() {
+void Passo::ripara(const std::vector<Rilievo::Piazzola>& spazi) {
     const int L = static_cast<int>(g_.strada.lunghezza());
     const std::uint32_t seme = U(g_.codice) * 131u + 7u;
-    const auto spazi = piazzole(g_);
     // in un tornante su tre il muretto l'ha già portato via qualcuno: chi arriva lungo va di sotto
     const auto breccia = [&](float s, bool lato) {
         for (std::size_t i = 0; i < g_.tornanti.size(); ++i)
@@ -270,38 +270,41 @@ void Passo::arreda() {
     in_piano(cima.x, cima.y, "torre", false);
 }
 
+Passo::Disegni Passo::leggi(const std::string& cartella) const {
+    Disegni d{FoglioCose::carica(cartella + "/passo"), FoglioCose::carica(cartella + "/paesaggio"), Immagine::png(cartella + "/passo_cielo.png"), Immagine::png(cartella + "/passo_valle.png"),
+              Immagine::png(cartella + "/passo_parapetto.png"), {}, {}};
+    const Immagine sottobosco = Immagine::png(cartella + "/passo_sottobosco.png"), ghiaione = Immagine::png(cartella + "/passo_ghiaione.png");
+    d.suoli = {sottobosco, sottobosco, ghiaione, ghiaione};
+    for (std::uint8_t& c : d.suoli[Rilievo::prato].px) {   // il prato è lo stesso suolo con l'erba secca di fine estate
+        const int r = c / 16, q = c % 16;
+        c = r == TERRA ? I(PAGLIA, 2 + q) : r == CIPRESSO ? I(TERRA, 3 + q) : r == PAGLIA ? I(PAGLIA, q + 2) : c;
+    }
+    for (const Immagine& s : d.suoli) if (s.w != 128 || s.h != 128) throw std::runtime_error("le tessiture del Passo sono 128 × 128");
+    if (d.parapetto.w != 1024 || d.parapetto.h != 180) throw std::runtime_error("passo_parapetto.png: 1024 × 180");
+    // Tre luci e quattro distanze, tutte dalla tavolozza: chi guarda il sole si scalda, chi è lontano prende il viola dell'aria
+    const Palette pal = Palette::carica(cartella + "/../palette/tramonto.pal");
+    for (std::size_t l = 0; l < 3; ++l)
+        for (std::size_t a = 0; a < 4; ++a) {
+            static constexpr float LUME[3][3] = {{0.66f, 0.68f, 0.86f}, {1, 1, 1}, {1.42f, 1.18f, 0.98f}}, VELO[4] = {0, 0.20f, 0.36f, 0.52f}, ARIA[3] = {92, 58, 122};
+            d.toni[l][a] = l == 1 && a == 0 ? uguali() : velate(pal, {LUME[l][0], LUME[l][1], LUME[l][2]}, {ARIA[0], ARIA[1], ARIA[2]}, VELO[a]);
+        }
+    return d;
+}
+
 void Passo::carica_sprite(const std::string& cartella) {
     static std::mutex m;
     static std::map<std::string, std::weak_ptr<const Disegni>> letti;
     {
         const std::lock_guard blocco(m);
-        d_ = letti[cartella].lock();
-        if (!d_) {
-            auto d = std::make_shared<Disegni>(Disegni{FoglioCose::carica(cartella + "/passo"), FoglioCose::carica(cartella + "/paesaggio"), Immagine::png(cartella + "/passo_cielo.png"), Immagine::png(cartella + "/passo_valle.png"),
-                                                       Immagine::png(cartella + "/passo_parapetto.png"), {}, {}});
-            const Immagine sottobosco = Immagine::png(cartella + "/passo_sottobosco.png"), ghiaione = Immagine::png(cartella + "/passo_ghiaione.png");
-            d->suoli = {sottobosco, sottobosco, ghiaione, ghiaione};
-            for (std::uint8_t& c : d->suoli[Rilievo::prato].px) {   // il prato è lo stesso suolo con l'erba secca di fine estate
-                const int r = c / 16, q = c % 16;
-                c = r == TERRA ? I(PAGLIA, 2 + q) : r == CIPRESSO ? I(TERRA, 3 + q) : r == PAGLIA ? I(PAGLIA, q + 2) : c;
-            }
-            for (const Immagine& s : d->suoli) if (s.w != 128 || s.h != 128) throw std::runtime_error("le tessiture del Passo sono 128 × 128");
-            if (d->parapetto.w != 1024 || d->parapetto.h != 180) throw std::runtime_error("passo_parapetto.png: 1024 × 180");
-            // Tre luci e quattro distanze, tutte dalla tavolozza: chi guarda il sole si scalda, chi è lontano prende il viola dell'aria
-            const Palette pal = Palette::carica(cartella + "/../palette/tramonto.pal");
-            for (std::size_t l = 0; l < 3; ++l)
-                for (std::size_t a = 0; a < 4; ++a) {
-                    static constexpr float LUME[3][3] = {{0.66f, 0.68f, 0.86f}, {1, 1, 1}, {1.42f, 1.18f, 0.98f}}, VELO[4] = {0, 0.20f, 0.36f, 0.52f}, ARIA[3] = {92, 58, 122};
-                    d->toni[l][a] = l == 1 && a == 0 ? uguali() : velate(pal, {LUME[l][0], LUME[l][1], LUME[l][2]}, {ARIA[0], ARIA[1], ARIA[2]}, VELO[a]);
-                }
-            letti[cartella] = d_ = d;
-        }
+        auto& gia = letti[cartella + ":" + foglio_suo()];
+        d_ = gia.lock();
+        if (!d_) gia = d_ = std::make_shared<const Disegni>(leggi(cartella));
     }
     for (Cosa& c : cose_) {
         const bool mossa = c.nome.back() == '_';
         const std::string nome = mossa ? c.nome + "0" : c.nome;
         c.foglio = d_->passo.ha(nome) ? 0 : 1;
-        const FoglioCose& f = c.foglio ? d_->paesaggio : d_->passo;
+        const FoglioCose& f = c.foglio ? d_->altro : d_->passo;
         c.id = f.trova(nome);
         if (mossa) while (f.ha(c.nome + std::to_string(c.quanti))) ++c.quanti;
         const auto& [misura, v] = f.cosa(c.id).misure.front();
@@ -364,6 +367,8 @@ std::uint8_t Passo::piano(float s, float d, float qs, float qd, float lontano) c
     return q < 0.12f ? I(CIPRESSO, 2 + aria) : q > 0.93f ? I(PAGLIA, 6) : I(TERRA, 3 + alterna + aria);
 }
 
+const Tinte& Passo::tono_a(const V3&, float lontano, bool) const { return d_->toni[1][static_cast<std::size_t>(aria_a(lontano))]; }
+
 // Quello che il terreno del Passo dice a chi lo dipinge
 struct Passo::Terra {
     const Passo& p;
@@ -376,13 +381,15 @@ struct Passo::Terra {
     std::uint8_t piano(float qui, float d, float qs, float qd, float lontano) const { return p.piano(qui, d, qs, qd, lontano); }
 };
 
+void Passo::dipingi_terra(Tela& t, const Sguardo& g, Tenda& v) const { dipingi_colonne(t, g, v, r_, Terra{*this}); }
+
 // ---------------------------------------------------------------- quello che ci sta sopra
 
 void Passo::incolla_cosa(Tela& t, const Cosa& c, float x, float y, float misura, float lontano, double tempo, const Tinte& ombra, int fondo) const {
-    (c.foglio ? d_->paesaggio : d_->passo).incolla(t, fotogramma(c, tempo), misura, {x, y, 1, 0, fondo, c.specchiata}, d_->toni[1][static_cast<std::size_t>(aria_a(lontano))], ombra);
+    (c.foglio ? d_->altro : d_->passo).incolla(t, fotogramma(c, tempo), misura, {x, y, 1, 0, fondo, c.specchiata}, tono_a(c.p, lontano, c.accesa), ombra);
 }
 
-void Passo::incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo) const {
+void Passo::incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo, const V3& dove) const {
     static const Tinte AZZURRE = [] {                        // le fasce arancioni dei vuoti diventano azzurre
         Tinte q = uguali();
         static constexpr int TONO[6] = {4, 5, 7, 9, 10, 12};
@@ -390,18 +397,20 @@ void Passo::incolla_barile(Tela& t, float x, float y, float misura, bool steso, 
         return q;
     }();
     const int quarto = static_cast<int>(std::floor(giro / (2 * std::numbers::pi) * 8)) & 3;   // le fasce si ripetono ogni mezzo giro
-    d_->passo.incolla(t, steso ? steso_ + quarto : barile_, misura, {x, y, 1, 0, fondo, false}, pieno ? AZZURRE : uguali(), ombra);
+    Tinte q = tono_a(dove, 0, true);                         // le fasce rimandano la luce: di notte si vedono per prime
+    if (pieno) for (std::size_t i = 0; i < 6; ++i) q[LUCI * 16 + i] = AZZURRE[LUCI * 16 + i];
+    d_->passo.incolla(t, steso ? steso_ + quarto : barile_, misura, {x, y, 1, 0, fondo, false}, q, ombra);
 }
 
 // Una colonna di guardrail o di parapetto, dall'alto in giù
-void Passo::colonna_riparo(Tela& t, int x, float y0, float alto, float misura, float s, Riparo r, int fondo) const {
+void Passo::colonna_riparo(Tela& t, int x, float y0, float alto, float misura, float s, Riparo r, int fondo, const Tinte& luce) const {
     const Rettangolo& c = t.ritaglio();
     if (r == Riparo::guardrail) {
         static constexpr int TONO[10] = {13, 9, 7, 6, 3, 8, 7, 6, 4, 2};   // filo in luce, onda, solco, onda, ombra
         const int ya = static_cast<int>(std::lround(y0)), n = std::max(1, static_cast<int>(std::lround(alto * 0.43f)));
         for (int i = std::max(0, c.y - ya); i < n && ya + i < fondo; ++i) {
             const int f = n < 3 ? (i == 0 ? 0 : 6) : i * 10 / n;
-            t.riga(ya + i)[x] = f == 0 ? I(PAGLIA, 12) : I(CROMO, TONO[f]);
+            t.riga(ya + i)[x] = luce[f == 0 ? I(PAGLIA, 12) : I(CROMO, TONO[f])];
         }
         return;
     }
@@ -413,7 +422,7 @@ void Passo::colonna_riparo(Tela& t, int x, float y0, float alto, float misura, f
     const Immagine& f = d_->parapetto;
     const int ya = std::max(c.y, static_cast<int>(std::lround(y0))), yb = std::min(fondo, static_cast<int>(std::lround(y0 + alto)));
     for (int y = ya; y < yb; ++y)
-        if (const std::uint8_t q = f.at(col, DA[livello] + std::clamp(static_cast<int>((static_cast<float>(y) + 0.5f - y0) / alto * static_cast<float>(righe)), 0, righe - 1)); q > 1) t.riga(y)[x] = q;
+        if (const std::uint8_t q = f.at(col, DA[livello] + std::clamp(static_cast<int>((static_cast<float>(y) + 0.5f - y0) / alto * static_cast<float>(righe)), 0, righe - 1)); q > 1) t.riga(y)[x] = luce[q];
 }
 
 void Passo::fascia(Tela& t, const Sguardo& g, const std::int16_t* fondi, float s0, float s1, bool sinistra, Riparo r) const {
@@ -432,16 +441,19 @@ void Passo::fascia(Tela& t, const Sguardo& g, const std::int16_t* fondi, float s
     if (r == Riparo::guardrail) {                            // il paletto sta dietro la lamiera, e può cadere in una striscia dove la lamiera non c'è
         const auto q = punto_di(s0, 0.72f);
         const int w = std::max(1, static_cast<int>(0.16f * q.misura)), h = static_cast<int>(0.76f * q.misura), x = static_cast<int>(q.x) - w / 2;
+        const Tinte& luce = tono_a(g_.strada.punto_a(s0, d), 0);
         if (q.lontano > 1.5f)
             for (int xx = std::max(x, g.campo.x); xx < std::min(x + w, g.campo.x + g.campo.w); ++xx)
-                for (int y = std::max(g.campo.y, static_cast<int>(q.y)); y < std::min<int>(fondi[xx], static_cast<int>(q.y) + h + 1); ++y) t.riga(y)[xx] = I(TERRA, xx > x + w * 2 / 3 && w > 2 ? 7 : 1);
+                for (int y = std::max(g.campo.y, static_cast<int>(q.y)); y < std::min<int>(fondi[xx], static_cast<int>(q.y) + h + 1); ++y) t.riga(y)[xx] = luce[I(TERRA, xx > x + w * 2 / 3 && w > 2 ? 7 : 1)];
     }
     for (int x = xa; x < xb; ++x) {
         const float k = b.x - a.x > 0.5f ? std::clamp((static_cast<float>(x) + 0.5f - a.x) / (b.x - a.x), 0.0f, 1.0f) : 0.0f, y0 = mescola(a.y, b.y, k), m = mescola(a.misura, b.misura, k);
         const float s = mescola(sa * a.misura, sb * b.misura, k) / m;   // corretta in prospettiva
-        colonna_riparo(t, x, y0, alto * m, m, s, r, std::min<int>(fondi[x], g.campo.y + g.campo.h));
+        colonna_riparo(t, x, y0, alto * m, m, s, r, std::min<int>(fondi[x], g.campo.y + g.campo.h), tono_a(g_.strada.punto_a(s, d), 0));
     }
 }
+
+std::uint8_t Passo::colore_segno(bool strada, float chi) const { return strada ? I(ASFALTO, chi < 0.5f ? 2 : chi < 0.85f ? 7 : 8) : chi < 0.4f ? I(TERRA, 3) : chi < 0.75f ? I(TERRA, 9) : I(CIPRESSO, 3); }
 
 // Graffi, sassolini, aghi: trattini fermi a terra. Solo vicino, dove si leggono
 void Passo::segni(const Sguardo& g, float s, std::vector<Segno>& v) const {
@@ -460,7 +472,7 @@ void Passo::segni(const Sguardo& g, float s, std::vector<Segno>& v) const {
             const bool strada = std::abs(d) < g_.strada.corsia - 0.1f;
             const float chi = sorte(a, b + 3);
             v.push_back({q, largo, std::max(1, static_cast<int>(0.045f * q.misura * (g.pos.z - p.z) / q.lontano)),
-                         strada ? I(ASFALTO, chi < 0.5f ? 2 : chi < 0.85f ? 7 : 8) : chi < 0.4f ? I(TERRA, 3) : chi < 0.75f ? I(TERRA, 9) : I(CIPRESSO, 3)});
+                         tono_a(p, 0)[colore_segno(strada, chi)]});
         }
     }
 }
@@ -512,7 +524,7 @@ void Passo::disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tint
 
     std::mutex turno_auto;
     a_strisce(t, g, VISTA, [&](Tela& mia, const Sguardo& q, Tenda& v) {
-        dipingi_colonne(mia, q, v, r_, Terra{*this});
+        dipingi_terra(mia, q, v);
         for (const Segno& w : a_terra) {
             if (w.q.x + w.largo < static_cast<float>(q.campo.x) || w.q.x - w.largo > static_cast<float>(q.campo.x + q.campo.w)) continue;
             const int fondo = v.taglia(w.q.lontano - 0.4f)[std::clamp(static_cast<int>(w.q.x), q.campo.x, q.campo.x + q.campo.w - 1)];
@@ -569,7 +581,7 @@ void Passo::disegna(Tela& t, const Sguardo& g, float s, double tempo, const Tint
                 case via: {
                     mia.imposta_fondi(nullptr);
                     const bool di_fronte = std::cos(g.dir - g_.strada.in(g_.partenza).dir) > 0;
-                    d_->passo.incolla(mia, di_fronte ? via_[std::clamp(segnali_.via, 0, 2)] : via_[3], w.q.misura, {w.q.x, w.q.y}, uguali(), ombra);
+                    d_->passo.incolla(mia, di_fronte ? via_[std::clamp(segnali_.via, 0, 2)] : via_[3], w.q.misura, {w.q.x, w.q.y}, tono_a(g_.strada.in(g_.partenza + 5.0f).p, 0), ombra);
                     break;
                 }
             }
@@ -603,8 +615,7 @@ void Passo::disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, d
                 if (a > f.largo && f.salto > f.parete) continue;
                 if (a > f.largo) { r[x] = d_->toni[0][0][d_->suoli[Rilievo::bosco].at(pavimento(ss * 32) & 127, pavimento(a * 16) & 127)]; continue; }
             }
-            // senza le due tinte alternate, che di fianco sarebbero pali
-            r[x] = piano(6.0f * std::floor(ss / 12.0f) * 2 + std::fmod(ss, 6.0f), d, 1 / misura, qd, 10);
+            r[x] = piano_di_fianco(ss, d, 1 / misura, qd);
         }
     }
     struct Voce { float d; int che, i; };
@@ -654,14 +665,14 @@ void Passo::disegna_fianco(Tela& t, const Sguardo& g, float s, float d_occhio, d
             if (r == Riparo::guardrail)
                 for (int y = static_cast<int>(q.y - 0.72f * q.misura); y < static_cast<int>(q.y); ++y) if (y >= g.campo.y && y < g.campo.y + g.campo.h) striscia(t.riga(y), g.campo, q.x - 0.08f * q.misura, q.x + 0.08f * q.misura, I(TERRA, 1));
             for (int x = std::max(sx, static_cast<int>(std::lround(x0))); x < std::min(dx, static_cast<int>(std::lround(x1))); ++x)
-                colonna_riparo(t, x, q.y - 0.75f * q.misura, 0.75f * q.misura, q.misura, s - lato * (static_cast<float>(x) + 0.5f - g.cx) / q.misura, r, g.campo.y + g.campo.h);
+                colonna_riparo(t, x, q.y - 0.75f * q.misura, 0.75f * q.misura, q.misura, s - lato * (static_cast<float>(x) + 0.5f - g.cx) / q.misura, r, g.campo.y + g.campo.h, tono_a(g_.strada.punto_a(static_cast<float>(w.i), w.d), 0));
         }
     };
     fino_a(lato * 4.0f > 0 ? 4.0f : -4.0f);
     for (const Comparsa& c : scena) if (c.oltre) c.incolla(t, 1 << 20);
     if (segnali_.via >= 0) {
         const auto q = al(g_.partenza + 5, 0);
-        if (std::abs(q.x - g.cx) < 600) d_->passo.incolla(t, via_[std::clamp(segnali_.via, 0, 2)], q.misura, {q.x, q.y}, uguali(), ombra);
+        if (std::abs(q.x - g.cx) < 600) d_->passo.incolla(t, via_[std::clamp(segnali_.via, 0, 2)], q.misura, {q.x, q.y}, tono_a(g_.strada.in(g_.partenza + 5).p, 0), ombra);
     }
     for (const Comparsa& c : scena) if (!c.oltre) c.incolla(t, 1 << 20);
     t.imposta_ritaglio(prima);

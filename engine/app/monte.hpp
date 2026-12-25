@@ -36,11 +36,13 @@ private:
     std::array<Traiettoria, 3> linee_;
     std::array<float, 3> peso_{0, 0, 0};
     double g_lat_;
+    int limite_;                                              // per cento di battistrada che può lasciare per strada, zero se nessuno lo misura; da dove a dove
+    float da_, a_;
 };
 
 // corsia: da dove parte, m dall'asse; dosso: dove si misura la velocità sul colmo, m lungo la strada (zero: non ce n'è)
 // Quanto ci mette un'auto a fare la strada del giorno da sola, dal via all'arrivo: s, e i tre intertempi. Senza disegnare niente: si può chiamare da un altro thread
-struct TempoMonte { double tempo = 0; std::array<double, 3> intertempi{}; double kmh_max = 0, tornante_min = 0, tornante_max = 0, dosso_kmh = 0, freni = 0; int usciti = 0; std::array<double, 2> varco_kmh{}; };   // sull'Acquedotto il tempo comprende le multe dei varchi
+struct TempoMonte { double tempo = 0; std::array<double, 3> intertempi{}; double kmh_max = 0, tornante_min = 0, tornante_max = 0, dosso_kmh = 0, freni = 0; int usciti = 0; std::array<double, 2> varco_kmh{}; double gomme = 0, usura = 0; };   // sull'Acquedotto il tempo comprende le multe dei varchi
 TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme = 0, double reazione = 0.25, float corsia = -1.62f, float dosso = 0);
 // Dove si prendono gli intertempi: a un quarto, a metà e a tre quarti di strada
 float intertempo(const Montagna::Giornata& g, int quale);

@@ -36,16 +36,16 @@ std::vector<Misura> da_chi() {                  // una riga per venditore, dai d
     return m;
 }
 template <int LUOGO>
-std::vector<Misura> battuti_lassu() {           // una riga per rivale; 0 il Passo, 1 la Collina, 2 l'Acquedotto
+std::vector<Misura> battuti_lassu() {           // una riga per rivale; 0 il Passo, 1 la Collina, 2 l'Acquedotto, 3 il Passo Alto
     static const std::vector<Rivale> R = carica_piloti(std::string(OCTANE_DATI) + "/piloti.toml");
     static std::vector<std::string> conti;
     std::vector<Misura> m;
     conti.reserve(R.size());
-    for (const Rivale& r : R) conti.push_back((LUOGO == 2 ? "acquedotto_vinte:" : LUOGO ? "collina_vinte:" : "passo_vinte:") + r.id), m.push_back({r.nome.c_str(), conti.back().c_str(), ""});
+    for (const Rivale& r : R) conti.push_back((LUOGO == 3 ? "alto_vinte:" : LUOGO == 2 ? "acquedotto_vinte:" : LUOGO ? "collina_vinte:" : "passo_vinte:") + r.id), m.push_back({r.nome.c_str(), conti.back().c_str(), ""});
     return m;
 }
 using Facciata = std::vector<std::vector<Gruppo>>;   // tre colonne
-const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo; la Collina; l'Acquedotto; comprare e vendere
+const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo; la Collina; l'Acquedotto; il Passo Alto; comprare e vendere
     static const Facciata STRADA{
         {{"SULLA STRADA", {{"CHILOMETRI", "km", "km", 1, 1}, {"SULLA LITORANEA", "km_litoranea", "km", 1, 1}, {"CON GLI OCCHI DEL PILOTA", "km_abitacolo", "km", 1, 1}, {"SENZA AIUTI", "km_esperto", "km", 1, 1}, {"TEMPO AL VOLANTE", "secondi", "t"}, {"OLTRE I 160", "km_oltre_160", "km", 1, 1},
                            {"USCITE IN STRADA", "uscite_strada", ""}, {"USCITA PIÙ LUNGA", "uscita_max", "km", 1, 1}, {"SULLO STERRATO", "sterrato_m", "m"}, {"SORPASSI", "sorpassi", ""}, {"SOCCORSI CHIAMATI", "soccorsi", ""}}},
@@ -84,6 +84,15 @@ const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo;
                                   {"DAL POSTO DI GUIDA", "acquedotto_abitacolo", ""}, {"TUTTA DI SERIE", "acquedotto_serie", ""}, {"NONOSTANTE UNA MULTA", "acquedotto_vinta_con_multa", ""}, {"VITTORIA PIÙ STRETTA", "acquedotto_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "acquedotto_false", ""}}},
          {"PRIMATI", {{"1.800 METRI", "acquedotto_min", "s", 1, 2}, {"MEDIA", "acquedotto_media_max", "km/h", 1, 1}, {"VELOCITÀ", "acquedotto_kmh_max", "km/h", 1, 1}, {"GUARDIANO SEMINATO", "acquedotto_battuta", "volte"}, {"DI QUANTO", "acquedotto_margine_max", "%", 1, 1}}}},
         {{"BATTUTI QUAGGIÙ", battuti_lassu<2>()}}};
+    static const Facciata ALTO{
+        {{"IN CRESTA", {{"CORSE ARRIVATE IN FONDO", "alto_corse", ""}, {"VERSO EST", "alto_est", ""}, {"VERSO OVEST", "alto_ovest", ""}, {"NOTTI DIVERSE", "alto_codice:*", ""}, {"CHILOMETRI", "km_alto", "km", 1, 1}, {"CORSE PULITE", "alto_pulite", ""}, {"PULITE DI FILA", "alto_pulite_serie_max", ""},
+                        {"URTI", "alto_urti", ""}, {"FINITI DI SOTTO", "alto_voli", "volte"}, {"IN DERAPATA", "alto_derapata_m", "m"}}},
+         {"GOMME E GHIACCIO", {{"CORSE DENTRO IL LIMITE", "alto_limite", ""}, {"DENTRO IL LIMITE DI FILA", "alto_limite_serie_max", ""}, {"LIMITE SFIORATO", "alto_a_filo", "volte"}, {"LIMITE PASSATO", "alto_sforate", "volte"}, {"CONSUMO PIÙ BASSO", "alto_usura_min", "%", 1, 1}, {"CONSUMO PIÙ ALTO", "alto_usura_max", "%", 1, 1},
+                               {"LASTRE SCANSATE", "alto_lastre_schivate", ""}, {"LASTRE PRESE", "alto_lastre", ""}, {"PIÙ FORTE SUL GHIACCIO", "alto_ghiaccio_max", "km/h", 1, 1}, {"SECONDI DI PENALE", "alto_pene_s", "s", 1, 1}}}},
+        {{"LE SFIDE DI NOTTE", {{"GARE", "alto_gare", ""}, {"VINTE", "alto_vinte", ""}, {"PERSE", "alto_perse", ""}, {"VITTORIE DI FILA", "alto_serie_max", ""}, {"VINTE VERSO EST", "alto_vinte_est", ""}, {"VINTE VERSO OVEST", "alto_vinte_ovest", ""}, {"IN RIMONTA", "alto_rimonte", ""}, {"SENZA AIUTI", "alto_esperto", ""},
+                                 {"DAL POSTO DI GUIDA", "alto_abitacolo", ""}, {"TUTTA DI SERIE", "alto_serie", ""}, {"NONOSTANTE UNA PENALE", "alto_vinta_con_pena", ""}, {"VITTORIA PIÙ STRETTA", "alto_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "alto_false", ""}}},
+         {"PRIMATI", {{"VERSO EST", "alto_est_min", "s", 1, 2}, {"VERSO OVEST", "alto_ovest_min", "s", 1, 2}, {"MEDIA", "alto_media_max", "km/h", 1, 1}, {"VELOCITÀ", "alto_kmh_max", "km/h", 1, 1}, {"CORRIERE SEMINATO", "alto_battuta", "volte"}, {"DI QUANTO", "alto_margine_max", "%", 1, 1}}}},
+        {{"BATTUTI IN QUOTA", battuti_lassu<3>()}}};
     static const Facciata USATO{
         {{"ANNUNCI E VISITE", {{"AUTO VISTE", "visite", ""}, {"DIFETTI MESSI SUL TAVOLO", "segni_giusti", ""}, {"SCAMBIATI PER DIFETTI", "segni_sbagliati", ""}, {"VISITE CON DORA", "amico", ""}, {"ATTREZZI COMPRATI", "attrezzi", ""},
                                {"OFFERTE FATTE", "offerte", ""}, {"MANDATO VIA", "trattative_rotte", ""}}},
@@ -92,7 +101,7 @@ const std::vector<Facciata>& facciate() {       // guidare e lavorare; il Passo;
                       {"TACENDO QUALCOSA", "vendite_furbe", ""}, {"COMPRATORI TORNATI", "compratori_tornati", ""}}},
          {"DIFETTI", {{"REVISIONI", "revisioni", ""}, {"SCOPERTI", "difetti_scoperti", ""}, {"RIPARATI", "difetti_riparati", ""}}}},
         {{"COMPRATE DA", da_chi()}}};
-    static const std::vector<Facciata> C{STRADA, PASSO, COLLINA, ACQUEDOTTO, USATO};
+    static const std::vector<Facciata> C{STRADA, PASSO, COLLINA, ACQUEDOTTO, ALTO, USATO};
     return C;
 }
 }  // namespace
@@ -189,7 +198,7 @@ void Garage::pagina_statistiche(Tela& t) {
         }
         x += 304;
     }
-    aiuto(t, "{sinistra}{destra} AUTO   {su}{giu} STRADA, PASSO, COLLINA, ACQUEDOTTO, USATO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
+    aiuto(t, "{sinistra}{destra} AUTO   {su}{giu} STRADA, PASSO, COLLINA, ACQUEDOTTO, PASSO ALTO, USATO   {gira_sinistra}{gira_destra} PAGINA   {indietro} PIAZZALE");
 }
 
 // ---------------------------------------------------------------- la scheda di un'auto

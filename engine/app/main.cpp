@@ -1,18 +1,19 @@
-// OCTANE, simulatore: il garage, la Litoranea, il Passo, la Collina, l'Acquedotto e la pista.
+// OCTANE, simulatore: il garage, la Litoranea, il Passo, la Collina, l'Acquedotto, il Passo Alto e la pista.
 //   octane [--partita file]         dal garage, con la partita salvata
-//   octane --strada [--auto id] [--colore nome] [--rivale id|nessuno] [--luogo litoranea|collina|passo_208_su|passo_208_giu|acquedotto_208] [--da m] [--vista nome]    subito in strada con un'auto di serie, senza partita
+//   octane --strada [--auto id] [--colore nome] [--rivale id|nessuno] [--luogo litoranea|collina|passo_208_su|passo_208_giu|acquedotto_208|passoalto_208_est|passoalto_208_ovest] [--da m] [--vista nome]    subito in strada con un'auto di serie, senza partita
 //   octane --foto cartella [...]    senza finestra: guida da solo e scrive un'immagine a ogni istante chiesto con --a 5,12,20 (s)
 //                                   [--vista inseguimento|abitacolo|fianco|tutte] [--velocita km/h] [--lancio km/h] [--pulita]
 //                                   [--pista] una gara sul quarto di miglio invece della Litoranea
 //                                   [--passo codice] [--discesa] [--curve 0.86] [--sfida pilota] una corsa sul Passo, con uno scalatore al volante che usa quella parte della tenuta
 //                                   [--collina] [--curve 0.86] [--sfida pilota] una corsa sulla Collina
 //                                   [--acquedotto codice] [--curve 0.86] [--sfida pilota] una corsa all'Acquedotto
+//                                   [--alto codice] [--discesa] [--curve 0.86] [--sfida pilota] una corsa sul Passo Alto, di notte: verso est, o con --discesa verso ovest
 //                                   [--monta nome:variante,...] [--stile nome:variante,...] che cosa ha addosso l'auto, dai cataloghi di data/officina
 //                                   [--vista piazzale|officina|banco] [--pezzo nome:variante] la voce che si sta guardando [--gira gradi] [--giri n]
 //                                   [--vista diario] [--pagina 0-4] [--riga n] [--partita file] il taccuino, di quella partita
 //                                   [--notifica obiettivo] con il cartellino di un obiettivo
 //                                   [--vista pista] [--sfida pilota|cronometro] [--scontrino] [--libretto] la schermata della sfida, prima o dopo averla corsa; con il libretto, il documento da firmare
-//                                   [--vista passo] [--sfida pilota|cronometro] [--discesa] [--scontrino] la stanza del Passo, prima o dopo la corsa; con [--vista collina] e [--vista acquedotto] le altre due
+//                                   [--vista passo] [--sfida pilota|cronometro] [--discesa] [--scontrino] la stanza del Passo, prima o dopo la corsa; con [--vista collina], [--vista acquedotto] e [--vista alto] le altre tre
 //                                   [--vista comandi] [--pagina 0-2] [--riga n] [--dita a,rt=0.6,lx_meno=0.4] [--ignoto] [--clic x,y] la schermata dei comandi
 //                                   [--pad preset] con un pad di quel tipo in mano: le righe di aiuto dicono i suoi tasti [--pausa] con il menu di pausa
 //   octane --copione "a 5 giu*3 rt:40 a" [--partita file]    un pad finto gioca da solo: controlli da premere, «:n» tenuti per n quadri, «*n» più volte, un numero aspetta. Dice dove passa. Per le prove
@@ -342,7 +343,7 @@ Fine corri(Finestra& f, Postazione& m, Suono& suono, GaraPasso& gara, const std:
             gara.avanza(m.dt, c, molla);
             if (gara.fase() == GaraPasso::Fase::corsa || gara.fase() == GaraPasso::Fase::frenata) {
                 const auto& giorno = gara.giornata();
-                if (!occhio) occhio.emplace(partita, g, grande_scritto(giorno.strada.nome) + (gara.acquedotto() ? " " + std::string(3 - std::to_string(giorno.codice).size(), '0') + std::to_string(giorno.codice) : gara.collina() ? "" : giorno.salita ? " SU" : " GIÙ") + (nome.empty() ? "" : " CONTRO " + nome), false);
+                if (!occhio) occhio.emplace(partita, g, grande_scritto(giorno.strada.nome) + (gara.acquedotto() ? " " + std::string(3 - std::to_string(giorno.codice).size(), '0') + std::to_string(giorno.codice) : gara.verso()) + (nome.empty() ? "" : " CONTRO " + nome), false);
                 occhio->guarda(gara.mio().arrivo <= 0);   // la traccia finisce al traguardo
             }
         }
@@ -355,7 +356,7 @@ Fine corri(Finestra& f, Postazione& m, Suono& suono, GaraPasso& gara, const std:
         if (pausa) pausa->disegna(t, m.legenda, nome_vista(g.inquadratura()), g.nome_aiuti(), suono.muto);
         cartelli.disegna(t), m.disegna(t);
         f.presenta(t, g.palette());
-        const std::string dove = gara.acquedotto() ? "ALL'ACQUEDOTTO" : gara.collina() ? "SULLA COLLINA" : "SUL PASSO";
+        const std::string dove = gara.acquedotto() ? "ALL'ACQUEDOTTO" : gara.collina() ? "SULLA COLLINA" : gara.alto() ? "SUL PASSO ALTO" : "SUL PASSO";
         m.siamo(pausa ? "PAUSA " + dove : gara.fase() == GaraPasso::Fase::in_linea || gara.fase() == GaraPasso::Fase::braccia ? dove + ", IN LINEA" : dove);
     }
     return spegni(Fine::esce);
@@ -481,6 +482,7 @@ int main(int argc, char** argv) try {
         else if (a == "--luogo") luogo = prossimo();
         else if (a == "--passo") codice = std::clamp(std::stoi(prossimo()), 0, 999);
         else if (a == "--acquedotto") codice = GaraPasso::ACQUEDOTTO + std::clamp(std::stoi(prossimo()), 0, 999);
+        else if (a == "--alto") codice = GaraPasso::ALTO + std::clamp(std::stoi(prossimo()), 0, 999);
         else if (a == "--collina") codice = GaraPasso::COLLINA, in_collina = true;
         else if (a == "--discesa") discesa = true;
         else if (a == "--curve") curve = std::stod(prossimo());
@@ -522,7 +524,7 @@ int main(int argc, char** argv) try {
         if (const char* qui = SDL_GetBasePath()) std::filesystem::current_path(qui);
     }
     if (!std::filesystem::exists(std::string(OCTANE_DATI) + "/obiettivi.toml")) throw std::runtime_error("manca la cartella dei dati: " + std::filesystem::absolute(OCTANE_DATI).string());
-    const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario", "usato", "passo", "collina", "acquedotto"}, nomi{"inseguimento", "abitacolo", "fianco"};
+    const std::vector<std::string> stanze{"piazzale", "officina", "banco", "pista", "diario", "usato", "passo", "collina", "acquedotto", "alto"}, nomi{"inseguimento", "abitacolo", "fianco"};
     const auto stanza = std::find(stanze.begin(), stanze.end(), vista);
     if (vista != "tutte" && vista != "comandi" && std::find(nomi.begin(), nomi.end(), vista) == nomi.end() && stanza == stanze.end()) throw std::runtime_error("vista sconosciuta " + vista);
     if (foto.empty() && !subito && wav.empty()) return garage(salvataggio);
@@ -600,8 +602,8 @@ int main(int argc, char** argv) try {
         g.assesta();
         if (libretto) g.punta(Garage::LIBRETTO);
         if (libretto && !scontrino) g.premi(Garage::Tasto::conferma);
-        if (vista == "passo") g.verso(!discesa), g.assesta();
-        if (scontrino && (vista == "passo" || vista == "collina" || vista == "acquedotto")) {        // la guida uno scalatore, da capo a fondo
+        if (vista == "passo" || vista == "alto") g.verso(!discesa), g.assesta();
+        if (scontrino && (vista == "passo" || vista == "collina" || vista == "acquedotto" || vista == "alto")) {        // la guida uno scalatore, da capo a fondo
             const auto gara = g.corsa_lassu();
             while (!gara->finita()) { ComandiGiocatore c = gara->da_sola(curve); if (gara->guida().mia().in_linea) c.gas = 1, c.freno = 0; gara->avanza(1.0 / 60, c, false); }
             g.risultato(*gara);

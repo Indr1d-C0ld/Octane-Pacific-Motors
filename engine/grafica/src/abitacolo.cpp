@@ -381,7 +381,31 @@ bool Abitacolo::arredo_noto(const std::string& voce, const std::string& valore) 
     return q != NOTI.end() && std::find(q->second.begin(), q->second.end(), valore) != q->second.end();
 }
 
-void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
+void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso, const Tinte* buio) const {
+    if (!buio) return disegna_tutto(t, l, &riflesso);
+    static constexpr std::uint8_t VUOTO = VERNICE_B * 16;     // una tinta che dentro un'auto non c'è mai: segna dove si vede fuori
+    if (!scure_) scure_ = std::make_unique<std::array<Tela, 2>>();
+    auto& [q, dietro] = *scure_;
+    q.riempi(VUOTO), disegna_tutto(q, l, nullptr, &dietro);
+    a_fasce(t.altezza(), [&](Fascia f) {
+        for (int y = f.y0; y < f.y1; ++y) {
+            std::uint8_t* riga = t.riga(y);
+            const std::uint8_t *s = q.riga(y), *b = dietro.riga(y);
+            const bool scritte = y >= ALTEZZA_TELA - 16;
+            for (int x = 0; x < LARGHEZZA_TELA; ++x) if (s[x] != VUOTO) riga[x] = scritte ? s[x] : (*buio)[s[x]];
+            for (const Strumento& k : strumenti_) {           // la lampadina dietro ogni quadrante
+                const int dy = y - k.y;
+                if (std::abs(dy) >= k.r) continue;
+                const int w = k.largo > 0 ? k.largo : static_cast<int>(std::sqrt(static_cast<float>(k.r * k.r - dy * dy)));
+                for (int x = std::max(0, k.x - w); x <= std::min(LARGHEZZA_TELA - 1, k.x + w); ++x) if (s[x] != VUOTO && s[x] == b[x]) riga[x] = s[x];
+            }
+        }
+    });
+    for (int y = 0; y < std::min(specchio.h, riflesso.altezza()); ++y)
+        for (int x = 0; x < std::min(specchio.w, riflesso.larghezza()); ++x) t.pixel(specchio.x + x, specchio.y + y, riflesso.at(riflesso.larghezza() - 1 - x, y));
+}
+
+void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, Tela* prima_del_volante) const {
     a_fasce(t.altezza(), [&](Fascia f) {
         for (int y = f.y0; y < f.y1; ++y) {
             const auto k = static_cast<std::size_t>(y) * LARGHEZZA_TELA;
@@ -391,8 +415,9 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                 if (m[x]) riga[x] = s[x];
         }
     });
-    for (int y = 0; y < std::min(specchio.h, riflesso.altezza()); ++y)   // destra e sinistra scambiate, com'è giusto
-        for (int x = 0; x < std::min(specchio.w, riflesso.larghezza()); ++x) t.pixel(specchio.x + x, specchio.y + y, riflesso.at(riflesso.larghezza() - 1 - x, y));
+    if (riflesso)
+        for (int y = 0; y < std::min(specchio.h, riflesso->altezza()); ++y)   // destra e sinistra scambiate, com'è giusto
+            for (int x = 0; x < std::min(specchio.w, riflesso->larghezza()); ++x) t.pixel(specchio.x + x, specchio.y + y, riflesso->at(riflesso->larghezza() - 1 - x, y));
     const Mano mano{t, nullptr};
     for (const Strumento& s : strumenti_) {
         double f = 0;
@@ -433,6 +458,7 @@ void Abitacolo::disegna(Tela& t, const Lettura& l, const Tela& riflesso) const {
                 piccolo_->disegna(t, b.x + b.w / 2 + 1, b.y + (b.h - 7) / 2 + 1, k.tasti[i], tinta::NERO, Allinea::centro);
             }
     }
+    if (prima_del_volante) *prima_del_volante = t;
     // volante: corona con le impugnature, razze, anello del clacson, mozzo. Gira con le ruote, moltiplicato per il rapporto dello sterzo
     const auto vx = static_cast<float>(volante_x_), vy = static_cast<float>(volante_y_), R = static_cast<float>(volante_r_), r = static_cast<float>(volante_s_), giro = static_cast<float>(l.volante);
     const float mozzo = R * 0.17f;

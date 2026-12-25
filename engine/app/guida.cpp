@@ -12,6 +12,7 @@
 #include "grafica/costa.hpp"
 #include "grafica/collina.hpp"
 #include "grafica/passo.hpp"
+#include "grafica/passoalto.hpp"
 #include "grafica/pista.hpp"
 #include "grafica/rumore.hpp"
 
@@ -30,10 +31,14 @@ std::unique_ptr<Luogo> apri(const std::string& nome, const Percorso& p) {
     if (nome == "pista") return std::make_unique<Pista>(p, 1965);
     if (nome == Collina::NOME) return std::make_unique<Collina>(Collina::leggi(DATI + "/luoghi"));
     if (Acquedotto::e_un_acquedotto(nome)) return std::make_unique<Acquedotto>(Acquedotto::leggi(nome, DATI + "/luoghi"));
+    if (PassoAlto::e_il_passo_alto(nome)) return std::make_unique<PassoAlto>(PassoAlto::giornata_di(nome, DATI + "/luoghi"));
     if (Passo::e_un_passo(nome)) return std::make_unique<Passo>(Passo::giornata_di(nome, DATI + "/luoghi"));
     throw std::runtime_error("luogo sconosciuto «" + nome + "»");
 }
-Percorso percorso_di(const std::string& luogo) { return Passo::e_un_passo(luogo) ? Passo::giornata_di(luogo, DATI + "/luoghi").strada : Percorso::carica(DATI + "/luoghi/" + (Acquedotto::e_un_acquedotto(luogo) ? "acquedotto" : luogo) + ".toml"); }
+Percorso percorso_di(const std::string& luogo) {
+    if (PassoAlto::e_il_passo_alto(luogo)) return PassoAlto::giornata_di(luogo, DATI + "/luoghi").strada;
+    return Passo::e_un_passo(luogo) ? Passo::giornata_di(luogo, DATI + "/luoghi").strada : Percorso::carica(DATI + "/luoghi/" + (Acquedotto::e_un_acquedotto(luogo) ? "acquedotto" : luogo) + ".toml");
+}
 std::string maiuscole(std::string s) {
     for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
     return s;
@@ -99,8 +104,29 @@ Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Ramp
     return t;
 }
 
+Tinte tinte_di_notte(const Tinte& giorno, const Tinte& luce, int quanta, bool frena) {
+    static constexpr float VERNICE[4] = {0.40f, 0.60f, 0.82f, 1.0f};
+    Tinte q{};
+    for (std::size_t i = 0; i < 256; ++i) {
+        const std::uint8_t c = giorno[i];
+        const int rampa = c / 16, tono = c % 16;
+        if (rampa >= VERNICE_A && rampa <= VERNICE_C) q[i] = static_cast<std::uint8_t>(rampa * 16 + static_cast<int>(VERNICE[std::clamp(quanta, 0, 3)] * static_cast<float>(tono)));
+        else if (i / 16 == LUCI) q[i] = i % 16 < 4 && !frena ? static_cast<std::uint8_t>(LUCI * 16 + (i % 16 > 1 ? 4 : 3)) : c;
+        else q[i] = luce[c];
+    }
+    return q;
+}
+
+// Un motore pesca aria: dove ce n'è meno, brucia meno benzina e spinge meno. Chi la comprime ne risente poco: la turbina gira più in fretta e quasi pareggia, una cinghia recupera a metà
+Scheda in_quota(Scheda s, double densa) {
+    if (densa >= 1) return s;
+    const double perde = s.motore.soffio == Soffio::nessuno ? 1.0 : s.motore.soffio == Soffio::turbo ? 0.35 : 0.65, resta = 1 - (1 - densa) * perde;
+    s.motore.potenza *= resta, s.motore.coppia *= resta;
+    return s;
+}
+
 Mezzo::Mezzo(const Allestimento& a, const Percorso& p, const Luogo& bordi, float c)
-    : id(a.id), voce(a.voce), cerchi(a.cerchi), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(a.scheda)), corsia(c), p_(p), bordi_(bordi) {
+    : id(a.id), voce(a.voce), cerchi(a.cerchi), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(in_quota(a.scheda, static_cast<double>(bordi.aria().densa)))), corsia(c), p_(p), bordi_(bordi) {
     if (a.benzina >= 0) {
         StatoLiquidi l = veicolo->stato().liquidi;
         l.benzina = std::min(a.benzina, a.scheda.liquidi.serbatoio);
@@ -217,6 +243,7 @@ Fondo Mezzo::fondo() const {
     f.pendenza = q.pendenza * c + q.inclinazione * s, f.inclinazione = -q.pendenza * s + q.inclinazione * c;
     const double k = static_cast<double>(p_.gobba(posto.s) * c * c);
     f.curvatura = k;
+    if (const auto aria = bordi_.aria(); aria.densa < 1) f.densita_aria *= static_cast<double>(aria.densa), f.ambiente = static_cast<double>(aria.gradi);
     const auto& t = veicolo->scheda().telaio;
     for (std::size_t i = 0; i < 4; ++i) {
         const float px = F(i < 2 ? veicolo->braccio_ant() : -veicolo->braccio_post()), py = F((i % 2 == 0 ? 0.5 : -0.5) * (i < 2 ? t.carreggiata_ant : t.carreggiata_post));
@@ -302,7 +329,7 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
         rivale_->colloca(partenza + davanti, lancio);
     }
     io_.colloca(partenza, lancio);
-    passo_ = dynamic_cast<const Passo*>(luogo_.get()), collina_ = dynamic_cast<const Collina*>(luogo_.get()), acquedotto_ = dynamic_cast<const Acquedotto*>(luogo_.get()), versante_ = dynamic_cast<const Versante*>(luogo_.get());
+    passo_ = dynamic_cast<const Passo*>(luogo_.get()), collina_ = dynamic_cast<const Collina*>(luogo_.get()), acquedotto_ = dynamic_cast<const Acquedotto*>(luogo_.get()), passo_alto_ = dynamic_cast<const PassoAlto*>(luogo_.get()), versante_ = dynamic_cast<const Versante*>(luogo_.get());
     if (versante_)
         for (const auto& b : versante_->giornata().barili) {
             Barile x;
@@ -311,6 +338,12 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
             x.corpo.dati = x.pieno ? barile_acqua() : barile_vuoto(), x.corpo.x = static_cast<double>(p.x), x.corpo.y = static_cast<double>(p.y);
             barili_.push_back(x);
         }
+    if (luogo_->luce(0)) {
+        for (Mezzo* m : {&io_, rivale_.get()})
+            for (std::size_t l = 0; m && l < 4; ++l) m->di_notte[0][l] = tinte_di_notte(m->tinte, *luogo_->luce(static_cast<int>(l)), static_cast<int>(l), false), m->di_notte[1][l] = tinte_di_notte(m->tinte_freno, *luogo_->luce(static_cast<int>(l)), static_cast<int>(l), true);
+        buio_ = *luogo_->luce(0);
+        for (const int r : {VERNICE_A, VERNICE_B, VERNICE_C}) for (int t = 0; t < 16; ++t) buio_[static_cast<std::size_t>(r * 16 + t)] = static_cast<std::uint8_t>(r * 16 + t * 2 / 5);
+    }
     pianta_teste();
     camera_d_ = luogo_->ripresa().corsia_mia * luogo_->ripresa().insegue, camera_dir_ = io_.dir0;
 }
@@ -470,7 +503,7 @@ void Guida::metti_barili(std::vector<Luogo::Comparsa>& scena, const Sguardo& g, 
                 if (dist < 1.5f) return;
                 q.lontano = dist, q.misura = g.focale / dist, q.x = g.cx - lato * (b.posto.s - centro_fianco()) * q.misura, q.y = g.orizzonte + scala_sprite::QUOTA_BASSA * q.misura;
             }
-            if (q.lontano > 1.2f && std::abs(q.x) < 2000) versante_->incolla_barile(t, q.x, q.y, q.misura, b.corpo.caduta > 0.7, b.corpo.angolo, b.pieno, ombra_, fondo);
+            if (q.lontano > 1.2f && std::abs(q.x) < 2000) versante_->incolla_barile(t, q.x, q.y, q.misura, b.corpo.caduta > 0.7, b.corpo.angolo, b.pieno, ombra_, fondo, p);
         }, b.posto.d > io_.posto.d, b.posto.d, 0.45f});
     }
 }
@@ -507,6 +540,7 @@ void Guida::incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const {
     if (q.lontano < 5.5f) return;                              // addosso a chi guarda coprirebbe tutto
     const float r = std::min(46.0f, f.raggio * q.misura), k = f.eta / f.vita;
     const int fitto = k < 0.25f ? 0 : k < 0.6f ? 1 : 2;       // pieno, scacchiera, un punto su quattro
+    const Tinte* notte = luogo_->luce(std::max(0, luogo_->chiaro(f.p)));
     for (int n = 0; n < 4; ++n) {
         const float a = 6.2831853f * sorte(f.seme, static_cast<std::uint32_t>(n + 10)), cx = q.x + 0.55f * r * std::cos(a), cy = q.y - r * 0.6f + 0.35f * r * std::sin(a), rr = r * (0.42f + 0.36f * sorte(f.seme, static_cast<std::uint32_t>(n + 20)));
         for (int y = static_cast<int>(cy - rr); y <= static_cast<int>(cy + rr); ++y)
@@ -516,7 +550,8 @@ void Guida::incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const {
                 const int trama = d > 0.6f ? std::max(1, fitto) : fitto;
                 if ((trama == 1 && (x + y) % 2) || (trama == 2 && (x % 2 || y % 2))) continue;
                 const float lx = dx - 0.34f * rr, ly = dy + 0.42f * rr, luce = (lx * lx + ly * ly) / std::max(1.0f, rr * rr);   // il sole è a destra, basso: tre campiture curve
-                t.pixel(x, y, luce < 0.30f ? static_cast<std::uint8_t>(NUVOLE * 16 + 15) : static_cast<std::uint8_t>(NEUTRO * 16 + (luce < 1.05f ? 11 : 8) - (k > 0.6f)));
+                const auto c = luce < 0.30f ? static_cast<std::uint8_t>(NUVOLE * 16 + 15) : static_cast<std::uint8_t>(NEUTRO * 16 + (luce < 1.05f ? 11 : 8) - (k > 0.6f));
+                t.pixel(x, y, notte ? (*notte)[c] : c);
             }
     }
 }
@@ -577,6 +612,49 @@ Sguardo Guida::retrovisore() const {
     return g;
 }
 
+// Quanta luce ha addosso si legge a metà auto: i suoi fari guardano avanti, quelli di chi la segue la prendono in pieno
+const Tinte& Guida::tinte_di(const Mezzo& m) const {
+    const bool frena = m.ultimi.freno > 0.02;
+    const V3 p = m.a_terra().t;
+    const float yaw = m.imbardata(), dietro = F(m.veicolo->braccio_ant()) - m.modello.passo * 0.5f;
+    if (const int l = luogo_->chiaro({p.x + dietro * std::cos(yaw), p.y + dietro * std::sin(yaw), p.z}); l >= 0) return m.di_notte[frena][static_cast<std::size_t>(l)];
+    return frena ? m.tinte_freno : m.tinte;
+}
+
+void Guida::accendi_fari() const {
+    if (!luogo_->luce(0)) return;
+    std::vector<Luogo::Faro> v;
+    for (const Mezzo* m : {&io_, static_cast<const Mezzo*>(rivale_.get())}) {
+        if (!m) continue;
+        const V3 p = m->a_terra().t;
+        const float yaw = m->imbardata(), avanti = F(m->veicolo->braccio_ant()) + 0.6f, q = percorso_.in(m->posto.s).pendenza;
+        v.push_back({{p.x + avanti * std::cos(yaw), p.y + avanti * std::sin(yaw), p.z + 0.65f}, yaw, q - m->assetto().becc - 0.01f});
+    }
+    luogo_->fari(v);
+}
+
+void Guida::abbaglia(Tela& t, const Mezzo& m, const Sguardo& g, float ang, int fondo) const {
+    const float guarda = -std::cos(ang);                      // 1 se punta dritto verso chi guarda
+    if (!luogo_->luce(0) || guarda < 0.25f || vista_ == Inquadratura::fianco) return;
+    const V3 p = m.a_terra().t;
+    const float yaw = m.imbardata(), avanti = F(m.veicolo->braccio_ant()) + 0.72f, largo = 0.37f * F(m.veicolo->scheda().telaio.larghezza);
+    const auto* fondi = t.fondi();
+    for (const float d : {-largo, largo}) {
+        const auto q = g.proietta({p.x + avanti * std::cos(yaw) - d * std::sin(yaw), p.y + avanti * std::sin(yaw) + d * std::cos(yaw), p.z + 0.66f - m.cade});
+        if (q.lontano < 1.5f) continue;
+        const float r = std::max(1.0f, 0.10f * q.misura), alone = r * (1.6f + 1.7f * guarda);
+        const int R = static_cast<int>(alone) + 1, x0 = static_cast<int>(q.x), y0 = static_cast<int>(q.y);
+        for (int y = -R; y <= R; ++y)
+            for (int x = -R; x <= R; ++x) {
+                const int xx = x0 + x, yy = y0 + y;
+                if (yy >= fondo || xx < 0 || xx >= t.larghezza() || (fondi && yy >= fondi[xx])) continue;
+                const float h = std::hypot(static_cast<float>(x), static_cast<float>(y));
+                if (h <= r) t.pixel(xx, yy, static_cast<std::uint8_t>(LUCI * 16 + (h < 0.6f * r ? 15 : 13)));
+                else if (h <= alone && (xx + yy) % 2 == 0) t.pixel(xx, yy, static_cast<std::uint8_t>(LUCI * 16 + (h < 0.5f * (r + alone) ? 12 : 10)));
+            }
+    }
+}
+
 void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fondo) const {
     const auto& st = m.veicolo->stato();
     const float yaw = m.imbardata(), centro = F(m.veicolo->braccio_ant()) - m.modello.passo * 0.5f;
@@ -596,7 +674,7 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     const auto s = m.sprite->scegli(alta, ang * 180 / PIG, q.misura);
     Posa_sprite posa{std::round(q.x), std::round(q.y), q.misura / s.misura, 0, fondo, false};
     if (std::abs(posa.scala - 1.0f) < 0.07f) posa.scala = 1.0f;
-    const Tinte& tinte = m.ultimi.freno > 0.02 ? m.tinte_freno : m.tinte;
+    const Tinte& tinte = tinte_di(m);
     posa.pende = std::abs(curva) < 0.004f ? 0.0f : curva;
     const auto& ruote = s.vista->ruote(m.cerchi, std::abs(st.u) > 6);
     const float su = std::round(m.stacco() * q.misura);
@@ -615,6 +693,7 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     posa.y -= std::round((z + becc * 1.35f * ca) * q.misura);
     posa.pende = std::clamp(roll * ca - becc * sa, -limite, limite) + curva;
     octane::incolla(t, *s.foglio, s.vista->scocca, posa, tinte, ombra_);
+    abbaglia(t, m, g, ang, fondo);
 }
 
 Luogo::Comparsa Guida::comparsa(const Mezzo& m, const Sguardo& g, bool alta) const {
@@ -675,6 +754,7 @@ QuadroSonoro Guida::suono() const {
     if (rivale_) ascolta(*rivale_, q.auto_[1], false);
     else q.auto_[1].volume = 0;
     q.vento = std::hypot(io_.veicolo->stato().u, io_.veicolo->stato().v) * (dentro ? 0.7 : 1.0);
+    if (passo_alto_) q.vento = std::hypot(q.vento, (dentro ? 5.0 : 9.0) * (1 + 0.35 * std::sin(tempo() * 0.41) + 0.2 * std::sin(tempo() * 1.13)));   // in cresta soffia sempre, a raffiche
     q.urti = io_.veicolo->stato().urto.urti + botti_, q.colpo = botto_da_ < 0.3 ? 0.6 * botto_ : io_.veicolo->stato().urto.velocita;
     return q;
 }
@@ -721,6 +801,7 @@ const char* Guida::nome_aiuti() const { return livello_aiuti_ == 0 ? "TURISMO" :
 
 void Guida::disegna_scena(Tela& t) {
     const Sguardo g = sguardo();
+    accendi_fari();
     const bool dentro = vista_ == Inquadratura::abitacolo, fianco = vista_ == Inquadratura::fianco;
     std::vector<Luogo::Comparsa> scena;
     if (rivale_) scena.push_back(comparsa(*rivale_, g, !dentro && !fianco));
@@ -741,8 +822,8 @@ void Guida::disegna_scena(Tela& t) {
     }
     if (dentro) {
         rifletti();
-        octane::incolla(t, cofano_, {0, 0, cofano_.w, cofano_.h, 0, 0}, Posa_sprite{}, io_.tinte, ombra_);
-        abitacolo_.disegna(t, lettura(), specchio_);
+        octane::incolla(t, cofano_, {0, 0, cofano_.w, cofano_.h, 0, 0}, Posa_sprite{}, tinte_di(io_), ombra_);
+        abitacolo_.disegna(t, lettura(), specchio_, luogo_->luce(0) ? &buio_ : nullptr);
     }
 }
 

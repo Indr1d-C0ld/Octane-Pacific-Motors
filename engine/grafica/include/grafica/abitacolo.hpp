@@ -4,6 +4,7 @@
 
 #include <cstdint>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -29,7 +30,8 @@ public:
     };
 
     const std::uint8_t* maschera() const { return maschera_.data(); }
-    void disegna(Tela& t, const Lettura& l, const Tela& specchio) const;
+    // buio: le tinte della notte, per tutto quello che non è acceso; restano come sono i quadranti, che hanno la loro lampadina, e la riga in basso
+    void disegna(Tela& t, const Lettura& l, const Tela& specchio, const Tinte* buio = nullptr) const;
     bool contagiri() const { return std::any_of(strumenti_.begin(), strumenti_.end(), [](const Strumento& s) { return s.tipo == Tipo::giri; }); }
 
     float cx = 430, cy = 205, focale = 620;     // dove cade lo sguardo e quanto si vede
@@ -43,6 +45,7 @@ private:
     struct Tastiera { Rettangolo r; std::vector<std::string> tasti; bool cambio; };   // una colonna di pulsanti; quella del cambio accende la marcia
     struct Vetro { std::vector<Punto2> contorno; std::string cornice; float spessore; };
 
+    void disegna_tutto(Tela& t, const Lettura& l, const Tela* specchio, Tela* prima_del_volante = nullptr) const;
     void dipingi(const Carattere& piccolo, const Carattere& medio);
     void quadrante(Tela& t, const Strumento& s, const Carattere& c) const;
     void statuetta(Tela& t, float oscilla) const;
@@ -67,6 +70,7 @@ private:
     bool clacson_ = false, specchio_in_piedi_ = false;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;
+    mutable std::unique_ptr<std::array<Tela, 2>> scure_;   // di notte si dipinge prima qui: tutto, e tutto meno quello che sta davanti ai quadranti
     std::vector<std::uint8_t> maschera_;
 };
 

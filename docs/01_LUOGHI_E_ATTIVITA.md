@@ -10,7 +10,7 @@ Censimento di OCTANE 0.1.0, letto in `gioco/` e nel [manuale](MANUALE.md) il 22/
 | Collina | 805 m, dosso a 500 m da passare sotto i 120 km/h | **c'è**: dosso con 114 m di raggio e curva a destra in discesa; le ruote si staccano perché la strada scende, non per una regola. Rivali, caposquadra dei pozzi, tabellone con la velocità, volo e ricaduta misurati. Mancano meteo e pioggia |
 | Passo | 1.350 m, curve diverse ogni giorno, da 3 a 6 barili, guardrail, contatti | **c'è**: da tre a cinque tornanti in salita o in discesa, mille strade, una al giorno con lo stesso sorteggio; barili vuoti e d'acqua, rivali, Stradale, carro attrezzi. Mancano meteo, usura delle gomme in corsa e notte |
 | Litoranea | 1.200 m, arrivo entro il tempo | strada sull'oceano, guida libera; il tratto a tempo è una parte |
-| Passo Alto | 1.550 m, zero urti e limite di usura delle gomme | l'usura nasce dallo scorrimento |
+| Passo Alto | 1.550 m, zero urti e limite di usura delle gomme | **c'è**, di notte e in quota: ghiaccio, barili e limite di usura (dal 6 al 10 per cento) sorteggiati ogni notte, due versi, due secondi a urto, penale a chi passa il limite. L'usura nasce dallo scorrimento, l'aria sottile toglie potenza. Rivali, corriere e gommista. Mancano nevicate e vento |
 | Acquedotto | 1.800 m, controlli a 600 e 1.200 m | **c'è**: quattro passaggi sotto le arcate, due varchi con il limite sorteggiato ogni giorno fra 80 e 110 km/h e la multa in secondi, acqua sotto le arcate, cemento che tiene meno dell'asfalto, cinque barili, pilastri che si urtano. Rivali e guardiano. Mancano meteo e pioggia |
 | Grudge Night | 402 m in notturna, 10 piloti, qualifica e quattro turni, quota $30, premi $150, $100 e $50, verdi sfalsati | fari, tribuna, semaforo ad albero, stessi avversari con la fisica del giocatore |
 
@@ -41,7 +41,7 @@ Lungo le strade: traffico civile, pattuglia oltre i 120 km/h con multe da $20, $
 - **Meteo**: sereno, pioggia, brezza.
 - **Persone**: legami con i piloti, inviti durante i viaggi, preparatori con quattro proposte di assetto, giacche e colori del personaggio.
 - **Meccanica**: scarico, camme, pastiglie, frizione, cofano, radiatore, dischi, pressione e mescola delle gomme, benzina Regular o High Octane, dieci interventi di riparazione, usura e danni per zona.
-- **Memoria** (nel simulatore: 1.001 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
+- **Memoria** (nel simulatore: 1.069 obiettivi con icona e avviso, statistiche, registro, telemetria): 132 trofei, dodici coppe delle Leggende con livree e targhe, tempi per pista, confronto delle prestazioni, passaporto.
 - **Comandi** (nel simulatore: **ci sono**, con profili, taratura e tasti da scegliere): tastiera e gamepad, sterzo assistito, cambio manuale o automatico, vista interna ed esterna, diagnosi a orecchio.
 
 ## Il parco auto

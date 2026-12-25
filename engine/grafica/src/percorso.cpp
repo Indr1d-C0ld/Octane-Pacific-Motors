@@ -30,7 +30,7 @@ Percorso Percorso::carica(const std::string& file) {
         throw std::runtime_error(file + ": " + std::string(e.description()));
     }
     Fattura f;
-    f.quota = t["quota"].value_or(f.quota), f.corsia = t["corsia"].value_or(f.corsia), f.banchina = t["banchina"].value_or(f.banchina), f.raccordo_quota = std::max(1, t["raccordo_quota"].value_or(f.raccordo_quota));
+    f.quota = t["quota"].value_or(f.quota), f.corsia = t["corsia"].value_or(f.corsia), f.banchina = t["banchina"].value_or(f.banchina), f.raccordo = std::max(1, t["raccordo"].value_or(f.raccordo)), f.raccordo_quota = std::max(1, t["raccordo_quota"].value_or(f.raccordo_quota));
     std::vector<Tratto> tratti;
     if (const auto* a = t["tratti"].as_array())
         for (const auto& e : *a) {

@@ -80,6 +80,12 @@ Una codifica aritmetica che indovina ogni pixel da quelli già letti: i vicini, 
 - `acquedotto_cielo.png`, 5120 × 300: stesse regole di quello del Passo, con la città davanti.
 - `acquedotto_suoli.png`, 512 × 128: quattro tessiture da 128 × 128, che si ripetono senza giunture: argine, letto, acqua, sponda. Fondali e suoli li fa `tools/stile/acquedotto_sfondo.py`.
 
+## Passo Alto
+
+- `passoalto.png` e `.fgl`: abeti, pini e pini contorti con la neve, rocce, cumuli, lastra di ghiaccio, paline, frecce, cartelli, rifugio, lampione, spazzaneve, traguardo, gommista. Quello che manca si cerca nel foglio del Passo. Tutto è dipinto in piena luce: la notte la mette il gioco. Quello che ha una luce sua resta com'è.
+- `passoalto_cielo.png` e `passoalto_valle.png`: stesse regole di quelli del Passo.
+- `passoalto_neve.png` e `passoalto_suolo.png`: le tessiture del terreno, che si ripetono senza giunture. Fondali e suoli li fa `tools/stile/passoalto_sfondo.py`.
+
 ## Volti: piloti e venditori
 
 - `piloti.png` e `.fgl`: `<id>_<umore>`, con umore `serio`, `ride`, `storto`, `chiusi` o `parla`. 168 × 164 pixel, misura 1. `<id>_fondo` è il posto dove sta, 168 × 166.
@@ -139,6 +145,14 @@ python3 tools/stile/acquedotto.py
 
 ```bash
 python3 tools/stile/acquedotto_sfondo.py
+```
+
+```bash
+python3 tools/stile/passoalto.py
+```
+
+```bash
+python3 tools/stile/passoalto_sfondo.py
 ```
 
 ```bash

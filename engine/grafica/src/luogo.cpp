@@ -12,13 +12,14 @@ void striscia(std::uint8_t* r, const Rettangolo& c, float a, float b, std::uint8
     if (x1 > x0) std::fill(r + x0, r + x1, col);
 }
 
-Tinte velate(const Palette& pal, const std::array<float, 3>& lume, const std::array<float, 3>& aria, float velo) {
+Tinte velate(const Palette& pal, const std::array<float, 3>& lume, const std::array<float, 3>& aria, float velo, float grigio) {
     Tinte t = tinte_uguali();
     for (int i = 16; i < 256; ++i) {
         if (i / 16 >= VERNICE_A && i / 16 <= VERNICE_C) continue;
         const Rgb c = pal.rgb(i);
         std::array<float, 3> v{};
-        for (std::size_t q = 0; q < 3; ++q) v[q] = mescola(std::min(255.0f, static_cast<float>(c[q]) * lume[q]), aria[q], velo);
+        const float medio = 0.30f * static_cast<float>(c[0]) + 0.59f * static_cast<float>(c[1]) + 0.11f * static_cast<float>(c[2]);
+        for (std::size_t q = 0; q < 3; ++q) v[q] = mescola(std::min(255.0f, mescola(static_cast<float>(c[q]), medio, grigio) * lume[q]), aria[q], velo);
         float vicino = 1e18f;
         for (int j = 16; j < 256; ++j) {
             if (j / 16 >= VERNICE_A && j / 16 <= VERNICE_C) continue;

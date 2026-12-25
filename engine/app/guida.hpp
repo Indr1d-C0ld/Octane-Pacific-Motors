@@ -42,6 +42,10 @@ struct Allestimento {
     static Allestimento di_serie(const std::string& id, const std::string& colore = "");
 };
 
+// Le tinte di un'auto con quella luce addosso, da 0 (la luna) a 3 (un fascio in pieno): le luci di posizione restano accese
+Tinte tinte_di_notte(const Tinte& giorno, const Tinte& luce, int quanta, bool frena);
+Scheda in_quota(Scheda s, double densa);                       // la stessa auto con meno aria nei cilindri: `densa` 1 al mare
+
 // Un'auto sulla strada: la sua fisica, il suo pilota, la sua carrozzeria. Giocatore e rivale sono la stessa cosa
 class Mezzo {
 public:
@@ -78,6 +82,7 @@ public:
     double regime_linea = 0;                                   // rad/s: a che regime la tiene chi guida con il gas a fondo; zero: il gas va diretto al motore
     std::shared_ptr<const FoglioAuto> sprite;
     Tinte tinte{}, tinte_freno{};                              // dai colori del foglio a quelli di quest'auto, a fanali spenti e accesi
+    std::array<std::array<Tinte, 4>, 2> di_notte{};            // le stesse due, per quanta luce c'è: solo dove è notte
 
 private:
     Fondo fondo() const;
@@ -102,6 +107,7 @@ public:
 class Passo;
 class Collina;
 class Acquedotto;
+class PassoAlto;
 class Versante;
 
 // Un barile in mezzo alla strada: i vuoti volano, quelli pieni d'acqua no
@@ -171,7 +177,8 @@ public:
     const Passo* passo() const { return passo_; }             // nullo se la strada è un'altra
     const Collina* collina() const { return collina_; }
     const Acquedotto* acquedotto() const { return acquedotto_; }
-    const Versante* versante() const { return versante_; }    // il Passo, la Collina o l'Acquedotto: dove si corre da un via a un arrivo
+    const PassoAlto* passo_alto() const { return passo_alto_; }   // che è anche un Passo: passo() lo restituisce lo stesso
+    const Versante* versante() const { return versante_; }    // il Passo, la Collina, l'Acquedotto o il Passo Alto: dove si corre da un via a un arrivo
     void tira_su(bool mia, float da);                          // finita di sotto: torna in corsia a quel punto della strada, ferma e con la lamiera segnata
     const Carattere& piccolo() const { return piccolo_; }
     const Carattere& doppio() const { return doppio_; }
@@ -193,6 +200,9 @@ private:
     bool da_destra() const { return rivale_ || luogo_->ripresa().sempre_da_destra; }
     float centro_fianco() const;                               // m lungo la strada: dove punta chi guarda di fianco
     void fuma(const Mezzo& m, float h);
+    void accendi_fari() const;                                 // di notte: dice al luogo dove puntano le auto
+    const Tinte& tinte_di(const Mezzo& m) const;
+    void abbaglia(Tela& t, const Mezzo& m, const Sguardo& g, float ang, int fondo) const;   // i fanali accesi di chi viene incontro
     void incolla_fumo(Tela& t, const Sguardo& g, std::size_t quale) const;
 
     const Legenda* legenda_ = &Legenda::di_serie();
@@ -204,6 +214,7 @@ private:
     const Passo* passo_ = nullptr;
     const Collina* collina_ = nullptr;
     const Acquedotto* acquedotto_ = nullptr;
+    const PassoAlto* passo_alto_ = nullptr;
     const Versante* versante_ = nullptr;
     std::vector<Barile> barili_;
     std::vector<Testa> teste_;
@@ -215,6 +226,7 @@ private:
     Palette palette_;
     Tinte ombra_{};
     Tela specchio_;
+    Tinte buio_{};                                             // l'abitacolo di notte: si legge solo quello che è acceso
     struct Sbuffo { V3 p; float eta = 0, vita = 0, raggio = 0; std::uint32_t seme = 0; };
     std::vector<Sbuffo> fumo_;                                 // delle gomme che slittano
     float da_fumare_ = 0;

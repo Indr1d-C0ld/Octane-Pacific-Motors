@@ -17,13 +17,13 @@ constexpr float G = 9.81f;
 
 // Una strada senza niente ai lati: a chi fa solo un tempo non serve altro
 struct Nudo : Luogo {
-    explicit Nudo(const Montagna::Giornata& g) : Luogo({-1.62f, 1.62f, 8.6f, 0.86f, -7, 7, true}), g_(g), cemento_(!g.varchi.empty()) {}
-    Suolo suolo(float s, float d) const override { return cemento_ ? Suolo{g_.tiene(s, d), 0.5f} : Suolo{}; }
+    explicit Nudo(const Montagna::Giornata& g) : Luogo({-1.62f, 1.62f, 8.6f, 0.86f, -7, 7, true}), g_(g) {}
+    Suolo suolo(float s, float d) const override { return g_.fondo ? Suolo{g_.tiene(s, d), 0.5f} : Suolo{}; }   // sull'Acquedotto ci sono le pozze, sul Passo Alto il ghiaccio
+    Aria aria() const override { return {g_.aria, g_.gradi}; }
     void carica_sprite(const std::string&) override {}
     void disegna(Tela&, const Sguardo&, float, double, const Tinte&, std::vector<Comparsa>) const override {}
     void disegna_fianco(Tela&, const Sguardo&, float, float, double, const Tinte&, std::vector<Comparsa>) const override {}
     const Montagna::Giornata& g_;
-    bool cemento_;                              // sull'Acquedotto il fondo lo dice la giornata: ci sono le pozze
 };
 }  // namespace
 
@@ -45,6 +45,16 @@ Traiettoria linea_piu_dolce(const Montagna::Giornata& g, float destra, float sin
             const auto j = static_cast<std::size_t>(i);
             if (a_destra) alto[j] = std::min(alto[j], b.d - giro), basso[j] = std::min(basso[j], alto[j] - 0.15f);
             else basso[j] = std::max(basso[j], b.d + giro), alto[j] = std::max(alto[j], basso[j] + 0.15f);
+        }
+    }
+    for (const auto& p : g.pozze) {             // una lastra di ghiaccio si scansa solo se di fianco resta la strada per passare; se no la si prende dritta
+        if (p.larga <= 0) continue;
+        const float via = p.larga + giro - 0.45f, di_qua = p.d - via - destra, di_la = sinistra - p.d - via;
+        if (std::max(di_qua, di_la) < 0.10f) continue;
+        for (int i = std::max(0, static_cast<int>(p.s - p.mezza - 3) / METRI); i <= std::min(n - 1, static_cast<int>(p.s + p.mezza + 3) / METRI + 1); ++i) {
+            const auto j = static_cast<std::size_t>(i);
+            if (di_qua > di_la) alto[j] = std::max(basso[j] + 0.10f, std::min(alto[j], p.d - via));
+            else basso[j] = std::min(alto[j] - 0.10f, std::max(basso[j], p.d + via));
         }
     }
     for (std::size_t i = 0; i < N; ++i) d[i] = std::clamp(0.0f, basso[i], alto[i]);
@@ -78,7 +88,7 @@ Traiettoria linea_piu_dolce(const Montagna::Giornata& g, float destra, float sin
     return t;
 }
 
-Scalatore::Scalatore(const Mezzo& m, const Montagna::Giornata& g, double curve, float corsia, std::uint32_t seme) {
+Scalatore::Scalatore(const Mezzo& m, const Montagna::Giornata& g, double curve, float corsia, std::uint32_t seme) : limite_(g.usura), da_(g.partenza), a_(g.arrivo) {
     const auto& sc = m.veicolo->scheda();
     const float mezza = 0.5f * F(sc.telaio.larghezza), bordo = g.strada.corsia - mezza + 0.10f, giro = mezza + 0.29f + 0.28f;
     linee_ = {linea_piu_dolce(g, -bordo, bordo, giro), linea_piu_dolce(g, mezza + 0.15f, bordo, giro), linea_piu_dolce(g, -bordo, -mezza - 0.15f, giro)};
@@ -130,6 +140,10 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
         if (peso_[i] > 0.03f) voluta = std::min(voluta, static_cast<double>(linee_[i].velocita(presto)));
     }
     d /= std::max(0.01f, somma);
+    if (limite_ > 0) {                          // con il gommista all'arrivo le gomme si spendono un poco per volta: chi è avanti con il consumo gira più piano
+        const double fatta = std::clamp(static_cast<double>((s - da_) / (a_ - da_)), 0.0, 1.0), conto = limite_ * (0.05 + 0.87 * fatta);
+        voluta *= 1 - 0.30 * std::clamp(FoglioPasso::usura_di(io.fatica.gomme, sc.telaio.massa) - conto, 0.0, 1.0);
+    }
     if (altro && davanti > 2.5f && davanti < 22 && std::abs(altro->posto.d - io.posto.d) < 1.95f)   // in coda: non si passa attraverso
         voluta = std::min(voluta, std::max(0.0, altro->veicolo->stato().u) + 0.55 * static_cast<double>(davanti - 6.2f));
     const V3 dove = io.strada().punto_a(mira, d), qui = io.a_terra().t;
@@ -174,7 +188,7 @@ TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double
             if (s > q.s - mezzo) minima = std::min(minima, st.u * 3.6);
             if (s > q.s + mezzo) t.tornante_max = std::max(t.tornante_max, minima), t.tornante_min = t.tornante_min == 0 ? minima : std::min(t.tornante_min, minima), minima = 1e9, ++tornante;
         }
-        if (da < g.arrivo && s >= g.arrivo) { t.tempo = ora + multe; break; }
+        if (da < g.arrivo && s >= g.arrivo) { t.gomme = m.fatica.gomme, t.usura = FoglioPasso::usura_di(t.gomme, a.scheda.telaio.massa), t.tempo = ora + multe + FoglioPasso::pena_gomme(t.usura, g.usura); break; }
     }
     return t;
 }

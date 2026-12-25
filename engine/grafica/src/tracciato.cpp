@@ -141,6 +141,12 @@ float Montagna::Giornata::bagnato(float s, float d) const {
     float b = 0;
     for (const Pozza& p : pozze) {
         const float da = std::abs(s - p.s);
+        if (p.larga > 0) {                                       // una lastra: tonda, con il bordo a lobi, uguale nei due versi
+            if (da > p.mezza * 1.3f) continue;
+            const float u = (s - p.s) / p.mezza, v = (d - p.d) / p.larga, giro = std::atan2(v, u);
+            b = std::max(b, std::clamp((1 + 0.10f * std::cos(4 * giro + p.mezza) + 0.07f * std::cos(6 * giro + 2 * p.mezza) - std::hypot(u, v)) * p.larga / 0.35f, 0.0f, 1.0f));
+            continue;
+        }
         if (da > p.mezza + 3 || std::abs(d) > 9.5f) continue;
         const float larga = p.mezza * (1 - 0.0035f * d * d) + 0.9f * std::sin(d * 1.7f + p.s) + 0.5f * std::sin(d * 4.1f + 2 * p.s);
         b = std::max(b, std::clamp((larga - da) / 1.2f, 0.0f, 1.0f));
@@ -149,8 +155,8 @@ float Montagna::Giornata::bagnato(float s, float d) const {
 }
 
 float Montagna::Giornata::tiene(float s, float d) const {
-    const float asciutto = std::abs(d) < strada.corsia + 0.08f ? 1.0f : 0.84f;   // fuori dalla corsia il cemento è lo stesso, ma pieno di polvere e di sabbia
-    return asciutto * (1 - 0.34f * bagnato(s, d));
+    const float asciutto = std::abs(d) < strada.corsia + 0.08f ? 1.0f : fuori;   // sull'Acquedotto il cemento è lo stesso, ma pieno di polvere e di sabbia; sul Passo Alto è neve
+    return asciutto * (1 - scivola * bagnato(s, d));
 }
 
 }  // namespace octane

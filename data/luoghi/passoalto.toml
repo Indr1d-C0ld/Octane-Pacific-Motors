@@ -1,0 +1,23 @@
+# Il Passo Alto: 1.550 metri di strada in cresta, di notte, a 2.770 metri sul mare. Si sale al valico e si scende dall'altra parte: la strada è sempre la stessa, nei due versi.
+# Cambiano ogni notte i barili, il ghiaccio e quanta gomma si può consumare.
+# tratti: lunghezza m, raggio m (0 dritto, + curva a sinistra, - a destra), pendenza %
+nome = "Passo Alto"
+quota = 2752.0        # m sul mare al capo ovest
+corsia = 3.45         # m dall'asse al bordo dell'asfalto
+banchina = 1.2        # m
+raccordo = 9          # m: quanto si raccordano le curve
+raccordo_quota = 26
+partenza = 230.0      # m dall'inizio, andando a est
+arrivo = 1780.0       # 1.550 metri dopo
+valico = 1130.0       # il punto più alto
+barili = 4
+ghiaccio = [2, 4]     # quante lastre: ne resta sempre un pezzo asciutto di fianco
+usura = [6, 7, 8, 9, 10]   # per cento: ogni notte se ne sorteggia uno
+aria = 0.76           # densità dell'aria rispetto al mare, e quindi quanto respira un motore senza compressore
+gradi = -4.0          # °C
+tratti = [
+  [ 300,    0,  2.0], [  95,  -75,  4.0], [ 40, 0, 5.0], [ 150,   62,  6.0], [  60,    0,  6.5],
+  [ 120,  -58,  6.5], [  50,    0,  6.0], [ 60, 110, 5.0], [ 60, -110, 4.0], [ 110,   70,  3.5],
+  [  85,    0,  2.0], [ 130,  -80, -2.0], [ 70, 0, -4.5], [ 118, 60, -5.5], [ 45, 0, -6.0], [ 80, -54, -6.0],
+  [  87,    0, -6.0], [ 60, 90, -5.0], [ 60, -120, -4.0], [ 230, 0, -2.0],
+]

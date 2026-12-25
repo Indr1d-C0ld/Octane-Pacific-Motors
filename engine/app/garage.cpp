@@ -16,19 +16,19 @@ constexpr int W = LARGHEZZA_TELA, SCENA = 36, QUADRO = 400, PONTE_X = 436;   // 
 constexpr float GIRO = 360.0f;
 
 struct Bottone { const char *icona, *nome, *sotto; int larga; };
-constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 150}, {"icona_camme", "BANCO", "MOTORE", 111}, {"icona_ponte", "PISTA", "LE SFIDE", 110}, {"icona_passo", "FUORI", "TRE STRADE", 123},
+constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 150}, {"icona_camme", "BANCO", "MOTORE", 111}, {"icona_ponte", "PISTA", "LE SFIDE", 110}, {"icona_passo", "FUORI", "4 STRADE", 123},
                                {"icona_gomme", "STRADA", "SUL MARE", 123}, {"icona_testate", "LAVORA", "$50 AL DÌ", 123}, {"icona_giornale", "", "GIORNALE", 58}, {"icona_diario", "", "DIARIO", 58}, {"", "", "COMANDI", 58}};   // senza nome: stretto, con la scritta sotto
 
 constexpr int FUORI = 3;                     // il suo posto nella riga
-constexpr Garage::Stanza STRADE[] = {Garage::Stanza::passo, Garage::Stanza::collina, Garage::Stanza::acquedotto};
-constexpr int voci_di(int bottone) { return bottone == FUORI ? 3 : 2; }
+constexpr Garage::Stanza STRADE[] = {Garage::Stanza::passo, Garage::Stanza::collina, Garage::Stanza::acquedotto, Garage::Stanza::alto};
+constexpr int voci_di(int bottone) { return bottone == FUORI ? 4 : 2; }
 
 }  // namespace
 
 void Garage::vai(Stanza s) {
     stanza_ = s;
     if (s == Stanza::usato) return apri_usato(ANNUNCI);
-    if (s != Stanza::pista && s != Stanza::passo && s != Stanza::collina && s != Stanza::acquedotto) return;
+    if (s != Stanza::pista && s != Stanza::passo && s != Stanza::collina && s != Stanza::acquedotto && s != Stanza::alto) return;
     parla_da_ = tempo_, scontrino_.reset(), cronaca_.reset();
     if (volti_.quante() == 0) volti_ = FoglioCose::carica(DATI + "/sprite/piloti");
     if (s != Stanza::pista) return;
@@ -119,7 +119,7 @@ void Garage::premi(Tasto t) {
     switch (stanza_) {
         case Stanza::piazzale: {
             constexpr int n = static_cast<int>(std::size(BOTTONI));
-            if (nuvola_ >= 0) {                 // sopra FUORI: il Passo, la Collina o l'Acquedotto. Sopra STRADA: da soli, o con chi passa oggi
+            if (nuvola_ >= 0) {                 // sopra FUORI: il Passo, la Collina, l'Acquedotto o il Passo Alto. Sopra STRADA: da soli, o con chi passa oggi
                 const bool altrove = nuvola_ == FUORI;
                 int& voce = altrove ? dove_si_va_ : con_chi_;
                 const int n_voci = voci_di(nuvola_);
@@ -174,7 +174,8 @@ void Garage::premi(Tasto t) {
         case Stanza::usato: return premi_usato(t);
         case Stanza::passo:
         case Stanza::collina:
-        case Stanza::acquedotto: return premi_lassu(t);
+        case Stanza::acquedotto:
+        case Stanza::alto: return premi_lassu(t);
     }
 }
 
@@ -386,9 +387,10 @@ void Garage::disegna_piazzale(Tela& t) {
             const bool altrove = i == FUORI;
             const int n_voci = voci_di(i), scelta = altrove ? dove_si_va_ : con_chi_, alta = 14 + 41 * n_voci;
             const Rettangolo f{b.x + b.w / 2 - 120, 434 - alta, 240, alta};
-            const std::string voci[3][2] = {{altrove ? "IL PASSO" : "DA SOLI", altrove ? "TORNANTI, OGNI GIORNO DIVERSI" : "LA LITORANEA, IL MARE, NIENT'ALTRO"},
+            const std::string voci[4][2] = {{altrove ? "IL PASSO" : "DA SOLI", altrove ? "TORNANTI, OGNI GIORNO DIVERSI" : "LA LITORANEA, IL MARE, NIENT'ALTRO"},
                                             {altrove ? "LA COLLINA" : "CON " + compagno_nome(), altrove ? "MEZZO MIGLIO E UN DOSSO IN CIMA" : "OGGI PASSA DI QUI"},
-                                            {"L'ACQUEDOTTO", "SOTTO LE ARCATE, CON DUE VARCHI"}};
+                                            {"L'ACQUEDOTTO", "SOTTO LE ARCATE, CON DUE VARCHI"},
+                                            {"IL PASSO ALTO", "DI NOTTE, NEVE E GHIACCIO IN CRESTA"}};
             t.rettangolo_pieno(f.x, f.y, f.w, f.h, tinta::INCHIOSTRO), t.cornice(f.x, f.y, f.w, f.h, tinta::TURCHESE);
             for (int j = 0; j < 9; ++j) t.linea_orizzontale(b.x + b.w / 2 - 8 + j, b.x + b.w / 2 + 8 - j, f.y + f.h - 1 + j, tinta::INCHIOSTRO), t.pixel(b.x + b.w / 2 - 8 + j, f.y + f.h - 1 + j, tinta::TURCHESE), t.pixel(b.x + b.w / 2 + 8 - j, f.y + f.h - 1 + j, tinta::TURCHESE);
             for (int k = 0; k < n_voci; ++k) {

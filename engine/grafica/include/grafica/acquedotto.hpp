@@ -27,7 +27,7 @@ public:
     void segnali(const Segnali& q) override { segnali_ = q; }
     Suolo suolo(float s, float d) const override { return {g_.tiene(s, d), 0.5f}; }
     std::vector<Ostacolo> ostacoli() const override { return ostacoli_; }
-    void incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo) const override;
+    void incolla_barile(Tela& t, float x, float y, float misura, bool steso, double giro, bool pieno, const Tinte& ombra, int fondo, const V3& dove) const override;
     const std::vector<float>& sottopassi() const { return sottopassi_; }
     float y() const { return y_; }
 

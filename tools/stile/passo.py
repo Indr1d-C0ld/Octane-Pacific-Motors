@@ -1156,7 +1156,7 @@ def belvedere(m, _=0):
     return f
 
 
-def valico(m, _=0):
+def valico(m, piedi=2100):
     """L'insegna del valico: due tronchi interi, il trave, le tavole appese alle catene, i sassi al piede."""
     f = Foglio(5.6, 5.4, m)
     for x in (-2.2, 2.2):
@@ -1179,7 +1179,7 @@ def valico(m, _=0):
     f.rett(-1.98, 2.02, 1.98, 3.92, c(TERRA, 0)), assi(f, -1.93, 2.07, 1.93, 3.87, 5, 8, 4)
     f.linea(-1.93, 3.89, 1.96, 3.89, c(PAGLIA, 11), max(1, 0.03 * m)), f.linea(1.95, 2.05, 1.95, 3.89, c(TERRA, 10), max(1, 0.03 * m))
     for dx, dy, col in ((0.03, -0.03, c(TERRA, 1)), (0, 0, c(PAGLIA, 12))):
-        f.scritta("SUMMIT", dx, 3.00 + dy, 0.66, col), f.scritta("2100 FT", dx, 2.26 + dy, 0.46, col)
+        f.scritta("SUMMIT", dx, 3.00 + dy, 0.66, col), f.scritta(f"{piedi} FT", dx, 2.26 + dy, 0.46, col)
     r = np.random.default_rng(5)
     for x in (-2.2, 2.2):                    # il mucchio di sassi al piede
         for i in range(11):

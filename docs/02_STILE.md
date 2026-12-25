@@ -139,7 +139,19 @@ Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e q
 - **In fondo c'è la città** nel tramonto, con i capannoni e la rete sul ciglio.
 - Li dipingono `tools/stile/acquedotto.py` e `tools/stile/acquedotto_sfondo.py`.
 
-## 11. I volti
+## 11. Il Passo Alto
+
+![Il valico di notte, con il rifugio acceso](img/passoalto.png)
+
+- **Tutto è disegnato di giorno e tinto dalla luce che ha addosso.** Quattro livelli: la luna, l'orlo del fascio, il fascio, la piena luce. Sono tabelle di indici, come le tre luci del Passo.
+- **I fari sono veri.** Partono dalle due auto, puntano dove puntano loro, anche in salita, e rischiarano terra, ripari, alberi, cartelli e gente. Lampade e falò stanno fermi e si calcolano una volta per tutte.
+- **I colori accesi vogliono luce.** Alla luna tutto va verso il blu e perde colore; giallo delle frecce e arancio delle paline tornano solo nel fascio. Finestre, brace e fanali restano sempre accesi.
+- **Il ghiaccio si riconosce dal riflesso**: scuro sotto la luna, chiaro e lucido quando i fari lo prendono.
+- **Dentro si vede quello che è illuminato**: i quadranti e la strada. Volante e plancia sono sagome.
+- **Dal ciglio si vede la valle** con le luci della città, sotto uno strato di nuvole.
+- Li dipingono `tools/stile/passoalto.py` e `tools/stile/passoalto_sfondo.py`.
+
+## 12. I volti
 
 ![I trentasette rivali, dal più lento al più veloce](img/piloti.png)
 
@@ -147,21 +159,21 @@ Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e q
 
 Busti di 168 × 164 pixel, trentasette piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
-## 12. I libretti
+## 13. I libretti
 
 ![I due documenti sul tavolo](img/pista_libretto.png)
 
 In California il certificato di proprietà era rosa: da lì «pink slip». I due fogli usano la rampa `VERNICE_C`, libera nel garage perché le seconde tinte passano ai colori fissi. La foto è lo sprite dell'auto. La firma nasce dal nome del pilota, sempre uguale; quella di chi gioca manca, perché tocca a lui.
 
-## 13. Il taccuino e gli obiettivi
+## 14. Il taccuino e gli obiettivi
 
 ![Le pagine del taccuino](img/taccuino.png)
 
-Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita rossa, e una bacheca scura per gli obiettivi. Le icone (`tools/stile/traguardi.py`) dicono due cose con la cornice. La forma è l'argomento: scudo stradale per la strada, arcata di pietra per l'Acquedotto, pneumatico per la pista, moneta per i soldi, dado per l'officina e così via. Il metallo è il valore: bronzo, argento, oro e platino secondo il valore; la ruota dentata per le imprese. Finché non si raggiungono restano in penombra.
+Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita rossa, e una bacheca scura per gli obiettivi. Le icone (`tools/stile/traguardi.py`) dicono due cose con la cornice. La forma è l'argomento: scudo stradale per la strada, arcata di pietra per l'Acquedotto, cristallo di neve per il Passo Alto, pneumatico per la pista, moneta per i soldi, dado per l'officina e così via. Il metallo è il valore: bronzo, argento, oro e platino secondo il valore; la ruota dentata per le imprese. Finché non si raggiungono restano in penombra.
 
 ![Le icone degli obiettivi](img/obiettivi.png)
 
-## 14. La schermata dei comandi
+## 15. La schermata dei comandi
 
 - **Il pad è un oggetto**, disegnato come i pezzi dell'officina: tredici fogge, una per famiglia, con la plastica che prende luce e la zigrinatura delle impugnature. Non è un'icona.
 - **Si muove con quello vero.** Levette, grilletti e tasti sono pezzi separati del foglio: le levette si spostano, i grilletti affondano quanto li si preme, un tasto premuto si accende.
@@ -169,7 +181,7 @@ Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita ross
 - **Nessun logo.** Le fogge ricordano i modelli veri, i marchi non si copiano.
 - Fogli rifatti da `tools/stile/pad.py`.
 
-## 15. Da correggere
+## 16. Da correggere
 
 - Forme delle carrozzerie, disposizione degli strumenti e tinte sono a occhio o a memoria: grado C.
 - Esistono solo il tramonto e, sulla Collina, l'ora blu.

@@ -18,7 +18,8 @@ public:
     struct Barile { float s, d; };                               // m lungo la strada e scarto dall'asse
     struct Tornante { float s, raggio; };                        // m: il punto di mezzo, e il raggio dell'asse
     struct Varco { float s; int kmh; };                          // m, e la velocità da non superare: sull'Acquedotto
-    struct Pozza { float s, mezza; };                            // m: il punto di mezzo, e quanto è lunga di qua e di là
+    // m: il punto di mezzo, e quanto è lunga di qua e di là. Con `larga` è una lastra di ghiaccio, che sta tutta a `d` dall'asse e di fianco lascia l'asciutto
+    struct Pozza { float s, mezza, d = 0, larga = 0; };
     struct Giornata {
         int codice = 0;
         bool salita = true;
@@ -28,8 +29,12 @@ public:
         std::vector<Tornante> tornanti;
         std::vector<Varco> varchi;
         std::vector<Pozza> pozze;
+        bool fondo = false;                                      // l'aderenza la dice la giornata, con tiene(): c'è acqua, o ghiaccio
+        float scivola = 0.34f, fuori = 0.84f;                    // quanta tenuta toglie il bagnato, e quanta ne resta fuori dalla corsia
+        float aria = 1, gradi = 20;                              // densità rispetto al mare, °C
+        int usura = 0;                                           // per cento di gomma che si può consumare; zero: nessuno la misura
         float bagnato(float s, float d) const;                   // da 0, asciutto, a 1
-        float tiene(float s, float d) const;                     // l'aderenza del fondo: 1 asfalto asciutto. Vale dove il letto è di cemento
+        float tiene(float s, float d) const;                     // l'aderenza del fondo: 1 asfalto asciutto. Vale se c'è `fondo`
     };
     Giornata traccia(int codice, bool salita) const;             // codice da 0 a 999
 
