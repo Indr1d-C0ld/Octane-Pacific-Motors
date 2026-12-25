@@ -46,7 +46,7 @@ scelte = [
 - `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie. Se accende in un altro ordine, o ha un altro numero di cilindri, `scoppi` lo dice: cambia la voce.
 - `figura`: il disegno sul motore del banco prova. Anche la scelta di serie può averne uno.
   - Scarichi: 0 di serie, 1 doppio, 2 tubolare. Per le camme, 0–2 dicono quanto zoppica il minimo.
-  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile), 21 quadricorpo a teiera con il filtro a vassoio (Mercury 256), 22 padella dorata con il becco (Ford 312), 23 due teiere sotto un filtro basso a costole (312 codice E), 24 McCulloch con la puleggia a diametro variabile (312 codice F), 25 due Carter con i condotti corti incrociati (Max Wedge), 26 coperchio cromato con l'elemento aperto (Chevrolet SS 350), 27 padella blu con due prese a coda di pesce (Mercury 390 GT), 28 padella d'oro bassa e larga (Ford 390 Special), 29 tre Rochester, ognuno con il suo filtro tondo (Oldsmobile L69), 30 tre Holley sotto il coperchio cromato a triangolo (Corvette L71), 31 Stromberg a due bocche sotto un pentolone nero a bagno d'olio (Dodge 270), 32 doppio corpo piccolo con il filtro alto a bagno d'olio (Ford 221 del '40)
+  - Aspirazioni: 0 quadricorpo, 1 due carburatori, 2 volumetrico, 3 iniezione Rochester, 4 doppio 97, 5 tre in fila, 6 cornetti, 7 Paxton, 8 collettori incrociati, 9 Hyper Pak, 10 Latham, 11 Six Pack, 12 due quadricorpi, 13 monocorpo, 14 S.Co.T., 15 tre Rochester con tre filtrini (Pontiac), 16 tre Rochester sotto un filtro ovale (Chevrolet), 17 monocorpo con il filtro nero a bagno d'olio (Chevrolet sei cilindri), 18 monocorpo Ford con il padellino, 19 Ram Air con la guarnizione di spugna (Ford 428), 20 doppio corpo con il filtro verde (Oldsmobile), 21 quadricorpo a teiera con il filtro a vassoio (Mercury 256), 22 padella dorata con il becco (Ford 312), 23 due teiere sotto un filtro basso a costole (312 codice E), 24 McCulloch con la puleggia a diametro variabile (312 codice F), 25 due Carter con i condotti corti incrociati (Max Wedge), 26 coperchio cromato con l'elemento aperto (Chevrolet SS 350), 27 padella blu con due prese a coda di pesce (Mercury 390 GT), 28 padella d'oro bassa e larga (Ford 390 Special), 29 tre Rochester, ognuno con il suo filtro tondo (Oldsmobile L69), 30 tre Holley sotto il coperchio cromato a triangolo (Corvette L71), 31 Stromberg a due bocche sotto un pentolone nero a bagno d'olio (Dodge 270), 32 doppio corpo piccolo con il filtro alto a bagno d'olio (Ford 221 del '40), 33 doppio corpo Carter con il pentolino verde a cinque strisce (Pontiac otto in linea), 34 teiera con la padella azzurra POWER PACK (Ford 272), 35 doppio corpo con la padella rossa a becco MARAUDER (Mercury 383), 36 Quadrajet nella vasca nera con la guarnizione di spugna e due prese (Ram Air Pontiac)
 
 ### Tarature
 
@@ -146,7 +146,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le trenta auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, il 24 e il 25/12/2026. Le trentasei auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -180,6 +180,12 @@ Misurato dal nucleo con le stesse prove delle riviste, il 24/12/2026. Le trenta 
 | Savoy 413 1962 | 316 → 485 | 1560 → 1442 | 6,9 → 4,0 | 14,45 → 11,82 | 164 → 191 | 205 → 255 | 50,5 → 43,5 | 0,67 → 0,90 |
 | Oldsmobile 4-4-2 1966 | 292 → 571 | 1642 → 1544 | 8,1 → 4,6 | 15,34 → 12,02 | 154 → 198 | 195 → 254 | 50,4 → 44,0 | 0,74 → 0,79 |
 | Corvette 427 1968 | 353 → 711 | 1554 → 1256 | 6,5 → 4,0 | 14,08 → 10,95 | 168 → 222 | 221 → 334 | 43,6 → 37,3 | 0,75 → 0,98 |
+| Pontiac Silver Streak 1950 | 101 → 615 | 1612 → 1482 | 18,3 → 5,8 | 20,37 → 12,84 | 106 → 196 | 138 → 279 | 58,3 → 48,3 | 0,65 → 0,82 |
+| Fairlane Victoria 1955 | 124 → 410 | 1590 → 1441 | 14,9 → 5,5 | 19,42 → 13,07 | 115 → 180 | 164 → 249 | 56,5 → 47,6 | 0,68 → 0,84 |
+| Monterey 1960 | 170 → 579 | 1950 → 1704 | 12,7 → 5,4 | 18,29 → 12,63 | 122 → 194 | 178 → 278 | 55,4 → 50,1 | 0,67 → 0,88 |
+| Corvette 1961 | 255 → 550 | 1397 → 1376 | 7,1 → 4,6 | 14,76 → 11,92 | 153 → 200 | 205 → 272 | 49,4 → 43,9 | 0,70 → 0,86 |
+| Torino GT 1968 | 341 → 742 | 1716 → 1548 | 7,5 → 4,6 | 14,82 → 11,89 | 164 → 205 | 191 → 335 | 46,8 → 41,3 | 0,74 → 0,89 |
+| Firebird 400 1969 | 306 → 604 | 1574 → 1426 | 7,8 → 5,0 | 14,93 → 12,21 | 161 → 202 | 207 → 311 | 47,5 → 43,6 | 0,77 → 0,85 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

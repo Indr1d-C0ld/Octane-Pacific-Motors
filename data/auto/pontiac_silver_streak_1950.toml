@@ -1,0 +1,136 @@
+[auto]
+nome = "Chieftain Silver Streak Eight Sedan Coupe"
+marca = "Pontiac"
+allestimento = "otto in linea 268, tre marce al piantone, ponte 3,90"
+anno = 1950
+indice = 85
+
+[motore]
+sigla = "Otto in linea 268"
+cilindrata_cc = 4398
+cilindri = 8
+compressione = 6.5
+potenza_hp = 108
+potenza_giri = 3600
+coppia_lbft = 208
+coppia_giri = 1800
+resa = 0.92
+inerzia_kgm2 = 0.36
+minimo_giri = 450
+massimo_giri = 4200
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.67, 1.66, 1.00]
+retromarcia = 3.02
+ponte = 3.90
+rendimento = 0.90
+tempo_cambiata_s = 0.75
+frizione_nm = 390
+
+[telaio]
+massa_kg = 1612
+ripartizione_ant = 0.555
+passo_mm = 3048
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1499
+baricentro_mm = 605
+lunghezza_mm = 5144
+larghezza_mm = 1923
+altezza_mm = 1616
+sbalzo_ant_mm = 890
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20.5
+barra_n_mm = 3.0
+compressione_ns_m = 950
+estensione_ns_m = 2050
+corsa_mm = 92
+centro_rollio_mm = 42
+antiaffondamento = 0.05
+cedevolezza_gradi_kn = 0.33
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.0
+compressione_ns_m = 800
+estensione_ns_m = 1800
+corsa_mm = 105
+centro_rollio_mm = 300
+antiaffondamento = 0.20
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.60-15"
+tipo = "tele incrociate a bassa pressione"
+raggio_mm = 354
+carico_nominale_n = 6100
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 180
+massa_ruota_kg = 22
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.81
+ripartizione_ant = 0.55
+massa_ant_kg = 8.2
+massa_post_kg = 7.6
+
+[aerodinamica]
+cx = 0.53
+area_m2 = 2.42
+portanza_ant = 0.12
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 22.0
+angolo_massimo_gradi = 35
+
+[liquidi]
+serbatoio_l = 66.2
+acqua_l = 19.2
+termostato_c = 72
+ebollizione_c = 107
+olio_minimo_bar = 0.7
+olio_valvola_bar = 2.4
+
+[fonti]
+motore = "B Silver Streak 8 del 1950, serie 50-27: 108 CV a 3.600 giri, 208 libbre-piede a 1.800: https://en.wikipedia.org/wiki/Silver_Streak_(car) (tabella anno per anno). 108 CV anche nella scheda di https://www.hagerty.com/valuation-tools/pontiac/chieftain/1950"
+"motore.cilindrata_cc" = "B 268,4 pollici cubi, 3,375 x 3,75: https://auto.howstuffworks.com/1950-1952-pontiac-catalina.htm (letto nel sommario di ricerca) e https://macsmotorcitygarage.com/the-pontiac-straight-eight-era-1933-54/ . La scheda di classiccardatabase.com per il 1950 porta ancora i 248,9 pollici e i 106 cavalli del 1949: è un residuo dell'anno prima"
+"motore.compressione" = "B 6,5 con la testa normale: https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27796 . La testa ad alta compressione da 7,5 era a richiesta (macsmotorcitygarage.com) e valeva 113 CV (curbsideclassic.com, sommario di ricerca)"
+"motore.resa" = "C valore comune di fine anni Quaranta, quello ricavato dai cavalli netti della Styleline. Non tarata: non c'è una prova di quest'auto su cui tararla"
+"motore.inerzia_kgm2" = "C stima: albero lungo a cinque supporti (B, macsmotorcitygarage.com), volano e disco"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima: pistoni di ghisa fino all'ultimo anno (B, macsmotorcitygarage.com) e corsa di 95 millimetri"
+trasmissione = "B tre marce 2,67 / 1,66 / 1, retromarcia 3,02, frizione da 9 pollici e mezzo: https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27796"
+"trasmissione.ponte" = "C dubbio: le fonti non concordano. 10:39, cioè 3,90, per l'otto cilindri del 1950 dal libro dati di servizio di un proprietario, citato su jalopyjournal.com e letto solo nel sommario di ricerca; 4,10 su classiccardatabase.com, che però per il 1950 ripete i dati del 1949. Si usa 3,90, e il 4,10 sta in officina"
+"trasmissione.rendimento" = "C come la Styleline del 1949, dove è il conto della fabbrica"
+"trasmissione.tempo_cambiata_s" = "C stima: leveraggio al piantone"
+"trasmissione.frizione_nm" = "C stima: 1,4 volte la coppia massima"
+telaio = "B passo 120, carreggiate 58 e 59, altezza 63 5/8 pollici: https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27796"
+"telaio.lunghezza_mm" = "B 202,5 pollici: https://www.carsized.com/en/cars/pontiac-chieftain-1950-coupe/ e conceptcarz.com per il 1949 (sommari di ricerca); classiccardatabase.com scrive 204"
+"telaio.larghezza_mm" = "B 75,7 pollici: https://www.carsized.com/en/cars/pontiac-chieftain-1950-coupe/ (sommario di ricerca); classiccardatabase.com scrive 76 15/16"
+"telaio.massa_kg" = "C ricavata: 3.608 libbre la berlina a otto cilindri (B, https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27795) meno le 55 che nel 1949 separavano berlina e sedan coupe (3.385 e 3.330, conceptcarz.com, sommario di ricerca). Carsized dà 3.384 libbre per la coupé, senza dire se vuota o in ordine di marcia"
+"telaio.ripartizione_ant" = "C stima: otto cilindri di ghisa in fila, un punto e mezzo più della Styleline"
+"telaio.baricentro_mm" = "C stima, come la Oldsmobile 88 sulla stessa scocca"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C ruote indipendenti e molle elicoidali (B, classiccardatabase.com); rigidezze, barra, smorzatori e corse stimati fra Styleline e 88"
+sospensioni_post = "C ponte rigido su balestre semiellittiche (B, classiccardatabase.com); tutti i numeri stimati"
+gomme = "C coefficienti comuni di fine anni Quaranta: aderenza 0,80, rotolamento 0,013"
+"gomme.misura" = "B 7.60 x 15: https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27796 . Il progetto del parco diceva 7.10-15, che a memoria era la misura della sei cilindri"
+"gomme.raggio_mm" = "C interpolato, sotto carico, fra i 347 mm della 7.10-15 (739 giri per miglio) e i 365 della 8.20-15"
+freni = "C tamburi Bendix da 11 pollici davanti e dietro (B, classiccardatabase.com); forza, ripartizione e masse stimate"
+aerodinamica = "C area 0,78 per larghezza per altezza, come la 88; Cx e portanza stimati, un filo peggio della 88 per il muso alto"
+sterzo = "C scatola a vite e rullo (B, classiccardatabase.com); rapporto e angolo stimati"
+liquidi = "C termostato, tappo e pressioni dell'olio stimati; impianto in pressione dal 1936 (B, macsmotorcitygarage.com)"
+"liquidi.serbatoio_l" = "B 17,5 galloni: https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27796"
+"liquidi.acqua_l" = "B 20,3 quarti: https://www1.classiccardatabase.com/specs.php?series=4770&year=1950&model=27800"
+prove = "C nessuna prova d'epoca di questo allestimento, quindi nessuna sezione [prove]. Le più vicine: 0-60 in 18,8 e 20,1 s per due Pontiac otto con la Hydra-Matic del 1952 (curbsideclassic.com, sommario di ricerca), quarto di miglio in 21 s e massima di 95,24 miglia/h per una Chieftain De Luxe del 1952 di Motor Trend (sommario di ricerca, da ricontrollare), 0-60 in 17 s o più per la 1954 (https://ateupwithmotor.com/model-histories/1953-1954-pontiac/)"

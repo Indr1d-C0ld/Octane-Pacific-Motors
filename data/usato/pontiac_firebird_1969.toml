@@ -1,0 +1,158 @@
+# Pontiac Firebird 400 Ram Air 1969. Fascia: grado B (listino con gli accessori, https://over-drive-magazine.com/2024/05/22/1969-pontiac-firebird-fact-sheet/ ) e C (progetto del parco);
+# difetti e stranezze: grado C. Saltello del ponte sull'ondulato e contagiri poco illuminato: A, Car and Driver 3/1968; punterie gonfie e linguetta delle farfalle: A, Cars 6/1968 e Hot Rod 3/1968.
+versione = 1
+fascia = [2300, 3100]
+rarita = 2
+km = [3000, 26000]
+
+[[difetto]]
+id = "foglie_stirate"
+nome = "BALESTRE STIRATE"
+zona = "sotto"
+segno = "Vista da dietro pende di un dito a destra, e i tamponi del ponte hanno il centro lucido come una moneta."
+testo = "Troppe partenze a ruote che saltano: le foglie si sono allungate, e il ponte batte colpi secchi contro la cassa."
+costo = 80
+cambia = ["sospensioni_post.molla_n_mm * 0.86", "sospensioni_post.antiaffondamento * 0.72", "gomme.coda * 0.94", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "cuscini_telaio"
+nome = "BOCCOLE MOLLI"
+zona = "fuori"
+segno = "Fra porta e parafango passa una matita; con le ruote su un marciapiede non ci passa più."
+testo = "I quattro cuscini del sottotelaio hanno ceduto: il muso si muove da solo, e il volante lo racconta vibrando."
+costo = 70
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.40", "sterzo.rapporto * 1.05"]
+
+[[difetto]]
+id = "acqua_calda"
+nome = "RADIATORE INTASATO"
+zona = "cofano"
+segno = "Sulla traversa, sotto il tappo, c'è una crosta verdina che si stacca con l'unghia."
+testo = "È antigelo asciutto: ogni coda d'estate ne sputa un bicchiere. Mezzo pacco non lascia più passare niente."
+costo = 55
+cambia = ["liquidi.radiatore * 0.76", "liquidi.ebollizione_c - 5"]
+
+[[difetto]]
+id = "bilancieri_allentati"
+nome = "PUNTERIE PIGRE"
+zona = "prova"
+segno = "Fino a cinquemila sale come una sirena; appena oltre borbotta, e per qualche secondo gira a sette."
+testo = "I dadi dei bilancieri si sono mossi e i pistoncini pompano: le valvole restano aperte proprio quando serve chiuderle."
+costo = 34
+cambia = ["motore.massimo_giri * 0.90", "motore.potenza_hp * 0.95"]
+
+[[difetto]]
+id = "bielle_stanche"
+nome = "CUSCINETTI DI BIELLA"
+zona = "prova"
+attrezzo = "compressimetro"
+segno = "A caldo, al minimo, la lancetta dell'olio trema appena sopra lo zero e sotto si sente bussare piano."
+testo = "Sopra i cinquemilacinque i cuscinetti lavorano a digiuno. Chi l'aveva prima ci è andato spesso, e volentieri."
+costo = 210
+cambia = ["liquidi.olio_minimo_bar * 0.60", "motore.massimo_giri * 0.92", "motore.resa * 0.96"]
+
+[[difetto]]
+id = "pozzetto_marcio"
+nome = "ACQUA DAL PARABREZZA"
+zona = "dentro"
+attrezzo = "torcia"
+segno = "Il tappeto di chi guida è più scuro dell'altro, e premendolo con il pollice resta la fossetta."
+testo = "Gli scarichi sotto la griglia sono tappati di foglie: la pioggia trabocca dentro e il pavimento comincia a bucarsi."
+costo = 95
+
+[[difetto]]
+id = "vuoto_servo"
+nome = "SERVOFRENO BUCATO"
+zona = "prova"
+segno = "Premendo a fondo da fermi, il minimo cambia nota e si sente un soffio dietro il pedale."
+testo = "La membrana è tagliata: metà dell'aiuto se ne va in un sibilo, e l'altra metà arriva tardi."
+costo = 46
+cambia = ["freni.decelerazione_g * 0.84", "motore.resa * 0.99"]
+
+[[normale]]
+zona = "fuori"
+segno = "Il paraurti davanti, a cercarlo, non c'è: sotto i fari si batte con le nocche su plastica e lamiera verniciata."
+testo = "Il '69 è fatto così: la sola difesa è la cornice cromata intorno alle bocche. I fari stanno in due mascherine di plastica."
+
+[[normale]]
+zona = "fuori"
+segno = "Sul cofano, dal lato di chi guida, c'è una gobba con dentro uno strumento, e all'alba il vetrino è appannato."
+testo = "È il contagiri di fabbrica: sta fuori, al freddo e alla pioggia. Si asciuga da solo in dieci minuti."
+
+[[normale]]
+zona = "cofano"
+segno = "A gas tutto premuto le due farfalle grandi si fermano prima di arrivare dritte, tutte le volte."
+testo = "Una linguetta sul tirante le limita dalla fabbrica, per tenere bassi i cavalli dichiarati. Il cavo non è lento."
+
+[[normale]]
+zona = "cofano"
+segno = "Le punterie si sentono per tre o quattro secondi dopo una notte ferma, poi più niente."
+testo = "Si svuotano da sole a motore spento e si riempiono con la prima pressione. Se smette, va bene."
+
+[[normale]]
+zona = "sotto"
+segno = "Dei due ammortizzatori posteriori uno sta davanti al ponte e l'altro dietro, come montati da due persone diverse."
+testo = "Sono sfalsati apposta dal '68, per frenare il ponte che si torce. È la cura al saltello, non uno sbaglio."
+
+[[normale]]
+zona = "dentro"
+segno = "Di notte, con le luci accese, il quadrante fuori dal vetro si vede molto meno di quelli dentro."
+testo = "Lampadina piccola e parabrezza in mezzo: se ne lamentarono anche le riviste. La lampadina è buona."
+
+[[normale]]
+zona = "prova"
+segno = "In seconda, su una toppa d'asfalto, la coda fa due passetti di lato e poi torna al suo posto."
+testo = "Ponte rigido, balestre e molta coppia: sullo sconnesso scodinzola anche nuova. Basta non chiudere il gas di colpo."
+
+[[annuncio]]
+chi = "studente"
+testo = "FIREBIRD 400, Ram Air, quattro marce, duemilatrecento. Sì, è poco. No, non è rubata. Servono i soldi entro venerdì."
+stato = [0.46, 0.62]
+storia = "Comprata con la borsa di studio di ingegneria. L'esame di dinamica l'ha passato, quello di bilancio no."
+colore = "rosso_carousel"
+pezzi = { aspirazione = "LINGUETTA PIEGATA", scarico = "MARMITTE HOLLYWOOD", trazione = "BRACCI DEL '67" }
+stile = { fascia = "SENZA", specchietto = "PINETTO" }
+prezzo = 2300
+
+[[annuncio]]
+chi = "maestra"
+testo = "Pontiac verde del 1969, sempre in ordine. Il parroco sostiene che si senta arrivare. Cedo a persona tranquilla."
+stato = [0.82, 0.97]
+storia = "Sei miglia al giorno, casa e scuola. I bambini della terza B sanno imitare il minimo."
+colore = "verde_verdoro"
+pezzi = { ruote = "RALLY II", freni = "DISCHI DAVANTI" }
+stile = { vinile = "VERDE SCURO", interni = "VERDE BOTTIGLIA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FIREBIRD 400 da esposizione, bianca con strisce blu. Tutti gli accessori. Astenersi chi vuole solo sentire il motore."
+stato = [0.88, 0.99]
+storia = "Quattro mesi in vetrina con un cartello che chiedeva di non toccare. Le impronte sono state contate."
+colore = "avorio_cameo"
+pezzi = { ruote = "RALLY II", rollio = "DA UN POLLICE", assetto = "HANDLING PACKAGE", freni = "DISCHI DAVANTI", differenziale = "SAFE-T-TRACK" }
+stile = { strisce = "BLU TYROL" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "PONTIAC per gente seria: 041, ponte 4,33, tubolari. Il minimo è così apposta. Porta un amico per tornare a casa."
+stato = [0.52, 0.80]
+storia = "Undici sabati a Lions Drag Strip, undici scontrini nel cassetto. Quello del dodicesimo è del carro attrezzi."
+colore = "nero_starlight"
+pezzi = { camme = "041", bilancieri = "DADI BLOCCATI", ponte = "4,33", differenziale = "SAFE-T-TRACK", scarico = "TUBOLARI HOOKER", ruote = "KEYSTONE KLASSIC" }
+stile = { lance = "ARANCIO", fascia = "SENZA" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Firebird automatica, climatizzata, argento. Venduta perché il mio cardiologo ha chiesto di guidarla."
+stato = [0.76, 0.95]
+storia = "Ventiduemila chilometri, quasi tutti fra l'ospedale e il campo da golf. I tacchetti hanno segnato il tappeto."
+colore = "argento_palladium"
+pezzi = { cambio = "TURBO HYDRA-MATIC", ponte = "3,08", radiatore = "PACCO DA CLIMATIZZATA" }
+stile = { vinile = "NERO", vetri = "SOFT-RAY VERDI" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "FIREBIRD '69, il motore canta, il resto ascolta. Manca un faro, tre sono buoni. Portare rimorchio e contanti."
+stato = [0.16, 0.42]
+storia = "Ritirata da un fosso di Mulholland. L'albero contro cui si era fermata è stato venduto a parte."
+colore = "grigio_primer"

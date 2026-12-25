@@ -1,0 +1,80 @@
+# Posto di guida della Mercury Monterey 1960. Misure in pixel della tela, 960 × 540.
+# Dalla tavola della plancia nel dépliant della casa, modulo M60-101, pagine 23 e 24 (A): lamiera in tinta con la carrozzeria, larga e spinta in avanti, che gira ad ala nelle portiere;
+# sopra il piantone una torretta a trapezio con il contamiglia a nastro fino a 120 e, sotto, benzina e temperatura; olio e dinamo soltanto con le spie. A destra un pannello unico di alluminio rigato:
+# la radio in piedi, stretta, poi il cassetto, poi l'orologio tondo in fondo, davanti a chi viaggia accanto. Volante a tre razze di cromo, due alte e una in basso, con l'anello del clacson intero.
+# Contagiri nessuno. L'indice P-R-N-D-L sul piantone è un nastrino orizzontale: qui è una colonnina, perché il gioco disegna così. Posizioni a occhio: grado C.
+sguardo = [438, 198, 624]
+occhio = [0.05, 0.0, 0.06]
+esterno = [52, 306, 21]
+specchio = [606, 58, 200, 44]
+plancia = "vernice"
+sopra = 350
+sotto = 476
+gruppo = [286, 362, 248, 74]
+gruppo_materia = "nero"
+cassetto = [682, 392, 184, 66]
+scritta = "MONTEREY"
+radio = [627, 390, 48, 70]
+leva = [580, 404]
+statuina_x = 716
+
+[volante]
+x = 408
+y = 526
+r = 194
+spessore = 9
+corona = "vernice"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+clacson = true
+stemma = "M"
+
+[[vetro]]   # il parabrezza a cupola: sale nel tetto e scende dritto lungo il montante
+punti = [[150, 26, 90], [1010, 18], [1010, 346], [196, 354, 30], [158, 318, 40]]
+spessore = 9
+
+[[vetro]]   # deflettore
+punti = [[70, 40, 10], [122, 52, 16], [128, 320, 26], [84, 352, 8]]
+spessore = 6
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 32], [54, 38, 8], [66, 356, 8], [-20, 396]]
+spessore = 6
+
+[[cupola]]  # la torretta a trapezio
+punti = [[254, 360], [280, 338, 10], [314, 306, 12], [502, 306, 12], [536, 338, 10], [562, 360]]
+
+[[strumento]]
+tipo = "velocita"
+x = 408
+y = 382
+r = 20
+largo = 98
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 352
+y = 420
+r = 13
+largo = 40
+
+[[strumento]]
+tipo = "acqua"
+x = 464
+y = 420
+r = 13
+largo = 40
+
+[[strumento]]   # l'orologio elettrico in fondo al pannello
+tipo = "orologio"
+x = 908
+y = 425
+r = 30
+incassato = true
+
+[[tastiera]]   # indice del Merc-O-Matic, cinque posizioni
+posto = [602, 390, 18, 70]
+tasti = ["P", "R", "N", "D", "L"]
+cambio = true

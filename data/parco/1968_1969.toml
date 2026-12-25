@@ -215,7 +215,7 @@ cilindri = 8
 compressione = 10.6
 hp = 335
 hp_giri = 5200
-lbft = 440
+lbft = 445
 lbft_giri = 3400
 alimentazione = "un quadricorpo Holley con presa Ram Air"
 
@@ -226,13 +226,13 @@ ponte = 3.91
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3650
+massa_lb = 3783
 passo_in = 116.0
 lunghezza_in = 201.0
 larghezza_in = 74.5
-altezza_in = 53.3
+altezza_in = 53.5
 carreggiata_ant_in = 58.8
-carreggiata_post_in = 58.5
+carreggiata_post_in = 58.9
 gomme = "F70-14"
 freni = "dischi davanti, tamburi dietro"
 sospensioni = "molle elicoidali sopra il braccio superiore davanti, assale rigido a balestre dietro"
@@ -288,7 +288,7 @@ testo = "Tenere più di 110 miglia orarie per due miglia sulla statale senza toc
 tecnica = "C"
 prove = "B"
 link = ["https://EN.wikipedia.com/wiki/Ford_Torino", "https://www.encycarpedia.com/us/ford/68-torino-gt-390-fastback", "https://decodethis.com/web/vin/8A42F207605"]
-note = "Il gioco DOS parla di 429, che sulla Torino arriva dopo: qui c'è il 428 CJ dell'aprile 1968. Peso preso dalla 390 GT fastback. Coppia, compressione, rapporti, carreggiate, gomme a memoria; potenza a 5200 giri (altre fonti 5400)."
+note = "In gioco con 410 CV lordi veri al posto dei 335 dichiarati, come la Shelby GT500, e 3783 lb ricavate. La prova di Car and Driver è letta di seconda mano (B). Il gioco DOS parla di 429, che sulla Torino arriva dopo: qui c'è il 428 CJ dell'aprile 1968. Peso preso dalla 390 GT fastback. Coppia, compressione, rapporti, carreggiate, gomme a memoria; potenza a 5200 giri (altre fonti 5400)."
 
 [[auto]]
 id = "dodge_dart_gts_1968"
@@ -695,7 +695,7 @@ ponte = 3.55
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3550
+massa_lb = 3470
 passo_in = 108.1
 lunghezza_in = 191.1
 larghezza_in = 73.9
@@ -739,7 +739,7 @@ costo_usd = 55
 
 [auto.rivale]
 nome = "WENDELL"
-chi = "CONTABILE CHE NON HA MAI SFIORATO UN GUARDRAIL"
+chi = "CONTABILE, MAI SFIORATO UN GUARDRAIL"
 sfida = "Una gara pulita di giorno, stessa strada, niente contatti."
 frase = "Mai un graffio. Se la riga, la paga lei."
 
@@ -751,7 +751,7 @@ testo = "Finire cinque gare di fila senza un solo urto e con la carrozzeria al c
 tecnica = "C"
 prove = "C"
 link = ["https://firstgenfirebird.org/firebird-old/1969/ama/ama_page2.html", "https://over-drive-magazine.com/2024/05/22/1969-pontiac-firebird-fact-sheet/", "https://www.supercars.net/blog/all-brands/pontiac/pontiac-firebird-guide/"]
-note = "Quasi tutti i numeri a memoria: nessuna prova d'epoca del Ram Air III non Trans Am, omessa. Listino e produzione omessi."
+note = "In gioco con un intervallo di prove di due 400 HO automatiche del 1968, Car and Driver e Motor Trend, molto distanti fra loro: 5,5 e 7,6 s da 0 a 60. Quasi tutti i numeri a memoria: nessuna prova d'epoca del Ram Air III non Trans Am, omessa. Listino e produzione omessi."
 
 [[auto]]
 id = "amc_amx_1969"

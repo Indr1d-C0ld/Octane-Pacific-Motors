@@ -1,0 +1,360 @@
+# Ford Torino GT Fastback, 1968, con il 428 Cobra Jet. Quote in metri: x indietro dall'asse anteriore, y dal centro, z da terra.
+# Passo 116, lunghezza 201,1, larghezza 74,5, altezza 53,5, carreggiate 58,83 e 58,93 pollici: scheda Ford su over-drive-magazine.com (grado B). Le linee sono ricavate a occhio e a memoria dalle fotografie: grado C.
+# La sagoma è tutta qui: cofano lungo e piatto, e un tetto che scende dritto come una rampa dal parabrezza fino allo spigolo della coda, senza baule che si veda.
+nome = "Ford Torino GT Fastback 1968"
+colore = "lime_gold"
+targa = "WCY 428"
+passo = 2.946
+carreggiata = [1.494, 1.497]
+arco = [[0.386, 0.006], [0.376, 0.000]]
+bombatura_muso = 0.034
+bombatura_coda = 0.022
+seconda_tinta = [236, 234, 224]
+tetto = [[0.900, 0.962], [1.310, 1.330], [1.900, 1.400], [2.400, 1.330], [4.080, 0.965], [4.000, 0.930], [3.300, 0.985], [2.700, 0.985], [2.000, 0.965]]
+
+# Le ruote argento della GT sono il disegno 1, non lo 0: come sulla Shelby, «verniciate» su un'auto che di base ha i cerchi cromati escono di alluminio satinato. Le monta la prima scelta di «ruote».
+[ruota]             # 0: Magnum 500, cinque razze strette, cromate
+raggio = 0.333
+larghezza = 0.196
+cerchio = 0.196
+fascia = "nera"
+fascia_bianca = [0.246, 0.259]
+fessure = 5
+fessure_raggi = [0.068, 0.170]
+fessure_larghezza = 0.62
+borchia = 0.036
+dadi = 5
+dadi_raggio = 0.054
+
+[[altra_ruota]]     # 1: di serie. Acciaio stampato color argento, cinque razze larghe, coppetta e anello cromato
+cerchio = 0.194
+fessure = 5
+fessure_raggi = [0.088, 0.160]
+fessure_larghezza = 0.46
+borchia = 0.054
+dadi = 0
+verniciata = true
+
+[[altra_ruota]]     # 2: acciaio largo da stock car, fori tondi e mozzo nudo
+cerchio = 0.200
+fessure = 10
+fessure_raggi = [0.128, 0.162]
+fessure_larghezza = 0.50
+borchia = 0.044
+dadi = 5
+dadi_raggio = 0.080
+verniciata = true
+
+[[altra_ruota]]     # 3: acciaio in tinta con la coppetta, come usciva la Fairlane 500 dei vicecapi
+cerchio = 0.188
+fessure = 0
+borchia = 0.100
+verniciata = true
+
+[colori]            # listino Ford Fairlane e Torino 1968 (over-drive-magazine.com); gli ultimi quattro sono da officina
+bianco_wimbledon = [232, 228, 212]
+nero_raven = [22, 22, 26]
+rosso_candyapple = [172, 18, 26]
+amaranto_royal = [92, 20, 34]
+blu_presidential = [26, 42, 92]
+azzurro_brittany = [84, 124, 164]
+azzurro_diamond = [176, 198, 206]
+turchese_tahoe = [24, 108, 122]
+acqua_gulfstream = [44, 136, 142]
+verde_highland = [26, 62, 46]
+lime_gold = [114, 122, 56]
+oro_sunlit = [184, 148, 70]
+giallo_meadowlark = [230, 206, 108]
+beige_pebble = [198, 186, 160]
+candy_ciliegia = [140, 10, 26]
+metalflake_rame = [186, 92, 38]
+grigio_primer = [112, 114, 112]
+nero_opaco = [40, 40, 42]
+
+[[linea]]
+nome = "fondo"
+punti = [[-0.780, 0.620, 0.300], [-0.430, 0.750, 0.248], [0.000, 0.790, 0.228], [0.600, 0.830, 0.208], [2.350, 0.830, 0.208], [2.950, 0.790, 0.228], [3.450, 0.760, 0.280], [4.040, 0.680, 0.400]]
+[[linea]]
+nome = "soglia"
+spigolo = false
+punti = [[-0.850, 0.820, 0.380], [-0.430, 0.880, 0.352], [0.000, 0.894, 0.334], [0.560, 0.902, 0.290], [2.400, 0.902, 0.290], [2.946, 0.898, 0.334], [3.450, 0.880, 0.384], [4.085, 0.820, 0.470]]
+[[linea]]   # la piega bassa
+nome = "spigolo"
+punti = [[-0.858, 0.872, 0.520], [-0.430, 0.926, 0.520], [0.000, 0.936, 0.512], [0.600, 0.938, 0.494], [2.350, 0.938, 0.496], [2.946, 0.942, 0.520], [3.450, 0.922, 0.548], [4.112, 0.866, 0.580]]
+[[linea]]   # il fianco è una botte: il punto più largo sta a metà porta
+nome = "spalla"
+spigolo = false
+punti = [[-0.888, 0.880, 0.680], [-0.430, 0.926, 0.704], [0.000, 0.936, 0.716], [0.800, 0.928, 0.724], [1.700, 0.920, 0.730], [2.300, 0.932, 0.746], [2.946, 0.945, 0.762], [3.500, 0.924, 0.758], [4.134, 0.872, 0.740]]
+[[linea]]
+nome = "cresta"
+punti = [[-0.914, 0.866, 0.806], [-0.430, 0.898, 0.838], [0.000, 0.902, 0.856], [0.800, 0.892, 0.876], [1.600, 0.884, 0.886], [2.050, 0.888, 0.902], [2.450, 0.902, 0.932], [2.850, 0.908, 0.948], [3.300, 0.896, 0.944], [3.800, 0.872, 0.926], [4.146, 0.850, 0.912]]
+[[linea]]
+nome = "cintura"
+punti = [[-0.916, 0.812, 0.822], [-0.430, 0.830, 0.856], [0.000, 0.832, 0.878], [0.800, 0.824, 0.912], [1.300, 0.812, 0.924], [1.900, 0.804, 0.934], [2.300, 0.802, 0.954], [2.700, 0.802, 0.970], [3.200, 0.800, 0.966], [3.700, 0.790, 0.946], [4.148, 0.780, 0.928]]
+[[linea]]
+nome = "gronda"
+punti = [[-0.917, 0.690, 0.830], [-0.430, 0.700, 0.872], [0.100, 0.706, 0.908], [0.600, 0.722, 0.936], [0.900, 0.736, 0.952, 1], [1.380, 0.606, 1.262, 1], [1.700, 0.606, 1.298], [2.050, 0.612, 1.284], [2.500, 0.632, 1.212], [2.950, 0.656, 1.134], [3.400, 0.678, 1.054], [3.750, 0.692, 0.996], [4.020, 0.700, 0.956], [4.150, 0.704, 0.944]]
+[[linea]]
+nome = "colmo"
+punti = [[-0.920, 0.0, 0.842], [-0.430, 0.0, 0.888], [0.100, 0.0, 0.928], [0.640, 0.0, 0.962, 1], [1.310, 0.0, 1.312, 1], [1.680, 0.0, 1.359], [2.050, 0.0, 1.346], [2.500, 0.0, 1.270], [2.950, 0.0, 1.183], [3.400, 0.0, 1.096], [3.750, 0.0, 1.028], [4.020, 0.0, 0.976], [4.152, 0.0, 0.956]]
+
+# ---- zone che si ridipongono
+[[segno]]   # il cofano opaco da superovale, che toglie i riflessi dagli occhi: tutto il pannello, con la presa in mezzo
+vista = "sopra"
+materia = "livrea"
+poligono = [[-0.905, -0.300], [-0.905, 0.560], [0.300, 0.600], [0.520, 0.560], [0.560, 0.300], [0.560, -0.300]]
+[[segno]]   # e il pannello di coda dello stesso colore, da una luce all'altra
+vista = "retro"
+materia = "livrea"
+poligono = [[-0.900, 0.880], [0.900, 0.874], [0.900, 0.660], [-0.900, 0.660]]
+[[segno]]   # la pancia da superovale: bassa davanti, sale in diagonale sulla porta e si mangia il parafango dietro
+materia = "fianchi"
+poligono = [[-0.900, 0.180], [-0.900, 0.500], [1.000, 0.500], [1.120, 0.512], [2.080, 0.880], [2.300, 0.925], [2.450, 0.940], [2.850, 0.956], [3.300, 0.952], [3.800, 0.934], [4.200, 0.916], [4.200, 0.180]]
+
+# ---- fiancata
+[[segno]]   # la fascia a C della GT: nasce sul bordo del parafango, si apre in due righe e corre fino alla coda
+materia = "vernice2"
+poligono = [[-0.800, 0.792], [-0.700, 0.800], [-0.430, 0.812], [0.000, 0.822], [0.800, 0.838], [1.700, 0.846], [2.300, 0.864], [2.900, 0.886], [3.500, 0.882], [4.080, 0.868], [4.080, 0.838], [3.500, 0.850], [2.900, 0.852], [2.300, 0.830], [1.700, 0.812], [0.800, 0.806], [0.000, 0.782], [-0.430, 0.764], [-0.600, 0.752], [-0.650, 0.730], [-0.662, 0.690], [-0.650, 0.650], [-0.600, 0.628], [-0.430, 0.626], [-0.430, 0.572], [-0.640, 0.566], [-0.730, 0.590], [-0.790, 0.650], [-0.806, 0.720]]
+[[segno]]   # la riga bassa, fra una ruota e l'altra
+materia = "vernice2"
+poligono = [[0.400, 0.626], [1.200, 0.626], [2.560, 0.640], [2.560, 0.600], [1.200, 0.576], [0.400, 0.572]]
+[[segno]]
+materia = "vernice2"
+poligono = [[3.330, 0.648], [4.060, 0.664], [4.060, 0.634], [3.330, 0.612]]
+[[segno]]   # vetro della porta
+materia = "vetro"
+poligono = [[1.020, 0.956], [1.420, 1.224], [1.720, 1.262], [2.060, 1.252], [2.110, 0.960]]
+bordo = 0.013
+[[segno]]   # deflettore
+materia = "cromo"
+linea = [[1.340, 0.952], [1.375, 1.200]]
+spessore = 0.014
+[[segno]]   # il vetrino dietro: un triangolo lungo sotto la rampa del tetto
+materia = "vetro"
+poligono = [[2.145, 0.966], [2.100, 1.246], [2.260, 1.222], [2.440, 1.166], [2.610, 1.090], [2.640, 1.050], [2.570, 0.992]]
+bordo = 0.013
+[[segno]]   # porta
+linea = [[0.845, 0.915], [0.830, 0.640], [0.850, 0.300], [2.120, 0.300], [2.190, 0.480], [2.200, 0.940]]
+spessore = 0.013
+[[segno]]   # lo spigolo alto prende luce
+materia = "piega"
+linea = [[-0.900, 0.812], [-0.430, 0.844], [0.000, 0.862], [0.800, 0.882], [1.600, 0.892], [2.050, 0.908], [2.450, 0.938], [2.850, 0.954], [3.300, 0.950], [3.800, 0.932], [4.140, 0.918]]
+spessore = 0.014
+tono = 2.6
+[[segno]]   # la piega bassa del fianco
+materia = "piega"
+linea = [[0.420, 0.500], [2.540, 0.504]]
+spessore = 0.016
+tono = 2.6
+[[segno]]
+materia = "piega"
+linea = [[3.360, 0.546], [4.100, 0.582]]
+spessore = 0.016
+tono = 2.2
+[[segno]]   # il vuoto sopra la gomma
+materia = "nero"
+poligono = [[-0.246, 0.636], [-0.190, 0.672], [-0.130, 0.700], [-0.066, 0.717], [0.000, 0.723], [0.066, 0.717], [0.130, 0.700], [0.190, 0.672], [0.246, 0.636]]
+[[segno]]
+materia = "nero"
+poligono = [[2.706, 0.628], [2.760, 0.664], [2.820, 0.690], [2.882, 0.706], [2.946, 0.711], [3.010, 0.706], [3.072, 0.690], [3.132, 0.664], [3.186, 0.628]]
+[[segno]]   # bordi cromati dei passaruota
+materia = "retromarcia"
+linea = [[-0.396, 0.365], [-0.381, 0.448], [-0.349, 0.527], [-0.301, 0.597], [-0.239, 0.655], [-0.166, 0.698], [-0.085, 0.725], [0.000, 0.734], [0.085, 0.725], [0.166, 0.698], [0.239, 0.655], [0.301, 0.597], [0.349, 0.527], [0.381, 0.448], [0.396, 0.365]]
+spessore = 0.017
+[[segno]]
+materia = "retromarcia"
+linea = [[2.560, 0.360], [2.575, 0.442], [2.606, 0.520], [2.653, 0.588], [2.714, 0.645], [2.786, 0.688], [2.864, 0.714], [2.946, 0.722], [3.028, 0.714], [3.106, 0.688], [3.178, 0.645], [3.239, 0.588], [3.286, 0.520], [3.317, 0.442], [3.332, 0.360]]
+spessore = 0.017
+[[segno]]   # il brancardo lucido della GT
+materia = "retromarcia"
+linea = [[0.430, 0.268], [2.520, 0.268]]
+spessore = 0.030
+[[segno]]   # maniglia
+materia = "retromarcia"
+linea = [[1.960, 0.790], [2.095, 0.794]]
+spessore = 0.022
+[[segno]]   # 428 sul parafango
+materia = "retromarcia"
+linea = [[0.500, 0.716], [0.610, 0.718]]
+spessore = 0.030
+[[segno]]
+materia = "rosso"
+linea = [[0.515, 0.716], [0.595, 0.718]]
+spessore = 0.012
+[[segno]]   # luce d'ingombro davanti, obbligatoria dal 1968
+materia = "ambra"
+poligono = [[-0.870, 0.560], [-0.790, 0.560], [-0.790, 0.592], [-0.870, 0.592]]
+[[segno]]   # catarifrangente dietro
+materia = "rosso"
+poligono = [[3.930, 0.690], [4.040, 0.694], [4.040, 0.730], [3.930, 0.726]]
+
+# ---- cofano, vetri, coda
+[[segno]]   # parabrezza
+vista = "sopra"
+materia = "vetro"
+poligono = [[0.655, -0.300], [0.690, 0.360], [0.775, 0.590], [0.930, 0.706], [1.360, 0.586], [1.312, 0.350], [1.296, -0.300]]
+bordo = 0.015
+[[segno]]   # tergicristalli
+vista = "sopra"
+materia = "nero"
+linea = [[0.640, 0.120], [0.715, 0.560]]
+spessore = 0.014
+[[segno]]   # lunotto, sdraiato a metà della rampa
+vista = "sopra"
+materia = "vetro"
+poligono = [[2.560, -0.300], [2.572, 0.420], [2.620, 0.556], [3.360, 0.600], [3.440, 0.520], [3.470, -0.300]]
+bordo = 0.017
+[[segno]]   # cofano
+vista = "sopra"
+linea = [[-0.915, 0.690], [0.500, 0.700], [0.600, 0.640]]
+spessore = 0.016
+[[segno]]
+vista = "sopra"
+linea = [[0.600, 0.640], [0.575, 0.000]]
+spessore = 0.016
+[[segno]]   # la presa Ram Air in mezzo al cofano
+vista = "sopra"
+materia = "piega"
+linea = [[-0.300, 0.250], [0.420, 0.290]]
+spessore = 0.030
+tono = 2.4
+[[segno]]
+vista = "sopra"
+materia = "piega"
+linea = [[-0.300, 0.284], [0.420, 0.324]]
+spessore = 0.026
+tono = -2.4
+[[segno]]
+vista = "sopra"
+materia = "nero"
+poligono = [[-0.330, -0.235], [-0.330, 0.235], [-0.270, 0.250], [-0.270, -0.250]]
+[[segno]]   # cofano del baule: comincia sotto il lunotto e finisce sullo spigolo
+vista = "sopra"
+linea = [[3.560, 0.000], [3.565, 0.580], [3.620, 0.626], [4.140, 0.640]]
+spessore = 0.016
+
+# ---- frontale
+[[segno]]   # la cornice della calandra, larga quanto l'auto
+vista = "fronte"
+materia = "retromarcia"
+poligono = [[-0.300, 0.800], [0.826, 0.790], [0.846, 0.772], [0.836, 0.594], [0.812, 0.576], [-0.300, 0.566]]
+[[segno]]
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.300, 0.786], [0.816, 0.776], [0.830, 0.764], [0.820, 0.600], [0.804, 0.590], [-0.300, 0.580]]
+[[segno]]   # la griglia grigia della GT, a righe orizzontali sottili
+vista = "fronte"
+materia = "griglia"
+poligono = [[-0.300, 0.770], [0.410, 0.766], [0.410, 0.598], [-0.300, 0.594]]
+passo = 0.034
+[[segno]]   # la barra di mezzo
+vista = "fronte"
+materia = "retromarcia"
+linea = [[-0.300, 0.682], [0.415, 0.682]]
+spessore = 0.016
+[[segno]]   # stemma GT al centro
+vista = "fronte"
+materia = "retromarcia"
+poligono = [[-0.075, 0.640], [0.075, 0.640], [0.075, 0.724], [-0.075, 0.724]]
+[[segno]]
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.060, 0.652], [0.060, 0.652], [0.060, 0.712], [-0.060, 0.712]]
+[[segno]]
+vista = "fronte"
+materia = "rosso"
+poligono = [[-0.040, 0.664], [0.040, 0.664], [0.040, 0.700], [-0.040, 0.700]]
+[[segno]]   # frecce nel paraurti basso
+vista = "fronte"
+materia = "ambra"
+poligono = [[0.440, 0.385], [0.640, 0.388], [0.640, 0.430], [0.440, 0.427]]
+bordo = 0.008
+
+# ---- coda
+[[segno]]   # pannello incavato fra le luci
+vista = "retro"
+materia = "piega"
+poligono = [[-0.300, 0.880], [0.830, 0.874], [0.836, 0.690], [-0.300, 0.684]]
+tono = -1.6
+[[segno]]   # fregio lucido da una luce all'altra
+vista = "retro"
+materia = "retromarcia"
+linea = [[-0.300, 0.784], [0.480, 0.784]]
+spessore = 0.022
+[[segno]]   # luci: due rettangoli alti, col taglio della retromarcia in mezzo
+vista = "retro"
+materia = "rosso"
+poligono = [[0.470, 0.708], [0.806, 0.712], [0.800, 0.858], [0.470, 0.862]]
+bordo = 0.017
+[[segno]]
+vista = "retro"
+materia = "retromarcia"
+poligono = [[0.560, 0.764], [0.716, 0.764], [0.716, 0.806], [0.560, 0.806]]
+[[segno]]   # stemma GT
+vista = "retro"
+materia = "cromo"
+cerchio = [0.000, 0.784, 0.052]
+[[segno]]
+vista = "retro"
+materia = "nero"
+cerchio = [0.000, 0.784, 0.034]
+[[segno]]
+vista = "retro"
+materia = "rosso"
+cerchio = [0.000, 0.784, 0.018]
+[[segno]]   # targa
+vista = "retro"
+materia = "targa"
+poligono = [[-0.155, 0.396], [0.155, 0.396], [0.155, 0.500], [-0.155, 0.500]]
+bordo = 0.005
+
+# ---- pezzi in rilievo
+[[tubo]]   # quattro fari, a due a due, dentro la calandra
+asse = [[-0.938, 0.700, 0.686], [-0.880, 0.700, 0.686]]
+specchio = true
+uovo = true
+alto = 0.084
+largo = 0.084
+[[tubo]]
+asse = [[-0.938, 0.516, 0.684], [-0.880, 0.516, 0.684]]
+specchio = true
+uovo = true
+alto = 0.084
+largo = 0.084
+[[tubo]]
+asse = [[-0.954, 0.700, 0.686], [-0.890, 0.700, 0.686]]
+specchio = true
+uovo = true
+alto = 0.068
+largo = 0.068
+materia = "faro"
+[[tubo]]
+asse = [[-0.954, 0.516, 0.684], [-0.890, 0.516, 0.684]]
+specchio = true
+uovo = true
+alto = 0.068
+largo = 0.068
+materia = "faro"
+[[tubo]]   # paraurti anteriore
+asse = [[-0.560, 0.940, 0.500], [-0.780, 0.930, 0.498], [-0.890, 0.880, 0.494], [-0.924, 0.600, 0.490], [-0.946, 0.300, 0.488], [-0.955, 0.000, 0.488]]
+alto = 0.048
+largo = 0.024
+chiudi_a_specchio = true
+[[tubo]]   # paraurti posteriore
+asse = [[3.800, 0.918, 0.606], [4.020, 0.900, 0.602], [4.136, 0.850, 0.598], [4.166, 0.500, 0.594], [4.174, 0.000, 0.594]]
+alto = 0.046
+largo = 0.024
+chiudi_a_specchio = true
+[[tubo]]   # scarichi
+asse = [[3.800, 0.560, 0.352], [4.070, 0.560, 0.346]]
+alto = 0.030
+largo = 0.032
+specchio = true
+[[tubo]]   # retrovisore
+asse = [[1.060, 0.840, 0.930], [1.045, 0.890, 0.985]]
+alto = 0.012
+largo = 0.012
+[[tubo]]
+asse = [[1.020, 0.900, 1.006], [1.080, 0.906, 1.006]]
+alto = 0.046
+largo = 0.052

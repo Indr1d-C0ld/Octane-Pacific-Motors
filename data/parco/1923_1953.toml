@@ -1317,22 +1317,22 @@ compressione = 6.5
 hp = 108
 hp_giri = 3600
 lbft = 208
-lbft_giri = 1600
+lbft_giri = 1800
 alimentazione = "un doppio corpo Carter"
 
 [auto.trasmissione]
 tipo = "manuale"
 rapporti = [2.67, 1.66, 1.0]
-ponte = 4.1
+ponte = 3.9
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3385
+massa_lb = 3554
 passo_in = 120.0
 lunghezza_in = 202.5
 larghezza_in = 75.7
 altezza_in = 65.0
-gomme = "7.10-15"
+gomme = "7.60-15"
 freni = "quattro tamburi idraulici"
 sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre dietro"
 
@@ -1371,9 +1371,9 @@ costo_usd = 85
 
 [auto.rivale]
 nome = "WALLY"
-chi = "MECCANICO CHE FA I TRAPIANTI A CONTO DEGLI ALTRI"
-sfida = "Dice che ha l'otto di serie: il cofano, però, non lo apre."
-frase = "Otto in fila. O forse no. Vieni a vedere dopo."
+chi = "TRAPIANTI PER CONTO TERZI"
+sfida = "Monta V8 agli altri e si tiene il suo otto in linea: il cofano, però, resta chiuso."
+frase = "Otto in fila, valvole di lato. Adesso richiudi, che prende freddo."
 
 [auto.impresa]
 titolo = "IL TRENO SILENZIOSO"
@@ -1382,7 +1382,7 @@ testo = "Con l'otto in linea tieni le 70 miglia per venti miglia senza superare 
 [auto.fonti]
 tecnica = "C"
 link = ["https://www.hagerty.com/valuation-tools/pontiac/chieftain/1950", "https://auto.howstuffworks.com/1950-1952-pontiac-catalina.htm", "https://www.carsized.com/en/cars/pontiac-chieftain-1950-coupe/"]
-note = "Peso e misure da carsized (sommario di ricerca). Coppia, compressione, rapporti, ponte e colori da memoria. Prezzo e produzione del solo coupé omessi. Annuncio DOS $3100 con V8 trapiantato: la scheda è l'auto di serie."
+note = "In gioco: massa in ordine di marcia ricavata, ponte 3,90 (il 4,10 si monta in officina). Nessuna prova d'epoca leggibile del 1950. Peso e misure da carsized (sommario di ricerca). Coppia, compressione, rapporti, ponte e colori da memoria. Prezzo e produzione del solo coupé omessi. Annuncio DOS $3100 con V8 trapiantato: la scheda è l'auto di serie."
 
 [[auto]]
 id = "ford_victoria_1951"

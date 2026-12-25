@@ -1,0 +1,93 @@
+# Posto di guida della Chevrolet Corvette 1961. Misure in pixel della tela, 960 × 540.
+# Disposizione dalla fotografia e dallo schema della plancia in Sports Cars Illustrated, dicembre 1960 (A): davanti a chi guida una gobba sola con tutto dentro,
+# il contamiglia da 160 in alto e il contagiri sotto, in mezzo, proprio sopra il mozzo; ai lati, più bassi, benzina e acqua a sinistra, amperometro e olio a destra.
+# Al centro la mensola in piedi: autoradio in cima, comandi del riscaldamento, orologio in fondo, dove nessuno lo legge guidando. Lo specchietto sta su un gambo.
+# Nella vera il contamiglia è un arco che abbraccia il contagiri: qui sono due quadranti tondi uno sopra l'altro, perché il programma non disegna archi.
+sguardo = [440, 206, 625]
+occhio = [0.06, 0.0, 0.05]
+esterno = [58, 300, 18]
+specchio = [640, 284, 142, 34]
+specchio_in_piedi = true
+plancia = "vernice"
+sopra = 356
+sotto = 482
+gruppo = [246, 362, 316, 116]
+gruppo_materia = "nero"
+radio = [622, 392, 104, 38]
+leva = [716, 502]
+statuina_x = 860
+
+[volante]          # diciassette pollici, tre razze d'acciaio con tre fori, una punta in basso: quello da quindici arriverà dopo
+x = 404
+y = 520
+r = 188
+spessore = 9
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+stemma = "FUEL"
+
+[[vetro]]          # parabrezza panoramico, col montante quasi in piedi
+punti = [[150, 56, 40], [1010, 44], [1010, 352], [128, 360, 30]]
+spessore = 8
+
+[[vetro]]          # cristallo della porta, senza deflettore
+punti = [[8, 58, 12], [100, 76, 12], [84, 372, 14], [8, 414, 8]]
+spessore = 6
+
+[[cupola]]         # la gobba sola di chi guida, alta e stretta
+punti = [[214, 372], [266, 306, 70], [542, 306, 70], [594, 372]]
+
+[[cupola]]         # dall'altra parte la plancia rientra: resta un labbro basso con la maniglia per chi ha paura
+punti = [[770, 374], [800, 342, 30], [1010, 338, 10], [1010, 374]]
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 368
+r = 54
+massimo = 160
+fondo = "nero"
+incassato = true
+
+[[strumento]]      # settemila di fondo scala, rosso da 6200 a 6500 secondo chi lo racconta
+tipo = "giri"
+x = 404
+y = 454
+r = 29
+massimo = 7000
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 278
+y = 430
+r = 20
+
+[[strumento]]
+tipo = "acqua"
+x = 326
+y = 430
+r = 20
+
+[[strumento]]
+tipo = "ampere"
+x = 482
+y = 430
+r = 20
+
+[[strumento]]
+tipo = "olio"
+x = 530
+y = 430
+r = 20
+
+[[strumento]]      # in fondo alla mensola
+tipo = "orologio"
+x = 674
+y = 458
+r = 20
+incassato = true

@@ -1,0 +1,173 @@
+# La Corvette del 1961 a iniezione di seconda mano, nel 1969: ha otto anni, non corre più per la fabbrica e non è ancora da collezione. Molte hanno perso per strada proprio l'iniezione.
+# Fascia e rarità dal progetto del parco (C). Avviamento a caldo, minimo, ventola, tubi sotto la pancia, cambio, barra dietro, strumento della benzina: prove di Road & Track (1/61), Hot Rod (7/61)
+# e Sports Cars Illustrated (12/60), lette sulle scansioni (A). Il resto è conoscenza generale del modello: grado C.
+versione = 1
+fascia = [1200, 2600]
+rarita = 3
+km = [38000, 112000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "onde"
+nome = "MUSO RIFATTO A STUCCO"
+zona = "fuori"
+segno = "In controluce, fra i fari di sinistra e la ruota, il riflesso del lampione fa le onde."
+testo = "Un urto rattoppato in fretta. La resina sana è liscia: questa va grattata fino alla fibra e ristratificata."
+costo = 140
+
+[[difetto]]
+id = "puntone"
+nome = "ATTACCO STRAPPATO"
+zona = "sotto"
+segno = "Sopra la balestra destra la staffa della biella ha una riga lucida, e il bullone balla di mezzo giro."
+testo = "Anni di partenze da fermo: il puntone lavora a vuoto, le foglie si torcono e il ponte sterza per conto suo."
+costo = 70
+cambia = ["sospensioni_post.antiaffondamento * 0.60", "sospensioni_post.sterzata_rollio + 0.030", "gomme.coda * 0.93"]
+
+[[difetto]]
+id = "telaio"
+nome = "LONGHERONE CORROSO"
+zona = "sotto"
+segno = "Davanti alle ruote dietro, sulla curva verso l'alto, il martelletto passa da tin a tunf."
+testo = "Sotto il guscio che non arrugginisce c'è acciaio, e proprio lì si ferma l'acqua. Una pezza saldata, bella grossa."
+costo = 190
+attrezzo = "torcia"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.25", "sospensioni_post.sterzata_rollio + 0.018"]
+
+[[difetto]]
+id = "misuratore"
+nome = "MEMBRANA SECCA"
+zona = "cofano"
+segno = "Il minimo sale e scende come un respiro, e dai due tubi esce un odore dolce di benzina cruda."
+testo = "Il distributore non sente più quanta aria passa e tira a indovinare. Una revisione, da chi la sa fare."
+costo = 85
+cambia = ["motore.resa * 0.92", "motore.ritardo_gas_s * 1.40"]
+
+[[difetto]]
+id = "camma"
+nome = "LOBO SPIANATO"
+zona = "cofano"
+segno = "Fra i sedici picchiettii ce n'è uno più lento e più sordo, sempre nello stesso punto sotto il coperchio."
+testo = "Punterie registrate mai, o a orecchio: una valvola si apre a metà. Albero e punterie nuovi, tutti insieme."
+costo = 110
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.91", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "acqua"
+nome = "INFILTRAZIONE"
+zona = "dentro"
+segno = "Nel cassettino fra gli schienali il libretto è gonfio e le pagine si staccano a fatica."
+testo = "Il tetto rigido appoggia male in fondo e la pioggia scende fra i sedili. Guarnizioni nuove, e pazienza."
+costo = 40
+
+[[difetto]]
+id = "sincro"
+nome = "SINCRONIZZATORE FINITO"
+zona = "prova"
+segno = "Fra la seconda e la terza, tirando, si sente una grattata breve, come una zip."
+testo = "Il guscio è leggero, gli anelli sono di bronzo e qualcuno non ha mai aspettato. Si apre e si cambiano."
+costo = 95
+cambia = ["trasmissione.tempo_cambiata_s * 1.35", "trasmissione.rendimento * 0.985"]
+
+[[difetto]]
+id = "ceppi"
+nome = "TAMBURI OVALIZZATI"
+zona = "prova"
+segno = "Alla terza fermata decisa il pedale pulsa sotto il piede e il volante tira verso il marciapiede."
+testo = "Ferro cotto e raffreddato troppe volte. Tornio, ceppi, e magari quelli sinterizzati che ci volevano da subito."
+costo = 64
+cambia = ["freni.decelerazione_g * 0.87", "freni.massa_ant_kg * 0.86", "freni.massa_post_kg * 0.90"]
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "I quattro fari hanno la cornice verniciata: non c'è traccia di cromo, nemmeno sotto."
+testo = "Nel '61 le ghiere escono in tinta. Se sono cromate, il muso viene da una '60, e allora le domande sono altre."
+
+[[normale]]
+zona = "fuori"
+segno = "I due terminali spuntano da sotto, dietro le ruote, e hanno la punta consumata in diagonale."
+testo = "Da quest'anno non passano più nel paraurti: toccano su ogni rampa di garage. Lo scrissero già le prove da nuova."
+
+[[normale]]
+zona = "cofano"
+segno = "A motore freddo la ventola si ferma con un dito, e girando fa un fruscio molle."
+testo = "Ha un giunto viscoso che attacca solo quando l'aria scotta. Se è rigida, l'hanno sostituita al risparmio."
+
+[[normale]]
+zona = "cofano"
+segno = "Allo spinterogeno non arriva nessun tubicino, e il foro della capsula non c'è proprio."
+testo = "Con la camma da 315 cavalli l'anticipo è solo a masse, due coppie di puntine. Il tubicino non l'ha perso nessuno."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra ponte e telaio pendono due strisce di tela spessa, come cinghie di uno zaino."
+testo = "Fermano il ponte quando scende. Sembrano una riparazione da campeggio e invece hanno un numero di catalogo."
+
+[[normale]]
+zona = "dentro"
+segno = "La spia rossa accanto al contamiglia lampeggia appena si mette in moto, poi si calma."
+testo = "È il freno a mano tirato: a motore acceso lampeggia apposta. Si abbassa la leva sotto la plancia e finisce lì."
+
+[[normale]]
+zona = "prova"
+segno = "Dopo dieci minuti da spenta gira e rigira a vuoto, e riparte solo con il pedale tutto giù."
+testo = "A caldo tutte le iniezioni fanno così: lo scrissero due riviste su auto nuove. Piede a fondo, e si aspetta."
+
+[[normale]]
+zona = "prova"
+segno = "La retromarcia non entra finché non si solleva l'anello a T sotto il pomello."
+testo = "È il blocco del quattro marce, contro gli errori. Chi non lo sa spinge l'auto fuori dal parcheggio a mano."
+
+# ================================================================= annunci
+[[annuncio]]          # l'esemplare di Street Rod: al prezzo di quell'annuncio, con i pezzi che lo spiegano
+chi = "aviere"
+testo = "CORVETTE '61 INIEZIONE, 4 marce, freni 686. Destinazione Guam, lei non è sull'ordine di servizio. $2250, tagliandi in regola."
+stato = [0.82, 0.95]
+storia = "Un sergente motorista di El Toro. Registrava le punterie ogni mille miglia e lo scriveva a matita sul parafiamma."
+colore = "bianco_ermine"
+pezzi = { distributore = "UGELLI PARI", freni = "SINTERIZZATI 686", ruote = "RPO 276", ammortizzatori = "KONI ROSSI", rollio = "GOMMA DURA" }
+stile = { insenatura = "ARGENTO SATEEN", interni = "ROSSA", fascia = "NYLON NERO" }
+prezzo = 2250
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "CORVETTE 1961, blu, tetto rigido. Permuta recente, garanzia trenta giorni. L'iniezione? Certo che è la sua. Venga, venga."
+stato = [0.60, 0.85]
+storia = "Ripresa in cambio di una Camaro. Sul cartellino c'è scritto «rarità», e sotto, a matita, «difficile al mattino»."
+colore = "blu_jewel"
+stile = { interni = "BLU JEWEL" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "'61 VETTE, classe B. 301, Isky, gomme tenere. Dodici e novanta con testimoni. Non idratata, non sciacquata, non prestata."
+stato = [0.45, 0.72]
+storia = "Quattro stagioni a San Fernando. Il tetto rigido è stato tolto una volta, per far uscire il fumo."
+colore = "candy_ciliegia"
+pezzi = { monoblocco = "283 ALESATO A 301", camme = "ISKY 505 MAGNUM", gomme = "CASLER RIGENERATE", ponte = "4,56", puntoni = "BARRE DA GASSER" }
+stile = { cerchi = "GRIGIO TORQ-THRUST" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Corvette 1961 beige, automatica. Mi hanno detto che è una macchina da corsa. Io la porto a scuola, a trentacinque all'ora."
+stato = [0.66, 0.90]
+storia = "Ereditata da un fratello che ci correva a Riverside. L'automatico lo ha fatto montare lei, dopo il primo semaforo."
+colore = "beige_fawn"
+pezzi = { cambio = "POWERGLIDE DA GARA", ponte = "3,36" }
+stile = { interni = "FAWN", ciondolo = "CAGNOLINO" }
+
+[[annuncio]]
+chi = "studente"
+testo = "CORVETTE '61 bordeaux. Va forte in discesa, in salita ne parliamo. Vendo per tasse universitarie. Anche a rate, anche oggi."
+stato = [0.32, 0.60]
+storia = "Terzo studente di fila. Ognuno ha riparato una cosa e ne ha rotta un'altra, sempre con grande entusiasmo."
+colore = "bordeaux_honduras"
+pezzi = { scarico = "CHERRY BOMB" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Corvette '61, coda perfetta, muso in tre sacchi. I sacchi sono compresi. Motore gira, telaio dritto, più o meno."
+stato = [0.12, 0.36]
+storia = "Ha preso un'aiuola a Sepulveda. La resina è stata raccolta da due ragazzini, che volevano farci una tavola."
+colore = "primer_rosso"

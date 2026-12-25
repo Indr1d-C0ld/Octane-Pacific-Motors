@@ -1,0 +1,72 @@
+# Posto di guida della Ford Torino GT Fastback del 1968. Misure in pixel della tela, 960 × 540.
+# Quattro pozzetti tondi in fila sotto una palpebra imbottita (B: https://over-drive-magazine.com/2023/01/26/1968-ford-fairlane-torino-fact-sheet/ e https://en.wikipedia.org/wiki/Ford_Torino):
+# benzina nel primo, tachimetro da 120 miglia nel secondo, nel terzo il contagiri a richiesta al posto delle spie, nel quarto l'orologio a richiesta. L'esemplare scelto li ha tutti e due.
+# Niente manometro, niente termometro, niente amperometro: acqua, olio e alternatore hanno solo una spia. Di fabbrica la spia dell'acqua sta nel primo pozzetto; dove finiscano le altre due quando c'è il contagiri non l'ho trovato: grado C.
+# Sedili separati, consolle e leva del C6 a pavimento: a richiesta; volante a due razze. Fondo scala del contagiri, forme e posti: a memoria, grado C.
+sguardo = [438, 199, 612]
+occhio = [0.10, 0.0, 0.07]
+esterno = [60, 300, 21]
+specchio = [686, 50, 192, 48]
+plancia = "nero"
+sopra = 344
+sotto = 470
+gruppo = [208, 364, 390, 98]
+gruppo_materia = "alluminio"
+cassetto = [740, 388, 206, 72]
+scritta = "TORINO GT"
+radio = [622, 392, 104, 48]
+leva = [716, 490]
+statuina_x = 664
+
+[volante]
+x = 403
+y = 508
+r = 190
+spessore = 10
+corona = "nero"
+razze = 2
+razze_giro_gradi = 10
+razze_materia = "nero"
+fori = 0
+stemma = "GT"
+
+[[vetro]]   # parabrezza
+punti = [[176, 46, 58], [1012, 38], [1012, 336], [216, 345, 24]]
+spessore = 7
+[[vetro]]   # deflettore
+punti = [[92, 82, 10], [122, 96, 22], [156, 326, 26], [92, 372, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta
+punti = [[8, 44, 12], [80, 76, 8], [80, 382, 8], [8, 424, 8]]
+spessore = 5
+
+[[cupola]]   # la palpebra sopra i quattro pozzetti: lunga, piatta, tutta di gommapiuma
+punti = [[188, 368], [200, 336, 24], [403, 325, 80], [606, 336, 24], [620, 368]]
+
+[[strumento]]   # primo pozzetto
+tipo = "benzina"
+x = 257
+y = 412
+r = 36
+[[strumento]]
+tipo = "velocita"
+x = 341
+y = 412
+r = 36
+massimo = 120
+[[strumento]]   # a richiesta
+tipo = "giri"
+x = 465
+y = 412
+r = 36
+massimo = 6000
+[[strumento]]   # a richiesta
+tipo = "orologio"
+x = 549
+y = 412
+r = 36
+incassato = true
+
+[[tastiera]]   # le due spie rimaste, olio e alternatore: quella dell'acqua sta dentro il primo pozzetto
+posto = [388, 398, 30, 30]
+tasti = ["OIL", "ALT"]

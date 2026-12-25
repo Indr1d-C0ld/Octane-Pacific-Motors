@@ -1,0 +1,137 @@
+[auto]
+nome = "Fairlane Victoria"
+marca = "Ford"
+allestimento = "272 Special da 182 CV (il «Power Pack»), un quadricorpo e doppio scarico, solo con il Fordomatic, ponte 3,30"
+anno = 1955
+indice = 86
+
+[motore]
+sigla = "272 Y-block Special"
+cilindrata_cc = 4453
+cilindri = 8
+compressione = 8.5
+potenza_hp = 182
+potenza_giri = 4400
+coppia_lbft = 268
+coppia_giri = 2600
+resa = 0.67
+inerzia_kgm2 = 0.26
+minimo_giri = 485
+massimo_giri = 5000
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.40, 1.47, 1.00]
+retromarcia = 2.00
+ponte = 3.30
+rendimento = 0.90
+tempo_cambiata_s = 0.65
+stallo_giri = 1550
+moltiplicazione = 2.1
+cambiate_giri = [3400, 4000]
+parte_in = 2
+
+[telaio]
+massa_kg = 1590
+ripartizione_ant = 0.56
+passo_mm = 2934
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1422
+baricentro_mm = 580
+lunghezza_mm = 5042
+larghezza_mm = 1928
+altezza_mm = 1527
+sbalzo_ant_mm = 850
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.5
+barra_n_mm = 3.0
+compressione_ns_m = 980
+estensione_ns_m = 2250
+corsa_mm = 95
+centro_rollio_mm = 45
+antiaffondamento = 0.12
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.5
+compressione_ns_m = 880
+estensione_ns_m = 2050
+corsa_mm = 104
+centro_rollio_mm = 290
+antiaffondamento = 0.30
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "7.10-15"
+tipo = "tele incrociate senza camera"
+raggio_mm = 347
+carico_nominale_n = 5700
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 188
+massa_ruota_kg = 20.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.86
+ripartizione_ant = 0.56
+massa_ant_kg = 9
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.30
+portanza_ant = 0.15
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 25.3
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 66.2
+acqua_l = 18.9
+termostato_c = 71
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.3
+
+[fonti]
+motore = "A 182 CV a 4400, 268 libbre-piede a 2600, 8,5:1, 3,62 per 3,30 pollici, quadricorpo, due scarichi: «All The Facts About The 1955 Ford», opuscolo Ford del 1954, p. 83 e 85, https://1955-ford.com/img-55-ford-all-the-facts-82-98/1955-ford-all-the-facts-page-83-960x685.jpg. L'accensione 1-5-4-8-6-3-7-2 è a p. 85. La scheda di Over-Drive scrive 7,6:1, che è il rapporto del 272 a due bocche"
+"motore.cilindrata_cc" = "B calcolata da alesaggio e corsa: 271,7 pollici cubi"
+"motore.resa" = "C 0,67, lo stesso valore con cui sulla Fairlane 1957 tornavano tre Ford a Y; non è tarato su questa auto. Verifica su due parenti simulate a parte: la Customline 162 CV con il Fordomatic fa 14,8 s da 0 a 60 e 97,5 miglia/h contro i 14,5 e 95,2 di Motor Trend; con la sovramarcia 13,3 contro 14,1. Una Thunderbird 198 CV fa 11,0-11,8 contro i 9,5 di Road & Track (B), quindi l'auto resta un po' prudente"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore, poco sotto il 312 del 1957"
+"motore.minimo_giri" = "A 475-500 giri in folle, 425-450 in Drive: dati d'officina Ford 1955, https://1955-ford.com/1955-ford-shop-manual-tuneup-oil-change.html"
+"motore.massimo_giri" = "C stima: punterie meccaniche (A, gioco 0,018 a caldo, stessa pagina) e molle tenere; Road & Track sulla Thunderbird del 1955 cambiava a 4500 (B, https://simanaitissays.com/2024/02/15/1955-ford-thunderbird-whatll-she-do-part-2/)"
+trasmissione = "A Fordomatic 2,40 / 1,47 / 1,00, retromarcia 2,00, convertitore 2,1:1: opuscolo Ford, p. 86, https://1955-ford.com/img-55-ford-all-the-facts-82-98/1955-ford-all-the-facts-page-86-960x685.jpg. In Drive si muove in seconda; con il pedale a fondo da ferma parte in prima, e sotto le 18 miglia/h ci torna: p. 72. Da qui parte_in = 2. Il 272 Special si vendeva solo con il Fordomatic (B, https://1955-ford.com/1955-ford-car-engines-transmissions-axles.html): il quattro marce del progetto non è mai stato a listino e sta fra i pezzi"
+"trasmissione.ponte" = "A 3,30 con il Fordomatic, 3,55 a richiesta: opuscolo Ford, p. 87, https://1955-ford.com/img-55-ford-all-the-facts-82-98/1955-ford-all-the-facts-page-87-960x685.jpg. Over-Drive dà 3,54 di serie e 3,31 a richiesta: prevale il documento della casa"
+"trasmissione.cambiate_giri" = "C ricavate dalla casa, che a tavoletta dichiara la seconda a circa 30 miglia/h e la terza entro le 65 (A, opuscolo Ford, p. 72, https://1955-ford.com/img-55-ford-all-the-facts-72-76/1955-ford-all-the-facts-page-72-960x685.jpg): sono 2900 e 3850 giri alle ruote, più lo slittamento del convertitore"
+"trasmissione.stallo_giri" = "C ricavato dal 1610-1810 del 312 del 1957 con la radice della coppia"
+"trasmissione.rendimento" = "C stima, come gli altri automatici"
+"trasmissione.tempo_cambiata_s" = "C stima, come la Fairlane 1957"
+telaio = "A passo 115,5, lunghezza 198,5, larghezza 75,9, altezza 60,1, carreggiate 58 e 56 pollici: opuscolo Ford, p. 82, colonna Victoria, https://1955-ford.com/img-55-ford-all-the-facts-82-98/1955-ford-all-the-facts-page-82-960x685.jpg"
+"telaio.massa_kg" = "C somma: 3.318 libbre di spedizione della Victoria V8 (B, https://www.oldride.com/library/1955_ford_fairlane.html, nel riassunto di una ricerca), più 107 di benzina, 40 d'acqua e una quarantina per il Fordomatic. Le 3.190 del progetto sono della sei cilindri"
+"telaio.ripartizione_ant" = "C stima, dal 56,1% della Fairlane 1957 con lo stesso motore"
+"telaio.baricentro_mm" = "C stima: due centimetri sopra la Fairlane 1957, che è più bassa di dieci"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C molle elicoidali, snodi a sfera e barra in tre pezzi (A, opuscolo Ford, p. 87); le rigidezze sono stime, sotto quelle del Monterey 1954 che pesa di più"
+sospensioni_post = "C balestre da 53 per 2 pollici a cinque foglie, ammortizzatori in diagonale (A, opuscolo Ford, p. 87); le rigidezze sono stime"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Cinquanta"
+"gomme.misura" = "A 7.10 x 15 a quattro tele senza camera d'aria sulla Victoria V8 con il Fordomatic, cerchi da 5 pollici: catalogo Ford, https://1955-ford.com/img-55-ford-main-cust/55-ford-car-specs-2-of-3-696x1037.jpg"
+"gomme.raggio_mm" = "B lo stesso della Custom Royal Lancer 1955, stessa misura: 739 giri per miglio"
+freni = "C forza stimata. Tamburi da 11 pollici autofrenanti, 192 pollici quadrati di guarnizioni (A, opuscolo Ford, p. 87); ripartizione a memoria dalla famiglia"
+aerodinamica = "C Cx stimato, come la Bel Air; area 0,78 per larghezza per altezza"
+sterzo = "A 25,3:1 in tutto, volante da 18 pollici, volta di 41 piedi: opuscolo Ford, p. 45, https://1955-ford.com/img-55-ford-all-the-facts-42-48/1955-ford-all-the-facts-page-45-960x685.jpg"
+"sterzo.angolo_massimo_gradi" = "C ricavato dalla volta"
+liquidi = "A 17,5 galloni di benzina, 20 quarti d'acqua con il riscaldamento, termostato da 157-162 gradi Fahrenheit: opuscolo Ford, p. 85, https://1955-ford.com/img-55-ford-all-the-facts-82-98/1955-ford-all-the-facts-page-85-960x685.jpg. Il manuale d'officina dice 17 galloni"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "A 45-50 libbre a 2000 giri: dati d'officina Ford 1955, https://1955-ford.com/1955-ford-shop-manual-tuneup-oil-change.html"
+prove = "B nessuna prova d'epoca del 272 Special, quindi niente tempi in [prove]. Motor Trend 1955 su una Customline quattro porte da 162 CV: 14,5 s da 0 a 60 e 95,2 miglia/h di media sulla massima con il Fordomatic, 14,1 s con la sovramarcia; riportata da https://auto.howstuffworks.com/1955-1956-ford-fairlane-crown-victoria.htm , letta nel riassunto di una ricerca e non sull'originale"

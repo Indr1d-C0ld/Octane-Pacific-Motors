@@ -1,0 +1,82 @@
+# Posto di guida della Ford Fairlane Victoria 1955. Misure in pixel della tela, 960 × 540.
+# La plancia è l'Astra-Dial: il tachimetro a mezzaluna sta sopra la plancia, davanti al parabrezza, sotto una cupola trasparente che di giorno
+# lo illumina con la luce di fuori. Sotto l'arco benzina a sinistra e temperatura a destra; olio e dinamo hanno solo una spia, il contagiri non c'è.
+# Nella fascia in lamiera, da sinistra a destra: comandi, piantone, poi tre tondi in fila (riscaldamento, radio, orologio) e il cassetto.
+# Disposizione dal libretto d'uso Ford del 1955, p. 4, 6 e 7 (grado A); misure a occhio: grado C. Sull'auto vera la scala è un arco e la benzina
+# e l'acqua sono finestrelle in una striscia: qui sono quadranti tondi, perché il gioco disegna così. L'indice del Fordomatic è vicino al piantone.
+sguardo = [438, 196, 624]
+occhio = [0.05, 0.0, 0.06]
+esterno = [48, 306, 21]
+specchio = [650, 58, 196, 46]
+plancia = "vernice"
+sopra = 356
+sotto = 484
+gruppo = [270, 368, 268, 66]
+gruppo_materia = "nero"
+cassetto = [806, 402, 136, 62]
+scritta = "FORD"
+radio = [646, 384, 82, 42]
+statuina_x = 760
+
+[volante]
+x = 404
+y = 522
+r = 206
+spessore = 9
+corona = "vernice"
+razze = 2
+razze_giro_gradi = 8
+razze_materia = "cromo"
+clacson = true
+stemma = "FORD"
+
+[[vetro]]   # parabrezza panoramico, con il montante quasi dritto
+punti = [[170, 40, 56], [1010, 30], [1010, 350], [178, 358, 34]]
+spessore = 8
+
+[[vetro]]   # deflettore a rettangolo
+punti = [[84, 66, 8], [140, 86, 18], [138, 338, 18], [84, 372, 8]]
+spessore = 6
+
+[[vetro]]   # cristallo della porta
+punti = [[8, 42, 10], [70, 60, 8], [70, 380, 8], [8, 424, 8]]
+spessore = 5
+
+[[vetro]]   # la cupola trasparente dell'Astra-Dial: ci si vede attraverso la strada
+punti = [[286, 366, 10], [300, 330, 30], [352, 296, 40], [404, 288, 40], [456, 296, 40], [508, 330, 30], [522, 366, 10]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 385
+r = 52
+massimo = 110
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 310
+y = 402
+r = 24
+incassato = true
+
+[[strumento]]
+tipo = "acqua"
+x = 498
+y = 402
+r = 24
+incassato = true
+
+[[strumento]]   # l'ultimo dei tre tondi: a richiesta, 15 dollari e 10
+tipo = "orologio"
+x = 762
+y = 404
+r = 24
+fondo = "chiaro"
+incassato = true
+
+[[tastiera]]   # indice del Fordomatic
+posto = [622, 372, 18, 80]
+tasti = ["P", "R", "N", "D", "L"]
+cambio = true

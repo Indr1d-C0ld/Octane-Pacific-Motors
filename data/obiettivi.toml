@@ -232,7 +232,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 31]
+soglie = [1, 4, 8, 37]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -335,7 +335,7 @@ id = "passo_cordata"
 categoria = "montagna"
 conta = "passo_vinte:*"
 nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
-soglie = [3, 8, 18, 31]
+soglie = [3, 8, 18, 37]
 testo = "Batti {n} rivali diversi sul Passo."
 
 [[serie]]
@@ -343,7 +343,7 @@ id = "passo_arca"
 categoria = "montagna"
 conta = "modelli:passo_corse:1"
 nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
-soglie = [2, 6, 15, 30]
+soglie = [2, 6, 15, 36]
 testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
 
 [[serie]]
@@ -447,7 +447,7 @@ id = "collina_compagnia"
 categoria = "montagna"
 conta = "collina_vinte:*"
 nomi = ["Tre intorno al falò", "Mezza squadra", "Turno di notte al completo", "Tutti giù dalla collina"]
-soglie = [3, 8, 18, 31]
+soglie = [3, 8, 18, 37]
 testo = "Batti {n} rivali diversi sulla Collina."
 
 [[serie]]
@@ -455,7 +455,7 @@ id = "collina_modelli"
 categoria = "montagna"
 conta = "modelli:collina_corse:1"
 nomi = ["Due al parcheggio", "Mezza dozzina di cofani", "Concessionaria con vista", "Tutta la rimessa in cima"]
-soglie = [2, 6, 15, 30]
+soglie = [2, 6, 15, 36]
 testo = "Fai almeno una corsa sulla Collina con {n} modelli diversi."
 
 [[serie]]
@@ -843,6 +843,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti Sarge {n} volte."
 uno = "Batti Sarge, il magazzino della base."
 
+[[serie]]
+id = "wally"
+categoria = "rivali"
+conta = "vinte:wally"
+nomi = ["Cofano chiuso", "Matricola limata", "Il paranco trema", "Di serie, dice lui"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Wally {n} volte."
+uno = "Batti Wally, meccanico di trapianti."
+
+[[serie]]
+id = "erica"
+categoria = "rivali"
+conta = "vinte:erica"
+nomi = ["Un biglietto, grazie", "Popcorn grande", "Secondo spettacolo", "Buonanotte, platea"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Erica {n} volte."
+uno = "Batti Erica, cassiera al cinema all'aperto."
+
+[[serie]]
+id = "betty"
+categoria = "rivali"
+conta = "vinte:betty"
+nomi = ["Caffè nero", "Due uova e pancetta", "Torta della casa", "Chiude il locale"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Betty {n} volte."
+uno = "Batti Betty, cameriera del turno di notte."
+
+[[serie]]
+id = "chip"
+categoria = "rivali"
+conta = "vinte:chip"
+nomi = ["Il conto a papà", "Paglietta di traverso", "Buca diciotto", "Le chiavi della concessionaria"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Chip {n} volte."
+uno = "Batti Chip, il figlio del concessionario."
+
+[[serie]]
+id = "sam"
+categoria = "rivali"
+conta = "vinte:sam"
+nomi = ["Codice a memoria", "Fuori catalogo", "Radiocronaca", "Giro d'onore"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Sam {n} volte."
+uno = "Batti Sam, il commesso dei ricambi."
+
+[[serie]]
+id = "wendell"
+categoria = "rivali"
+conta = "vinte:wendell"
+nomi = ["Colonna dell'avere", "Arrotondare per difetto", "Bombetta al vento", "Bilancio in rosso"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Wendell {n} volte."
+uno = "Batti Wendell, il contabile."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -874,7 +928,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 10, 30]
+soglie = [1, 3, 10, 36]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -1028,7 +1082,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 12, 30]
+soglie = [2, 5, 12, 36]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -2116,6 +2170,208 @@ nome = "Razza contro squalo"
 conta = "chevrolet_corvette_1968|vinte:nina"
 testo = "Batti la Sting Ray di Nina con la Corvette del '68, che ne ha ereditato il telaio."
 
+# ---------------------------------------------------------------- Pontiac Chieftain Eight del 1950
+
+[[serie]]
+id = "silver_km"
+categoria = "marche"
+conta = "pontiac_silver_streak_1950|km"
+nomi = ["Otto in fila", "Il muso arriva prima", "Strisce al sole", "La strada è dritta"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Pontiac del '50."
+
+[[serie]]
+id = "silver_cavalli"
+categoria = "marche"
+conta = "pontiac_silver_streak_1950|banco_cv_max"
+nomi = ["Centootto, contati", "Due Carter", "Testata ribassata", "Trapianto riuscito"]
+soglie = [108, 150, 200, 260]
+testo = "Tira fuori {n} CV al banco dalla Pontiac del '50."
+
+[[impresa]]
+id = "silver_ambra"
+categoria = "marche"
+nome = "La luce d'ambra"
+conta = "pontiac_silver_streak_1950|uscite_strada"
+soglia = 50
+testo = "Esci in strada 50 volte con la Pontiac del '50: il fregio sul cofano si accendeva insieme ai fari."
+
+[[impresa]]
+id = "silver_wally"
+categoria = "marche"
+nome = "Il mio lo apro"
+conta = "pontiac_silver_streak_1950|vinte:wally"
+testo = "Batti Wally con la Pontiac del '50: stessa auto, ma il tuo cofano si può guardare."
+
+# ---------------------------------------------------------------- Ford Fairlane Victoria del 1955
+
+[[serie]]
+id = "victoria_quarto"
+categoria = "marche"
+conta = "ford_fairlane_victoria_1955|quarto_min"
+sotto = true
+nomi = ["Leva al volante", "Leva al pavimento", "Quarta inserita", "Primo spettacolo"]
+soglie = [18.5, 16.5, 15, 13.8]
+testo = "Copri i 400 metri in meno di {n} secondi con la Victoria."
+
+[[serie]]
+id = "victoria_cupola"
+categoria = "marche"
+conta = "ford_fairlane_victoria_1955|km_abitacolo"
+nomi = ["Cupola trasparente", "Divano bicolore", "Cielo nel cruscotto", "Salotto con vista"]
+soglie = [10, 40, 120, 300]
+testo = "Guida la Victoria dall'abitacolo per {n} km."
+
+[[impresa]]
+id = "victoria_saetta"
+categoria = "marche"
+nome = "Due tinte e una saetta"
+conta = "ford_fairlane_victoria_1955|stile_max"
+soglia = 8
+testo = "Porta la Victoria ad avere 8 voci di stile cambiate insieme: il fianco a due colori è nato con lei."
+
+[[impresa]]
+id = "victoria_eddie"
+categoria = "marche"
+nome = "Due anni di differenza"
+conta = "ford_fairlane_victoria_1955|vinte:eddie"
+testo = "Batti la Fairlane '57 di Eddie con la Victoria del '55."
+
+# ---------------------------------------------------------------- Mercury Monterey del 1960
+
+[[serie]]
+id = "ogiva_km"
+categoria = "marche"
+conta = "mercury_monterey_1960|km"
+nomi = ["Fanali a ogiva", "Cinque metri e mezzo", "Serbatoio senza fondo", "Nave di linea"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Monterey del '60."
+
+[[serie]]
+id = "ogiva_velocita"
+categoria = "marche"
+conta = "mercury_monterey_1960|kmh_max"
+nomi = ["Rimorchiatore", "Vento in salotto", "Razzo a due stadi", "Fuori dall'orbita"]
+soglie = [160, 180, 198, 215]
+testo = "Raggiungi i {n} km/h con la Monterey del '60."
+
+[[impresa]]
+id = "ogiva_turno"
+categoria = "marche"
+nome = "Le sei del mattino"
+conta = "mercury_monterey_1960|uscite_strada"
+soglia = 60
+testo = "Esci in strada 60 volte con la Monterey del '60: la strada di casa, alle sei del mattino, la sa a memoria."
+
+[[impresa]]
+id = "ogiva_ralph"
+categoria = "marche"
+nome = "La sorella grande"
+conta = "mercury_monterey_1960|vinte:ralph"
+testo = "Batti la Monterey '54 di Ralph con quella del '60: sei anni e quasi quaranta centimetri in più."
+
+# ---------------------------------------------------------------- Chevrolet Corvette a iniezione del 1961
+
+[[serie]]
+id = "anatra_quarto"
+categoria = "marche"
+conta = "chevrolet_corvette_1961|quarto_min"
+sotto = true
+nomi = ["Quattro fanalini", "Coda d'anatra", "Pressione negli ugelli", "Volo radente"]
+soglie = [14.5, 13.7, 13, 12.5]
+testo = "Copri i 400 metri in meno di {n} secondi con la Corvette del '61."
+
+[[serie]]
+id = "anatra_giri"
+categoria = "marche"
+conta = "chevrolet_corvette_1961|giri_max"
+nomi = ["Il piccolo V8 canta", "Voce di petto", "Acuto", "Il bicchiere si rompe"]
+soglie = [6000, 6500, 7000, 7400]
+testo = "Porta la Corvette del '61 a {n} giri al minuto."
+
+[[impresa]]
+id = "anatra_ugelli"
+categoria = "marche"
+nome = "Otto ugelli"
+conta = "chevrolet_corvette_1961|banco_cv_max"
+soglia = 330
+testo = "Tira fuori 330 CV al banco dalla Corvette del '61: otto ugelli, e neanche un galleggiante."
+
+[[impresa]]
+id = "anatra_clyde"
+categoria = "marche"
+nome = "Stesso telaio, altra coda"
+conta = "chevrolet_corvette_1961|vinte:clyde"
+testo = "Batti la Corvette '56 di Clyde con quella del '61."
+
+# ---------------------------------------------------------------- Ford Torino GT del 1968
+
+[[serie]]
+id = "torino_velocita"
+categoria = "marche"
+conta = "ford_torino_1968|kmh_max"
+nomi = ["Fuori dal cancello", "In scia", "Sopraelevata", "Giro in testa"]
+soglie = [195, 215, 235, 255]
+testo = "Raggiungi i {n} km/h con la Torino."
+
+[[serie]]
+id = "torino_quarto"
+categoria = "marche"
+conta = "ford_torino_1968|quarto_min"
+sotto = true
+nomi = ["Presa d'aria aperta", "Cobra in cesto", "Cobra sveglio", "Cobra reale"]
+soglie = [14.6, 13.7, 13, 12.5]
+testo = "Copri i 400 metri in meno di {n} secondi con la Torino."
+
+[[impresa]]
+id = "torino_apripista"
+categoria = "marche"
+nome = "Davanti a trentatré"
+conta = "ford_torino_1968|uscite_strada"
+soglia = 68
+testo = "Esci in strada 68 volte con la Torino: nel '68 una di loro aprì la 500 Miglia di Indianapolis."
+
+[[impresa]]
+id = "torino_rex"
+categoria = "marche"
+nome = "La guerra degli ovali"
+conta = "ford_torino_1968|vinte:rex"
+testo = "Batti la Daytona di Rex con la Torino: la domenica, in televisione, si odiano già."
+
+# ---------------------------------------------------------------- Pontiac Firebird 400 del 1969
+
+[[serie]]
+id = "fenice_quarto"
+categoria = "marche"
+conta = "pontiac_firebird_1969|quarto_min"
+sotto = true
+nomi = ["Uovo di fenice", "Prime penne", "Ali di fuoco", "Rinata dalle ceneri"]
+soglie = [14.6, 13.9, 13.3, 12.8]
+testo = "Copri i 400 metri in meno di {n} secondi con la Firebird."
+
+[[serie]]
+id = "fenice_vinte"
+categoria = "marche"
+conta = "pontiac_firebird_1969|vinte"
+nomi = ["Due narici", "Aria di montagna", "Spirito indiano", "Uccello del tuono? No"]
+soglie = [3, 10, 25, 60]
+testo = "Vinci {n} gare con la Firebird."
+
+[[impresa]]
+id = "fenice_contagiri"
+categoria = "marche"
+nome = "Contagiri sul cofano"
+conta = "pontiac_firebird_1969|km_abitacolo"
+soglia = 69
+testo = "Guida la Firebird dall'abitacolo per 69 km: il contagiri si poteva ordinare fuori, davanti al parabrezza."
+
+[[impresa]]
+id = "fenice_lawrence"
+categoria = "marche"
+nome = "Nate nella stessa culla"
+conta = "pontiac_firebird_1969|vinte:lawrence"
+testo = "Batti la Camaro di Lawrence con la Firebird: sotto la pelle sono gemelle."
+
 # ---------------------------------------------------------------- imprese
 
 [[impresa]]
@@ -2671,7 +2927,7 @@ id = "canale_battuti"
 categoria = "canale"
 conta = "acquedotto_vinte:*"
 nomi = ["Cinque nomi sul cemento", "Dodici graffiti", "Il muro è pieno", "Tutta la città qui sotto"]
-soglie = [5, 12, 22, 31]
+soglie = [5, 12, 22, 37]
 testo = "Batti {n} rivali diversi all'Acquedotto."
 
 [[serie]]
@@ -2697,7 +2953,7 @@ id = "canale_modelli"
 categoria = "canale"
 conta = "modelli:acquedotto_corse:1"
 nomi = ["Due nel letto asciutto", "Sei sotto l'arco", "Sfilata di piena", "Tutta la rimessa a mollo"]
-soglie = [2, 6, 15, 30]
+soglie = [2, 6, 15, 36]
 testo = "Fai almeno una corsa all'Acquedotto con {n} modelli diversi."
 
 [[impresa]]

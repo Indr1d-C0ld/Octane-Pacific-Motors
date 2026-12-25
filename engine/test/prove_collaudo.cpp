@@ -45,6 +45,7 @@ constexpr const char* DAYTONA = "dodge_charger_daytona_1969";
 constexpr const char* VALIANT = "plymouth_valiant_v200_1961";
 constexpr const char* FORD = "ford_v8_tudor_1932";
 constexpr const char* CORVETTE_56 = "chevrolet_corvette_1956";
+constexpr const char* CORVETTE_61 = "chevrolet_corvette_1961";
 constexpr const char* SAVOY = "plymouth_savoy_1962";
 constexpr const char* OLDS_442 = "oldsmobile_442_1966";
 
@@ -78,6 +79,31 @@ double partenza_lenta(const std::string& id) {
 // Sulla stessa 4-4-2 le riviste danno 6,3 e 7,2 s da 0 a 60, e i parziali sono della più svelta: la loro distanza si aggiunge alla tolleranza
 double fra_riviste(const std::string& id) { return id == OLDS_442 ? 0.90 : 0.0; }
 
+// Road & Track dà alla Corvette del 1961 0,9 s da 60 a 70 miglia/h, cioè 0,51 g. Sulla stessa pagina la Tapley, in seconda, non passa mai 0,29 g:
+// ce ne vogliono almeno 1,57. I 0,67 s che mancano si rimettono da lì in avanti, poi vale la tolleranza di tutti
+double secondi_persi(const std::string& id, double u) { return id == CORVETTE_61 && u > 65 * MIGLIA_H ? 0.67 : 0.0; }
+
+// Quota dei cavalli lordi che un intervallo pubblicato chiede per accelerare la massa e vincere l'aria, senza contare attriti, cambio e ruote che girano
+double cavalli_chiesti(const Scheda& s, std::size_t i) {
+    const auto [u0, t0] = s.prove.tempi[i - 1];
+    const auto [u1, t1] = s.prove.tempi[i];
+    const double massa = s.telaio.massa + s.telaio.carico_prova;
+    return (0.5 * massa * (u1 * u1 - u0 * u0) / (t1 - t0) + 0.5 * 1.225 * s.aero.cx * s.aero.area * u0 * u0 * u0) / s.motore.potenza;
+}
+
+TEST_CASE("epoca: nessun tempo pubblicato chiede più cavalli di quelli che c'erano") {
+    int impossibili = 0;
+    for (const Scheda& s : catalogo())
+        for (std::size_t i = 1; i < s.prove.tempi.size(); ++i) {
+            INFO(s.id << " fino a " << s.prove.tempi[i].first / MIGLIA_H);
+            const bool nota = s.id == CORVETTE_61 && std::abs(s.prove.tempi[i].first / MIGLIA_H - 70.0) < 0.5;
+            if (nota) CHECK(cavalli_chiesti(s, i) > 0.90);   // se la scheda cambia, la deroga qui sopra va tolta
+            else CHECK(cavalli_chiesti(s, i) < 0.75);
+            impossibili += nota;
+        }
+    CHECK(impossibili == 1);
+}
+
 TEST_CASE("epoca: i tempi parziali seguono quelli misurati, per ogni auto che li ha") {
     int con_tempi = 0;
     for (const Scheda& s : catalogo()) {
@@ -88,7 +114,8 @@ TEST_CASE("epoca: i tempi parziali seguono quelli misurati, per ogni auto che li
             INFO(s.id << " a " << s.prove.tempi[i].first / MIGLIA_H << ": " << t[i] << " contro " << s.prove.tempi[i].second);
             const double partenza = s.prove.tempi[i].first < 55 * MIGLIA_H ? partenza_lenta(s.id) : 0.35;
             const double quota = s.prove.tempi[i].first < 65 * MIGLIA_H ? std::max(0.08, scarto_0_60(s.id)) : 0.08;   // a 60 è la stessa misura dello 0–60
-            CHECK(std::abs(t[i] - s.prove.tempi[i].second) < std::max(partenza, quota * s.prove.tempi[i].second) + fra_riviste(s.id));
+            const double epoca = s.prove.tempi[i].second + secondi_persi(s.id, s.prove.tempi[i].first);
+            CHECK(std::abs(t[i] - epoca) < std::max(partenza, quota * epoca) + fra_riviste(s.id));
         }
     }
     CHECK(con_tempi >= 6);

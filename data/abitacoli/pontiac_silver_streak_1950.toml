@@ -1,0 +1,88 @@
+# Posto di guida della Pontiac Chieftain Silver Streak Eight 1950. Misure in pixel della tela, 960 × 540.
+# Parabrezza in due lastre, plancia di lamiera nel colore dell'auto. Davanti a chi guida il tachimetro da 100 miglia fra quattro strumenti tondi:
+# batteria, benzina, olio e acqua (B, descrizione di una 1949 su classiccars.com). Orologio nello sportello del cassetto e radio in mezzo con la griglia alta:
+# disposizione a memoria, grado C. Niente contagiri: non c'era nemmeno a richiesta. Oltre il vetro, le strisce cromate del cofano.
+# La leva vera sta sul piantone: qui il pomello esce accanto alla corona, come sulla Styleline.
+sguardo = [440, 198, 612]
+occhio = [0.00, 0.0, 0.03]
+specchio = [580, 66, 176, 42]
+esterno = [56, 318, 20]
+plancia = "vernice"
+sopra = 350
+sotto = 482
+gruppo = [246, 364, 316, 98]
+gruppo_materia = "alluminio"
+cassetto = [800, 384, 150, 78]
+scritta = "PONTIAC"
+radio = [664, 376, 100, 88]
+leva = [612, 420]
+statuina_x = 712
+
+[volante]          # tre razze, corona chiara, la testa d'indiano nel tondo del clacson
+x = 404
+y = 510
+r = 210
+spessore = 9
+corona = "avorio"
+razze = 3
+razze_giro_gradi = 270
+razze_materia = "avorio"
+clacson = true
+stemma = "8"
+
+[[vetro]]   # la lastra di chi guida
+punti = [[204, 56, 34], [656, 50, 6], [658, 344, 6], [172, 350, 22]]
+cornice = "cromo"
+spessore = 8
+[[vetro]]   # l'altra
+punti = [[680, 50, 6], [1000, 56], [1000, 350], [680, 344, 6]]
+cornice = "cromo"
+spessore = 8
+[[vetro]]   # deflettore
+punti = [[88, 112, 12], [132, 84, 16], [126, 344, 14], [76, 372, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta
+punti = [[-20, 64], [76, 70, 10], [62, 378, 8], [-20, 408]]
+spessore = 5
+
+[[cupola]]  # il ciglio basso sopra il quadro
+punti = [[230, 366], [250, 346], [310, 336], [404, 332], [498, 336], [558, 346], [578, 366]]
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 412
+r = 45
+massimo = 100
+fondo = "chiaro"
+[[strumento]]
+tipo = "ampere"
+x = 326
+y = 388
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "benzina"
+x = 282
+y = 424
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "olio"
+x = 482
+y = 388
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "acqua"
+x = 526
+y = 424
+r = 20
+fondo = "chiaro"
+[[strumento]]   # l'orologio nello sportello
+tipo = "orologio"
+x = 875
+y = 412
+r = 19
+fondo = "chiaro"
+incassato = true

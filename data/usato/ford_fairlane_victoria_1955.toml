@@ -1,0 +1,161 @@
+# Ford Fairlane Victoria 1955 di seconda mano, nel 1969: quattordici anni, 113.372 costruite. Vale poco più di una Ford qualunque finché qualcuno non ci mette le mani,
+# e allora costa come una nuova. Bilancieri a secco, spinterogeno a sola depressione, sei volt, tetto senza montante che lascia passare l'acqua: progetto del parco e
+# conoscenza del modello (B e C). Partenza in seconda, positivo a massa, punterie meccaniche, cupola dell'Astra-Dial: documenti Ford citati nella scheda (A).
+versione = 1
+fascia = [250, 700]
+rarita = 2
+km = [90000, 220000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "membrana"
+nome = "ANTICIPO MORTO"
+zona = "cofano"
+segno = "Si succhia il tubetto dello spinterogeno e il piattello, dentro, resta fermo come un impiegato alle cinque."
+testo = "La membrana è bucata. Qui non ci sono masse che rimedino: senza quella gommina il motore ha sempre la fase del minimo."
+costo = 25
+cambia = ["motore.resa * 0.91", "motore.coppia_lbft * 0.96"]
+
+[[difetto]]
+id = "asse"
+nome = "BILANCIERI ASCIUTTI"
+zona = "cofano"
+segno = "Tolto il tappo dei coperchi, sotto è tutto marrone e opaco. Uno straccio passato dentro torna su pulito."
+testo = "Lassù non arriva più una goccia: il cuscinetto di mezzo si è girato e ha chiuso il foro. Assi da rifare e passaggio da aprire."
+costo = 75
+cambia = ["motore.resa * 0.95", "motore.massimo_giri * 0.90"]
+
+[[difetto]]
+id = "bassa"
+nome = "PRIMA BRUCIATA"
+zona = "prova"
+segno = "Pedale al tappeto da ferma: un urlo, un odore di toast, e la macchina parte con comodo dopo l'urlo."
+testo = "La fascia della marcia bassa del Fordomatic è finita. In Drive non si nota, perché di solito non la usa."
+costo = 85
+cambia = ["trasmissione.rendimento * 0.93", "trasmissione.tempo_cambiata_s * 1.30"]
+
+[[difetto]]
+id = "teiera"
+nome = "TEIERA CHE PERDE"
+zona = "cofano"
+segno = "Sul collettore, sotto il carburatore, una macchia color tè. A motore caldo fuma, e sa di distributore."
+testo = "La guarnizione della vaschetta alta è cotta. Al minimo ingrassa la miscela, in curva la versa, e il collettore scotta."
+costo = 30
+cambia = ["motore.resa * 0.94", "motore.potenza_hp * 0.96"]
+
+[[difetto]]
+id = "gocciolatoio"
+nome = "PAVIMENTO MARCIO"
+zona = "dentro"
+segno = "Il tappeto dietro è umido anche ad agosto, e sotto il tallone la lamiera cede con un rumore di biscotto."
+testo = "Senza montante, dove i due vetri si toccano, la guarnizione molla. L'acqua scende dietro il pannello e ci resta."
+costo = 90
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.25", "sospensioni_post.sterzata_rollio + 0.02"]
+
+[[difetto]]
+id = "balestra"
+nome = "FOGLIA ROTTA"
+zona = "sotto"
+segno = "Da dietro pende a sinistra di due dita. Sul lato basso le lame sono quattro e un moncone lucido."
+testo = "Delle cinque foglie la terza ha ceduto vicino al morsetto. Le altre fanno gli straordinari, e in curva protestano."
+costo = 45
+cambia = ["sospensioni_post.molla_n_mm * 0.80", "sospensioni_post.sterzata_rollio + 0.03"]
+
+[[difetto]]
+id = "scoppio"
+nome = "FASCE INCOLLATE"
+zona = "prova"
+segno = "Mollando il gas in discesa e ridando motore, lo specchietto si riempie di azzurro per mezzo isolato."
+testo = "Due pistoni pompano olio: anni di spesa sotto casa, mai caldo davvero. Si sfila il gruppo e si ricomincia dai segmenti."
+costo = 110
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.92"]
+
+[[difetto]]
+id = "visiera"
+nome = "PALPEBRA DI STUCCO"
+zona = "fuori"
+segno = "La visiera del faro destro è più tonda dell'altra, e nel buio del parafango si vede una rete da zanzariera."
+testo = "Sotto la vernice c'è rete metallica con due etti di mastice. Il parafango vero è rimasto contro un palo di Bakersfield."
+costo = 65
+attrezzo = "calamita"
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "dentro"
+segno = "Il tachimetro sta in piedi sopra la plancia, con dietro una finestrella trasparente: ci si vede la strada."
+testo = "È l'Astra-Dial: la cupola lascia entrare il sole e illumina i numeri da sola. Di notte fa il suo mestiere una lampadina."
+
+[[normale]]
+zona = "cofano"
+segno = "I cavi della batteria sembrano scambiati: a massa, sul blocco, ci va il più."
+testo = "Positivo a massa e sei volt, come ogni Ford fino al '55. Chi lo corregge brucia la radio e poi chiede scusa."
+
+[[normale]]
+zona = "prova"
+segno = "Si parte piano, poi sulle sessanta miglia arriva un solo cambio di marcia, lungo e molle, e basta."
+testo = "In Drive il Fordomatic si avvia in seconda: di passaggi ne resta uno. La prima si chiama con il pedale a fondo, o con Lo."
+
+[[normale]]
+zona = "cofano"
+segno = "Un tubo di scarico grosso come un braccio passa davanti al motore, sotto la ventola, da una parte all'altra."
+testo = "È il collettore di sinistra che va a trovare quello di destra. Disegnato così in fabbrica: scalda, ma non perde."
+
+[[normale]]
+zona = "fuori"
+segno = "Giù tutti e quattro i vetri, in mezzo alla fiancata non resta niente. Sembra che manchi un pezzo."
+testo = "Non manca: è una Victoria, il montante non l'ha mai avuto. Il tetto lo tengono su davanti, dietro e la fiducia."
+
+[[normale]]
+zona = "sotto"
+segno = "I due ammortizzatori posteriori sono montati storti, uno inclinato in un verso e uno nell'altro."
+testo = "Lavorano in diagonale per tenere fermo il ponte di lato. Se fossero dritti ci sarebbe da preoccuparsi."
+
+[[normale]]
+zona = "dentro"
+segno = "Salendo si batte il ginocchio contro uno spigolo del parabrezza che sporge nel vano della porta."
+testo = "Il vetro gira l'angolo e il montante torna indietro. Ci hanno battuto tutti, compreso chi l'ha disegnato."
+
+[[normale]]
+zona = "fuori"
+segno = "Sopra ogni fanale rosso c'è una punta di vetro bianco, che non si accende nemmeno provando tutti i comandi."
+testo = "È la sede delle luci di retromarcia, otto dollari e dieci a richiesta. Chi non le voleva ha avuto soltanto il vetro."
+
+# ================================================================= annunci
+[[annuncio]]   # il prezzo dell'annuncio DOS: motore, cambio e vernice che lo spiegano
+chi = "smanettone"
+testo = "FORD Victoria '55 hot rod. 312, due teiere, QUATTRO MARCE a pavimento, ponte 3,78. Candy arancio. Ricevute per il doppio. $1950."
+stato = [0.82, 0.96]
+storia = "Due inverni in un garage di Torrance e un fidanzamento in meno. Le ricevute ci sono, l'anello è diventato il cambio."
+colore = "candy_mandarino"
+prezzo = 1950
+pezzi = { monoblocco = "312 DEL '56", aspirazione = "DUE TEIERE DEL '56", testate = "DEL 312 SPIANATE", camme = "CLAY SMITH", accensione = "MALLORY MAGSPARK", scarico = "TUBI E TAPPI DA LAGO", cambio = "QUATTRO MARCE T-10", frizione = "FRIZIONE DA UNDICI", ponte = "3,78", differenziale = "TRACTION-LOK", assetto = "RASATA ALLA CALIFORNIA" }
+stile = { interni = "TIJUANA BIANCO", volante = "BIANCO E OTTO", cerchi = "COPPE FIESTA", tetto = "BIANCO SNOWSHOE" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Ford Victoria del 1955, rosa e bianca, con radio. Usata per la scuola, mai oltre le cinquanta. Rispondere per iscritto."
+stato = [0.58, 0.86]
+storia = "Quattordici anni scolastici, estati escluse. Nel cassetto un astuccio di gessi e una lista di assenti."
+colore = "rosa_tropical"
+
+[[annuncio]]
+chi = "studente"
+testo = "FORD '55 V8 automatica, va. Parte in salita se parcheggiata in discesa. Vendo causa libri, o causa benzina."
+stato = [0.18, 0.45]
+storia = "Terzo studente in quattro anni: ognuno ha lasciato sul parabrezza il permesso di un parcheggio diverso."
+colore = "blu_waterfall"
+
+[[annuncio]]
+chi = "dottore"
+testo = "Fairlane Victoria 1955, nera, visite a domicilio fino al '66. Meccanica regolare. Il motorino d'avviamento è di costituzione debole."
+stato = [0.50, 0.78]
+storia = "Lasciata accesa davanti a mezza contea, di notte, con il minimo che girava e la porta aperta."
+colore = "nero_raven"
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Victoria 55, intera per sbaglio. La saetta c'è tutta, da tutti e due i lati. Se la lascio qui domani la vendo a etti."
+stato = [0.08, 0.30]
+storia = "Terza fila, fra una giardinetta e un frigorifero. Un gatto ci abita e non è compreso nel prezzo."
+colore = "verde_sea_sprite"

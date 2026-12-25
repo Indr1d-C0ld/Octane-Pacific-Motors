@@ -1,0 +1,151 @@
+# Monterey 1960: 15.790 due porte senza montante (conceptcarz, B). Fascia dal progetto del parco; chilometri, segni e prezzi dei difetti: grado C.
+# La ruggine dietro le ruote, l'automatico che slitta a caldo e l'acqua che bolle al semaforo sono i tre lamenti dati dal progetto del parco.
+versione = 1
+fascia = [250, 750]
+rarita = 2
+km = [70000, 185000]
+
+[[difetto]]
+id = "brancardi"
+nome = "BRANCARDI MARCI"
+zona = "fuori"
+segno = "Dietro le ruote la vernice fa le bolle, e a premere con un dito scricchiola come cornflakes."
+testo = "Il sale di otto inverni a est è rimasto chiuso nella lamiera. Si taglia, si salda e si trovano altri buchi."
+costo = 80
+attrezzo = "calamita"
+
+[[difetto]]
+id = "slitta"
+nome = "NASTRI BRUCIATI"
+zona = "prova"
+segno = "Fredda è un orologio. Dopo venti minuti di strada il motore sale di giri e la macchina ci pensa su."
+testo = "Il Merc-O-Matic a caldo perde pressione e scivola. L'olio dovrebbe essere rosso: questo è caffè."
+costo = 110
+cambia = ["trasmissione.rendimento * 0.93", "trasmissione.tempo_cambiata_s * 1.50"]
+
+[[difetto]]
+id = "bolle"
+nome = "POMPA DELL'ACQUA FINITA"
+zona = "cofano"
+segno = "Sotto la ventola c'è una riga verde secca, e la puleggia balla se la si prende fra due dita."
+testo = "Girante consumata e tenuta andata: in autostrada va, al terzo semaforo fischia come un bollitore."
+costo = 45
+cambia = ["liquidi.radiatore * 0.62"]
+
+[[difetto]]
+id = "gradino"
+nome = "GUARNIZIONE SFIATATA"
+zona = "cofano"
+segno = "Al minimo perde un colpo ogni otto, sempre lo stesso, e l'ago dello strumento si ferma a metà strada."
+testo = "Due cilindri vicini si parlano attraverso la testa piatta. Si smonta mezzo quintale di ghisa per un foglio di metallo."
+costo = 95
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90"]
+attrezzo = "compressimetro"
+
+[[difetto]]
+id = "boccole_cotte"
+nome = "ROAD-TUNED STONATO"
+zona = "sotto"
+segno = "Frenando piano, qualcosa sotto i piedi arretra con un colpo sordo, una volta per parte."
+testo = "I gommini che lasciavano arretrare le ruote si sono sbriciolati. Adesso arretrano quando pare a loro."
+costo = 58
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.45", "gomme.quota_laterale * 0.95"]
+
+[[difetto]]
+id = "foglia_rotta"
+nome = "BALESTRA SPEZZATA"
+zona = "sotto"
+segno = "Vista da dietro pende verso il marciapiede, anche quando il marciapiede sta dall'altra parte."
+testo = "La terza foglia di sinistra si è arresa a un trasloco. Le altre cinque fanno gli straordinari."
+costo = 40
+cambia = ["sospensioni_post.molla_n_mm * 0.82", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "tergi"
+nome = "TERGICRISTALLI FERMI"
+zona = "dentro"
+segno = "Tre velocità sulla manopola: lento, medio e veloce. Danno tutte e tre lo stesso ronzio, e basta."
+testo = "Il motorino elettrico ha perso i denti dell'ingranaggio. In California lo si scopre a gennaio, tutto insieme."
+costo = 28
+
+[[normale]]
+zona = "fuori"
+segno = "Quattro lucette rosse in piedi, infilate in un paraurti che sale fino alla pinna."
+testo = "Nessuno le ha spostate: è il disegno del '60. In retromarcia si parcheggia a orecchio, come tutti."
+
+[[normale]]
+zona = "fuori"
+segno = "Sui parafanghi davanti spuntano due mirini cromati, come su una carabina."
+testo = "Di serie. Servono a sapere dove finisce la macchina, informazione che per un po' si preferirebbe non avere."
+
+[[normale]]
+zona = "cofano"
+segno = "Le testate sembrano due mattoni piallati, e la fila di candele è grossa come quella di un trattore."
+testo = "Tutto a posto: le camere sono scavate nei cilindri. Qui la testa fa solo da coperchio."
+
+[[normale]]
+zona = "sotto"
+segno = "Le ruote davanti, spinte con il piede, arretrano di un pelo e poi tornano al loro posto."
+testo = "È la sospensione Road-Tuned, e quel gioco lo hanno progettato apposta. Se non torna, allora si parla."
+
+[[normale]]
+zona = "dentro"
+segno = "Per olio e dinamo non c'è nessuna lancetta, solo due vetrini rossi, spenti."
+testo = "Spie di fabbrica. Quando si accendono non danno un consiglio: danno una notizia."
+
+[[normale]]
+zona = "prova"
+segno = "In D parte molle, con una marcia che sembra già lunga, come se avesse saltato le presentazioni."
+testo = "Il Merc-O-Matic a una gamma parte in seconda. Per la prima si va fino in fondo con il pedale, o si mette L."
+
+[[normale]]
+zona = "prova"
+segno = "Per girare in un parcheggio il volante fa quasi sei giri, e le braccia li contano tutti."
+testo = "Ventinove a uno senza servosterzo: è sano. Chi comprò quello a pagamento lo fece dopo la prima spesa."
+
+[[annuncio]]
+chi = "vedova"
+testo = "Mercury del 1960, verde. Mio marito diceva che era silenziosa. Adesso lo è tutta la casa, e il garage mi serve."
+stato = [0.70, 0.93]
+storia = "Sul sedile di dietro, ancora il cellophane. Nessuno era degno."
+colore = "verde_valley"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "MONTEREY 383, l'ho seguita io dal primo tagliando. Doppio scarico e molle nel cambio. 600 dollari, il caffè lo offro io."
+stato = [0.66, 0.82]
+storia = "Il libretto dei tagliandi ha due calligrafie: la sua da giovane e la sua da stanco."
+colore = "turchese_aztec"
+pezzi = { scarico = "DOPPIO DA PARK LANE", cambio = "MOLLE SOTTO I PISTONI", radiatore = "CINQUE PALE" }
+stile = { tetto = "BIANCO SULTANA", interni = "TURCHESE E BIANCO" }
+prezzo = 600
+
+[[annuncio]]
+chi = "contadino"
+testo = "Vendo Mercury larga. Ci stanno quattro balle dietro e una davanti. Va bene anche sull'asfalto."
+stato = [0.32, 0.62]
+storia = "Nel baule, un quintale di mangime ha lasciato la forma. E qualche seme, che sta germogliando."
+colore = "bronzo_javelin"
+pezzi = { trazione = "LA SETTIMA FOGLIA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "OCCASIONE LINCOLN-MERCURY: hardtop '60, unico proprietario alla volta. Il venditore piange, voi ridete, tutti firmano."
+stato = [0.50, 0.85]
+storia = "Presa in permuta tre volte dallo stesso cliente, che ogni volta si era pentito."
+colore = "bianco_sultana"
+
+[[annuncio]]
+chi = "smanettone"
+testo = "MERC giù di coda con unghiate color panna. I dossi si prendono di sbieco. I poliziotti si salutano per primi."
+stato = [0.42, 0.74]
+storia = "Dormiva nel vicolo dietro un drive-in di Bellflower: ne conosce ancora il menu, a naso."
+colore = "candy_mora"
+pezzi = { assetto = "GIÙ DI CODA", ruote = "FIESTA A TRE PALE", scarico = "PACCHI DI VETRO" }
+stile = { unghiate = "PANNA", ninnoli = "DADI ROSSI" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "MERCURY 60 intera, con chiave. Cinque metri e mezzo di cromo da staccare. O da guidare, se uno non ha fretta."
+stato = [0.10, 0.36]
+storia = "Sotto di lei è cresciuta l'erba, e la gatta del piazzale ci ha avuto due cucciolate."

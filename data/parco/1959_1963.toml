@@ -191,7 +191,7 @@ dos = [{ gioco = 2, pilota = "BETTY", annuncio_usd = 600 }]
 [auto.motore]
 sigla = "V8 383 MEL"
 schema = "V8 a valvole in testa, camere nei cilindri (serie MEL)"
-cc = 6276
+cc = 6281
 cilindri = 8
 compressione = 8.5
 hp = 280
@@ -200,11 +200,11 @@ alimentazione = "un doppio corpo"
 
 [auto.trasmissione]
 tipo = "automatico"
-rapporti = [2.40, 1.47, 1.0]
+rapporti = [2.4, 1.46, 1.0]
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 4100
+massa_lb = 4299
 passo_in = 126.0
 lunghezza_in = 219.2
 larghezza_in = 81.5
@@ -257,7 +257,7 @@ testo = "Vinci un quarto di miglio con sei persone sedute nell'auto, in meno di 
 tecnica = "B"
 prove = "C"
 link = ["https://www.automobile-catalog.com/car/1960/1800155/mercury_monterey_convertible_383_v-8_merc-o-matic.html", "https://www.mercurystuff.com/1960-feature-facts.html", "https://auto.howstuffworks.com/1960-mercury.htm"]
-note = "DOS: annuncio a $600. Massa stimata (C): solo il dato della berlina hardtop, circa 4120 lb. Rapporti Merc-O-Matic di memoria (C). Ponte, listino della coupé, produzione e regimi non trovati."
+note = "In gioco con ponte 2,91 e 4299 lb in ordine di marcia, stimate. Nessuna prova d'epoca del 383: confronto con la Montclair 430 di Motor Trend. DOS: annuncio a $600. Massa stimata (C): solo il dato della berlina hardtop, circa 4120 lb. Rapporti Merc-O-Matic di memoria (C). Ponte, listino della coupé, produzione e regimi non trovati."
 
 [[auto]]
 id = "chrysler_300f_1960"
@@ -375,11 +375,11 @@ alimentazione = "iniezione meccanica Rochester"
 [auto.trasmissione]
 tipo = "manuale"
 rapporti = [2.20, 1.66, 1.31, 1.0]
-ponte = 3.70
+ponte = 4.11
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3035
+massa_lb = 3080
 passo_in = 102.0
 lunghezza_in = 176.7
 larghezza_in = 70.4
@@ -394,7 +394,7 @@ sospensioni = "ruote indipendenti davanti, assale rigido a balestre dietro, carr
 da_0_a_60_s = 6.6
 quarto_miglio_s = 14.2
 quarto_miglio_mph = 98
-prova_di = "Road & Track, giugno 1961"
+prova_di = "Road & Track, gennaio 1961"
 
 [auto.mercato]
 prezzo_nuovo_usd = 3934
@@ -436,7 +436,7 @@ costo_usd = 110
 
 [auto.rivale]
 nome = "CHIP"
-chi = "FIGLIO DEL CONCESSIONARIO"
+chi = "GIOVANE PROMESSA DEL CIRCOLO DEL GOLF"
 sfida = "Scommette sul quarto di miglio davanti al drive-in: l'iniezione l'ha pagata papà e vuole che si sappia."
 frase = "Iniezione, amico. Tu va' pure a pulire il carburatore."
 
@@ -448,7 +448,7 @@ testo = "Vinci un quarto di miglio in meno di 14 secondi cambiando sempre sopra 
 tecnica = "B"
 prove = "B"
 link = ["https://corvettestory.com/specs/1961-Corvette-specs-options.php", "https://web-cars.com/corvette/performance-Corvette.php"]
-note = "DOS: annuncio a $2250. Car Life del settembre 1961 dà 7,4 s e 15,4 s a 94 mph."
+note = "In gioco con la prova di Road & Track di gennaio 1961, letta sulla scansione (A): ponte 4,11 e 3080 lb. Lo scatto oltre le 60 mph resta più lento della rivista. DOS: annuncio a $2250. Car Life del settembre 1961 dà 7,4 s e 15,4 s a 94 mph."
 
 [[auto]]
 id = "ford_thunderbird_1961"

@@ -1,0 +1,77 @@
+# Posto di guida della Pontiac Firebird 400 1969. Misure in pixel della tela, 960 × 540.
+# Due quadranti grandi in un pannello nero affondato dietro il volante, l'orologino in mezzo; radio e comandi dell'aria in alto, cassetto a destra.
+# Il contagiri è fuori, sul cofano: si legge attraverso il parabrezza, e per questo sta sopra il bordo della plancia. Davanti a chi guida niente deflettore, dal '68.
+# Volante nero a tre razze larghe con la punta di freccia nel mezzo. Disposizione dalla fotografia dell'interno in Motor Trend, marzo 1969 (A); misure a occhio: grado C.
+sguardo = [450, 214, 604]
+occhio = [0.10, 0.0, 0.08]
+esterno = [70, 304, 20]
+specchio = [676, 50, 196, 48]
+plancia = "nero"
+sopra = 362
+sotto = 482
+gruppo = [252, 380, 294, 92]
+gruppo_materia = "nero"
+cassetto = [744, 394, 186, 62]
+scritta = "FIREBIRD"
+radio = [594, 388, 120, 40]
+leva = [716, 492]
+
+[volante]
+x = 400
+y = 528
+r = 172
+spessore = 12
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "nero"
+fori = 0
+stemma = "PMD"
+
+[[vetro]]   # parabrezza
+punti = [[158, 44, 60], [1010, 36], [1010, 356], [206, 366, 28]]
+spessore = 7
+
+[[vetro]]   # finestrino intero, senza deflettore
+punti = [[10, 40, 10], [92, 96, 34], [134, 344, 26], [10, 432, 8]]
+spessore = 6
+
+[[strumento]]   # il contagiri sul cofano
+tipo = "giri"
+x = 443
+y = 320
+r = 26
+massimo = 8000
+
+[[strumento]]
+tipo = "velocita"
+x = 314
+y = 426
+r = 41
+massimo = 160
+
+[[strumento]]
+tipo = "orologio"
+x = 399
+y = 408
+r = 20
+
+[[strumento]]
+tipo = "benzina"
+x = 484
+y = 426
+r = 41
+
+[[strumento]]   # aggiunti sotto la radio: acqua e olio, le spie di serie arrivano tardi
+tipo = "acqua"
+x = 628
+y = 453
+r = 20
+incassato = true
+
+[[strumento]]
+tipo = "olio"
+x = 680
+y = 453
+r = 20
+incassato = true

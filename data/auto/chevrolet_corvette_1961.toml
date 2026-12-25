@@ -1,0 +1,156 @@
+[auto]
+nome = "Corvette"
+marca = "Chevrolet"
+allestimento = "283 a iniezione RPO 354, 4 marce, Positraction, ponte 4,11, tetto rigido"
+anno = 1961
+indice = 88
+
+[motore]
+sigla = "V8 283 A INIEZIONE 315"
+cilindrata_cc = 4638
+cilindri = 8
+compressione = 11.0
+potenza_hp = 315
+potenza_giri = 6200
+coppia_lbft = 295
+coppia_giri = 4700
+resa = 0.80
+inerzia_kgm2 = 0.18
+minimo_giri = 850
+massimo_giri = 6700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.66, 1.31, 1.00]
+retromarcia = 2.26
+ponte = 4.11
+rendimento = 0.93
+tempo_cambiata_s = 0.36
+frizione_nm = 540
+autobloccante = true
+
+[telaio]
+massa_kg = 1397
+ripartizione_ant = 0.52
+passo_mm = 2591
+carreggiata_ant_mm = 1448
+carreggiata_post_mm = 1499
+baricentro_mm = 503
+lunghezza_mm = 4488
+larghezza_mm = 1788
+altezza_mm = 1323
+sbalzo_ant_mm = 838
+carico_prova_kg = 141
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.3
+barra_n_mm = 7.0
+compressione_ns_m = 1050
+estensione_ns_m = 2400
+corsa_mm = 80
+centro_rollio_mm = 50
+antiaffondamento = 0.10
+cedevolezza_gradi_kn = 0.20
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 20.1
+barra_n_mm = 2.0
+compressione_ns_m = 950
+estensione_ns_m = 2150
+corsa_mm = 85
+centro_rollio_mm = 270
+antiaffondamento = 0.45
+sterzata_rollio = 0.02
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate"
+raggio_mm = 341
+carico_nominale_n = 5400
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.585
+massa_ant_kg = 8.5
+massa_post_kg = 7.4
+
+[aerodinamica]
+cx = 0.49
+area_m2 = 1.90
+portanza_ant = 0.22
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 21
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 62.1
+acqua_l = 15.6
+termostato_c = 76
+ebollizione_c = 111
+radiatore = 1.1
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.1
+
+[prove]
+da_0_a_60_s = 6.6
+quarto_miglio_s = 14.2
+quarto_miglio_mph = 98
+massima_mph = 128
+tempi_mph = [30, 40, 50, 60, 70, 80, 100]
+tempi_s = [3.1, 4.2, 5.1, 6.6, 7.5, 9.6, 14.5]
+
+[fonti]
+motore = "A cilindrata 283, alesaggio e corsa 3,875 x 3,00 pollici, compressione 11,0, 315 CV a 6.200 giri: Road & Track, gennaio 1961, prova n. 270, https://over-drive-magazine.com/wp-content/uploads/2023/06/1961-01-RT-1961-Chevrolet-Corvette-FI-Test-1-4.pdf"
+"motore.coppia_giri" = "A 295 libbre-piede a 4.700 giri in Road & Track 1/61; Sports Cars Illustrated 12/60 scrive 4.900, https://over-drive-magazine.com/2022/08/22/1961-corvette-fact-sheet/ 5.100; Hot Rod 7/61 dice piatta da 4.700 a 5.100"
+"motore.resa" = "C regola comune agli anni Sessanta, non tarata. Così la prova di Road & Track torna entro il 4%, e con il ponte 3,70 quella di Sports Cars Illustrated 12/60 torna entro il 2% da 0 a 60 (6,6 s contro 6,7) e il 4% sul quarto (14,9 contro 15,5). Verifica indipendente, grado A: la Tapley di Road & Track segna 580, 475 e 360 libbre per tonnellata a 57, 72 e 78 miglia/h; la simulazione ne fa il 12% in più, l'1% in più e l'8% in meno"
+"motore.inerzia_kgm2" = "C stima: come la Corvette del 1956, stesso albero da 3 pollici"
+"motore.minimo_giri" = "A 850 a caldo, Sports Cars Illustrated, dicembre 1960, https://over-drive-magazine.com/wp-content/uploads/2022/08/1960-12-SCI-1961-Corvette-Test-1-9.pdf. Hot Rod 7/61 ne vide 950, con le punterie strette"
+"motore.massimo_giri" = "A tutte e due le riviste cambiarono a 6.500, cioè al 97% di questo valore. Il contagiri è rosso da 6.200 per Road & Track, da 6.500 per Sports Cars Illustrated"
+trasmissione = "A 2,20 / 1,66 / 1,31 / 1, retromarcia 2,26 e ponte 4,11 (9,04 / 6,82 / 5,38 / 4,11 in tutto): è l'auto di Road & Track 1/61, e aveva il 4,11 anche quella di Hot Rod 7/61. Con le quattro marce la fabbrica dava il 3,70; il 4,11 era a richiesta"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima: cambio lodato da tutte e tre le riviste, ma Sports Cars Illustrated sente il sincronizzatore trattenere un istante la leva"
+"trasmissione.frizione_nm" = "C calcolata: disco Borg & Beck da 10 pollici, 6,5 dentro, 1.620 libbre di molle più la spinta centrifuga (A, Hot Rod, luglio 1961, https://over-drive-magazine.com/wp-content/uploads/2022/08/1961-07-HR-1961-315-HP-4-Speed-Corvette-Test-1-9.pdf); attrito e quota centrifuga stimati"
+"trasmissione.autobloccante" = "A Positraction, RPO 675, sulle auto di Hot Rod 7/61 e di Sports Cars Illustrated 12/60; Road & Track non lo dice. Lo ebbero 6.915 auto su 10.939 (B, https://corvettestory.com/specs/1961-Corvette-specs-options.php)"
+telaio = "A passo 102 pollici, carreggiate 57 e 59: concordi Road & Track 1/61 e Sports Cars Illustrated 12/60"
+"telaio.massa_kg" = "A 3.080 libbre in ordine di marcia, Road & Track 1/61; 3.065 a serbatoio pieno, Sports Cars Illustrated 12/60"
+"telaio.carico_prova_kg" = "A 3.390 libbre in prova, tutte e due le riviste"
+"telaio.ripartizione_ant" = "A 48% sulle ruote motrici, Sports Cars Illustrated 12/60; con due persone Road & Track 1/61 misura 53/47"
+"telaio.baricentro_mm" = "C dedotto da due valori A: 16,5 pollici della Sting Ray del 1963 più i 3,3 di cui Motor Sport la dice più bassa del modello precedente, https://www.motorsportmagazine.com/archive/article/april-1964/32/the-evolution-of-the-chevrolet-corvette/"
+"telaio.lunghezza_mm" = "B 176,7 pollici: https://corvettestory.com/specs/1961-Corvette-specs-options.php e la scheda di Over-Drive; le due riviste arrotondano a 178"
+"telaio.larghezza_mm" = "A 70,4 pollici senza i paraurti, Road & Track 1/61"
+"telaio.altezza_mm" = "A 52,1 pollici con il tetto rigido, Road & Track 1/61"
+"telaio.sbalzo_ant_mm" = "B 33,0 pollici: https://corvettestory.com/specs/1961-Corvette-specs-options.php"
+sospensioni_ant = "A molla da 110 libbre per pollice alla ruota, Hot Rod 7/61. Ammortizzatori, corse, centro di rollio e cedevolezza: C, stime a partire dalla Corvette del 1956"
+"sospensioni_ant.barra_n_mm" = "C ricavata dal diametro: 13/16 di pollice (A, Sports Cars Illustrated 12/60) contro i 3/4 della Sting Ray, meno la gomma delle boccole di cui la rivista si lamenta"
+sospensioni_post = "A molla da 115 libbre per pollice alla ruota, Hot Rod 7/61. Il resto: C, stime a partire dalla Corvette del 1956"
+"sospensioni_post.barra_n_mm" = "C ricavata dal diametro, 5/8 di pollice (A, Sports Cars Illustrated 12/60): dietro la barra c'è dal 1960"
+"sospensioni_post.antiaffondamento" = "C stima più alta che sulla Corvette del 1956: un puntone per lato, sopra la balestra, impedisce alle foglie di attorcigliarsi (A, Hot Rod 7/61)"
+gomme = "C coefficienti comuni alle tele incrociate (0,85 / 0,87)"
+"gomme.misura" = "A 6.70-15, tutte e tre le riviste; fascia bianca come sull'auto di Road & Track"
+"gomme.raggio_mm" = "A media fra le 19,6 miglia/h per 1.000 giri con il 4,11 di Road & Track (344) e le 21,4 con il 3,70 di Sports Cars Illustrated (338)"
+freni = "C tamburi da 11 pollici, 2 davanti e 1,75 dietro (A, Hot Rod 7/61); decelerazione e masse stimate. Sports Cars Illustrated li trova insufficienti dopo qualche tirata da 0 a 100"
+"freni.ripartizione_ant" = "A 58,5% davanti, Hot Rod 7/61"
+aerodinamica = "A area di 20,4 piedi quadrati, Road & Track 1/61; portanze stimate (C)"
+"aerodinamica.cx" = "A ricavato dalle 135 libbre di resistenza totale a 60 miglia/h di Road & Track 1/61, togliendo il rotolamento comune"
+sterzo = "A 21,0 a uno alla ruota e 3,7 giri, Hot Rod 7/61; Road & Track dà 21,1. Angolo massimo: C, regola comune"
+liquidi = "B serbatoio 16,4 galloni, acqua 16,5 quarti con il riscaldamento, termostato da 167-172 gradi Fahrenheit, tappo da circa 7 libbre: https://corvettestory.com/specs/1961-Corvette-specs-options.php"
+"liquidi.radiatore" = "C stima: radiatore d'alluminio con vaschetta e ventola viscosa, di serie su tutte dal 1961 (A, Hot Rod 7/61)"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "C stima; il libretto dà 35 libbre a 2.000 giri (B, corvettestory.com)"
+prove = "A Road & Track, gennaio 1961, prova n. 270: 3.390 libbre, ponte 4,11, cambiate a 6.500. In rete la stessa prova gira con la data di giugno. Con il ponte 3,70 e a 800 piedi di quota Sports Cars Illustrated 12/60 misurò 6,7 s da 0 a 60 e 15,5 sul quarto. Hot Rod 7/61, 4,11 e gomme di butile, uscì a 104,86 miglia/h senza cronometrare il tempo"
+"prove.massima_mph" = "A 128 miglia/h, ma è il valore a 6.500 giri: la rivista scrive che il giro cronometrato non c'è. Non vale come verifica"

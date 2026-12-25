@@ -1,0 +1,142 @@
+[auto]
+nome = "Torino GT Fastback"
+marca = "Ford"
+allestimento = "428 Cobra Jet Ram Air, C6 con la leva in consolle, ponte 3,91, dischi davanti"
+anno = 1968
+indice = 89
+
+[motore]
+sigla = "V8 428 Cobra Jet"
+cilindrata_cc = 7014
+cilindri = 8
+compressione = 10.6
+potenza_hp = 410
+potenza_giri = 5600
+coppia_lbft = 445
+coppia_giri = 3400
+resa = 0.82
+inerzia_kgm2 = 0.31
+minimo_giri = 675
+massimo_giri = 6000
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.46, 1.46, 1.00]
+retromarcia = 2.20
+ponte = 3.91
+rendimento = 0.91
+tempo_cambiata_s = 0.35
+autobloccante = true
+stallo_giri = 2200
+moltiplicazione = 2.05
+cambiate_giri = [5500, 5500]
+
+[telaio]
+massa_kg = 1716
+ripartizione_ant = 0.58
+passo_mm = 2946
+carreggiata_ant_mm = 1494
+carreggiata_post_mm = 1497
+baricentro_mm = 544
+lunghezza_mm = 5108
+larghezza_mm = 1892
+altezza_mm = 1359
+sbalzo_ant_mm = 935
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21.0
+barra_n_mm = 9.5
+compressione_ns_m = 1350
+estensione_ns_m = 3050
+corsa_mm = 84
+centro_rollio_mm = 52
+cedevolezza_gradi_kn = 0.22
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 23.5
+barra_n_mm = 3.0
+compressione_ns_m = 1100
+estensione_ns_m = 2550
+corsa_mm = 98
+centro_rollio_mm = 265
+antiaffondamento = 0.38
+sterzata_rollio = 0.045
+
+[gomme]
+misura = "F70-14"
+tipo = "tele incrociate a sezione larga, serie 70, Firestone Wide Oval"
+raggio_mm = 322
+carico_nominale_n = 6200
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "disco"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.67
+massa_ant_kg = 10
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.43
+area_m2 = 2.08
+portanza_ant = 0.20
+portanza_post = 0.17
+
+[sterzo]
+rapporto = 21.6
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 18.9
+olio_minimo_bar = 1.3
+olio_valvola_bar = 3.8
+
+[prove]
+quarto_miglio_s = 14.2
+quarto_miglio_mph = 98.9
+
+[fonti]
+motore = "B 335 CV dichiarati a 5.600 giri, 445 libbre-piede a 3.400, compressione 10,6:1, 4,130 x 3,984 pollici: https://www.428cobrajet.org/engine-specs ; gli stessi 335 e 445 per la Torino in https://over-drive-magazine.com/2023/01/26/1968-ford-fairlane-torino-fact-sheet/ , che però scrive 10,7:1"
+"motore.potenza_hp" = "B NON sono i 335 CV dichiarati, bassi apposta: lordi veri 411 secondo Bill Barr, ingegnere Ford del programma FE (https://www.428cobrajet.org/node/186), circa 410 secondo Roger Huntington. È lo stesso motore della Shelby GT500 del gioco, trattato allo stesso modo. Un CJ di serie rifatto e messo al banco da Hot Rod nel 2016 diede 365 CV appena montato: https://www.oldcarsweekly.com/car-of-the-week-1968-ford-fairlane-500-428-cobra-jet"
+"motore.resa" = "B non tarata: 335-340 CV con il motore installato contro 411 lordi, cioè 0,82 (Bill Barr, https://www.428cobrajet.org/node/186)"
+"motore.inerzia_kgm2" = "C stima, la stessa della Shelby"
+"motore.minimo_giri" = "B 675 giri con l'automatico: https://www.428cobrajet.org/tuneup-specs"
+"motore.massimo_giri" = "C stima: punterie idrauliche"
+trasmissione = "B Cruise-O-Matic 2,46 / 1,46 / 1, retromarcia 2,20: https://over-drive-magazine.com/2023/01/26/1968-ford-fairlane-torino-fact-sheet/"
+"trasmissione.ponte" = "B 3,91 sulla prova di Car and Driver, citata in https://en.wikipedia.org/wiki/Ford_Torino ; una GT R-code del maggio 1968 l'aveva di fabbrica: https://oldcarsweekly.com/features/take-two-the-second-time-around-for-a-1968-ford-torino-gt-hardtop-r-code-428"
+"trasmissione.autobloccante" = "B Traction-Lok di fabbrica insieme al 3,91 sulla R-code del maggio 1968 di Old Cars Weekly (stesso indirizzo del ponte); per l'auto della rivista non risulta"
+"trasmissione.rendimento" = "C stima, come per gli altri automatici a tre marce"
+"trasmissione.tempo_cambiata_s" = "C stima, come per gli altri automatici a tre marce"
+"trasmissione.stallo_giri" = "C stima dalla coppia del 428"
+"trasmissione.moltiplicazione" = "C a memoria, convertitore del C6"
+"trasmissione.cambiate_giri" = "C stima: le velocità nelle marce pubblicate per il 428 CJ si fermano a 5.500 giri"
+telaio = "B passo 116, lunghezza 201,1, larghezza 74,5, altezza della fastback 53,5, carreggiate 58,83 e 58,93 pollici: https://over-drive-magazine.com/2023/01/26/1968-ford-fairlane-torino-fact-sheet/ . Encycarpedia scrive 53,9 di altezza e 58,5 di carreggiata dietro"
+"telaio.massa_kg" = "C nessun peso della CJ del 1968 trovato: a metà fra le 3.649 libbre della 390 GT fastback (https://www.encycarpedia.com/us/ford/68-torino-gt-390-fastback) e le 3.916 della Cobra SportsRoof del 1969 con il 428 (https://torinocobra.com/specs.htm), tutte e due lette nei risultati di ricerca. Le 3.208 di Old Cars Weekly sono della 302 e a secco"
+"telaio.ripartizione_ant" = "C stima: 59,3% misurato da Car and Driver sulla Mach 1 con lo stesso motore; qui il passo è più lungo di otto pollici e la coda più pesante"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza come sulla Mustang 1965"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C bracci trasversali e molle elicoidali; la CJ aveva le molle più dure e la barra più grossa della serie (B, https://en.wikipedia.org/wiki/Ford_Torino). Rigidezze stimate da quelle misurate sulla Mach 1 da Car Life"
+sospensioni_post = "C assale rigido e balestre lunghe (B, stessa fonte); rigidezze stimate da quelle della Mach 1, la barra è la torsione delle balestre"
+gomme = "C coefficienti comuni alle Wide Oval, come sulla Cougar"
+"gomme.misura" = "B F70-14 sulla GT: https://over-drive-magazine.com/2023/01/26/1968-ford-fairlane-torino-fact-sheet/ , che per la CJ scrive FR70-14, cioè radiali. Car and Driver, citata da Wikipedia, parla di Wide Oval, e quella è la gomma della prova"
+"gomme.raggio_mm" = "C stima sotto carico, la stessa della Cougar con la stessa misura"
+freni = "B dischi davanti con servofreno, tamburi dietro: https://oldcarsweekly.com/features/take-two-the-second-time-around-for-a-1968-ford-torino-gt-hardtop-r-code-428 ; ripartizione e masse stimate, C"
+"freni.decelerazione_g" = "C valore comune degli anni Sessanta"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza), Cx e portanza stimati: coda sfuggente, calandra incassata e controvento"
+sterzo = "C a memoria, 21,6:1 in tutto con il servosterzo; angolo stimato"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit"
+"liquidi.serbatoio_l" = "C a memoria, 20 galloni"
+"liquidi.acqua_l" = "C come la Shelby con lo stesso motore, 20 quarti"
+prove = "B Car and Driver 1968: Torino GT con 428 CJ Ram Air, C6 e ponte 3,91, la stessa auto della scheda, 14,2 s a 98,9 miglia/h (citata in https://en.wikipedia.org/wiki/Ford_Torino ; la rivista non l'ho letta). Lo 0-60 e la massima non li ho trovati. Sorelle, solo per confronto: 390 GT automatica con ponte 3,25, 7,7 s e 15,8 a 90 (Car Life 1968) e 7,2 s e 15,1 a 91 (Motor Trend 12/1967, https://www.oldcarsweekly.com/features/car-of-the-week-1968-ford-torino-gt)"

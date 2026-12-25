@@ -1,0 +1,171 @@
+# Ford Torino GT Fastback 1968, 428 Cobra Jet. Listino della GT fastback $2.742,84 e $306 per il Cobra Jet (B: https://www.oldcarsweekly.com/features/car-of-the-week-1968-ford-torino-gt e
+# https://www.oldcarsweekly.com/car-of-the-week-1968-ford-fairlane-500-428-cobra-jet); fascia dell'usato: grado B del progetto del parco, alzata per il motore.
+# Catena della distribuzione che si allunga sugli FE: B, https://openlaborproject.com/portal/mercury/cyclone/1968/428ci-v8/ . Sciopero dell'autunno 1967 e divano al posto dei sedili separati, quattro pozzetti con le spie: B, https://en.wikipedia.org/wiki/Ford_Torino
+# Il resto: grado C, conoscenza generale del modello.
+versione = 1
+fascia = [2300, 3250]
+rarita = 4
+km = [6000, 46000]
+
+[[difetto]]
+id = "molle_cedute"
+nome = "MOLLE DAVANTI SFINITE"
+zona = "fuori"
+segno = "Fra gomma e parafango davanti passa un dito, dietro una mano; i battistrada sono lisci solo dalla parte interna."
+testo = "Tre quintali di ghisa sempre nello stesso posto: le spire cedono e la campanatura le segue. Coppia nuova e squadratura."
+costo = 90
+cambia = ["sospensioni_ant.molla_n_mm * 0.88", "gomme.quota_laterale * 0.95", "sospensioni_ant.corsa_mm * 0.90"]
+
+[[difetto]]
+id = "ruggine_coda"
+nome = "RUGGINE NEI LONGHERONI"
+zona = "sotto"
+attrezzo = "calamita"
+segno = "Dietro le ruote posteriori la calamita scivola via, e nel baule il tappetino è umido da un lato solo."
+testo = "L'acqua scende dalla guarnizione del lunotto e si ferma dove si attaccano le balestre. Lamiera nuova e saldatrice."
+costo = 160
+cambia = ["sospensioni_post.sterzata_rollio * 1.12", "gomme.coda * 0.95"]
+
+[[difetto]]
+id = "paraolio"
+nome = "PARAOLIO POSTERIORE"
+zona = "sotto"
+segno = "Una goccia scura pende dal coperchio davanti al cambio, e la pancia del C6 è unta fino alla traversa."
+testo = "La corda dietro l'ultimo cuscinetto dell'FE si secca. Per cambiarla si cala la coppa: tanto vale guardare le bronzine."
+costo = 55
+cambia = ["liquidi.olio_minimo_bar * 0.85"]
+
+[[difetto]]
+id = "catena"
+nome = "CATENA ALLUNGATA"
+zona = "cofano"
+segno = "Girando l'albero a mano avanti e indietro, la spazzola nello spinterogeno resta ferma per un bel po'."
+testo = "Sugli FE la distribuzione prende gioco: le valvole arrivano tardi e il motore si siede. Ingranaggi nuovi e due guarnizioni."
+costo = 85
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.96", "motore.massimo_giri * 0.96"]
+
+[[difetto]]
+id = "ghisa_crepata"
+nome = "COLLETTORE CREPATO"
+zona = "cofano"
+attrezzo = "torcia"
+segno = "Sul lato destro, in basso, la luce trova una riga nera di fuliggine che parte da un bullone."
+testo = "La ghisa si è aperta fra i cilindri di mezzo. A freddo ticchetta, poi si dilata e fa finta di niente. Si cambia, non si salda."
+costo = 60
+cambia = ["motore.resa * 0.95"]
+
+[[difetto]]
+id = "seconda_molle"
+nome = "FASCIA DEL C6 CONSUMATA"
+zona = "prova"
+segno = "Passando dalla prima, i giri salgono di colpo per un istante prima che la macchina riprenda a spingere."
+testo = "Dovrebbe strappare, invece scivola: la fascia è al legno e l'olio sa di bruciato. Fascia, servo e dodici quarti nuovi."
+costo = 125
+cambia = ["trasmissione.tempo_cambiata_s * 1.60", "trasmissione.rendimento * 0.96"]
+
+[[difetto]]
+id = "sportello"
+nome = "RAM AIR INCHIODATO"
+zona = "cofano"
+segno = "Accelerando da fermi con il cofano alzato, la farfalla di lamiera sopra il filtro non si muove."
+testo = "Il polmoncino è bucato, lo sportello resta chiuso e il quadricorpo beve l'aria del radiatore. Dodici dollari di membrana."
+costo = 25
+cambia = ["motore.potenza_hp * 0.96"]
+
+[[difetto]]
+id = "bronzine"
+nome = "BRONZINE CONSUMATE"
+zona = "dentro"
+segno = "In fondo a una curva lunga, sul quadro si accende una luce rossa e si spegne appena si raddrizza."
+testo = "Non c'è manometro, solo la spia. Quando si accende la pompa sta già bevendo aria, e le bielle hanno già sentito."
+costo = 210
+cambia = ["liquidi.olio_minimo_bar * 0.62", "motore.potenza_hp * 0.95", "motore.massimo_giri * 0.93"]
+
+[[normale]]
+zona = "fuori"
+segno = "Sul parafango c'è scritto 428, ma il numero di telaio non dice Cobra Jet da nessuna parte."
+testo = "Basta la quinta cifra: se è una R, è lei. Per il resto la Ford l'ha registrata come una Torino qualunque."
+
+[[normale]]
+zona = "fuori"
+segno = "Il paraurti dietro e quello davanti non hanno la stessa altezza da terra, a guardarla di lato."
+testo = "È disegnata così: coda alta e muso basso. Se sono pari, qualcuno ha messo le molle sbagliate."
+
+[[normale]]
+zona = "cofano"
+segno = "Una scatola di lamiera sopra il filtro tocca il cofano con un bordo di spugna, e lascia un segno tondo nella vernice."
+testo = "È la tenuta della presa d'aria. L'impronta intera vuol dire che chiude bene."
+
+[[normale]]
+zona = "cofano"
+segno = "Tutto il motore è azzurro, anche i coperchi delle valvole, e di cromo non ce n'è neanche un tappo."
+testo = "Nel '68 il Cobra Jet usciva vestito da lavoro. Se luccica, l'ha agghindato un proprietario."
+
+[[normale]]
+zona = "sotto"
+segno = "Mettendola in marcia si sente un colpo secco dal ponte, e poi più niente."
+testo = "Tanta coppia, un 3,91 e il gioco normale di una coppia conica da nove pollici. Se il colpo si ripete, allora sì."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta dell'olio non c'è, quella dell'acqua nemmeno: quattro tondi grandi e dentro soltanto spie."
+testo = "Benzina, velocità, giri e ora. La Ford pensava che del resto fosse meglio non preoccuparsi."
+
+[[normale]]
+zona = "dentro"
+segno = "Davanti c'è un divano intero, anche se sul fianco c'è scritto GT."
+testo = "Colpa di uno sciopero: nell'autunno del '67 i sedili separati diventarono un accessorio. È una GT vera lo stesso."
+
+[[normale]]
+zona = "prova"
+segno = "In retromarcia non si vede assolutamente niente, solo cielo e un filo di lamiera."
+testo = "Il lunotto è sdraiato. Lo scrissero anche le riviste. Si impara a parcheggiare a orecchio."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "TORINO GT 428 Cobra Jet, preparata bene. Fa tredici e spiccioli a Irwindale. Non è una Mustang: in curva lunga si sta seduti."
+stato = [0.62, 0.86]
+storia = "Una stagione di mercoledì in pista, sempre con lo stesso meccanico. Le ricevute sono in una scatola da scarpe."
+colore = "nero_raven"
+pezzi = { cambio = "SERVO CODICE R", scarico = "GHISA LUNGA DEL 427", accensione = "MALLORY A CONTAGIRI", ruote = "MAGNUM 500", muso = "GRIGLIA A FILO" }
+stile = { fascia_gt = "ORO", cofano_coda = "NERO OPACO", fascia = "RIGA ORO" }
+prezzo = 2950
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Ford Torino GT fastback 1968, 428 e C6. Rientrata a rate finite. Garanzia trenta giorni su tutto quello che non gira."
+stato = [0.60, 0.88]
+storia = "Venduta nuova qui a maggio, tornata qui a marzo. In mezzo, undici rate e due treni di gomme."
+colore = "rosso_candyapple"
+
+[[annuncio]]
+chi = "dottore"
+testo = "Torino fastback '68, sempre in garage. Mi avevano detto che era un'auto da famiglia con un bel motore. Lo era a metà."
+stato = [0.80, 0.97]
+storia = "Dentista di Whittier. L'ha usata per andare in studio, in seconda, e chiedeva scusa ai vicini."
+colore = "blu_presidential"
+stile = { vetri = "AZZURRATI" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "GT 428, colore verde oro. Parto a fine mese e mia madre non la guida. Olio cambiato ogni volta che tornavo in licenza."
+stato = [0.55, 0.84]
+storia = "Comprata con la paga di un anno in Germania. Sul parabrezza c'è ancora il permesso della base."
+colore = "lime_gold"
+stile = { specchietto = "DADI NERI" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Torino Cobra Jet, muso rifatto, il resto lo guardi lei. L'ho usata per provare una griglia: funziona, ma scalda."
+stato = [0.34, 0.62]
+storia = "Ha incontrato un cancello a bassa velocità. Il cancello ha vinto, poi è passata da quest'officina."
+colore = "grigio_primer"
+pezzi = { muso = "NASTRO E CARTONE", scarico = "CHERRY BOMB" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "Vendo Ford del '68 veloce, bianca. La stalla è a posto, la macchina quasi. Mio nipote ha preso il trattore, ed è meglio così."
+stato = [0.30, 0.60]
+storia = "Due inverni sotto una tettoia vicino a Bakersfield, con le galline. Le galline hanno scelto il divano dietro."
+colore = "bianco_wimbledon"
+stile = { cerchi = "BIANCHI" }

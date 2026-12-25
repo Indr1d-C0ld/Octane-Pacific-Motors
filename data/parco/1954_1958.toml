@@ -381,9 +381,9 @@ dos = [{ gioco = 1, pilota = "ERICA", annuncio_usd = 1950 }]
 [auto.motore]
 sigla = "V8 272 Y-block Power Pack"
 schema = "V8 a valvole in testa"
-cc = 4458
+cc = 4453
 cilindri = 8
-compressione = 7.6
+compressione = 8.5
 hp = 182
 hp_giri = 4400
 lbft = 268
@@ -391,20 +391,20 @@ lbft_giri = 2600
 alimentazione = "un quadricorpo Holley"
 
 [auto.trasmissione]
-tipo = "manuale"
-rapporti = [2.36, 1.78, 1.41, 1.0]
-ponte = 3.9
+tipo = "automatico"
+rapporti = [2.4, 1.47, 1.0]
+ponte = 3.3
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3190
+massa_lb = 3505
 passo_in = 115.5
 lunghezza_in = 198.5
 larghezza_in = 75.9
 altezza_in = 60.1
 carreggiata_ant_in = 58.0
 carreggiata_post_in = 56.0
-gomme = "6.70-15"
+gomme = "7.10-15"
 freni = "tamburi 11 in"
 sospensioni = "ruote indipendenti davanti con snodi a sfera, assale rigido a balestre dietro"
 
@@ -454,7 +454,7 @@ testo = "Vinci una gara di accelerazione senza grattare né fuori giri in nessun
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2025/08/25/1955-ford-cars-fact-sheet/", "https://www.conceptcarz.com/s2073/ford-fairlane.aspx"]
-note = "Il quattro marce non era di listino nel 1955: segue l'annuncio DOS; rapporti tipo T-10 (C). Power Pack dato dalla scheda per Mainline e Customline. Massa 3190 lb da conceptcarz. Prezzo da memoria (C)."
+note = "In gioco con il Fordomatic, l'unico cambio con cui si vendeva il 272 da 182 CV; il quattro marce dell'annuncio DOS si monta in officina. Le 3190 lb erano della sei cilindri. Nessuna prova d'epoca trovata. Il quattro marce non era di listino nel 1955: segue l'annuncio DOS; rapporti tipo T-10 (C). Power Pack dato dalla scheda per Mainline e Customline. Massa 3190 lb da conceptcarz. Prezzo da memoria (C)."
 
 [[auto]]
 id = "buick_century_1955"

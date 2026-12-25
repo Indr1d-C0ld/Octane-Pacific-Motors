@@ -1,0 +1,161 @@
+[auto]
+nome = "Firebird 400 Ram Air III"
+marca = "Pontiac"
+allestimento = "400 Ram Air III (L74) da 335 CV, Muncie M20 a 4 marce, ponte 3,55, servosterzo a rapporto variabile, contagiri sul cofano"
+anno = 1969
+indice = 90
+
+[motore]
+sigla = "V8 400 Ram Air III"
+cilindrata_cc = 6554
+cilindri = 8
+compressione = 10.75
+potenza_hp = 335
+potenza_giri = 5000
+coppia_lbft = 430
+coppia_giri = 3400
+resa = 0.90
+inerzia_kgm2 = 0.26
+minimo_giri = 750
+massimo_giri = 6000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.00]
+retromarcia = 2.59
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.40
+frizione_nm = 790
+
+[telaio]
+massa_kg = 1574
+ripartizione_ant = 0.578
+passo_mm = 2746
+carreggiata_ant_mm = 1524
+carreggiata_post_mm = 1524
+baricentro_mm = 505
+lunghezza_mm = 4854
+larghezza_mm = 1877
+altezza_mm = 1260
+sbalzo_ant_mm = 1010
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 23.8
+barra_n_mm = 3.4
+compressione_ns_m = 1250
+estensione_ns_m = 2750
+corsa_mm = 80
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.23
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 21.9
+barra_n_mm = 1.6
+compressione_ns_m = 980
+estensione_ns_m = 2150
+corsa_mm = 80
+centro_rollio_mm = 245
+antiaffondamento = 0.36
+sterzata_rollio = 0.055
+
+[gomme]
+misura = "F70-14"
+tipo = "Firestone Wide Oval cinturate in fibra di vetro, serie 70, fascia rossa"
+raggio_mm = 322
+carico_nominale_n = 5690
+aderenza = 0.95
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 11
+scorrimento_picco = 0.135
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.86
+ripartizione_ant = 0.623
+massa_ant_kg = 7.5
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.48
+area_m2 = 1.92
+portanza_ant = 0.24
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 14.3
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 70.0
+acqua_l = 17.6
+termostato_c = 88
+ebollizione_c = 121
+radiatore = 0.96
+olio_minimo_bar = 1.3
+olio_valvola_bar = 4.1
+
+[prove]
+da_0_a_60_s = [5.5, 7.6]
+quarto_miglio_s = [14.2, 15.4]
+quarto_miglio_mph = [93, 101.7]
+frenata_60_piedi = 147
+
+[fonti]
+motore = "B Ram Air III (sigla L74, detto anche 400 HO): 335 CV a 5.000 giri, 430 libbre-piede a 3.400, 10,75:1, un Quadrajet: https://over-drive-magazine.com/2024/05/22/1969-pontiac-firebird-fact-sheet/ ; gli stessi numeri nella scheda della Trans Am su Cars, giugno 1969 (A). La tabella di Over-Drive riporta anche 340 CV a 5.300, dichiarati in una parte dei documenti"
+"motore.cilindrata_cc" = "A alesaggio 4,12 e corsa 3,75 pollici: Cars, giugno 1969, https://over-drive-magazine.com/wp-content/uploads/2024/05/1969-06-HPC-1969-Firebird-TransAm-Intro-1.pdf"
+"motore.resa" = "C tarata sulla velocità d'uscita di Car and Driver, marzo 1968 (100,3 miglia/h con lo stesso ponte): con la regola comune, 0,80, usciva a 96. Fa circa 306 CV netti: i 335 dichiarati erano pochi, e Roger Huntington su Cars, giugno 1968, scrive 360 CV per la Ram Air di quell'anno (A)"
+"motore.inerzia_kgm2" = "C stima, come la GTO 1966: stesso basamento"
+"motore.minimo_giri" = "C stima, con la camma 068 del cambio a mano (288 e 302 gradi: A, Cars, giugno 1969)"
+"motore.massimo_giri" = "A 6.000 giri: Motor Trend, gennaio 1968, sulla Ram Air, per le molle valvola più dure; che valga pari pari per la Ram Air III è una supposizione. Milt Schornack, su Cars, giugno 1968, cambiava a 5.600, e senza registrare i bilancieri le punterie si gonfiano a 5.200"
+trasmissione = "B Muncie a rapporti larghi 2,52 / 1,88 / 1,46 / 1 e retromarcia 2,59: Over-Drive, scheda 1969"
+"trasmissione.ponte" = "A 3,55, come sulla 400 HO provata da Car and Driver, marzo 1968, e sulla Trans Am di Cars, giugno 1969; con il 400 HO era a richiesta, di serie c'era il 3,36 (B, Over-Drive)"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima, un soffio meno della GTO: Hot Rod, marzo 1968, trova la leva Hurst della Firebird più scorrevole di quella della GTO"
+"trasmissione.frizione_nm" = "C stima"
+telaio = "B passo 108,1, lunghezza 191,1, larghezza 73,9, altezza 49,6, carreggiate 60 pollici: Over-Drive, scheda 1969; identici in Motor Trend, marzo 1969, e in Cars, giugno 1969 (A)"
+"telaio.massa_kg" = "B 3.470 libbre in ordine di marcia la coupé 400 a quattro marce del 1969: https://www.automobile-catalog.com/car/1969/2811170/pontiac_firebird_sport_coupe_400_4-speed_close_ratio.html , letto nel riassunto di una ricerca. Torna con le pesate dell'epoca (A): 3.351 la Ram Air a quattro marce di Hot Rod, marzo 1968; circa 3.525 in prova la Trans Am di preserie di Cars, giugno 1969; 3.550 la 400 HO automatica di Car and Driver, marzo 1968"
+"telaio.ripartizione_ant" = "B 57,8 e 42,2% per la stessa 400 a quattro marce: automobile-catalog.com, stesso riassunto. Con dischi, servosterzo e automatico Car and Driver, marzo 1968, misurò 59,2 e 40,8 (A)"
+"telaio.baricentro_mm" = "C stima: mezzo dito sotto la Camaro, per il tetto più basso"
+"telaio.sbalzo_ant_mm" = "C dalle fotografie di profilo e dalla carrozzeria in data/modelli"
+sospensioni_ant = "C circa 136 libbre/pollice alla ruota: è il valore della Camaro con il 396 nella scheda AMA del 1966, per un peso simile sul muso; quello della Pontiac non l'ho trovato"
+"sospensioni_ant.barra_n_mm" = "C stima: la 400 aveva una barra più sottile di quella da un pollice della Trans Am (A, Cars, giugno 1969)"
+"sospensioni_ant.compressione_ns_m" = "C stima"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima: sottotelaio su tamponi di gomma, come la Camaro"
+sospensioni_post = "C rigidezza stimata. Balestre a più foglie: A, Hot Rod, marzo 1968, e Motor Trend, marzo 1969"
+"sospensioni_post.barra_n_mm" = "C nessuna barra dietro: è la torsione delle foglie, stimata"
+"sospensioni_post.compressione_ns_m" = "C stima"
+"sospensioni_post.estensione_ns_m" = "C stima, scarsa: per Car and Driver, marzo 1968, sul fondo ondulato il ponte va per conto suo"
+"sospensioni_post.corsa_mm" = "C stima, corta: con quattro adulti Hot Rod, marzo 1968, tocca i tamponi a ogni dosso"
+"sospensioni_post.centro_rollio_mm" = "C stima dall'altezza delle balestre"
+"sospensioni_post.antiaffondamento" = "C stima, poco sopra la Camaro del 1967 a foglia unica"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle cinturate serie 70 (0,95 / 0,87)"
+"gomme.tipo" = "C che nel 1969 le F70-14 a riga rossa avessero già la cintura di fibra di vetro è una supposizione: una pagina di appassionati (firstgenfirebird.org, letta solo nel riassunto di una ricerca) ne parla per Firebird di quegli anni senza chiarire da quale. Se fossero ancora a tele incrociate la presa scenderebbe a 0,92 / 0,88 e lo 0–60 salirebbe di qualche decimo"
+"gomme.misura" = "A Firestone F70 x 14 su cerchi da 6 pollici: Car and Driver, marzo 1968, e Cars, giugno 1968, che le chiama Wide Oval; F70-14 anche nel 1969 (B, Over-Drive)"
+"gomme.raggio_mm" = "B come le F70-14 della Chevelle 1968: 791 giri al miglio, scheda AMA Chevrolet"
+"gomme.carico_nominale_n" = "A 1.280 libbre a 24 psi: Car and Driver, marzo 1968"
+"gomme.coda" = "C valore comune, 0,80, contro lo 0,76 della Camaro a foglia unica: Hot Rod, marzo 1968, trova solo un leggero saltello con le gomme di serie"
+freni = "C decelerazione poco sopra quella ricavata dai 147 piedi da 60 miglia/h di Motor Trend, marzo 1969 (A); a fermarla prima è la tenuta delle gomme. Masse stimate"
+"freni.ant" = "A tamburi di serie, dischi a richiesta: Motor Trend, gennaio 1968"
+"freni.post" = "A tamburi da 9,5 x 2,0 pollici: Car and Driver, marzo 1968"
+"freni.ripartizione_ant" = "C la stessa della Camaro (62,3%, scheda AMA): impianto comune"
+aerodinamica = "C Cx e portanze stimati; area 0,81 per larghezza per altezza"
+sterzo = "A servosterzo a rapporto variabile, 16,1:1 al centro e 12,4 a fondo corsa, due giri e mezzo in tutto: Motor Trend, marzo 1969, e Cars, giugno 1969. Il gioco vuole un rapporto solo: si usa la media, 14,3. Costava 105 dollari; quello manuale era 28:1 (A, Motor Trend, gennaio 1968)"
+"sterzo.angolo_massimo_gradi" = "C stima dal diametro di volta di 38,5 piedi (A, Motor Trend, marzo 1969)"
+liquidi = "C stime comuni agli anni Sessanta"
+"liquidi.serbatoio_l" = "A 18,5 galloni: Car and Driver, marzo 1968, e Cars, giugno 1969"
+"liquidi.acqua_l" = "A 18,6 quarti: Cars, giugno 1969"
+prove = "A due sorelle del 1968 che non vanno d'accordo, e l'intervallo le comprende: una prova della Ram Air III a quattro marce del 1969 con ponte e gomme dichiarati non l'ho trovata. Car and Driver, marzo 1968, Firebird 400 HO: stessa potenza dichiarata, ponte 3,55 e Firestone F70-14 come la nostra, ma Turbo Hydra-Matic, dischi e 3.550 libbre: 5,5 s; 14,2 s a 100,3 miglia/h; parziali 2,7 s a 40, 5,5 a 60, 9,4 a 80, 14,1 a 100 (la simulazione: 4,2, 7,0, 10,5, 15,4). Non sono nella scheda: lo 0–40 in 2,7 s chiede alle gomme di serie una presa di circa 1,25, che qui nessuna gomma da strada ha. Lo stacco è più lento, poi dai 40 ai 100 l'auto fa quello della rivista: https://over-drive-magazine.com/wp-content/uploads/2024/05/1968-03-CD-Six-Sporty-Cars-Firebird-1-12.pdf . A Motor Trend, gennaio 1968, 400 HO automatica con un ponte più lungo (25 miglia/h ogni mille giri, circa 3,0), F70-14, 3.740 libbre e due persone: 7,6 s; 15,4 s a 93: https://over-drive-magazine.com/wp-content/uploads/2024/05/1968-01-MT-1968-Six-Sporty-Cars-Test-1-16-Firebird.pdf . B Sports Car Graphic, aprile 1969, 400 da 335 CV, ponte e gomme non detti: 6,5 s; 14,3 s a 101,7, citata da https://www.musclecarfacts.com/pontiac-firebird/410-1969-firebird/ . Fuori dall'intervallo, per i ponti corti: Hot Rod, marzo 1968, Ram Air a quattro marce strette con il 4,11 (6,0 s; 13,79 s a 106,38): https://over-drive-magazine.com/wp-content/uploads/2024/05/1968-03-HR-Ram-Air-Firebird-Test-1-2.pdf ; Cars, giugno 1968, Ram Air automatica con il 3,90 (14,19 s a 101,12 di serie): https://over-drive-magazine.com/wp-content/uploads/2024/05/1968-06-HPC-1968-Royal-Pontiac-Firebird-400-Test-1-6.pdf"
+"prove.frenata_60_piedi" = "A Motor Trend, marzo 1969, Firebird 350 con tamburi e servofreno, F70-14: https://over-drive-magazine.com/wp-content/uploads/2024/05/1969-03-MT-Pony-Car-Comparison-1-12.pdf"

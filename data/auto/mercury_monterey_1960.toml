@@ -1,0 +1,140 @@
+[auto]
+nome = "Monterey"
+marca = "Mercury"
+allestimento = "hardtop coupé «Cruiser», Marauder 383 da 280 CV a richiesta, Merc-O-Matic, ponte 2,91, sterzo senza servo, riscaldamento e radio"
+anno = 1960
+indice = 87
+
+[motore]
+sigla = "V8 383 MARAUDER"
+cilindrata_cc = 6281
+cilindri = 8
+compressione = 8.5
+potenza_hp = 280
+potenza_giri = 4200
+coppia_lbft = 405
+coppia_giri = 2200
+resa = 0.60
+inerzia_kgm2 = 0.32
+minimo_giri = 475
+massimo_giri = 4800
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.40, 1.46, 1.00]
+retromarcia = 2.00
+ponte = 2.91
+rendimento = 0.90
+tempo_cambiata_s = 0.55
+stallo_giri = 1700
+moltiplicazione = 2.1
+cambiate_giri = [4000, 3900]
+parte_in = 2
+
+[telaio]
+massa_kg = 1950
+ripartizione_ant = 0.55
+passo_mm = 3200
+carreggiata_ant_mm = 1524
+carreggiata_post_mm = 1524
+baricentro_mm = 580
+lunghezza_mm = 5568
+larghezza_mm = 2070
+altezza_mm = 1417
+sbalzo_ant_mm = 865
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.5
+barra_n_mm = 4.5
+compressione_ns_m = 900
+estensione_ns_m = 2000
+corsa_mm = 100
+centro_rollio_mm = 35
+antiaffondamento = 0.15
+cedevolezza_gradi_kn = 0.26
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.5
+compressione_ns_m = 820
+estensione_ns_m = 1850
+corsa_mm = 110
+centro_rollio_mm = 285
+antiaffondamento = 0.30
+sterzata_rollio = 0.06
+
+[gomme]
+misura = "8.00-14"
+tipo = "tele incrociate"
+raggio_mm = 330
+carico_nominale_n = 6000
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.72
+ripartizione_ant = 0.56
+massa_ant_kg = 10
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.38
+portanza_ant = 0.16
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 29.1
+angolo_massimo_gradi = 35
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 19.9
+termostato_c = 80
+ebollizione_c = 116
+olio_minimo_bar = 0.9
+olio_valvola_bar = 3.4
+
+[fonti]
+motore = "B 280 CV a 4.200 giri, 405 libbre-piede a 2.200, 8,5 a uno, 4,30 x 3,30 pollici, doppio corpo: https://carnut.com/specs/gen/merc60.html . Cavalli, coppia, compressione, alesaggio e corsa sono anche nel dépliant della casa (A), modulo M60-101, ultima pagina: https://oldcarbrochures.org/United%20States/Mercury/1960%20Mercury/album1/1960_Mercury_Brochure-25.jpg"
+"motore.resa" = "C tarata sul quarto di miglio di una sorella, la Montclair con il 430 da 310 CV provata da Motor Trend: 17,7 s a 76 miglia/h, 12,0 s da 0 a 60 (B, da https://auto.howstuffworks.com/1960-mercury.htm , letto solo nel riassunto di una ricerca). La simulazione di quell'auto, 2.025 chili stimati e ponte 2,91, fa 17,7 s a 78 miglia/h e 10,8 s sullo 0-60: per scendere a 76 servirebbe circa 0,56, sotto il minimo che il gioco accetta"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore; come il 413 dell'Imperial"
+"motore.minimo_giri" = "C stima, a leva innestata"
+"motore.massimo_giri" = "C stima: punterie idrauliche (A, dépliant) e regime di potenza basso"
+trasmissione = "A Merc-O-Matic a cinque posizioni, a richiesta sulla Monterey, e ponte 2,91 con il 383: dépliant, ultima pagina; che il 2,91 sia di serie e il 2,71 a richiesta lo dice https://www.mercurystuff.com/1960-mercury-vehicle-identification.html (B). A mano il 383 non c'era"
+"trasmissione.rapporti" = "B 2,40 / 1,46 / 1 e retromarcia 2,00 del Merc-O-Matic del 1958: https://over-drive-magazine.com/2026/08/06/1958-mercury-fact-sheet/ . Che nel 1960 fossero gli stessi è una deduzione"
+"trasmissione.parte_in" = "B nel 1958 la prima entrava solo a tutto gas (stessa pagina di Over-Drive); la partenza in prima a gas parziale era del Multi-Drive"
+"trasmissione.cambiate_giri" = "C stima, poco sotto il regime di potenza"
+"trasmissione.stallo_giri" = "C stima, fra il convertitore del 352 e quello del 390, come la moltiplicazione"
+"trasmissione.rendimento" = "C regola comune degli automatici; il tempo di cambiata è mezzo decimo più lungo, una stima per la gamma singola"
+telaio = "A passo 126,0 pollici, carreggiate 60,0 davanti e dietro, lunghezza 219,2, larghezza 81,5: dépliant, ultima pagina, misure della quattro porte senza montante"
+"telaio.altezza_mm" = "A 55,8 pollici a carico: dépliant, che per la quattro porte dà due valori, 55,8 e 56,1. Della due porte non ho trovato una misura a parte"
+"telaio.massa_kg" = "C somma: 3.985 libbre di listino per la hardtop coupé (B, https://www.conceptcarz.com/s9570/mercury-monterey.aspx ), che sono di spedizione e con il 312, più circa 180 per il 383 e l'automatico, 120 di benzina e 20 fra radio e riscaldamento: circa 4.300. Il progetto del parco diceva 4.100. A confronto, la Montclair di listino, 430 e automatico compresi, ne pesa almeno 4.253 (carnut.com)"
+"telaio.ripartizione_ant" = "C stima: il V8 MEL è uno dei più pesanti dell'epoca, ma dietro l'asse c'è un metro e mezzo di baule"
+"telaio.baricentro_mm" = "C stima, come l'Imperial"
+"telaio.sbalzo_ant_mm" = "C misurato sui due profili del dépliant, che danno 85 e 88 centimetri"
+sospensioni_ant = "C stime; lo schema è del dépliant (A): bracci inclinati all'indietro, giunti sferici con il teflon, molle elicoidali, geometria contro l'affondamento e barra"
+sospensioni_post = "C stime; lo schema è del dépliant (A): balestre divergenti a sei foglie da 60 x 2,5 pollici, senza barra"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta (0,85 / 0,87)"
+"gomme.misura" = "A 8.00 x 14: dépliant; che siano quelle della Monterey lo dice carnut.com (B)"
+"gomme.raggio_mm" = "B dai 777 giri per miglio della stessa misura sulla Thunderbird del 1961"
+freni = "A tamburi da 11 pollici con le costole, autoregolanti, ceppi larghi 3 davanti e 2,5 dietro, 233,1 pollici quadrati, servofreno solo a richiesta: dépliant"
+"freni.decelerazione_g" = "C presa dalla Thunderbird del 1961, che ha tamburi uguali: per la Mercury non ho trovato nessuna frenata misurata"
+"freni.ripartizione_ant" = "C stima, come le masse dei tamburi"
+aerodinamica = "C area 0,81 per larghezza per altezza; Cx e portanza stimati, il Cx uguale a quello ricavato per la Thunderbird"
+sterzo = "A 29,1 a uno in tutto, senza servo, per la Monterey; 20,5 con il servo a richiesta: dépliant. Angolo stimato (C)"
+liquidi = "A 20 galloni di benzina e 20 quarti d'acqua senza il riscaldamento, più uno per lui: dépliant. Il raffreddamento a tre stadi non è simulato"
+"liquidi.termostato_c" = "C stima, come il tappo"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "B da 45 a 55 libbre: carnut.com"
+prove = "B nessuna prova d'epoca della Monterey 383, quindi i tempi non stanno in [prove]. L'unica trovata del 1960 è della Montclair con il 430: vedi la voce sulla resa. Per quella, Motor Trend con la gamma D-2, che parte in seconda, misurò 13,1 s e 18,6 s a 75 miglia/h. Motor Life provò una Montclair nel marzo 1960, ma non sono riuscito a leggerla"

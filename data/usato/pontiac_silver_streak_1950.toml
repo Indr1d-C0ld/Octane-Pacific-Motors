@@ -1,0 +1,162 @@
+# Pontiac Chieftain Silver Streak Eight Sedan Coupe 1950, otto in linea 268 e tre marce. Fascia: grado B, dal progetto del parco; difetti e stranezze: grado C, da officina.
+# L'annuncio dello smanettone è l'esemplare da 3.100 dollari di Street Rod: qui li spiega con il 389 425-A, la T-10, il telaio scatolato e il resto. Il testo è nostro.
+versione = 1
+fascia = [200, 900]
+rarita = 2
+km = [90000, 220000]
+
+[[difetto]]
+id = "testata_soffia"
+nome = "SOFFIA FRA DUE CILINDRI"
+zona = "cofano"
+segno = "Togliendo la candela tre e la candela quattro si trovano bagnate tutt'e due, le altre sei sono asciutte."
+testo = "La guarnizione ha ceduto nel ponte stretto fra tre e quattro. Rame nuovo, e la testa va serrata in tre riprese."
+costo = 70
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.93", "motore.compressione * 0.94"]
+
+[[difetto]]
+id = "testata_imbarcata"
+nome = "TESTA IMBARCATA"
+zona = "cofano"
+segno = "Sul bordo del coperchio di ghisa sei bulloni sono lucidi e nuovi, gli altri hanno vent'anni."
+testo = "Scaldata, raffreddata in fretta e tirata a forza. Ottanta centimetri di ghisa a banana: si spiana, se basta lo spessore."
+costo = 130
+cambia = ["motore.potenza_hp * 0.92", "liquidi.radiatore * 0.80"]
+attrezzo = "compressimetro"
+
+[[difetto]]
+id = "tubo_acqua"
+nome = "CANALE DELL'ACQUA MARCIO"
+zona = "prova"
+segno = "Dopo dieci minuti la vernice del blocco, in fondo contro la paratia, comincia a odorare di stufa."
+testo = "La canna forata che bagna i cilindri di coda si è sciolta nella ruggine. Il sette e l'otto bollono da soli."
+costo = 45
+cambia = ["liquidi.radiatore * 0.68", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "valvole_incollate"
+nome = "VALVOLE PIGRE"
+zona = "prova"
+segno = "A freddo va a sette, poi a uno schiocco del carburatore torna a otto e fa finta di niente."
+testo = "Uno stelo resta impastato nella guida finché non si scalda. Si smonta, si pulisce, e si butta l'olio di prima."
+costo = 55
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.96"]
+
+[[difetto]]
+id = "perni_secchi"
+nome = "PERNI MAI INGRASSATI"
+zona = "sotto"
+segno = "Spingendo il paraurti in giù, davanti si sente un cigolio da cancello e il muso risale in due tempi."
+testo = "Quattro ingrassatori tappati di vernice, e dietro la vernice filetti mangiati. Si rifà il muso, un lato per volta."
+costo = 62
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.6", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "longheroni_coda"
+nome = "TELAIO MANGIATO IN CODA"
+zona = "sotto"
+segno = "L'attacco posteriore della balestra sinistra sta due dita più in alto del destro, e intorno c'è pece fresca."
+testo = "Il longherone è diventato sfoglia dove si ferma il fango. Si taglia, si salda un pezzo sano, si dà il nero vero."
+costo = 85
+cambia = ["sospensioni_post.sterzata_rollio + 0.03", "sospensioni_post.molla_n_mm * 0.90"]
+attrezzo = "torcia"
+
+[[difetto]]
+id = "seconda_salta"
+nome = "ESCE LA SECONDA"
+zona = "dentro"
+segno = "Chi vende tiene una mano sulla leva per tutta la discesa e dice che è un'abitudine."
+testo = "Denti smussati e molla stanca: sotto rilascio il cambio torna in folle. Un ingranaggio, una sfera e una serata."
+costo = 58
+cambia = ["trasmissione.tempo_cambiata_s * 1.5", "trasmissione.rendimento * 0.96"]
+
+[[difetto]]
+id = "strisce_finte"
+nome = "MUSO RIFATTO"
+zona = "fuori"
+segno = "Le cinque strisce del cofano, viste di fronte, puntano mezzo dito a sinistra della calandra."
+testo = "Ha preso qualcosa di fermo e il cofano viene da un'altra. Si rimette in squadra la traversa, poi si riallinea tutto."
+costo = 75
+cambia = ["sterzo.rapporto * 1.05", "aerodinamica.cx * 1.03"]
+
+[[normale]]
+zona = "fuori"
+segno = "La testa sul cofano, di notte, diventa arancione appena si accendono i fari."
+testo = "È plastica d'ambra con una lampadina dentro: un accessorio, o la fortuna di chi l'ha. Non è un corto circuito."
+
+[[normale]]
+zona = "fuori"
+segno = "Sul baule ci sono le stesse cinque righe cromate del cofano, e finiscono sulla maniglia senza andare da nessuna parte."
+testo = "Le Silver Streaks sono la firma della casa dal 1935. Se ne manca una, quella sì che è costata un tamponamento."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore è acceso, e per esserne certi bisogna guardare la ventola."
+testo = "Otto cilindri in fila si bilanciano da soli. Se al minimo lo senti bene, allora c'è da preoccuparsi."
+
+[[normale]]
+zona = "cofano"
+segno = "Sopra la testata non c'è nessun coperchio delle valvole: solo ghisa piatta e otto candele in piedi."
+testo = "Le valvole stanno di lato, nel blocco, dietro due sportelli bassi. Di sopra non c'è niente da coprire."
+
+[[normale]]
+zona = "prova"
+segno = "In terza si scende fino al passo d'uomo e si riparte schiacciando, senza che il motore batta un colpo."
+testo = "La coppia massima arriva a 1.800 giri. Molti proprietari usano la prima solo per uscire dal garage."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra il radiatore e la paratia non avanza spazio nemmeno per una mano."
+testo = "L'otto in linea è lungo quasi quanto il cofano. È il motivo per cui il cofano è lungo così."
+
+[[normale]]
+zona = "dentro"
+segno = "Per mettere in moto si gira la chiave e poi si cerca un pulsante, che non sta accanto alla chiave."
+testo = "Accensione e avviamento sono due gesti separati, come su mezza produzione del 1950. Ci si abitua in un giorno."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "CHIEFTAIN '50. Le strisce sono sue, il 389 Tri-Power no. Quattro marce, telaio chiuso. 3100, e niente giri di prova."
+stato = [0.82, 0.97]
+storia = "Quattro inverni in un garage di Fontana. Le ricevute stanno in una scatola di scarpe, numero quarantasei."
+colore = "smeraldo_candy"
+pezzi = { monoblocco = "389 425-A", arretrato = "SUPPORTI FATTI IN CASA", scarico = "QUATTRO PIÙ QUATTRO", radiatore = "MASSA A QUATTRO FILE", frizione = "UNDICI POLLICI", cambio = "QUATTRO MARCE T-10", ponte = "3,64", differenziale = "SAFE-T-TRACK", gomme = "TIGER PAW DEL '66", ruote = "OTTO DADI KELSEY-HAYES", freni = "DODICI E SERVOFRENO", assetto = "MOLLE PER IL V8", ammortizzatori = "KONI ROSSI", rollio = "LONGHERONI SCATOLATI" }
+stile = { penne = "FOGLIA D'ORO", ruote_vestite = "ALETTATE ARGENTO", interni = "ROTOLI AVORIO", volante = "BANJO CROMATO" }
+prezzo = 3100
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Pontiac otto del '50, lasciata qui in pegno per un conto mai pagato. Il conto era di 240 dollari. Parliamone."
+stato = [0.40, 0.68]
+storia = "Tre anni nel cortile di un'officina di Colton, sotto un telo che proteggeva soprattutto i gatti."
+colore = "grigio_warwick"
+pezzi = { radiatore = "TUBO D'OTTONE NUOVO", scarico = "MARMITTA DRITTA" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Pontiac Chieftain 1950, otto cilindri. Mio marito diceva che non si sentiva. Nemmeno lui, negli ultimi anni."
+stato = [0.58, 0.88]
+storia = "Un solo intestatario. Sul sedile di dietro non si è mai seduto nessuno: c'è ancora la carta."
+colore = "bordeaux_parma"
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "'50 PONTIAC Silver Streak Eight, coupé, radio e riscaldatore. Presa in permuta oggi, venduta domani: passate stasera."
+stato = [0.35, 0.66]
+storia = "Ritirata tre volte dallo stesso salone di Riverside, ogni volta a un prezzo più basso."
+colore = "blu_skylark"
+stile = { fascia = "PANNA" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "PONTIAC 1950. Tira in terza anche con il carrettino delle arance. Beve olio, ma glielo compro all'ingrosso."
+stato = [0.20, 0.48]
+storia = "Diciotto raccolti a Redlands. Nel baule si trovano ancora foglie, e una volta un'arancia."
+colore = "verde_tarragon"
+
+[[annuncio]]
+chi = "maestra"
+testo = "Cedo Pontiac coupé del 1950, sempre guidata entro i limiti. Ha portato a scuola me e, il venerdì, tutto il coro."
+stato = [0.52, 0.80]
+storia = "Quindici anni fra casa, scuola e chiesa. In terza dal secondo giorno, in prima solo a settembre."
+colore = "avorio_san_pedro"
