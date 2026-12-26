@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(octane VERSION 0.4.0 LANGUAGES CXX)
+project(octane VERSION 0.5.0 LANGUAGES CXX)
 
 # Motore di OCTANE. Struttura ripresa da Prizrak e da melchior-688:
 #   nucleo       simulazione deterministica a passo fisso, senza SDL né grafica

@@ -1,7 +1,7 @@
 OCTANE · Pacific Motors @V@
 ===========================
 
-Simulatore di auto americane d'epoca in pixel art a 256 colori: 46 auto, 47 rivali,
+Simulatore di auto d'epoca in pixel art a 256 colori: 52 auto, 53 rivali,
 cinque posti dove correre, un'officina per ogni modello. Funziona senza rete e non
 ha bisogno di altri file. I testi del gioco sono in italiano.
 
@@ -11,6 +11,7 @@ Una partita comincia nel garage, con una Mustang del 1965, una Ford del 1932 e 9
   Frecce o WASD      gas, freno e sterzo
   Q, E               marcia sotto, marcia sopra
   Spazio, Maiusc     freno a mano, frizione
+  T, Y               sulla Bronco: quattro ruote motrici e ridotte
   V                  da dietro, abitacolo, di fianco
   F1                 aiuti alla guida: Turismo, Sportivo, Esperto
   F10                comandi: tastiera e pad si cambiano tutti

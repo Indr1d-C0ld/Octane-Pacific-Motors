@@ -46,10 +46,10 @@ Maintainer: Indr1d-C0ld <102763446+Indr1d-C0ld@users.noreply.github.com>
 Installed-Size: $(du -sk "$T/usr" | cut -f1)
 Depends: $DIP
 Homepage: https://github.com/Indr1d-C0ld/Octane-Pacific-Motors
-Description: simulatore di auto americane d'epoca in pixel art
- Quarantasei auto dal 1932 al 1969, ognuna con la sua scheda tecnica, i suoi
+Description: simulatore di auto d'epoca in pixel art
+ Cinquantadue auto dal 1932 al 1969, ognuna con la sua scheda tecnica, i suoi
  interni e la sua officina. Quarto di miglio, strada di montagna, salita con
- dosso, canale dell'Acquedotto e Passo Alto di notte, contro quarantasette
+ dosso, canale dell'Acquedotto e Passo Alto di notte, contro cinquantatré
  rivali.
  .
  Grafica a 960x540 e 256 colori, testi in italiano.
