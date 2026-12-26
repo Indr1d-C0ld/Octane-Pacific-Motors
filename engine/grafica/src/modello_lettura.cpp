@@ -13,13 +13,13 @@ const std::map<std::string, Materia> NOMI_MATERIA{
     {"vernice", Materia::vernice}, {"vernice2", Materia::vernice2}, {"cromo", Materia::cromo}, {"vetro", Materia::vetro}, {"nero", Materia::nero},
     {"griglia", Materia::griglia}, {"faro", Materia::faro}, {"rosso", Materia::rosso}, {"ambra", Materia::ambra}, {"retromarcia", Materia::retromarcia},
     {"targa", Materia::targa}, {"piega", Materia::piega}, {"fuga", Materia::fuga}, {"tela", Materia::tela}, {"pelle", Materia::pelle},
-    {"legno", Materia::legno}, {"stoffa", Materia::stoffa}, {"incarnato", Materia::incarnato}, {"livrea", Materia::livrea}, {"fianchi", Materia::fianchi}};
+    {"legno", Materia::legno}, {"stoffa", Materia::stoffa}, {"incarnato", Materia::incarnato}, {"livrea", Materia::livrea}, {"fianchi", Materia::fianchi}, {"aperto", Materia::aperto}};
 
 [[noreturn]] void errore(const std::string& file, const std::string& che) { throw std::runtime_error(file + ": " + che); }
 
 }  // namespace
 
-ModelloAuto ModelloAuto::carica(const std::string& percorso) {
+ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
     toml::table t;
     try {
         t = toml::parse_file(percorso);
@@ -74,6 +74,21 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
     if (std::none_of(m.colori.begin(), m.colori.end(), [&](const auto& c) { return c.first == m.colore; })) errore(percorso, "colore non è fra i colori");
     if (const auto* c = t["seconda_tinta"].as_array(); c && c->size() == 3)
         for (std::size_t i = 0; i < 3; ++i) m.seconda[i] = static_cast<std::uint8_t>((*c)[i].value_or(0));
+    const auto tinta = [&](const char* k) {
+        const auto* c = t[k].as_array();
+        if (!c || c->size() != 3) errore(percorso, std::string(k) + ": servono rosso, verde e blu");
+        return Rgb{static_cast<std::uint8_t>((*c)[0].value_or(0)), static_cast<std::uint8_t>((*c)[1].value_or(0)), static_cast<std::uint8_t>((*c)[2].value_or(0))};
+    };
+    if (t.contains("capote")) m.scoperta = true, m.capote = tinta("capote");
+    if (t.contains("sedili")) m.sedili = tinta("sedili");
+    // «quando»: segni e tubi che ci sono solo a capote su, o solo a capote giù
+    const auto adesso = [&](const toml::table& g, const char* cosa) {
+        if (!g.contains("quando")) return true;
+        const std::string q = g["quando"].value_or(std::string{});
+        if (q != "su" && q != "giu") errore(percorso, std::string(cosa) + ": «quando» è su o giu");
+        if (!m.scoperta) errore(percorso, std::string(cosa) + ": «quando» vale solo per chi ha una capote");
+        return (q == "su") == come.capote;
+    };
     if (const auto* a = t["linea"].as_array())
         for (const auto& e : *a) {
             const auto& g = *e.as_table();
@@ -95,6 +110,7 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
     if (const auto* a = t["segno"].as_array())
         for (const auto& e : *a) {
             const auto& g = *e.as_table();
+            if (!adesso(g, "segno")) continue;
             Segno s;
             const std::string vista = g["vista"].value_or(std::string{"lato"}), mat = g["materia"].value_or(std::string{"fuga"});
             const std::map<std::string, Segno::Vista> viste{{"lato", Segno::lato}, {"sopra", Segno::sopra}, {"fronte", Segno::fronte}, {"retro", Segno::retro}};
@@ -129,6 +145,7 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
     if (const auto* a = t["tubo"].as_array())
         for (const auto& e : *a) {
             const auto& g = *e.as_table();
+            if (!adesso(g, "tubo")) continue;
             std::vector<V3> asse;
             for (const auto& q : *g["asse"].as_array()) {
                 const auto& c = *q.as_array();
@@ -147,7 +164,7 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso) {
             }
         }
     m.maglia_ruota();
-    m.arreda();
+    m.arreda(come.guida);
     return m;
 }
 

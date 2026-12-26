@@ -1,0 +1,154 @@
+# Oldsmobile Super 88 Club Coupe 1952, Rocket 303 a quattro corpi e Hydra-Matic. Fascia e rarità dal progetto del parco (C); difetti da conoscenza generale: grado C.
+# Hanno una fonte (A, questionario AMA 1952 e dépliant): selettore senza Park, sei volt, parabrezza curvo in un pezzo, balestre dietro, filtro a portata totale, 7.60-15.
+# L'annuncio di chi smanetta è l'esemplare da 2.055 dollari di Street Rod: qui li spiega con il 324, due quadricorpi e la Hydro. Il testo è nostro.
+versione = 1
+fascia = [250, 1200]
+rarita = 4
+km = [90000, 205000]
+
+[[difetto]]
+id = "punterie_morchia"
+nome = "PUNTERIE BLOCCATE"
+zona = "cofano"
+segno = "Un ticchettio regolare viene da sotto un coperchio solo, a sinistra, e con il motore caldo resta uguale."
+testo = "La morchia ha incollato due pistoncini idraulici: quelle valvole aprono a metà. Si smonta, si lava, si rimonta."
+costo = 52
+cambia = ["motore.potenza_hp * 0.94", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "baule_marcio"
+nome = "FONDO DEL BAULE MARCIO"
+zona = "dentro"
+segno = "Sollevando il tappetino accanto alla ruota di scorta si vede un pezzo di giornale, e sotto il giornale l'asfalto."
+testo = "L'acqua entra dalla guarnizione, scende negli angoli e non esce più. Due pezze di lamiera e una guarnizione nuova."
+costo = 70
+
+[[difetto]]
+id = "secondarie_ferme"
+nome = "DUE BOCCHE CHIUSE"
+zona = "prova"
+segno = "Schiacciando fino in fondo il rumore resta quello di prima, e la spinta pure: l'ultimo dito di pedale è vuoto."
+testo = "Gli alberini dietro sono incollati dalla vernice della benzina. Da anni qualcuno guidava un doppio corpo senza saperlo."
+costo = 34
+cambia = ["motore.potenza_hp * 0.89", "motore.ritardo_gas_s * 1.15"]
+
+[[difetto]]
+id = "tubo_forato"
+nome = "MARMITTA SFONDATA"
+zona = "sotto"
+segno = "Una fascetta da idraulico stringe una lattina di fagioli aperta, e tutt'intorno la lamiera è nera."
+testo = "Con un tubo solo per otto cilindri la condensa lavora in fretta. Linea nuova, e la lattina torna in dispensa."
+costo = 42
+cambia = ["motore.resa * 0.96"]
+
+[[difetto]]
+id = "balestra_crepata"
+nome = "FOGLIA SPEZZATA"
+zona = "sotto"
+segno = "Vista da dietro pende verso il marciapiede, e da quella parte luccica una riga di metallo nuovo, sottile come un filo."
+testo = "Una delle cinque ha ceduto vicino al bullone centrale. Le altre quattro fanno gli straordinari, e in curva si sente."
+costo = 46
+cambia = ["sospensioni_post.molla_n_mm * 0.88", "sospensioni_post.sterzata_rollio + 0.02", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "fanali_stucco"
+nome = "PARAFANGHI RIFATTI"
+zona = "fuori"
+segno = "La cresta che finisce nella luce rossa è diritta a destra e un po' ondulata a sinistra, come fatta con le dita."
+testo = "Sotto la pinna l'acqua ristagna e buca. Qui hanno riempito con la pasta: va tagliato, saldato e riverniciato."
+costo = 88
+attrezzo = "calamita"
+
+[[difetto]]
+id = "compressione_bassa"
+nome = "GUARNIZIONE TRAFILATA"
+zona = "cofano"
+segno = "Sul bordo fra testa e blocco, in mezzo, c'è una traccia chiara e secca, larga come una moneta."
+testo = "Due cilindri vicini si scambiano i gas. Il Rocket gira lo stesso, ma con sei cavalli di buona volontà e due di scorta."
+costo = 64
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "paraolio_cambio"
+nome = "HYDRA-MATIC CHE PERDE"
+zona = "prova"
+segno = "Dopo dieci minuti, passando da ferma in retromarcia, aspetta due secondi buoni e poi parte con una spallata."
+testo = "Il livello è basso di tre litri: finiscono tutti sul vialetto. Paraolio nuovi, dischi puliti e undici litri freschi."
+costo = 95
+cambia = ["trasmissione.tempo_cambiata_s * 1.5", "trasmissione.rendimento * 0.95"]
+
+[[normale]]
+zona = "prova"
+segno = "Mettendo la leva su S il motore resta alto di giri e non passa più di marcia, anche a cinquanta miglia."
+testo = "È la gamma da salita: tiene fuori la quarta fin verso le settanta. Rimessa su DR, torna a sonnecchiare."
+
+[[normale]]
+zona = "prova"
+segno = "In fondo al pedale il motore cambia voce, da un borbottio a un risucchio cupo, tutto in un momento."
+testo = "Si aprono le altre due bocche del quadricorpo. Se si sente, funzionano: preoccuparsi quando non si sente."
+
+[[normale]]
+zona = "dentro"
+segno = "Cinque posizioni sull'indice del cambio, e l'ultima in fondo, per parcheggiare, è la retromarcia."
+testo = "Il Park sulla Hydra-Matic non c'è ancora. A motore spento la R blocca il ponte, e così la si lascia in discesa."
+
+[[normale]]
+zona = "cofano"
+segno = "Attaccando il caricabatterie moderno la lancetta va subito a fondo scala."
+testo = "L'impianto è a sei volt, come usciva da Lansing. Con i dodici si bruciano le lampadine, non è un guasto della dinamo."
+
+[[normale]]
+zona = "sotto"
+segno = "Il ponte non ha bracci né puntoni: è appeso soltanto a due pacchi di foglie."
+testo = "Dal 1951 la Super 88 ha le balestre, che reggono, spingono e frenano da sole. Le spirali erano della vecchia 88."
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote dietro sembrano più piccole di quelle davanti, tanto il parafango le copre."
+testo = "Sono uguali: è il taglio del passaruota che è basso. Per cambiare una gomma si alza la cassa e si lascia pendere il ponte."
+
+[[normale]]
+zona = "fuori"
+segno = "Il cromo dei paraurti è più opaco di quello di una macchina del '50, e a tratti ha un velo azzurrino."
+testo = "Nel 1952 il nichel andava alla Corea e il cromo si stendeva sottile, con una vernice trasparente sopra. È il suo."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "SUPER 88 '52: motore 324, due quadricorpi, Hydro da pista, tubolari. Ho speso il doppio. 2055, e la prova la guido io."
+stato = [0.76, 0.95]
+storia = "Quattro inverni di lavoro in un box di Glendale. Le ricevute stanno in una scatola di scarpe, numero 46."
+colore = "granata_regent"
+pezzi = { monoblocco = "324 DELLA 98 DEL '56", aspirazione = "OFFENHAUSER A DUE", scarico = "HEDMAN TUBOLARI", accensione = "PUNTINE DOPPIE", cambio = "HYDRO DA STRISCIA", ponte = "3,64", balestre = "TRACTION MASTER", ruote = "FIESTA A TRE RAZZE" }
+stile = { tetto = "CREMA CANTO", interni = "ROTOLI BORDEAUX", volante = "DELUXE A DUE TONI", cerchi = "GIROSCOPI FIESTA" }
+prezzo = 2055
+
+[[annuncio]]
+chi = "vedova"
+testo = "Oldsmobile del 1952, verde, di mio marito. Sempre in garage. Dentro c'è ancora la sua carta stradale, e vorrei tenerla."
+stato = [0.66, 0.92]
+storia = "Una vacanza l'anno, sempre nello stesso posto: lo dice la matita sulla cartina, ripassata sedici volte."
+colore = "verde_glade"
+
+[[annuncio]]
+chi = "piazzista"
+testo = "OLDS SUPER 88 '52, coupé, automatica, divani puliti. Mi ha venduto più aspirapolvere lei di me. Gomme quasi fresche."
+stato = [0.34, 0.64]
+storia = "Trecento miglia al giorno fra Bakersfield e Santa Ana, con il baule carico di campioni."
+colore = "grigio_dove"
+stile = { interni = "NERO DA RAPPRESENTANTE", fascia = "NERA" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Super 88 del '52 intera. La gente ci viene per il ponte e per le coppe. Prima che la smontino, la do a chi la guida."
+stato = [0.15, 0.42]
+storia = "Entrata nel recinto nel '66 per una multa mai pagata. Uscirne costa meno della multa."
+
+[[annuncio]]
+chi = "padre"
+testo = "Olds coupé '52, il motore va fin troppo. Mio figlio ha preso tre multe in un mese: ora prende l'autobus."
+stato = [0.46, 0.74]
+storia = "Comprata per insegnargli la prudenza. Il filtro è cromato, e nessuno in casa sa come sia successo."
+colore = "blu_serge"
+pezzi = { bocche = "CAMMA RIFILATA", scarico = "DUE LINEE IN ACCIAIO" }
+stile = { specchietto = "DADI ROSSI" }

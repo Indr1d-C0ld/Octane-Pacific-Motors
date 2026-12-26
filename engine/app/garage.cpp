@@ -272,10 +272,18 @@ void Garage::aiuto(Tela& t, const std::string& s) {
     else legenda_->riga(t, W / 2, 527, s, tinta::GRIGIO, Allinea::centro);
 }
 
-void Garage::incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua, int zero_acqua, bool dall_alto) {
+int Garage::a_terra(int y, int gradino, float gradi, int fondo) const {
+    const auto s = sprite_->scegli(false, gradi, scala_sprite::misura(gradino));
+    int sotto = 0;
+    const auto& ruote = s.vista->ruote();
+    for (std::size_t i = 1; i < ruote.size(); ++i) sotto = std::max(sotto, ruote[i].h - ruote[i].ay);   // la prima è l'ombra, che può uscire
+    return std::min(y, fondo - sotto);
+}
+
+void Garage::incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua, int zero_acqua) {
     const Tipo& tipo = *auto_().tipo;
     const float misura = scala_sprite::misura(gradino), rad = gradi * static_cast<float>(PI) / 180, ca = std::cos(rad), sa = std::sin(rad);
-    const auto s = sprite_->scegli(dall_alto, gradi, misura);
+    const auto s = sprite_->scegli(false, gradi, misura);
     const auto bassa = ribasso(tipo.catalogo, m);
     const float becc = static_cast<float>((bassa[0] - bassa[1]) / tipo.scheda.telaio.passo), z = static_cast<float>(-0.5 * (bassa[0] + bassa[1]));
     Tinte segna = tinte_uguali();   // sul velo l'ombra resta un segno: la si stende a terra, non sotto le ruote sollevate
@@ -287,7 +295,7 @@ void Garage::incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int s
     p.y += std::round(std::min(1.0f, static_cast<float>(su) / 30.0f) * 0.065f * misura);
     incolla(velo_, *s.foglio, s.vista->ruote(cerchi(tipo.catalogo, m, stile_visto())), p, tinte_, segna);
     p.y = std::round(static_cast<float>(y) - (z + becc * 1.35f * ca) * misura), p.pende = std::clamp(-becc * sa, -0.08f, 0.08f);
-    incolla(velo_, *s.foglio, s.vista->scocca, p, tinte_, segna);
+    incolla(velo_, *s.foglio, s.vista->cassa(false, capote_su(tipo.catalogo, stile_visto())), p, tinte_, segna);
 
     if (su > 0) {   // l'ombra sotto un'auto alzata è una macchia morbida, più stretta man mano che sale
         const float a = static_cast<float>(s.vista->scocca.w) * (0.50f - 0.0008f * static_cast<float>(su)), b = 11;
@@ -348,12 +356,12 @@ void Garage::disegna_piazzale(Tela& t) {
         const Tinte sue = tinte_auto(palette_, x.tipo->modello, x.colore, VERNICE_B, x.veste(x.stile));
         Posa_sprite p;
         p.x = static_cast<float>(W - 14) - static_cast<float>(x.tipo->scheda.telaio.lunghezza) * misura / 2, p.y = SCENA + 264, p.scala = misura / v.misura;
-        incolla(t, *v.foglio, v.vista->ruote(x.ruote()), p, sue, ombra_), incolla(t, *v.foglio, v.vista->scocca, p, sue, ombra_);
+        incolla(t, *v.foglio, v.vista->ruote(x.ruote()), p, sue, ombra_), incolla(t, *v.foglio, v.vista->cassa(false, x.capote()), p, sue, ombra_);
     }
     const int lunga = I(tipo.scheda.telaio.lunghezza * scala_sprite::misura(0));
     const Vignetta& sagoma = sprite_->scegli(false, angolo_, scala_sprite::misura(0)).vista->scocca;   // tutta dentro lo schermo, anche la coda di un'Imperial
     const int cx = std::max(8 + sagoma.ax, std::min(590, W - 8 - sagoma.w + sagoma.ax));
-    incolla_auto(t, cx, SCENA + 334, 0, angolo_, 0, e.montati, &acqua_, SCENA);
+    incolla_auto(t, cx, a_terra(SCENA + 334, 0, angolo_), 0, angolo_, 0, e.montati, &acqua_, SCENA);
 
     const int dopo = doppio_.disegna(t, 18, 410, grande_scritto(tipo.modello.nome), tinta::AVORIO);
     if (partita_.rimessa.size() > 1) piccolo_.disegna(t, dopo + 14, 415, std::to_string(partita_.scelta + 1) + " DI " + std::to_string(partita_.rimessa.size()) + " IN RIMESSA", tinta::GRIGIO);

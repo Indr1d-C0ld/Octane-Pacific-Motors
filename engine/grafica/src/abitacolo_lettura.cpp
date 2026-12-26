@@ -52,7 +52,7 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     a.gruppo_ = rett(T["gruppo"]), a.cassetto_ = rett(T["cassetto"]), a.radio_ = rett(T["radio"]);
     a.plancia_ = T["plancia"].value_or(a.plancia_), a.gruppo_materia_ = T["gruppo_materia"].value_or(a.gruppo_materia_), a.scritta_ = T["scritta"].value_or(std::string{});
     a.sopra_ = T["sopra"].value_or(a.sopra_), a.sotto_ = T["sotto"].value_or(a.sotto_), a.dadi_ = T["dadi"].value_or(false) ? "rossi" : "";
-    a.statuina_x_ = T["statuina_x"].value_or(a.statuina_x_), a.specchio_in_piedi_ = T["specchio_in_piedi"].value_or(false);
+    a.statuina_x_ = T["statuina_x"].value_or(a.statuina_x_), a.specchio_in_piedi_ = T["specchio_in_piedi"].value_or(false), a.scoperta_ = T["scoperta"].value_or(false);
     if (const auto* o = T["occhio"].as_array(); o && o->size() == 3) a.occhio = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* o = T["esterno"].as_array(); o && o->size() == 3) a.esterno_ = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* l = T["leva"].as_array(); l && l->size() == 2) a.leva_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
@@ -74,6 +74,7 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
         if (voce == "pomello") a.pomello_ = come;
         if (voce == "dadi") a.dadi_ = come;
         if (voce == "statuina") a.statuina_ = come;
+        if (voce == "capote") a.capote_su_ = come == "su";
     }
     if (const auto* e = T["cupola"].as_array())
         for (const auto& n : *e) {

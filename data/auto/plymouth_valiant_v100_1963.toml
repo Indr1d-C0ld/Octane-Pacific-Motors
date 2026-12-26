@@ -1,0 +1,146 @@
+[auto]
+nome = "Valiant V-100"
+marca = "Plymouth"
+allestimento = "berlina a due porte, sei cilindri 225 da 145 hp a richiesta, tre marce al piantone, ponte 3,23"
+anno = 1963
+indice = 99
+
+[motore]
+sigla = "Slant Six 225"
+cilindrata_cc = 3682
+cilindri = 6
+compressione = 8.4
+potenza_hp = 145
+potenza_giri = 4000
+coppia_lbft = 215
+coppia_giri = 2400
+resa = 0.72
+inerzia_kgm2 = 0.20
+minimo_giri = 550
+massimo_giri = 4700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.95, 1.83, 1.00]
+retromarcia = 3.80
+ponte = 3.23
+rendimento = 0.93
+tempo_cambiata_s = 0.62
+frizione_nm = 380
+
+[telaio]
+massa_kg = 1213
+ripartizione_ant = 0.555
+passo_mm = 2692
+carreggiata_ant_mm = 1420
+carreggiata_post_mm = 1412
+baricentro_mm = 535
+lunghezza_mm = 4729
+larghezza_mm = 1768
+altezza_mm = 1359
+sbalzo_ant_mm = 815
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 15.8
+compressione_ns_m = 950
+estensione_ns_m = 2200
+corsa_mm = 85
+centro_rollio_mm = 55
+cedevolezza_gradi_kn = 0.28
+antiaffondamento = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.6
+compressione_ns_m = 900
+estensione_ns_m = 2050
+corsa_mm = 95
+centro_rollio_mm = 255
+antiaffondamento = 0.38
+sterzata_rollio = 0.035
+
+[gomme]
+misura = "6.50-13"
+tipo = "tele incrociate"
+raggio_mm = 302
+carico_nominale_n = 4600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 15.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.86
+ripartizione_ant = 0.60
+massa_ant_kg = 5.5
+massa_post_kg = 5
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.95
+portanza_ant = 0.13
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 28.7
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 68.0
+acqua_l = 12.3
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.9
+
+[prove]
+da_0_a_60_s = [13.0, 15.9]
+massima_mph = [93, 98]
+frenata_60_piedi = 156.5
+
+# AMA64 = questionario AMA «Valiant-Plymouth 1964» (giugno 1963 - gennaio 1964), stessa scocca della 1963: pagine lette in immagine da
+# https://hamtramck-historical.com/ama/1964AutomobileManufacturersAssociation-01.shtml . Il foglio del 1963 non l'ho trovato.
+# MT64 e CD64 = Motor Trend e Car and Driver, marzo 1964, Valiant Signet V8 273 a quattro marce, lette nelle scansioni di
+# https://over-drive-magazine.com/2026/08/15/1964-plymouth-valiant-fact-sheet/
+[fonti]
+motore = "A 145 hp a 4.000 giri e 215 libbre-piede a 2.400, alesaggio 3,40 e corsa 4,125 pollici, minimo a 550 giri: AMA64, foglio 2. Sono hp lordi SAE; stessi valori per il 1963 su Hagerty e automobile-catalog (B)"
+"motore.cilindrata_cc" = "A dal calcolo di alesaggio e corsa, 224,7 pollici cubi: AMA64"
+"motore.compressione" = "A 8,4 a uno: AMA64, foglio 2. Over-Drive riporta 8,2 per lo stesso 1964, e il progetto del parco anche: la differenza non tocca la simulazione"
+"motore.resa" = "C tarata, non a 0,80 come il 225 nel catalogo della Valiant del 1961: con 0,80 l'auto fa 11,7 s da 0 a 60, uno e mezzo meno di McCahill. La casa stessa, passando ai cavalli netti nel 1972, scese da 145 a 110 (0,76; B, slantsix.org letto nel riassunto di una ricerca). Con 0,72 torna una sorella simulata a parte, Dodge Dart 270 a quattro porte 1967, 225 automatica con ponte 2,93 e 3.730 libbre in prova (15,1 s, quarto in 19,3 s a 68,2 miglia/h: tabella di prove su forabodiesonly.com, B): 15,2 s, 20,0 s a 69,6. Le prove si contraddicono e 0,72 sta in mezzo: Lancer 225 a mano di Hot Rod 1/1961 (12,2 e 18,0 s) vuole 0,76-0,80, la familiare automatica di Motor Life 2/1961 (15,9 e 19,8 s) meno di 0,64"
+"motore.inerzia_kgm2" = "C stima, la stessa del 225 nel catalogo della Valiant 1961"
+"motore.massimo_giri" = "C stima: corsa lunga e punterie meccaniche, lo stesso 4.700 del 225 nel catalogo della Valiant 1961"
+trasmissione = "A 2,95 / 1,83 / 1,00, retromarcia 3,80, seconda e terza sincronizzate, leva al piantone: AMA64, foglio 16, tre marce con il 225. Il 3,22 in prima è solo del 170"
+"trasmissione.ponte" = "A 3,23 di serie con il manuale, 2,93 e 3,55 a richiesta: AMA64, foglio 1, e Over-Drive"
+"trasmissione.rendimento" = "C valore comune dei cambi a mano"
+"trasmissione.tempo_cambiata_s" = "C stima: tiranteria al piantone"
+"trasmissione.frizione_nm" = "C calcolata dal disco da 9,25 pollici e dalle 1.445 libbre di carico della molla (A, AMA64), con attrito 0,30"
+telaio = "A passo 106,0, carreggiate 55,9 e 55,6, altezza 53,5 pollici: AMA64, fogli 1 e 24. Uguali per il 1963 su conceptcarz (B)"
+"telaio.lunghezza_mm" = "B 186,2 pollici per il 1963, conceptcarz.com; nel 1964 erano 188,2 (A, AMA64)"
+"telaio.larghezza_mm" = "C 69,6 pollici, dal progetto del parco; AMA64 dà 70,1 per il 1964"
+"telaio.massa_kg" = "B ricavata: 2.670 libbre in ordine di marcia la V-100 due porte 170 del 1964 (A, AMA64, foglio 33), meno 30 perché il peso di spedizione del 1963 è 2.510 contro 2.540, più 15 per il 225 e 20 per il riscaldamento (A, stesso foglio): 2.675 libbre"
+"telaio.ripartizione_ant" = "A 1.470 + 15 + 20 libbre davanti e 1.200 dietro: AMA64, foglio 33"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "B 33,0 pollici nel 1964 (A, AMA64), tolto un pollice perché la 1963 è più corta di due"
+sospensioni_ant = "C smorzatori, corse e geometria stimati; barre di torsione, nessuna barra stabilizzatrice (A, AMA64)"
+"sospensioni_ant.molla_n_mm" = "A 90 libbre per pollice alla ruota, barra lunga 35,8 e grossa 0,83 pollici: AMA64, foglio 20"
+sospensioni_post = "C smorzatori, corse e geometria stimati; balestre asimmetriche senza barra (A, AMA64)"
+"sospensioni_post.molla_n_mm" = "B 105 libbre per pollice alla ruota con quattro foglie e 120 con le cinque della familiare (A, AMA64, foglio 21); con il 225 le foglie sono cinque: preso 112"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "A 6.50 x 13 a due tele, cerchio da 4,5 pollici, cinque colonnette su un cerchio di 4: AMA64, foglio 18"
+"gomme.raggio_mm" = "A dagli 847 giri per miglio a 50 miglia/h: AMA64, foglio 18. Car and Driver ne scrive 865"
+freni = "A duo-servo da 9 pollici, 153,5 pollici quadrati di guarnizione, 60% davanti: AMA64, foglio 18"
+"freni.decelerazione_g" = "B dai 156,5 piedi da 60 miglia/h di MT64, con gli stessi freni e 385 libbre in più"
+"freni.massa_ant_kg" = "C stima"
+"freni.massa_post_kg" = "C stima"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza); Cx stimato fra la Valiant del 1961 e la Falcon"
+sterzo = "A 28,7 a uno in tutto, 24 nella scatola, 5,3 giri da un fermo all'altro: AMA64, foglio 20; l'angolo viene dai due numeri (C)"
+liquidi = "C stime comuni agli anni Sessanta"
+"liquidi.serbatoio_l" = "A 18 galloni, bocchettone sul parafango sinistro: AMA64, foglio 8, e CD64"
+"liquidi.acqua_l" = "A 13 quarti con il riscaldamento, tappo da 14 libbre: AMA64, foglio 9"
+prove = "B nessuna prova completa della 1963 con il 225 trovata. 13,0 s: Tom McCahill, Valiant 225 a tre marce, riportato da valiant.org sotto il 1962 e letto nel riassunto di una ricerca. 15,9 s: ricavato da MT64, che dà alla V8 9,9 s e «circa sei secondi in meno» del sei grosso, cambio non detto. Massima: MT64, 108 miglia/h la V8, da 10 a 15 più del sei. Frenata: 156,5 piedi, MT64, sulla V8 con gli stessi freni"

@@ -99,7 +99,7 @@ std::vector<int> Garage::stile_visto() const {
 bool Garage::dentro() const {
     if (stanza_ != Stanza::officina || !guarda(Genere::stile)) return false;
     const auto& s = auto_().tipo->catalogo.stili[static_cast<std::size_t>(qui().indice)].scelte;
-    return std::any_of(s.begin(), s.end(), [](const Stile::Scelta& x) { return !x.arredo.empty(); });
+    return std::any_of(s.begin(), s.end(), [](const Stile::Scelta& x) { return x.arredo.size() > x.arredo.count("capote"); });   // la capote si guarda da fuori
 }
 
 bool Garage::guarda_in_alto() const { return dentro() && qui().icona == "icona_dadi"; }
@@ -257,7 +257,7 @@ void Garage::disegna_officina(Tela& t) {
     else {
         sfondo(t, interno_);
         lavagna(t);
-        const int su = I(static_cast<double>(alzata_)), terra = SCENA + 322;
+        const int su = I(static_cast<double>(alzata_)), terra = SCENA + 330;   // l'occhio della stanza sta a 1,15 m, come nelle viste basse: così l'orizzonte dell'auto cade sul punto di fuga del pavimento
         const Vignetta& v = sprite_->scegli(false, 90, scala_sprite::misura(1)).vista->scocca;
         const int cx = std::min(PONTE_X, 712 - (v.w - v.ax));   // la coda non copre la lavagna
         if (su > 0) {   // il ponte esce dal pavimento: pistone fino alla botola, poi la testa sotto il telaio
@@ -268,7 +268,7 @@ void Garage::disegna_officina(Tela& t) {
             p.y = static_cast<float>(sotto);
             cose_.incolla(t, cose_.trova("ponte_testa"), 1, p, tinte_uguali(), ombra_);
         }
-        incolla_auto(t, cx, terra - I(28 * std::min(1.0, std::abs(posa_ - 90.0) / 45)), 1, posa_, su, visto(), nullptr, 0, std::abs(posa_ - 90) > 20);
+        incolla_auto(t, cx, a_terra(terra, 1, posa_, 380), 1, posa_, su, visto());
     }
 
     // quello che chiede attenzione: rosso se è da cambiare, arancio se è da registrare

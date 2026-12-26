@@ -219,7 +219,7 @@ void Garage::pagina_auto(Tela& t) {
     t.rettangolo_pieno(SINISTRA + 18, CIMA + 32, 418, 166, tinta::BIANCO), t.cornice(SINISTRA + 18, CIMA + 32, 418, 166, PAGLIA * 16 + 8);
     for (int y = 0; y < 150; ++y) std::fill_n(t.riga(CIMA + 40 + y) + SINISTRA + 26, 402, static_cast<std::uint8_t>(y < 112 ? CIELO * 16 + 13 - y / 22 : ASFALTO * 16 + 9 - (y - 112) / 13));
     t.imposta_ritaglio({SINISTRA + 26, CIMA + 40, 402, 150});
-    incolla(t, *v.foglio, v.vista->ruote(e.ruote()), p, tinte, ombra_), incolla(t, *v.foglio, v.vista->scocca, p, tinte, ombra_), t.togli_ritaglio();
+    incolla(t, *v.foglio, v.vista->ruote(e.ruote()), p, tinte, ombra_), incolla(t, *v.foglio, v.vista->cassa(false, e.capote()), p, tinte, ombra_), t.togli_ritaglio();
     t.rettangolo_pieno(SINISTRA + 6, CIMA + 26, 44, 13, PAGLIA * 16 + 11), t.rettangolo_pieno(SINISTRA + 404, CIMA + 26, 44, 13, PAGLIA * 16 + 11);
     doppio_.disegna(t, SINISTRA + 24, CIMA + 8, grande_scritto(e.tipo->modello.nome), CORREZIONE);
     piccolo_.disegna(t, DESTRA - 24, CIMA + 12, std::to_string(colonna_[SCHEDA_AUTO] + 1) + " DI " + std::to_string(partita_.rimessa.size()), MATITA, Allinea::destra);

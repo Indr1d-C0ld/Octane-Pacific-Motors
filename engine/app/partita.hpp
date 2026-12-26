@@ -58,6 +58,7 @@ struct Esemplare {
     double serbatoio() const { return scheda(montati).liquidi.serbatoio; }
     std::vector<Veste> veste(const std::vector<int>& scelte) const;
     std::map<std::string, std::string> arredo(const std::vector<int>& scelte) const;   // il posto di guida, dove non è di fabbrica
+    bool capote() const { return capote_su(tipo->catalogo, stile); }
     int ruote() const { return cerchi(tipo->catalogo, montati, stile); }   // il disegno dei cerchi che ha adesso
     Allestimento allestimento() const;          // l'auto com'è adesso, pronta per la strada
     int modifiche() const;                      // quanti pezzi non sono di serie

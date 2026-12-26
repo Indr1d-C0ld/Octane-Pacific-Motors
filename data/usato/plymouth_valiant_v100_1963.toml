@@ -1,0 +1,163 @@
+# Plymouth Valiant V-100 1963, due porte, 225. Zavorra, ruggine e punterie dal progetto del parco (C); giunto a sfere, barre e freni: punti deboli noti del modello, C.
+# Fascia dal progetto del parco: C.
+versione = 1
+fascia = [250, 800]
+rarita = 1
+km = [70000, 220000]
+
+[[difetto]]
+id = "zavorra_bruciata"
+nome = "RESISTENZA DI ZAVORRA"
+zona = "cofano"
+segno = "Con la chiave su avviamento il motore parte, e appena la si lascia andare si spegne."
+testo = "Il mattoncino di ceramica sul parafiamma è interrotto. Qualcuno l'ha già scavalcato con un filo, e la bobina cuoce."
+costo = 5
+cambia = ["motore.potenza_hp * 0.95", "motore.massimo_giri * 0.92"]
+
+[[difetto]]
+id = "galleggiante_pieno"
+nome = "GALLEGGIANTE FORATO"
+zona = "cofano"
+segno = "A motore caldo c'è odore di benzina, e la base del carburatore è lucida e bagnata."
+testo = "Il galleggiante d'ottone si è riempito e il livello sale. Beve come un V8, senza spingere come un V8."
+costo = 14
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "archi_dietro"
+nome = "PARAFANGHI MARCI DIETRO"
+zona = "fuori"
+segno = "Nel baule, ai due lati, si raccoglie a cucchiaiate una polvere arancione."
+testo = "L'acqua si ferma fra passaruota e parafango e mangia da dentro. Fuori è bella perché l'hanno appena riempita."
+costo = 70
+attrezzo = "calamita"
+cambia = ["telaio.massa_kg * 1.01"]
+
+[[difetto]]
+id = "ancoraggio_barre"
+nome = "TRAVERSA DELLE BARRE"
+zona = "sotto"
+segno = "Sotto i sedili davanti la lamiera è a sfoglie, e un cacciavite ci entra fino al manico."
+testo = "È dove si ancorano le barre di torsione. Finché tiene va dritta, quando cede si siede da un lato."
+costo = 90
+cambia = ["gomme.aderenza * 0.94", "sospensioni_ant.cedevolezza_gradi_kn * 1.15"]
+
+[[difetto]]
+id = "cilindretti_dietro"
+nome = "CILINDRETTI FRENI"
+zona = "sotto"
+segno = "Una ruota dietro ha l'interno del cerchio pulitissimo, e il resto pieno di polvere."
+testo = "È liquido dei freni che lava via tutto. I ceppi sono zuppi, e frena soprattutto la ruota opposta."
+costo = 24
+cambia = ["freni.decelerazione_g * 0.90"]
+
+[[difetto]]
+id = "giunto_sfere"
+nome = "GIUNTO CARDANICO SECCO"
+zona = "prova"
+segno = "Lasciando e riprendendo il gas in terza si sente un tintinnio sotto il pavimento, come un mazzo di chiavi."
+testo = "La cuffia del giunto davanti si è strappata e il grasso se n'è andato in autostrada."
+costo = 30
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[difetto]]
+id = "punterie_strette"
+nome = "VALVOLA DI SCARICO ARSA"
+zona = "prova"
+segno = "È silenziosissima, e al minimo dalla coda esce uno sbuffo ogni due giri, sempre uguale."
+testo = "Non ha mai avuto gioco alle punterie: le valvole non chiudevano più del tutto, e la sesta si è bruciata."
+costo = 46
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.92"]
+
+[[difetto]]
+id = "pavimento_guida"
+nome = "PAVIMENTO SFONDATO"
+zona = "dentro"
+segno = "Il tappetino di gomma a sinistra è nuovo, e sotto il tallone qualcosa cede come un materasso."
+testo = "La guarnizione del parabrezza perde da anni, e l'acqua finisce lì. Sotto c'è un coperchio di latta rivettato."
+costo = 38
+cambia = ["gomme.aderenza * 0.98"]
+
+[[normale]]
+zona = "fuori"
+segno = "I dadi delle ruote di sinistra si svitano girando nel verso sbagliato."
+testo = "Filettatura sinistra dal lato di chi guida, segnata con una L. È così su tutte le Plymouth: non forzare."
+
+[[normale]]
+zona = "fuori"
+segno = "Il fianco è nudo: né un profilo né una modanatura, e nemmeno i forellini dove si attaccavano."
+testo = "È una V-100, il gradino più basso. Se i fori ci sono, qualcuno ha montato lamiere di una V-200."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore ticchetta piano da caldo, regolare, e smette solo quando lo si spegne."
+testo = "Punterie meccaniche con il gioco giusto. Preoccupa quella che non si sente, non questa."
+
+[[normale]]
+zona = "cofano"
+segno = "Da un lato del motore si vede l'asfalto, dall'altro non passa una mano."
+testo = "Il sei è coricato di trenta gradi verso destra, e tutto quello che scotta sta dalla stessa parte."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti non si trova nemmeno una molla: solo due aste lunghe che corrono verso i sedili."
+testo = "Sono le barre di torsione. La molla c'è, ma è dritta, e si registra con una chiave."
+
+[[normale]]
+zona = "dentro"
+segno = "A sinistra del volante c'è una piastrina con due manopole e un gran vuoto in mezzo."
+testo = "Lì andavano i pulsanti dell'automatico. Con le tre marce al piantone resta un tappo."
+
+[[normale]]
+zona = "prova"
+segno = "La messa in moto fa un verso stridulo, come una gallina che ha visto la volpe."
+testo = "È il motorino d'avviamento con la riduzione, quello delle Chrysler dal '62. Canta così anche da nuovo."
+
+[[normale]]
+zona = "prova"
+segno = "Oltre i quattromila il motore fa più rumore e non va più forte."
+testo = "Corsa lunga e un carburatore solo: la spinta è tutta sotto. Si cambia presto, e si arriva prima."
+
+[[annuncio]]   # quello del banco DOS: 1.575 dollari, il doppio della fascia, con quello che lo spiega
+chi = "smanettone"
+prezzo = 1575
+testo = "VALIANT '63, V8 340 della Dart GTS, quattro marce, dischi davanti. Fuori sembra della nonna. $1575, astenersi nonne."
+stato = [0.76, 0.92]
+storia = "Il motore è di una Dart finita contro un silos con 4.000 miglia. La V-100 è costata meno del suo cambio."
+colore = "beige_light"
+pezzi = { monoblocco = "340 DEL 1968", radiatore = "26 POLLICI DEL V8", cambio = "QUATTRO MARCE A-833", frizione = "DA 10 E MEZZO", differenziale = "OTTO E TRE QUARTI", freni = "DISCHI DELLA BARRACUDA", assetto = "BARRE DELLA 273" }
+stile = { cerchi = "ACCIAIO NERO" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Plymouth Valiant celeste, due porte. La usavo per la messa e per il parrucchiere. Mai superata la seconda."
+stato = [0.64, 0.90]
+storia = "Sei anni di tragitti da due miglia. La terza marcia, in pratica, è nuova."
+colore = "azzurro_light"
+
+[[annuncio]]
+chi = "studente"
+testo = "VALIANT, sei cilindri. Parte per l'esercito il proprietario, lei parte sempre. Entro venerdì, davvero."
+stato = [0.32, 0.64]
+storia = "Venduta con mezzo pieno, tre libri di chimica nel baule e un indirizzo dove spedire una cartolina."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "PLYMOUTH VALIANT V-100. Economica! Robusta! Praticamente senza accessori che si possano rompere!"
+stato = [0.44, 0.76]
+storia = "Data dentro per una Barracuda. In piazzale le hanno messo il tetto bianco, e venti dollari in più."
+stile = { tetto = "BIANCO", fascia = "RIGA BIANCA" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "Plymouth '63. Ha tirato un vitello fuori dal fosso. Il vitello sta bene, lei anche."
+stato = [0.15, 0.48]
+storia = "Sul sedile dietro sono passati mangime, reti e una capra. La capra si è mangiata la maniglia."
+colore = "verde_light"
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Valiant 225, centotrentamila miglia, stesso motore, stessa cinta. Io ho cambiato due mogli e quattro ditte."
+stato = [0.28, 0.58]
+storia = "Ha girato la California con campionari di spazzole, poi di enciclopedie, poi di assicurazioni."

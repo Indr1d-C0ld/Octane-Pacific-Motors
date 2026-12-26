@@ -1,0 +1,91 @@
+# Posto di guida della Oldsmobile Super 88 Club Coupe 1952. Misure in pixel della tela, 960 × 540.
+# Parabrezza curvo in un pezzo solo (A, questionario AMA 1952). La plancia è lamiera nel colore dell'auto con un quadro a cupola davanti al volante: in alto
+# il tachimetro tondo, sotto una fascia con quattro lancette larghe e basse, benzina, amperometro, olio e acqua, vere tutte e quattro. A destra corre una grata
+# cromata e nera che nasconde il cassetto; la radio sta in mezzo e sopra c'è l'orologio elettrico, a richiesta. Forme e posti dal dépliant 1952 (A), misure a occhio (C).
+# Volante a tre razze con il mezzo anello del clacson; sul mozzo del piantone l'indice N-DR-S-LO-R, senza il Park (A, questionario AMA 1952). Niente contagiri.
+sguardo = [440, 194, 612]
+occhio = [0.00, 0.0, 0.03]
+esterno = [48, 306, 22]
+specchio = [574, 58, 186, 42]
+plancia = "vernice"
+sopra = 350
+sotto = 474
+gruppo = [312, 419, 176, 42]
+gruppo_materia = "nero"
+cassetto = [800, 396, 154, 60]
+scritta = "SUPER 88"
+radio = [662, 396, 118, 54]
+statuina_x = 852
+
+[volante]          # tre razze, due alte e una in basso, e il mezzo anello
+x = 400
+y = 511
+r = 206
+spessore = 10
+corona = "verde"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "verde"
+clacson = true
+stemma = "OLDS"
+
+[[vetro]]   # il parabrezza, una lastra che piega verso i montanti
+punti = [[188, 60, 46], [330, 44, 60], [700, 38], [1010, 44], [1010, 350], [700, 346], [330, 348, 40], [160, 352, 20]]
+spessore = 10
+[[vetro]]   # deflettore
+punti = [[70, 122, 10], [134, 74, 18], [124, 340, 14], [62, 366, 8]]
+spessore = 6
+[[vetro]]   # cristallo della porta
+punti = [[-20, 58], [58, 62, 12], [46, 372, 8], [-20, 400]]
+spessore = 7
+
+[[cupola]]  # la mezza luna del tachimetro
+punti = [[290, 420], [300, 406], [334, 393], [342, 356], [368, 331], [400, 323], [432, 331], [458, 356], [466, 393], [500, 406], [510, 420]]
+
+[[tastiera]]   # l'indice della Hydra-Matic Super Drive. Sul piantone vero c'è scritto DR: qui è D perché il programma accende solo quella
+posto = [622, 376, 24, 90]
+tasti = ["N", "D", "S", "LO", "R"]
+cambio = true
+
+[[strumento]]
+tipo = "velocita"
+x = 400
+y = 374
+r = 40
+massimo = 110
+fondo = "chiaro"
+[[strumento]]
+tipo = "benzina"
+x = 342
+y = 440
+r = 15
+largo = 17
+fondo = "chiaro"
+[[strumento]]
+tipo = "ampere"
+x = 381
+y = 440
+r = 15
+largo = 17
+fondo = "chiaro"
+[[strumento]]
+tipo = "olio"
+x = 419
+y = 440
+r = 15
+largo = 17
+fondo = "chiaro"
+[[strumento]]
+tipo = "acqua"
+x = 458
+y = 440
+r = 15
+largo = 17
+fondo = "chiaro"
+[[strumento]]   # l'orologio elettrico, in mezzo, sopra la radio
+tipo = "orologio"
+x = 721
+y = 372
+r = 18
+fondo = "chiaro"
+incassato = true

@@ -1,0 +1,95 @@
+# Posto di guida della Chevrolet Special De Luxe Cabriolet 1940. Misure in pixel della tela, 960 × 540.
+# Dal pieghevole di fabbrica della cabriolet (A): plancia di lamiera a finto legno in due toni; davanti a chi guida un pannello chiaro con il tachimetro ad arco in mezzo e quattro
+# strumenti piccoli agli angoli (benzina, acqua, olio, dinamo); in centro la griglia cromata della radio che scende come una cascata; a destra il cassetto con l'orologio nello sportello.
+# Volante De Luxe a T (qui tre razze a 120 gradi: il programma non fa altro) con l'anello del clacson, color sabbia. Leva al piantone con servo a depressione. Niente contagiri: non c'era. Il pomellino della capote sta sotto la plancia.
+# La plancia vera scende in curva; qui è dritta. Il tachimetro vero è un mezzo arco: qui è un tondo dello stesso colore. Proporzioni a occhio: grado C.
+sguardo = [440, 194, 602]
+occhio = [0.00, 0.0, -0.02]
+specchio = [566, 70, 116, 30]
+scoperta = true
+plancia = "legno"
+sopra = 350
+sotto = 474
+gruppo = [252, 360, 288, 84]
+gruppo_materia = "legno"
+cassetto = [784, 368, 162, 74]
+scritta = "SPECIAL"
+radio = [612, 360, 134, 92]
+leva = [606, 462]
+statuina_x = 706
+
+[volante]
+x = 396
+y = 543
+r = 218
+spessore = 8
+corona = "avorio"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "avorio"
+clacson = true
+stemma = "1940"
+
+[[vetro]]   # parabrezza a V, lastra sinistra
+punti = [[222, 72, 26], [612, 60, 6], [616, 338, 6], [190, 342, 18]]
+cornice = "cromo"
+spessore = 9
+
+[[vetro]]   # lastra destra
+punti = [[646, 60, 6], [990, 70], [990, 342], [650, 338, 6]]
+cornice = "cromo"
+spessore = 9
+
+[[vetro]]   # deflettore
+punti = [[90, 126, 12], [148, 90, 14], [146, 338, 10], [78, 364, 8]]
+cornice = "cromo"
+spessore = 6
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 80], [76, 84, 12], [62, 370, 8], [-20, 402]]
+cornice = "cromo"
+spessore = 4
+
+[[strumento]]   # l'orologio nello sportello del cassetto, di serie sulla sola Special
+tipo = "orologio"
+x = 865
+y = 390
+r = 16
+fondo = "chiaro"
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 396
+y = 380
+r = 34
+massimo = 100
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "benzina"
+x = 296
+y = 380
+r = 17
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "acqua"
+x = 496
+y = 380
+r = 17
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "ampere"
+x = 296
+y = 424
+r = 17
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "olio"
+x = 496
+y = 424
+r = 17
+fondo = "chiaro"

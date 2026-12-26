@@ -1,0 +1,141 @@
+[auto]
+nome = "Master 85 Business Coupe"
+marca = "Chevrolet"
+allestimento = "Serie KB, sei 216 da 85 CV, assale rigido davanti, tre marce al piantone con servo a depressione, ponte 3,73"
+anno = 1940
+indice = 97
+
+[motore]
+sigla = "Sei in linea 216 del '40"
+cilindrata_cc = 3548
+cilindri = 6
+compressione = 6.25
+potenza_hp = 85
+potenza_giri = 3400
+coppia_lbft = 170
+coppia_giri = 1200
+resa = 0.89
+inerzia_kgm2 = 0.31
+minimo_giri = 450
+massimo_giri = 4000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.00]
+retromarcia = 2.94
+ponte = 3.73
+rendimento = 0.90
+tempo_cambiata_s = 0.78
+frizione_nm = 260
+
+[telaio]
+massa_kg = 1363
+ripartizione_ant = 0.527
+passo_mm = 2870
+carreggiata_ant_mm = 1432
+carreggiata_post_mm = 1499
+baricentro_mm = 605
+lunghezza_mm = 4883
+larghezza_mm = 1820
+altezza_mm = 1690
+sbalzo_ant_mm = 775
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 30.6
+barra_n_mm = 3
+compressione_ns_m = 920
+estensione_ns_m = 1960
+corsa_mm = 79
+centro_rollio_mm = 440
+cedevolezza_gradi_kn = 0.26
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.4
+compressione_ns_m = 250
+estensione_ns_m = 2020
+corsa_mm = 100
+centro_rollio_mm = 330
+antiaffondamento = 0.28
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "6.00-16"
+tipo = "tele incrociate a quattro tele"
+raggio_mm = 343
+carico_nominale_n = 5200
+aderenza = 0.75
+quota_laterale = 0.88
+coda = 0.81
+deriva_picco_gradi = 12.8
+scorrimento_picco = 0.15
+sensibilita_carico = 0.14
+rotolamento = 0.0135
+rigidezza_n_mm = 175
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.75
+ripartizione_ant = 0.525
+massa_ant_kg = 8
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.54
+area_m2 = 2.15
+portanza_ant = 0.09
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 21.0
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 13.2
+termostato_c = 62
+ebollizione_c = 100
+calore_acqua = 0.31
+radiatore = 0.62
+olio_minimo_bar = 0.30
+olio_valvola_bar = 1.0
+
+[fonti]
+motore = "B 3 1/2 x 3 3/4 pollici, compressione 6,25: https://carnut.com/specs/gen/chv40.html"
+"motore.potenza_hp" = "A 85 hp lordi (86 CV metrici): fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40; il dépliant generale stampa 84,5"
+"motore.coppia_lbft" = "B 170 libbre-piede: https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine e la scheda della Master De Luxe del 1938, stesso motore"
+"motore.coppia_giri" = "A 1.200 giri: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40"
+"motore.resa" = "A la casa dà 76 hp netti a 3.100 giri su 85 lordi, 0,894: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40"
+"motore.inerzia_kgm2" = "C stima, uguale alla 1938"
+"motore.minimo_giri" = "C stima, dai 450-500 giri della Styleline"
+"motore.massimo_giri" = "C stima, uguale alla 1938: bielle a cucchiaio e pistoni di ghisa"
+trasmissione = "B leva al piantone con servo a depressione, di serie su tutte le Chevrolet del 1940 senza sovrapprezzo (https://newspapers.lib.utah.edu/details?id=9762398 , letto nel riassunto di ricerca; https://curbsideclassic.com/curbside-classics-american/curbside-classic-1941-chevrolet-special-deluxe-marooned-in-time); scatola nuova con i comandi di lato: https://vccachat.org/ubbthreads.php/topics/279668/1939-3-speed-shifting-question.html . Tempo di cambiata, frizione e rendimento stimati, C"
+"trasmissione.rapporti" = "A 2,94, 1,68 e 1: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 58"
+"trasmissione.retromarcia" = "A fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 58"
+"trasmissione.ponte" = "A 3,727 sulla sola Master 85, 4,111 sulle due De Luxe: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 37, e dépliant generale 1940"
+telaio = "A ripartizione dai pesi in ordine di marcia: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 11; baricentro e inerzie stimati, C"
+"telaio.massa_kg" = "A 1.585 e 1.420 libbre sui due assi, in ordine di marcia: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 11"
+"telaio.passo_mm" = "B 113 pollici: https://carnut.com/specs/gen/chv40.html e https://en.wikipedia.org/wiki/Chevrolet_Master"
+"telaio.carreggiata_ant_mm" = "A 56 3/8 pollici, diversa dalle De Luxe: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 15"
+"telaio.carreggiata_post_mm" = "A fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 15"
+"telaio.lunghezza_mm" = "A 192 1/4 pollici con i paraurti: dépliant generale Chevrolet 1940 (https://www.oldcarbrochures.org/United%20States/Chevrolet/1940-Chevrolet/1940-Chevrolet-Brochure/index.html, letto per la cabriolet dello stesso anno)"
+"telaio.larghezza_mm" = "B 71 21/32 pollici, berline e coupé: https://vccachat.org/ubbthreads.php/topics/125402/1940-chevy-track-width.html (letto nel riassunto di ricerca)"
+"telaio.altezza_mm" = "C 66 1/2 pollici: i 65,9 della 1941 più il mezzo pollice abbondante perso quell'anno, stesse fonti"
+"telaio.sbalzo_ant_mm" = "A 25 5/16 pollici di lamiera più 5 3/16 di paraurti: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 15"
+sospensioni_ant = "A assale a trave, balestre da 175 libbre per pollice e barra fissata alle balestre: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagine 32 e 35. Valore della barra, smorzatori, corsa, centro di rollio e cedevolezza stimati, C"
+sospensioni_post = "A balestre da 105 libbre per pollice (letta la colonna della due posti) e ammortizzatori a semplice effetto: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagine 34 e 35; smorzatori stimati, C"
+gomme = "C coefficienti e raggio sotto carico della Ford De Luxe del 1940, stessa misura e stesso anno; una tabella dei giri per miglio scioglierebbe il dubbio"
+"gomme.misura" = "B 6.00 x 16: https://carnut.com/specs/gen/chv40.html"
+freni = "C idraulici a tamburo; forza, ripartizione e masse prese dalla 1938, stesso schema"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati; Cx un filo sotto la 1938 per i fari annegati e la coda lunga; niente è tarato"
+sterzo = "A scatola 19 a 1: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 59, e dépliant generale. Il complessivo, 21, è in proporzione alla Styleline (19,5 con una scatola da 17,4), C; angolo dai 38 gradi della ruota interna, pagina 31, C"
+liquidi = "A acqua e termostato: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 53; serbatoio da 16 galloni dal libretto d'uso 1940. Radiatore e calore stimati sulla 1938, C"
+"liquidi.olio_valvola_bar" = "C le 14 libbre del 216 a cucchiai"
+prove = "C nessuna prova d'epoca trovata, quindi nessuna sezione [prove]"
+"motore.potenza_giri" = "A 85 hp a 3.400 giri: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40. Carnut e RM Sotheby's scrivono 3.200"
+"trasmissione.frizione_nm" = "A 192 libbre-piede: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 57"
+"gomme.raggio_mm" = "A 13,52 pollici sotto carico: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 60"
+"freni.ripartizione_ant" = "A 52,5% davanti: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 30"

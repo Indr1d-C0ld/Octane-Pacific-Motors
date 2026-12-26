@@ -189,7 +189,8 @@ private:
     void motore(Tela& t, int x, int y);
     void curve(Tela& t, Rettangolo r);
     // Incolla l'auto: contatto a terra in (x, y), alzata in pixel, specchio per le pozze (facoltativo)
-    void incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua, int zero_acqua, bool dall_alto = false);
+    int a_terra(int y, int gradino, float gradi, int fondo = 398) const;   // la riga dove posarla: y, o un po' più indietro se la ruota più vicina scenderebbe sotto «fondo»
+    void incolla_auto(Tela& t, int x, int y, int gradino, float gradi, int su, const Montaggio& m, const Immagine* acqua = nullptr, int zero_acqua = 0);
     void aiuto(Tela& t, const std::string& s);
     void zona(Rettangolo r, std::function<void()> f) { zone_.emplace_back(r, std::move(f)); }
 

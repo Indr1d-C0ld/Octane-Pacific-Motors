@@ -110,7 +110,12 @@ int main(int argc, char** argv) try {
         id == "--strizza" ? strizza_foglio(argv[2], argv[3]) : distendi_foglio(argv[2], argv[3]);
         return 0;
     }
-    const ModelloAuto m = ModelloAuto::carica(std::string(OCTANE_DATI) + "/modelli/" + id + ".toml");
+    const std::string maquette = std::string(OCTANE_DATI) + "/modelli/" + id + ".toml";
+    const ModelloAuto occupata = ModelloAuto::carica(maquette);
+    // Di una scoperta la scocca si fotografa vuota; poi due fotografie in più, con chi guida e con la capote su: fogli.py ne tiene solo i pixel diversi
+    const ModelloAuto m = occupata.scoperta ? ModelloAuto::carica(maquette, {false, false}) : occupata;
+    std::vector<ModelloAuto> scoperte;
+    if (occupata.scoperta) scoperte.push_back(occupata), scoperte.push_back(ModelloAuto::carica(maquette, {true, false}));
     std::vector<float> angoli, gradini;
     std::string quote;
     bool solo_cofano = false;
@@ -134,7 +139,7 @@ int main(int argc, char** argv) try {
     if (solo_cofano) { cofano(id, m, f); return 0; }
     std::vector<ModelloAuto> altre;   // la stessa auto con gli altri cerchi che può montare
     for (std::size_t k = 0; k < m.altre_ruote.size(); ++k) altre.push_back(m.con_ruota(k + 1));
-    const std::size_t n_strati = 9 + 6 * altre.size();
+    const std::size_t ruote_fin_qui = 9 + 6 * altre.size(), n_strati = ruote_fin_qui + 3 * scoperte.size();
     scrivi(f, static_cast<int>(n_strati));
     const V3 centro{-m.passo * 0.5f, 0, 0};
     const auto ingombro = m.ingombro();
@@ -191,6 +196,14 @@ int main(int argc, char** argv) try {
                         a_fasce(h * GRANA, [&](Fascia fa) { q.pulisci(fa), a.disegna_ruote(q, fa, u, c, luce, 2); });
                     }
                 }
+                std::vector<Quadro> casse;
+                for (const ModelloAuto& a : scoperte) {
+                    ModelloAuto::Vista u;
+                    a.prepara(u, aspetto, c, luce);
+                    u.grana = GRANA;
+                    Quadro& q = casse.emplace_back(w * GRANA, h * GRANA);
+                    a_fasce(h * GRANA, [&](Fascia fa) { q.pulisci(fa), a.disegna_scocca(q, fa, u, c, luce, 1), a.disegna_ruote(q, fa, u, c, luce, 2); });
+                }
                 std::vector<std::vector<std::uint8_t>> strati(n_strati);
                 for (auto& s : strati) s.resize(static_cast<std::size_t>(w * GRANA) * static_cast<std::size_t>(h * GRANA));
                 a_fasce(h * GRANA, [&](Fascia fa) {
@@ -219,6 +232,7 @@ int main(int argc, char** argv) try {
                                 }
                             }
                             metti(3, r), metti(6, r2);
+                            for (std::size_t i = 0; i < casse.size(); ++i) metti(ruote_fin_qui + 3 * i, casse[i].campione(x, y));
                             for (std::size_t i = 0; i < cerchi.size(); ++i) {   // dove non c'è gomma, quello che c'è dietro è lo stesso di prima
                                 const Quadro::Campione q = cerchi[i].campione(x, y);
                                 metti(9 + 3 * i, q.oggetto == 0 ? (ruote.campione(x, y).oggetto == 0 ? r : Quadro::Campione{}) : q);

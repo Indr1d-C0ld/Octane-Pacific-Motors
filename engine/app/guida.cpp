@@ -89,7 +89,9 @@ Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Ramp
     const auto piena = [&](Rampa segno, std::uint8_t indice) { std::fill_n(t.begin() + segno * 16, 16, indice); };
     copia(VERNICE_A, banco);
     for (const Rampa z : {zona::TETTO, zona::LIVREA, zona::FIANCHI}) copia(z, banco);
+    if (m.scoperta) p.ritingi(t, zona::TETTO, m.capote);
     copia(zona::VETRI, VETRO), copia(zona::SEDILI, VETRO), copia(zona::BORCHIE, CROMO), copia(zona::CERCHI, m.ruota.verniciata ? banco : CROMO);
+    if (m.sedili) p.ritingi(t, zona::SEDILI, *m.sedili);
     if (m.fascia == "rossa") p.ritingi(t, zona::FASCIA, {190, 30, 30});
     else piena(zona::FASCIA, static_cast<std::uint8_t>(m.fascia == "nera" ? VETRO * 16 + 2 : NEUTRO * 16 + 14));
     static const std::map<std::string, Rampa> ZONE{{"tetto", zona::TETTO}, {"livrea", zona::LIVREA}, {"fianchi", zona::FIANCHI}, {"vetri", zona::VETRI}, {"sedili", zona::SEDILI},
@@ -126,7 +128,7 @@ Scheda in_quota(Scheda s, double densa) {
 }
 
 Mezzo::Mezzo(const Allestimento& a, const Percorso& p, const Luogo& bordi, float c)
-    : id(a.id), voce(a.voce), cerchi(a.cerchi), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(in_quota(a.scheda, static_cast<double>(bordi.aria().densa)))), corsia(c), p_(p), bordi_(bordi) {
+    : id(a.id), voce(a.voce), cerchi(a.cerchi), capote(a.arredo.contains("capote") && a.arredo.at("capote") == "su"), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(in_quota(a.scheda, static_cast<double>(bordi.aria().densa)))), corsia(c), p_(p), bordi_(bordi) {
     if (a.benzina >= 0) {
         StatoLiquidi l = veicolo->stato().liquidi;
         l.benzina = std::min(a.benzina, a.scheda.liquidi.serbatoio);
@@ -692,7 +694,7 @@ void Guida::incolla(Tela& t, const Mezzo& m, const Sguardo& g, bool alta, int fo
     }
     posa.y -= std::round((z + becc * 1.35f * ca) * q.misura);
     posa.pende = std::clamp(roll * ca - becc * sa, -limite, limite) + curva;
-    octane::incolla(t, *s.foglio, s.vista->scocca, posa, tinte, ombra_);
+    octane::incolla(t, *s.foglio, s.vista->cassa(true, m.capote), posa, tinte, ombra_);
     abbaglia(t, m, g, ang, fondo);
 }
 

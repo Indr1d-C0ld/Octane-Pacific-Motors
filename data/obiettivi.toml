@@ -236,7 +236,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 43]
+soglie = [1, 4, 8, 47]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -339,7 +339,7 @@ id = "passo_cordata"
 categoria = "montagna"
 conta = "passo_vinte:*"
 nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
-soglie = [3, 8, 18, 43]
+soglie = [3, 8, 18, 47]
 testo = "Batti {n} rivali diversi sul Passo."
 
 [[serie]]
@@ -347,7 +347,7 @@ id = "passo_arca"
 categoria = "montagna"
 conta = "modelli:passo_corse:1"
 nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
-soglie = [2, 6, 15, 42]
+soglie = [2, 6, 15, 46]
 testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
 
 [[serie]]
@@ -451,7 +451,7 @@ id = "collina_compagnia"
 categoria = "montagna"
 conta = "collina_vinte:*"
 nomi = ["Tre intorno al falò", "Mezza squadra", "Turno di notte al completo", "Tutti giù dalla collina"]
-soglie = [3, 8, 18, 43]
+soglie = [3, 8, 18, 47]
 testo = "Batti {n} rivali diversi sulla Collina."
 
 [[serie]]
@@ -459,7 +459,7 @@ id = "collina_modelli"
 categoria = "montagna"
 conta = "modelli:collina_corse:1"
 nomi = ["Due al parcheggio", "Mezza dozzina di cofani", "Concessionaria con vista", "Tutta la rimessa in cima"]
-soglie = [2, 6, 15, 42]
+soglie = [2, 6, 15, 46]
 testo = "Fai almeno una corsa sulla Collina con {n} modelli diversi."
 
 [[serie]]
@@ -955,6 +955,42 @@ soglie = [1, 5, 12, 25]
 testo = "Batti Phil {n} volte."
 uno = "Batti Phil, l'imbianchino."
 
+[[serie]]
+id = "hank"
+categoria = "rivali"
+conta = "vinte:hank"
+nomi = ["Piede nella porta", "Dimostrazione gratuita", "Sacco pieno", "Ancora cinque minuti"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Hank {n} volte."
+uno = "Batti Hank, il rappresentante di aspirapolvere."
+
+[[serie]]
+id = "otis"
+categoria = "rivali"
+conta = "vinte:otis"
+nomi = ["Fusto consegnato", "Boccale colmo", "Offre la casa", "Ultima ordinazione"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Otis {n} volte."
+uno = "Batti Otis, il gestore della birreria."
+
+[[serie]]
+id = "spike"
+categoria = "rivali"
+conta = "vinte:spike"
+nomi = ["Guanti gialli", "Pila pericolante", "Cocci in cucina", "Punta smussata"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Spike {n} volte."
+uno = "Batti Spike, il lavapiatti della tavola calda."
+
+[[serie]]
+id = "george"
+categoria = "rivali"
+conta = "vinte:george"
+nomi = ["Fischio lungo", "Bandiera rossa", "Zinco sul naso", "Tutti fuori dall'acqua"]
+soglie = [1, 5, 12, 25]
+testo = "Batti George {n} volte."
+uno = "Batti George, il bagnino."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -986,7 +1022,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 10, 42]
+soglie = [1, 3, 10, 46]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -1140,7 +1176,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 12, 42]
+soglie = [2, 5, 12, 46]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -2631,6 +2667,139 @@ nome = "Duello di ammiraglie"
 conta = "ford_galaxie_1966|vinte:biff"
 testo = "Batti l'Impala di Biff con la Galaxie: quasi undici metri di automobili in due."
 
+# ---------------------------------------------------------------- Chevrolet Master 85 Business Coupe del 1940
+
+[[serie]]
+id = "commesso_km"
+categoria = "marche"
+conta = "chevrolet_coupe_1940|km"
+nomi = ["Valigia dei campioni", "Chiave del motel", "Cento campanelli", "Spilli sulla mappa"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Master 85."
+
+[[serie]]
+id = "commesso_quarto"
+categoria = "marche"
+conta = "chevrolet_coupe_1940|quarto_min"
+sotto = true
+nomi = ["Scusi il ritardo", "Puntuale", "In anticipo", "Prima del telegramma"]
+soglie = [20.5, 18.5, 16.5, 14.8]
+testo = "Copri i 400 metri in meno di {n} secondi con la Master 85."
+
+[[impresa]]
+id = "commesso_assale"
+categoria = "marche"
+nome = "Assale di principio"
+conta = "chevrolet_coupe_1940|uscite_strada"
+soglia = 85
+testo = "Esci in strada 85 volte con la Master 85: davanti ha l'assale rigido, e ogni buca si presenta di persona."
+
+[[impresa]]
+id = "commesso_dick"
+categoria = "marche"
+nome = "Nove anni, stesso sei"
+conta = "chevrolet_coupe_1940|vinte:dick"
+testo = "Batti la Styleline '49 di Dick con la Master 85: carrozzeria di un altro decennio, motore della stessa famiglia."
+
+# ---------------------------------------------------------------- Oldsmobile Super 88 del 1952
+
+[[serie]]
+id = "fusto_cavalli"
+categoria = "marche"
+conta = "oldsmobile_88_1952|banco_cv_max"
+nomi = ["Quattro gole da sfamare", "Razzo nel cofano", "Testate fresate", "Terzo stadio"]
+soglie = [150, 200, 260, 330]
+testo = "Tira fuori {n} CV al banco dalla Super 88."
+
+[[serie]]
+id = "fusto_velocita"
+categoria = "marche"
+conta = "oldsmobile_88_1952|kmh_max"
+nomi = ["Fa tutto la leva", "Super, dice il fianco", "Pista di sabbia", "Bandiera fra le palme"]
+soglie = [150, 170, 188, 205]
+testo = "Raggiungi i {n} km/h con la Super 88."
+
+[[impresa]]
+id = "fusto_vuoti"
+categoria = "marche"
+nome = "Vuoto a rendere"
+conta = "oldsmobile_88_1952|uscite_strada"
+soglia = 52
+testo = "Esci in strada 52 volte con la Super 88: i fusti nel baule, da vuoti, suonano più forte della radio."
+
+[[impresa]]
+id = "fusto_john"
+categoria = "marche"
+nome = "Due bocche, quattro bocche"
+conta = "oldsmobile_88_1952|vinte:john"
+testo = "Batti la 88 del '49 di John con la Super 88: stesso Rocket, tre anni di appetito in più."
+
+# ---------------------------------------------------------------- Plymouth Valiant V-100 del 1963
+
+[[serie]]
+id = "tascabile_km"
+categoria = "marche"
+conta = "plymouth_valiant_v100_1963|km"
+nomi = ["Barattolo delle mance", "Giro dell'isolato", "Garanzia di cinque anni", "Cinquantamila tonde"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Valiant V-100."
+
+[[serie]]
+id = "tascabile_giri"
+categoria = "marche"
+conta = "plymouth_valiant_v100_1963|giri_max"
+nomi = ["Motore sdraiato", "Corsa lunga", "Cinghia che fischia", "Fuori quadrante"]
+soglie = [4500, 5000, 5500, 6000]
+testo = "Porta la Valiant V-100 a {n} giri al minuto."
+
+[[impresa]]
+id = "tascabile_mancia"
+categoria = "marche"
+nome = "Grembiule al chiodo"
+conta = "plymouth_valiant_v100_1963|uscite_strada"
+soglia = 63
+testo = "Esci in strada 63 volte con la Valiant V-100: i piatti aspettano."
+
+[[impresa]]
+id = "tascabile_milo"
+categoria = "marche"
+nome = "Cento meglio di duecento"
+conta = "plymouth_valiant_v100_1963|vinte:milo"
+testo = "Batti la Valiant V-200 di Milo con la V-100: un gradino in meno nel listino, uno in più al traguardo."
+
+# ---------------------------------------------------------------- Chevrolet Special De Luxe Cabriolet del 1940
+
+[[serie]]
+id = "lungomare_km"
+categoria = "marche"
+conta = "chevrolet_cabriolet_1940|km"
+nomi = ["Foulard al vento", "Sabbia nei tappeti", "Abbronzatura da gomito", "Litoranea a memoria"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Cabriolet."
+
+[[serie]]
+id = "lungomare_stile"
+categoria = "marche"
+conta = "chevrolet_cabriolet_1940|stile_max"
+nomi = ["Scarpe bianche", "Faretti gemelli", "Tela imbottita", "Regina del molo"]
+soglie = [3, 6, 9, 11]
+testo = "Porta la Cabriolet ad avere {n} voci di stile cambiate insieme."
+
+[[impresa]]
+id = "lungomare_segreto"
+categoria = "marche"
+nome = "Quello di cui non si parla"
+conta = "chevrolet_cabriolet_1940|banco_cv_max"
+soglia = 400
+testo = "Tira fuori 400 CV al banco dalla Cabriolet: George direbbe che è sempre stato così."
+
+[[impresa]]
+id = "lungomare_hank"
+categoria = "marche"
+nome = "Stessa annata, un tetto in meno"
+conta = "chevrolet_cabriolet_1940|vinte:hank"
+testo = "Batti la Master 85 di Hank con la Cabriolet: il sole lo prendi solo tu."
+
 # ---------------------------------------------------------------- imprese
 
 [[impresa]]
@@ -3186,7 +3355,7 @@ id = "canale_battuti"
 categoria = "canale"
 conta = "acquedotto_vinte:*"
 nomi = ["Cinque nomi sul cemento", "Dodici graffiti", "Il muro è pieno", "Tutta la città qui sotto"]
-soglie = [5, 12, 22, 43]
+soglie = [5, 12, 22, 47]
 testo = "Batti {n} rivali diversi all'Acquedotto."
 
 [[serie]]
@@ -3212,7 +3381,7 @@ id = "canale_modelli"
 categoria = "canale"
 conta = "modelli:acquedotto_corse:1"
 nomi = ["Due nel letto asciutto", "Sei sotto l'arco", "Sfilata di piena", "Tutta la rimessa a mollo"]
-soglie = [2, 6, 15, 42]
+soglie = [2, 6, 15, 46]
 testo = "Fai almeno una corsa all'Acquedotto con {n} modelli diversi."
 
 [[impresa]]
@@ -3432,7 +3601,7 @@ id = "vetta_battuti"
 categoria = "vetta"
 conta = "alto_vinte:*"
 nomi = ["Cinque firme sul libro", "Dodici guidoni", "Il palo dei cartelli", "Scolpiti nella montagna"]
-soglie = [5, 12, 22, 43]
+soglie = [5, 12, 22, 47]
 testo = "Batti {n} rivali diversi sul Passo Alto."
 
 [[serie]]
@@ -3458,7 +3627,7 @@ id = "vetta_modelli"
 categoria = "vetta"
 conta = "modelli:alto_corse:1"
 nomi = ["Due in cordata", "Sei al rifugio", "Carovana d'inverno", "Tutta la rimessa sotto la neve"]
-soglie = [2, 6, 15, 42]
+soglie = [2, 6, 15, 46]
 testo = "Fai almeno una corsa sul Passo Alto con {n} modelli diversi."
 
 [[impresa]]

@@ -104,6 +104,7 @@ scelte = [
 ```
 
 - `veste`: una tinta per zona. Le zone sono `tetto`, `livrea`, `fianchi`, `seconda`, `cerchi`, `borchie`, `fascia`, `vetri`, `cromature`, `sedili`; quali ci siano lo decide la carrozzeria.
+- `arredo = { capote = "su" }`: alza la capote di una scoperta, in tutte le viste e dal posto di guida. La tela si ritinge con la zona `tetto`.
 - `arredo`: voci del [posto di guida](../abitacoli/FORMATO.md): volante, pomello, plancia, dadi, statuina.
 - `gradi`: da che parte si guarda l'auto mentre si sceglie. 90 di fianco (predefinito), 35 di tre quarti dietro, 145 davanti.
 - `ruote`: come per i pezzi. Se stile e pezzo dicono due cerchi diversi, decide lo stile.

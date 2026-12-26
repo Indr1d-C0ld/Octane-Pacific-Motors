@@ -14,6 +14,8 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 | `bombatura_muso`, `bombatura_coda` | quanto il centro sporge rispetto ai lati, visto dall'alto |
 | `targa` | testo scritto sulla targa negli sprite: lettere maiuscole, cifre e spazi, al massimo sette caratteri |
 | `seconda_tinta` | fasce, parafanghi, tetto: materia `vernice2` |
+| `capote` | facoltativo, [rosso, verde, blu]: l'auto è una **scoperta**, e questa è la tela di fabbrica. Vedi sotto |
+| `sedili` | facoltativo, [rosso, verde, blu]: la selleria di fabbrica, se non è scura |
 | `[ruota]` | `raggio`, `larghezza`, `cerchio`, `fascia` (`bianca`, `nera`, `rossa`), `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `dadi`, `dadi_raggio`, `verniciata` |
 | `[[altra_ruota]]` | un altro disegno di cerchio, con i soli campi che cambiano rispetto a `[ruota]`. Al massimo tre. I pezzi del gruppo `ruote` dell'officina li richiamano per numero: 1 è il primo |
 | `[colori]` | nome = [rosso, verde, blu]. I nomi sono quelli dei listini dell'epoca, i valori sono stime a occhio: grado C |
@@ -34,7 +36,7 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 
 - `vista`: `lato` (x, z), `sopra` (x, y), `fronte` e `retro` (y, z). Per le forme che attraversano il centro, `y` parte da un valore negativo.
 - una forma: `poligono = […]`, `linea = […]` con `spessore`, `cerchio = [a, b, raggio]`.
-- `materia`: `vetro`, `cromo`, `nero`, `griglia` (con `passo` e `verticale`), `faro`, `rosso`, `ambra`, `retromarcia`, `targa`, `vernice`, `vernice2`, `livrea`, `fianchi`, `tela`, `fuga` (giunto fra lamiere), `piega` (con `tono`: positivo prende luce, negativo resta in ombra).
+- `materia`: `vetro`, `cromo`, `nero`, `griglia` (con `passo` e `verticale`), `faro`, `rosso`, `ambra`, `retromarcia`, `targa`, `vernice`, `vernice2`, `livrea`, `fianchi`, `tela`, `aperto` (solo le scoperte), `fuga` (giunto fra lamiere), `piega` (con `tono`: positivo prende luce, negativo resta in ombra).
 - `bordo`: cornice cromata. `testo`: la materia riempie solo le lettere.
 - `parola = [da, a]`: per una scritta fatta di linee, le due `x` fra cui sta tutta, uguali per ogni suo segno. Sul fianco destro si ribalta lì dentro e si legge dritta; il `testo` lo fa già da solo.
 
@@ -46,6 +48,18 @@ L'officina cambia tinta a queste parti senza rifare gli sprite. Finché nessuno 
 - **Tetto, vetri, cerchi, borchie, fascia delle gomme, sedili**: li riconosce da solo il programma che fotografa la maquette.
 
 Per vederle: `--prova` accetta in coda una veste, per esempio `"livrea=20,20,24;tetto=240,230,200"`, e il numero del cerchio.
+
+## Le scoperte
+
+Una scoperta ha **una forma sola**, quella con la capote alzata: `gronda` e `colmo` seguono la tela. Poi ogni `[[segno]]` e ogni `[[tubo]]` può dire `quando`:
+
+- `quando = "su"`: c'è solo a capote alzata. La tela sul tetto e sui fianchi (`materia = "tela"`), il lunotto, i cristalli laterali.
+- `quando = "giu"`: c'è solo a capote abbassata. I buchi (`materia = "aperto"`), la capote ripiegata (un `[[tubo]]` di `tela`), il suo coperchio.
+- senza `quando`: c'è sempre.
+
+`aperto` toglie la lamiera, e si vedono i sedili e chi guida. Servono due buchi, uno di `lato` sopra la cintura e uno `sopra`, dalla testa del parabrezza alla capote ripiegata; vincono su ogni altro segno. Il parabrezza con la sua cornice resta fuori dai buchi. La `tela` di una scoperta prende la tinta di `capote`, e l'officina la ritinge con la zona `tetto`.
+
+I fogli di una scoperta hanno due strati in più: `guida`, chi sta al volante, e `capote`, la capote alzata. In garage l'auto è vuota, in strada c'è qualcuno. Si parte a capote giù; la alza una voce di stile con `arredo = { capote = "su" }`.
 
 ## Tubi
 
@@ -62,6 +76,8 @@ La maquette non si vede in gioco: serve all'officina per scattare le fotografie 
 ```bash
 python3 tools/stile/fogli.py --prova <id> /tmp/<id>.png 0,20,-35,90 1,3,5 alta
 ```
+
+In coda accetta anche una veste, il numero del cerchio e, per una scoperta, `guida`, `vuota` o `su`.
 
 Per rifare tutti i fogli di un'auto, dopo averne cambiato la forma:
 

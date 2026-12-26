@@ -1,0 +1,133 @@
+[auto]
+nome = "Super 88 Club Coupe"
+marca = "Oldsmobile"
+allestimento = "Rocket 303 quadricorpo, Hydra-Matic Super Drive, ponte 3,23"
+anno = 1952
+indice = 98
+
+[motore]
+sigla = "V8 303 Rocket 4 corpi"
+cilindrata_cc = 4977
+cilindri = 8
+compressione = 7.5
+potenza_hp = 160
+potenza_giri = 3600
+coppia_lbft = 283
+coppia_giri = 1800
+resa = 0.88
+inerzia_kgm2 = 0.30
+minimo_giri = 425
+massimo_giri = 4400
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [3.8195, 2.6341, 1.45, 1.0]
+retromarcia = 4.3045
+ponte = 3.23
+rendimento = 0.92
+tempo_cambiata_s = 0.50
+stallo_giri = 1660
+moltiplicazione = 1
+cambiate_giri = [4000, 4000, 4000]
+
+[telaio]
+massa_kg = 1748
+ripartizione_ant = 0.54
+passo_mm = 3048
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1499
+baricentro_mm = 605
+lunghezza_mm = 5175
+larghezza_mm = 1922
+altezza_mm = 1617
+sbalzo_ant_mm = 868
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.5
+barra_n_mm = 2.8
+compressione_ns_m = 1000
+estensione_ns_m = 2250
+corsa_mm = 92
+centro_rollio_mm = 45
+antiaffondamento = 0.10
+cedevolezza_gradi_kn = 0.28
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 20.1
+barra_n_mm = 1.5
+compressione_ns_m = 900
+estensione_ns_m = 2050
+corsa_mm = 104
+centro_rollio_mm = 285
+antiaffondamento = 0.20
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.60-15"
+tipo = "tele incrociate a bassa pressione"
+raggio_mm = 357
+carico_nominale_n = 6100
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 180
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.82
+ripartizione_ant = 0.58
+massa_ant_kg = 8.5
+massa_post_kg = 7.5
+
+[aerodinamica]
+cx = 0.52
+area_m2 = 2.42
+portanza_ant = 0.12
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 25.73
+angolo_massimo_gradi = 32
+
+[liquidi]
+serbatoio_l = 68.1
+acqua_l = 21.3
+termostato_c = 66
+ebollizione_c = 111
+olio_minimo_bar = 0.9
+olio_valvola_bar = 3.0
+
+[fonti]
+motore = "A 303,73 pollici cubi (3 3/4 x 3 7/16), 7,5:1, 160 hp lordi a 3.600 giri, 283 libbre-piede a 1.800, Rochester 4GC o Carter WCFB a quattro corpi: questionario AMA Oldsmobile 1952, pagine 1, 2 e 6, https://over-drive-magazine.com/wp-content/uploads/2026/01/1952-Oldsmobile-AMA-1-24.pdf . Altrove si legge 265 libbre-piede: è il testo della pagina di Over-Drive sui V8 Oldsmobile, che nella sua tabella scrive 283"
+"motore.resa" = "C la stessa della 88 del 1949, che ha lo stesso motore: là è tarata sulle prove. Nel 1951 la casa dava 129 cavalli con gli accessori su 135 (A, questionario AMA 1951, https://over-drive-magazine.com/wp-content/uploads/2025/09/1951-Olds-Super-88-AMA-1-11.pdf ); del 1952 il questionario non dà il netto. È il bordo alto di una forchetta 0,80-0,88 ricavata dalla Olds 98 da 185 hp di Motor Life 6/1954 (4.600 libbre in prova): con 0,80 torna lo 0-60 (12,0 s), con 0,88 la massima (105,2 mph): https://over-drive-magazine.com/wp-content/uploads/2024/06/1954-06-ML-1954-Oldsmobile-98-Test-1-4.pdf . I 12,2 e 19,9 s di Hagerty compaiono uguali sulla 1951 da 135 hp"
+"motore.inerzia_kgm2" = "C stima: come la 88 del 1949. L'albero nudo pesa quattro libbre in più, 65,6 contro 61,5 (A, questionari AMA 1952 e 1951)"
+"motore.minimo_giri" = "A 425 giri in folle, 350 in Drive: questionario AMA 1952, pagina 2"
+"motore.massimo_giri" = "C stima: punterie idrauliche, alzata di 0,366 pollici e molle morbide, come nel 1949"
+trasmissione = "A Hydra-Matic 3,8195 / 2,6341 / 1,45 / 1, retromarcia 4,3045, giunto idraulico, selettore N-DR-S-LO-R; ponte 42/13 di serie con l'automatico, 40/13 (3,07) a richiesta: questionario AMA 1952, pagine 13 e 15. Era a richiesta, 165 dollari; di serie c'erano tre marce e ponte 3,64 (B, https://over-drive-magazine.com/2025/12/31/1952-oldsmobile-fact-sheet/)"
+"trasmissione.cambiate_giri" = "C ricavato: sulla Hydra-Matic a doppia gamma la quarta entra a tutto gas fra 65 e 72 miglia/h, in tutte e due le gamme (B, https://ateupwithmotor.com/terms-technology-definitions/hydramatic-history-part-1/4/); qui 71"
+"trasmissione.rendimento" = "C come la 88 del 1949, tarato là insieme alla resa"
+"trasmissione.tempo_cambiata_s" = "C stima: mezzo decimo meno del 1949"
+"trasmissione.stallo_giri" = "C i 1.600 giri stimati per la 88 del 1949, per la radice del rapporto fra le coppie"
+telaio = "A passo 120, carreggiate 58 e 59, lunghezza 203,73, larghezza 75,66, altezza 63,66 pollici, sbalzo davanti 34,17 e dietro 49,55: questionario AMA 1952, pagine 1 e 20-22. Over-Drive scrive 59 anche davanti: nella copia della casa è 58"
+"telaio.massa_kg" = "C composto: 3.597 libbre di spedizione della club coupe 3627D (B, tabella di produzione, https://over-drive-magazine.com/wp-content/uploads/2026/01/1952-Olds-Production-2.pdf), più le 157 fra spedizione e ordine di marcia della Super 88 del 1951 (A, questionario AMA 1951, 3.580 e 3.737), più 45 kg stimati per la Hydra-Matic, che nel 1952 era a richiesta e il questionario pesa l'auto di serie"
+"telaio.ripartizione_ant" = "C stima, come la 88 del 1949"
+"telaio.baricentro_mm" = "C stima"
+sospensioni_ant = "A ruote indipendenti, molle elicoidali da 100 libbre/pollice alla ruota, barra stabilizzatrice, ammortizzatori Delco a leva: questionario AMA 1952, pagina 17. C barra, smorzatori e corse stimati"
+sospensioni_post = "A ponte rigido su balestre longitudinali di cinque foglie, 58 x 2 1/2 pollici, 115 libbre/pollice alla ruota, barra stabilizzatrice, ammortizzatori Delco diretti; spinta e coppia passano dalle balestre: questionario AMA 1952, pagine 14 e 18. Non ha più le elicoidali della 88 del 1949. C barra, smorzatori, corse e rollio stimati"
+gomme = "C coefficienti comuni alla fine degli anni Quaranta, FORMATO.md"
+"gomme.misura" = "A 7.60 x 15 a quattro tele, 8.00 x 15 a richiesta: questionario AMA 1952, pagina 15"
+"gomme.raggio_mm" = "A 718,05 giri per miglio a 30 miglia/h, cioè 357 millimetri di raggio di rotolamento: questionario AMA 1952, pagina 15"
+freni = "A tamburi Bendix da 11 pollici, larghi 2 1/2 davanti e 2 dietro, 191,7 pollici quadrati, 42% dietro, nessun servofreno: questionario AMA 1952, pagine 15 e 16. C decelerazione e masse stimate, come la 88 del 1949"
+aerodinamica = "C area 0,78 per larghezza per altezza; Cx e portanza stimati, come la 88 del 1949"
+sterzo = "A 25,73 a 1 in tutto, scatola Saginaw a circolazione di sfere 21,3, 4 3/4 giri da un estremo all'altro; servosterzo a richiesta con gli stessi rapporti: questionario AMA 1952, pagina 17"
+"sterzo.angolo_massimo_gradi" = "C ricavato dal diametro di volta fra marciapiedi, 41,7 piedi (A, stessa pagina)"
+liquidi = "A 18 galloni di benzina, 22,5 quarti d'acqua con il riscaldatore, termostato a 151 °F, tappo da 7 libbre, 35-45 libbre d'olio a 50 miglia/h: questionario AMA 1952, pagine 6 e 7. C la pressione dell'olio al minimo e i 111 °C, calcolati dal tappo"
+prove = "C nessuna prova d'epoca della Super 88 del 1952 letta con la rivista e le condizioni, quindi nessuna sezione [prove]. In rete, senza dire chi misurò: 12,2 s da 0 a 60 e 19,9 sul quarto (hagerty.com, sommario di ricerca: con quello 0-60 il quarto dovrebbe stare un secondo e mezzo sotto); 12 s, 18 s e 100 miglia/h, dichiarati come stime, su metrommp.com; 12,6 e 19,3 s sono una simulazione di automobile-catalog.com. Motor Trend provò la Super 88 del 1953, ma i tempi non li ho trovati"

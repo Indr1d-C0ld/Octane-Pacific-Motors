@@ -260,7 +260,7 @@ void ModelloAuto::scatola(Maglia& m, V3 centro, V3 mezzi, float smusso, Materia 
         }
 }
 
-void ModelloAuto::arreda() {
+void ModelloAuto::arreda(bool guida) {
     // Misure prese dalla sagoma: il pavimento, i sedili e chi guida stanno dove li mette la linea del tetto
     const Linea &colmo = linee_.back(), &cintura = linee_[linee_.size() - 3];
     float picco = 0, parabrezza = 1.1f;
@@ -293,12 +293,14 @@ void ModelloAuto::arreda() {
     }
     B(fondo_sedili, 0, seduta + 0.16f, 0.08f, std::min(yb, cintura.in(fondo_sedili).y) - 0.12f, 0.24f, 0.06f, Materia::pelle);
     // chi guida: busto, spalle, testa, braccia al volante
-    B(xs + 0.02f, 0.36f, seduta + 0.30f, 0.11f, 0.19f, 0.24f, 0.09f, Materia::stoffa);
-    B(xs + 0.00f, 0.36f, seduta + 0.60f, 0.035f, 0.05f, 0.05f, 0.03f, Materia::incarnato);
-    B(xs - 0.02f, 0.36f, seduta + 0.71f, 0.10f, 0.078f, 0.115f, 0.075f, Materia::incarnato);
-    B(xs + 0.015f, 0.36f, seduta + 0.755f, 0.105f, 0.086f, 0.085f, 0.08f, Materia::legno);
+    if (guida) {
+        B(xs + 0.02f, 0.36f, seduta + 0.30f, 0.11f, 0.19f, 0.24f, 0.09f, Materia::stoffa);
+        B(xs + 0.00f, 0.36f, seduta + 0.60f, 0.035f, 0.05f, 0.05f, 0.03f, Materia::incarnato);
+        B(xs - 0.02f, 0.36f, seduta + 0.71f, 0.10f, 0.078f, 0.115f, 0.075f, Materia::incarnato);
+        B(xs + 0.015f, 0.36f, seduta + 0.755f, 0.105f, 0.086f, 0.085f, 0.08f, Materia::legno);
+    }
     const float xv = xs - 0.52f, zv = seduta + 0.33f;
-    for (const float s : {1.0f, -1.0f}) tubo(interni_, {{-xs, 0.36f + s * 0.2f, seduta + 0.44f}, {-(xs - 0.22f), 0.36f + s * 0.25f, seduta + 0.22f}, {-xv, 0.36f + s * 0.15f, zv + 0.06f}}, 0.04f, 0.04f, Materia::stoffa, false);
+    for (const float s : {1.0f, -1.0f}) if (guida) tubo(interni_, {{-xs, 0.36f + s * 0.2f, seduta + 0.44f}, {-(xs - 0.22f), 0.36f + s * 0.25f, seduta + 0.22f}, {-xv, 0.36f + s * 0.15f, zv + 0.06f}}, 0.04f, 0.04f, Materia::stoffa, false);
     std::vector<V3> corona;
     for (int i = 0; i <= 12; ++i) {
         const float a = 2 * PIG * static_cast<float>(i) / 12;
@@ -459,6 +461,7 @@ Esito ModelloAuto::materiale(Materia m, V3 n, V3 vista, const Vista& v, const Lu
         case Materia::legno: return {TERRA, 2.0f + 6.0f * luce};
         case Materia::stoffa: return {NEUTRO, 4.0f + 10.0f * luce};
         case Materia::incarnato: return {TERRA, 8.0f + 5.0f * luce};
+        case Materia::aperto: break;
     }
     return {VETRO, 0.0f};
 }
@@ -468,6 +471,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
     if (v.dall_interno && (f.retro || -f.p.x > base_parabrezza_ - 0.01f)) return {0, 0, Esito::vuoto};
     const V3 vista = unita(v.occhio - f.p);
     V3 n = unita(f.n);
+    if (scoperta && f.materiale == MATERIA + static_cast<int>(Materia::tela) && !f.retro) return {zona::TETTO, std::clamp(materiale(Materia::tela, n, vista, v, l, v.aspetto.ombra_propria).tono - 3.0f, 1.0f, 14.0f)};
     if (f.materiale >= MATERIA) return f.retro ? Esito{0, 0, Esito::vuoto} : materiale(static_cast<Materia>(f.materiale - MATERIA), n, vista, v, l, v.aspetto.ombra_propria);
     const float x = -f.p.x, y = std::abs(f.p.y), z = f.p.z;
     const float largo = std::abs(n.y);
@@ -483,6 +487,9 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
         }
     const Segno::Vista sv = f.materiale == FRONTE ? Segno::fronte : f.materiale == RETRO ? Segno::retro : f.materiale == DORSO ? Segno::sopra : Segno::lato;
     const Punto2 dove = sv == Segno::lato ? Punto2{x, z} : sv == Segno::sopra ? Punto2{x, y} : Punto2{y, z};
+    if (scoperta)   // prima di tutto i buchi: lì non c'è più niente, nemmeno i giunti e i riflessi dei cristalli abbassati
+        for (int i = segni_vista_[sv]; i < segni_vista_[sv + 1]; ++i)
+            if (const Segno& s = segni_[static_cast<std::size_t>(i)]; s.materia == Materia::aperto && s.distanza(dove) <= 0) return {0, 0, Esito::vuoto};
     // di sbieco un pixel copre più lamiera: lo spessore minimo delle linee segue la vista
     const float px = f.px * v.grana * std::min(3.0f, 0.8f + 0.2f / std::max(0.08f, std::abs(punto(n, vista))));
     if (f.retro) n = -n;
@@ -548,9 +555,14 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
             return {SISTEMA, 3.0f};
         }
     }
+    if (scoperta && mat == Materia::tela) {
+        const Esito tela = materiale(mat, n, vista, v, l, v.aspetto.ombra_propria);
+        return {zona::TETTO, std::clamp(tela.tono + aggiunta - 3.0f, 1.0f, 14.0f)};   // la capote si ritinge come un tetto
+    }
     if (f.retro) {   // dentro l'abitacolo si vede il rivestimento; sotto la cintura, il buio
         if (mat == Materia::vetro) return {0, 0, Esito::vuoto};
         if (z < 0.55f || x < 0.45f) return {VETRO, 0.3f};
+        if (scoperta && z > linee_[linee_.size() - 3].in(x).z + 0.01f && mat != Materia::tela) return materiale(mat == Materia::cromo ? mat : Materia::vernice, n, vista, v, l, 0.5f);   // la cornice del parabrezza
         return materiale(Materia::pelle, n, vista, v, l, 0.2f);
     }
     Esito e = materiale(mat, n, vista, v, l, v.aspetto.ombra_propria);

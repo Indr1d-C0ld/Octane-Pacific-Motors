@@ -1,0 +1,85 @@
+# Posto di guida della Chevrolet Master 85 Business Coupe 1940. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera verniciata e basta: il finto legno era delle De Luxe (B, vccachat.org, dal riassunto di ricerca: sulla Master 85 era verniciata di marrone; qui prende la tinta dell'auto).
+# Un quadro solo davanti a chi guida, nero, con il tachimetro in mezzo e due strumenti tondi per lato: lo stesso disegno rimase sui camion fino al 1946 (B, sites.google.com/site/vintageclusters).
+# Leva al piantone, corta: il servo a depressione fa il resto (B). Volante nero a tre razze, senza anello del clacson. Niente radio, niente orologio, niente contagiri: non li dava nessuno a chi pagava 659 dollari.
+# Proporzioni e disposizione a memoria: grado C.
+sguardo = [440, 194, 602]
+occhio = [0.00, 0.0, -0.06]
+specchio = [572, 66, 108, 28]
+plancia = "vernice"
+sopra = 350
+sotto = 466
+gruppo = [270, 356, 248, 92]
+gruppo_materia = "nero"
+cassetto = [778, 376, 152, 64]
+scritta = "CHEVROLET"
+leva = [602, 452]
+statuina_x = 700
+
+[volante]
+x = 394
+y = 516
+r = 214
+spessore = 8
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "nero"
+clacson = false
+stemma = "85"
+
+[[vetro]]   # parabrezza a V, lastra sinistra
+punti = [[224, 74, 24], [612, 62, 6], [616, 338, 6], [192, 342, 16]]
+cornice = "nero"
+spessore = 7
+
+[[vetro]]   # lastra destra
+punti = [[646, 62, 6], [990, 72], [990, 342], [650, 338, 6]]
+cornice = "nero"
+spessore = 7
+
+[[vetro]]   # deflettore
+punti = [[90, 134, 14], [150, 94, 18], [148, 340, 12], [78, 364, 8]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 82], [76, 86, 12], [62, 370, 8], [-20, 402]]
+cornice = "vernice"
+spessore = 7
+
+[[strumento]]
+tipo = "velocita"
+x = 394
+y = 402
+r = 40
+massimo = 100
+fondo = "nero"
+
+[[strumento]]
+tipo = "benzina"
+x = 306
+y = 380
+r = 17
+fondo = "nero"
+
+[[strumento]]
+tipo = "ampere"
+x = 306
+y = 424
+r = 17
+fondo = "nero"
+
+[[strumento]]
+tipo = "acqua"
+x = 482
+y = 380
+r = 17
+fondo = "nero"
+
+[[strumento]]
+tipo = "olio"
+x = 482
+y = 424
+r = 17
+fondo = "nero"

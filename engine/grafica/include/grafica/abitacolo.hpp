@@ -16,7 +16,7 @@ namespace octane {
 
 class Abitacolo {
 public:
-    // `arredo` è quello che chi guida ha cambiato: corona, razze_materia, razze, fori, schiaccia, clacson, plancia, gruppo, pomello, dadi, statuina
+    // `arredo` è quello che chi guida ha cambiato: corona, razze_materia, razze, fori, schiaccia, clacson, plancia, gruppo, pomello, dadi, statuina, capote
     static Abitacolo carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio, const std::map<std::string, std::string>& arredo = {});   // lancia std::runtime_error
     static bool arredo_noto(const std::string& voce, const std::string& valore);
 
@@ -67,7 +67,7 @@ private:
     Punto2 leva_{0, 0};
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
     std::string dadi_, pomello_ = "bianco", statuina_;   // appesi, in cima alla leva, sulla plancia; vuoto: niente
-    bool clacson_ = false, specchio_in_piedi_ = false;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
+    bool clacson_ = false, specchio_in_piedi_ = false, scoperta_ = false, capote_su_ = false;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;
     mutable std::unique_ptr<std::array<Tela, 2>> scure_;   // di notte si dipinge prima qui: tutto, e tutto meno quello che sta davanti ai quadranti

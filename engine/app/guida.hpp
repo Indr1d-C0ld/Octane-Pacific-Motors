@@ -66,6 +66,7 @@ public:
     std::string id;
     Voce voce;
     int cerchi = 0;                                            // il disegno delle ruote nei fogli
+    bool capote = false;                                       // alzata; vale solo per le scoperte
     ModelloAuto modello;
     std::array<double, 2> ribasso{0, 0};
     std::unique_ptr<Veicolo> veicolo;

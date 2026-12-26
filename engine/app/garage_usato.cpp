@@ -388,7 +388,7 @@ void Garage::disegna_visita(Tela& t) {
     if (!tratta_ && zona_ == static_cast<int>(Zona::dentro)) posto_di_guida(t, dove);
     else if (!tratta_ && zona_ == static_cast<int>(Zona::cofano)) {
         sfondo(t, dove, &buio_), motore(t, 14, SCENA + 34);
-        incolla_auto(t, 640, SCENA + 322, 1, 142, 0, e.montati, nullptr, 0);
+        incolla_auto(t, 640, SCENA + 322, 1, 142, 0, e.montati);
     } else {
         sfondo(t, dove);
         const bool in_moto = !tratta_ && zona_ == static_cast<int>(Zona::prova);
@@ -405,7 +405,7 @@ void Garage::disegna_visita(Tela& t) {
             t.rettangolo_pieno(cx - 9, CIMA - 3, 19, 5, ASFALTO * 16 + 8), t.linea_orizzontale(cx - 9, cx + 9, CIMA - 3, ASFALTO * 16 + 13);
             for (const int lato : {-1, 1}) t.rettangolo_pieno(cx + lato * 30 - 6, PIEDI, 13, 3, LUCI * 16 + 1);
         }
-        incolla_auto(t, 436, SCENA + 322 - trema, 0, gradi, su, e.montati, nullptr, 0);
+        incolla_auto(t, 436, a_terra(SCENA + 322, 0, gradi) - trema, 0, gradi, su, e.montati);
         const Vignetta& sagoma = sprite_->scegli(false, gradi, scala_sprite::misura(0)).vista->scocca;
         const int coda = 436 + sagoma.w - sagoma.ax - 74;
         if (in_moto) for (std::uint32_t i = 0; i < 60; ++i) {   // il fumo dello scarico: sbuffi che salgono e si allargano

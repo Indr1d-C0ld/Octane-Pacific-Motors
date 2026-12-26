@@ -458,7 +458,7 @@ alimentazione = "un monocorpo Carter"
 [auto.trasmissione]
 tipo = "manuale"
 rapporti = [2.94, 1.68, 1.0]
-ponte = 4.11
+ponte = 3.73
 trazione = "posteriore"
 
 [auto.misure]
@@ -515,8 +515,8 @@ testo = "Copri il giro dei tre paesi della valle con meno di un pieno e sotto il
 
 [auto.fonti]
 tecnica = "C"
-link = ["https://www.carfolio.com/chevrolet-master-85-coupe-290983", "https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "http://wildaboutcarsonline.com/cgi-bin/pub9990262549620.cgi?categoryid=9970570154905&action=viewad&itemid=9990570114355"]
-note = "Peso 3005 lb di carfolio (alto rispetto ai pesi di spedizione ricordati, intorno a 2850). Giri di potenza: Wikipedia 3200, conceptcarz 3400 per il 1940. Rapporti e ponte, colori da memoria o fonti viste solo in sommario (C). Annuncio DOS $400."
+link = ["https://chevy.oldcarmanualproject.com/chevyresto/40index.htm", "https://www.carfolio.com/chevrolet-master-85-coupe-290983", "https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "http://wildaboutcarsonline.com/cgi-bin/pub9990262549620.cgi?categoryid=9970570154905&action=viewad&itemid=9990570114355"]
+note = "In gioco con il ponte 3,73 del dépliant 1940, che il 4,11 lo dà alle due De Luxe, e i dati del fascicolo di specifiche della fabbrica (A): 3005 lb in ordine di marcia, 85 hp a 3400 giri, rapporti, ponte, freni e carreggiate. Nessuna prova d'epoca trovata. Colori da memoria o fonti viste solo in sommario (C). Annuncio DOS $400."
 
 [[auto]]
 id = "chevrolet_cabriolet_1940"
@@ -524,7 +524,7 @@ nome = "CHEVROLET SPECIAL DE LUXE CABRIOLET 1940"
 anno = 1940
 allestimento = "216 Stovebolt, Special De Luxe Cabriolet, ruote anteriori indipendenti"
 classe = "lead sled"
-carattere = "La scoperta da passeggio: telaio irrigidito e perciò pesante, morbida e composta davanti, fatta per cruising più che per scattare."
+carattere = "La scoperta da passeggio: telaio rinforzato e perciò pesante, morbida e composta davanti, fatta per cruising più che per scattare."
 dos = [{ gioco = 1, pilota = "GEORGE", annuncio_usd = 2865 }]
 
 [auto.motore]
@@ -546,7 +546,7 @@ ponte = 4.11
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3160
+massa_lb = 3285
 passo_in = 113.0
 gomme = "6.00-16"
 freni = "quattro tamburi idraulici"
@@ -599,8 +599,8 @@ testo = "Monta un V8 senza cambiare l'aspetto esterno e vinci una sfida partendo
 
 [auto.fonti]
 tecnica = "C"
-link = ["https://www.conceptcarz.com/z31023/chevrolet-special-deluxe.aspx", "https://motor-car.net/chevrolet/item/21204-chevrolet-special-deluxe"]
-note = "Produzione 11.820 da conceptcarz. Peso e prezzo ($898) non confermati in rete: memoria (C). Misure esterne omesse. Nel gioco DOS è la «Roadster» di GEORGE, già elaborata, $2865."
+link = ["https://chevy.oldcarmanualproject.com/chevyresto/40index.htm", "https://www.conceptcarz.com/z31023/chevrolet-special-deluxe.aspx", "https://motor-car.net/chevrolet/item/21204-chevrolet-special-deluxe"]
+note = "In gioco con i dati del fascicolo di specifiche della fabbrica (A): 3285 lb in ordine di marcia, 85 hp a 3400 giri, freni e carreggiate. Il telaio a X è incerto: una fonte debole lo dà dal 1941. Nessuna prova d'epoca trovata. Produzione 11.820 da conceptcarz. Prezzo ($898) non confermato in rete: memoria (C). Misure esterne omesse. Nel gioco DOS è la «Roadster» di GEORGE, già elaborata, $2865."
 
 [[auto]]
 id = "ford_deluxe_1940"
@@ -1660,7 +1660,7 @@ dos = [{ gioco = 1, pilota = "", annuncio_usd = 2055 }]
 [auto.motore]
 sigla = "Rocket 303 Super 88"
 schema = "V8 a valvole in testa"
-cc = 4974
+cc = 4977
 cilindri = 8
 compressione = 7.5
 hp = 160
@@ -1676,16 +1676,16 @@ ponte = 3.23
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3650
+massa_lb = 3854
 passo_in = 120.0
 lunghezza_in = 203.7
 larghezza_in = 75.7
 altezza_in = 63.7
-carreggiata_ant_in = 59.0
+carreggiata_ant_in = 58.0
 carreggiata_post_in = 59.0
 gomme = "7.60-15"
 freni = "quattro tamburi idraulici"
-sospensioni = "quadrilateri e molle davanti, ponte rigido a molle elicoidali dietro"
+sospensioni = "quadrilateri e molle davanti, ponte rigido a balestre dietro"
 
 [auto.mercato]
 prodotte = 2050
@@ -1695,14 +1695,14 @@ dove = "concessionario Oldsmobile, in fondo al piazzale delle permute"
 
 [auto.officina]
 motori = ["303 con tre doppi corpi", "Oldsmobile 324", "Oldsmobile 371 J-2", "Oldsmobile 394"]
-pezzi = ["collettore a sei doppi corpi Edelbrock o Offenhauser", "camme Isky da quadricorpo", "molle valvole", "doppio scarico", "cambio manuale a tre marce pesante", "ponte 3,64 o 3,90", "servofreno e tamburi alettati", "molle posteriori più dure", "barra anteriore più grossa", "servosterzo"]
+pezzi = ["collettore a sei doppi corpi Edelbrock o Offenhauser", "camme Isky da quadricorpo", "molle valvole", "doppio scarico", "cambio manuale a tre marce pesante", "ponte 3,64 o 3,90", "servofreno e tamburi alettati", "balestre posteriori più dure", "barra anteriore più grossa", "servosterzo"]
 ricambi = ["Hydra-Matic", "servosterzo e cinghia", "tamburi", "pompa della benzina", "silenziatori"]
 tarature = ["pompa di ripresa e secondari del quadricorpo", "rinvio dell'acceleratore dell'automatico", "anticipo", "bande del cambio"]
 
 [auto.stile]
 colori = ["NERO", "ROSSO CHARIOT", "BORDEAUX REGENT", "VERDE CASCADE", "BLU ARCTIC", "GRIGIO DOVE", "CREMA CANTO", "BIANCO SWAN"]
 personalizzazioni = ["bicolore con tetto chiaro", "coppe a razze Fiesta", "fanali con pinnetta", "maniglie tolte", "fasce bianche", "tubi lunghi", "scritta Rocket sul fianco", "interno in pelle a rotoli"]
-interni = "Plancia con grande strumento semicircolare, volante a due razze con anello clacson e divani in pelle e panno."
+interni = "Plancia con grande strumento semicircolare, volante a tre razze con anello clacson e divani in pelle e panno."
 
 [[auto.difetti]]
 cosa = "Secondari del quadricorpo bloccati o sporchi"
@@ -1723,7 +1723,7 @@ costo_usd = 65
 
 [auto.rivale]
 nome = "OTIS"
-chi = "RAPPRESENTANTE DI BIRRA, CONOSCE OGNI SCORCIATOIA"
+chi = "GESTORE DI BIRRERIA, CONSEGNA I FUSTI DA SÉ"
 sfida = "Lunga volata in autostrada fino al deposito: lui parte dietro e conta di passarti."
 frase = "Quattro bocche. Senti quando si aprono."
 
@@ -1734,7 +1734,7 @@ testo = "Tocca le 100 miglia orarie sul lago asciutto con la Super 88 e il carbu
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2025/12/31/1952-oldsmobile-fact-sheet/", "https://www.conceptcarz.com/w13453/oldsmobile-super-eighty-eight.aspx"]
-note = "Coppia discorde fra le fonti (265-284): presa 283 della scheda. Produzione 2.050 del club coupé secondo over-drive (bassa, da verificare). Peso da memoria; prezzo omesso. Ponte 3,23 per l'automatico. Annuncio DOS $2055."
+note = "In gioco con 3854 lb in ordine di marcia, stimate con l'Hydra-Matic; balestre e carreggiata dal questionario AMA 1952 (A). In rete solo tempi senza fonte. Coppia discorde fra le fonti (265-284): presa 283 della scheda. Produzione 2.050 del club coupé secondo over-drive (bassa, da verificare). Peso da memoria; prezzo omesso. Ponte 3,23 per l'automatico. Annuncio DOS $2055."
 
 [[auto]]
 id = "chevrolet_3100_1953"

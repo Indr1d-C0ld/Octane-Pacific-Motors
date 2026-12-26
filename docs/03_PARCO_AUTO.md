@@ -4,14 +4,14 @@ Progetto del 24/12/2026, chiesto dall'utente: un parco vasto e vario, con tutti 
 
 Siamo in California nel 1969. Le auto vanno dal 1923 al 1969: quelle che allora si trovavano sul giornale, nei campi, nei lotti dell'usato e, le ultime, in vetrina.
 
-**Stato: si guidano quarantadue auto su 120.** Alle prime sei si sono aggiunte fra il 24 e il 26/12/2026 sei ondate, tutte da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; poi De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968; poi Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino GT 1968 e Firebird 400 1969; infine Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 500 Hi-Po 1964 e Galaxie 7-Litre 1966. Questa pagina e le schede dicono che cosa saranno le altre 78.
+**Stato: si guidano quarantasei auto su 120.** Alle prime sei si sono aggiunte fra il 24 e il 26/12/2026 sette ondate, tutte da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; poi De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968; poi Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino GT 1968 e Firebird 400 1969; poi Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 500 Hi-Po 1964 e Galaxie 7-Litre 1966; infine Master 85 e Special De Luxe Cabriolet 1940, Super 88 1952 e Valiant V-100 1963. **I due giochi originali ci sono tutti.** Questa pagina e le schede dicono che cosa saranno le altre 74.
 
 <!-- numeri -->
 | | |
 |---|--:|
 | Auto previste in tutto | 120 |
-| Si guidano già | 42 |
-| Progettate qui, comprese 36 che si guidano | 114 |
+| Si guidano già | 46 |
+| Progettate qui, comprese 40 che si guidano | 114 |
 | Pezzi di officina (diversi fra loro) | 1100 (912) |
 | Motori e trapianti | 433 |
 | Ricambi | 571 |
@@ -39,13 +39,13 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | I | 1932 Ford Sedan | Vinnie | $2.680 | **in gioco** (Ford V8 Tudor 1932) |
 | I | 1932 Ford V8 Five-Window Coupe | Mike | $1.700 | **in gioco**: [progetto](schede/1923_1953.md#ford-v8-five-window-coupe-1932) |
 | I | 1938 Chevrolet Master De Luxe Town Sedan | Ernie | $1.755 | **in gioco**: [progetto](schede/1923_1953.md#chevrolet-master-de-luxe-town-sedan-1938) |
-| I | 1940 Chevrolet Master 85 Business Coupe | – | $400 | [progettata](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) |
-| I | 1940 Chevrolet Special De Luxe Cabriolet | George | $2.865 | [progettata](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) |
+| I | 1940 Chevrolet Master 85 Business Coupe | – | $400 | **in gioco**: [progetto](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) |
+| I | 1940 Chevrolet Special De Luxe Cabriolet | George | $2.865 | **in gioco**: [progetto](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) |
 | I | 1940 Ford De Luxe Tudor Sedan | – | $2.450 | **in gioco**: [progetto](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) |
 | I | 1949 Chevrolet Styleline De Luxe 2-Door Sedan | Dick | $475 | **in gioco**: [progetto](schede/1923_1953.md#chevrolet-styleline-de-luxe-2-door-sedan-1949) |
 | I | 1949 Oldsmobile 88 Club Coupe | John | $1.850 | **in gioco**: [progetto](schede/1923_1953.md#oldsmobile-88-club-coupe-1949) |
 | I | 1950 Pontiac Chieftain Eight Coupe | Wally | $3.100 | **in gioco**: [progetto](schede/1923_1953.md#pontiac-chieftain-eight-coupe-1950) |
-| I | 1952 Oldsmobile Super 88 Club Coupe | – | $2.055 | [progettata](schede/1923_1953.md#oldsmobile-super-88-club-coupe-1952) |
+| I | 1952 Oldsmobile Super 88 Club Coupe | – | $2.055 | **in gioco**: [progetto](schede/1923_1953.md#oldsmobile-super-88-club-coupe-1952) |
 | I | 1954 Mercury Monterey Hardtop | Ralph | $900 | **in gioco**: [progetto](schede/1954_1958.md#mercury-monterey-hardtop-1954) |
 | I | 1955 Chevrolet Bel Air Sport Coupe | Butch | $950 | **in gioco**: [progetto](schede/1954_1958.md#chevrolet-bel-air-sport-coupe-1955) |
 | I | 1955 Dodge Custom Royal Lancer | Tom | $625 | **in gioco**: [progetto](schede/1954_1958.md#dodge-custom-royal-lancer-1955) |
@@ -61,7 +61,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | I | 1962 Plymouth Savoy Max Wedge | – | $1.200 | **in gioco**: [progetto](schede/1959_1963.md#plymouth-savoy-max-wedge-1962) |
 | I | 1963 Corvette | Kirk | $3.770 | **in gioco** (Corvette Sting Ray 1963) |
 | I | 1963 Corvette | The King | – | **in gioco** (Corvette Sting Ray 1963) |
-| I | 1963 Plymouth Valiant V100 | Spike | $1.575 | [progettata](schede/1959_1963.md#plymouth-valiant-v100-1963) |
+| I | 1963 Plymouth Valiant V100 | Spike | $1.575 | **in gioco**: [progetto](schede/1959_1963.md#plymouth-valiant-v100-1963) |
 | II | 1951 Ford Custom De Luxe Victoria | Barbara | $1.050 | **in gioco**: [progetto](schede/1923_1953.md#ford-custom-de-luxe-victoria-1951) |
 | II | 1958 Plymouth Belvedere Sport Coupe | Frank | $2.300 | **in gioco**: [progetto](schede/1954_1958.md#plymouth-belvedere-sport-coupe-1958) |
 | II | 1960 Mercury Monterey Hardtop Coupe | Betty | $600 | **in gioco**: [progetto](schede/1959_1963.md#mercury-monterey-hardtop-coupe-1960) |
@@ -100,8 +100,8 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Ford V8 Five-Window Coupe 1932**](schede/1923_1953.md#ford-v8-five-window-coupe-1932) ¹ | hot rod | V8 a valvole laterali, 4,2 l | 160 | 1 050 | – | $600-$1.900 | 3 | Mike |
 | [Ford V8 De Luxe Three-Window Coupe 1934](schede/1923_1953.md#ford-v8-de-luxe-three-window-coupe-1934) | hot rod | V8 a valvole laterali, 3,6 l | 85 | 1 150 | – | $500-$1.700 | 4 | Duke |
 | [**Chevrolet Master De Luxe Town Sedan 1938**](schede/1923_1953.md#chevrolet-master-de-luxe-town-sedan-1938) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 85 | 1 385 | – | $200-$900 | 2 | Ernie |
-| [Chevrolet Master 85 Business Coupe 1940](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) ¹ | hot rod | L6 a valvole in testa, 3,5 l | 85 | 1 365 | – | $200-$800 | 3 | Hank |
-| [Chevrolet Special De Luxe Cabriolet 1940](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 85 | 1 435 | – | $600-$2.200 | 4 | George |
+| [**Chevrolet Master 85 Business Coupe 1940**](schede/1923_1953.md#chevrolet-master-85-business-coupe-1940) ¹ | hot rod | L6 a valvole in testa, 3,5 l | 85 | 1 365 | – | $200-$800 | 3 | Hank |
+| [**Chevrolet Special De Luxe Cabriolet 1940**](schede/1923_1953.md#chevrolet-special-de-luxe-cabriolet-1940) ¹ | lead sled | L6 a valvole in testa, 3,5 l | 85 | 1 490 | – | $600-$2.200 | 4 | George |
 | [**Ford De Luxe Tudor Sedan 1940**](schede/1923_1953.md#ford-de-luxe-tudor-sedan-1940) ¹ | hot rod | V8 a valvole laterali, 3,6 l | 85 | 1 390 | – | $500-$2.500 | 2 | Jeb |
 | [Lincoln-Zephyr V-12 Coupe 1940](schede/1923_1953.md#lincoln-zephyr-v-12-coupe-1940) | lead sled | V12 a valvole laterali, 4,8 l | 120 | 1 520 | – | $500-$2.600 | 4 | Vivian |
 | [Willys Americar Coupe 1941](schede/1923_1953.md#willys-americar-coupe-1941) | gasser | L4 a valvole laterali, 2,2 l | 63 | 1 045 | – | $600-$3.000 | 4 | Stubby |
@@ -114,7 +114,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Ford Custom De Luxe Victoria 1951**](schede/1923_1953.md#ford-custom-de-luxe-victoria-1951) ² | lead sled | V8 a valvole laterali, 3,9 l | 100 | 1 515 | – | $250-$1.100 | 2 | Barbara |
 | [Hudson Hornet Club Coupe 1951](schede/1923_1953.md#hudson-hornet-club-coupe-1951) | muscle | L6 a valvole laterali, 5,0 l | 145 | 1 635 | – | $250-$1.400 | 4 | Boone |
 | [Henry J Six 1951](schede/1923_1953.md#henry-j-six-1951) | gasser | L6 a valvole laterali, 2,6 l | 80 | 1 060 | – | $150-$900 | 4 | Peewee |
-| [Oldsmobile Super 88 Club Coupe 1952](schede/1923_1953.md#oldsmobile-super-88-club-coupe-1952) ¹ | muscle | V8 a valvole in testa, 5,0 l | 160 | 1 655 | – | $250-$1.200 | 4 | Otis |
+| [**Oldsmobile Super 88 Club Coupe 1952**](schede/1923_1953.md#oldsmobile-super-88-club-coupe-1952) ¹ | muscle | V8 a valvole in testa, 5,0 l | 160 | 1 750 | – | $250-$1.200 | 4 | Otis |
 | [Chevrolet 3100 Pickup 1953](schede/1923_1953.md#chevrolet-3100-pickup-1953) | furgone | L6 a valvole in testa, 3,5 l | 92 | 1 450 | – | $200-$900 | 1 | Maggie |
 | [Studebaker Commander Starliner 1953](schede/1923_1953.md#studebaker-commander-starliner-1953) | sportiva | V8 a valvole in testa, 3,8 l | 120 | 1 370 | – | $200-$1.100 | 3 | Prof |
 
@@ -161,7 +161,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Pontiac Catalina 421 Super Duty 1962](schede/1959_1963.md#pontiac-catalina-421-super-duty-1962) | muscle | V8 a valvole in testa, 6,9 l | 405 | 1 700 | 13,9 s | $900-$2.200 | 4 | Wade |
 | [Chevrolet Bel Air Sport Coupe 409 1962](schede/1959_1963.md#chevrolet-bel-air-sport-coupe-409-1962) | muscle | V8 a valvole in testa, 6,7 l | 409 | 1 720 | – | $1.000-$2.500 | 4 | Duane |
 | [Oldsmobile F-85 Jetfire 1962](schede/1959_1963.md#oldsmobile-f-85-jetfire-1962) | sportiva | V8 d'alluminio a valvole in testa, 3,5 l | 215 | 1 295 | – | $350-$1.100 | 4 | Fergus |
-| [Plymouth Valiant V100 1963](schede/1959_1963.md#plymouth-valiant-v100-1963) ¹ | utilitaria | L6 a valvole in testa, 3,7 l | 145 | 1 140 | – | $250-$800 | 1 | Spike |
+| [**Plymouth Valiant V100 1963**](schede/1959_1963.md#plymouth-valiant-v100-1963) ¹ | utilitaria | L6 a valvole in testa, 3,7 l | 145 | 1 215 | – | $250-$800 | 1 | Spike |
 | [**Ford Falcon Futura 1963**](schede/1959_1963.md#ford-falcon-futura-1963) ² | utilitaria | L6 a valvole in testa, 2,8 l | 101 | 1 150 | – | $250-$750 | 1 | Robert |
 | [Studebaker Avanti R2 1963](schede/1959_1963.md#studebaker-avanti-r2-1963) | sportiva | V8 a valvole in testa con compressore centrifugo, 4,7 l | 289 | 1 425 | 16,2 s | $1.100-$2.500 | 4 | Claudette |
 | [Ford Galaxie 500 427 1963½](schede/1959_1963.md#ford-galaxie-500-427-1963½) | muscle | V8 a valvole in testa (serie FE), 7,0 l | 425 | 1 815 | – | $900-$2.300 | 3 | Dale |
@@ -233,7 +233,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 ## 3. Che cosa deve avere un'auto per dirsi finita
 
-Le quarantadue di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
+Le quarantasei di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
 
 1. **Scheda tecnica** con fonti, e il collaudo che rifà le prove d'epoca e mostra lo scarto. Dove una prova non esiste, il risultato si confronta con un'auto simile e il grado resta C.
 2. **Carrozzeria** disegnata dalle sue linee, con 1.428 vedute, e i suoi colori di listino.
@@ -266,7 +266,7 @@ Comprare è un gioco nel gioco: due auto uguali non lo sono mai. *In gioco dal 2
 
 ## 5. Rivali e sfide
 
-Centoquattordici rivali, uno per auto: trentasei corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
+Centoquattordici rivali, uno per auto: quaranta corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
 
 Non tutti vogliono il quarto di miglio, ed è questo che rende utile un'auto diversa.
 
@@ -313,11 +313,11 @@ A ondate di sei auto, ognuna completa in tutto prima di passare alla successiva.
 1. **Si guidano con il nucleo di adesso**: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966, Charger 1966. *Fatta il 24/12/2026: scheda, carrozzeria, posto di guida, motore in sezione, officina, stile, rivale e obiettivi. Annunci e difetti sono arrivati lo stesso giorno, con l'usato.*
 2. **I due estremi**: Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon 1963, Chevelle SS 1968, Shelby GT500 1969. *Fatta il 24/12/2026, completa di usato.*
 3. **Cruiser e pony car**: Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 1962, Camaro 1967, Cougar 1967. *Fatta il 24/12/2026, con i due motori Ford a Y in sezione, il compressore centrifugo che spinge con i giri e gli automatici che partono in seconda.*
-4. **Il resto dei due giochi**, in quattro ondate. La prima: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Thunderbird 1961, Savoy 1962, Oldsmobile 4-4-2 1966, Corvette 1968. *Fatta il 24/12/2026, con il piccolo Hemi della Dodge e il 400 Oldsmobile a tre carburatori in sezione.* La seconda: Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino 1968, Firebird 1969. *Fatta il 25/12/2026, con l'otto in linea della Pontiac e il 383 della Mercury in sezione.* La terza: Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 1964, Galaxie 1966. *Fatta il 26/12/2026, con il 318 polisferico della Fury e il GMC 270 in sezione.* Restano le ultime quattro: Chevrolet Master 85 e Special De Luxe Cabriolet 1940, Oldsmobile Super 88 1952, Valiant V-100 1963.
+4. **Il resto dei due giochi**, in quattro ondate. La prima: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Thunderbird 1961, Savoy 1962, Oldsmobile 4-4-2 1966, Corvette 1968. *Fatta il 24/12/2026, con il piccolo Hemi della Dodge e il 400 Oldsmobile a tre carburatori in sezione.* La seconda: Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino 1968, Firebird 1969. *Fatta il 25/12/2026, con l'otto in linea della Pontiac e il 383 della Mercury in sezione.* La terza: Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 1964, Galaxie 1966. *Fatta il 26/12/2026, con il 318 polisferico della Fury e il GMC 270 in sezione.* La quarta: Chevrolet Master 85 e Special De Luxe Cabriolet 1940, Oldsmobile Super 88 1952, Valiant V-100 1963. *Fatta il 26/12/2026, con il 225 inclinato in sezione e la prima scoperta: chi guida e la capote sono strati a parte dello sprite.* Con questa i due giochi sono completi.
 5. **Fisica nuova**: Maggiolino, 356, Mini, Toronado, Jetfire, Bronco, una per ogni voce della tabella qui sopra.
 6. **Le altre**, seguendo le classi rimaste corte.
 
-**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 76 MB le quarantadue, circa 220 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
+**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 82 MB le quarantasei, circa 220 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
 
 L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con diciotto auto il giornale ha qualcosa da dire.
 
@@ -326,7 +326,7 @@ L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con dici
 - **74 auto hanno dati tecnici di grado B, 40 di grado C, nessuna di grado A.** Diverse pagine non si lasciavano leggere per intero e molti numeri vengono dai riassunti delle ricerche. Rapporti, ponti, pesi, carreggiate e prezzi dell'usato sono spesso stime.
 - **57 auto non hanno una prova d'epoca.** Alcune delle altre sono di un allestimento vicino, e la scheda lo dice.
 - **Difetti, pezzi e colori** vengono da conoscenza generale del modello: vanno riletti con un manuale o un catalogo quando si disegna l'officina.
-- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. E con la terza: la Thunderbird aveva il ponte 3,56 e non 3,70, la Polara era compressa 9 a 1 e non 10, la Camaro pesava settantacinque chili di meno. Con la quarta: i 5,4 secondi della Corvette, attribuiti a Car Life, in quel numero non ci sono, e la Savoy montava gomme da 7.50 e non da 6.50. Con la quinta: la Corvette del '61 provata da Road & Track aveva il ponte 4,11 e non 3,70, e la prova era di gennaio e non di giugno; il 272 da 182 cavalli della Victoria si vendeva solo con il Fordomatic. Con la sesta: le porte della Chevrolet del '38 non avevano più legno, i rapporti della Victoria del '51 erano quelli della Ford del '40, la Fairlane del '64 non aveva più le pinne e la Galaxie provata da Car Life montava gomme da 8.15. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
+- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. E con la terza: la Thunderbird aveva il ponte 3,56 e non 3,70, la Polara era compressa 9 a 1 e non 10, la Camaro pesava settantacinque chili di meno. Con la quarta: i 5,4 secondi della Corvette, attribuiti a Car Life, in quel numero non ci sono, e la Savoy montava gomme da 7.50 e non da 6.50. Con la quinta: la Corvette del '61 provata da Road & Track aveva il ponte 4,11 e non 3,70, e la prova era di gennaio e non di giugno; il 272 da 182 cavalli della Victoria si vendeva solo con il Fordomatic. Con la sesta: le porte della Chevrolet del '38 non avevano più legno, i rapporti della Victoria del '51 erano quelli della Ford del '40, la Fairlane del '64 non aveva più le pinne e la Galaxie provata da Car Life montava gomme da 8.15. Con la settima: la Master 85 aveva il ponte 3,73 e non 4,11, la Super 88 le balestre dietro e non le molle, e le 2.510 libbre della Valiant V-100 erano il peso di spedizione. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
 
 **Dove la quarta ondata non torna.** Le prove d'epoca sono la meta, non un vincolo da forzare:
 
@@ -349,6 +349,13 @@ L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con dici
 - la Mercury si confronta con la Custom del 1955 e la Montclair del 1956: tempi entro il 4%, massima e frenata più lunghe del 9%;
 - la Fairlane si confronta con due sorelle meno potenti; da lì viene la resa del 289 da 271 cavalli, che ora vale anche quando lo si monta su Mustang, Falcon e Shelby;
 - della Chevrolet del '38 e della Victoria del '51 non si è trovata una prova. La Chevrolet arriva a 60 in 18,9 s, un secondo prima del dato, senza fonte, che circola.
+
+**Dove la settima ondata non torna.**
+
+- delle due Chevrolet del '40 non si è trovata una prova d'epoca: le schede seguono il fascicolo di specifiche della fabbrica e danno 20,0 s da 0 a 60 miglia orarie alla Master 85 e 21,4 alla Cabriolet, che pesa di più. Con quasi metà della frenata dietro si fermano da 60 in 200 e 193 piedi: le ruote posteriori si bloccano prima;
+- della Super 88 in rete ci sono solo numeri senza rivista né data: il gioco è dal 6 al 10% più svelto da 0 a 60, con la stessa resa della 88 del 1949, tarata sulle prove;
+- la Valiant V-100 arriva a 60 in 12,7 s contro i 13,0–15,9 raccolti e tocca 98 miglia orarie contro 93–98. Il quarto di miglio non è verificato. Frena in 168 piedi contro 156, ma la prova è di una Signet V8 del 1964. Il suo 225 è tarato sulla sua auto e rende meno di quello che si monta sulla V-200 del '61;
+- la Cabriolet ha un solo coefficiente d'aria, quello a capote giù, anche quando la capote è alzata.
 
 **Scelte e dubbi.**
 

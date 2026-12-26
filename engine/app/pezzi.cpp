@@ -461,6 +461,13 @@ Figure figure(const Catalogo& c, const Montaggio& m) {
     return f;
 }
 
+bool capote_su(const Catalogo& c, const std::vector<int>& stile) {
+    bool su = false;
+    for (std::size_t i = 0; i < c.stili.size() && i < stile.size(); ++i)
+        if (const auto& a = c.stili[i].scelte.at(static_cast<std::size_t>(stile[i])).arredo; a.contains("capote")) su = a.at("capote") == "su";
+    return su;
+}
+
 int cerchi(const Catalogo& c, const Montaggio& m, const std::vector<int>& stile) {
     int d = 0;
     for (std::size_t i = 0; i < c.pezzi.size(); ++i) if (const int q = c.pezzi[i].scelte.at(static_cast<std::size_t>(m.at(i))).ruote; q >= 0) d = q;

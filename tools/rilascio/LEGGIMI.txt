@@ -1,7 +1,7 @@
 OCTANE · Pacific Motors @V@
 ===========================
 
-Simulatore di auto americane d'epoca in pixel art a 256 colori: 42 auto, 43 rivali,
+Simulatore di auto americane d'epoca in pixel art a 256 colori: 46 auto, 47 rivali,
 cinque posti dove correre, un'officina per ogni modello. Funziona senza rete e non
 ha bisogno di altri file. I testi del gioco sono in italiano.
 

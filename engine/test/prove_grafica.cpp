@@ -148,6 +148,35 @@ TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
     }
 }
 
+TEST_CASE("sprite: una scoperta ha chi guida e la capote, le altre no") {
+    int scoperte = 0;
+    for (const auto& id : modelli()) {
+        CAPTURE(id);
+        const bool scoperta = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").scoperta;
+        const FoglioAuto f = FoglioAuto::apri(DATI + "/sprite/auto/" + id);
+        scoperte += scoperta;
+        for (const float a : scala_sprite::angoli()) {
+            CAPTURE(a);
+            const auto s = f.scegli(false, a, scala_sprite::misura(2));
+            CHECK(s.vista->capote.empty() != scoperta);
+            const auto vuota = s.vista->cassa(false, false), guidata = s.vista->cassa(true, false), chiusa = s.vista->cassa(true, true);
+            CHECK(vuota.size() == 1);
+            if (!scoperta) {   // un'auto chiusa resta quella che era, qualunque cosa si chieda
+                CHECK((guidata.size() == 1 && chiusa.size() == 1));
+                continue;
+            }
+            if (std::abs(a) <= 120) CHECK(!s.vista->guida.empty());   // da davanti il parabrezza, scuro come su tutte, lo può nascondere
+            CHECK((guidata.size() == 1 + s.vista->guida.size() && chiusa.size() == 1 + s.vista->capote.size()));
+            for (const auto* strati : {&s.vista->guida, &s.vista->capote})
+                for (const Vignetta& v : *strati) {
+                    CHECK((v.w > 0 && v.h > 0 && v.x >= 0 && v.y >= 0));
+                    CHECK((v.x + v.w <= s.foglio->w && v.y + v.h <= s.foglio->h));
+                }
+        }
+    }
+    CHECK(scoperte > 0);
+}
+
 TEST_CASE("sprite: chi guarda da fermo legge solo le pagine che gli servono") {
     const std::string cartella = DATI + "/sprite/auto/ford_mustang_fastback_1965";
     const FoglioAuto intero = FoglioAuto::carica(cartella), uno = FoglioAuto::apri(cartella);
@@ -308,12 +337,27 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
                                                        "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963", "mercury_monterey_1954", "ford_fairlane_500_1957",
                                                        "dodge_polara_1962", "ford_deluxe_1940", "plymouth_savoy_1962", "ford_thunderbird_1961", "dodge_custom_royal_lancer_1955",
                                                        "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960",
-                                                       "chevrolet_master_deluxe_1938", "ford_victoria_1951", "mercury_custom_1956", "plymouth_fury_1962", "ford_galaxie_1966"};
+                                                       "chevrolet_master_deluxe_1938", "ford_victoria_1951", "mercury_custom_1956", "plymouth_fury_1962", "ford_galaxie_1966",
+                                                       "chevrolet_coupe_1940", "chevrolet_cabriolet_1940", "oldsmobile_88_1952", "plymouth_valiant_v100_1963"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
         for (const auto& v : visti) CHECK(v != fermo);
         visti.push_back(std::move(fermo));
+    }
+}
+
+TEST_CASE("abitacolo: a capote giù il cielo sta anche sopra la testa") {
+    const Carattere p = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt"), m = Carattere::carica(DATI + "/caratteri/stampino16.fnt");
+    for (const auto& id : modelli()) {
+        CAPTURE(id);
+        const auto coperti = [&](const std::map<std::string, std::string>& arredo) {
+            const Abitacolo a = Abitacolo::carica(DATI + "/abitacoli/" + id + ".toml", p, m, arredo);
+            return std::count(a.maschera(), a.maschera() + static_cast<std::ptrdiff_t>(LARGHEZZA_TELA) * ALTEZZA_TELA, std::uint8_t{1});
+        };
+        const auto giu = coperti({}), su = coperti({{"capote", "su"}});
+        if (ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").scoperta) CHECK(su > giu + 5000);
+        else CHECK(su == giu);   // un tetto di lamiera non si abbassa
     }
 }
 

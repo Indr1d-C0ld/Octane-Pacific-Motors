@@ -1,0 +1,170 @@
+# Chevrolet Master 85 Business Coupe 1940. Prezzo da nuova 659 dollari (C, dal progetto del parco). Fascia dal progetto (C); difetti e stranezze da conoscenza generale del modello: grado C.
+# Hanno una fonte (B): servo a depressione che consuma i sincroni e lavora solo fra seconda e terza (vccachat.org), assale a trave (motor-car.net), modanature stampate e plancia verniciata (vccachat.org),
+# secondo fanalino e rostri di serie solo sulle sorelle (riassunto di ricerca). L'annuncio da 400 dollari è quello DOS: esemplare malmesso, testo nostro.
+versione = 1
+fascia = [160, 780]
+rarita = 3
+km = [110000, 320000]
+
+[[difetto]]
+id = "perni_fuso"
+nome = "PERNI FUSO OVALI"
+zona = "sotto"
+segno = "Con il muso sul cric, presa in alto e in basso, la ruota sinistra dondola di mezzo dito."
+testo = "Trent'anni di sassi e poco grasso: le bussole non sono più tonde. Perni nuovi, alesatore e una mattinata."
+costo = 40
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.8", "gomme.quota_laterale * 0.94", "sterzo.rapporto * 1.06"]
+
+[[difetto]]
+id = "servo_sfiatato"
+nome = "SERVO SFIATATO"
+zona = "prova"
+segno = "Passando in terza la leva resta ferma a metà, sospira, e poi ci ripensa."
+testo = "La membrana del cilindretto è crepata: il cambio aspetta un aiuto che non arriva. Cuffia nuova, o due aste dritte."
+costo = 30
+cambia = ["trasmissione.tempo_cambiata_s * 1.30", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "sincroni"
+nome = "SINCRONI LIMATI"
+zona = "prova"
+segno = "Scalando in seconda sotto le trenta miglia, dal pavimento viene una grattata breve, sempre la stessa."
+testo = "La depressione butta dentro la marcia senza chiedere permesso: gli anelli di bronzo sono finiti nell'olio."
+costo = 65
+cambia = ["trasmissione.tempo_cambiata_s * 1.22", "trasmissione.rendimento * 0.97"]
+
+[[difetto]]
+id = "testa_crepata"
+nome = "TESTATA CREPATA"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Quattro cilindri a centodieci libbre, due vicini a settanta, e sotto il tappo dell'olio una crema color caffelatte."
+testo = "Bollita sul Grapevine con il campionario a bordo. La ghisa si è aperta fra due sedi e l'acqua ci cammina dentro."
+costo = 85
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.92", "liquidi.radiatore * 0.82"]
+
+[[difetto]]
+id = "biella"
+nome = "BIELLA LENTA"
+zona = "prova"
+segno = "In terza, a quarantacinque, alzando un filo il piede si sente bussare piano. Due colpi, poi niente."
+testo = "Metallo bianco andato su un cucchiaio solo, di solito l'ultimo in fondo. Ancora mille miglia, o la prossima salita."
+costo = 78
+cambia = ["motore.massimo_giri * 0.89", "motore.potenza_hp * 0.95", "liquidi.olio_minimo_bar * 0.76"]
+
+[[difetto]]
+id = "montanti_baule"
+nome = "SCOLI DEL BAULE MARCI"
+zona = "fuori"
+segno = "Il coperchio di coda chiude, ma a destra resta più alto di un dito e la lamiera attorno fa le bolle."
+testo = "Un coperchio così lungo raccoglie tutta la pioggia, e la canalina la porta sempre nello stesso angolo."
+costo = 48
+
+[[difetto]]
+id = "balestra"
+nome = "FOGLIA SPEZZATA"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Fra la terza e la quarta lama, dietro a sinistra, c'è una riga lucida dove tutto il resto è ruggine."
+testo = "Vent'anni di campionario sempre dalla stessa parte. Una lama ha ceduto e le altre fanno gli straordinari."
+costo = 36
+cambia = ["sospensioni_post.molla_n_mm * 0.82", "sospensioni_post.estensione_ns_m * 0.85", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "pianale"
+nome = "PAVIMENTO TRAFORATO"
+zona = "dentro"
+segno = "Sollevando il tappeto davanti al passeggero si legge, volendo, la segnaletica orizzontale."
+testo = "L'acqua entra dallo sportellino dell'aria sotto il parabrezza e si ferma lì. Lamiera, chiodi e catrame."
+costo = 44
+
+[[normale]]
+zona = "fuori"
+segno = "Il fanalino di destra ha un vetro più chiaro e una vite diversa da quello di sinistra."
+testo = "Sulla Master 85 il secondo era un accessorio: molti l'hanno messo dopo, per il vigile. Due vetri gemelli sarebbero strani."
+
+[[normale]]
+zona = "fuori"
+segno = "Lungo la fiancata non c'è un solo listello, e nemmeno i buchi di quelli che mancano."
+testo = "Non ne manca nessuno. Sulle sorelle la cintura è cromata, qui è una piega stampata: costava niente, e niente la stacca."
+
+[[normale]]
+zona = "cofano"
+segno = "Il muso si alza tutto intero, da davanti, e per guardare il motore bisogna quasi salirci dentro."
+testo = "È il cofano a coccodrillo, la novità di quegli anni. Le ali laterali di prima erano più comode, ma nessuno lo ammette."
+
+[[normale]]
+zona = "cofano"
+segno = "Dal collettore parte un tubo di gomma che finisce sul piantone, dove di solito non c'è niente da alimentare."
+testo = "È la depressione per il servo del cambio, di serie dal 1940. Il motore aspira, la leva si muove: funziona davvero."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti si vede una trave sola, piegata al centro, da una ruota all'altra come su un furgone."
+testo = "Le ruote indipendenti le avevano le due serie più care. Questa pesa meno, salta di più e non perde olio da nessuna parte."
+
+[[normale]]
+zona = "dentro"
+segno = "Dietro lo schienale non c'è un divano né i segni di averlo tolto: solo un piano di masonite."
+testo = "È nata così, per i commessi viaggiatori: tre davanti e il campionario dietro. Il sedile che cerchi non è mai esistito."
+
+[[normale]]
+zona = "prova"
+segno = "Con il baule vuoto, sulle giunture del cemento la coda fa un saltello di lato e torna al suo posto."
+testo = "Balestre tarate per due quintali di merce e nessuna merce. Con quattro sacchi sul ponte diventa un'altra persona."
+
+[[normale]]
+zona = "prova"
+segno = "A sessanta miglia il motore mormora appena, e in terza la salita del cavalcavia la fa controvoglia."
+testo = "Ha il ponte 3,73, dato solo alle Chevrolet con l'assale a trave. Le sorelle urlano di più e salgono meglio."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CHEVY '40 coupé, tre posti. Cammina. Due carburatori, dischi da pista, ruggine. $400 perché cammina."
+stato = [0.10, 0.34]
+colore = "grigio_primer"
+storia = "Due stagioni sull'ovale di Clovis, ritirata per mancanza di avversari. O di parafanghi: le versioni sono due."
+pezzi = { aspirazione = "DUE ZENITH", scarico = "GHISA DIVISA IN DUE", differenziale = "CHIUSO COL CANNELLO", servo = "ASTE DIRETTE" }
+stile = { ruote = "FORATE DA PISTA", cartello = "NERO LAVAGNA" }
+prezzo = 400
+
+[[annuncio]]
+chi = "vedova"
+testo = "Coupé Chevrolet del 1940, grigia. Mio marito vendeva enciclopedie. Ne regalo una, manca la lettera M."
+stato = [0.55, 0.86]
+colore = "grigio_dusk"
+storia = "Un proprietario, trecentomila chilometri di porte chiuse in faccia. Tagliandi conservati dalla A alla L."
+
+[[annuncio]]
+chi = "contadino"
+testo = "CHEVROLET '40 coupé. Baule da mezzo raccolto. Fango davanti, sabbia dietro. Parte sempre, anche se non serve."
+stato = [0.20, 0.55]
+colore = "verde_alameda"
+storia = "Dal 1949 fra Porterville e il canale. Il vitello, in baule, ci è salito una volta sola e di sua volontà."
+pezzi = { gomme = "TOWN & COUNTRY", campionario = "SABBIA E SERBATOIO", ponte = "4,11 DELLE SORELLE" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Master 85 con GMC 270 e dodici luci. Fangio ne aveva una così, più lenta. No scambi, no perditempo, no V8."
+stato = [0.78, 0.96]
+colore = "arancio_candy"
+storia = "Tre inverni in un garage di Fresno. Il cofano è stato chiuso per la prima volta a marzo, tra gli applausi."
+pezzi = { monoblocco = "GMC 270 DA STERRATO", aspirazione = "TRE GOLE IN LINEA", testate = "HOWARD A DODICI LUCI", camme = "CLAY SMITH", accensione = "MAGNETE VERTEX", scarico = "TUBI DA OVALE", radiatore = "MASSA DA AMBULANZA", frizione = "MOLLE DA PORTAVALORI", servo = "LEVA A TERRA", assale = "TRAVE FORATA", gomme = "7.60-15 DA BUICK", freni = "TAMBURI DA BEL AIR" }
+stile = { tetto = "AVORIO BEACH", ruote = "CROMATE A COPPETTA", interni = "TRAPUNTA ROSSA", volante = "ROSSO BACHELITE" }
+prezzo = 1690
+
+[[annuncio]]
+chi = "piazzista"
+testo = "CHEVROLET BUSINESS COUPE! L'auto di chi fa affari! Ne faccia uno anche lei. Scritta sulle porte in omaggio."
+stato = [0.38, 0.72]
+colore = "avorio_beach"
+storia = "Tre ditte sulle stesse porte, una sopra l'altra. Grattando con l'unghia si arriva a una marca di cerotti."
+stile = { cartello = "GIALLO CANARINO", scritta = "BLU NAVY", fascia = "BIANCHI" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendo la Chevrolet del '40 con cui ho fatto tutte le supplenze della contea. Tre posti, molti quaderni."
+stato = [0.60, 0.90]
+colore = "blu_royal"
+storia = "Undici scuole in diciannove anni, mai una campanella mancata. Il libretto è compilato in bella calligrafia."
+pezzi = { servo = "CUFFIA E VALVOLA NUOVE", assale = "PERNI E BUSSOLE" }

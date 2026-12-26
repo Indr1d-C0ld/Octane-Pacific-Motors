@@ -1162,9 +1162,9 @@ dos = [{ gioco = 1, pilota = "SPIKE", annuncio_usd = 1575 }]
 [auto.motore]
 sigla = "L6 225 Slant Six"
 schema = "L6 a valvole in testa, inclinato di 30 gradi"
-cc = 3687
+cc = 3682
 cilindri = 6
-compressione = 8.2
+compressione = 8.4
 hp = 145
 hp_giri = 4000
 lbft = 215
@@ -1178,7 +1178,7 @@ ponte = 3.23
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2510
+massa_lb = 2674
 passo_in = 106.0
 lunghezza_in = 186.2
 larghezza_in = 69.6
@@ -1220,7 +1220,7 @@ costo_usd = 10
 
 [auto.rivale]
 nome = "SPIKE"
-chi = "FATTORINO CON LA CRESTA E IL BRUFOLO FISSO"
+chi = "LAVAPIATTI CON IL CIUFFO A SPILLO E IL BRUFOLO FISSO"
 sfida = "Ti aspetta dietro il distributore con un sei cilindri che, giura, ha dentro un motore grande."
 frase = "È un big engine. Per me è grandissimo."
 
@@ -1232,7 +1232,7 @@ testo = "Batti un'auto con il V8 sul quarto di miglio tenendo il sei in linea di
 tecnica = "B"
 prove = "C"
 link = ["https://www.conceptcarz.com/vehicle/s27831/plymouth-valiant.aspx", "https://Www.wikipedia.org/wiki/Plymouth_Valiant"]
-note = "DOS: annuncio a $1575. Regimi, compressione, rapporti, ponte, larghezza, gomme e freni di memoria (C). Massa 2510 lb da listino."
+note = "In gioco con 2674 lb in ordine di marcia: le 2510 erano il peso di spedizione. Nessuna prova completa della 1963 con il 225 e il cambio a mano. DOS: annuncio a $1575. Regimi, compressione, rapporti, ponte, larghezza, gomme e freni di memoria (C). Massa 2510 lb da listino."
 
 [[auto]]
 id = "ford_falcon_1963"

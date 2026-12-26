@@ -4,6 +4,7 @@
 // Formato in data/modelli/FORMATO.md.
 
 #include <array>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -15,7 +16,7 @@ namespace octane {
 struct Punto2 { float x = 0, y = 0; };
 
 // Livrea e fianchi sono carrozzeria come la vernice, ma si possono ritingere da sole: strisce, fiamme, fasce
-enum class Materia : std::uint8_t { vernice, vernice2, cromo, vetro, nero, griglia, faro, rosso, ambra, retromarcia, targa, piega, fuga, tela, pelle, legno, stoffa, incarnato, livrea, fianchi };
+enum class Materia : std::uint8_t { vernice, vernice2, cromo, vetro, nero, griglia, faro, rosso, ambra, retromarcia, targa, piega, fuga, tela, pelle, legno, stoffa, incarnato, livrea, fianchi, aperto };   // aperto: lì la lamiera non c'è, e si vede dentro
 
 // Le rampe che nei fogli delle auto segnano una zona ritingibile: in gioco `tinte_auto` le rimanda al materiale di fabbrica o alla tinta scelta
 namespace zona { constexpr Rampa TETTO = VERDE, LIVREA = CIPRESSO, FIANCHI = NUVOLE, VETRI = VERNICE_B, CERCHI = MARE, BORCHIE = CIELO, FASCIA = PAGLIA, SEDILI = ASFALTO; }
@@ -60,7 +61,10 @@ struct AspettoAuto {                        // quello che cambia da un quadro al
 
 class ModelloAuto {
 public:
-    static ModelloAuto carica(const std::string& percorso);   // lancia std::runtime_error con file e campo
+    // Di una scoperta la maquette si legge in più modi: a capote giù o su, con qualcuno al volante o vuota
+    struct Come { bool capote = false, guida = true; };
+    static ModelloAuto carica(const std::string& percorso) { return carica(percorso, Come{}); }   // lancia std::runtime_error con file e campo
+    static ModelloAuto carica(const std::string& percorso, Come come);
 
     std::string nome;
     float passo = 2.7f, lunghezza = 4.6f, larghezza = 1.75f, altezza = 1.35f;
@@ -73,6 +77,9 @@ public:
     std::string colore;                     // quello di listino con cui si presenta
     std::string targa = "OCT 965";
     Rgb seconda{26, 26, 30};                // fasce, tetto o parafanghi
+    bool scoperta = false;                  // ha una capote: i fogli hanno due strati in più, chi guida e la capote alzata
+    Rgb capote{200, 184, 150};              // la tela di fabbrica
+    std::optional<Rgb> sedili;              // la selleria di fabbrica, se non è scura
 
     // Pose predefinite: ferma, dritta, all'assetto di progetto
     AspettoAuto fermo(const Posa& a_terra) const;
@@ -111,7 +118,7 @@ private:
     struct Linea { std::string nome; bool spigolo = true; std::vector<V3> punti; std::vector<bool> angolo; V3 in(float x) const; };
     void tessi();
     void maglia_ruota();
-    void arreda();
+    void arreda(bool guida);
     void tubo(Maglia& m, const std::vector<V3>& asse, float alto, float largo, Materia mat, bool chiuso, bool uovo = false) const;
     void scatola(Maglia& m, V3 centro, V3 mezzi, float smusso, Materia mat) const;
     Esito lamiera(const Frammento& f, const Vista& v, const Luce& l) const;

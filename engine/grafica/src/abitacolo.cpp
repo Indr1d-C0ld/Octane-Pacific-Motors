@@ -210,13 +210,21 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     const Mano mano{strato_, &maschera_};
     const auto W = static_cast<float>(LARGHEZZA_TELA), H = static_cast<float>(ALTEZZA_TELA), sopra = static_cast<float>(sopra_), sotto = static_cast<float>(sotto_);
     // il cielo dell'abitacolo: finta pelle a forellini, cucita a teli, più buia negli angoli
-    mano.area(0, 0, W, H, [&](int x, int y, Punto2 p) {
+    const bool cielo = scoperta_ && !capote_su_;   // a capote giù sopra il parabrezza non c'è niente: si vede fuori
+    if (cielo) std::fill(maschera_.begin(), maschera_.end(), std::uint8_t{0});
+    else if (scoperta_)                            // la tela vista da sotto, con le centine di legno
+        mano.area(0, 0, W, H, [&](int x, int y, Punto2 p) {
+            const float arco = p.y + 0.00006f * (p.x - 480) * (p.x - 480), legno = std::fmod(arco + 8, 34.0f), luce = std::max(0.0f, 1.0f - std::hypot((p.x - 520) / 620, p.y / 420));
+            if (legno < 7) return mano.punto(x, y, {TERRA, legno < 1.2f ? 9.0f : legno > 5.8f ? 2.0f : 5.5f});
+            mano.punto(x, y, {PAGLIA, std::clamp(2.2f + 3.6f * luce + ((x + y) % 4 == 0 ? 0.8f : 0.0f) - (legno < 11 ? 1.4f : 0.0f), 0.0f, 15.0f)});
+        });
+    else mano.area(0, 0, W, H, [&](int x, int y, Punto2 p) {
         const float luce = std::max(0.0f, 1.0f - std::hypot((p.x - 520) / 560, p.y / 420)), telo = std::fmod(p.x + 60 + (p.x - 480) * p.y * 0.0006f, 120.0f);
         const bool foro = y % 6 == 2 && (x + (y / 6 % 2) * 3) % 6 == 1;
         mano.punto(x, y, {CROMO, std::clamp((telo < 1.2f ? 0.0f : telo < 2.6f ? 4.6f : foro ? 0.6f : 2.0f) + 2.4f * luce, 0.0f, 15.0f)});
     });
     // aletta parasole, con le cuciture
-    mano.campitura({{212, -6}, {664, -6}, {650, 27}, {640, 32}, {238, 32}, {226, 27}}, [&](Punto2 p) { return Tinta{CROMO, p.y > 27 ? 4.0f : std::fmod(p.y, 7.0f) < 1.0f ? 6.0f : 9.0f + 2.0f * (p.y < 6)}; });
+    if (!cielo) mano.campitura({{212, -6}, {664, -6}, {650, 27}, {640, 32}, {238, 32}, {226, 27}}, [&](Punto2 p) { return Tinta{CROMO, p.y > 27 ? 4.0f : std::fmod(p.y, 7.0f) < 1.0f ? 6.0f : 9.0f + 2.0f * (p.y < 6)}; });
     // porta: strisce in diagonale, bracciolo, manovella
     mano.campitura({{-4, 316}, {96, 330}, {206, sopra + 8}, {262, H + 4}, {-4, H + 4}}, [&](Punto2 p) {
         const float k = (p.x * 0.80f - (p.y - 330) * 0.60f + 140) / 260;
@@ -320,6 +328,12 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     if (specchio_in_piedi_) {   // poggia sulla plancia: gambo corto e piede tondo
         const float base = static_cast<float>(sopra_) + 5;
         mano.tondino({{sx, static_cast<float>(s.y + s.h) + 3}, {sx, base}}, 5, false, "cromo"), mano.sfera(sx, base - 1, 10, "cromo");
+    } else if (cielo) {           // senza tetto pende dal bordo del parabrezza
+        float bordo = static_cast<float>(s.y) - 8;
+        for (const Vetro& v : vetri_)
+            for (std::size_t i = 0, j = v.contorno.size() - 1; i < v.contorno.size(); j = i++)
+                if ((v.contorno[i].x > sx) != (v.contorno[j].x > sx)) bordo = std::min(bordo, v.contorno[j].y + (sx - v.contorno[j].x) * (v.contorno[i].y - v.contorno[j].y) / (v.contorno[i].x - v.contorno[j].x));
+        mano.tondino({{sx, bordo}, {sx, static_cast<float>(s.y) - 4}}, 5, false, "cromo"), mano.sfera(sx, bordo, 7, "cromo");
     } else
         mano.tondino({{sx, -8}, {sx, static_cast<float>(s.y) - 4}}, 5, false, "cromo"), mano.sfera(sx, static_cast<float>(s.y) - 9, 8, "cromo");
     mano.campitura(tondo({s.x - 5, s.y - 5, s.w + 10, s.h + 10}, 8), [](Punto2) { return Tinta{VETRO, 0.0f}; });
@@ -376,7 +390,7 @@ bool Abitacolo::arredo_noto(const std::string& voce, const std::string& valore) 
         {"corona", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}}, {"razze_materia", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}},
         {"razze", {"2", "3", "4", "5"}}, {"fori", {"0", "1", "2", "3"}}, {"schiaccia", {"0", "1"}}, {"clacson", {"si", "no"}}, {"plancia", {"nero", "vernice", "legno", "alluminio", "trapuntato", "trapuntato_bianco", "trapuntato_rosso", "pelle", "bianco"}},
         {"gruppo", {"nero", "vernice", "legno", "alluminio", "bianco", "pelle"}}, {"pomello", {"bianco", "otto", "teschio", "traversa", "pistola", "cromo", "legno", "teak", "rosso", "avorio"}},
-        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}};
+        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}, {"capote", {"su"}}};
     const auto q = NOTI.find(voce);
     return q != NOTI.end() && std::find(q->second.begin(), q->second.end(), valore) != q->second.end();
 }

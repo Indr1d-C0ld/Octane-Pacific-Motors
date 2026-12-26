@@ -284,7 +284,7 @@ void Garage::foglio_rosa(Tela& t, int x, int y, const Esemplare& e, const std::s
     Posa_sprite p;
     p.scala = std::min({1.0f, static_cast<float>(f.w - 10) / static_cast<float>(sagoma.w), static_cast<float>(f.h - 12) / static_cast<float>(sagoma.ay)});
     p.x = static_cast<float>(cx) + (static_cast<float>(sagoma.ax) - static_cast<float>(sagoma.w) / 2) * p.scala, p.y = static_cast<float>(f.y + f.h - 8);
-    incolla(t, *s.foglio, s.vista->ruote(e.ruote()), p, tinte, ombra_), incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
+    incolla(t, *s.foglio, s.vista->ruote(e.ruote()), p, tinte, ombra_), incolla(t, *s.foglio, s.vista->cassa(false, e.capote()), p, tinte, ombra_);
     t.cornice(f.x - 1, f.y - 1, f.w + 2, f.h + 2, nero);
     // le righe battute a macchina
     int extra = 0;
@@ -359,7 +359,7 @@ void Garage::in_posa(Tela& t, const Esemplare& chi, const Tinte& tinte, float gr
     incolla(t, *s.foglio, s.vista->ruote(chi.ruote()), p, tinte, ombra_);
     p.y += static_cast<float>(std::lround(0.5 * (basso[0] + basso[1]) * static_cast<double>(misura)));
     p.pende = std::clamp(static_cast<float>((basso[0] - basso[1]) / chi.tipo->scheda.telaio.passo) * (gradi > 0 ? 1.0f : -1.0f), -0.08f, 0.08f);
-    incolla(t, *s.foglio, s.vista->scocca, p, tinte, ombra_);
+    incolla(t, *s.foglio, s.vista->cassa(true, chi.capote()), p, tinte, ombra_);
 }
 
 // Chi si sfida: serio, chiude gli occhi ogni tanto, muove la bocca finché parla. esito: 0 prima della corsa, 1 se ha perso, -1 se ha vinto

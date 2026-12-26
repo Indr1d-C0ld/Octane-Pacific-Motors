@@ -1,0 +1,145 @@
+[auto]
+nome = "Special De Luxe Cabriolet"
+marca = "Chevrolet"
+allestimento = "Serie KA, sei 216 da 85 CV, avantreno Knee-Action, capote a depressione, tre marce al piantone, ponte 4,11"
+anno = 1940
+indice = 100
+
+[motore]
+sigla = "Sei in linea 216 del '40"
+cilindrata_cc = 3548
+cilindri = 6
+compressione = 6.25
+potenza_hp = 85
+potenza_giri = 3400
+coppia_lbft = 170
+coppia_giri = 1200
+resa = 0.89
+inerzia_kgm2 = 0.31
+minimo_giri = 450
+massimo_giri = 4000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.00]
+retromarcia = 2.94
+ponte = 4.11
+rendimento = 0.90
+tempo_cambiata_s = 0.78
+frizione_nm = 260
+
+[telaio]
+massa_kg = 1490
+ripartizione_ant = 0.507
+passo_mm = 2870
+carreggiata_ant_mm = 1464
+carreggiata_post_mm = 1499
+baricentro_mm = 590
+lunghezza_mm = 4883
+larghezza_mm = 1820
+altezza_mm = 1626
+sbalzo_ant_mm = 775
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.4
+barra_n_mm = 4
+compressione_ns_m = 780
+estensione_ns_m = 1650
+corsa_mm = 102
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.44
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.6
+compressione_ns_m = 740
+estensione_ns_m = 1600
+corsa_mm = 102
+centro_rollio_mm = 330
+antiaffondamento = 0.28
+sterzata_rollio = 0.06
+
+[gomme]
+misura = "6.00-16"
+tipo = "tele incrociate a quattro tele"
+raggio_mm = 343
+carico_nominale_n = 5200
+aderenza = 0.75
+quota_laterale = 0.88
+coda = 0.81
+deriva_picco_gradi = 12.8
+scorrimento_picco = 0.15
+sensibilita_carico = 0.14
+rotolamento = 0.0135
+rigidezza_n_mm = 175
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.75
+ripartizione_ant = 0.525
+massa_ant_kg = 8
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.64
+area_m2 = 2.07
+portanza_ant = 0.09
+portanza_post = 0.12
+
+[sterzo]
+rapporto = 19.5
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 13.2
+termostato_c = 62
+ebollizione_c = 100
+calore_acqua = 0.31
+radiatore = 0.62
+olio_minimo_bar = 0.30
+olio_valvola_bar = 1.0
+
+[fonti]
+motore = "A 3 1/2 x 3 3/4 pollici e pistoni di ghisa: dépliant generale Chevrolet 1940, pagina delle specifiche, https://www.oldcarbrochures.org/United%20States/Chevrolet/1940-Chevrolet/1940-Chevrolet-Brochure/index.html ; compressione 6,25 (B): https://carnut.com/specs/gen/chv40.html"
+"motore.potenza_hp" = "B 85 hp lordi (86 CV metrici): carnut.com e https://rmsothebys.com/auctions/ct12/lots/r111-1940-chevrolet-special-deluxe-convertible ; il dépliant di fabbrica stampa 84,5 (A)"
+"motore.potenza_giri" = "A 85 hp a 3.400 giri: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40. Carnut e RM Sotheby's scrivono 3.200"
+"motore.coppia_lbft" = "B 170 libbre-piede: https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine ; lo stesso valore delle altre Chevrolet 216 del gioco"
+"motore.coppia_giri" = "A 1.200 giri: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40"
+"motore.resa" = "A la casa dà 76 hp netti a 3.100 giri su 85 lordi, 0,894: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 40"
+"motore.inerzia_kgm2" = "C stima, uguale alla coupé e alla 1938; l'albero da 69 libbre è nel dépliant (A)"
+"motore.minimo_giri" = "C stima, dai 450-500 giri della Styleline"
+"motore.massimo_giri" = "C stima: bielle servite dagli spruzzi (A, dépliant) e pistoni di ghisa"
+trasmissione = "A Synchro-Mesh con servo a depressione e leva al piantone, frizione a diaframma: dépliant generale 1940. Rendimento, frizione e tempo di cambiata stimati, C"
+"trasmissione.rapporti" = "A 2,94, 1,68 e 1: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 58"
+"trasmissione.retromarcia" = "A fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 58"
+"trasmissione.ponte" = "A 3,727 sulla sola Master 85, 4,111 sulle due De Luxe: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 37, e dépliant generale 1940"
+telaio = "A ripartizione dai pesi in ordine di marcia: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 11; baricentro e inerzie stimati, C"
+"telaio.massa_kg" = "A 1.665 e 1.620 libbre sui due assi, in ordine di marcia: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 11"
+"telaio.passo_mm" = "A 113 pollici: libretto d'uso 1940, pagina 62, https://www.oldcarbrochures.org/United%20States/Chevrolet/1940-Chevrolet/1940-Chevrolet-Manual/index.html"
+"telaio.carreggiata_ant_mm" = "A 57 21/32 pollici: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 15"
+"telaio.carreggiata_post_mm" = "A fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 15"
+"telaio.lunghezza_mm" = "A 192 1/4 pollici con i paraurti: dépliant generale 1940"
+"telaio.larghezza_mm" = "B 71 21/32 pollici, berline e coupé: https://vccachat.org/ubbthreads.php/topics/125402/1940-chevy-track-width.html (letto nel riassunto di ricerca)"
+"telaio.altezza_mm" = "C 64 pollici a capote su, stima dal pieghevole, dove è più bassa della coupé. Il fascicolo di specifiche 1940, pagina 15, dà 65 13/16 in una colonna unica per tutta la serie Special De Luxe"
+"telaio.sbalzo_ant_mm" = "A 25 5/16 pollici di lamiera più 5 3/16 di paraurti: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 15"
+sospensioni_ant = "A Knee-Action a molle elicoidali da 111 libbre per pollice, 4 pollici di corsa, barra di serie: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 31, e dépliant. Smorzatori stimati sulla Styleline, C"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C un quarto più della Styleline, che ha il tetto: è il campo con cui qui si dichiara la scocca aperta che torce sotto carico. Stima, non misura"
+sospensioni_post = "A balestre da 112 libbre per pollice: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 34; smorzatori stimati, C"
+"sospensioni_post.sterzata_rollio" = "C un filo più della coupé: gli attacchi delle balestre si muovono con un telaio che torce"
+gomme = "C coefficienti e raggio sotto carico della Ford De Luxe del 1940, stessa misura e stesso anno; una tabella dei giri per miglio scioglierebbe il dubbio"
+"gomme.misura" = "A 6.00-16, con 26 libbre davanti e 28 dietro: libretto d'uso 1940, pagina 62"
+freni = "C idraulici, tamburi da 11 pollici con piste di ghisa (A, dépliant); forza, ripartizione e masse come sulle altre Chevrolet di quegli anni"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati"
+"aerodinamica.cx" = "C valore a capote GIÙ: lo 0,54 della coupé più il 18%. Sulle scoperte moderne si leggono aumenti dal 18 al 32% (https://saemobilus.sae.org/content/2013-01-0037 , dal riassunto di ricerca); una carrozzeria così poco filante di suo ne perde meno. A capote su il gioco usa lo stesso numero"
+"aerodinamica.portanza_post" = "C stima, un filo più della coupé per la scia dell'abitacolo aperto"
+sterzo = "A scatola 17 1/2 a 1 sulle due De Luxe, 19 a 1 sulla Master 85: dépliant generale 1940. Complessivo e angolo stimati sulla Styleline, che ha una scatola quasi uguale, C"
+liquidi = "A 16 galloni di benzina, 14 quarti d'acqua e 5 d'olio: libretto d'uso 1940, pagina 62. Termostato, radiatore e calore come sulle altre 216, C"
+"liquidi.olio_valvola_bar" = "C le 14 libbre del 216 a cucchiai"
+prove = "C nessuna prova d'epoca trovata, quindi nessuna sezione [prove]"
+"trasmissione.frizione_nm" = "A 192 libbre-piede: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 57"
+"gomme.raggio_mm" = "A 13,52 pollici sotto carico: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 60"
+"freni.ripartizione_ant" = "A 52,5% davanti: fascicolo di specifiche Chevrolet 1940, https://chevy.oldcarmanualproject.com/chevyresto/40index.htm, pagina 30"

@@ -1,0 +1,362 @@
+# Plymouth Valiant V-100, berlina a due porte, 1963. Quote in metri: x indietro dall'asse anteriore, y dal centro, z da terra.
+# Passo 106,0 pollici, lunghezza 186,2, larghezza 69,6, altezza 53,5, carreggiate 55,9 e 55,6 (dalla scheda). Dal questionario AMA del 1964 (A), stessa scocca:
+# base del parabrezza 23 pollici dietro l'asse, padiglione lungo 96,8, parabrezza a 53 gradi, cofano dietro a 36,8 da terra, brancardo a 7,4 e 7,0.
+# Linee e segni ricavati a occhio da fotografie (Wikimedia Commons, «1963 Plymouth Valiant»; Motor Trend, marzo 1964): grado C.
+# È il disegno di Exner ripulito: un cofano piatto che fa da visiera a calandra e fari tondi, il fianco liscio con una sola lancia sul parafango, due creste
+# basse che scendono verso la coda e in mezzo un baule senza niente sopra. La V-100 non ha profili: il cromo finisce ai paraurti.
+nome = "Plymouth Valiant V-100 1963"
+colore = "azzurro_light"
+targa = "VJL 225"
+passo = 2.692
+carreggiata = [1.420, 1.412]
+arco = [[0.350, 0.010], [0.340, 0.000]]
+bombatura_muso = 0.055
+bombatura_coda = 0.045
+tetto = [[0.660, 0.950], [1.050, 1.400], [2.480, 1.400], [3.090, 0.955], [2.700, 0.940]]
+
+[ruota]           # acciaio in tinta con la coppetta piccola: la V-100 non aveva altro
+raggio = 0.302
+larghezza = 0.155
+cerchio = 0.178
+fascia = "nera"
+fascia_bianca = [0.204, 0.228]
+fessure = 10
+fessure_raggi = [0.128, 0.150]
+fessure_larghezza = 0.36
+borchia = 0.088
+verniciata = true
+
+[[altra_ruota]]   # la coppa piena della V-200: raggiera fitta e centro nero
+cerchio = 0.180
+verniciata = false
+fessure = 30
+fessure_raggi = [0.074, 0.152]
+fessure_larghezza = 0.34
+borchia = 0.048
+
+[[altra_ruota]]   # acciaio largo della familiare: cinque dadi in vista
+cerchio = 0.184
+verniciata = true
+fessure = 10
+fessure_raggi = [0.126, 0.152]
+fessure_larghezza = 0.42
+borchia = 0.034
+dadi = 5
+dadi_raggio = 0.052
+
+[[altra_ruota]]   # cinque razze fuse, da slalom e da quarto di miglio
+cerchio = 0.190
+verniciata = true
+fessure = 5
+fessure_raggi = [0.070, 0.166]
+fessure_larghezza = 0.60
+borchia = 0.030
+dadi = 5
+dadi_raggio = 0.049
+
+[colori]          # listino Plymouth 1963 (nomi: B, Over-Drive); gli ultimi quattro sono da officina
+azzurro_light = [112, 154, 180]
+nero_ebony = [22, 22, 26]
+blu_medio = [66, 104, 148]
+blu_scuro = [28, 42, 78]
+verde_light = [160, 188, 160]
+verde_metallizzato = [54, 88, 70]
+beige_light = [208, 194, 162]
+beige_medio = [164, 142, 112]
+rosso = [178, 28, 26]
+rame_coppertone = [150, 88, 58]
+bruno_metallizzato = [88, 68, 54]
+bianco_ermine = [236, 234, 224]
+grigio_primer = [112, 114, 112]
+rosso_ossido = [126, 58, 42]
+candy_mandarino = [206, 92, 24]
+metalflake_blu = [24, 78, 168]
+
+[[linea]]
+nome = "fondo"
+punti = [[-0.600, 0.58, 0.290], [0.000, 0.70, 0.225], [0.450, 0.76, 0.190], [2.250, 0.76, 0.180], [2.780, 0.70, 0.225], [3.780, 0.58, 0.355]]
+[[linea]]
+nome = "soglia"
+spigolo = false
+punti = [[-0.655, 0.720, 0.400], [0.000, 0.818, 0.330], [0.450, 0.834, 0.270], [2.250, 0.834, 0.262], [2.692, 0.832, 0.330], [3.250, 0.806, 0.400], [3.810, 0.735, 0.440]]
+[[linea]]   # la piega bassa, che dietro diventa il labbro dell'arco e corre fino al paraurti
+nome = "piega_bassa"
+spigolo = false
+punti = [[-0.676, 0.766, 0.500], [-0.300, 0.846, 0.490], [0.400, 0.872, 0.440], [1.200, 0.880, 0.430], [2.000, 0.880, 0.432], [2.692, 0.880, 0.520], [3.250, 0.856, 0.520], [3.828, 0.784, 0.515]]
+[[linea]]
+nome = "spigolo"
+spigolo = false
+punti = [[-0.684, 0.782, 0.620], [-0.300, 0.856, 0.620], [0.400, 0.878, 0.610], [1.200, 0.884, 0.600], [2.000, 0.884, 0.600], [2.692, 0.878, 0.620], [3.250, 0.850, 0.620], [3.836, 0.780, 0.610]]
+[[linea]]   # la lancia: spigolo di sotto, dal faro alla porta; poi si spegne nel fianco
+nome = "lancia"
+punti = [[-0.728, 0.794, 0.728], [-0.300, 0.866, 0.742], [0.200, 0.884, 0.766], [0.700, 0.884, 0.792], [1.200, 0.880, 0.790], [2.000, 0.878, 0.784], [2.692, 0.870, 0.776], [3.250, 0.842, 0.750], [3.842, 0.772, 0.700]]
+[[linea]]   # il ciglio alto: dritto dal faro alla coda, dove scende
+nome = "cresta"
+punti = [[-0.776, 0.768, 0.820], [-0.300, 0.832, 0.856], [0.300, 0.848, 0.882], [0.800, 0.848, 0.894], [1.200, 0.846, 0.898], [2.000, 0.844, 0.898], [2.500, 0.838, 0.898], [2.900, 0.830, 0.892], [3.300, 0.812, 0.872], [3.660, 0.784, 0.844], [3.856, 0.758, 0.814]]
+[[linea]]   # dietro è la cresta che parte dal montante e muore sul fanale
+nome = "cintura"
+punti = [[-0.782, 0.690, 0.834], [-0.300, 0.742, 0.876], [0.300, 0.768, 0.902], [0.800, 0.780, 0.920], [1.200, 0.782, 0.926], [2.000, 0.780, 0.928], [2.500, 0.774, 0.932], [2.900, 0.756, 0.930], [3.300, 0.724, 0.910], [3.660, 0.690, 0.876], [3.858, 0.668, 0.824]]
+[[linea]]
+nome = "gronda"
+punti = [[-0.780, 0.560, 0.850], [-0.500, 0.580, 0.876], [-0.200, 0.606, 0.892], [0.300, 0.652, 0.920], [0.710, 0.712, 0.936, 1], [1.180, 0.610, 1.236, 1], [1.550, 0.612, 1.284], [2.050, 0.616, 1.284], [2.440, 0.622, 1.242, 1], [3.020, 0.678, 0.936, 1], [3.300, 0.640, 0.896], [3.660, 0.600, 0.858], [3.860, 0.575, 0.829]]
+[[linea]]
+nome = "colmo"
+punti = [[-0.776, 0.0, 0.858], [-0.500, 0.0, 0.886], [-0.200, 0.0, 0.906], [0.250, 0.0, 0.928], [0.590, 0.0, 0.942, 1], [1.075, 0.0, 1.310, 1], [1.330, 0.0, 1.349], [1.700, 0.0, 1.359], [2.100, 0.0, 1.356], [2.360, 0.0, 1.338], [2.490, 0.0, 1.304], [3.020, 0.0, 0.962], [3.070, 0.0, 0.944], [3.300, 0.0, 0.920], [3.660, 0.0, 0.878], [3.862, 0.0, 0.837]]
+
+# ---- zone ritingibili
+[[segno]]   # la lancia del parafango, dal faro a metà porta
+materia = "livrea"
+poligono = [[-0.900, 0.735], [-0.300, 0.756], [0.200, 0.780], [0.700, 0.806], [1.420, 0.846], [0.800, 0.876], [0.300, 0.866], [-0.300, 0.836], [-0.900, 0.788]]
+[[segno]]   # e il baule fra le due creste: la valle, tutta
+vista = "sopra"
+materia = "livrea"
+poligono = [[3.130, -0.300], [3.130, 0.560], [3.180, 0.592], [3.920, 0.535], [3.920, -0.300]]
+[[segno]]   # il fondo del fianco, sotto la piega bassa e fino al paraurti dietro
+materia = "fianchi"
+poligono = [[-0.700, 0.200], [-0.700, 0.470], [-0.300, 0.468], [0.400, 0.424], [1.200, 0.414], [2.000, 0.416], [2.300, 0.440], [2.692, 0.500], [3.250, 0.500], [3.930, 0.495], [3.930, 0.200]]
+
+# ---- fiancata
+[[segno]]   # sotto il ciglio alto
+materia = "piega"
+linea = [[-0.690, 0.782], [-0.300, 0.824], [0.300, 0.854], [0.800, 0.868], [2.000, 0.872], [2.900, 0.864], [3.300, 0.846], [3.660, 0.818], [3.850, 0.789]]
+spessore = 0.036
+tono = -1.6
+[[segno]]   # il filo di luce del ciglio
+materia = "piega"
+linea = [[-0.735, 0.822], [-0.300, 0.856], [0.300, 0.882], [0.800, 0.894], [2.000, 0.898], [2.900, 0.890], [3.300, 0.872], [3.660, 0.844], [3.860, 0.814]]
+spessore = 0.016
+tono = 3.0
+[[segno]]   # lo spigolo della lancia, che si assottiglia sulla porta
+materia = "piega"
+linea = [[-0.710, 0.734], [-0.300, 0.750], [0.200, 0.774], [0.700, 0.800], [1.150, 0.828]]
+spessore = 0.014
+tono = 3.0
+[[segno]]
+materia = "piega"
+poligono = [[-0.700, 0.720], [-0.300, 0.738], [0.200, 0.762], [0.200, 0.728], [-0.300, 0.696], [-0.690, 0.680]]
+tono = -2.6
+[[segno]]
+materia = "piega"
+poligono = [[0.200, 0.770], [0.700, 0.796], [1.200, 0.830], [0.700, 0.768], [0.200, 0.728]]
+tono = -1.6
+[[segno]]   # la piega bassa
+materia = "piega"
+linea = [[0.380, 0.440], [1.200, 0.430], [2.000, 0.432], [2.330, 0.452]]
+spessore = 0.014
+tono = 2.6
+[[segno]]
+materia = "piega"
+linea = [[0.380, 0.416], [1.200, 0.406], [2.000, 0.408], [2.330, 0.426]]
+spessore = 0.032
+tono = -2.4
+[[segno]]   # il labbro dell'arco dietro, che continua fino al paraurti
+materia = "piega"
+linea = [[3.030, 0.560], [3.150, 0.545], [3.500, 0.540], [3.840, 0.535]]
+spessore = 0.018
+tono = 2.6
+[[segno]]
+materia = "piega"
+linea = [[3.050, 0.526], [3.200, 0.512], [3.500, 0.508], [3.840, 0.503]]
+spessore = 0.040
+tono = -2.6
+[[segno]]   # la guancia del tetto guarda il cielo: un tono sotto
+materia = "piega"
+poligono = [[0.780, 0.940], [1.180, 1.244], [1.550, 1.290], [2.050, 1.284], [2.420, 1.234], [3.030, 0.940], [2.700, 0.932]]
+tono = -2.4
+[[segno]]   # vetro della porta, nel suo telaio
+materia = "vetro"
+poligono = [[0.880, 0.944], [1.226, 1.200], [1.560, 1.244], [1.700, 1.245], [1.706, 0.944]]
+bordo = 0.010
+[[segno]]   # vetro dietro
+materia = "vetro"
+poligono = [[1.790, 0.944], [1.784, 1.245], [2.060, 1.240], [2.240, 1.216], [2.440, 0.944]]
+bordo = 0.010
+[[segno]]   # il montante fra i due, in tinta, con la sua battuta
+linea = [[1.746, 0.940], [1.742, 1.256]]
+spessore = 0.012
+[[segno]]   # deflettore
+materia = "retromarcia"
+linea = [[1.100, 0.944], [1.122, 1.116]]
+spessore = 0.012
+[[segno]]   # grondaia
+materia = "retromarcia"
+linea = [[0.800, 0.934], [1.190, 1.232], [1.550, 1.272], [2.050, 1.268], [2.300, 1.240], [2.400, 1.200]]
+spessore = 0.010
+[[segno]]   # porta
+linea = [[0.744, 0.920], [0.732, 0.600], [0.760, 0.300], [1.700, 0.292], [1.746, 0.420], [1.746, 0.940]]
+spessore = 0.015
+[[segno]]   # Valiant, in piccolo, sul montante dietro: l'unica firma del fianco
+materia = "retromarcia"
+poligono = [[2.460, 0.944], [2.850, 0.944], [2.850, 1.000], [2.460, 1.000]]
+testo = "VALIANT"
+[[segno]]   # maniglia
+materia = "retromarcia"
+linea = [[1.540, 0.812], [1.672, 0.812]]
+spessore = 0.022
+[[segno]]
+materia = "retromarcia"
+cerchio = [1.640, 0.752, 0.013]
+
+# ---- cofano, tetto, baule
+[[segno]]
+vista = "sopra"
+materia = "vetro"
+poligono = [[0.592, -0.30], [0.640, 0.440], [0.760, 0.660], [1.166, 0.580], [1.074, -0.30]]
+bordo = 0.015
+[[segno]]   # lunotto, che gira appena sui lati
+vista = "sopra"
+materia = "vetro"
+poligono = [[2.496, -0.30], [2.476, 0.560], [2.920, 0.618], [2.990, 0.510], [3.010, -0.30]]
+bordo = 0.016
+[[segno]]   # cofano
+vista = "sopra"
+linea = [[-0.748, 0.545], [0.460, 0.648], [0.530, 0.600]]
+spessore = 0.020
+[[segno]]   # bocchette davanti al parabrezza
+vista = "sopra"
+materia = "nero"
+poligono = [[0.500, -0.30], [0.500, 0.330], [0.560, 0.330], [0.560, -0.30]]
+[[segno]]   # il rialzo piatto del cofano, che si allarga verso il parabrezza
+vista = "sopra"
+materia = "piega"
+linea = [[-0.700, 0.150], [0.480, 0.390]]
+spessore = 0.020
+tono = 2.6
+[[segno]]
+vista = "sopra"
+materia = "piega"
+linea = [[-0.700, 0.178], [0.480, 0.420]]
+spessore = 0.030
+tono = -2.2
+[[segno]]   # tergicristalli
+vista = "sopra"
+materia = "nero"
+linea = [[0.600, 0.100], [0.690, 0.480]]
+spessore = 0.012
+[[segno]]   # baule
+vista = "sopra"
+linea = [[3.082, 0.0], [3.100, 0.560], [3.150, 0.592], [3.850, 0.545]]
+spessore = 0.020
+[[segno]]   # la nervatura che sale dal fanale al montante, in ombra verso il baule
+vista = "sopra"
+materia = "piega"
+linea = [[3.080, 0.655], [3.400, 0.640], [3.850, 0.600]]
+spessore = 0.050
+tono = -2.4
+
+# ---- frontale
+[[segno]]   # calandra larga e bassa, a rete di mattoncini
+vista = "fronte"
+materia = "griglia"
+poligono = [[-0.30, 0.762], [0.470, 0.762], [0.512, 0.742], [0.520, 0.710], [0.490, 0.556], [0.466, 0.536], [-0.30, 0.536]]
+bordo = 0.018
+passo = 0.034
+[[segno]]   # feritoia sotto il paraurti
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.30, 0.372], [0.430, 0.372], [0.400, 0.342], [-0.30, 0.342]]
+[[segno]]   # frecce tonde, sotto il paraurti
+vista = "fronte"
+materia = "ambra"
+cerchio = [0.560, 0.358, 0.038]
+bordo = 0.012
+[[segno]]
+vista = "fronte"
+materia = "targa"
+poligono = [[-0.155, 0.325], [0.155, 0.325], [0.155, 0.425], [-0.155, 0.425]]
+
+# ---- coda
+[[segno]]   # il pannello liscio fra i fanali
+vista = "retro"
+materia = "piega"
+linea = [[0.0, 0.784], [0.700, 0.766]]
+spessore = 0.016
+tono = 2.6
+[[segno]]
+vista = "retro"
+materia = "piega"
+poligono = [[-0.30, 0.682], [0.480, 0.680], [0.480, 0.566], [-0.30, 0.566]]
+tono = -1.6
+[[segno]]
+vista = "retro"
+materia = "targa"
+poligono = [[-0.155, 0.345], [0.155, 0.345], [0.155, 0.445], [-0.155, 0.445]]
+bordo = 0.004
+
+# ---- pezzi in rilievo
+[[tubo]]   # la visiera: il labbro del cofano, con la targhetta
+asse = [[-0.772, 0.560, 0.812], [-0.800, 0.300, 0.822], [-0.812, 0.0, 0.826]]
+chiudi_a_specchio = true
+materia = "vernice"
+alto = 0.018
+largo = 0.026
+[[tubo]]   # VALIANT, la targhetta in mezzo
+asse = [[-0.812, -0.095, 0.846], [-0.818, 0.0, 0.847], [-0.812, 0.095, 0.846]]
+alto = 0.017
+largo = 0.016
+[[tubo]]   # fari tondi: anello cromato, fondo nero, vetro
+asse = [[-0.690, 0.655, 0.652], [-0.772, 0.655, 0.652]]
+specchio = true
+alto = 0.116
+largo = 0.116
+[[tubo]]
+asse = [[-0.760, 0.655, 0.652], [-0.776, 0.655, 0.652]]
+specchio = true
+alto = 0.090
+largo = 0.090
+materia = "nero"
+[[tubo]]
+asse = [[-0.792, 0.655, 0.652], [-0.745, 0.655, 0.652]]
+specchio = true
+uovo = true
+alto = 0.081
+largo = 0.081
+materia = "faro"
+[[tubo]]   # paraurti anteriore: una lama sola, senza rostri
+asse = [[-0.480, 0.850, 0.470], [-0.640, 0.838, 0.466], [-0.742, 0.750, 0.462], [-0.796, 0.400, 0.460], [-0.812, 0.0, 0.460]]
+chiudi_a_specchio = true
+alto = 0.050
+largo = 0.026
+[[tubo]]   # paraurti posteriore
+asse = [[3.520, 0.846, 0.496], [3.740, 0.832, 0.492], [3.846, 0.740, 0.488], [3.896, 0.400, 0.486], [3.908, 0.0, 0.486]]
+chiudi_a_specchio = true
+alto = 0.050
+largo = 0.026
+[[tubo]]   # fanali: due mattoni bassi, sdraiati sopra il paraurti
+asse = [[3.822, 0.770, 0.624], [3.852, 0.640, 0.624], [3.868, 0.480, 0.624]]
+specchio = true
+alto = 0.064
+largo = 0.028
+[[tubo]]
+asse = [[3.846, 0.750, 0.624], [3.874, 0.680, 0.624], [3.882, 0.600, 0.624]]
+specchio = true
+alto = 0.040
+largo = 0.020
+materia = "rosso"
+[[tubo]]   # la retromarcia, verso il centro
+asse = [[3.880, 0.590, 0.624], [3.888, 0.545, 0.624], [3.892, 0.502, 0.624]]
+specchio = true
+alto = 0.040
+largo = 0.018
+materia = "retromarcia"
+[[tubo]]   # lo stemma sul baule
+asse = [[3.700, -0.055, 0.874], [3.706, 0.0, 0.875], [3.700, 0.055, 0.874]]
+alto = 0.012
+largo = 0.024
+[[tubo]]   # il tappo della benzina, tondo, solo a sinistra: parafango dietro la ruota
+asse = [[3.330, 0.800, 0.690], [3.330, 0.849, 0.690]]
+alto = 0.052
+largo = 0.052
+materia = "vernice"
+[[tubo]]   # scarico: uno solo
+asse = [[3.300, -0.480, 0.300], [3.700, -0.480, 0.315], [3.870, -0.480, 0.300]]
+alto = 0.020
+largo = 0.020
+[[tubo]]   # retrovisore, solo a sinistra
+asse = [[0.930, 0.790, 0.912], [0.920, 0.862, 0.972]]
+alto = 0.015
+largo = 0.015
+[[tubo]]
+asse = [[0.895, 0.868, 0.990], [0.948, 0.874, 0.990]]
+alto = 0.042
+largo = 0.046

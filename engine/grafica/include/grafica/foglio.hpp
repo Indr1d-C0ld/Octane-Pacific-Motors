@@ -44,6 +44,13 @@ public:
     static FoglioAuto apri(const std::string& cartella);     // ogni pagina quando la si chiede; se ne manca una lo dice adesso
     struct Vista {
         Vignetta scocca;
+        std::vector<Vignetta> guida, capote;                         // solo le scoperte: chi sta al volante, e la capote alzata che lo copre
+        std::vector<Vignetta> cassa(bool qualcuno, bool su) const {   // quello che va sopra le ruote, uno sull'altro
+            std::vector<Vignetta> v{scocca};
+            const auto& p = su && !capote.empty() ? capote : guida;
+            if (su ? !capote.empty() : qualcuno) v.insert(v.end(), p.begin(), p.end());
+            return v;
+        }
         std::vector<std::array<std::vector<Vignetta>, 2>> cerchi;   // per ogni disegno di cerchio, ferme e in corsa: ombra, gomme, e sopra quello che è solo suo
         const std::vector<Vignetta>& ruote(int disegno = 0, bool in_corsa = false) const { return cerchi[static_cast<std::size_t>(disegno) < cerchi.size() ? static_cast<std::size_t>(disegno) : 0][in_corsa]; }
     };

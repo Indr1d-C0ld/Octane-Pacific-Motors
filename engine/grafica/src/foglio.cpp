@@ -138,6 +138,8 @@ struct FoglioAuto::Pagina {
             if (k == angoli.end()) throw std::runtime_error("angolo fuori scala (" + std::to_string(d.angolo) + ")");
             const auto i = static_cast<std::size_t>(k - angoli.begin());
             if (d.strato == "scocca") { viste[i].scocca = d.v, ++scocche; continue; }
+            if (d.strato == "guida") { viste[i].guida.push_back(d.v); continue; }
+            if (d.strato == "capote") { viste[i].capote.push_back(d.v); continue; }
             if (d.strato == "ombra" || d.strato == "gomme") { strati[i].comuni.push_back(d.v); continue; }
             strati[i].propri[d.strato].push_back(d.v);   // ruote, ruote_mosse, ruote1, ruote1_mosse, ruote2 …
             disegni = std::max(disegni, static_cast<std::size_t>(d.strato.size() > 5 && d.strato[5] >= '1' && d.strato[5] <= '9' ? d.strato[5] - '0' : 0) + 1);

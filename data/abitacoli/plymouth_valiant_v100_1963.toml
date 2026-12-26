@@ -1,0 +1,58 @@
+# Posto di guida della Plymouth Valiant V-100 1963. Misure in pixel della tela, 960 × 540.
+# Lamiera in tinta da una porta all'altra e, davanti a chi guida, un vassoio d'alluminio: tachimetro tondo a sinistra, benzina e temperatura più piccoli a destra.
+# All'estremità sinistra il pannellino con due manopole: sulle automatiche lì c'erano i pulsanti del TorqueFlite. Olio e carica sono spie. Niente contagiri, niente anello
+# del clacson, niente radio: la V-100 li faceva pagare. La leva delle tre marce è al piantone, a destra, nascosta dal volante.
+# Ricavato a occhio da due fotografie di Valiant e Signet del 1963 (Wikimedia Commons): grado C.
+sguardo = [440, 199, 624]
+occhio = [0.08, 0.0, 0.05]
+esterno = [60, 304, 19]
+specchio = [694, 56, 184, 44]
+plancia = "vernice"
+sopra = 351
+sotto = 464
+gruppo = [244, 370, 322, 80]
+gruppo_materia = "alluminio"
+cassetto = [742, 388, 202, 64]
+scritta = "Valiant"
+
+[volante]   # sottile, a due razze un poco cadenti; in mezzo il pulsante e basta
+x = 404
+y = 502
+r = 195
+spessore = 7
+corona = "nero"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "nero"
+clacson = false
+stemma = "V"
+
+[[vetro]]   # parabrezza: montanti dritti, angoli bassi quasi vivi
+punti = [[168, 42, 44], [1010, 36], [1010, 345], [216, 353, 20]]
+spessore = 7
+[[vetro]]   # deflettore
+punti = [[86, 76, 10], [118, 92, 20], [152, 330, 22], [86, 372, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta
+punti = [[10, 40, 12], [74, 70, 8], [74, 382, 8], [10, 424, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 360
+y = 410
+r = 36
+massimo = 100
+[[strumento]]
+tipo = "benzina"
+x = 450
+y = 406
+r = 25
+[[strumento]]
+tipo = "acqua"
+x = 512
+y = 406
+r = 25
+[[tastiera]]   # il pannellino di sinistra: luci e tergicristallo
+posto = [270, 382, 38, 56]
+tasti = ["LAMP", "WIPE"]

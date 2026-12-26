@@ -20,7 +20,7 @@ Mentre si gioca non si disegna nessun poligono. Dal fondo verso chi guarda:
 
 ## 2. Le auto
 
-![Le quarantadue auto alla stessa scala](img/simulatore_auto.png)
+![Le quarantasei auto alla stessa scala](img/simulatore_auto.png)
 
 ![La stessa auto da più angolazioni](img/simulatore_vedute.png)
 
@@ -71,9 +71,9 @@ Sedici rampe da sedici toni: sistema, asfalto, neutro, terra, paglia, verde, cip
 
 Si cambiano con il tasto V.
 
-![I quarantadue posti di guida](img/simulatore_abitacoli.png)
+![I quarantasei posti di guida](img/simulatore_abitacoli.png)
 
-Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. Valiant, Imperial, Bel Air, Impala, Belvedere, Styleline, Oldsmobile, Falcon, le due Monterey, le due Fairlane, Polara, De Luxe, Lancer, Thunderbird del '61, Savoy, Silver Streak, Chevrolet del '38, Victoria del '51, Mercury del '56, Fury e Galaxie non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. La Fairlane del '64 ha il Rotunda del banco accessori Ford, avvitato sopra la plancia. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
+Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/abitacoli/FORMATO.md)). Lancette, leva, volante e dadi leggono la simulazione. Lo specchietto mostra davvero chi sta dietro. In una scoperta a capote giù sopra il parabrezza c'è il cielo; a capote su si vede la tela dal basso, con le centine. Valiant, Imperial, Bel Air, Impala, Belvedere, Styleline, Oldsmobile, Falcon, le due Monterey, le due Fairlane, Polara, De Luxe, Lancer, Thunderbird del '61, Savoy, Silver Streak, Chevrolet del '38, Victoria del '51, Mercury del '56, Fury, Galaxie, le due Chevrolet del '40, Super 88 e Valiant V-100 non avevano il contagiri, e nel gioco non ce l'hanno: si cambia a orecchio. La Fairlane del '64 ha il Rotunda del banco accessori Ford, avvitato sopra la plancia. Fanno eccezione l'amperometro, che segue i giri, e l'orologio, fermo.
 
 ## 6. Il garage
 
@@ -82,7 +82,7 @@ Il posto di guida ha un file per auto in `data/abitacoli/` ([formato](../data/ab
 Tre stanze, con la composizione di `gioco/`: il piazzale al tramonto, l'officina, il banco prova. Fascia alta di 36 righe con nome, giorno e cassa; scena di 364; quadro di 140.
 
 - **Le scene** (`tools/stile/officina.py`) sono dipinte da un programma, un pezzo di arredo alla volta. Le luci sono gradini di tinta con la scacchiera sul confine, non sfumature.
-- **L'auto** è lo stesso foglio della strada, alla misura più grande: 133 pixel per metro sul piazzale, 94 in officina. Cassa e ruote sono strati separati, quindi l'assetto scende davvero e sul ponte le ruote pendono.
+- **L'auto** è lo stesso foglio della strada, alla misura più grande: 133 pixel per metro sul piazzale, 94 in officina. È sempre la vista presa da 1,15 metri, la stessa altezza d'occhio con cui sono dipinti i pavimenti: così le ruote toccano terra e l'auto girata resta dentro la stanza. Se di tre quarti la ruota più vicina uscirebbe dalla scena, l'auto arretra di quel poco. Cassa e ruote sono strati separati, quindi l'assetto scende davvero e sul ponte le ruote pendono.
 - **Le pozze** hanno una maschera (`piazzale_acqua.png`): il riflesso è l'auto capovolta, scurita e mossa di uno o due pixel.
 - **I motori in sezione** (`tools/stile/officina_pezzi.py`) sono 48 disegni per due giri dell'albero. Alesaggio, corsa e biella sono quelli veri alla stessa scala; basamento, teste e condotti sono a occhio.
 - **La prossima auto** aspetta alla ringhiera, a poco più di un terzo della misura. Dietro Daytona e Imperial non si vedrebbe, quindi non c'è.
@@ -153,11 +153,11 @@ Qui la strada torna su sé stessa: da una traversa si vedono quella di sotto e q
 
 ## 12. I volti
 
-![I quarantatré rivali, dal più lento al più veloce](img/piloti.png)
+![I quarantasette rivali, dal più lento al più veloce](img/piloti.png)
 
 ![La schermata della sfida](img/pista_sfida.png)
 
-Busti di 168 × 164 pixel, quarantatré piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
+Busti di 168 × 164 pixel, quarantasette piloti e dodici venditori con cinque espressioni ciascuno: serio, ride, storto, occhi chiusi, parla. Li dipinge `tools/stile/ritratti.py` per campiture, con il sole basso da destra. Dietro ognuno c'è il suo posto: la lavanderia di William, l'hangar di Frank, la lavagna di Andy, l'aula di Miss Okafor. Le facce sono inventate: quelle degli originali non entrano nel repo.
 
 ## 13. I libretti
 

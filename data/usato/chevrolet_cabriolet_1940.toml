@@ -1,0 +1,173 @@
+# Chevrolet Special De Luxe Cabriolet 1940. Prezzo da nuova 898 dollari, poco meno di dodicimila costruite (B, scheda d'asta RM Sotheby's). Fascia dal progetto del parco (C).
+# Hanno una fonte: capote mossa dalla depressione e fodera della stessa tela, lunotto di cristallo grande, luce nel cassetto e orologio, divano dietro che si toglie, cuoio in quattro tinte (A, pieghevole 1940, oldcarbrochures.org);
+# selettore d'ottano, cambio aiutato dalla depressione, avviamento a pedale (A, libretto d'uso); telaio della berlina con due gambe aggiunte (B/C, vccachat.org). Difetti e stranezze restanti: conoscenza generale, grado C.
+# L'annuncio da 2.865 dollari è quello DOS: esemplare già elaborato con il V8 caldo, testo nostro.
+versione = 1
+fascia = [600, 2200]
+rarita = 4
+km = [80000, 260000]
+
+[[difetto]]
+id = "telaio_gambe"
+nome = "TELAIO ARRUGGINITO"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Al centro, dove le traverse aggiunte si incontrano, il cacciavite entra fino al manico e porta fuori scaglie marroni."
+testo = "Sotto una scoperta il fango si ferma nell'incrocio e ci mette radici. Si taglia, si salda, si ridà rigidità."
+costo = 130
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.45", "sospensioni_post.sterzata_rollio * 1.40", "gomme.quota_laterale * 0.95"]
+
+[[difetto]]
+id = "fondo"
+nome = "FONDO MARCIO"
+zona = "dentro"
+segno = "I tappeti sono asciutti sopra e bagnati sotto. Premendo col tallone, il pavimento risponde con un sospiro."
+testo = "Vent'anni di temporali presi con la tela abbassata: l'acqua è entrata in un minuto e non è più uscita."
+costo = 70
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "telaio.massa_kg + 6"]
+
+[[difetto]]
+id = "archi"
+nome = "ARCHI PIEGATI"
+zona = "fuori"
+segno = "Alzando la tela, il gancio di sinistra arriva al parabrezza e quello di destra si ferma a due dita."
+testo = "Qualcuno l'ha chiusa in corsa, o ci si è seduto sopra durante una parata. Si raddrizza con pazienza e un tubo."
+costo = 58
+cambia = ["aerodinamica.cx * 1.05"]
+
+[[difetto]]
+id = "tela_strappata"
+nome = "TELA STRAPPATA"
+zona = "fuori"
+segno = "Dietro, sopra il finestrino, c'è un rattoppo a forma di cuore cucito con lo spago da pacchi."
+testo = "Il cuore copre un taglio lungo due palmi. A cinquanta miglia l'aria ci entra e canta sempre la stessa nota."
+costo = 65
+cambia = ["aerodinamica.cx * 1.06"]
+
+[[difetto]]
+id = "lunotto"
+nome = "LUNOTTO INGIALLITO"
+zona = "dentro"
+segno = "Nello specchietto, con la capote su, è sempre tardo pomeriggio. Anche alle nove di mattina."
+testo = "Il cristallo di fabbrica si è rotto, e al suo posto hanno cucito celluloide. Il sole l'ha cotta come una frittella."
+costo = 22
+
+[[difetto]]
+id = "cilindri_capote"
+nome = "TUBI A VUOTO CREPATI"
+zona = "cofano"
+segno = "Tirando il pomello sotto la plancia la tela sale di un palmo, sbuffa e torna giù. Il minimo intanto zoppica."
+testo = "Le condutture che vanno ai cilindri della capote aspirano aria: ne soffrono il tetto, il cambio e la carburazione."
+costo = 34
+cambia = ["motore.resa * 0.965", "trasmissione.tempo_cambiata_s * 1.20"]
+
+[[difetto]]
+id = "ginocchia"
+nome = "KNEE-ACTION SCARICO"
+zona = "prova"
+segno = "Dopo il dosso il muso saluta tre volte. Alla terza la passeggera ricambia."
+testo = "I bracci di sopra fanno anche da ammortizzatori, e dentro non c'è più olio. Si rifanno le tenute e si riempie."
+costo = 52
+cambia = ["sospensioni_ant.compressione_ns_m * 0.55", "sospensioni_ant.estensione_ns_m * 0.50", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "guide_valvole"
+nome = "ANELLI STANCHI"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Sei misure fra ottanta e novantadue libbre. Con un cucchiaio d'olio nel cilindro salgono tutte a centodieci."
+testo = "Tenuta persa fra pistone e canna: a passeggio non si nota, in salita la nuvola la noti nello specchietto."
+costo = 88
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.92"]
+
+[[normale]]
+zona = "fuori"
+segno = "A finestrini abbassati i due vetrini triangolari restano in piedi da soli, con la loro cornice."
+testo = "Sono i deflettori e stanno così apposta. Chi li ha visti cigolare e li ha tolti, adesso guida con il cappello in mano."
+
+[[normale]]
+zona = "fuori"
+segno = "Le porte, a chiuderle piano, vogliono una spinta in più negli ultimi due centimetri."
+testo = "Senza tetto la cassa cede un filo e il riscontro lo sente. Se chiudono, sono dritte: preoccupati se cadono da sole."
+
+[[normale]]
+zona = "cofano"
+segno = "Dal collettore partono due tubicini: uno va al piantone, l'altro sparisce verso il divano posteriore."
+testo = "Il motore respira per tre: per sé, per il cambio e per la capote. Per questo la tela si muove solo col motore acceso."
+
+[[normale]]
+zona = "sotto"
+segno = "Il telaio ha due rinforzi diagonali che sulla berlina non ci sono, bullonati e chiodati."
+testo = "Non è una riparazione: la fabbrica li aggiungeva alle sole scoperte, al posto del tetto. È qui che stanno i chili in più."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti ogni ruota va su e giù per conto suo, e la barra sottile dietro il paraurti si torce."
+testo = "Ruote indipendenti con lo stabilizzatore, di serie sulle due Chevrolet care. L'assale rigido lo teneva la sorella povera."
+
+[[normale]]
+zona = "dentro"
+segno = "Il divano posteriore, tirato verso l'alto, viene via intero e resta in mano."
+testo = "Lo prometteva il pieghevole: fuori il divano, dentro i bagagli. Controlla solo che chi vende te lo dia."
+
+[[normale]]
+zona = "dentro"
+segno = "La plancia sembra di noce, ma bussando suona come una scatola di biscotti."
+testo = "Lamiera dipinta a finto legno, in due toni. Era così da nuova, e a Detroit ne erano più fieri che del legno."
+
+[[normale]]
+zona = "prova"
+segno = "Sulle rotaie del tram lo specchietto vibra e il parabrezza dondola di un capello."
+testo = "Tutte le scoperte di quegli anni tremano un poco. Se dondola di un dito, invece, guarda sotto."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "CHEVY '40 convertible, V8 327, quattro marce, dischi. Tela nuova. Mai piovuto dentro, mai arrivato secondo."
+stato = [0.82, 0.97]
+colore = "bordeaux_candy"
+storia = "Due anni di lavoro a Long Beach. Il sei originale fa da base a un tavolino in veranda, con sopra una pianta grassa."
+pezzi = { monoblocco = "V8 327 CALDO", aspirazione = "CARTER AFB SILENZIATO", camme = "POTVIN", accensione = "SPALDING A DUE BOBINE", scarico = "DOPPIO A CODA LUNGA", radiatore = "MASSA FATTA PER IL V8", frizione = "VOLANO LEGGERO", spinta = "ALBERO APERTO DEL '55", cambio = "T-10 CON HURST", differenziale = "POSITRACTION", telaio_k = "X VERA IN MEZZO", gomme = "8.20-15 DA FLEETWOOD", freni = "DISCHI DELLA CORVETTE", assetto = "MOLLE TAGLIATE" }
+stile = { capote = "CARSON IMBOTTITA", interni = "ROTOLI BIANCO E ROSSO", ruote = "GIRASOLE A DODICI", fascia = "BIANCHI LARGHISSIMI" }
+prezzo = 2865
+
+[[annuncio]]
+chi = "vedova"
+testo = "Chevrolet scoperta del 1940. Mio marito l'abbassava solo a Pasqua. Io l'ho sempre trovata una corrente d'aria."
+stato = [0.62, 0.90]
+colore = "blu_harbor"
+storia = "Un proprietario, ventotto Pasque. In garage coperta da un lenzuolo buono, con le iniziali ricamate."
+
+[[annuncio]]
+chi = "studente"
+testo = "Decappottabile '40, tela così così, sei cilindri quasi tutti. Ci si sta in otto. Vendo causa ritorno a scuola."
+stato = [0.18, 0.48]
+colore = "turchese_bagnino"
+storia = "Un'estate intera al parcheggio di Doheny. Nelle fessure dei sedili c'è mezza spiaggia, e undici dollari in monetine."
+pezzi = { peso = "SENZA DIVANO DIETRO", scarico = "MARMITTA HOLLYWOOD" }
+stile = { onda = "SCHIUMA", ricordo = "TIKI DEL BAR", pomello = "OTTO" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "CHEVROLET 1940 CONVERTIBLE. Come un caccia col tettuccio aperto, ma più lenta. Parto lunedì, venite domenica."
+stato = [0.45, 0.74]
+colore = "grigio_streamline"
+storia = "Manutenzione annotata su moduli della base, compreso il gelato rovesciato sul sedile il 4 luglio."
+pezzi = { olio = "FILTRO E RASCHIAOLIO", freni = "BENDIX DEL '51", accensione = "DODICI VOLT NASCOSTI" }
+stile = { capote = "SU, TELA NERA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "CLASSICA APERTA DEL 1940! Il sole è compreso nel prezzo! Capote funzionante a richiesta, la richiesta è a parte."
+stato = [0.40, 0.72]
+colore = "rosso_ruby"
+storia = "Tre padroni in due anni, tutti a novembre. Il venditore dice che è un caso, e guarda le nuvole."
+stile = { fascia = "AVORIO VECCHIO", pedane = "BIANCO BARCA" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Special De Luxe Cabriolet, 1940, quattro proprietari documentati. Il divano posteriore non è mai stato usato."
+stato = [0.70, 0.93]
+colore = "beige_arden"
+storia = "Usata per le visite a domicilio d'estate. I pazienti guarivano prima, pur di farci un giro."
+pezzi = { ammortizzatori = "TELESCOPICI MONROE", radiatore = "SEI PALE E CUFFIA" }
+stile = { interni = "CUOIO SABBIA" }
