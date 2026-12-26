@@ -1,0 +1,151 @@
+[auto]
+nome = "Galaxie 500 7-Litre Hardtop"
+marca = "Ford"
+allestimento = "428 da 345 CV, Cruise-O-Matic C6 con la leva in consolle, ponte 3,25, dischi davanti, servosterzo"
+anno = 1966
+indice = 96
+
+[motore]
+sigla = "V8 428 Thunderbird"
+cilindrata_cc = 7014
+cilindri = 8
+compressione = 10.5
+potenza_hp = 345
+potenza_giri = 4600
+coppia_lbft = 462
+coppia_giri = 2800
+resa = 0.80
+inerzia_kgm2 = 0.32
+minimo_giri = 750
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.46, 1.46, 1.00]
+retromarcia = 2.20
+ponte = 3.25
+rendimento = 0.91
+tempo_cambiata_s = 0.50
+stallo_giri = 1950
+moltiplicazione = 2.10
+cambiate_giri = [3600, 4400]
+
+[telaio]
+massa_kg = 1868
+carico_prova_kg = 169
+ripartizione_ant = 0.57
+passo_mm = 3023
+carreggiata_ant_mm = 1575
+carreggiata_post_mm = 1575
+baricentro_mm = 556
+lunghezza_mm = 5334
+larghezza_mm = 2007
+altezza_mm = 1389
+sbalzo_ant_mm = 888
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 14.4
+barra_n_mm = 5.0
+compressione_ns_m = 1050
+estensione_ns_m = 2450
+corsa_mm = 95
+centro_rollio_mm = 45
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.7
+compressione_ns_m = 950
+estensione_ns_m = 2250
+corsa_mm = 105
+centro_rollio_mm = 330
+antiaffondamento = 0.45
+sterzata_rollio = 0.035
+
+[gomme]
+misura = "8.15-15"
+tipo = "tele incrociate, General, fascia bianca sottile"
+raggio_mm = 334
+carico_nominale_n = 6230
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 24
+
+[freni]
+ant = "disco"
+post = "tamburo_servo"
+decelerazione_g = 0.90
+ripartizione_ant = 0.62
+massa_ant_kg = 11
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.67
+area_m2 = 2.23
+portanza_ant = 0.20
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 21.9
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 94.6
+acqua_l = 19.4
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.9
+
+[prove]
+da_0_a_60_s = 8.0
+quarto_miglio_s = 16.4
+quarto_miglio_mph = 89
+massima_mph = 116
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [3.3, 4.7, 6.2, 8.0, 10.2, 13.3, 16.8, 21.4]
+
+[fonti]
+motore = "A Car Life, gennaio 1966, pagina 46, scansione su http://www.7litre.org/carlifearticle.html : 4,13 x 3,98 pollici, 428 pollici cubi, 10,5:1, 345 hp lordi (350 CV metrici) a 4.600 giri, 462 libbre-piede a 2.800. Stessi numeri in Car and Driver, gennaio 1966, e in https://over-drive-magazine.com/2024/11/13/1966-ford-full-size-cars-fact-sheet/"
+"motore.resa" = "C valore comune degli anni Sessanta, 0,80, non tarato: con il cx ricavato dalla rivista i tempi di Car Life tornano da soli"
+"motore.inerzia_kgm2" = "C stima: volano e convertitore grandi, poco più della Torino con la stessa corsa"
+"motore.minimo_giri" = "A 750 giri, Car Life, gennaio 1966, pagina 47"
+"motore.massimo_giri" = "C stima: punterie idrauliche e albero a camme da 256 gradi (A, stessa prova); Car and Driver dà 4.800 giri come limite utile"
+trasmissione = "A 2,46 / 1,46 / 1, leva in consolle, moltiplicazione allo stallo 2,10: Car Life, gennaio 1966, pagina 46. Il testo della prova lo chiama C-6; la scheda di over-drive-magazine.com scrive 2,40 / 1,47, che sono i rapporti del vecchio Cruise-O-Matic"
+"trasmissione.retromarcia" = "A 2,20, Car and Driver, gennaio 1966, pagina 48: https://over-drive-magazine.com/document/1966-ford-litre-and-chevrolet-caprice-427-tested-car-and-driver-magazine/"
+"trasmissione.ponte" = "A 3,25 sull'auto provata da Car Life. Con l'automatico quello di serie era il 2,80 (B, over-drive-magazine.com), montato sulla decappottabile di Car and Driver (A); il 3,25 era a richiesta"
+"trasmissione.rendimento" = "C stima, come per gli altri automatici a tre marce"
+"trasmissione.tempo_cambiata_s" = "C stima: più lento della Torino, che ha il servo più grosso"
+"trasmissione.stallo_giri" = "C stima dalla coppia del 428 e dal convertitore da dodici pollici"
+"trasmissione.cambiate_giri" = "A 3.600 giri a 35 miglia/h e 4.400 a 73, a tutto gas: Car Life, gennaio 1966, pagina 47"
+telaio = "A passo 119, lunghezza 210, larghezza 79, altezza 54,7, carreggiate 62 e 62 pollici: Car Life e Car and Driver, gennaio 1966"
+"telaio.massa_kg" = "A 4.118 libbre in ordine di marcia, Car Life, gennaio 1966, pagina 46. Le 3.914 di https://autorestorer.com/articles/1966_ford7_litre-1423 sono il peso di spedizione; la decappottabile di Car and Driver ne pesava 4.147"
+"telaio.carico_prova_kg" = "A 4.490 libbre in prova meno 4.118, stessa pagina"
+"telaio.ripartizione_ant" = "A 57/43, Car Life, gennaio 1966; 56/44 la decappottabile di Car and Driver"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli, misurata sulle fotografie di fianco delle due riviste"
+sospensioni_ant = "C smorzatori, corsa e centro di rollio stimati; doppi bracci, puntone e molle elicoidali (A, Car Life, gennaio 1966)"
+"sospensioni_ant.molla_n_mm" = "A 82 libbre per pollice alla ruota, Car Life, gennaio 1966, pagina 46"
+"sospensioni_ant.barra_n_mm" = "C stima dal diametro, 0,84 pollici (A, stessa pagina)"
+sospensioni_post = "C smorzatori, corsa e centro di rollio stimati; assale rigido, molle elicoidali, tre bracci e barra trasversale (A, Car Life, gennaio 1966)"
+"sospensioni_post.molla_n_mm" = "A 107 libbre per pollice alla ruota, Car Life, gennaio 1966, pagina 46"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "A General 8.15-15 su cerchi da 5,5 pollici, l'auto di Car Life. Di serie erano 7.75-15 (A, Car and Driver)"
+"gomme.raggio_mm" = "A ricavato dai 2.490 giri di motore per miglio con il ponte 3,25: 766 giri di ruota per miglio (Car Life, gennaio 1966, pagina 47). Le 7.75-15 di Car and Driver, 27,9 miglia/h ogni 1.000 giri con il 2,80, danno 333."
+"gomme.carico_nominale_n" = "A 5.600 libbre in quattro, a 26 libbre di pressione: Car Life, gennaio 1966, pagina 46"
+freni = "A dischi Kelsey-Hayes da 11,87 pollici davanti, tamburi autoservo da 11,03 dietro, servofreno: Car Life, gennaio 1966, pagina 46. Ripartizione e masse stimate, C"
+"freni.decelerazione_g" = "A 29 piedi al secondo quadrato da 80 miglia/h, 28 alla seconda frenata, con le ruote dietro che bloccano presto: Car Life, gennaio 1966, pagina 47. Car and Driver, con le gomme più piccole, fu meno contenta: 80-0 in 5,8 s"
+aerodinamica = "C Cx e portanza stimati: muso verticale e coda squadrata, lo stesso Cx della GTO del 1966"
+"aerodinamica.area_m2" = "A 24,0 piedi quadrati, Car Life, gennaio 1966, pagina 47"
+"aerodinamica.cx" = "B ricavato dalle 204 libbre di resistenza totale a 60 miglia/h (Car Life, gennaio 1966, pagina 47), tolto il rotolamento comune"
+sterzo = "A 21,9:1 in tutto, quattro giri, servosterzo integrale: Car Life, gennaio 1966, pagina 46; angolo stimato dai 41 piedi di diametro di volta"
+liquidi = "C stime comuni agli anni Sessanta: termostato, tappo da 12-15 libbre, olio"
+"liquidi.serbatoio_l" = "A 25 galloni, Car Life e Car and Driver, gennaio 1966"
+"liquidi.acqua_l" = "A 20,5 quarti, Car Life, gennaio 1966, pagina 46"
+"liquidi.olio_valvola_bar" = "A 52-62 libbre a 2.000 giri, Car Life, gennaio 1966, pagina 46"
+prove = "A Car Life, gennaio 1966, pagina 47: hardtop automatica con il 3,25 e le 8.15-15, 4.490 libbre in prova, pompa d'aria antismog della California; la massima è a 4.800 giri. È l'auto di questa scheda. Sorelle, solo per confronto: Car and Driver, gennaio 1966, decappottabile con il 2,80 e le 7.75-15, 4.554 libbre in prova, 8,1 s e 16,5 a 83 miglia/h (A); Cars, hardtop automatica, 16,8 s a 84 (B, https://www.oldcarsweekly.com/features/car-of-the-week-1966-ford-galaxie-500-7-litre-convertible)"

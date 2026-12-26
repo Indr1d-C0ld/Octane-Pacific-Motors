@@ -1,0 +1,97 @@
+# Posto di guida della Mercury Custom 1956. Misure in pixel della tela, 960 × 540.
+# Il quadro è un ventaglio che sale davanti al parabrezza: in alto, in fila sull'arco, dinamo, benzina, olio e temperatura, sotto il tachimetro fino a 120
+# (A, Motor Life 1/1955 p. 43 e Motor Trend 4/1955 pp. 30-31, testo e fotografie: la plancia del 1956 è data per uguale, C). Sull'auto vera sono
+# finestrelle curve: qui sono quadranti tondi, perché il gioco disegna così. Contagiri: mai avuto.
+# La fascia è di lamiera, nella tinta dell'auto: radio in mezzo, orologio accanto, cassetto piccolo in fondo a destra, dove chi guida non arriva
+# (A, Motor Trend). La leva del Merc-O-Matic sta al piantone, con il suo indice P R N DR LO (A, questionario AMA 1955, p. 13). Quote a occhio: grado C.
+sguardo = [436, 190, 620]
+occhio = [0.04, 0.0, 0.05]
+esterno = [46, 304, 20]
+specchio = [640, 60, 190, 44]
+plancia = "vernice"
+sopra = 358
+sotto = 486
+gruppo = [286, 372, 236, 62]
+gruppo_materia = "nero"
+cassetto = [832, 392, 112, 50]
+scritta = "BIG M"
+radio = [626, 386, 96, 44]
+leva = [582, 450]
+statuina_x = 790
+
+[volante]
+x = 404
+y = 536
+r = 204
+spessore = 9
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "avorio"
+clacson = true
+stemma = "MERCURY"
+
+[[vetro]]   # parabrezza panoramico: quasi centottanta gradi di vista
+punti = [[166, 44, 52], [1010, 32], [1010, 352], [174, 360, 32]]
+spessore = 8
+
+[[vetro]]   # deflettore stretto, quasi un rettangolo
+punti = [[88, 72, 8], [136, 88, 16], [134, 342, 16], [88, 372, 8]]
+spessore = 6
+
+[[vetro]]   # cristallo della porta, con la cornice larga da berlina
+punti = [[4, 50, 10], [66, 66, 8], [66, 380, 8], [4, 420, 8]]
+cornice = "vernice"
+spessore = 9
+
+[[cupola]]  # il ventaglio
+punti = [[276, 374], [281, 344], [296, 318], [320, 298], [352, 285], [386, 279], [422, 279], [456, 285], [488, 298], [512, 318], [527, 344], [532, 374]]
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 390
+r = 53
+massimo = 120
+incassato = true
+
+[[strumento]]   # dinamo
+tipo = "ampere"
+x = 310
+y = 328
+r = 18
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 369
+y = 305
+r = 18
+incassato = true
+
+[[strumento]]
+tipo = "olio"
+x = 439
+y = 305
+r = 18
+incassato = true
+
+[[strumento]]
+tipo = "acqua"
+x = 498
+y = 328
+r = 18
+incassato = true
+
+[[strumento]]   # l'orologio, a richiesta
+tipo = "orologio"
+x = 768
+y = 408
+r = 23
+fondo = "chiaro"
+incassato = true
+
+[[tastiera]]   # indice del Merc-O-Matic
+posto = [590, 372, 22, 62]
+tasti = ["P", "R", "N", "DR", "LO"]
+cambio = true

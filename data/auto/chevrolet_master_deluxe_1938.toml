@@ -1,0 +1,139 @@
+[auto]
+nome = "Master De Luxe Town Sedan"
+marca = "Chevrolet"
+allestimento = "Serie HA, sei 216 da 85 CV, Knee-Action Dubonnet davanti, tre marce con leva a pavimento, ponte 4,22"
+anno = 1938
+indice = 91
+
+[motore]
+sigla = "Sei in linea 216 '37-40"
+cilindrata_cc = 3548
+cilindri = 6
+compressione = 6.25
+potenza_hp = 85
+potenza_giri = 3200
+coppia_lbft = 170
+coppia_giri = 1450
+resa = 0.90
+inerzia_kgm2 = 0.31
+minimo_giri = 450
+massimo_giri = 4000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.00]
+retromarcia = 2.94
+ponte = 4.22
+rendimento = 0.90
+tempo_cambiata_s = 0.72
+frizione_nm = 262
+
+[telaio]
+massa_kg = 1383
+ripartizione_ant = 0.52
+passo_mm = 2851
+carreggiata_ant_mm = 1454
+carreggiata_post_mm = 1462
+baricentro_mm = 625
+lunghezza_mm = 4752
+larghezza_mm = 1798
+altezza_mm = 1722
+sbalzo_ant_mm = 800
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.5
+barra_n_mm = 3
+compressione_ns_m = 700
+estensione_ns_m = 1450
+corsa_mm = 95
+centro_rollio_mm = 0
+cedevolezza_gradi_kn = 0.42
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.5
+compressione_ns_m = 720
+estensione_ns_m = 1550
+corsa_mm = 100
+centro_rollio_mm = 330
+antiaffondamento = 0.28
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "6.00-16"
+tipo = "tele incrociate a quattro tele"
+raggio_mm = 345
+carico_nominale_n = 5200
+aderenza = 0.75
+quota_laterale = 0.88
+coda = 0.81
+deriva_picco_gradi = 12.8
+scorrimento_picco = 0.15
+sensibilita_carico = 0.14
+rotolamento = 0.0135
+rigidezza_n_mm = 175
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.75
+ripartizione_ant = 0.577
+massa_ant_kg = 8
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.57
+area_m2 = 2.17
+portanza_ant = 0.09
+portanza_post = 0.09
+
+[sterzo]
+rapporto = 17.0
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 53.0
+acqua_l = 13.2
+termostato_c = 62
+ebollizione_c = 100
+calore_acqua = 0.31
+radiatore = 0.62
+olio_minimo_bar = 0.30
+olio_valvola_bar = 1.0
+
+[fonti]
+motore = "B 3 1/2 x 3 3/4 pollici, compressione 6,25: https://macsmotorcitygarage.com/new-day-at-chevrolet-the-1937-master-and-master-de-luxe/ e https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine"
+"motore.potenza_hp" = "B 85 hp lordi (86 CV metrici) a 3.200 giri per le automobili dal 1937 al 1940: https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine e https://www.conceptcarz.com/s22027/chevrolet-master-deluxe.aspx"
+"motore.coppia_lbft" = "B 170 libbre-piede: Mac's Motor City Garage e Wikipedia"
+"motore.coppia_giri" = "B coppia massima piatta da 900 a 2.000 giri (Mac's Motor City Garage), 1.200 per Wikipedia; la scheda vuole un numero solo e prende il centro del piatto, come per la Styleline"
+"motore.resa" = "C valore comune degli anni Trenta (0,90), non tarato"
+"motore.inerzia_kgm2" = "C stima, un filo sopra la Styleline del 1949 che ha lo stesso motore"
+"motore.minimo_giri" = "C stima, dai 450-500 giri di fabbrica della Styleline"
+"motore.massimo_giri" = "C stima: 200 giri meno della curva di fabbrica del 216 del 1949, per le bielle lubrificate a cucchiaio e i pistoni di ghisa"
+trasmissione = "B tre marce con seconda e terza sincronizzate e leva a pavimento; il cambio al piantone arrivò a richiesta nel 1939: https://en.wikipedia.org/wiki/Chevrolet_Master . Tempo di cambiata, frizione e rendimento stimati, C"
+"trasmissione.rapporti" = "C 2,94 e 1,68 dal progetto del parco: 2,94 in prima è nel manuale di officina Chevrolet 1942-47, 1,68 è di un cambio del 1954. La scatola del 1937-39 è diversa e il numero dei suoi denti non l'ho trovato"
+"trasmissione.retromarcia" = "C presa uguale alla prima, come sulla Styleline"
+"trasmissione.ponte" = "B 4,22 sulla Master De Luxe dal 1937 al 1939, contro il 3,73 della Master: https://vccachat.org/ubbthreads.php/topics/29973/rear-end-gear-ratios-on-1939-chevy.html (letto nel riassunto di ricerca)"
+telaio = "C ripartizione e baricentro stimati"
+"telaio.massa_kg" = "B 2.915 libbre di spedizione della Town Sedan (https://www.conceptcarz.com/s22027/chevrolet-master-deluxe.aspx), più circa 135 di benzina, acqua e olio aggiunte da me: 3.050"
+"telaio.passo_mm" = "B 112 1/4 pollici: https://www.conceptcarz.com/s22027/chevrolet-master-deluxe.aspx e https://en.wikipedia.org/wiki/Chevrolet_Master"
+"telaio.carreggiata_ant_mm" = "B 57 1/4 pollici sulla Master De Luxe del 1937, stesso telaio: https://vccachat.org/ubbthreads.php/topics/30433/37-front-track-widths.html (letto nel riassunto di ricerca)"
+"telaio.carreggiata_post_mm" = "C 57 9/16 pollici, stessa fonte, ma del 1937: https://automuseumonline.com/?p=2026 dice che nel 1938 dietro era più larga, senza dire di quanto"
+"telaio.lunghezza_mm" = "C 187,1 pollici della Master 1939, stesso passo, da un riassunto di ricerca di uniquecarsandparts.com.au; i 180,5 di https://automuseumonline.com/?p=2026 per la 1938 sembrano senza paraurti"
+"telaio.larghezza_mm" = "B 70,8 pollici: https://automuseumonline.com/?p=2026"
+"telaio.altezza_mm" = "B 67,8 pollici: https://automuseumonline.com/?p=2026"
+"telaio.sbalzo_ant_mm" = "C stima, con il paraurti"
+sospensioni_ant = "B Knee-Action Dubonnet di serie sulla Master De Luxe, assale rigido sulla Master: https://macsmotorcitygarage.com/new-day-at-chevrolet-the-1937-master-and-master-de-luxe/ . Molla, smorzatori, corsa e cedevolezza stimati, C"
+"sospensioni_ant.centro_rollio_mm" = "C dalla geometria: il braccio Dubonnet si muove nel piano della ruota, quindi il centro di rollio sta a terra"
+sospensioni_post = "C balestre longitudinali e tubo di spinta chiuso, come sulla Styleline; rigidezze stimate"
+gomme = "C coefficienti e raggio sotto carico della Ford De Luxe del 1940, che monta la stessa misura; i giri per miglio di una 6.00-16 li scioglierebbe una tabella dell'epoca"
+"gomme.misura" = "B 6.00 x 16: https://www.conceptcarz.com/s22027/chevrolet-master-deluxe.aspx"
+freni = "C idraulici a tamburo sulle quattro ruote (B, https://automuseumonline.com/?p=2026); forza e masse stimate; ripartizione della Styleline del 1949, stessa casa e stesso schema"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati; Cx e portanza stimati, non tarati"
+sterzo = "C vite e rullo (B, https://www.conceptcarz.com/w20232/chevrolet-master.aspx); rapporto e angolo stimati"
+liquidi = "C acqua, termostato, radiatore e calore stimati sulla Styleline, stesso motore"
+"liquidi.serbatoio_l" = "B 14 galloni: https://automuseumonline.com/?p=2026"
+"liquidi.olio_valvola_bar" = "C la pressione del 216 della Styleline, 14 libbre: impianto a cucchiai, le bielle non sono in pressione"
+prove = "C nessuna prova d'epoca trovata, quindi nessuna sezione [prove]. Per confronto, senza fonte dichiarata: 20-25 s sullo 0-60 e 75-80 miglia/h (https://metroparts.com/Classic-Car-Guides-Ratings-Features/Chevrolet/1938-Chevrolet-Master-Deluxe-Catalog); proprietari su vccachat.org parlano di 75-80 con il ponte 4,22"

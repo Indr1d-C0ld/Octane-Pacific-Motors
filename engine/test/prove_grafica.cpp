@@ -307,7 +307,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         static const std::set<std::string> A_ORECCHIO{"plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
                                                        "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963", "mercury_monterey_1954", "ford_fairlane_500_1957",
                                                        "dodge_polara_1962", "ford_deluxe_1940", "plymouth_savoy_1962", "ford_thunderbird_1961", "dodge_custom_royal_lancer_1955",
-                                                       "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960"};
+                                                       "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960",
+                                                       "chevrolet_master_deluxe_1938", "ford_victoria_1951", "mercury_custom_1956", "plymouth_fury_1962", "ford_galaxie_1966"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
@@ -1197,6 +1198,14 @@ TEST_CASE("passo: chi conosce la strada arriva in fondo, e chi ha più coraggio 
         }
         CHECK(forte.tempo < piano.tempo - 2);
         CHECK(forte.tornante_max > piano.tornante_max);
+    }
+}
+
+TEST_CASE("passo: dal via si raggiunge la linea in diagonale, anche con un'auto lunga e pesante") {
+    const Allestimento a = Allestimento::di_serie("mercury_monterey_1960");
+    for (const int codice : {127, 174, 644}) {               // in queste discese la linea comincia dall'altra parte della strada
+        CAPTURE(codice);
+        CHECK(cronometra(a, giornata(codice, false), 0.8).usciti == 0);
     }
 }
 

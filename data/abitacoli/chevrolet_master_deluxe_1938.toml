@@ -1,0 +1,98 @@
+# Posto di guida della Chevrolet Master De Luxe 1938. Misure in pixel della tela, 960 × 540.
+# Parabrezza a V in due lastre, plancia di lamiera a due colori, grigio Condor e beige Plover (B, manuale di costruzione del 1938 citato su vccachat.org). Davanti a chi guida un quadro solo:
+# il tachimetro in mezzo e due strumenti per lato in finestrelle rettangolari strette, che sulla Master semplice erano quasi quadrate (B, stessa fonte, dal riassunto di ricerca).
+# Nel mezzo la griglia dell'altoparlante, a destra il cassetto con l'orologio nello sportello, accessorio dell'epoca. Volante a tre razze, leva lunga dal pavimento con il pomello nero (B, conceptcarz.com, Wikipedia).
+# Niente contagiri: non c'era. Niente specchietto sulla porta: era un accessorio. Disposizione e proporzioni a memoria: grado C.
+sguardo = [440, 196, 600]
+occhio = [0.00, 0.0, -0.07]
+specchio = [570, 62, 116, 30]
+plancia = "vernice"
+sopra = 356
+sotto = 478
+gruppo = [226, 366, 336, 84]
+gruppo_materia = "bianco"
+cassetto = [786, 374, 160, 72]
+scritta = "MASTER"
+radio = [622, 372, 112, 78]
+leva = [668, 470]
+statuina_x = 720
+
+[volante]
+x = 394
+y = 520
+r = 212
+spessore = 8
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+clacson = false
+stemma = "1938"
+
+[[vetro]]   # parabrezza, lastra sinistra
+punti = [[232, 78, 20], [612, 64, 6], [616, 344, 6], [198, 348, 14]]
+cornice = "cromo"
+spessore = 7
+
+[[vetro]]   # lastra destra
+punti = [[652, 64, 6], [990, 76], [990, 348], [656, 344, 6]]
+cornice = "cromo"
+spessore = 7
+
+[[vetro]]   # deflettore Fisher
+punti = [[94, 142, 12], [156, 98, 16], [154, 344, 12], [82, 366, 8]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 86], [80, 92, 12], [66, 374, 8], [-20, 404]]
+cornice = "vernice"
+spessore = 7
+
+[[strumento]]   # l'orologio nello sportello del cassetto
+tipo = "orologio"
+x = 866
+y = 398
+r = 17
+fondo = "chiaro"
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 394
+y = 408
+r = 38
+massimo = 100
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "benzina"
+x = 296
+y = 389
+r = 13
+largo = 28
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "olio"
+x = 296
+y = 427
+r = 13
+largo = 28
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "ampere"
+x = 492
+y = 389
+r = 13
+largo = 28
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "acqua"
+x = 492
+y = 427
+r = 13
+largo = 28
+fondo = "chiaro"

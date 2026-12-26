@@ -1,0 +1,151 @@
+# Ford Fairlane 500 Sports Coupe del 1964, codice K. Torri, ruggine di soglie e baule, bilancieri e sincronizzatori: punti deboli noti del modello.
+# Fascia, costi e perdite: grado C. Fra gli annunci c'è anche chi vende per K una codice A: la quinta cifra del numero di telaio non mente (B).
+versione = 1
+fascia = [900, 1750]
+rarita = 3
+km = [48000, 150000]
+
+[[difetto]]
+id = "torri_crepate"
+nome = "TORRI CREPATE"
+zona = "cofano"
+segno = "Attorno agli attacchi alti dei bracci, sotto il nero, corrono due righe sottili color ruggine."
+testo = "Le molle premono sulle scatole di lamiera e la lamiera si apre. Si scalpella, si salda, e si mettono i fazzoletti."
+costo = 90
+attrezzo = "torcia"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.20", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "soglie"
+nome = "SOTTOPORTA MARCI"
+zona = "fuori"
+segno = "La porta di guida, chiudendo, va accompagnata in su di mezzo dito."
+testo = "La soglia ha ceduto da dentro e la scocca si siede a metà. Due pezze lunghe e un pomeriggio di cannello."
+costo = 120
+cambia = ["gomme.aderenza * 0.96", "telaio.massa_kg + 6"]
+
+[[difetto]]
+id = "prigionieri"
+nome = "PRIGIONIERI SFILATI"
+zona = "cofano"
+segno = "Tolto il coperchio di destra, due bilancieri stanno più alti dei loro vicini."
+testo = "Le molle del K tirano forte: il prigioniero esce dalla testa un decimo alla volta, e la valvola apre di meno."
+costo = 75
+cambia = ["motore.potenza_hp * 0.92", "motore.massimo_giri * 0.93"]
+
+[[difetto]]
+id = "sincro_seconda"
+nome = "SINCRONIZZATORE FINITO"
+zona = "prova"
+segno = "Scalando dalla terza c'è una grattata breve, sempre nello stesso punto della leva."
+testo = "L'anello della seconda è liscio come una fede. Chi ha guidato prima aveva fretta e la gamba sinistra stanca."
+costo = 85
+cambia = ["trasmissione.tempo_cambiata_s * 1.22"]
+
+[[difetto]]
+id = "baule_acqua"
+nome = "FONDO DEL BAULE MARCIO"
+zona = "dentro"
+segno = "Sollevato il tappeto dietro, vicino alla ruota di scorta, si vede la luce del giorno."
+testo = "L'acqua entra dalla guarnizione dei fanali e si ferma lì. Una lamiera, il catrame, e due guarnizioni nuove."
+costo = 45
+
+[[difetto]]
+id = "balestra"
+nome = "FOGLIA SPEZZATA"
+zona = "sotto"
+segno = "Visto da dietro, il paraurti è più basso di un dito dalla parte del guidatore."
+testo = "La seconda foglia si è rotta vicino al perno centrale. Capita a chi parte sempre a quattromila giri."
+costo = 38
+cambia = ["sospensioni_post.molla_n_mm * 0.86", "sospensioni_post.antiaffondamento - 0.04"]
+
+[[difetto]]
+id = "smorzatore"
+nome = "PULEGGIA SCOLLATA"
+zona = "prova"
+segno = "Fra tremilacinque e quattromila lo specchietto non riesce più a tenere ferma la strada."
+testo = "L'anello dello smorzatore è scivolato sulla gomma. È il pezzo del K più caro e il più difficile da trovare."
+costo = 66
+cambia = ["motore.massimo_giri * 0.91", "motore.potenza_hp * 0.98"]
+
+[[normale]]
+zona = "cofano"
+segno = "A caldo, dai coperchi viene un ticchettio fitto come una macchina per scrivere."
+testo = "Punterie piene: senza quel rumore il gioco non c'è, e senza gioco le valvole bruciano."
+
+[[normale]]
+zona = "cofano"
+segno = "Sullo spinterogeno manca il polmoncino, e il tubicino della depressione non c'è mai stato."
+testo = "Il K anticipa solo con i pesi. Chi ne trova uno col polmoncino ha davanti lo spinterogeno di un'altra auto."
+
+[[normale]]
+zona = "fuori"
+segno = "Davanti al parabrezza non c'è scritto «Hi-Po» da nessuna parte, solo una sigla sul parafango."
+testo = "Una targhetta grande due dita e un V8 qualunque: la Ford non aveva nessuna voglia di spiegarlo in giro."
+
+[[normale]]
+zona = "sotto"
+segno = "Il ponte ha la scatola tonda davanti e nessun coperchio da svitare dietro."
+testo = "È il nove pollici: si smonta dal muso. Se dietro c'è un coperchio con dieci bulloni, qualcuno ha fatto un cambio."
+
+[[normale]]
+zona = "dentro"
+segno = "La velocità la dice una striscia colorata che si allunga, e il contagiri è imbullonato di sopra."
+testo = "Il nastro è di serie, il contagiri no: era un accessorio Rotunda, e chi comprava il K spesso lo voleva."
+
+[[normale]]
+zona = "prova"
+segno = "Da ferma ci vuole molto gas, e fino a tremila sembra che manchi qualcosa."
+testo = "La prima è lunga e il motore respira in alto. Quello che manca arriva dopo i quattromila, tutto insieme."
+
+[[normale]]
+zona = "prova"
+segno = "La leva va in retromarcia solo tirando su un anello sotto il pomello."
+testo = "È il fermo della quattro marce: serve a non trovarla per sbaglio quando si ha fretta."
+
+[[annuncio]]   # quello del banco DOS: 1.750 dollari
+chi = "smanettone"
+prezzo = 1750
+testo = "FAIRLANE '64, telaio con la K. Tre carburatori Cobra, tubi da drag, 3,89. In ufficio non sospettano niente. $1.750."
+stato = [0.78, 0.94]
+storia = "Preparata di sera da un disegnatore di ponti, che per tre anni ha raccontato alla moglie che era la marmitta."
+colore = "nero_raven"
+pezzi = { aspirazione = "COBRA A TRE CARBURATORI", camme = "KIT COBRA", scarico = "OTTO TUBI DA DRAG", frizione = "KIT COBRA PESANTE", leva = "HURST COMPETITION", ponte = "3,89", differenziale = "EQUA-LOCK FORD", rollio = "PUNTONI SOTTO", ruote = "ACCIAIO DELLA GALAXIE" }
+stile = { cerchi = "ACCIAIO NERO", gomme = "TUTTE NERE" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Ford Fairlane blu del 1964. Mio marito diceva che era la versione normale. Ho trovato le ricevute."
+stato = [0.66, 0.90]
+storia = "Un solo proprietario, geometra. Nel cassetto c'erano undici ricevute della pista di Lions, piegate in quattro."
+colore = "blu_guardsman"
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FAIRLANE 500 SPORTS COUPE! Sedili separati, consolle, l'eleganza che la famiglia si merita. Motore: potente."
+stato = [0.52, 0.80]
+storia = "Resa dopo quattro mesi: la moglie del cliente non riusciva a premere la frizione."
+colore = "bianco_wimbledon"
+stile = { tetto = "VINILE NERO" }
+
+[[annuncio]]
+chi = "studente"
+testo = "FORD con la K. Va fortissimo ma solo dopo un po'. Vendo perché quel po' coincide sempre con un semaforo."
+stato = [0.22, 0.50]
+storia = "Tre multe, due frizioni e un esame di statica dato tre volte. L'ultimo, passato."
+pezzi = { scarico = "SILENZIATORI CORTI" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "Fairlane 289, quattro marce. Tenuta a manuale tecnico, ogni voce firmata. Parto il 3, si vende entro il 2."
+stato = [0.70, 0.88]
+storia = "Punterie registrate ogni duemila miglia, con ora, temperatura e nome di chi teneva la lampada."
+colore = "azzurro_skylight"
+pezzi = { valvole = "MOLLE DOPPIE", torri = "TIRANTI E FAZZOLETTI" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Fairlane '64, due porte, gira. Il motore mi pare quello buono. Se non è quello buono, è comunque un motore."
+stato = [0.10, 0.36]
+storia = "Recuperata da un fosso di Salinas con le chiavi inserite e una cravatta sul sedile."
+colore = "grigio_primer"

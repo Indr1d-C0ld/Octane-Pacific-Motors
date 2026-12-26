@@ -1,0 +1,86 @@
+# Posto di guida della Plymouth Fury 1962. Misure in pixel della tela, 960 × 540.
+# Il cruscotto è lo stesso delle altre Plymouth dell'anno: uno scudo asimmetrico con un tachimetro tondo enorme e quattro strumenti piccoli a sinistra (acqua, benzina, orologio, amperometro),
+# e niente nastro, come invece diceva il progetto: Car Life, novembre 1961, testo e fotografia, e prospetto Sport Fury 1962 (A). Le posizioni sono a occhio: grado C.
+# Della Fury sono la fascia imbottita (di serie sulla Sport Fury, a richiesta qui), il volante a due razze con il cerchio del clacson e l'orologio al suo posto. Il contagiri non era in listino.
+# L'olio aveva solo la spia, sotto il tachimetro. I cinque pulsanti del TorqueFlite stanno in colonna a sinistra di tutto: grado C per l'ordine.
+sguardo = [444, 199, 620]
+occhio = [0.05, 0.0, 0.05]
+esterno = [58, 306, 22]
+specchio = [666, 58, 194, 46]
+plancia = "vernice"
+sopra = 342
+sotto = 474
+gruppo = [206, 336, 402, 124]
+gruppo_materia = "alluminio"
+cassetto = [748, 412, 196, 52]
+scritta = "FURY"
+radio = [622, 412, 110, 46]
+statuina_x = 676
+
+[volante]
+x = 408
+y = 512
+r = 192
+spessore = 11
+corona = "bianco"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+clacson = true
+stemma = "F"
+
+[[vetro]]   # parabrezza
+punti = [[168, 40, 52], [1010, 32], [1010, 334], [218, 342, 26]]
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[104, 66, 14], [138, 316, 20], [92, 338, 8], [70, 66, 8]]
+spessore = 6
+
+[[vetro]]   # vetro della porta: dietro non c'è montante
+punti = [[-40, 46], [56, 46, 10], [78, 342, 10], [-40, 388]]
+spessore = 6
+
+[[cupola]]  # la palpebra: sale verso il tachimetro e poi cade
+punti = [[188, 346], [208, 326, 16], [320, 316, 20], [410, 300, 20], [580, 298, 22], [620, 322, 16], [634, 346]]
+
+[[tastiera]]   # TorqueFlite, in colonna
+posto = [217, 346, 28, 100]
+tasti = ["R", "N", "D", "2", "1"]
+cambio = true
+
+[[tastiera]]   # la spia dell'olio
+posto = [386, 438, 36, 16]
+tasti = ["OIL"]
+
+[[strumento]]
+tipo = "acqua"
+x = 282
+y = 366
+r = 21
+
+[[strumento]]
+tipo = "benzina"
+x = 342
+y = 366
+r = 21
+
+[[strumento]]
+tipo = "ampere"
+x = 282
+y = 418
+r = 21
+
+[[strumento]]
+tipo = "orologio"
+x = 342
+y = 418
+r = 21
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 482
+y = 390
+r = 56
+massimo = 120

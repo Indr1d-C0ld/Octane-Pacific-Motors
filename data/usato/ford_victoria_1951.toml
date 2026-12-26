@@ -1,0 +1,160 @@
+# Ford Custom De Luxe Victoria 1951. Fascia dal progetto del parco (C); difetti e stranezze da conoscenza generale del modello: grado C.
+# Hanno una fonte (B): cerniere e parafanghi bassi che cedono (forum di jalopyjournal.com e fordbarn.com), partenza in seconda del Ford-O-Matic (abbeyclock.com),
+# sovramarcia che entra sopra le 27 miglia (scheda di fabbrica del 1949), avviamento a chiave dal 1951 (Wikipedia), positivo a massa: a memoria.
+versione = 1
+fascia = [250, 1100]
+rarita = 2
+km = [90000, 230000]
+
+[[difetto]]
+id = "guarnizioni_tetto"
+nome = "GUARNIZIONI DEL TETTO"
+zona = "dentro"
+segno = "Sul panno del divano dietro c'è una macchia scura a mezzaluna, più larga dal lato della porta."
+testo = "Senza montante i due cristalli si chiudono uno contro l'altro. La gomma è di pietra, e la pioggia lo sa."
+costo = 50
+
+[[difetto]]
+id = "membrana_bucata"
+nome = "MEMBRANA BUCATA"
+zona = "prova"
+segno = "Premendo a fondo in terza si sente un vuoto lungo un respiro, poi l'auto si ricorda dell'appuntamento."
+testo = "Nel Loadomatic l'anticipo lo fa soltanto la depressione. Con la membrana rotta resta a due gradi, sempre."
+costo = 25
+cambia = ["motore.coppia_lbft * 0.93", "motore.potenza_hp * 0.92"]
+
+[[difetto]]
+id = "massa_intasata"
+nome = "RADIATORE INTASATO"
+zona = "cofano"
+segno = "A motore caldo il manicotto di sopra scotta, quello di sotto è tiepido come una minestra dimenticata."
+testo = "Metà dei canali è murata di calcare. In marcia si salva, in coda si vede il vapore uscire fra le ogive."
+costo = 45
+cambia = ["liquidi.radiatore * 0.60", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "sede_crepata"
+nome = "CREPA ALLA SEDE"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Sette cilindri dicono cento libbre, il terzo di sinistra ne dice settanta e poi scende ancora."
+testo = "Una fessura dalla sede dello scarico alla canna, regalo di qualche estate senz'acqua. Si cuce con i perni filettati."
+costo = 125
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.92"]
+
+[[difetto]]
+id = "fusi_secchi"
+nome = "FUSI CONSUMATI"
+zona = "sotto"
+segno = "Con il muso sul cric la ruota davanti si muove in alto e in basso di mezzo dito, e fa cloc."
+testo = "Perni e boccole non vedono grasso dal '62. La strada decide la direzione, tu esprimi un parere."
+costo = 48
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.45", "gomme.quota_laterale * 0.95"]
+
+[[difetto]]
+id = "attacchi_balestre"
+nome = "ATTACCHI MARCI"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Dove la balestra entra nel longherone c'è una scaglia larga come un biscotto, e altre in terra."
+testo = "L'attacco davanti della balestra è mezzo mangiato dalla ruggine. In partenza il ponte se ne va per conto suo."
+costo = 82
+cambia = ["sospensioni_post.sterzata_rollio * 2.2", "gomme.coda * 0.94", "sospensioni_post.antiaffondamento * 0.6"]
+
+[[difetto]]
+id = "parafanghi_gonfi"
+nome = "PARAFANGHI GONFI"
+zona = "fuori"
+segno = "Dietro la ruota davanti, in basso, la vernice fa tre bolle. Una è ritoccata con lo smalto da unghie."
+testo = "Il fango si ferma nell'angolo fra parafango e porta e lavora di notte. Si taglia e si salda un lembo nuovo."
+costo = 75
+
+[[difetto]]
+id = "cinghia_vetro"
+nome = "ALZAVETRO SCORSO"
+zona = "dentro"
+segno = "La manovella dietro a destra gira leggera, e il vetro sale solo se lo si accompagna con il palmo."
+testo = "La forbice ha perso un rullo dentro la fiancata. Per arrivarci si smonta mezzo salotto."
+costo = 22
+
+[[normale]]
+zona = "fuori"
+segno = "Con tutti i cristalli abbassati, fra la porta e il lunotto non è rimasto niente: né un palo né un segno di dove stava."
+testo = "È una hardtop, la prima della Ford. Il montante non è stato tolto: non c'è mai stato."
+
+[[normale]]
+zona = "fuori"
+segno = "Il lunotto è fatto di tre vetri, con due bacchette lucide in mezzo che sembrano aggiunte dopo."
+testo = "Nel '51 curvare una lastra così larga costava troppo. Le bacchette sono di fabbrica, e il vetraio ringrazia."
+
+[[normale]]
+zona = "cofano"
+segno = "Tirando via lo spinterogeno non si trova nessuna massetta: solo una membrana e un tubicino verso il carburatore."
+testo = "Il Loadomatic è fatto così, anticipo a sola depressione. Le massette le aggiunge chi non si fida."
+
+[[normale]]
+zona = "cofano"
+segno = "Il tubo di scarico di sinistra passa davanti al motore, sotto la puleggia, e si infila in quello di destra."
+testo = "È l'uscita unica di serie: il tubo fa il giro davanti. Chi monta il doppio lo butta per primo."
+
+[[normale]]
+zona = "sotto"
+segno = "Due balestre lunghe per il verso dell'auto e un albero scoperto con i suoi snodi, sotto una Ford a otto cilindri."
+testo = "Dal '49 niente più balestra di traverso né tubo di spinta. Per i vecchi clienti fu quasi un tradimento."
+
+[[normale]]
+zona = "dentro"
+segno = "La freccia dell'amperometro, al minimo, pende dalla parte sbagliata e torna in mezzo appena si accelera."
+testo = "Sei volt e una dinamo: al minimo non carica. Al primo filo di gas ricomincia, come ha sempre fatto."
+
+[[normale]]
+zona = "prova"
+segno = "I tergicristalli rallentano in salita e in discesa si mettono a correre come se piovesse il doppio."
+testo = "Li muove la depressione del motore, non la corrente. Con il gas aperto non ne resta per loro."
+
+[[normale]]
+zona = "prova"
+segno = "In rettilineo le mani vanno avanti e indietro di tre dita, e l'auto prosegue dritta senza offendersi."
+testo = "Ventitré giri di volante per uno di ruota, e gomme alte. È vaga da nuova: si guida con un'idea, non con un ordine."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "VICTORIA '51, tetto perla, due Stromberg, scende dai marciapiedi con dispiacere. Vernice non ancora pagata, affrettarsi."
+stato = [0.78, 0.96]
+colore = "porpora_candy"
+storia = "Tre anni da un carrozziere di Compton. Ne è uscita più bassa, più lucida e con un altro proprietario."
+pezzi = { aspirazione = "DUE 97 SU OFFENHAUSER", testate = "OFFENHAUSER PER 8BA", camme = "ISKY 88", scarico = "COLLETTORI FENTON", radiatore = "TRE FILE IN PRESSIONE", leva = "BOCCOLE DI NYLON", assetto = "BLOCCHETTI E SPIRE" }
+stile = { tetto = "PERLA BIANCA", pennello = "BIANCO D'OSSO", ruote = "FIESTA DELL'OLDS", interni = "TIJUANA BIANCO" }
+prezzo = 1050
+
+[[annuncio]]
+chi = "maestra"
+testo = "Ford 1951 due tinte, tenuta con cura. Accompagna a scuola da diciassette anni. Non sopporta le brusche partenze, nemmeno io."
+stato = [0.62, 0.90]
+colore = "verde_greenbrier"
+storia = "Comprata nuova a Fresno. Nel cassetto ci sono i gessi, e un registro con tutti i pieni di benzina."
+stile = { tetto = "SEA ISLAND" }
+
+[[annuncio]]
+chi = "studente"
+testo = "FORD hardtop, manca qualche vetro ma d'estate non serve. Accetto anche una motocicletta e cinquanta dollari."
+stato = [0.18, 0.48]
+colore = "azzurro_alpine"
+storia = "Quattro proprietari in tre anni, tutti iscritti alla stessa facoltà."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "VICTORIA AUTOMATICA! Il lusso di una cabriolet con il tetto di una berlina! Tre marce che non dovrà mai cambiare!"
+stato = [0.35, 0.72]
+colore = "bronzo_hawaiian"
+storia = "Presa in permuta contro un furgone. Da allora ha fatto quattro volte il giro del piazzale."
+pezzi = { cambio = "FORD-O-MATIC", ponte = "3,31 DEL FORD-O-MATIC" }
+stile = { tetto = "SABBIA" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Ford 1951, motore Mercury da quattro pollici, sovramarcia, tutto montato giusto. La carrozzeria guardatela voi."
+stato = [0.45, 0.78]
+colore = "primer_grigio"
+storia = "Un cliente non è mai tornato a prenderla. Il conto sì, è ancora appeso in ufficio."
+pezzi = { monoblocco = "255 MERCURY DEL '49", cambio = "TRE E SOVRAMARCIA", ponte = "4,10 DA SOVRAMARCIA", accensione = "CORPO CON LE MASSE", frizione = "DIECI DELLA POLIZIA" }

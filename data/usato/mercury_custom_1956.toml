@@ -1,0 +1,146 @@
+# Mercury Custom due porte 1956, 312 e Merc-O-Matic. Fascia: grado C, dal progetto del parco (150-550 dollari): berlina col montante, vale meno dell'hardtop.
+# Difetti: B quello dei bilancieri (forum degli Y-block), gli altri C. Stranezze: A quelle prese dal questionario AMA 1955 (olio del cambio raffreddato ad
+# aria, partenza in seconda, bocchettone dietro la targa, freno a mano a T) e da Motor Trend 4/1955 (fermi delle porte, parabrezza, candele); per il 1956 si danno per uguali (C).
+# L'annuncio da 455 dollari è l'esemplare di Street Rod: malmesso, lo spiegano la camma, il doppio scarico e il 225 già montato. Il testo è nostro.
+versione = 1
+fascia = [150, 550]
+rarita = 2
+km = [90000, 200000]
+
+[[difetto]]
+id = "bilancieri_secchi"
+nome = "BILANCIERI A SECCO"
+zona = "cofano"
+segno = "Da una parte sola batte come un picchio, e l'astina dice che di olio ce n'è fino alla tacca."
+testo = "Il cuscinetto dell'albero a camme ha girato e tappa il foro: in testa non sale più niente. Tubetto fuori e alberino nuovo."
+costo = 45
+cambia = ["motore.potenza_hp * 0.94", "motore.massimo_giri * 0.91", "liquidi.olio_minimo_bar * 0.92"]
+
+[[difetto]]
+id = "fluido_perso"
+nome = "MERC-O-MATIC CHE PERDE"
+zona = "sotto"
+segno = "Sul cartone steso per terra ieri sera c'è una macchia rossa larga come una pizza."
+testo = "Il paraolio davanti al convertitore è cotto. Senza pressione le fasce slittano, e ogni passaggio diventa una trattativa."
+costo = 70
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.40"]
+
+[[difetto]]
+id = "coda_marcia"
+nome = "RUGGINE NEI PARAFANGHI"
+zona = "fuori"
+segno = "Intorno ai fanali rossi la vernice è gonfia, e lì sotto il dito affonda come nel pane fresco."
+testo = "L'acqua entra dalla guarnizione del fanale e scende dietro la lamiera. Hanno messo stucco, poi altro stucco sullo stucco."
+costo = 80
+attrezzo = "calamita"
+
+[[difetto]]
+id = "candela_strappata"
+nome = "FILETTO DI CANDELA"
+zona = "cofano"
+segno = "Al minimo sputa un soffio umido da sotto il collettore destro, a tempo, e c'è odore di benzina calda."
+testo = "Cambiarle a motore bollente porta via il filetto: una candela da diciotto sfiata. Boccola filettata, e pazienza."
+costo = 30
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.94"]
+
+[[difetto]]
+id = "snodo_secco"
+nome = "SNODI MAI INGRASSATI"
+zona = "prova"
+segno = "Nelle curve lente il muso fa un verso di porta di cripta, e il volante torna indietro solo se lo si accompagna."
+testo = "Quattro teste sferiche asciutte dal giorno del ritiro. Prendono gioco, e in appoggio la ruota sceglie la strada da sé."
+costo = 44
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 2.0", "gomme.aderenza * 0.965", "sterzo.rapporto * 1.05"]
+
+[[difetto]]
+id = "farfalla_finta"
+nome = "SECONDARI INCHIODATI"
+zona = "prova"
+segno = "Fino a metà pedale va che è un piacere. Dall'altra metà in poi non succede assolutamente nulla."
+testo = "Qualcuno ha legato con il fil di ferro i due corpi dietro dell'Holley, per consumare meno. Va slegato, lavato e perdonato."
+costo = 26
+cambia = ["motore.potenza_hp * 0.89", "motore.potenza_giri * 0.96"]
+
+[[difetto]]
+id = "servo_cilindretti"
+nome = "CILINDRETTI INCOLLATI"
+zona = "dentro"
+segno = "Il pedale scende morbido per quattro dita e si ferma su qualcosa che sembra una spugna."
+testo = "Due cilindretti davanti sono fermi e uno trasuda. Si frena con mezza macchina, e di solito è la metà sbagliata."
+costo = 34
+cambia = ["freni.decelerazione_g * 0.88", "freni.ripartizione_ant - 0.03"]
+
+[[normale]]
+zona = "fuori"
+segno = "Ai due lati del parabrezza i pali della luce si piegano, e muovendo la testa fanno le onde."
+testo = "Il vetro gira l'angolo e lì distorce: lo scrissero le riviste già da nuova. Il parabrezza è il suo, e i pali sono dritti."
+
+[[normale]]
+zona = "fuori"
+segno = "Per fare il pieno bisogna tirare giù la targa di dietro, che è montata su una molla."
+testo = "Il bocchettone sta lì, in mezzo alla coda. Chi parcheggia a filo del muro al distributore deve ripensarci."
+
+[[normale]]
+zona = "cofano"
+segno = "Le candele non si vedono: ci sono i cavi che spariscono sotto i collettori, e basta."
+testo = "Stanno proprio lì sotto, avvitate dal basso. Le ha messe così la fabbrica, che non doveva cambiarle."
+
+[[normale]]
+zona = "sotto"
+segno = "Intorno alla campana del cambio ci sono delle feritoie, e da lì esce aria calda con il motore al minimo."
+testo = "Il convertitore si raffredda soffiando, come un phon. Niente tubi fino al radiatore: se li cercate, non mancano."
+
+[[normale]]
+zona = "dentro"
+segno = "Sotto la plancia, a sinistra, c'è una maniglia a T che sembra il comando di una tenda."
+testo = "È il freno a mano: si tira, e per toglierlo si gira. Chi non lo sa fa un isolato con l'odore di ceppi."
+
+[[normale]]
+zona = "dentro"
+segno = "La porta, aprendola, si ferma una prima volta a metà e una seconda più in là."
+testo = "Due scatti di fermo, voluti: uno per il parcheggio stretto, uno per la suocera. Su due porte così lunghe servono."
+
+[[normale]]
+zona = "prova"
+segno = "In Drive si avvia con una marcia già lunga, e fino a casa se ne sente entrare soltanto un'altra."
+testo = "Il Merc-O-Matic lascia dormire la prima finché non si schiaccia fino al tappeto. Di tre marce se ne usano due."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "MERCURY '56 due porte, 225 cavalli, camma e doppio scarico. Parafanghi da finire, freni da cominciare. $455, senza domande."
+stato = [0.30, 0.52]
+storia = "Doveva diventare una stock car. Fece due domeniche ad Ascot Park, e della seconda si parla poco."
+colore = "primer_grigio"
+pezzi = { monoblocco = "312 DA 225 CAVALLI", camme = "MAXIMUM DUTY", scarico = "DOPPIO DA MONTCLAIR", olio = "TUBETTO DA CATALOGO" }
+stile = { fascia = "NERI" }
+prezzo = 455
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Big M gialla e nera, automatica: trentamila porte bussate e parte ancora. Il campionario di spazzole è compreso."
+stato = [0.38, 0.66]
+storia = "Bakersfield, Fresno, Barstow e ritorno. Il sedile di destra è nuovo: ci viaggiavano solo le spazzole."
+colore = "giallo_saffron"
+
+[[annuncio]]
+chi = "dottore"
+testo = "Mercury 1956, verde, della mia segretaria. Revisioni annuali. Lieve rumore al motore, a mio parere benigno."
+stato = [0.48, 0.76]
+storia = "Studio, farmacia, casa. Nel cassetto ci sono tredici ricevute d'olio e una ricetta illeggibile."
+colore = "verde_heath"
+stile = { fulmine = "BIANCO CLASSIC" }
+
+[[annuncio]]
+chi = "padre"
+testo = "MERC '56 con il montante, quindi robusta. Mia figlia ha preso la patente, io ho ripreso a fumare. Vendo per salute."
+stato = [0.34, 0.62]
+storia = "Seconda auto di famiglia a Downey. Sul paraurti di dietro ci sono i colori di quattro garage diversi."
+colore = "blu_niagara"
+stile = { ninnoli = "ALBERELLO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "MERCURY 56, il muso vale da solo quello che chiedo. Ve la do intera perché oggi ho mal di schiena."
+stato = [0.10, 0.36]
+storia = "Entrata nel piazzale con le sue ruote. Ha rifiutato di uscirne per tre anni."

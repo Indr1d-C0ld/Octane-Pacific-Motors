@@ -1,0 +1,139 @@
+[auto]
+nome = "Custom De Luxe Victoria"
+marca = "Ford"
+allestimento = "Hardtop, V8 239 serie 8BA da 100 hp, tre marce al piantone, ponte 3,73"
+anno = 1951
+indice = 92
+
+[motore]
+sigla = "V8 239 8BA"
+cilindrata_cc = 3923
+cilindri = 8
+compressione = 6.8
+potenza_hp = 100
+potenza_giri = 3600
+coppia_lbft = 181
+coppia_giri = 2000
+resa = 0.90
+inerzia_kgm2 = 0.28
+minimo_giri = 475
+massimo_giri = 4500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.819, 1.604, 1.00]
+retromarcia = 3.625
+ponte = 3.73
+rendimento = 0.91
+tempo_cambiata_s = 0.72
+frizione_nm = 330
+
+[telaio]
+massa_kg = 1514
+ripartizione_ant = 0.55
+passo_mm = 2896
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 580
+lunghezza_mm = 4989
+larghezza_mm = 1852
+altezza_mm = 1582
+sbalzo_ant_mm = 830
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.0
+barra_n_mm = 4.0
+compressione_ns_m = 900
+estensione_ns_m = 2000
+corsa_mm = 88
+centro_rollio_mm = 40
+antiaffondamento = 0.08
+cedevolezza_gradi_kn = 0.34
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 20.0
+compressione_ns_m = 800
+estensione_ns_m = 1800
+corsa_mm = 100
+centro_rollio_mm = 330
+antiaffondamento = 0.20
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate a quattro tele"
+raggio_mm = 341
+carico_nominale_n = 5400
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 175
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.80
+ripartizione_ant = 0.56
+massa_ant_kg = 7.5
+massa_post_kg = 6.5
+
+[aerodinamica]
+cx = 0.52
+area_m2 = 2.26
+portanza_ant = 0.11
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 23.2
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 19.9
+termostato_c = 71
+ebollizione_c = 104
+calore_acqua = 0.33
+radiatore = 0.75
+olio_minimo_bar = 0.8
+olio_valvola_bar = 3.6
+
+[fonti]
+motore = "B 239 pollici cubi, 3,19 x 3,75, compressione 6,8, 100 hp lordi a 3.600 giri, 181 libbre-piede a 2.000: https://www.justcars.com.au/news-and-reviews/1951-ford-custom-spotlight/11995 ; alesaggio 3 3/16, corsa 3 3/4, compressione e potenza confermati dalla scheda di fabbrica del 1949 (stesso motore)"
+"motore.coppia_lbft" = "B 181 a 2.000 giri per justcars.com.au, 180 a 1.900 per https://carnut.com/specs/gen/ford50.html ; il progetto del parco diceva 180"
+"motore.resa" = "C valore comune, 0,90 come la Ford del 1940, non tarato. La tabella comune dà 0,92 sulla Styleline, dai cavalli netti della Chevrolet; per la Ford i netti non li ho trovati"
+"motore.inerzia_kgm2" = "C stima"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima: molle morbide e tre soli supporti di banco"
+trasmissione = "C rendimento, tempo di cambiata e frizione stimati"
+"trasmissione.rapporti" = "A 2,819, 1,604 e 1: scheda di fabbrica del 1/4/1949 trascritta in https://ophelia.sdsu.edu:8443/henryford_org/03-25-2015/exhibits/showroom/1949/specs.html . Dato del primo anno, portato al 1951: stessa generazione. Il progetto del parco scriveva 3,11 e 1,77, che sono quelli della Ford del 1940"
+"trasmissione.retromarcia" = "A 3,625, stessa scheda del 1949"
+"trasmissione.ponte" = "A 3,73 senza sovramarcia, 4,10 con la sovramarcia o a richiesta: stessa scheda del 1949"
+telaio = "C ripartizione e baricentro stimati: il motore del 1949 fu spostato in avanti rispetto alla vecchia serie"
+"telaio.massa_kg" = "B 3.188 libbre alla spedizione per la Victoria V8 (riassunto della scheda Hagerty; 3.180 per https://www.conceptcarz.com/s10436/wallpaper/default.aspx), più circa 150 libbre di benzina, acqua e olio (C). Le 3.190 del progetto erano il peso di spedizione, non quello in ordine di marcia"
+"telaio.passo_mm" = "A 114 pollici: scheda del 1949; uguale nel 1951 per conceptcarz.com e carnut.com"
+"telaio.carreggiata_ant_mm" = "A 56 pollici: scheda del 1949; 1.422 mm anche per https://www.carsales.com.au/research/ford/custom/1951/no-badge/c0618ed3-d33b-40cc-9996-be3b703a40eb"
+"telaio.carreggiata_post_mm" = "A 56 pollici: scheda del 1949; confermato da carsales.com.au"
+"telaio.lunghezza_mm" = "B 196,4 pollici: conceptcarz.com"
+"telaio.larghezza_mm" = "B 72,9 pollici: conceptcarz.com; 72,8 nella scheda del 1949"
+"telaio.altezza_mm" = "B 62,3 pollici per la Custom del 1951 (justcars.com.au), senza dire quale carrozzeria: per la Victoria è da confermare. La Fordor del 1949 era alta 63,1"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C ruote indipendenti e molle elicoidali (B, https://en.wikipedia.org/wiki/1949_Ford e scheda del 1949); barra, rigidezze, smorzatori e corse stimati"
+sospensioni_post = "C ponte rigido su balestre longitudinali da 50 x 2 pollici a sette foglie (A, scheda del 1949); numeri stimati"
+gomme = "C coefficienti comuni di fine anni Quaranta"
+"gomme.misura" = "A 6.70 x 15 a quattro tele su cerchi da 15 x 5, a pagamento al posto delle 6.00 x 16 di serie: scheda del 1949. Per il 1951 carnut.com dà ancora le 6.00-16 di serie"
+"gomme.raggio_mm" = "C dalla tabella comune delle 6.70-15"
+freni = "C tamburi da 10 pollici (A, scheda del 1949: 176 pollici quadrati di guarnizioni); ceppi autoavvolgenti Bendix a memoria; forza, ripartizione e masse stimate"
+aerodinamica = "C area 0,77 per larghezza per altezza, fra 0,765 e 0,78 della tabella comune; Cx e portanza stimati"
+sterzo = "A 23,2 a 1 in tutto, con la scatola 17,7: scheda del 1949"
+"sterzo.angolo_massimo_gradi" = "C ricavato dal raggio di volta della ruota esterna, 20 piedi e 5 pollici e mezzo (scheda del 1949)"
+liquidi = "C termostato, tappo, radiatore, calore e olio stimati; pressione dell'olio da 57 libbre in carnut.com, tenuta un po' sotto"
+"liquidi.serbatoio_l" = "A 16 galloni: scheda del 1949"
+"liquidi.acqua_l" = "A 21 quarti senza riscaldamento: scheda del 1949"
+prove = "C nessuna prova d'epoca della Victoria, né di un'altra V8 del 1951, letta con la rivista e le condizioni: quindi nessuna sezione [prove]. In rete, senza dire chi misurò: circa 17 s da 0 a 60 per la V8 del 1949 (https://www.hotcars.com/1949-ford-custom-facts/), circa 13 s da 0 a 100 km/h e 86 miglia/h per la Custom del 1951 (justcars.com.au): i due tempi non possono essere veri insieme"

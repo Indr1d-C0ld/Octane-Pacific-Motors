@@ -820,7 +820,7 @@ ponte = 2.76
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3200
+massa_lb = 3406
 passo_in = 116.0
 lunghezza_in = 202.0
 larghezza_in = 75.6
@@ -846,7 +846,7 @@ tarature = ["anticipo e minimo del 318", "altezza dalle barre di torsione", "kic
 [auto.stile]
 colori = ["BIANCO ERMINE", "NERO SILHOUETTE", "ROSSO CHERRY", "AZZURRO PALLIDO", "TURCHESE LUMINOUS", "VERDE GIADA", "GRIGIO PALLIDO", "SABBIA SANDSTONE", "MARRONE LUMINOUS", "CORALLO SUN-GLO"]
 personalizzazioni = ["tetto in colore diverso", "gonnelline posteriori", "calandra tubolare", "coprifari cromati", "fari lisciati e fanali frenched", "copriruota con gallettone", "pinstripe sulle palpebre dei fari", "muso ribassato con le barre"]
-interni = "Tachimetro a nastro davanti al volante, pulsanti del cambio a sinistra, divani in tessuto e vinile."
+interni = "Tachimetro tondo grande davanti al volante, pulsanti del cambio a sinistra, divani in tessuto e vinile."
 
 [[auto.difetti]]
 cosa = "Ruggine su parafanghi e sottoporta"
@@ -877,7 +877,7 @@ testo = "Comprala malmessa, ripara tutti i difetti e vinci un quarto di miglio i
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2023/10/06/1962-plymouth-mid-size-cars-fact-sheet"]
-note = "DOS: annuncio a $530. Massa stimata (C). Listino non trovato."
+note = "In gioco con 3406 lb in ordine di marcia, ricavate dalla Savoy pesata da Car Life. Nessuna prova con l'automatico e il 2,76: confronto con quella Savoy. DOS: annuncio a $530. Massa stimata (C). Listino non trovato."
 
 [[auto]]
 id = "pontiac_catalina_1962"

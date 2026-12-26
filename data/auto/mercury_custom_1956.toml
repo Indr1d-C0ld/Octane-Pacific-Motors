@@ -1,0 +1,140 @@
+[auto]
+nome = "Custom Two-Door Sedan"
+marca = "Mercury"
+allestimento = "312 Safety-Surge da 215 CV, un quadricorpo, Merc-O-Matic, ponte 3,15, scarico singolo"
+anno = 1956
+indice = 93
+
+[motore]
+sigla = "V8 312 Safety-Surge"
+cilindrata_cc = 5113
+cilindri = 8
+compressione = 8.4
+potenza_hp = 215
+potenza_giri = 4600
+coppia_lbft = 317
+coppia_giri = 2600
+resa = 0.76
+inerzia_kgm2 = 0.28
+minimo_giri = 440
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.40, 1.47, 1.00]
+retromarcia = 2.00
+ponte = 3.15
+rendimento = 0.90
+tempo_cambiata_s = 0.65
+stallo_giri = 1690
+moltiplicazione = 2.1
+cambiate_giri = [4100, 4200]
+parte_in = 2
+
+[telaio]
+massa_kg = 1710
+ripartizione_ant = 0.56
+passo_mm = 3023
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1499
+baricentro_mm = 575
+lunghezza_mm = 5243
+larghezza_mm = 1941
+altezza_mm = 1539
+sbalzo_ant_mm = 871
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.40
+barra_n_mm = 3.0
+compressione_ns_m = 1050
+estensione_ns_m = 2400
+corsa_mm = 94
+centro_rollio_mm = 42
+antiaffondamento = 0.12
+cedevolezza_gradi_kn = 0.23
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 18.4
+compressione_ns_m = 850
+estensione_ns_m = 2000
+corsa_mm = 104
+centro_rollio_mm = 285
+antiaffondamento = 0.31
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "7.10-15"
+tipo = "tele incrociate"
+raggio_mm = 348
+carico_nominale_n = 5700
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.79
+ripartizione_ant = 0.62
+massa_ant_kg = 10
+massa_post_kg = 9
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.42
+portanza_ant = 0.14
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 25.4
+angolo_massimo_gradi = 33.4
+
+[liquidi]
+serbatoio_l = 68.1
+acqua_l = 18.9
+termostato_c = 71
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.3
+
+[fonti]
+motore = "B 312 pollici cubi, 3,80 x 3,44, 215 hp lordi (non CV metrici) a 4.600 giri, 8,4:1, quadricorpo Holley: è la versione venduta con il Merc-O-Matic; a mano erano 210 hp e 8,0:1, a richiesta 225 hp e 9,0:1 con il doppio scarico. https://over-drive-magazine.com/2026/03/25/1956-mercury-fact-sheet/ . I 220 e 235 hp sono di metà anno, con un altro albero a camme (B, https://automobilesoftheworld.blogspot.com/2012/02/1956-mercury-full-sizes.html )"
+"motore.coppia_lbft" = "B 317 libbre-piede a 2.600 giri: https://over-drive-magazine.com/2026/03/25/1956-mercury-fact-sheet/"
+"motore.resa" = "C la regola comune, 0,80, meno il 5 per cento stimato per lo scarico singolo che la Custom aveva di serie. Lo 0,80 è stato provato, non tarato, sulla Custom 1955 di Motor Trend, che aveva il doppio scarico: i numeri sono alla voce prove"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore: la stessa della Fairlane 1957, che ha lo stesso 312"
+"motore.minimo_giri" = "A 425-450 giri in Drive: questionario AMA della Mercury 1955, p. 2, https://over-drive-magazine.com/wp-content/uploads/2026/01/1955-Mercury-AMA-Revised-1-25.pdf . Per il 1956 si dà per uguale (C)"
+"motore.massimo_giri" = "C stima: punterie meccaniche e valvole che galleggiano poco sopra i cinquemila, come sulla Fairlane 1957"
+trasmissione = "B Merc-O-Matic 2,40 / 1,47 / 1,00, retromarcia 2,00, ponte 3,15 di serie e 3,54 a richiesta: https://over-drive-magazine.com/2026/03/25/1956-mercury-fact-sheet/ . In Drive si muove in seconda, la prima entra solo a gas spalancato (A, questionario AMA 1955, p. 13)"
+"trasmissione.stallo_giri" = "A 1.590-1.790 giri con la compressione 8,4:1, questionario AMA 1956, https://over-drive-magazine.com/wp-content/uploads/2026/03/1956-Mercury-AMA-1-25.pdf"
+"trasmissione.moltiplicazione" = "A 2,1 a 1: questionario AMA 1955, p. 14"
+"trasmissione.cambiate_giri" = "C ricavati: la presa diretta scala fino a 69 miglia/h (A, questionario AMA 1955, p. 13), circa 3.900 giri, e a gas aperto si sale poco sopra. Motor Life, maggio 1955, vide entrare la seconda a 33 miglia/h, più in basso dei 4.100 giri usati qui: provando a farla entrare così presto la sorella di Motor Trend perde tre decimi sul quarto"
+"trasmissione.rendimento" = "C stima, come gli altri automatici"
+"trasmissione.tempo_cambiata_s" = "C stima: cambiate morbide"
+telaio = "B passo 119,0 pollici, carreggiate 58,0 e 59,0, lunghezza 206,4, larghezza 76,4, altezza 60,6 per Medalist, Custom e Monterey: https://over-drive-magazine.com/2026/03/25/1956-mercury-fact-sheet/"
+"telaio.massa_kg" = "C circa 3.770 libbre in ordine di marcia. La Custom 1955 a quattro porte di Motor Trend ne pesava 3.790 (A), contro le 3.473 di spedizione, senza cambio automatico, benzina e acqua (A, questionario AMA 1955); due porte e uno scarico in meno valgono una ventina di libbre. Il peso di spedizione della due porte del 1956 non l'ho trovato in nessuna fonte"
+"telaio.ripartizione_ant" = "A 56 per cento davanti: Motor Trend, aprile 1955, p. 44, Custom quattro porte con il Merc-O-Matic. Stesso telaio"
+"telaio.baricentro_mm" = "C stima: un centimetro sotto la Monterey 1954, che è più alta"
+"telaio.sbalzo_ant_mm" = "A 34,3 pollici con i rostri: questionario AMA 1955, p. 21; la 1956 è più lunga di un decimo di pollice"
+sospensioni_ant = "A snodi a sfera, molle elicoidali, 105 libbre per pollice alla ruota (questionario AMA 1956) e barra (AMA 1955, pp. 16-17). Ammortizzatori, corse e rollio stimati (C)"
+"sospensioni_ant.barra_n_mm" = "C la barra c'è (A, questionario AMA 1955, p. 17), la rigidezza è una stima"
+sospensioni_post = "A balestre a sei foglie da 53 x 2 pollici, 105 libbre per pollice alla ruota, nessuna barra: questionario AMA 1955, p. 18. Ammortizzatori quasi orizzontali: sul molleggio lavorano meno (A, Motor Trend 4/1955; valori C)"
+gomme = "C coefficienti comuni alle tele incrociate"
+"gomme.misura" = "B 7.10 x 15 a quattro tele senza camera d'aria: https://over-drive-magazine.com/2026/03/25/1956-mercury-fact-sheet/"
+"gomme.raggio_mm" = "A 736 giri per miglio, questionario AMA 1955, p. 15: 348 mm"
+freni = "A tamburi autoavvolgenti a perno unico da 11 pollici, ceppi da 2,50 davanti e 2,00 dietro, 190,9 pollici quadrati: questionario AMA 1955, pp. 15-16"
+"freni.decelerazione_g" = "C ricavata dai 153 piedi da 60 miglia/h di Motor Trend 4/1955 (A). La simulazione però ne impiega 167, perché con la ripartizione della casa le ruote dietro si bloccano prima: lo scarto resta"
+"freni.ripartizione_ant" = "A 38 per cento dietro: questionario AMA 1955, p. 15"
+aerodinamica = "C area 0,81 per larghezza per altezza; Cx e portanza stimati come sulla Monterey 1954"
+sterzo = "A 25,4:1 in tutto, cinque giri e un quarto: questionario AMA 1955, p. 17"
+"sterzo.angolo_massimo_gradi" = "C ricavato dai 43,2 piedi di volta (A, questionario AMA 1956, https://over-drive-magazine.com/wp-content/uploads/2026/03/1956-Mercury-AMA-1-25.pdf)"
+liquidi = "A 18 galloni di benzina e 20 quarti d'acqua con il riscaldamento: questionario AMA 1955 e Motor Life, maggio 1955, p. 52. Per il 1956 si danno per uguali (C). Termostato della Monterey 1954"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "A 45-50 libbre a 2.000 giri: questionario AMA 1955, p. 6"
+prove = "A nessuna prova d'epoca della Custom, quindi niente tempi in [prove]. La verifica è su due sorelle. Montclair 1956 da 225 hp, Merc-O-Matic, ponte 3,15, 4.110 libbre, Motor Trend 3/1956, https://over-drive-magazine.com/wp-content/uploads/2023/05/1956-03-MT-1956-Mercury-Montclair-Road-Test-1-4.pdf : 11,0 s da 0 a 60, 18,2 s a 78,0 miglia/h, 102,6 di massima, 150 piedi; simulata a parte 11,15 s, 17,85 s a 78,1, 111,9. Custom 1955, 292 da 188 hp con doppio scarico, Merc-O-Matic, ponte 3,15, 3.790 libbre, Motor Trend 4/1955, pp. 30-32 e 44, https://over-drive-magazine.com/wp-content/uploads/2026/01/1955-04-MT-1955-Mercury-Road-Test-1-4.pdf : 11,4 s da 0 a 60, 18,0 s a 78,0 miglia/h, 105,3 di media, 153 piedi. Simulata a parte con resa 0,80: 11,8 s, 18,2 s a 76,7, 107,1, 167 piedi. Motor Life 5/1955 diede alla Montclair da 198 hp 11,7 s da 0 a 60, d'accordo, e 19,5 s sul quarto, che con quello 0-60 non sta insieme"

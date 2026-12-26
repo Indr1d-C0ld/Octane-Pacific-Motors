@@ -849,7 +849,7 @@ ponte = 3.15
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3530
+massa_lb = 3770
 passo_in = 119.0
 lunghezza_in = 206.4
 larghezza_in = 76.4
@@ -906,7 +906,7 @@ testo = "Percorri 250 miglia con un solo serbatoio mantenendo una media di almen
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2026/03/25/1956-mercury-fact-sheet/", "https://wikiwand.com/en/Mercury_Medalist", "https://pbase.com/xl1ken/image/51237978"]
-note = "Regime della potenza massima da memoria (C). Massa presa dalla Medalist, la sorella più semplice (3530 lb). Prezzo e produzione della due porte berlina."
+note = "In gioco con 3770 lb in ordine di marcia, stimate, e scarico singolo. Nessuna prova del 1956: confronto con la Custom 1955 di Motor Trend. Regime della potenza massima da memoria (C). Massa presa dalla Medalist, la sorella più semplice (3530 lb). Prezzo e produzione della due porte berlina."
 
 [[auto]]
 id = "ford_f100_1956"

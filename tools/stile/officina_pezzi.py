@@ -1170,6 +1170,10 @@ MOTORI = {
     "pontiac_268": dict(B=85.7, S=95.25, L=190.5, D=274, laterali=True, blocco=(VERDE, 6), coperchio=(VERDE, 8), gradi=0, flangia=(120, -196)),
     # la serie MEL di Mercury, Edsel e Lincoln: blocco tagliato di sbieco e testa piatta come nel 348, ma coperchi lisci
     "mercury_383": dict(B=109.2, S=83.8, L=167.6, D=262, laterali=False, blocco=(MARE, 7), coperchio=(LUCI, 4), inclinato=10, liscio=True),
+    # la serie A della Chrysler prima del 1967: camere «poly», due cupole per cilindro con le valvole che guardano da parti opposte, e il coperchio smerlato attorno alle candele
+    "mopar_318": dict(B=99.3, S=84.1, L=155.6, D=243.8, laterali=False, blocco=(LUCI, 4), coperchio=(ASFALTO, 7), porcospino=True, smerlato=True),
+    # il sei da camion della GMC: il cugino grosso dello Stovebolt, quello che finiva nelle roadster dei laghi salati
+    "gmc_270": dict(B=96.0, S=101.6, L=177.8, D=277, laterali=False, blocco=(CIPRESSO, 6), coperchio=(CROMO, 11), gradi=0, flangia=(108, -194), alette=True, dadi=True),
 }
 
 
@@ -1415,6 +1419,8 @@ def testa(t, s, m):
         t.bp(s, c(TERRA, 1), (D + 20, -R * 0.55), (D + 18, -R * 0.05), (D + 44, -R * 0.2), (D + 56, -R - 25), (D + 36, -R - 25), (D + 30, -R * 0.7))          # quello di scarico, verso fuori
     if m.get("porcospino"):          # il condotto alto e largo che sale quasi dritto verso la valle
         t.bp(s, c(ASFALTO, 1), (D + 16, -R * 0.05), (D + 26, R * 0.74), (D + 36, R + 36), (D + 82, R + 34), (D + 74, R * 0.72), (D + 52, 0)), t.bp(s, c(CIPRESSO, 8), (D + 66, -R - 10), (D + 80, -R - 6), (D + 80, -14), (D + 68, -18))
+    if m.get("smerlato"):          # le due cupole, una per valvola, e la costola di ghisa in mezzo
+        t.bp(s, c(ASFALTO, 1), (D, -R), (D + 14, -R * 0.82), (D + 27, -R * 0.45), (D + 26, -R * 0.12), (D + 15, 0), (D + 26, R * 0.12), (D + 28, R * 0.50), (D + 15, R * 0.86), (D, R))
     if m.get("largo"):          # la valle della testa è il collettore: alluminio, con il taglio che corre sotto il coperchio
         t.bp(s, c(CROMO, 7), (D + 30, R + 38), (D + 34, R + 8), (D + 72, R + 2), (D + 72, R - 14), (D + 91, R - 14), (D + 92, R + 38)), t.bp(s, c(MARE, 3), (D + 40, R + 38), (D + 38, R + 9), (D + 62, R + 4), (D + 68, R + 38)), t.bl(s, D + 30, R + 6, D + 74, R, c(CROMO, 13), 2), t.bl(s, D + 74, R - 14, D + 91, R - 14, c(CROMO, 13), 2)
     t.bl(s, D + 13, -R * 0.62, D + 34, -R - 20, c(NEUTRO, 13), 4), t.bl(s, D + 28, -R - 10, D + 36, -R - 26, c(CROMO, 8), 6)          # la candela
@@ -1425,6 +1431,13 @@ def testa(t, s, m):
         t.bl(s, D + 147, 32, D + 162, 32, c(CROMO, 10), 4), t.bl(s, D + 158, 20, D + 158, 44, c(CROMO, 13), 3)
         return
     q = 26 if m.get("porcospino") else 0          # le valvole che guardano fuori vogliono un coperchio più largo
+    if m.get("smerlato"):          # lamiera nera, spalla bassa fuori con lo smerlo che gira attorno al tubo della candela, gobba alta verso la valle
+        t.bp(s, c(rc, tc), (D + 90, -52), (D + 116, -50), (D + 124, -40), (D + 126, -14), (D + 144, 0), (D + 157, 16), (D + 157, 68), (D + 143, 90), (D + 90, 96)), t.bp(s, c(ASFALTO, 1), (D + 90, -44), (D + 112, -42), (D + 117, -35), (D + 119, -9), (D + 140, 8), (D + 150, 20), (D + 150, 64), (D + 138, 82), (D + 90, 88))
+        for a, b in (((D + 125, -40), (D + 127, -14)), ((D + 127, -14), (D + 145, 0)), ((D + 158, 16), (D + 158, 68))):
+            t.bl(s, *a, *b, c(rc, min(15, tc + 5)), 2)
+        t.bl(s, D + 90, -56, D + 90, 100, c(CROMO, 11), 2), t.bl(s, D + 157, 42, D + 168, 42, c(CROMO, 9), 4), t.bl(s, D + 165, 34, D + 165, 50, c(CROMO, 13), 3)
+        t.bl(s, D + 60, -R - 24, D + 98, -R - 36, c(NEUTRO, 13), 4)          # il cappuccio della candela, nel suo smerlo
+        return
     t.bp(s, c(rc, tc), (D + 90, -24 - q), (D + 142, -12 - q), (D + 156, 14), (D + 156, 66), (D + 142, 88), (D + 90, 94)), t.bp(s, c(ASFALTO, 1), (D + 90, -16 - q), (D + 137, -6 - q), (D + 149, 17), (D + 149, 62), (D + 137, 81), (D + 90, 86))
     t.bl(s, D + 157, 14, D + 157, 66, c(rc, min(15, tc + 4)), 2), t.bl(s, D + 90, -28, D + 90, 98, c(CROMO, 11), 2)
     if m.get("alette"):          # pressofuso, con le alette che corrono lungo il motore: in sezione sono denti
@@ -2049,6 +2062,42 @@ def presa_di_marca(t, x, y, quale, corpo):
         for s in (-1, 1):          # il filtro bianco si vede attraverso le due bocche
             t.p(NERO, (x + s * 14, y - 60), (x + s * 50, y - 60), (x + s * 46, y - 70), (x + s * 18, y - 70)), t.p(c(CROMO, 8), (x + s * 16, y - 60), (x + s * 48, y - 60), (x + s * 45, y - 69), (x + s * 19, y - 69)), t.r(x + s * 32 - 11, y - 67, 22, 5, c(ASFALTO, 1)), t.r(x + s * 32 - 13, y - 69, 26, 1, c(CROMO, 14))
         t.r(x - 29, y - 46, 59, 9, NERO), t.r(x - 28, y - 45, 57, 7, c(LUCI, 3)), t.testo("RAM AIR", x + 0.5, y - 44, c(NEUTRO, 15), 0, True)
+    elif quale == 37:          # la Master del '38: il Carter W-1, una bocca sola, e un barattolo nero alto e stretto pieno d'olio
+        t.r(x - 13, y - 5, 26, 5, NERO), t.r(x - 12, y - 4, 24, 4, c(CROMO, 6)), t.r(x - 12, y - 4, 24, 1, c(CROMO, 13)), t.r(x - 9, y - 24, 18, 20, NERO), t.tubo(x - 8, y - 23, 16, 18, PAGLIA, (12, 11, 10, 9, 9, 8, 8, 7, 7)), t.r(x - 8, y - 14, 16, 1, c(PAGLIA, 5))
+        t.r(x + 8, y - 19, 14, 13, NERO), t.r(x + 9, y - 18, 12, 11, c(PAGLIA, 8)), t.r(x + 9, y - 18, 12, 2, c(PAGLIA, 12)), t.r(x + 12, y - 22, 6, 4, c(PAGLIA, 10)), t.r(x - 16, y - 11, 8, 3, c(CROMO, 11)), t.r(x - 16, y - 11, 2, 8, c(CROMO, 8))
+        t.r(x - 8, y - 28, 16, 5, NERO), t.r(x - 7, y - 27, 14, 3, c(CROMO, 9))
+        t.p(NERO, (x - 25, y - 48), (x + 25, y - 48), (x + 25, y - 34), (x + 19, y - 27), (x - 19, y - 27), (x - 25, y - 34)), t.tubo(x - 24, y - 48, 48, 14, ASFALTO, (3, 5, 8, 12, 14, 10, 8, 6, 5, 4, 3)), t.p(c(ASFALTO, 3), (x - 24, y - 34), (x + 24, y - 34), (x + 18, y - 28), (x - 18, y - 28))
+        t.r(x - 29, y - 53, 58, 6, NERO), t.r(x - 28, y - 52, 56, 4, c(ASFALTO, 7)), t.r(x - 28, y - 52, 56, 1, c(ASFALTO, 13)), t.r(x - 20, y - 68, 40, 16, NERO), t.tubo(x - 19, y - 67, 38, 15, ASFALTO, (3, 5, 9, 13, 11, 8, 7, 5, 4, 3))
+        t.r(x - 14, y - 63, 28, 8, c(LUCI, 4)), t.r(x - 11, y - 61, 22, 1, c(NEUTRO, 15)), t.r(x - 11, y - 58, 16, 1, c(NEUTRO, 15)), t.r(x - 5, y - 74, 11, 7, NERO), t.r(x - 4, y - 73, 9, 2, c(CROMO, 14)), t.r(x - 1, y - 73, 3, 6, c(CROMO, 9))
+    elif quale == 38:          # l'8BA: l'Holley a due bocche con la vaschetta di vetro, e il filtro a bagno d'olio tondo e largo, bronzo
+        t.r(x - 16, y - 5, 32, 5, NERO), t.r(x - 15, y - 4, 30, 4, c(CROMO, 6)), t.r(x - 15, y - 4, 30, 1, c(CROMO, 13)), t.r(x - 13, y - 21, 26, 17, NERO), t.r(x - 12, y - 20, 24, 15, c(PAGLIA, 7)), t.r(x - 12, y - 20, 24, 2, c(PAGLIA, 12)), t.r(x - 9, y - 15, 8, 9, c(PAGLIA, 9)), t.r(x + 1, y - 15, 8, 9, c(PAGLIA, 9))
+        t.r(x + 13, y - 18, 11, 13, NERO), t.r(x + 14, y - 17, 9, 11, c(VETRO, 9)), t.r(x + 14, y - 11, 9, 5, c(PAGLIA, 9)), t.r(x + 15, y - 16, 2, 8, c(CROMO, 14)), t.r(x - 20, y - 12, 8, 3, c(CROMO, 11)), t.r(x - 9, y - 26, 18, 6, NERO), t.r(x - 8, y - 25, 16, 4, c(CROMO, 8))
+        t.p(NERO, (x - 42, y - 41), (x + 42, y - 41), (x + 42, y - 33), (x + 33, y - 25), (x - 33, y - 25), (x - 42, y - 33)), t.tubo(x - 41, y - 41, 82, 9, TERRA, (4, 6, 8, 11, 13, 11, 9, 8, 6, 5, 4)), t.p(c(TERRA, 4), (x - 41, y - 33), (x + 41, y - 33), (x + 32, y - 26), (x - 32, y - 26))
+        t.r(x - 47, y - 46, 94, 6, NERO), t.r(x - 46, y - 45, 92, 4, c(TERRA, 8)), t.r(x - 46, y - 45, 92, 1, c(TERRA, 14)), t.p(NERO, (x - 40, y - 45), (x - 28, y - 55), (x + 28, y - 55), (x + 40, y - 45)), t.p(c(TERRA, 9), (x - 38, y - 45), (x - 27, y - 54), (x + 27, y - 54), (x + 38, y - 45)), t.p(c(TERRA, 13), (x - 30, y - 50), (x - 26, y - 54), (x - 8, y - 54), (x - 12, y - 50))
+        t.r(x - 6, y - 60, 13, 6, NERO), t.r(x - 5, y - 59, 11, 2, c(CROMO, 14)), t.r(x - 2, y - 59, 5, 5, c(CROMO, 9)), t.r(x + 6, y - 52, 19, 6, c(NEUTRO, 14)), t.r(x + 8, y - 50, 15, 1, c(MARE, 4)), t.r(x + 8, y - 48, 9, 1, c(MARE, 4))
+    elif quale == 39:          # la Mercury del '56: teiera a quattro bocche, padella nera con il becco a destra e il coperchio giallo del Safety-Surge
+        teiera(t, x, y, 1.15), t.r(x - 11, y - 34, 22, 5, c(CROMO, 7))
+        t.p(NERO, (x + 50, y - 50), (x + 84, y - 47), (x + 84, y - 34), (x + 50, y - 37)), t.p(c(ASFALTO, 5), (x + 50, y - 49), (x + 82, y - 46), (x + 82, y - 35), (x + 50, y - 38)), t.p(c(ASFALTO, 10), (x + 50, y - 49), (x + 82, y - 46), (x + 82, y - 44), (x + 50, y - 47)), t.r(x + 80, y - 46, 3, 11, c(ASFALTO, 1))
+        t.p(NERO, (x - 55, y - 51), (x + 55, y - 51), (x + 55, y - 40), (x + 45, y - 32), (x - 45, y - 32), (x - 55, y - 40)), t.tubo(x - 54, y - 50, 108, 11, ASFALTO, (3, 5, 7, 11, 13, 10, 8, 7, 6, 4, 3)), t.p(c(ASFALTO, 3), (x - 54, y - 40), (x + 54, y - 40), (x + 44, y - 33), (x - 44, y - 33))
+        t.r(x - 60, y - 55, 120, 5, NERO), t.r(x - 59, y - 54, 118, 3, c(PAGLIA, 10)), t.r(x - 59, y - 54, 118, 1, c(PAGLIA, 15)), t.p(NERO, (x - 50, y - 54), (x - 34, y - 64), (x + 34, y - 64), (x + 50, y - 54)), t.p(c(PAGLIA, 11), (x - 48, y - 54), (x - 33, y - 63), (x + 33, y - 63), (x + 48, y - 54)), t.p(c(PAGLIA, 14), (x - 40, y - 58), (x - 33, y - 63), (x - 10, y - 63), (x - 15, y - 58))
+        t.r(x - 6, y - 69, 13, 6, NERO), t.r(x - 5, y - 68, 11, 2, c(CROMO, 14)), t.r(x - 2, y - 68, 5, 5, c(CROMO, 9)), t.r(x - 22, y - 50, 45, 11, NERO), t.r(x - 21, y - 49, 43, 9, c(LUCI, 3)), t.testo("SURGE", x + 0.5, y - 47, c(NEUTRO, 15), 0, True)
+    elif quale == 40:          # il 318 «poly»: il Carter BBD, piccolo, sotto una padella nera piatta con il becco corto e la targhetta della cilindrata
+        t.r(x - 16, y - 5, 32, 5, NERO), t.r(x - 15, y - 4, 30, 4, c(CROMO, 6)), t.r(x - 15, y - 4, 30, 1, c(CROMO, 13)), t.r(x - 15, y - 24, 30, 20, NERO), t.r(x - 14, y - 23, 28, 18, c(PAGLIA, 7)), t.r(x - 14, y - 23, 28, 2, c(PAGLIA, 12)), t.r(x - 11, y - 18, 10, 11, c(PAGLIA, 9)), t.r(x + 2, y - 18, 10, 11, c(PAGLIA, 9)), t.r(x + 14, y - 10, 8, 3, c(CROMO, 11)), t.r(x + 20, y - 10, 2, 8, c(CROMO, 8)), t.r(x - 8, y - 29, 16, 5, c(CROMO, 7))
+        t.p(NERO, (x - 48, y - 42), (x - 68, y - 42), (x - 72, y - 31), (x - 48, y - 31)), t.p(c(ASFALTO, 6), (x - 48, y - 41), (x - 67, y - 41), (x - 70, y - 32), (x - 48, y - 32)), t.r(x - 67, y - 41, 19, 1, c(ASFALTO, 12)), t.p(c(ASFALTO, 1), (x - 65, y - 39), (x - 68, y - 39), (x - 70, y - 33), (x - 67, y - 33))
+        t.r(x - 51, y - 45, 102, 17, NERO), t.tubo(x - 50, y - 44, 100, 15, ASFALTO, (4, 5, 8, 12, 14, 11, 9, 8, 7, 5, 4)), t.r(x - 50, y - 31, 100, 2, c(ASFALTO, 3)), t.r(x - 55, y - 49, 110, 5, NERO), t.r(x - 54, y - 48, 108, 3, c(ASFALTO, 8)), t.r(x - 54, y - 48, 108, 1, c(ASFALTO, 14))
+        t.p(NERO, (x - 34, y - 48), (x - 28, y - 53), (x + 28, y - 53), (x + 34, y - 48)), t.p(c(ASFALTO, 9), (x - 32, y - 48), (x - 27, y - 52), (x + 27, y - 52), (x + 32, y - 48)), t.r(x - 6, y - 58, 13, 6, NERO), t.r(x - 5, y - 57, 11, 2, c(CROMO, 14)), t.r(x - 2, y - 57, 5, 5, c(CROMO, 9)), t.r(x - 14, y - 43, 29, 11, NERO), t.r(x - 13, y - 42, 27, 9, c(LUCI, 3)), t.testo("318", x + 0.5, y - 40, c(NEUTRO, 15), 0, True)
+    elif quale == 41:          # l'Hi-Po: il filtro aperto tutt'attorno, carta gialla fra due piatti cromati, e l'aquila sul coperchio
+        corpo(x, 44, 24), t.o(x + 10, y - 8, 4, NERO), t.o(x + 10, y - 8, 3, c(CROMO, 11)), t.r(x - 46, y - 31, 92, 4, NERO), t.r(x - 45, y - 30, 90, 2, c(CROMO, 8)), t.r(x - 41, y - 46, 82, 16, NERO)
+        for k in range(27):
+            t.r(x - 40 + k * 3, y - 45, 2, 14, c(PAGLIA, 13 if 7 < k < 13 else 11 if k < 20 else 8)), t.r(x - 38 + k * 3, y - 45, 1, 14, c(TERRA, 6))
+        t.r(x - 40, y - 39, 80, 1, c(TERRA, 5)), t.p(NERO, (x - 48, y - 45), (x - 45, y - 50), (x - 30, y - 56), (x + 30, y - 56), (x + 45, y - 50), (x + 48, y - 45)), t.p(c(CROMO, 9), (x - 46, y - 46), (x - 44, y - 49), (x - 29, y - 55), (x + 29, y - 55), (x + 44, y - 49), (x + 46, y - 46)), t.p(c(CROMO, 15), (x - 40, y - 50), (x - 29, y - 55), (x - 6, y - 55), (x - 12, y - 50)), t.p(c(CROMO, 5), (x + 20, y - 47), (x + 24, y - 50), (x + 43, y - 49), (x + 45, y - 47)), t.r(x - 45, y - 47, 90, 1, c(CROMO, 13))
+        t.r(x - 6, y - 62, 13, 7, NERO), t.r(x - 5, y - 61, 11, 2, c(CROMO, 14)), t.r(x - 2, y - 61, 5, 6, c(CROMO, 9)), t.p(c(LUCI, 5), (x + 6, y - 53), (x + 14, y - 51), (x + 22, y - 53), (x + 16, y - 49), (x + 12, y - 49))
+    elif quale == 42:          # la 7-Litre: una padella blu grande come un volante, due becchi non pari, e il numero che contava
+        corpo(x), t.r(x - 16, y - 21, 14, 12, c(PAGLIA, 11))
+        t.p(NERO, (x - 60, y - 46), (x - 98, y - 40), (x - 96, y - 29), (x - 60, y - 34)), t.p(c(MARE, 6), (x - 60, y - 45), (x - 96, y - 39), (x - 95, y - 30), (x - 60, y - 35)), t.p(c(MARE, 11), (x - 60, y - 45), (x - 96, y - 39), (x - 96, y - 37), (x - 60, y - 43)), t.p(c(ASFALTO, 1), (x - 97, y - 39), (x - 94, y - 39), (x - 93, y - 30), (x - 96, y - 30))
+        t.p(NERO, (x - 66, y - 49), (x + 66, y - 49), (x + 66, y - 40), (x + 56, y - 31), (x - 56, y - 31), (x - 66, y - 40)), t.tubo(x - 65, y - 48, 130, 10, MARE, (4, 5, 7, 10, 13, 11, 9, 8, 7, 6, 4)), t.p(c(MARE, 3), (x - 65, y - 39), (x + 65, y - 39), (x + 55, y - 32), (x - 55, y - 32))
+        t.r(x - 71, y - 54, 142, 6, NERO), t.r(x - 70, y - 53, 140, 4, c(CROMO, 9)), t.r(x - 70, y - 53, 140, 1, c(CROMO, 15)), t.p(NERO, (x - 60, y - 53), (x - 46, y - 61), (x + 46, y - 61), (x + 60, y - 53)), t.p(c(CROMO, 10), (x - 58, y - 53), (x - 45, y - 60), (x + 45, y - 60), (x + 58, y - 53)), t.p(c(CROMO, 14), (x - 50, y - 56), (x - 44, y - 60), (x - 16, y - 60), (x - 22, y - 56)), t.p(c(CROMO, 6), (x + 22, y - 54), (x + 28, y - 57), (x + 52, y - 57), (x + 56, y - 54))
+        t.r(x - 6, y - 67, 13, 7, NERO), t.r(x - 5, y - 66, 11, 2, c(CROMO, 14)), t.r(x - 2, y - 66, 5, 6, c(CROMO, 9)), t.r(x - 26, y - 48, 53, 11, NERO), t.r(x - 25, y - 47, 51, 9, c(NEUTRO, 14)), t.testo("7-LITRE", x + 0.5, y - 45, c(MARE, 3), 0, True)
     else:          # l'S.Co.T.: due rotori in una carcassa piccola tutta alette, due cinghie, due Stromberg sopra
         t.r(x - 44, y - 6, 88, 6, c(CROMO, 6)), t.r(x - 44, y - 6, 88, 1, c(CROMO, 13))
         t.p(NERO, (x - 48, y - 12), (x - 48, y - 38), (x - 40, y - 47), (x + 40, y - 47), (x + 48, y - 38), (x + 48, y - 12), (x + 40, y - 5), (x - 40, y - 5))
@@ -2080,7 +2129,7 @@ def quadricorpo_basso(t, x, y):
     t.r(x - 20, y - 21, 40, 21, NERO), t.r(x - 19, y - 20, 38, 20, c(PAGLIA, 7)), t.r(x - 19, y - 20, 38, 2, c(PAGLIA, 12)), t.r(x + 16, y - 20, 3, 20, c(PAGLIA, 10)), t.r(x - 15, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x + 1, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x - 15, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x + 1, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x - 19, y - 3, 38, 3, c(CROMO, 7)), t.r(x - 24, y - 10, 6, 3, c(CROMO, 11))
 
 
-PRESE = 37          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
+PRESE = 43          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
 
 
 def presa_aria(quale):
@@ -2232,7 +2281,7 @@ def main():
                     t.posa(q, X - ax, Y - ay + 40)
                 t.posa(base, 0, 40), t.posa(giro[4 + 9 * k][0], -giro[4 + 9 * k][1], -giro[4 + 9 * k][2] + 40)
                 xf, yf = flangia_aria(m)
-                q, ax, ay = cose[{"chevrolet_327": "presa_3", "mopar_426": "presa_12", "mopar_350": "presa_12", "pontiac_389": "presa_15", "chevrolet_348": "presa_16", "chevrolet_216": "presa_17", "ford_170": "presa_18", "oldsmobile_303": "presa_20", "chevrolet_396": "presa_0", "ford_428": "presa_19", "ford_312": "presa_23", "mercury_256": "presa_21", "dodge_270": "presa_31", "oldsmobile_400": "presa_29", "pontiac_268": "presa_33", "mercury_383": "presa_35"}.get(nome, f"presa_{k}")]
+                q, ax, ay = cose[{"chevrolet_327": "presa_3", "mopar_426": "presa_12", "mopar_350": "presa_12", "pontiac_389": "presa_15", "chevrolet_348": "presa_16", "chevrolet_216": "presa_17", "ford_170": "presa_18", "oldsmobile_303": "presa_20", "chevrolet_396": "presa_0", "ford_428": "presa_19", "ford_312": "presa_23", "mercury_256": "presa_21", "dodge_270": "presa_31", "oldsmobile_400": "presa_29", "pontiac_268": "presa_33", "mercury_383": "presa_35", "mopar_318": "presa_40", "gmc_270": "presa_37"}.get(nome, f"presa_{k}")]
                 t.posa(q, round(xf - ax), round(yf - ay) + 40)
                 Image.fromarray(PAL[t.arr()]).save(dove / f"vista_{nome}.png")
     if prova:

@@ -230,7 +230,7 @@ TEST_CASE("dosso: la ricaduta forte storce le ruote davanti, e riparare le raddr
     for (std::size_t i = 0; i < f.size(); ++i) {
         const auto [bene, male] = f[i].get();
         INFO(catalogo()[i].id);
-        CHECK(bene.storta == 0.0);
+        CHECK(bene.storta < 0.001);               // rad: sotto, il gioco le tratta come dritte. La Galaxie, molle da 82 libbre per pollice sotto 1.900 kg, le sfiora per prima
         storte += male.storta > 0.1 * PI / 180.0;
         CHECK(male.storta <= 3.0 * PI / 180.0);
         CHECK(male.fine.urto.storta[0] >= 0.0);   // i bracci piegati aprono le ruote

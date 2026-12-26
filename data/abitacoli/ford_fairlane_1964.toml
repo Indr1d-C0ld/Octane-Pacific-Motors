@@ -1,0 +1,70 @@
+# Posto di guida della Ford Fairlane 500 Sports Coupe del 1964, codice K. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera in tinta sotto un bordo imbottito, e un'unica finestra lunga orlata di cromo: tachimetro a nastro a sinistra, poi benzina e temperatura,
+# e la radio nella stessa cornice, a destra. Forma e volante dalle foto della sorella del 1965 in Car Life, marzo 1965 (A), che per la rivista è uguale dentro;
+# i due strumenti piccoli e i posti esatti sono a memoria: grado C. Dinamo e olio hanno solo le spie.
+# Il contagiri NON era di serie: è il Rotunda del banco accessori Ford, da 8.000 giri, avvitato sopra la plancia con la sua base (B: una K del 1964 in vendita
+# su hagerty.com ce l'ha; le basi da plancia per Fairlane 1964 sono ancora a catalogo). Questo esemplare l'ha preso con l'auto nuova.
+# Sedili separati, consolle e leva a pavimento della Sports Coupe.
+sguardo = [438, 202, 616]
+occhio = [0.08, 0.0, 0.06]
+esterno = [64, 302, 21]
+specchio = [688, 54, 190, 46]
+plancia = "vernice"
+sopra = 348
+sotto = 468
+gruppo = [222, 368, 404, 54]
+gruppo_materia = "alluminio"
+cassetto = [752, 384, 194, 72]
+scritta = "FAIRLANE"
+radio = [640, 372, 100, 46]
+leva = [712, 488]
+statuina_x = 690
+
+[volante]           # sottile, in tinta, due razze a V larga con l'inserto lucido e il mezzo anello del clacson
+x = 402
+y = 508
+r = 194
+spessore = 8
+corona = "vernice"
+razze = 2
+razze_giro_gradi = 9
+razze_materia = "cromo"
+clacson = true
+stemma = "FORD"
+
+[[vetro]]   # parabrezza
+punti = [[170, 46, 50], [1010, 38], [1010, 342], [216, 350, 24]]
+spessore = 7
+[[vetro]]   # deflettore
+punti = [[86, 80, 10], [118, 96, 22], [152, 328, 26], [86, 372, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta
+punti = [[8, 42, 12], [74, 74, 8], [74, 382, 8], [8, 424, 8]]
+spessore = 5
+
+[[strumento]]   # il nastro, da 0 a 120
+tipo = "velocita"
+x = 350
+y = 395
+r = 20
+largo = 92
+massimo = 120
+[[strumento]]
+tipo = "benzina"
+x = 488
+y = 395
+r = 23
+[[strumento]]
+tipo = "acqua"
+x = 542
+y = 395
+r = 23
+[[strumento]]   # il Rotunda, sul bordo della plancia
+tipo = "giri"
+x = 648
+y = 326
+r = 30
+massimo = 8000
+[[tastiera]]   # le due spie
+posto = [576, 379, 38, 32]
+tasti = ["GEN", "OIL"]

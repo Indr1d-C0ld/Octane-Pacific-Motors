@@ -1,0 +1,168 @@
+# Chevrolet Master De Luxe Town Sedan 1938. Prezzo da nuova 750 dollari (B, conceptcarz.com). Fascia dal progetto del parco (C); difetti e stranezze da conoscenza generale del modello: grado C.
+# Hanno una fonte (B): ginocchia che perdono e olio sbagliato (vccachat.org, dal riassunto di ricerca), carrozzeria tutta d'acciaio dal 1937 (macsmotorcitygarage.com), gola nera dei paraurti (conceptcarz.com).
+# Il progetto del parco dava le porte con l'ossatura di legno: nel 1938 non c'era più, il difetto è stato tolto.
+versione = 1
+fascia = [200, 900]
+rarita = 2
+km = [80000, 260000]
+
+[[difetto]]
+id = "ginocchio_scarico"
+nome = "DUBONNET VUOTO"
+zona = "sotto"
+segno = "Dietro la ruota davanti sinistra il piatto del freno è lucido e nero, e l'auto pende da quella parte."
+testo = "Il cilindro ha perso l'olio dalla tenuta: resta la molla, e la molla da sola fa quello che vuole."
+costo = 70
+cambia = ["sospensioni_ant.estensione_ns_m * 0.45", "sospensioni_ant.compressione_ns_m * 0.55", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "ginocchio_grasso"
+nome = "GRASSO NEI CILINDRI"
+zona = "prova"
+segno = "Sui tombini il muso non affonda per niente: picchia, come un carretto."
+testo = "Per fermare la perdita qualcuno ha riempito le ginocchia di grasso da ponti. Non perde più, e nemmeno molleggia."
+costo = 38
+cambia = ["sospensioni_ant.compressione_ns_m * 2.2", "sospensioni_ant.estensione_ns_m * 1.9", "gomme.quota_laterale * 0.95"]
+
+[[difetto]]
+id = "biella_fusa"
+nome = "BRONZINA COTTA"
+zona = "prova"
+segno = "A quaranta all'ora, togliendo appena il gas, tre colpi sordi. Poi tace, come se si vergognasse."
+testo = "Una vaschetta piegata, un cucchiaio che pesca aria e il metallo bianco se n'è andato. Una biella su sei, per ora."
+costo = 90
+cambia = ["motore.massimo_giri * 0.88", "motore.potenza_hp * 0.94", "liquidi.olio_minimo_bar * 0.75"]
+
+[[difetto]]
+id = "anello_di_fibra"
+nome = "DISTRIBUZIONE SDENTATA"
+zona = "cofano"
+segno = "Al minimo, dal coperchio davanti viene un fruscio che ogni tanto inciampa."
+testo = "L'ingranaggio dell'albero a camme è di fibra: silenzioso da nuovo, sbriciolato da vecchio. Va cambiato prima che lasci."
+costo = 44
+cambia = ["motore.potenza_hp * 0.94", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "testata_crepata"
+nome = "CREPA IN TESTATA"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Il terzo e il quarto cilindro segnano settantacinque libbre, i loro vicini centodieci."
+testo = "Bollita una volta di troppo: la ghisa si è aperta fra le due valvole di mezzo. Si trova una testa usata, non una toppa."
+costo = 82
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.92", "liquidi.radiatore * 0.82"]
+
+[[difetto]]
+id = "predellini"
+nome = "PEDANE MARCE"
+zona = "fuori"
+segno = "Salendo, la gomma rigata cede di un dito e si sente scricchiolare come un biscotto."
+testo = "Sotto la gomma l'acqua resta per anni. La lamiera è diventata un ricordo, tenuto insieme dal bordo lucido."
+costo = 65
+
+[[difetto]]
+id = "baule_marcio"
+nome = "FONDO DEL BAULE APERTO"
+zona = "dentro"
+attrezzo = "torcia"
+segno = "Con la luce dentro il vano di coda, sull'asfalto compaiono tre stelle."
+testo = "La guarnizione del coperchio non tiene, l'acqua si ferma accanto alla ruota di scorta e scava. Lamiera nuova e catrame."
+costo = 48
+
+[[difetto]]
+id = "sfera_spinta"
+nome = "SFERA DEL TUBO CONSUMATA"
+zona = "sotto"
+segno = "Dalla campana dietro il cambio pende una goccia ambrata, e per terra ce n'è il lago."
+testo = "Il giunto unico lavora nell'olio, e l'olio se ne va dalla sfera. Asciutto, il giunto mangia sé stesso e parte della spinta."
+costo = 34
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[normale]]
+zona = "fuori"
+segno = "I paraurti hanno una riga nera dipinta nel mezzo, da una punta all'altra."
+testo = "È la gola verniciata del 1938. Chi la lucida per bene, convinto che sia sporco, cancella l'unico segno dell'annata."
+
+[[normale]]
+zona = "fuori"
+segno = "I fari non stanno sui parafanghi: spuntano dai fianchi del cofano, come orecchie."
+testo = "È l'uso di quegli anni, e l'anno dopo finisce. Nessuno li ha spostati: si sono spostati i parafanghi."
+
+[[normale]]
+zona = "cofano"
+segno = "Il cofano non si alza: si apre di lato, una metà per volta, come un libro."
+testo = "Ha la cerniera in mezzo. Per lavorare a sinistra si chiude a destra: il motore si legge una pagina alla volta."
+
+[[normale]]
+zona = "cofano"
+segno = "Sul manometro la pressione dell'olio non passa mai le quindici libbre."
+testo = "Le bielle se lo prendono a cucchiaiate, la pompa serve quasi solo il resto. Quindici è salute, trenta è un tubo tappato."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti le molle non si vedono: ci sono soltanto due barilotti di ferro attaccati alle ruote."
+testo = "Molla e ammortizzatore stanno dentro, a bagno. Le chiamavano ginocchia: solo la De Luxe le aveva di serie."
+
+[[normale]]
+zona = "dentro"
+segno = "Girando la chiave non parte niente. Il motorino si sveglia con un pedalino accanto all'acceleratore."
+testo = "L'avviamento è a pedale, e si schiaccia con la punta mentre il tallone dà gas. Dopo una settimana viene naturale."
+
+[[normale]]
+zona = "prova"
+segno = "Accelerando in salita, i tergicristalli rallentano e poi si fermano a guardare."
+testo = "Vanno a depressione: a gas aperto il collettore non succhia più. Si alza il piede, danno due colpi, si ricomincia."
+
+[[normale]]
+zona = "prova"
+segno = "In prima, e ancora di più in retromarcia, il cambio ulula come un tram."
+testo = "Sono i soli ingranaggi a denti dritti. Seconda e terza sono mute: Chevrolet andava fiera della seconda silenziosa."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "CHEVY '38, sei cilindri GMC, dodici luci, fiamme. Ha vinto più coppe che curve. Chi propone un V8, riattacco."
+stato = [0.80, 0.97]
+colore = "prugna_metalflake"
+storia = "Tre estati di lago asciutto a Rosamond, sempre nella classe dei sei. La sabbia nel baule è compresa."
+pezzi = { monoblocco = "GMC 270", aspirazione = "TRE STROMBERG IN RIGA", testate = "HORNING PER GMC", camme = "HOWARD F-5", accensione = "SPALDING FLAMETHROWER", scarico = "SEI IN DUE", radiatore = "MASSA A QUATTRO FILE", frizione = "DISCO DA CAMION", leva = "ACCORCIATA", gomme = "7.10-15 DEL GOMMISTA", freni = "BENDIX DEL '51", assetto = "BISCOTTI E SPESSORI" }
+stile = { fiamme = "GIALLO E BASTA", ruote = "CROMATE E OGIVA", interni = "ROTOLI NERI E ROSSI", pomello = "PALLA OTTO" }
+prezzo = 1755
+
+[[annuncio]]
+chi = "vedova"
+testo = "Chevrolet del 1938, color castagna. Mio marito ci andava a vedere i treni. Il plaid sul sedile lo tengo io."
+stato = [0.62, 0.90]
+colore = "marrone_tuscan"
+storia = "Un proprietario solo. Nel cassetto, trent'anni di orari della Southern Pacific, tutti sottolineati."
+
+[[annuncio]]
+chi = "contadino"
+testo = "CHEVROLET '38. Il baule tiene quattro cassette di avocado, in piedi. Dondola, ma non si è mai rovesciato niente."
+stato = [0.18, 0.52]
+colore = "verde_sage"
+storia = "Dal 1951 fra Fallbrook e il mercato, con una sosta fissa dallo stesso barbiere."
+pezzi = { ponte = "4,56 DA CONSEGNE", gomme = "6.50-16 DA FURGONE" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "MASTER DE LUXE '38, ginocchia rifatte da me, asciutte. Bielle a posto. Se sente un rumore, è la strada."
+stato = [0.72, 0.94]
+colore = "grigio_granite"
+storia = "Ferma sei mesi sul ponte per aspettare quattro rondelle. Le rondelle, adesso, sono d'alluminio."
+pezzi = { avantreno = "DUBONNET RIFATTE", bielle = "LAMELLE RIPRESE", spinta = "BOCCOLE E CAMPANA" }
+
+[[annuncio]]
+chi = "studente"
+testo = "Vendo CHEVROLET '38 per laurea imminente. Due carburatori, assale rigido, molto carattere. Il carattere è suo."
+stato = [0.35, 0.68]
+colore = "grigio_primer"
+storia = "Quattro inquilini dello stesso dormitorio, un quarto a testa. Uno ha già venduto il suo quarto."
+pezzi = { aspirazione = "DUE CARTER SU NICSON", avantreno = "ASSALE DELLA MASTER", scarico = "MARMITTA SMITHY'S" }
+stile = { ruote = "DISCO ROSSO CILIEGIA" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CHEVY 1938, intera. Calandra buona, paraurti buoni. Il motore gira a mano. A mano di due persone."
+stato = [0.06, 0.32]
+colore = "nero"
+storia = "Trovata dietro una drogheria di Oxnard, con un nido di merli dietro la calandra. I merli sono stati avvisati."

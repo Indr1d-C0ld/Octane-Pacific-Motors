@@ -1,0 +1,75 @@
+# Posto di guida della Ford Galaxie 500 7-Litre del 1966. Misure in pixel della tela, 960 × 540.
+# Dalla fotografia della plancia di Car Life, gennaio 1966, pagina 44 (A): un pannello largo e basso davanti a chi guida, imbottitura tutt'attorno; sopra il tachimetro a nastro,
+# sotto la fila dei comandi con radio e riscaldamento, in fondo a destra l'orologio tondo. Le finiture sono di finta noce (A, Car Life); dal vero la fila dei comandi è di metallo liscio, che qui manca: l'unico alluminio è a dischetti. Volante di finto legno a tre razze forate, con i ribattezzi finti.
+# Leva del C6 a T, cromata, sulla consolle; lì sopra il mangianastri a otto piste. Lo stemma 7-Litre sta sullo sportello del cassetto (B, Old Cars Weekly).
+# Non c'è contagiri: Car and Driver, gennaio 1966, ne sentì la mancanza (A). Di strumenti veri solo velocità e benzina: acqua, olio e carica hanno le spie, compresa quella verde dell'acqua fredda (B, thetruthaboutcars.com).
+# Fondo scala a 120 (B, ricambi dell'epoca). Posti esatti di benzina e spie: a occhio, grado C.
+sguardo = [438, 197, 616]
+occhio = [0.05, 0.0, 0.06]
+esterno = [54, 304, 22]
+specchio = [680, 48, 200, 48]
+plancia = "nero"
+sopra = 343
+sotto = 474
+gruppo = [190, 362, 518, 98]
+gruppo_materia = "legno"
+cassetto = [764, 392, 180, 70]
+scritta = "7 LITRE"
+radio = [584, 414, 116, 40]
+leva = [744, 492]
+statuina_x = 800
+
+[volante]
+x = 404
+y = 508
+r = 198
+spessore = 10
+corona = "legno"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+stemma = "FORD"
+
+[[vetro]]   # parabrezza
+punti = [[160, 42, 60], [1012, 34], [1012, 338], [206, 347, 28]]
+spessore = 8
+[[vetro]]   # deflettore
+punti = [[84, 74, 12], [112, 88, 22], [148, 330, 26], [84, 374, 8]]
+spessore = 6
+[[vetro]]   # cristallo della porta
+punti = [[8, 42, 12], [72, 70, 8], [72, 386, 8], [8, 422, 8]]
+spessore = 6
+
+[[cupola]]   # la palpebra imbottita, larga quanto il pannello
+punti = [[172, 366], [186, 338, 20], [404, 332, 60], [712, 338, 20], [728, 366]]
+
+[[strumento]]   # la benzina, in fondo al nastro
+tipo = "benzina"
+x = 622
+y = 388
+r = 14
+largo = 34
+[[strumento]]   # il nastro: lungo due palmi, fino a 120
+tipo = "velocita"
+x = 404
+y = 388
+r = 19
+largo = 122
+massimo = 120
+[[strumento]]   # l'orologio, tondo, in fondo alla fila
+tipo = "orologio"
+x = 680
+y = 388
+r = 20
+incassato = true
+
+[[tastiera]]   # le spie: acqua fredda, acqua calda
+posto = [354, 414, 46, 34]
+tasti = ["COLD", "HOT"]
+[[tastiera]]   # olio e carica
+posto = [408, 414, 46, 34]
+tasti = ["OIL", "GEN"]
+[[tastiera]]   # luci e tergicristallo, a sinistra: posto a occhio, grado C
+posto = [206, 376, 46, 36]
+tasti = ["LIGHTS", "WIPERS"]

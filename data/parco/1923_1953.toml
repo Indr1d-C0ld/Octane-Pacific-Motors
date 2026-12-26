@@ -368,7 +368,7 @@ compressione = 6.25
 hp = 85
 hp_giri = 3200
 lbft = 170
-lbft_giri = 1200
+lbft_giri = 1450
 alimentazione = "un monocorpo Carter"
 
 [auto.trasmissione]
@@ -378,7 +378,7 @@ ponte = 4.22
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2915
+massa_lb = 3049
 passo_in = 112.25
 gomme = "6.00-16"
 freni = "quattro tamburi idraulici"
@@ -411,8 +411,8 @@ cosa = "Bronzina di biella fusa per lubrificazione a sbattimento"
 segno = "battito secco dopo le curve lunghe o una tirata"
 costo_usd = 90
 [[auto.difetti]]
-cosa = "Struttura in legno delle porte allentata"
-segno = "porta che sbatte a vuoto e fessure in alto"
+cosa = "Fondo del baule bucato"
+segno = "tappeto umido e luce che passa da sotto"
 costo_usd = 50
 [[auto.difetti]]
 cosa = "Predellini e fondo bagagliaio passati"
@@ -432,7 +432,7 @@ testo = "Batti un V8 sul quarto di miglio con il sei in linea Chevrolet ancora a
 [auto.fonti]
 tecnica = "C"
 link = ["https://www.conceptcarz.com/s22027/chevrolet-master-deluxe.aspx", "https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine"]
-note = "HowStuffWorks e conceptcarz concordano su 2915 lb e 186.233 per la Town Sedan. Ponte 4,22 e rapporti 2,94/1,68 da fonti secondarie viste solo nei risultati di ricerca. Lunghezza, larghezza, altezza e carreggiate omesse. Colori e Dubonnet da memoria (C). Annuncio DOS $1755, customizzata (auto di ERNIE)."
+note = "In gioco: massa in ordine di marcia ricavata, carrozzeria tutta d'acciaio (dal 1937 il legno nelle porte non c'era più). Nessuna prova d'epoca trovata. HowStuffWorks e conceptcarz concordano su 2915 lb e 186.233 per la Town Sedan. Ponte 4,22 e rapporti 2,94/1,68 da fonti secondarie viste solo nei risultati di ricerca. Lunghezza, larghezza, altezza e carreggiate omesse. Colori e Dubonnet da memoria (C). Annuncio DOS $1755, customizzata (auto di ERNIE)."
 
 [[auto]]
 id = "chevrolet_coupe_1940"
@@ -1401,18 +1401,18 @@ cilindri = 8
 compressione = 6.8
 hp = 100
 hp_giri = 3600
-lbft = 180
+lbft = 181
 lbft_giri = 2000
 alimentazione = "un doppio corpo Ford"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [3.11, 1.77, 1.0]
+rapporti = [2.819, 1.604, 1.0]
 ponte = 3.73
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3190
+massa_lb = 3338
 passo_in = 114.0
 lunghezza_in = 196.6
 larghezza_in = 73.0
@@ -1457,7 +1457,7 @@ costo_usd = 45
 
 [auto.rivale]
 nome = "BARBARA"
-chi = "CASSIERA DEL CINEMA ALL'APERTO, PIEDE PESANTE"
+chi = "PROIEZIONISTA DEL DRIVE-IN, PIEDE PESANTE"
 sfida = "Dopo l'ultimo spettacolo, dal cinema al ponte: chi resta indietro porta a casa i popcorn."
 frase = "Ti sto davanti. Fattene una ragione."
 
@@ -1468,7 +1468,7 @@ testo = "Vai e torna dal ponte vecchio nel tempo dell'intervallo senza graffiare
 [auto.fonti]
 tecnica = "C"
 link = ["https://www.conceptcarz.com/w10436/ford-custom-deluxe.aspx", "https://www.hagerty.com/valuation-tools/ford/custom_deluxe/1951", "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine"]
-note = "Peso, coppia, compressione, rapporti, ponte, larghezza e colori da memoria. La Victoria è l'auto di BARBARA, annuncio DOS $1050."
+note = "In gioco con i rapporti della scheda di fabbrica Ford del 1949 (A); 3,11 e 1,77 erano della '40. Massa in ordine di marcia ricavata. Nessuna prova d'epoca trovata. Peso, coppia, compressione, rapporti, ponte, larghezza e colori da memoria. La Victoria è l'auto di BARBARA, annuncio DOS $1050."
 
 [[auto]]
 id = "hudson_hornet_1951"

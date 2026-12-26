@@ -1,0 +1,138 @@
+[auto]
+nome = "Fairlane 500 Sports Coupe"
+marca = "Ford"
+allestimento = "hardtop due porte, 289 High Performance (codice K) da 271 hp, 4 marce ravvicinate, ponte 3,50"
+anno = 1964
+indice = 95
+
+[motore]
+sigla = "V8 289 HI-PO, codice K"
+cilindrata_cc = 4727
+cilindri = 8
+compressione = 10.5
+potenza_hp = 271
+potenza_giri = 6000
+coppia_lbft = 312
+coppia_giri = 3400
+resa = 0.72
+inerzia_kgm2 = 0.21
+minimo_giri = 750
+massimo_giri = 6700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.00]
+retromarcia = 2.32
+ponte = 3.50
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 560
+
+[telaio]
+massa_kg = 1440
+ripartizione_ant = 0.56
+passo_mm = 2934
+carreggiata_ant_mm = 1448
+carreggiata_post_mm = 1422
+baricentro_mm = 555
+lunghezza_mm = 5019
+larghezza_mm = 1834
+altezza_mm = 1394
+sbalzo_ant_mm = 855
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 15.6
+barra_n_mm = 3.8
+compressione_ns_m = 1050
+estensione_ns_m = 2400
+corsa_mm = 88
+centro_rollio_mm = 55
+cedevolezza_gradi_kn = 0.27
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 20.5
+compressione_ns_m = 950
+estensione_ns_m = 2200
+corsa_mm = 98
+centro_rollio_mm = 255
+antiaffondamento = 0.35
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "7.00-14"
+tipo = "tele incrociate"
+raggio_mm = 323
+carico_nominale_n = 5700
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 192
+massa_ruota_kg = 18.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.74
+ripartizione_ant = 0.60
+massa_ant_kg = 7
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.55
+area_m2 = 2.07
+portanza_ant = 0.18
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 27
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 14.2
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.8
+
+[fonti]
+motore = "B 271 hp lordi SAE a 6.000 giri, 312 libbre-piede a 3.400, alesaggio 4,00 e corsa 2,87 pollici, punterie meccaniche, uguali dal 1963 al 1967: https://over-drive-magazine.com/2026/06/08/1962-1973-ford-windsor-and-cleveland-series-v-8-engines/ . Che la carrozzeria Sports Coupe del 1964 l'avesse lo dicono le K vendute dai privati, circa 600 in tutto: https://www.hagerty.com/marketplace/classified/1964-Ford-Fairlane-K-Code/83584743-4d09-4ea7-92bc-24cb917c6971"
+"motore.cilindrata_cc" = "B dal calcolo di alesaggio e corsa; la Ford scriveva 289 pollici cubi"
+"motore.compressione" = "B 10,5:1 per il codice K nella descrizione di Over-Drive e su Car Life 1965 (Mustang); le tabelle della stessa Over-Drive scrivono 11,6 e 10,9, Consumer Guide 11,0 per il 1963"
+"motore.resa" = "C tarata, sotto lo 0,80 comune, sulla velocità d'uscita di tre sorelle simulate a parte: Fairlane 195 hp a quattro marce (Motor Trend 1964, 78 miglia/h), Fairlane 200 hp automatica (Car Life 3/1965, 73) e Mustang da 271 hp con il ponte 3,89 (85 per Car Life, 89 per Sports Car Graphic). Con 0,72 escono a circa 80, 77 e 91. Lo scarto non è una verifica"
+"motore.inerzia_kgm2" = "C stima, come il 289 della Mustang"
+"motore.minimo_giri" = "C a memoria, camme a punterie meccaniche"
+"motore.massimo_giri" = "A Car Life 1965 cambiava a circa 6.500 giri sulla Mustang con lo stesso motore, cioè al 97% di questo valore: https://tunnelram.net/news-blog/2016/9/13/original-road-test-high-performance-mustang-1965"
+trasmissione = "B 2,32 / 1,69 / 1,29 / 1 e retromarcia 2,32, il quattro marce ravvicinato Ford (Toploader), sulla Fairlane del 1965: https://over-drive-magazine.com/2024/09/13/1965-ford-fairlane-fact-sheet/ ; montato dal 1964 sulle Fairlane 289: https://en.wikipedia.org/wiki/Ford_Toploader_transmission . Molte K del 1964 hanno invece il Borg-Warner T-10"
+"trasmissione.ponte" = "B 3,50 di serie sulle K e quattro marce soltanto fino a fine 1964: curbsideclassic.com, letto nel riassunto di una ricerca. Le K superstiti hanno spesso il 3,89, a richiesta, sempre nel ponte da 9 pollici"
+"trasmissione.rendimento" = "C valore comune dei cambi a mano"
+"trasmissione.tempo_cambiata_s" = "C stima, come la Mustang"
+"trasmissione.frizione_nm" = "C stima; disco da 10,4 pollici (A, Car Life 1965 sulla Mustang con lo stesso motore)"
+telaio = "B passo 115,5 e lunghezza 197,6 pollici: https://conceptcarz.com/s9798/ford-fairlane.aspx ; carreggiate 57 e 56, uguali nel 1964 (decodethis.com, dal riassunto di una ricerca) e nel 1965 (A, Car Life)"
+"telaio.larghezza_mm" = "A 72,2 pollici: 73,8 del 1965 meno gli 1,6 di cui era cresciuta. Car Life, marzo 1965, prova della Fairlane 500 Sports Coupe automatica da 200 hp: https://over-drive-magazine.com/wp-content/uploads/2024/09/1965-03-CL-Ford-Fairlane-500-Test-1-4.pdf"
+"telaio.altezza_mm" = "A 54,9 pollici della Sports Coupe del 1965, che per Car Life ha la stessa scocca del 1964. decodethis.com scrive 55,8, che sembra della berlina"
+"telaio.massa_kg" = "C stima di 3.175 libbre in ordine di marcia. Partenza: 3.290 della Sports Coupe del 1965 pesata da Car Life (A) con automatico, servosterzo, servofreno, radio e tetto in vinile, meno questi accessori, più ponte da 9 pollici e cambio a mano; e 2.880 (conceptcarz) o 3.012 (oldride) di spedizione della V8 del 1964, più benzina, acqua e pezzi del codice K"
+"telaio.ripartizione_ant" = "A 56% davanti in prova, Car Life 3/1965, sulla sorella automatica; la nostra ha il ponte più pesante e il cambio più leggero"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C bracci trasversali, molla sopra il braccio alto e puntone; smorzatori, barra e corse stimati. La K poteva avere molle più dure: non ho trovato i numeri"
+"sospensioni_ant.molla_n_mm" = "A 89 libbre/pollice alla ruota sulla Fairlane del 1964: Car Life 3/1965, che la confronta con quella nuova"
+sospensioni_post = "C balestre longitudinali; smorzatori e corse stimati"
+"sospensioni_post.molla_n_mm" = "A 117 libbre/pollice sulla Fairlane del 1964: Car Life 3/1965"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "C 7.00-14, la maggiorata del 1964: nel 1965 la K usciva con le 7.35-14 (B, https://over-drive-magazine.com/2024/09/13/1965-ford-fairlane-fact-sheet/), che sono la stessa misura con il nome nuovo; di serie sulle altre 6.50-14"
+"gomme.raggio_mm" = "A dalle 25,2 miglia/h per 1.000 giri con il ponte 3,00 e le 7.35-14, Car Life 3/1965"
+freni = "A tamburi da 10 pollici, ceppi da 1,75, 251 pollici quadrati spazzati, invariati dagli anni prima: Car Life 3/1965. Masse e ripartizione stimate"
+"freni.decelerazione_g" = "A 22 piedi/s² da 80 miglia/h in tutte e due le frenate di Car Life 3/1965, cioè 0,68 g; il valore a pedale pieno è appena sopra, come sulla 4-4-2"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza); 22,5 piedi quadrati sulla 1965 (A, Car Life), cioè 2,09 m²"
+"aerodinamica.cx" = "C ricavato dalle 162 libbre di resistenza totale a 60 miglia/h di Car Life 3/1965, togliendo il rotolamento comune: verrebbe 0,57 sulla 1965, più larga, e comprende gli attriti della trasmissione"
+sterzo = "C 27:1 come la Falcon, che ha la stessa scatola senza servosterzo: a memoria. Il servosterzo del 1965 fa 20:1 e 3,5 giri, 40,2 piedi di sterzata (A, Car Life)"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo a pressione"
+"liquidi.serbatoio_l" = "A 16 galloni: Car Life 3/1965; uguale nel 1964 per decodethis.com"
+"liquidi.acqua_l" = "C 15 quarti, come il 289 della Mustang"
+"liquidi.olio_valvola_bar" = "B 35-55 libbre a caldo: carmemories.com, 289 Engine Specifications"
+prove = "B nessuna prova d'epoca della Fairlane 1964 con il codice K, quindi niente tempi in [prove]. Consumer Guide scrive meno di nove secondi da 0 a 60 per quella del 1963: https://blog.consumerguide.com/?p=9360 . Allestimenti diversi: Motor Trend 1964, 195 hp, quattro marce, 3,25: 9,8-10,2 s, 17,5 s a 78 miglia/h, massima 105 (howstuffworks.com e curbsideclassic.com, letti nei riassunti di una ricerca); Car Life 3/1965, 200 hp automatica, 3,00: 11,9 s, 17,8 s a 73, massima 96 (A)"

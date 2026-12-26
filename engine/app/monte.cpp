@@ -140,6 +140,7 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
         if (peso_[i] > 0.03f) voluta = std::min(voluta, static_cast<double>(linee_[i].velocita(presto)));
     }
     d /= std::max(0.01f, somma);
+    d = std::clamp(d, io.posto.d - 0.25f * (mira - s), io.posto.d + 0.25f * (mira - s));   // da fermi la linea può stare dall'altra parte: ci si arriva in diagonale, non di traverso
     if (limite_ > 0) {                          // con il gommista all'arrivo le gomme si spendono un poco per volta: chi è avanti con il consumo gira più piano
         const double fatta = std::clamp(static_cast<double>((s - da_) / (a_ - da_)), 0.0, 1.0), conto = limite_ * (0.05 + 0.87 * fatta);
         voluta *= 1 - 0.30 * std::clamp(FoglioPasso::usura_di(io.fatica.gomme, sc.telaio.massa) - conto, 0.0, 1.0);

@@ -1,0 +1,92 @@
+# Posto di guida della Ford Custom De Luxe Victoria 1951. Misure in pixel della tela, 960 × 540.
+# Parabrezza in due lastre con la bacchetta in mezzo; plancia di lamiera nel colore dell'auto, nuova per il 1951 (B, macsmotorcitygarage.com, commenti).
+# Davanti a chi guida un quadro solo, incappucciato e raccolto: il tachimetro grande in mezzo e quattro lancette piccole ai suoi lati, due sopra e due sotto.
+# In centro la radio, a destra l'orologio incassato e il cassetto. Volante con l'anello del clacson intero, tutto tondo (B, https://abbeyclock.com/cars/1951ford.html):
+# qui è il mezzo anello, l'unico che il formato conosca. Leva al piantone, avviamento a chiave (B, Wikipedia). Niente contagiri: non c'era. Disposizione a memoria: grado C.
+sguardo = [440, 194, 610]
+occhio = [0.00, 0.0, 0.02]
+specchio = [592, 64, 164, 40]
+plancia = "vernice"
+sopra = 350
+sotto = 476
+gruppo = [278, 350, 240, 104]
+gruppo_materia = "alluminio"
+cassetto = [806, 392, 144, 72]
+scritta = "VICTORIA"
+radio = [604, 398, 122, 56]
+leva = [624, 452]
+statuina_x = 846
+
+[volante]
+x = 398
+y = 514
+r = 208
+spessore = 9
+corona = "bianco"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "bianco"
+clacson = true
+stemma = "FORD"
+
+[[vetro]]   # la lastra di chi guida
+punti = [[206, 54, 36], [676, 46, 6], [676, 344, 6], [172, 348, 20]]
+cornice = "cromo"
+spessore = 8
+
+[[vetro]]   # l'altra, che scappa a destra
+punti = [[698, 46, 6], [1000, 52], [1000, 350], [698, 344, 6]]
+cornice = "cromo"
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[84, 116, 12], [140, 80, 18], [130, 342, 14], [74, 366, 8]]
+cornice = "cromo"
+spessore = 6
+
+[[vetro]]   # cristallo della porta, senza telaio: è una hardtop
+punti = [[-20, 62], [72, 68, 10], [58, 372, 8], [-20, 402]]
+cornice = "cromo"
+spessore = 4
+
+[[cupola]]  # la palpebra del quadro
+punti = [[258, 372], [266, 344], [296, 326], [340, 317], [398, 314], [456, 317], [500, 326], [530, 344], [538, 372]]
+
+[[strumento]]
+tipo = "velocita"
+x = 398
+y = 392
+r = 46
+massimo = 100
+fondo = "cono"
+[[strumento]]
+tipo = "benzina"
+x = 309
+y = 377
+r = 22
+fondo = "cono"
+[[strumento]]
+tipo = "acqua"
+x = 322
+y = 425
+r = 22
+fondo = "cono"
+[[strumento]]
+tipo = "ampere"
+x = 487
+y = 377
+r = 22
+fondo = "cono"
+[[strumento]]
+tipo = "olio"
+x = 474
+y = 425
+r = 22
+fondo = "cono"
+[[strumento]]   # l'orologio, fra la radio e il cassetto
+tipo = "orologio"
+x = 758
+y = 424
+r = 25
+fondo = "cono"
+incassato = true

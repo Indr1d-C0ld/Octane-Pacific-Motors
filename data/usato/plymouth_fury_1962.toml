@@ -1,0 +1,168 @@
+# Plymouth Fury hardtop due porte 1962, 318 e TorqueFlite a pulsanti. Fascia: grado B, dal progetto del parco.
+# Difetti: grado C, conoscenza generale del modello (cavi dei pulsanti, boccole, scocca portante, perdita dal coperchio valvole, riduttore dell'avviamento).
+# Stranezze: fari di due misure, punterie che fermano il motore a 4600, amperometro fermo, cintura alta e fondo del pedale da Car Life 11/1961 (A); freni autoregistranti in retromarcia dal prospetto 1962 (A); il resto C.
+versione = 1
+fascia = [180, 650]
+rarita = 2
+km = [90000, 210000]
+
+[[difetto]]
+id = "cavo_tasti"
+nome = "GUAINA ALLUNGATA"
+zona = "dentro"
+segno = "Premendo 2 non succede niente, premendo D arriva la seconda, e il tasto R va tenuto giù con il pollice."
+testo = "Il cavo del cambio si è allentato e comanda una tacca più in là. Si cambia il cavo, disteso sotto l'auto e in silenzio."
+costo = 28
+cambia = ["trasmissione.tempo_cambiata_s * 1.45", "trasmissione.cambiate * 0.90"]
+
+[[difetto]]
+id = "guide_valvole"
+nome = "GUIDE VALVOLE LISCE"
+zona = "cofano"
+segno = "Al primo avviamento della mattina una nuvoletta azzurra, poi più niente fino al giorno dopo."
+testo = "L'olio cola lungo gli steli nella notte. Centocinquantamila chilometri di supermercati fanno anche questo."
+costo = 85
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "supporti_barre"
+nome = "TRAVERSA MARCIA"
+zona = "sotto"
+segno = "Sotto i sedili davanti, dove si aggancia l'acciaio lungo, il cacciavite entra per un dito e porta giù scaglie."
+testo = "È la traversa che tiene le barre di torsione. Se cede, il muso si siede per sempre: piastre nuove e saldatore."
+costo = 130
+attrezzo = "torcia"
+cambia = ["sospensioni_ant.molla_n_mm * 0.88", "sospensioni_ant.cedevolezza_gradi_kn * 1.12"]
+
+[[difetto]]
+id = "boccole_bracci"
+nome = "BRACCI CON IL GIOCO"
+zona = "prova"
+segno = "Frenando tira a destra, e in curva il volante chiede una correzione dopo l'altra."
+testo = "La gomma dei bracci inferiori è cotta dall'olio che le cola sopra. Le ruote puntano dove preferiscono."
+costo = 42
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.quota_laterale * 0.96"]
+
+[[difetto]]
+id = "collettore_crepato"
+nome = "COLLETTORE CREPATO"
+zona = "prova"
+segno = "Da fredda ticchetta svelta dal lato del passeggero; scaldandosi il rumore si allontana e sparisce."
+testo = "La ghisa dello scarico si è aperta fra due cilindri: il caldo richiude, il freddo riapre. Va cambiato."
+costo = 48
+cambia = ["motore.resa * 0.95"]
+
+[[difetto]]
+id = "parafanghi_dietro"
+nome = "RUGGINE SOTTO LO STUCCO"
+zona = "fuori"
+segno = "Dietro la ruota posteriore la lamiera suona sorda, e il labbro del passaruota è più tondo di quello davanti."
+testo = "Tre dita di stucco e rete da pollaio. La lama cromata sopra è avvitata a un ricordo."
+costo = 95
+
+[[difetto]]
+id = "servo_sterzo"
+nome = "POMPA DEL SERVO SECCA"
+zona = "cofano"
+segno = "Girando il volante da ferma il motore geme, e la cinghia di sinistra lascia una polvere nera sul parafango."
+testo = "Il fluido è uscito goccia a goccia e nessuno l'ha rimesso. La pompa si è mangiata da sola."
+costo = 55
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.08", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "autoregistro"
+nome = "REGISTRI BLOCCATI"
+zona = "prova"
+segno = "Il pedale scende fino a metà strada prima di trovare qualcosa, e pompando due volte torna alto."
+testo = "Le leve che dovevano recuperare il gioco dei ceppi sono incollate dalla ruggine: una sera di spazzola e grasso."
+costo = 30
+cambia = ["freni.decelerazione_g * 0.90"]
+
+[[normale]]
+zona = "prova"
+segno = "Oltre i quattromilacinque il motore si adagia: non sale più, non batte, aspetta e basta."
+testo = "Le punterie si riempiono d'olio e lo fermano lì. Lo faceva anche alla rivista che la provò nuova."
+
+[[normale]]
+zona = "prova"
+segno = "Girando la chiave si sente un gemito metallico, come un gatto che scende da una scala di ferro."
+testo = "È il motorino d'avviamento con il riduttore, novità del '62. Tutte le Mopar da allora si svegliano così."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta segnata ALTERNATOR sta immobile al centro, a qualunque regime e a fari accesi."
+testo = "Con l'alternatore la batteria è sempre carica: niente da dire, niente da muovere. Buon segno."
+
+[[normale]]
+zona = "dentro"
+segno = "Fra i cinque tasti non ce n'è uno per il parcheggio, e ferma in salita si muove appena si lascia il freno."
+testo = "Il blocco è una levetta a parte, accanto ai tasti. E il freno di stazionamento sta sotto, a pedale."
+
+[[normale]]
+zona = "fuori"
+segno = "In coda, per parte, la luce di mezzo è bianca e le altre due sono rosse: come se mancasse il ricambio giusto."
+testo = "Sono le retromarce, a richiesta, messe fra due stop. Tutte e sei con la loro corona dentata."
+
+[[normale]]
+zona = "fuori"
+segno = "I finestrini dietro scendono del tutto, e fra quelli e la porta non c'è nessun palo a cui appoggiarsi."
+testo = "È una hardtop, nata così. Se a vetri chiusi fischia un po', è il prezzo del panorama."
+
+[[normale]]
+zona = "cofano"
+segno = "I coperchi delle valvole sono larghi il doppio del solito e le candele spuntano fuori, sotto un bordo a onde."
+testo = "Camere poly: valvole inclinate da una parte e dall'altra, e vogliono spazio. Non è un motore da camion."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti non ci sono molle da nessuna parte: solo due tondini d'acciaio che corrono indietro sotto il pavimento."
+testo = "Barre di torsione: l'acciaio si torce al posto della spirale. È il motivo per cui in curva non s'inginocchia."
+
+[[annuncio]]
+chi = "padre"
+testo = "PLYMOUTH '62, due porte, 318. Quattro figli cresciuti sul sedile dietro. Il sedile meno bene. Vendo: hanno la patente."
+stato = [0.34, 0.60]
+storia = "Yosemite quattro volte, il dentista ventisei. Sul montante ci sono le tacche delle altezze, a matita."
+colore = "marrone_luminous"
+
+[[annuncio]]
+chi = "piazzista"
+testo = "FURY 1962, usata per lavoro, tanta autostrada. Parte sempre. Il resto si vede. 530 dollari, campionario escluso."
+stato = [0.16, 0.36]
+storia = "Sette contee, due campanelli al minuto. La portiera di guida è stata aperta novantamila volte e si sente."
+colore = "bordeaux_cordovan"
+pezzi = { aspirazione = "SUPER FURY, 260 CAVALLI", scarico = "DOPPIO, DA DUE POLLICI", ponte = "3,23", ammortizzatori = "DELCO RINFORZATI", ruote = "ACCIAIO E COPPETTA" }
+stile = { fascia = "ROVESCIATA, NERA", interni = "FODERA A QUADRI", statuina = "BUSSOLA A BOLLA" }
+prezzo = 530
+
+[[annuncio]]
+chi = "maestra"
+testo = "Plymouth Fury 1962, bianca, libretto dei tagliandi completo e in bella grafia. Si prega di pulirsi le scarpe."
+stato = [0.68, 0.92]
+storia = "Casa, scuola, casa. In sette anni ha preso una sola buca, e c'è la data."
+colore = "bianco_ermine"
+stile = { statuina = "BASSOTTO CHE ANNUISCE" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "PLYMOUTH AUTOMATICA. ANDATA A MESSA E AL MERCATO. SOTTO I SEDILI C'È ANCORA FIENO, È COMPRESO."
+stato = [0.26, 0.52]
+storia = "Ha trainato un rimorchio di cocomeri per sei estati. Il gancio è nel baule, i semi anche."
+colore = "sabbia_sandstone"
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Fury hardtop '62, linea senza tempo, sei fanali! Chi la trova strana non l'ha ancora guidata. Rate da 19 dollari."
+stato = [0.46, 0.74]
+storia = "Ferma in terza fila da febbraio. Il lavavetri le ha dato un nome, il venditore no."
+colore = "turchese_luminous"
+stile = { tetto = "BIANCO ERMINE" }
+
+[[annuncio]]
+chi = "studente"
+testo = "Plymouth 318, va da dio, consuma il giusto, ci si dorme in due. Causa esami vendo o scambio con moto e libri."
+stato = [0.22, 0.48]
+storia = "Berkeley, tre inquilini nello stesso semestre. Le tendine le ha cucite la seconda."
+colore = "azzurro_pale"
+stile = { galloni = "TURCHESE", specchietto = "PINO PROFUMATO" }

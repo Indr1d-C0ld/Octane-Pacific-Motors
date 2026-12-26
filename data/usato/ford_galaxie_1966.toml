@@ -1,0 +1,161 @@
+# Ford Galaxie 500 7-Litre hardtop 1966. Prezzo da nuova $3.621 e $4.139 come provata: A, Car Life, gennaio 1966, http://www.7litre.org/carlifearticle.html ; 8.705 hardtop: B, https://over-drive-magazine.com/2024/11/13/1966-ford-full-size-cars-fact-sheet/
+# Fascia dell'usato: B, dal progetto del parco. Telaio che marcisce davanti ai bracci posteriori e sul ponte: B, https://www.autorestorer.com . Passaggi incerti del C6, ruote dietro che bloccano, quattro risonatori, taratura magra per i fumi, telaio da ingrassare ogni 36.000 miglia: A, Car Life.
+# Spia dell'acqua fredda: B, https://www.thetruthaboutcars.com . Spie lampeggianti di porta, benzina e cinture: A, Car and Driver, gennaio 1966. Il resto e i costi: grado C, conoscenza generale del modello.
+versione = 1
+fascia = [975, 2100]
+rarita = 2
+km = [38000, 118000]
+
+[[difetto]]
+id = "tubi_freni"
+nome = "TUBAZIONI CORROSE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Lungo il longherone sinistro la luce mostra un filo marrone a scaglie, e verso il ponte luccica di bagnato."
+testo = "Dalla pompa al ponte sono quattro metri di acciaio sottile. Se cede lì, cede tutto insieme: circuito unico, e serve gente a bordo."
+costo = 55
+cambia = ["freni.decelerazione_g * 0.89"]
+
+[[difetto]]
+id = "telaio"
+nome = "TELAIO MARCIO"
+zona = "sotto"
+attrezzo = "calamita"
+segno = "Appena davanti alle ruote posteriori la calamita tiene sul bordo e cade al centro, dove la scatola suona sorda."
+testo = "Lì il longherone fa il gomito e raccoglie il fango di tre inverni. Si taglia, si salda la pezza, e il ponte torna dritto."
+costo = 170
+cambia = ["sospensioni_post.sterzata_rollio * 1.12", "sospensioni_post.molla_n_mm * 0.93", "gomme.coda * 0.94"]
+
+[[difetto]]
+id = "modulatore"
+nome = "CAPSULA DEL C6 FORATA"
+zona = "prova"
+segno = "Passa in seconda quando ormai non ci si spera più, con una botta; e dallo scarico esce una nuvoletta bianca."
+testo = "La membrana è bucata: il cambio non sa quanto gas c'è, e il motore gli beve l'olio rosso. Capsula nuova, tredici quarti d'olio."
+costo = 90
+cambia = ["trasmissione.tempo_cambiata_s * 1.12", "trasmissione.rendimento * 0.96", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "radiatore"
+nome = "MASSA INTASATA"
+zona = "cofano"
+segno = "A motore caldo la metà bassa del radiatore resta tiepida, e sotto il tappo c'è una crosta color ruggine."
+testo = "Sette litri scaldano un condominio, e metà dei tubicini è chiusa dal calcare. Va smontato e bollito dal radiatorista."
+costo = 65
+cambia = ["liquidi.radiatore * 0.70", "motore.potenza_hp * 0.97"]
+
+[[difetto]]
+id = "pompa_olio"
+nome = "ALBERINO CONSUMATO"
+zona = "cofano"
+segno = "Avviandola a freddo la spia rossa resta accesa per tre o quattro secondi, mentre le punterie battono tutte."
+testo = "Sugli FE la pompa dell'olio è mossa da un esagono sottile come una matita. Quando si arrotonda conviene rifare anche la pompa."
+costo = 75
+cambia = ["liquidi.olio_minimo_bar * 0.70", "liquidi.olio_valvola_bar * 0.88", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "boccole"
+nome = "GOMME DEI BRACCI ANDATE"
+zona = "prova"
+segno = "Togliendo il gas in curva la coda si sposta di un palmo per conto suo, con un tonfo sotto il divano."
+testo = "Tre bracci e una barra trasversale, tutti su gomma morbida. A sessantamila miglia la gomma è diventata un'opinione."
+costo = 60
+cambia = ["sospensioni_post.sterzata_rollio * 1.12", "sospensioni_ant.cedevolezza_gradi_kn * 1.10", "gomme.quota_laterale * 0.95"]
+
+[[difetto]]
+id = "lunotto"
+nome = "CANALINA BUCATA"
+zona = "dentro"
+segno = "La cappelliera ha un alone giallo sull'angolo destro, e il divano dietro sa di cantina anche con il sole."
+testo = "Sotto la cornice del lunotto ristagna l'acqua, e la lamiera cede da dentro. Si toglie il vetro, si salda, si rimette il vetro."
+costo = 95
+
+[[normale]]
+zona = "fuori"
+segno = "I filetti sottili lungo la fiancata non sono dritti: a guardarli da vicino ondeggiano e cambiano spessore."
+testo = "Li tirava a pennello una persona, in fabbrica. Se n'erano accorti anche i giornalisti, sull'auto nuova."
+
+[[normale]]
+zona = "fuori"
+segno = "Le cinque razze della ruota si tolgono in un pezzo solo, dadi compresi, con un cacciavite."
+testo = "È una coppa di lamiera che imita un cerchio da corsa. Sotto c'è acciaio nero, e i dadi veri sono lì."
+
+[[normale]]
+zona = "cofano"
+segno = "Una pompa con la cinghia soffia dentro le teste attraverso otto tubicini, e non serve né all'acqua né allo sterzo."
+testo = "È il Thermactor: brucia i fumi nello scarico. In California la legge lo vuole dal '66, nel resto del Paese no."
+
+[[normale]]
+zona = "sotto"
+segno = "Si contano due marmitte e altri quattro barilotti in fila lungo i tubi, uno diverso dall'altro."
+testo = "Quattro risonatori di fabbrica: volevano sentire l'orologio. Se ne manca uno, l'auto non è rotta: è curiosa."
+
+[[normale]]
+zona = "dentro"
+segno = "Girando la chiave si accende una luce verde con scritto COLD, e resta lì per un paio di miglia."
+testo = "Dice che l'acqua non è ancora calda. Si spegne da sola: è quella rossa, HOT, a non portare buone notizie."
+
+[[normale]]
+zona = "dentro"
+segno = "Con la leva in Park non si riesce a infilare un nastro nel mangianastri della consolle."
+testo = "La maniglia a T ci sta davanti: l'hanno disegnata così. Si sceglie la musica in Drive, con il piede sul freno."
+
+[[normale]]
+zona = "prova"
+segno = "Frenando forte le ruote dietro si fermano prima delle altre, e la macchina si mette un filo di traverso."
+testo = "Dischi robusti davanti, tamburi leggeri dietro e un servo generoso. Successe anche alle riviste: si dosa, non si ripara."
+
+[[normale]]
+zona = "prova"
+segno = "Il volante gira con un dito e non racconta niente: per una rotonda servono due giri buoni."
+testo = "Quattro giri da un fermo all'altro, con il servo tarato per i parcheggi. Le ruote ci sono, fidati."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "FORD 7-LITRE '66, sette litri veri, automatica, dischi. Da nuova passava i quattromila. Prezzo da utilitaria: oggi, non domani."
+stato = [0.24, 0.42]
+storia = "Tre proprietari in tre anni: un rappresentante, una ditta di traslochi e uno che ci portava le scale."
+colore = "bianco_wimbledon"
+pezzi = { ponte = "2,80", ruote = "ACCIAIO DA VOLANTE" }
+stile = { fascia = "NERA", interni = "TELO DA IMBIANCHINO", filetti = "TOLTI" }
+prezzo = 975
+
+[[annuncio]]
+chi = "dottore"
+testo = "Galaxie 7-Litre hardtop, bordeaux, consolle e aria condizionata. Silenziosa. La vendo perché non trovo più parcheggio."
+stato = [0.78, 0.96]
+storia = "Cardiologo di Glendale. Tagliandi in ordine alfabetico, e mai oltre le settanta miglia: lo dice lui."
+colore = "burgundy_vintage"
+stile = { vetri = "TINTI DI FABBRICA", tetto = "VINILE NERO" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Ford grande del 1966, azzurra. Mio marito diceva che aveva il motore della Thunderbird. Io so solo che beve."
+stato = [0.60, 0.86]
+storia = "Lui la prese per il viaggio a Yellowstone. Ci andarono due volte, e nel cassetto ci sono ancora le mappe."
+colore = "azzurro_arcadian"
+stile = { cerchi = "BIANCHI" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "7-Litre con camma e collettore della polizia, cambio che morde. Sembra quella di tuo zio. Tuo zio non fa quattordici e otto."
+stato = [0.55, 0.80]
+storia = "Vista spesso a San Fernando la domenica, categoria turismo pesante. Vinceva con chi rideva al via."
+colore = "nero_raven"
+pezzi = { aspirazione = "BASE DA POLIZIA", camme = "306 GRADI DA POLIZIA", scarico = "GHISE LUNGHE", cambio = "MOLLE DA VOLANTE", gomme = "WIDE OVAL G70-15" }
+stile = { cromature = "NERO OPACO", fascia = "NERA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "1966 Ford Galaxie 500 7-Litre. Usato selezionato, dischi anteriori, servosterzo. Si accettano permute, anche di barche."
+stato = [0.58, 0.84]
+storia = "Rientrata in permuta contro una LTD nuova. Il venditore l'ha tenuta un mese per sé, e lo nega."
+colore = "verde_ivy"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Vendo 7-Litre ex traino barca. Molle e radiatore buoni, telaio da guardare con calma. Il gancio lo tengo io."
+stato = [0.32, 0.58]
+storia = "Tre estati fra Pasadena e il lago Havasu con uno scafo dietro. In discesa spingeva lui."
+colore = "turchese_tahoe"
+pezzi = { radiatore = "MASSA DA RIMORCHIO", convertitore = "SIGILLATO DA TRAINO", ammortizzatori = "DELCO DA CARICO" }

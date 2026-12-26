@@ -12,9 +12,9 @@ dos = [{ gioco = 2, pilota = "RON", annuncio_usd = 1750 }]
 [auto.motore]
 sigla = "V8 289 HI-PO K-CODE"
 schema = "V8 a valvole in testa"
-cc = 4736
+cc = 4727
 cilindri = 8
-compressione = 10.9
+compressione = 10.5
 hp = 271
 hp_giri = 6000
 lbft = 312
@@ -28,11 +28,11 @@ ponte = 3.50
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3150
+massa_lb = 3175
 passo_in = 115.5
 lunghezza_in = 197.6
-larghezza_in = 72.6
-altezza_in = 53.5
+larghezza_in = 72.2
+altezza_in = 54.9
 carreggiata_ant_in = 57.0
 carreggiata_post_in = 56.0
 gomme = "7.00-14"
@@ -87,7 +87,7 @@ testo = "Vinci una gara sul quarto di miglio cambiando tutte le marce sopra i 60
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2024/09/13/1965-ford-fairlane-fact-sheet/", "https://conceptcarz.com/s9798/ford-fairlane.aspx", "https://en.wikipedia.org/wiki/Fairlane_Thunderbolt"]
-note = "Motore e cambio dalla scheda 1965 (stesso K-code): per il 1964 la compressione è data anche 10,5 o 11. Ponte 3,50 o 3,89 secondo le fonti. Prezzo e peso di spedizione (2880 lb) da conceptcarz; massa in ordine di marcia, altezza, gomme e freni stimati (C). Nessuna prova d'epoca del K-code su questa carrozzeria."
+note = "In gioco con 3175 lb in ordine di marcia. Il contagiri è l'accessorio Rotunda, non era di serie. Nessuna prova d'epoca del codice K del 1964: confronto con due sorelle meno potenti. Motore e cambio dalla scheda 1965 (stesso K-code): per il 1964 la compressione è data anche 10,5 o 11. Ponte 3,50 o 3,89 secondo le fonti. Prezzo e peso di spedizione (2880 lb) da conceptcarz; massa in ordine di marcia, altezza, gomme e freni stimati (C). Nessuna prova d'epoca del K-code su questa carrozzeria."
 
 [[auto]]
 id = "ford_thunderbolt_1964"
@@ -954,19 +954,19 @@ alimentazione = "un quadricorpo Ford, punterie idrauliche"
 
 [auto.trasmissione]
 tipo = "automatico"
-rapporti = [2.40, 1.47, 1.0]
+rapporti = [2.46, 1.46, 1.0]
 ponte = 3.25
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 4000
+massa_lb = 4118
 passo_in = 119.0
 lunghezza_in = 210.0
 larghezza_in = 79.0
 altezza_in = 54.7
 carreggiata_ant_in = 62.0
 carreggiata_post_in = 62.0
-gomme = "7.75-15"
+gomme = "8.15-15"
 freni = "dischi davanti, tamburi dietro, servofreno"
 sospensioni = "ruote indipendenti davanti, assale rigido su molle elicoidali dietro"
 
@@ -1023,7 +1023,7 @@ testo = "Trasporta 500 libbre di materiale fra tre cantieri e torna senza supera
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2024/11/13/1966-ford-full-size-cars-fact-sheet/", "https://www.curbsideclassic.com/vintage-reviews/vintage-car-life-review-1966-ford-galaxie-7-litre-tends-to-confuse-bigger-with-better/"]
-note = "Ponte di serie con automatico 2,80; 3,25 è l'opzione. Massa stimata (la convertibile 4059 lb) e prezzo stimato (C)."
+note = "In gioco con la prova di Car Life di gennaio 1966, letta sulla scansione (A): 4118 lb, C6 2,46/1,46/1 e 8.15-15. Ponte di serie con automatico 2,80; 3,25 è l'opzione. Massa stimata (la convertibile 4059 lb) e prezzo stimato (C)."
 
 [[auto]]
 id = "pontiac_gto_1966"
