@@ -296,7 +296,8 @@ TEST_CASE("recinto: comandi a caso fra quattro muri, nessuna auto esce o esplode
                     v.passo(c, {}, recinto);
                     const StatoVeicolo& t = v.stato();
                     const bool sano = std::isfinite(t.x + t.y + t.imbardata + t.u + t.v + t.r + t.rollio + t.beccheggio) && std::abs(t.r) < 12 && std::hypot(t.u, t.v) < 80 && std::abs(t.rollio) < 0.6;
-                    if (!sano || std::abs(t.x) > 60 || std::abs(t.y) > 25) return s.id + " seme " + std::to_string(seme) + " passo " + std::to_string(i) + " x " + std::to_string(t.x) + " y " + std::to_string(t.y) + " r " + std::to_string(t.r);
+                    // Di fianco contro il muro a 80 km/h un Maggiolino, largo un metro e mezzo, si schiaccia fino alla mezzeria
+                    if (!sano || std::abs(t.x) > 60.1 || std::abs(t.y) > 25.1) return s.id + " seme " + std::to_string(seme) + " passo " + std::to_string(i) + " x " + std::to_string(t.x) + " y " + std::to_string(t.y) + " r " + std::to_string(t.r);
                 }
             }
             return {};

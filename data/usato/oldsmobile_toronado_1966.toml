@@ -1,0 +1,165 @@
+# Toronado 1966: 40.963 fatte il primo anno, quasi tutte Deluxe (C, a memoria). Fascia, chilometri e prezzi dei difetti: grado C.
+# Le ganasce che cedono, le gomme davanti che spariscono, i fari a depressione lenti in quota e il cigolio del tamburo sono nelle prove del 1965-66 (Car Life, Motor Trend, Car and Driver);
+# catena, cuffie e motorini vengono dal progetto del parco e dalla conoscenza generale del modello.
+versione = 1
+fascia = [1500, 3000]
+rarita = 2
+km = [40000, 110000]
+
+[[difetto]]
+id = "catena_lenta"
+nome = "CATENA ALLUNGATA"
+zona = "prova"
+segno = "Passando da folle a Drive, sotto il cofano qualcosa schiocca una volta sola, come un asciugamano bagnato."
+testo = "Gli strappi al semaforo l'hanno tirata: adesso frusta il coperchio. Prima o poi se lo porta via, con mezzo gallone d'olio."
+costo = 160
+cambia = ["trasmissione.rendimento * 0.94", "trasmissione.tempo_cambiata_s * 1.20"]
+
+[[difetto]]
+id = "spalle_mangiate"
+nome = "AVANTRENO FUORI SQUADRA"
+zona = "fuori"
+segno = "Le due gomme davanti sono lisce sul bordo esterno e hanno ancora il disegno su quello interno."
+testo = "Convergenza sbagliata e nessuno che ruotasse le gomme: il muso allarga e ogni partenza costa un dollaro."
+costo = 80
+cambia = ["gomme.aderenza * 0.92", "sospensioni_ant.cedevolezza_gradi_kn * 1.15"]
+
+[[difetto]]
+id = "tamburi_cotti"
+nome = "TAMBURI AZZURRATI"
+zona = "prova"
+segno = "Dalla collina si scende bene fino a metà. Poi il pedale diventa di legno e il semaforo si avvicina."
+testo = "Ghisa cotta e guarnizioni vetrificate: succedeva da nuove, figurarsi dopo tre estati a Mulholland."
+costo = 75
+cambia = ["freni.decelerazione_g * 0.89", "freni.massa_ant_kg * 0.85"]
+
+[[difetto]]
+id = "cuffie_aperte"
+nome = "SOFFIETTI STRAPPATI"
+zona = "sotto"
+segno = "Dentro il cerchio anteriore destro c'è una raggiera di macchie nere, dense, lanciate verso l'esterno."
+testo = "Il grasso è uscito e la sabbia è entrata: il giunto macina. In curva stretta lo si sente contare i giri."
+costo = 90
+cambia = ["trasmissione.rendimento * 0.96", "sospensioni_ant.cedevolezza_gradi_kn * 1.20"]
+
+[[difetto]]
+id = "depressione"
+nome = "TUBETTI SECCHI"
+zona = "cofano"
+segno = "Accesi i fari, un coperchio si alza e l'altro ci pensa. Intanto il minimo sale e scende da solo."
+testo = "Un tubo di gomma crepato: l'aria che dovrebbe aprire gli occhi entra nel motore e gli smagrisce la miscela."
+costo = 38
+cambia = ["motore.coppia_lbft * 0.96", "motore.potenza_hp * 0.96"]
+
+[[difetto]]
+id = "nucleo_tappato"
+nome = "RADIATORE INCROSTATO"
+zona = "cofano"
+segno = "L'acqua nel collo del bocchettone è color tè, e dopo cinque minuti in coda la lancetta è già oltre la metà."
+testo = "Tre anni di acqua di rubinetto hanno chiuso metà dei tubi. La fessura della calandra non aiuta l'altra metà."
+costo = 58
+cambia = ["liquidi.radiatore * 0.66", "motore.resa * 0.98"]
+
+[[difetto]]
+id = "lunotto_marcio"
+nome = "FONDO MARCITO"
+zona = "dentro"
+segno = "Sollevato il tappeto del baule si trova un giornale piegato, ancora umido, con la data dell'inverno scorso."
+testo = "L'acqua entra dalle feritoie sotto il lunotto e non trova l'uscita: la lamiera sotto è un merletto."
+costo = 66
+attrezzo = "torcia"
+
+[[difetto]]
+id = "coda_piegata"
+nome = "ANGOLO RIFATTO"
+zona = "fuori"
+segno = "Il paraurti dietro è a filo da una parte e sporge di mezzo dito dall'altra, sopra lo scarico."
+testo = "Ha indietreggiato contro un pilastro: il paraurti è tornato quasi al suo posto, la coda l'hanno finita con lo stucco."
+costo = 70
+attrezzo = "calamita"
+
+[[normale]]
+zona = "fuori"
+segno = "I fari non si vedono: al loro posto due sportelli con la vernice intatta."
+testo = "Si alzano con la depressione del motore quando si accendono le luci. In montagna, con l'aria sottile, se la prendono comoda."
+
+[[normale]]
+zona = "fuori"
+segno = "Le gomme davanti sono nuove, quelle dietro hanno ancora i peletti di gomma del '66."
+testo = "Davanti tirano, sterzano e frenano; dietro accompagnano. È il consumo giusto per una trazione anteriore."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore è montato fuori centro, spostato di qualche dito verso destra."
+testo = "Di fianco, a sinistra, c'è tutto il cambio. Hanno diviso la stanza come due fratelli."
+
+[[normale]]
+zona = "sotto"
+segno = "Dal ponte in poi non c'è niente: un tubo piegato, due balestre a una foglia e nessun albero che arrivi."
+testo = "Dietro non c'è trazione. L'assale regge la coda, e per questo il pavimento è piatto."
+
+[[normale]]
+zona = "sotto"
+segno = "Gli ammortizzatori posteriori sono quattro, e due stanno sdraiati."
+testo = "Quelli orizzontali impediscono all'assale di saltellare in frenata. Se ne mancasse uno, allora sì."
+
+[[normale]]
+zona = "dentro"
+segno = "Il tachimetro non ha la lancetta: gira un cilindro, e ogni tanto fa cri cri."
+testo = "È il tamburo coi numeri. Il cigolio se lo portava dietro anche l'auto data alle riviste."
+
+[[normale]]
+zona = "dentro"
+segno = "Con i vetri chiusi e la ventola accesa, da sotto il lunotto esce aria."
+testo = "È il ricambio d'aria: entra davanti ed esce dalle feritoie dietro. Per questo non ci sono deflettori."
+
+[[normale]]
+zona = "prova"
+segno = "A tutto gas da ferma il muso si alza, le ruote davanti fischiano e il volante si fa leggero."
+testo = "Tutti quei cavalli passano di lì, e il peso scappa indietro. Con il piede morbido parte meglio, e in silenzio."
+
+[[annuncio]]
+chi = "dottore"
+testo = "Oldsmobile Toronado '66, Deluxe, aria condizionata. Tre passeggeri davanti senza contorsioni. Cedo causa quarto figlio."
+stato = [0.82, 0.97]
+storia = "Mai fuori dalla contea. Nel portacarte c'è ancora il listino, con una crocetta accanto a quasi tutto."
+colore = "argento_silver"
+
+[[annuncio]]
+chi = "vedova"
+testo = "Toronado del 1966. Mio marito diceva che tirava. Io non ho mai capito che cosa. Pulita, color vino."
+stato = [0.70, 0.94]
+storia = "Lui la guidava con i guanti, lei la metteva in moto ogni giovedì perché così diceva il foglietto."
+colore = "dubonnet"
+stile = { interni = "DUBONNET" }
+
+[[annuncio]]
+chi = "piazzista"
+testo = "L'AUTO DELL'ANNO! Lo ha scritto una rivista intera! Le ruote davanti fanno tutto loro, Lei si siede e firma!"
+stato = [0.40, 0.76]
+storia = "Tre cartellini del prezzo uno sopra l'altro. Il primo è il più onesto."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "TORONADO 1966 ex direzione. Tetto in vinile, cerchi N98, ammortizzatori gonfiabili. Garanzia di trenta giorni o trenta miglia."
+stato = [0.74, 0.92]
+storia = "Usata dal direttore vendite per portare i clienti a pranzo. I sedili dietro non hanno mai visto nessuno."
+colore = "verde_frost"
+pezzi = { ruote = "N98 CROMATI", ammortizzatori = "SUPERLIFT G66" }
+stile = { tetto = "VINILE VERDE BOSCO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "TORO con il 455 W-34. Consuma due gomme alla volta, sempre le stesse due. Vendo anche il gommista."
+stato = [0.46, 0.78]
+storia = "Ha corso a Fremont contro una GTO. Ha perso, ma la GTO ha voluto guardare sotto."
+colore = "nero_ebony"
+prezzo = 2850
+pezzi = { monoblocco = "455 W-34", scarico = "DOPPIO W-34", convertitore = "STATORE BLOCCATO", cambio = "KIT DI PASSAGGI SECCHI" }
+stile = { palpebre = "NERI", fascia = "TUTTE NERE" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "OLDSMOBILE con le ruote che tirano davanti. Va in avanti, indietro meno. Chi capisce la catena si faccia vivo."
+stato = [0.12, 0.42]
+storia = "Arrivata sul carro attrezzi, girata al contrario: chi l'ha agganciata non sapeva da che parte tirasse."

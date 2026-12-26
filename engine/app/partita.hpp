@@ -41,6 +41,7 @@ struct Esemplare {
     std::vector<int> stile;                     // per ogni stile del catalogo, la scelta
     std::vector<std::vector<bool>> pagati;      // e quelle già pagate
     double benzina = 0, km = 0;
+    double miscela = 0;                         // litri di acqua e metanolo, per i turbo che la vogliono
     std::array<double, SPIGOLI> ammaccatura{};
     std::array<double, 2> storta{};
     std::vector<Guasto> guasti;                 // quelli che ha, scoperti o no: pesano sulla scheda comunque
@@ -101,7 +102,7 @@ public:
     static constexpr int PRESENZA = 10;         // a chi arriva secondo
     static constexpr int REVISIONE = 15, INSERZIONE = 5, AMICO = 10;           // chi la guarda a fondo, tre righe sul giornale, chi ti accompagna a vedere un'auto
     static constexpr double AL_LOTTO = 0.55;    // il lotto compra subito, a poco più di metà
-    static constexpr double AL_GALLONE = 0.299, GALLONE = 3.785411784;         // il prezzo sull'insegna
+    static constexpr double AL_LITRO_MISCELA = 0.55, AL_GALLONE = 0.299, GALLONE = 3.785411784;         // il prezzo sull'insegna
 
     static Partita nuova();
     static Partita carica(const std::string& percorso);   // lancia std::runtime_error se il file c'è ma non si legge; se non c'è, partita nuova
@@ -123,6 +124,8 @@ public:
     Conto vesti(int stile, int scelta);
     Conto vernicia(const std::string& colore);
     Conto ripara();
+    int prezzo_miscela() const;
+    Conto rabbocca();                           // la miscela del turbo, fino al pieno
     Conto rifornisci(double litri);             // non oltre il pieno: paga solo quello che entra
     void lavora();
     void passa_giorno();                        // ++giorno, e nel frattempo qualcuno legge gli annunci: le novità restano in `novita`

@@ -9,6 +9,9 @@ namespace {
 constexpr double RILASCIO = 1.0;       // s senza pedali prima di allungare la marcia: prima di una curva serve quella che c'è
 constexpr double SCALATA = 0.65;       // quota del regime di cambiata a cui guarda chi scala in frenata
 constexpr double IN_CURVA = 0.40, CODA_PARTE = 1.20;   // quote della deriva di picco: le scalate si finiscono prima di girare
+constexpr double CORREGGE = 0.22, CODA_PERSA = 1.2;      // quanto controsterza se l'auto ruota troppo, e da quale quota della deriva di picco pensa solo alla coda
+constexpr double CORREGGE_SEMIASSI = 0.50, CODA_SEMIASSI = 0.6;   // con i semiassi oscillanti la coda che parte si solleva e tiene ancora meno: va presa prima
+constexpr double DOPPIETTA = 60.0;     // rad/s che mancano al motore per aprire tutto il gas in scalata
 constexpr double GAS_A_FONDO = 0.90;   // oltre, il pedale preme lo scatto in basso dell'automatico
 }
 
@@ -33,14 +36,15 @@ double Pilota::sterza(const ComandiGiocatore& g, const Veicolo& auto_, const Fon
     const double curva = g.sterzo * std::min(stretta, 0.94 * s.gomme.aderenza * s.gomme.laterale * 0.5 * (strada.aderenza[AS] + strada.aderenza[AD]) * GRAVITA / (u * u));
     double d = std::atan(curva * passo) + 0.10 * s.gomme.deriva_picco * g.sterzo;
     // Se l'auto ruota più di quanto si chiede, il pilota controsterza
-    d += 0.22 * (curva * u - st.r);
+    const bool semiassi = s.post.semiasse > 0.0;
+    d += (semiassi ? CORREGGE_SEMIASSI : CORREGGE) * (curva * u - st.r);
     // Mai oltre l'angolo in cui l'avantreno rende di più
     const double direzione = std::atan2(st.v + auto_.braccio_ant() * st.r, u), utile = 0.95 * std::atan(s.gomme.deriva_picco);
     d = std::clamp(d, direzione - utile, direzione + utile);
     // Se la coda è già partita, oltre l'angolo in cui le gomme dietro rendono di più, conta solo riprenderla: ruote verso dove va l'auto
     const double coda = std::atan2(st.v - auto_.braccio_post() * st.r, u);
-    const double persa = std::clamp((std::abs(coda) / std::atan(s.gomme.deriva_picco) - 1.2) / 0.5, 0.0, 1.0);
-    d += persa * (std::clamp(direzione - 0.22 * st.r, -s.sterzo.angolo_massimo, s.sterzo.angolo_massimo) - d);
+    const double persa = std::clamp((std::abs(coda) / std::atan(s.gomme.deriva_picco) - (semiassi ? CODA_SEMIASSI : CODA_PERSA)) / 0.5, 0.0, 1.0);
+    d += persa * (std::clamp(direzione - CORREGGE * st.r, -s.sterzo.angolo_massimo, s.sterzo.angolo_massimo) - d);
     const double peso = a_.sterzo * std::clamp((st.u - 1.0) / 3.0, 0.0, 1.0);
     return diretto * (1.0 - peso) + d * peso;
 }
@@ -167,7 +171,9 @@ Comandi Pilota::traduci(const ComandiGiocatore& g, const Veicolo& auto_, double 
     c.frizione = g.frizione;
     if (manuale && a_.frizione_automatica) {
         c.frizione = std::max(g.frizione, frizione(g.gas, auto_));
-        if (st.cambiata > 0.0) c.gas = 0.0;   // si alza il piede fra una marcia e l'altra
+        // Fra una marcia e l'altra si alza il piede. Scalando invece si fa la doppietta: un colpo di gas porta il motore
+        // ai giri che troverà, se no la frizione li chiede alle ruote e in curva la coda parte
+        if (st.cambiata > 0.0) c.gas = std::clamp((std::min(auto_.omega_motrici() * auto_.rapporto(st.marcia), auto_.scheda().motore.omega_massimo) - st.omega_motore) / DOPPIETTA, 0.0, 1.0);
         c.avviamento = !st.acceso;
     }
     return c;

@@ -12,7 +12,7 @@ namespace {
 
 const std::string DATI = OCTANE_DATI;
 constexpr int W = LARGHEZZA_TELA, FASCIA = 36, CX = 480, CY = 214;       // il centro del pad disegnato
-constexpr int RIGA = 17, PRIMA = 58;                                      // la tabella delle azioni
+constexpr int RIGA = 15, PRIMA = 58;                                      // la tabella delle azioni
 constexpr const char* PAGINE[] = {"IL PAD", "CHI FA COSA", "REGOLAZIONI"};
 constexpr const char* BOTTONI_NOMI[] = {"PROFILO", "TARA LE LEVE", "INSEGNA I TASTI", "PROVA A VIBRARE", "TORNA DI SERIE", "ESPORTA", "ALTRO PAD"};
 constexpr const char* BOTTONI_SPIEGA[] = {"SU E GIÙ CAMBIA PRESET: DISPOSIZIONE, NOMI DEI TASTI E REGOLAZIONI. LA TARATURA RESTA",

@@ -216,6 +216,8 @@ Fine guida(Finestra& f, Postazione& m, Suono& suono, Guida& g, Partita* partita 
             if (l.scatta(Azione::vista)) g.cambia_inquadratura();
             if (l.scatta(Azione::aiuti)) g.cambia_aiuti();
             if (l.scatta(Azione::strumenti)) strumenti = !strumenti;
+            if (l.scatta(Azione::quattro_ruote)) g.leva_quattro_ruote();
+            if (l.scatta(Azione::ridotte)) g.leva_ridotte();
             if (l.scatta(Azione::da_sola)) automatico = !automatico;
             if (l.scatta(Azione::soccorso)) g.soccorso();
             if (automatico) { const int leva = c.cambio; c = g.pilota_automatico(27.0), c.cambio = leva; }
@@ -324,6 +326,8 @@ Fine corri(Finestra& f, Postazione& m, Suono& suono, GaraPasso& gara, const std:
             if (l.scatta(Azione::vista)) g.cambia_inquadratura();
             if (l.scatta(Azione::aiuti)) g.cambia_aiuti();
             if (l.scatta(Azione::strumenti)) strumenti = !strumenti;
+            if (l.scatta(Azione::quattro_ruote)) g.leva_quattro_ruote();
+            if (l.scatta(Azione::ridotte)) g.leva_ridotte();
             if (l.scatta(Azione::soccorso)) gara.soccorso();
             if (l.scatta(Azione::comandi)) voce = Pausa::Voce::comandi;
             else if (l.scatta(Azione::pausa) || m.periferiche.perso()) ferma(true);

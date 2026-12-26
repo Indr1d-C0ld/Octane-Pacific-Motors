@@ -25,6 +25,10 @@ public:
         double volante = 0;             // rad, + a sinistra
         int marcia = 1;
         bool automatico = false;
+        bool ad_aria = false;           // `acqua` è la temperatura delle teste
+        bool turbo = false;             // `soffio` 0..1: a metà del manometro c'è l'aria di fuori, a sinistra il vuoto, a destra la spinta
+        double soffio = 0, miscela = -1;   // miscela 0..1, negativa se quel turbo non la vuole
+        int riduttore = -1;             // 0 due ruote motrici, 1 quattro, 2 ridotte; negativo se la leva non c'è
         float oscilla = 0;              // rad: i dadi appesi allo specchietto
         std::string sinistra, centro, destra;   // la riga in basso
     };
@@ -39,9 +43,10 @@ public:
     Rettangolo specchio{700, 56, 186, 54};      // il vetro dello specchietto
 
 private:
-    enum class Tipo : std::uint8_t { velocita, giri, benzina, acqua, olio, ampere, orologio };
+    enum class Tipo : std::uint8_t { velocita, giri, benzina, acqua, olio, ampere, orologio, soffio };
     // `largo` maggiore di zero: non è tondo, è un nastro largo due volte tanto. `fondo`: nero, chiaro, cono (nero con il centro d'argento)
-    struct Strumento { Tipo tipo; int x, y, r; double massimo; int largo = 0; std::string fondo = "nero"; bool incassato = false; };
+    struct Strumento { Tipo tipo; int x, y, r; double massimo; int largo = 0; std::string fondo = "nero"; bool incassato = false, tamburo = false; };
+    struct Spia { int x, y; std::string che; };   // per ora: miscela
     struct Tastiera { Rettangolo r; std::vector<std::string> tasti; bool cambio; };   // una colonna di pulsanti; quella del cambio accende la marcia
     struct Vetro { std::vector<Punto2> contorno; std::string cornice; float spessore; };
 
@@ -50,12 +55,14 @@ private:
     void quadrante(Tela& t, const Strumento& s, const Carattere& c) const;
     void statuetta(Tela& t, float oscilla) const;
     void nastro(Tela& t, const Strumento& s, const Carattere& c) const;
+    void tamburo(Tela& t, const Strumento& s, double mph) const;
     static double angolo(const Strumento& s, double frazione);
     static int margine(const Strumento& s);     // fra il bordo di un nastro e la prima tacca
 
     std::vector<Vetro> vetri_;
     std::vector<Strumento> strumenti_;
     std::vector<Tastiera> tastiere_;
+    std::vector<Spia> spie_;
     std::vector<std::vector<Punto2>> cupole_;   // le gobbe della plancia che sporgono davanti al parabrezza
     Rettangolo gruppo_{}, cassetto_{}, radio_{};
     std::string plancia_ = "nero", gruppo_materia_ = "nero", corona_ = "nero", razze_materia_ = "cromo", stemma_ = "V8", scritta_;
@@ -64,10 +71,10 @@ private:
     int statuina_x_ = 640;                      // dove sta, sul bordo alto della plancia
     float razze_giro_ = 0;                      // rad
     float volante_schiaccia_ = 0;               // 0 tondo; 0,15 squadrato, più basso che largo del 15%
-    Punto2 leva_{0, 0};
+    Punto2 leva_{0, 0}, riduttore_{0, 0};       // la seconda è quella dei fuoristrada
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
     std::string dadi_, pomello_ = "bianco", statuina_;   // appesi, in cima alla leva, sulla plancia; vuoto: niente
-    bool clacson_ = false, specchio_in_piedi_ = false, scoperta_ = false, capote_su_ = false;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
+    bool clacson_ = false, specchio_in_piedi_ = false, scoperta_ = false, capote_su_ = false, manovella_ = true;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;
     mutable std::unique_ptr<std::array<Tela, 2>> scure_;   // di notte si dipinge prima qui: tutto, e tutto meno quello che sta davanti ai quadranti

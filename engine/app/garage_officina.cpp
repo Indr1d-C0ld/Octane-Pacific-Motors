@@ -58,7 +58,7 @@ int Garage::varianti() const {
         case Genere::taratura: return t.catalogo.tarature[i].scatti();
         case Genere::stile: return static_cast<int>(t.catalogo.stili[i].scelte.size());
         case Genere::vernice: return static_cast<int>(t.modello.colori.size());
-        case Genere::benzina: return 2;
+        case Genere::benzina: return auto_().scheda(auto_().montati).liquidi.miscela > 0 ? 3 : 2;
         default: return 1;
     }
 }
@@ -183,7 +183,7 @@ void Garage::compra() {
             break;
         }
         case Genere::guasto: e = partita_.aggiusta(qui().id), fatto = "RIPARATO"; break;
-        case Genere::benzina: e = partita_.rifornisci(variante_ == 0 ? 20.0 : 1e3), fatto = "RIFORNITA"; break;
+        case Genere::benzina: e = variante_ == 2 ? partita_.rabbocca() : partita_.rifornisci(variante_ == 0 ? 20.0 : 1e3), fatto = "RIFORNITA"; break;
     }
     if (e == Conto::pochi_soldi) return avvisa("NON BASTANO I SOLDI: DAL PIAZZALE SI PUÒ LAVORARE", true);
     if (e == Conto::non_va) return avvisa("NON SI MONTA: SERVE " + serve, true);
@@ -379,6 +379,11 @@ void Garage::disegna_officina(Tela& t) {
             if (const Difetto* d = Usato::di(tipo.id).trova(qui().id)) scelta = "DA RIPARARE", testo = d->testo, costa(d->costo);
             break;
         case Genere::benzina:
+            if (variante_ == 2) {
+                scelta = "MISCELA DEL TURBO", testo = "Acqua distillata, metanolo e un anticorrosivo: ce ne sono " + numero(e.miscela, 1) + " litri su " + numero(e.scheda(e.montati).liquidi.miscela, 1) + ". Quando finisce, la valvola chiude e il turbo non spinge.";
+                costa(partita_.prezzo_miscela());
+                break;
+            }
             scelta = variante_ == 0 ? "20 LITRI" : "IL PIENO";
             testo = "Nel serbatoio ci sono " + numero(e.benzina, 1) + " litri su " + numero(e.serbatoio()) + ". Costa 29,9 centesimi al gallone, come dice l'insegna.";
             costa(partita_.prezzo_benzina(variante_ == 0 ? 20.0 : 1e3));

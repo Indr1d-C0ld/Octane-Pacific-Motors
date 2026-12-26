@@ -32,6 +32,7 @@ struct Allestimento {
     std::string colore;                                        // vuoto: quello di listino
     std::array<double, 2> ribasso{0, 0};                       // m, davanti e dietro: di quanto la cassa sta più bassa del disegno
     double benzina = -1;                                       // litri; negativo: il pieno
+    double miscela = -1;                                       // litri di quella del turbo, per chi la vuole; negativo: il pieno
     std::array<double, SPIGOLI> ammaccatura{};
     std::array<double, 2> storta{};
     Voce voce;
@@ -66,6 +67,7 @@ public:
     std::string id;
     Voce voce;
     int cerchi = 0;                                            // il disegno delle ruote nei fogli
+    bool quattro_ruote = false, ridotte = false;               // le leve del riduttore, dove chi guida le ha lasciate
     bool capote = false;                                       // alzata; vale solo per le scoperte
     ModelloAuto modello;
     std::array<double, 2> ribasso{0, 0};
@@ -147,6 +149,8 @@ public:
     void cambia_inquadratura() { vista_ = static_cast<Inquadratura>((static_cast<int>(vista_) + 1) % static_cast<int>(Inquadratura::N)); }
     void inquadra(Inquadratura v) { vista_ = v; }
     void cambia_aiuti();
+    void leva_quattro_ruote();                                // chi non ha il riduttore se lo sente dire
+    void leva_ridotte();
     void soccorso();                                          // l'auto torna in corsia, ferma e riparata
     const char* nome_aiuti() const;
     const Palette& palette() const { return palette_; }
@@ -235,7 +239,8 @@ private:
 
     double resto_ = 0, tempo_ = 0;
     bool danni_restano_ = false;
-    std::string annuncio_;
+    std::string annuncio_, avvisa_leva_;
+    double leva_da_ = 99;                                      // s dall'ultima mossa alle leve del riduttore
     std::optional<Sguardo> dal_ciglio_;                       // chi insegue si ferma lì, quando l'auto va di sotto
     float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
     Immagine cofano_;                                          // quello che si vede oltre il parabrezza, dal posto di guida

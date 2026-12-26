@@ -1523,7 +1523,7 @@ ponte = 3.21
 trazione = "anteriore"
 
 [auto.misure]
-massa_lb = 4500
+massa_lb = 4660
 passo_in = 119.0
 lunghezza_in = 211.0
 larghezza_in = 78.5
@@ -1535,10 +1535,10 @@ freni = "tamburi 11 in"
 sospensioni = "barre di torsione davanti, assale a trave su balestre monolama dietro"
 
 [auto.prove]
-da_0_a_60_s = 7.5
-quarto_miglio_s = 16.4
-quarto_miglio_mph = 93
-prova_di = "prova d'epoca, riportata da fonte secondaria"
+da_0_a_60_s = 8.6
+quarto_miglio_s = 16.7
+quarto_miglio_mph = 88
+prova_di = "Car and Driver, novembre 1965"
 
 [auto.mercato]
 prezzo_nuovo_usd = 4617
@@ -1587,9 +1587,9 @@ testo = "Vinci una gara con la pioggia senza mai superare 10 gradi di derapata c
 
 [auto.fonti]
 tecnica = "B"
-prove = "B"
+prove = "A"
 link = ["https://over-drive-magazine.com/2026/06/10/1966-oldsmobile-toronado-fact-sheet/", "https://hagerty.com/media/?p=149801", "https://en.wikipedia.com/wiki/67_X"]
-note = "Altre prove: 8,6 e 9,1 s sullo 0-60. Massa circa 4500 (altrove 4650 e oltre). Prezzo non confermato (C)."
+note = "In gioco con 4660 lb (Car Life 2/1966). I 7,5 s e i 16,4 s a 93 del progetto non stanno in nessuna delle quattro prove lette: Car Life 8,9 s, Motor Trend 9,5 s, Cars 9,0 s. Altre prove: 8,6 e 9,1 s sullo 0-60. Prezzo non confermato (C)."
 
 [[auto]]
 id = "shelby_cobra_427_1966"
@@ -1712,7 +1712,7 @@ ponte = 3.50
 trazione = "integrale"
 
 [auto.misure]
-massa_lb = 3400
+massa_lb = 3411
 passo_in = 92.0
 lunghezza_in = 152.1
 larghezza_in = 68.0
@@ -1772,7 +1772,7 @@ testo = "Raggiungi la miniera abbandonata in cima alla collina usando il ridutto
 tecnica = "B"
 prove = "C"
 link = ["https://over-drive-magazine.com/2023/06/02/1966-ford-bronco-fact-sheet/", "https://auto.howstuffworks.com/1966-1977-ford-bronco.htm"]
-note = "La scheda dà per il V8 un ponte 2,80; qui è scelto 3,50 (C), più comune sugli esemplari. Massa, altezza, carreggiate, freni posteriori e prezzo (base circa 2195 più V8 da 106) stimati."
+note = "In gioco con 1547 kg in ordine di marcia, stimati dai 3277 lb del sei cilindri pesato da Car Life. Nessuna prova d'epoca del V8 trovata: la versione a sei cilindri nella simulazione è un po' più svelta delle riviste. La scheda dà per il V8 un ponte 2,80; qui è scelto 3,50 (C), più comune sugli esemplari. Massa, altezza, carreggiate, freni posteriori e prezzo (base circa 2195 più V8 da 106) stimati."
 
 [[auto]]
 id = "meyers_manx_1966"

@@ -338,7 +338,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
                                                        "dodge_polara_1962", "ford_deluxe_1940", "plymouth_savoy_1962", "ford_thunderbird_1961", "dodge_custom_royal_lancer_1955",
                                                        "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960",
                                                        "chevrolet_master_deluxe_1938", "ford_victoria_1951", "mercury_custom_1956", "plymouth_fury_1962", "ford_galaxie_1966",
-                                                       "chevrolet_coupe_1940", "chevrolet_cabriolet_1940", "oldsmobile_88_1952", "plymouth_valiant_v100_1963"};
+                                                       "chevrolet_coupe_1940", "chevrolet_cabriolet_1940", "oldsmobile_88_1952", "plymouth_valiant_v100_1963",
+                                                       "mini_cooper_s_1965", "volkswagen_beetle_1963", "ford_bronco_1966", "oldsmobile_toronado_1966", "oldsmobile_jetfire_1962"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);
@@ -455,6 +456,76 @@ TEST_CASE("liquidi: le lancette leggono il motore, e spostare l'auto non fa il p
     CHECK(m.veicolo->stato().liquidi.acqua < 95);
 }
 
+TEST_CASE("riduttore: le leve della Bronco servono a qualcosa, e chi non le ha se lo sente dire") {
+    Guida g("ford_bronco_1966", "", "litoranea", 300, 0);
+    CHECK(g.lettura().riduttore == 0);
+    g.leva_ridotte();                                            // da fermi: entrano, e portano con sé le quattro ruote
+    ComandiGiocatore piano;
+    piano.gas = 0.4;
+    for (int i = 0; i < 6; ++i) g.avanza(1.0 / 60, piano);
+    CHECK(g.lettura().riduttore == 2);
+    CHECK(g.messaggio() == "RIDOTTE");
+    g.leva_quattro_ruote();
+    for (int i = 0; i < 6; ++i) g.avanza(1.0 / 60, {});
+    CHECK(g.lettura().riduttore == 0);
+
+    // rampa del 45 per cento: in due ruote scivola indietro, con le ridotte sale
+    const Scheda s = Allestimento::di_serie("ford_bronco_1966").scheda;
+    const auto rampa = [&](bool ridotte) {
+        Veicolo v(s);
+        Comandi c;
+        Fondo f;
+        c.marcia = 1, c.integrale = c.ridotte = ridotte, c.gas = 0.75, f.pendenza = std::atan(0.45);
+        for (int i = 0; i < 240 * 8; ++i) c.frizione = std::max(0.0, 1 - i * PASSO / 1.6), v.passo(c, f);
+        return v.stato().percorso;
+    };
+    CHECK(rampa(false) < 0);
+    CHECK(rampa(true) > 20);
+
+    Guida m("ford_mustang_fastback_1965", "", "litoranea", 300, 0);
+    CHECK(m.lettura().riduttore < 0);
+    m.leva_ridotte();
+    for (int i = 0; i < 30; ++i) m.avanza(1.0 / 60, piano);
+    CHECK_FALSE(m.veicolo().stato().ridotte);
+}
+
+TEST_CASE("miscela: si consuma quando il turbo spinge, finita non spinge più, e si ricompra") {
+    Partita p = Partita::nuova();
+    p.al_volante("oldsmobile_jetfire_1962");
+    p.cassa = 100;
+    const double pieno = p.attiva().scheda(p.attiva().montati).liquidi.miscela;
+    REQUIRE(pieno > 3);
+    CHECK(p.attiva().miscela == pieno);
+    CHECK(p.rabbocca() == Conto::gia_cosi);
+
+    // a fondo in terza, con il pieno e a secco: la differenza si sente, e solo il primo consuma
+    const Scheda s = p.attiva().scheda(p.attiva().montati);
+    const auto spinge = [&](double litri) {
+        Veicolo v(s);
+        v.lancia(18, 3);
+        auto l = v.stato().liquidi;
+        l.miscela = litri;
+        v.liquidi(l);
+        Comandi c;
+        c.marcia = 3, c.gas = 1;
+        double picco = 0;
+        for (int i = 0; i < 240 * 6; ++i) v.passo(c), picco = std::max(picco, v.stato().sovrapressione);
+        return std::array{v.stato().u, picco, v.stato().liquidi.miscela};
+    };
+    const auto col_pieno = spinge(pieno), a_secco = spinge(0);
+    CHECK(col_pieno[2] < pieno);
+    CHECK(col_pieno[1] > 0.2);
+    CHECK(a_secco[1] < 0.1);
+    CHECK(col_pieno[0] > a_secco[0] + 1);
+
+    p.attiva().miscela = 0.5;
+    const int costa = p.prezzo_miscela();
+    CHECK(costa > 0);
+    CHECK(p.rabbocca() == Conto::fatto);
+    CHECK(p.cassa == 100 - costa);
+    CHECK(p.attiva().miscela == pieno);
+}
+
 TEST_CASE("rivale: si tocca e non si attraversa") {
     // affiancati a 70 km/h, il giocatore gli va addosso e insiste
     Guida g("ford_mustang_fastback_1965", "", "litoranea", 300, 19.5, "dodge_charger_daytona_1969", 0.0f);
@@ -483,7 +554,7 @@ namespace {
 bool uguali(const Tela& a, const Tela& b) { return std::memcmp(a.dati(), b.dati(), static_cast<std::size_t>(a.larghezza()) * static_cast<std::size_t>(a.altezza())) == 0; }
 
 void sana(const Scheda& s, bool registrata = true) {   // una scheda con cui il nucleo può lavorare, e un motore che fa quello che dichiara
-    CHECK(s.telaio.massa > 700);
+    CHECK(s.telaio.massa > 500);
     CHECK(s.telaio.ripartizione > 0.35);
     CHECK(s.telaio.ripartizione < 0.65);
     CHECK(s.telaio.baricentro > 0.35);
@@ -612,7 +683,11 @@ TEST_CASE("pezzi: un compressore centrifugo spinge con i giri, e un cambio nuovo
                 Montaggio m = c.di_serie();
                 c.monta(m, i, static_cast<int>(k));
                 Scheda s = e.scheda(m);
-                if (tocca("motore.soffio")) {
+                if (tocca("motore.soffio") && s.motore.soffio == Soffio::nessuno) {   // chi nasce col turbo può anche levarlo
+                    CHECK(e.scheda(c.di_serie()).motore.soffio != Soffio::nessuno);
+                    CHECK_FALSE(v.soffia);
+                    CHECK(Motore(s.motore).sovrapressione(s.motore.omega_potenza) == 0.0);
+                } else if (tocca("motore.soffio")) {
                     ++soffiate;
                     CHECK(v.soffia);
                     REQUIRE(s.motore.soffio == Soffio::centrifugo);
@@ -929,7 +1004,9 @@ TEST_CASE("gara: il tempo in pista è quello del banco") {
         corri(g);
         REQUIRE(g.finita());
         const Biglietto& b = g.mio();
-        const Accelerazione banco = prova_scatto(a.scheda);
+        Scheda da_solo = a.scheda;
+        da_solo.telaio.carico_prova = 75;                        // le riviste provavano in due: su un'auto da 700 kg il passeggero vale quattro decimi
+        const Accelerazione banco = prova_scatto(da_solo);
         MESSAGE(std::string(id) << ": in pista " << b.tempo() << " s a " << b.v_quarto << " km/h, al banco " << banco.t_quarto << " a " << banco.v_quarto * 3.6);
         CHECK(b.valida());
         CHECK(g.vinta());

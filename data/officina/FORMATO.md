@@ -41,7 +41,7 @@ scelte = [
 - `era = [...]`: come si chiamava nei salvataggi di prima.
 - `ribasso = [davanti, dietro]`: millimetri di cui scende la cassa. Si vede in garage e in strada; un numero negativo la alza.
 - `ruote = n`: il disegno del cerchio, fra le `[[altra_ruota]]` della [carrozzeria](../modelli/FORMATO.md).
-- `soffia = true`: un compressore, che si sente. Se è un centrifugo la scheda deve saperlo, perché a bassi giri non spinge: `cambia` comincia con `"motore.soffio = centrifugo"`, `"motore.sovrapressione_bar = 0.34"` e `"motore.soffio_pieno_giri = 3000"`, il regime da cui la pressione è piena. Con la puleggia variabile dei McCulloch sono circa 3.000 giri, con quella fissa dei Paxton circa 4.000.
+- `soffia = true`: un compressore, che si sente. Se è un centrifugo la scheda deve saperlo, perché a bassi giri non spinge: `cambia` comincia con `"motore.soffio = centrifugo"`, `"motore.sovrapressione_bar = 0.34"` e `"motore.soffio_pieno_giri = 3000"`, il regime da cui la pressione è piena. Con la puleggia variabile dei McCulloch sono circa 3.000 giri, con quella fissa dei Paxton circa 4.000. Con `"motore.soffio = turbo"` contano anche `motore.soffio_giri` e `motore.ritardo_soffio_s`; se il turbo vuole la miscela d'acqua e metanolo, `liquidi.miscela_l` dice quanta ne porta, e si ricompra alla voce BENZINA.
 - Un pezzo che cambia `trasmissione.tipo` o `trasmissione.rapporti` riporta la partenza in prima. Se il cambio nuovo si muove in seconda, come il Ford-O-Matic, si aggiunge in fondo `"trasmissione.parte_in = 2"`.
 - `motore = "mopar_426"`: la scelta è un altro motore, con il suo disegno in sezione. `presa` è il disegno dell'aspirazione che ha di serie. Se accende in un altro ordine, o ha un altro numero di cilindri, `scoppi` lo dice: cambia la voce.
 - `figura`: il disegno sul motore del banco prova. Anche la scelta di serie può averne uno.
@@ -65,6 +65,7 @@ testo = "…"
 curve = [{ campo = "motore.resa", ottimo = 9, perdita = 0.0015 }]
 ```
 
+- Con i semiassi oscillanti conta anche `sospensioni_post.campanatura_gradi`: 10 mm di assetto dietro valgono circa un grado. Una compensatrice la porta verso il negativo e calma la coda quando si toglie il gas in curva.
 - `curve`: il campo si moltiplica per 1 − `perdita` × (x − `ottimo`)². L'ottimo si sposta con i pezzi montati (`sposta`). Di serie il fattore vale 1, quindi una scheda di fabbrica resta la scheda di fabbrica.
 - `cambia`: per le tarature senza un punto giusto, di quanto cambia un campo a ogni unità di scarto (pressione delle gomme, altezza, ripartizione della frenata).
 - `posizioni = ["FORO DAVANTI", "FORO DIETRO"]`: se le posizioni sono poche e hanno un nome.
@@ -147,7 +148,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 26/12/2026. Le quarantadue auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 26/12/2026. Quarantotto auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -193,6 +194,12 @@ Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 26/12/2026
 | Plymouth Fury 1962 | 154 → 407 | 1545 → 1448 | 11,2 → 5,8 | 17,48 → 13,22 | 130 → 182 | 183 → 257 | 52,9 → 46,4 | 0,64 → 0,82 |
 | Fairlane 500 Hi-Po 1964 | 198 → 450 | 1440 → 1369 | 8,6 → 4,8 | 15,92 → 12,46 | 141 → 188 | 198 → 263 | 51,8 → 49,2 | 0,68 → 0,90 |
 | Galaxie 7-Litre 1966 | 280 → 625 | 1868 → 1639 | 8,6 → 4,9 | 15,93 → 12,41 | 144 → 194 | 188 → 266 | 51,5 → 41,4 | 0,67 → 0,81 |
+| Maggiolino 1963 | 34 → 124 | 740 → 675 | 30,4 → 7,0 | 22,75 → 14,73 | 91 → 146 | 118 → 188 | 47,2 → 43,5 | 0,65 → 0,77 |
+| Porsche 356B Super 1960 | 75 → 166 | 935 → 857 | 13,5 → 6,3 | 18,52 → 14,03 | 119 → 156 | 166 → 194 | 56,7 → 56,0 | 0,66 → 0,77 |
+| Mini Cooper S 1965 | 73 → 181 | 698 → 600 | 12,1 → 6,0 | 18,07 → 13,69 | 121 → 173 | 158 → 220 | 49,5 → 41,8 | 0,73 → 0,93 |
+| Toronado 1966 | 250 → 472 | 2114 → 1931 | 9,8 → 5,7 | 16,67 → 13,38 | 138 → 176 | 200 → 253 | 51,0 → 47,2 | 0,69 → 0,84 |
+| Jetfire 1962 | 157 → 367 | 1297 → 1173 | 9,9 → 4,7 | 16,80 → 12,63 | 134 → 184 | 174 → 258 | 49,4 → 45,6 | 0,68 → 0,83 |
+| Bronco Wagon 1966 | 152 → 357 | 1547 → 1405 | 11,8 → 5,6 | 18,11 → 13,32 | 117 → 162 | 163 → 222 | 57,6 → 52,8 | 0,67 → 0,83 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

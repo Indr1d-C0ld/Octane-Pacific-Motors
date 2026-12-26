@@ -8,6 +8,7 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `occhio = [avanti, sinistra, alto]` | metri, spostamento rispetto agli occhi calcolati dalla sagoma dell'auto |
 | `specchio = [x, y, w, h]` | il vetro dello specchietto interno |
 | `specchio_in_piedi` | facoltativo, `true`: non pende dal tetto, sta su un gambo che poggia sulla plancia (Corvette 1956) |
+| `manovella` | facoltativo, `false`: sulla porta non c'è la manovella, perché i vetri scorrono |
 | `scoperta` | facoltativo, `true`: sopra il parabrezza e ai lati si vede il cielo; con la capote alzata si vede la tela con le sue centine. Lo specchietto pende dal bordo del parabrezza |
 | `esterno = [x, y, raggio]` | specchietto tondo sulla porta; se manca non c'è |
 | `plancia` | `nero` (vinile a buccia) o `vernice` (lamiera del colore dell'auto) |
@@ -31,7 +32,12 @@ Una voce o un valore sconosciuti fermano il caricamento del catalogo.
 
 `[[vetro]]`: `punti`, ciascuno `[x, y]` o `[x, y, raggio]` per smussare l'angolo, `cornice` (`cromo`, `nero`, `vernice`), `spessore`. Dai vetri si vede il mondo. Almeno uno.
 
-`[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri, come un contagiri aggiunto; con `incassato = true` no: è l'orologio nel cassetto o nello scudo del passeggero. `fondo` è `nero`, `chiaro` o `cono` (nero con il centro d'argento). Con `largo` lo strumento non è tondo: è un nastro orizzontale, largo due volte tanto. Il contagiri si mette solo se quell'auto l'aveva.
+`[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`, `soffio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri, come un contagiri aggiunto; con `incassato = true` no: è l'orologio nel cassetto o nello scudo del passeggero. `fondo` è `nero`, `chiaro` o `cono` (nero con il centro d'argento). Con `largo` lo strumento non è tondo: è un nastro orizzontale, largo due volte tanto. Il contagiri si mette solo se quell'auto l'aveva.
+Con `tamburo = true` e `largo` il tachimetro è un cilindro coi numeri che gira dietro a una finestra, come sulla Toronado. `soffio` è il manometro del turbo: a metà c'è l'aria di fuori, a sinistra il vuoto, a destra la spinta. Su un motore ad aria `acqua` segna la temperatura delle teste.
+
+`[[spia]]`: una gemma rossa in `x`, `y`; `che = "miscela"` si accende quando nel serbatoio del turbo ne resta meno del 15%.
+
+`riduttore = [x, y]`, accanto a `leva`: la leva corta dei fuoristrada, che segna 2H, 4H e 4L.
 
 `[[tastiera]]`: `posto = [x, y, w, h]` e `tasti`, una colonna di pulsanti. Con `cambio = true` si accende il tasto della marcia: è la leva delle Chrysler a pulsanti.
 

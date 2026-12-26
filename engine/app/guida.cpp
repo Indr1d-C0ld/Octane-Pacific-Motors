@@ -134,6 +134,11 @@ Mezzo::Mezzo(const Allestimento& a, const Percorso& p, const Luogo& bordi, float
         l.benzina = std::min(a.benzina, a.scheda.liquidi.serbatoio);
         veicolo->liquidi(l);
     }
+    if (a.miscela >= 0) {
+        StatoLiquidi l = veicolo->stato().liquidi;
+        l.miscela = std::min(a.miscela, a.scheda.liquidi.miscela);
+        veicolo->liquidi(l);
+    }
     veicolo->danni(a.ammaccatura, a.storta);
 }
 
@@ -150,7 +155,7 @@ void Mezzo::colloca(float s, double velocita, bool officina) {
     const std::array<double, 4> caldi{ruote[0].freno, ruote[1].freno, ruote[2].freno, ruote[3].freno};
     veicolo = std::make_unique<Veicolo>(veicolo->scheda());   // nasce caldo e con il pieno
     StatoLiquidi ora = officina ? veicolo->stato().liquidi : prima;
-    if (officina) ora.benzina = std::min(ora.benzina, std::max(prima.benzina, 10.0));
+    if (officina) ora.benzina = std::min(ora.benzina, std::max(prima.benzina, 10.0)), ora.miscela = prima.miscela;
     veicolo->liquidi(ora);
     if (!officina) veicolo->danni(lamiera, storta), veicolo->freni(caldi);
     pilota = Pilota(pilota.aiuti()), in_linea = false, di_sotto = false, cade = 0;
@@ -167,6 +172,7 @@ void Mezzo::colloca(float s, double velocita, bool officina) {
 
 void Mezzo::passo(ComandiGiocatore& comandi) {
     const Fondo f = fondo();
+    comandi.integrale = comandi.integrale || quattro_ruote, comandi.ridotte = comandi.ridotte || ridotte;
     ultimi = in_linea ? alla_linea(comandi) : pilota.traduci(comandi, *veicolo, PASSO, f);
     comandi.cambio = 0;   // la leva si muove una volta sola
     veicolo->passo(ultimi, f, barriere());
@@ -351,7 +357,7 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
 }
 
 void Guida::avanza(double dt, const ComandiGiocatore& g) {
-    resto_ += dt, tempo_ += dt;
+    resto_ += dt, tempo_ += dt, leva_da_ += dt;
     ComandiGiocatore miei = g, suoi;
     if (rivale_ && !direttore_) {   // resta in vista: tira se è vicino, aspetta se è lontano. Guida con gli stessi comandi e la stessa fisica del giocatore
         const double u = io_.veicolo->stato().u;
@@ -718,6 +724,11 @@ std::string Guida::messaggio() const {
     if (!annuncio_.empty()) return annuncio_;
     if (st.liquidi.benzina <= 0) return legenda_->testo("SENZA BENZINA: SOCCORSO CON {soccorso}");
     if (st.liquidi.bolle) return "L'ACQUA BOLLE";
+    if (io_.veicolo->scheda().liquidi.acqua <= 0 && st.liquidi.acqua > 230) return "TESTE ROVENTI: ALZA IL PIEDE";
+    if (leva_da_ < 2.2) return avvisa_leva_;
+    if (io_.ridotte && !st.ridotte) return "RIDOTTE: FERMATI PER INNESTARLE";
+    if (!io_.ridotte && st.ridotte) return "RIDOTTE: FERMATI PER TOGLIERLE";
+    if (io_.veicolo->scheda().liquidi.miscela > 0 && st.liquidi.miscela <= 0) return "MISCELA FINITA: IL TURBO NON SPINGE";
     if (const auto& u = st.urto; u.urti > 0 && u.libera < 3.0) {   // per tre secondi la riga racconta il colpo
         const double lamiera = *std::max_element(u.ammaccatura.begin(), u.ammaccatura.end());
         std::snprintf(b, sizeof b, "%s %.0f KM/H  %.1f G  LAMIERA %.0f CM", u.sfondata >= 0 ? "GUARDRAIL SFONDATO" : "URTO", u.velocita * 3.6, u.picco_g, lamiera * 100);
@@ -742,6 +753,7 @@ QuadroSonoro Guida::suono() const {
             stride = std::max(stride, std::clamp((r.impegno - 0.92) * 1.6, 0.0, 1.0) * std::clamp(striscia / 3, 0.0, 1.0));
         }
         a.gomme = stride;
+        if (mo.soffio == Soffio::turbo && mo.sovrapressione > 0) a.turbina = std::clamp(st.sovrapressione / mo.sovrapressione, 0.0, 1.0);
         const V3 p = m.a_terra().t;
         const double dx = static_cast<double>(p.x - g.pos.x), dy = static_cast<double>(p.y - g.pos.y), lontano = std::max(1.0, std::hypot(dx, dy));
         const double riferimento = vista_ == Inquadratura::fianco ? static_cast<double>(luogo_->ripresa().fianco) : 8.5;
@@ -767,7 +779,14 @@ Abitacolo::Lettura Guida::lettura() const {
     Abitacolo::Lettura l;
     l.mph = std::hypot(st.u, st.v) / 0.44704, l.giri = v.giri(), l.rosso = v.scheda().motore.omega_massimo * 30 / PI - 500;
     l.benzina = st.liquidi.benzina / v.scheda().liquidi.serbatoio;
-    l.acqua = std::clamp((st.liquidi.acqua - 38.0) / 83.0, 0.0, 1.0);        // da 100 a 250 °F
+    l.ad_aria = v.scheda().liquidi.acqua <= 0;
+    l.acqua = std::clamp(l.ad_aria ? (st.liquidi.acqua - 60.0) / 200.0 : (st.liquidi.acqua - 38.0) / 83.0, 0.0, 1.0);   // da 100 a 250 °F; le teste ad aria da 60 a 260 °C
+    if (v.scheda().motore.soffio == Soffio::turbo) {                         // il manometro va dal vuoto alla spinta: a metà c'è l'aria di fuori
+        const double piena = std::max(0.05, v.scheda().motore.sovrapressione);
+        l.turbo = true, l.soffio = st.sovrapressione > 0.01 ? 0.5 + 0.45 * std::min(1.0, st.sovrapressione / piena) : 0.08 + 0.42 * std::clamp(st.farfalla, 0.0, 1.0);
+        l.miscela = v.scheda().liquidi.miscela > 0 ? st.liquidi.miscela / v.scheda().liquidi.miscela : -1;
+    }
+    if (v.scheda().trasmissione.trazione == Trazione::integrale) l.riduttore = st.ridotte ? 2 : st.integrale ? 1 : 0;
     l.olio = std::clamp(st.liquidi.pressione_olio / 5.5, 0.0, 1.0);          // da 0 a 80 libbre
     l.ampere = std::clamp(0.36 + l.giri / 9000.0, 0.0, 0.68);                // dal regime: l'impianto elettrico non c'è
     l.volante = st.sterzo * v.scheda().sterzo.rapporto, l.marcia = st.marcia, l.automatico = v.scheda().trasmissione.tipo == TipoCambio::automatico;
@@ -788,6 +807,20 @@ void Guida::soccorso() {
     io_.colloca(std::min(io_.posto.s, percorso_.lunghezza() - 170.0f), 0.0, true);   // un veicolo nuovo: niente ammaccature né ruote storte
     if (danni_restano_) io_.veicolo->danni(lamiera, {});
     camera_dir_ = percorso_.in(io_.posto.s).dir;
+}
+
+void Guida::leva_quattro_ruote() {
+    const bool ha = io_.veicolo->scheda().trasmissione.trazione == Trazione::integrale;
+    if (ha) io_.quattro_ruote = !io_.quattro_ruote;
+    if (ha && !io_.quattro_ruote) io_.ridotte = false;           // le ridotte portano con sé le quattro ruote: togliere queste toglie anche quelle
+    avvisa_leva_ = !ha ? "QUEST'AUTO NON HA LE QUATTRO RUOTE MOTRICI" : io_.quattro_ruote ? "QUATTRO RUOTE MOTRICI" : "DUE RUOTE MOTRICI", leva_da_ = 0;
+}
+
+void Guida::leva_ridotte() {
+    const auto& t = io_.veicolo->scheda().trasmissione;
+    const bool ha = t.trazione == Trazione::integrale && t.ridotte > 1;
+    if (ha) io_.ridotte = !io_.ridotte, io_.quattro_ruote = io_.quattro_ruote || io_.ridotte;
+    avvisa_leva_ = !ha ? "QUEST'AUTO NON HA LE RIDOTTE" : io_.ridotte ? "RIDOTTE" : "MARCE NORMALI", leva_da_ = 0;
 }
 
 void Guida::cambia_aiuti() {

@@ -339,6 +339,7 @@ TEST_CASE("sciolto: comandi a caso in un recinto pieno di barili, niente esplode
     std::vector<std::future<std::string>> f;
     for (const Scheda& s : catalogo())
         f.push_back(std::async(std::launch::async, [&s]() -> std::string {
+            int colpi = 0;   // in tutto: un'auto piccola e poco potente può girare fra i barili senza toccarne uno
             for (unsigned seme = 1; seme <= 4; ++seme) {
                 std::mt19937 caos(seme);
                 const auto caso = [&](double p, double q) { return p + (q - p) * (static_cast<double>(caos()) / 4294967296.0); };
@@ -352,7 +353,6 @@ TEST_CASE("sciolto: comandi a caso in un recinto pieno di barili, niente esplode
                 int id = 1;
                 for (auto [x, y, nx, ny] : {std::array{0.0, 14.0, 0.0, -1.0}, {0.0, -14.0, 0.0, 1.0}, {20.0, 0.0, -1.0, 0.0}, {-20.0, 0.0, 1.0, 0.0}}) recinto.push_back({id++, TipoBarriera::muro, x, y, nx, ny});
                 Comandi g;
-                int colpi = 0;
                 for (int i = 0; i < 240 * 40; ++i) {
                     if (i % 80 == 0) {
                         g.gas = caso(0, 1.4);
@@ -375,8 +375,8 @@ TEST_CASE("sciolto: comandi a caso in un recinto pieno di barili, niente esplode
                     const StatoVeicolo& t = v.stato();
                     if (!std::isfinite(t.x + t.y + t.r + t.rollio) || std::abs(t.r) > 12 || std::hypot(t.u, t.v) > 50 || std::abs(t.x) > 20.6 || std::abs(t.y) > 14.6) return s.id + " seme " + std::to_string(seme) + ": auto persa";
                 }
-                if (colpi == 0) return s.id + " seme " + std::to_string(seme) + ": non ha toccato niente";
             }
+            if (colpi == 0) return s.id + ": non ha toccato niente";
             return {};
         }));
     for (auto& x : f) CHECK(x.get() == "");

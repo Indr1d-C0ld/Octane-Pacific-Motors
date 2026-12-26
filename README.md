@@ -2,7 +2,7 @@
 
 # OCTANE · Pacific Motors
 
-**Quarantasei auto americane dal 1932 al 1969, un'officina per ognuna, cinque strade e quarantasette rivali che vogliono i tuoi soldi e il tuo libretto.**
+**Cinquantadue auto dal 1932 al 1969, quarantanove americane e tre europee, un'officina per ognuna, cinque strade e cinquantatré rivali che vogliono i tuoi soldi e il tuo libretto.**
 
 [![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-c0392b)](LICENSE)
 [![Ultima versione](https://img.shields.io/github/v/release/Indr1d-C0ld/Octane-Pacific-Motors?include_prereleases&label=versione&color=e67e22)](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases)
@@ -17,15 +17,15 @@ Funziona senza rete e **non ha bisogno dei file dei giochi originali**. I testi 
 
 [Scaricare](#scaricare) · [Primo giro](#primo-giro) · [Il gioco](#il-gioco) · [Il parco auto](#il-parco-auto) · [Compilare](#compilare) · [La versione in Python](#la-prima-versione-in-python) · [Licenza](#licenza-e-crediti)
 
-> **In English** · OCTANE is a simulator of classic American cars, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 46 cars, including every car in *Street Rod* I and II, each with its own parts catalogue, interior and used-car quirks, plus 47 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
+> **In English** · OCTANE is a simulator of classic cars on the American coast, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 52 cars, including every car in *Street Rod* I and II, each with its own parts catalogue, interior and used-car quirks, plus 53 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
 
 | | |
 |---|---|
-| Auto | 46, ognuna con scheda tecnica, abitacolo, difetti da usata e stile suoi; altre 74 in progetto. Tutte quelle di Street Rod I e II ci sono |
-| Officina | 980 gruppi di pezzi, 3.610 varianti, 2.528 scelte di stile |
+| Auto | 52, ognuna con scheda tecnica, abitacolo, difetti da usata e stile suoi; altre 68 in progetto. Tutte quelle di Street Rod I e II ci sono |
+| Officina | 1.111 gruppi di pezzi, 4.087 varianti, 2.856 scelte di stile |
 | Dove si corre | Pacific Dragstrip, il Passo, la Collina, l'Acquedotto, il Passo Alto di notte; guida libera sulla Litoranea |
-| Rivali | 47, con ritratto, carattere, auto e classifica diversa per ogni strada |
-| Obiettivi | 1.209, ognuno con la sua icona |
+| Rivali | 53, con ritratto, carattere, auto e classifica diversa per ogni strada |
+| Obiettivi | 1.305, ognuno con la sua icona |
 | Registri | statistiche, diario, scheda di ogni auto, telemetria a confronto |
 | Comandi | tastiera e pad, tutti da cambiare, con 14 profili pronti |
 | Grafica | 960 × 540, 256 colori, sprite in 1.428 vedute per auto |
@@ -43,6 +43,8 @@ I pacchetti sono nella pagina delle [**versioni**](https://github.com/Indr1d-C0l
 sudo apt install ./octane-pacific-motors_0.4.0_amd64.deb
 ```
 
+I pacchetti 0.4.0 hanno 46 auto e 47 rivali. L'ottava ondata, con le quattro ruote motrici, il turbo e le altre novità descritte qui, per ora è nel codice: per averla subito si [compila](#compilare), altrimenti arriva con la prossima versione.
+
 Su Debian il gioco compare fra le applicazioni e si apre anche con `octane-pacific-motors`. Su Windows il programma non è firmato, quindi al primo avvio può comparire l'avviso di SmartScreen.
 
 La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/share/octane` su Linux.
@@ -59,7 +61,7 @@ La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/shar
 
 ## Il gioco
 
-Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, sul [**Passo Alto**](#il-passo-alto) fra la neve e il ghiaccio, oppure in **guida libera** sulla Litoranea. I quarantasette rivali corrono in tutti e cinque i posti. Le auto sono quarantasei, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
+Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, sul [**Passo Alto**](#il-passo-alto) fra la neve e il ghiaccio, oppure in **guida libera** sulla Litoranea. I cinquantatré rivali corrono in tutti e cinque i posti. Le auto sono cinquantadue, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
@@ -118,7 +120,7 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
 - **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo, sulla Collina, all'Acquedotto o sul Passo Alto con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
-- **1.209 obiettivi**: duecentocinquantacinque serie in bronzo, argento, oro e platino, più centottantanove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **1.305 obiettivi**: duecentosettantacinque serie in bronzo, argento, oro e platino, più duecentocinque imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -137,11 +139,11 @@ La partita si salva da sola in `partita.toml`, nella [cartella dei salvataggi](#
 
 ![La partenza alla Pacific Dragstrip: la Mustang e la Daytona sotto l'albero verde](docs/img/pista.png)
 
-Alla Pacific Dragstrip si sfidano quarantasette rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
+Alla Pacific Dragstrip si sfidano cinquantatré rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
 
-![La schermata della sfida: le due auto a confronto, il ritratto di George, la posta; sotto i nomi, una tacca per ognuno dei quarantasette rivali](docs/img/pista_sfida.png)
+![La schermata della sfida: le due auto a confronto, il ritratto di Fergus, la posta; sotto i nomi, una tacca per ognuno dei cinquantatré rivali](docs/img/pista_sfida.png)
 
-![I quarantasette rivali, dal più lento al più veloce](docs/img/piloti.png)
+![I cinquantatré rivali, dal più lento al più veloce](docs/img/piloti.png)
 
 - **I rivali hanno la stessa fisica di chi gioca.** Nel file [`data/piloti.toml`](data/piloti.toml) ci sono solo l'auto, i pezzi montati e la mano: quanto tardano a partire, a quanti giri, quanto sanno dosare il gas.
 - **Nessun aiuto nascosto.** Chi insegue non riceve potenza e chi è in testa non rallenta.
@@ -285,7 +287,7 @@ Milletrecentocinquanta metri di montagna con novanta metri di dislivello, da far
 
 ![La stanza del Passo: la carta della strada di oggi, i tempi di riferimento, chi si sfida](docs/img/passo_sfida.png)
 
-- **Contro il tempo o contro qualcuno.** Da soli si corre contro il tempo della Stradale, una Polara di serie che rifà la strada nello stesso giorno. Gli stessi quarantasette rivali della pista qui sono un'altra classifica: ognuno ha il suo coraggio in curva, le sue frasi di montagna e una colletta al posto della borsa. Si può aggiungere una posta fino a 100 dollari.
+- **Contro il tempo o contro qualcuno.** Da soli si corre contro il tempo della Stradale, una Polara di serie che rifà la strada nello stesso giorno. Gli stessi cinquantatré rivali della pista qui sono un'altra classifica: ognuno ha il suo coraggio in curva, le sue frasi di montagna e una colletta al posto della borsa. Si può aggiungere una posta fino a 100 dollari.
 - **Il via lo danno le braccia.** Quando si abbassano si parte. Chi parte prima paga due secondi.
 - **I rivali guidano davvero**, con la stessa fisica: scelgono la linea, frenano prima dei tornanti, schivano i barili, si mettono in coda se la strada è occupata.
 - **I barili sono oggetti**, non trappole. Quelli rossi sono vuoti e rotolano via; quelli azzurri sono pieni d'acqua, 175 chili, e accartocciano il muso.
@@ -420,11 +422,11 @@ I profili sono preparati sui dati tecnici. Una prova automatica attraversa tutto
 
 ### Il parco auto
 
-Il progetto prevede **120 modelli dal 1923 al 1969**: le quarantasei che si guidano già e altre 74. Le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, sono tutte in gioco, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
+Il progetto prevede **120 modelli dal 1923 al 1969**: le cinquantadue che si guidano già e altre 68. Le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, sono tutte in gioco, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
 
 Per ognuna sono scritti motore e prove su strada, pezzi e trapianti che esistevano davvero, ricambi e tarature, colori e personalizzazioni, prezzo da usata nel 1969, difetti da scoprire prima di comprarla, un rivale con la sua sfida e un'impresa. In tutto oltre mille pezzi di officina e quattrocento difetti.
 
-Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). Le auto arrivano a ondate di sei, ognuna completa in tutto. Le prime sette sono in gioco. La prima: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966. La seconda: Chevrolet Styleline e Oldsmobile 88 del 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 396 1968 e Shelby GT500 1969. La terza, cruiser e pony car: Mercury Monterey 1954, Ford Fairlane 500 e Ford Thunderbird 1957, Dodge Polara 500 1962, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 1967. La quarta, dai due estremi del catalogo: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Ford Thunderbird 1961, Plymouth Savoy 413 Max Wedge 1962, Oldsmobile 4-4-2 1966 e Chevrolet Corvette 427 1968. La quinta: Pontiac Chieftain Silver Streak 1950, con l'otto in linea, Ford Fairlane Victoria 1955, Mercury Monterey 1960, Chevrolet Corvette a iniezione 1961, Ford Torino GT 428 Cobra Jet 1968 e Pontiac Firebird 400 Ram Air 1969. La sesta: Chevrolet Master De Luxe 1938 con le ruote anteriori indipendenti, Ford Custom De Luxe Victoria 1951, Mercury Custom 1956, Plymouth Fury 1962, Ford Fairlane 500 1964 con il 289 da 271 cavalli e Ford Galaxie 500 7-Litre 1966. La settima chiude i conti con i due giochi e ne porta quattro: Chevrolet Master 85 Business Coupe 1940, Oldsmobile Super 88 Club Coupe 1952, Plymouth Valiant V-100 1963 e Chevrolet Special De Luxe Cabriolet 1940, la prima scoperta. La capote si alza e si abbassa in officina, fra le voci di stile: a capote giù si vedono i sedili e chi guida, e dal volante il cielo sta anche sopra la testa.
+Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). Le auto arrivano a ondate di sei, ognuna completa in tutto. Le prime otto sono in gioco. La prima: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966. La seconda: Chevrolet Styleline e Oldsmobile 88 del 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 396 1968 e Shelby GT500 1969. La terza, cruiser e pony car: Mercury Monterey 1954, Ford Fairlane 500 e Ford Thunderbird 1957, Dodge Polara 500 1962, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 1967. La quarta, dai due estremi del catalogo: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Ford Thunderbird 1961, Plymouth Savoy 413 Max Wedge 1962, Oldsmobile 4-4-2 1966 e Chevrolet Corvette 427 1968. La quinta: Pontiac Chieftain Silver Streak 1950, con l'otto in linea, Ford Fairlane Victoria 1955, Mercury Monterey 1960, Chevrolet Corvette a iniezione 1961, Ford Torino GT 428 Cobra Jet 1968 e Pontiac Firebird 400 Ram Air 1969. La sesta: Chevrolet Master De Luxe 1938 con le ruote anteriori indipendenti, Ford Custom De Luxe Victoria 1951, Mercury Custom 1956, Plymouth Fury 1962, Ford Fairlane 500 1964 con il 289 da 271 cavalli e Ford Galaxie 500 7-Litre 1966. La settima chiude i conti con i due giochi e ne porta quattro: Chevrolet Master 85 Business Coupe 1940, Oldsmobile Super 88 Club Coupe 1952, Plymouth Valiant V-100 1963 e Chevrolet Special De Luxe Cabriolet 1940, la prima scoperta. La capote si alza e si abbassa in officina, fra le voci di stile: a capote giù si vedono i sedili e chi guida, e dal volante il cielo sta anche sopra la testa. L'ottava esce dall'elenco dei due giochi e porta le meccaniche che mancavano: Volkswagen Maggiolino 1963 e Porsche 356B Super 1960, con il motore dietro raffreddato ad aria, Austin Mini Cooper S 1965 e Oldsmobile Toronado 1966, che tirano con le ruote davanti, Oldsmobile F-85 Jetfire 1962, turbo e con una miscela da tenere rabboccata, e Ford Bronco Wagon 1966, con quattro ruote motrici e ridotte.
 
 ![Le sei auto della prima ondata sul piazzale al tramonto](docs/img/prima_ondata.png)
 
@@ -440,14 +442,16 @@ Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in
 
 ![Le quattro auto della settima ondata: Master 85, Super 88, Valiant V-100 e la Cabriolet a capote giù](docs/img/settima_ondata.png)
 
-**Le altre 74 sono un progetto e non si guidano ancora**: i loro numeri, di grado B e C, vanno riverificati una per una.
+![Le sei auto dell'ottava ondata: Maggiolino, Porsche 356, Mini Cooper S, Toronado, Jetfire e Bronco](docs/img/ottava_ondata.png)
+
+**Le altre 68 sono un progetto e non si guidano ancora**: i loro numeri, di grado B e C, vanno riverificati una per una.
 
 ### Il suono
 
 Non ci sono registrazioni: il suono si calcola mentre si gioca, dal regime e dal carico che escono dal nucleo.
 
 - **Ogni scoppio parte dal suo cilindro**, nell'ordine d'accensione di quel motore e nel tubo della sua bancata. Il borbottio dei V8 viene da lì: due scoppi di fila finiscono ogni tanto dallo stesso lato.
-- **I pezzi si sentono.** Lo scarico aperto è più forte e più secco, le camme spinte fanno zoppicare il minimo, il compressore fischia.
+- **I pezzi si sentono.** Lo scarico aperto è più forte e più secco, le camme spinte fanno zoppicare il minimo, il compressore fischia, il turbo sibila quando prende giri e la ventola dei motori ad aria copre lo scarico.
 - **Gomme, vento, folla, mare e urti** seguono quello che succede. L'auto rivale si sente dalla sua parte e cambia tono quando passa.
 - Dall'abitacolo lo scarico arriva più cupo. **M** toglie e rimette il suono, ovunque.
 
@@ -462,14 +466,14 @@ engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965
 - quattro ruote indipendenti con gomme che cedono al carico e slittano, motore, frizione, convertitore, differenziale, sospensioni e freni che si scaldano;
 - frizione e convertitore risolti insieme alle ruote a ogni passo: anche con il motore più grosso e il ponte più corto dell'officina un'automatica sale di marcia, senza impuntarsi in prima;
 - una scheda per auto in [`data/auto/`](data/auto/FORMATO.md), con la fonte di ogni valore e il suo grado: documento d'epoca, fonte secondaria o stima;
-- meccaniche diverse, già pronte per le prossime auto del parco: trazione anteriore e integrale con le ridotte, motore dietro con i semiassi oscillanti, turbo che arriva in ritardo, compressore centrifugo, giunto idraulico, raffreddamento ad aria. Il giunto idraulico è già sotto la Oldsmobile del 1949, con le quattro marce della Hydra-Matic, e il compressore centrifugo è fra i pezzi di quindici officine: spinge con il quadrato dei giri, quindi in basso quasi non si sente. Il Ford-O-Matic parte in seconda e scala in prima solo a tavoletta, come quello vero. Le altre meccaniche aspettano la loro auto, e intanto le provano le auto campione in [`engine/test/campioni/`](engine/test/campioni);
+- meccaniche diverse, ognuna sotto la sua auto. Mini e Toronado tirano con le ruote davanti. Il Maggiolino e la Porsche 356 hanno il motore dietro, ad aria, e i semiassi oscillanti: a metà curva il gas non si toglie di colpo. Sulla Bronco le quattro ruote motrici si inseriscono con **T** e le ridotte con **Y**, quasi da fermi. Il turbo della Jetfire arriva in ritardo e beve acqua e metanolo: finita la miscela non spinge più, e la si ricompra in officina. Il giunto idraulico è sotto la Oldsmobile del 1949, con le quattro marce della Hydra-Matic, e il compressore centrifugo è fra i pezzi di quindici officine: spinge con il quadrato dei giri, quindi in basso quasi non si sente. Il Ford-O-Matic parte in seconda e scala in prima solo a tavoletta, come quello vero. Le auto campione per le prove stanno in [`engine/test/campioni/`](engine/test/campioni);
 - serbatoio, temperatura dell'acqua e dell'olio, pressione dell'olio: la Tudor del 1932 bolle se la si tira a lungo d'estate, e a secco il motore si spegne;
-- aiuti alla guida che agiscono su volante, pedali e leva, mai sulla fisica: in Turismo il volante riprende l'auto quando la coda parte;
+- aiuti alla guida che agiscono su volante, pedali e leva, mai sulla fisica: in Turismo il volante riprende l'auto quando la coda parte, scalando il pilota fa la doppietta, e con i semiassi oscillanti controsterza prima;
 - barili che cadono, rotolano e rimbalzano contro il guardrail, ognuno con il suo peso;
 - urti fra auto e contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira. I danni restano finché non la si ripara, e il nucleo sa rimetterli su un'auto ricaricata;
 - un collaudo che rifà le prove su strada delle riviste e scrive lo scarto.
 
-Le schede tecniche complete sono quarantasei: Ford V8 Tudor e Deuce Coupe 1932, Chevrolet Master De Luxe 1938, Chevrolet Master 85, Chevrolet Special De Luxe Cabriolet e Ford De Luxe 1940, Chevrolet Styleline e Oldsmobile 88 1949, Pontiac Silver Streak 1950, Ford Victoria 1951, Oldsmobile Super 88 1952, Mercury Monterey 1954, Chevrolet Bel Air, Ford Fairlane Victoria e Dodge Custom Royal Lancer 1955, Chevrolet Corvette e Mercury Custom 1956, Ford Fairlane 500 e Thunderbird 1957, Chevrolet Impala e Plymouth Belvedere 1958, Mercury Monterey 1960, Plymouth Valiant V-200, Chrysler Imperial, Ford Thunderbird e Chevrolet Corvette a iniezione 1961, Dodge Polara 500, Plymouth Fury e Plymouth Savoy 413 1962, Ford Falcon Futura, Plymouth Valiant V-100 e Chevrolet Corvette Sting Ray 1963, Ford Fairlane 500 Hi-Po 1964, Ford Mustang Fastback 1965, Pontiac GTO, Oldsmobile 4-4-2, Ford Galaxie 500 7-Litre e Dodge Charger 426 Hemi 1966, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 GT 1967, Chevrolet Chevelle SS 396, Corvette 427 e Ford Torino GT 1968, Pontiac Firebird 400, Shelby GT500 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
+Le schede tecniche complete sono cinquantadue: Ford V8 Tudor e Deuce Coupe 1932, Chevrolet Master De Luxe 1938, Chevrolet Master 85, Chevrolet Special De Luxe Cabriolet e Ford De Luxe 1940, Chevrolet Styleline e Oldsmobile 88 1949, Pontiac Silver Streak 1950, Ford Victoria 1951, Oldsmobile Super 88 1952, Mercury Monterey 1954, Chevrolet Bel Air, Ford Fairlane Victoria e Dodge Custom Royal Lancer 1955, Chevrolet Corvette e Mercury Custom 1956, Ford Fairlane 500 e Thunderbird 1957, Chevrolet Impala e Plymouth Belvedere 1958, Mercury Monterey e Porsche 356B Super 1960, Plymouth Valiant V-200, Chrysler Imperial, Ford Thunderbird e Chevrolet Corvette a iniezione 1961, Dodge Polara 500, Plymouth Fury, Plymouth Savoy 413 e Oldsmobile F-85 Jetfire 1962, Ford Falcon Futura, Plymouth Valiant V-100, Volkswagen Maggiolino e Chevrolet Corvette Sting Ray 1963, Ford Fairlane 500 Hi-Po 1964, Ford Mustang Fastback e Austin Mini Cooper S 1965, Pontiac GTO, Oldsmobile 4-4-2, Oldsmobile Toronado, Ford Bronco Wagon, Ford Galaxie 500 7-Litre e Dodge Charger 426 Hemi 1966, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 GT 1967, Chevrolet Chevelle SS 396, Corvette 427 e Ford Torino GT 1968, Pontiac Firebird 400, Shelby GT500 e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
 ### La grafica
 
@@ -481,15 +485,15 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP; quelli delle auto stanno in un formato nostro che pesa meno di un terzo ed è identico al pixel: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
 - un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo, sulla Collina, all'Acquedotto e sul Passo Alto corre per vincere;
-- quarantasei auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
+- cinquantadue auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
 
-![Le quarantasei auto alla stessa scala, dalle due Ford del 1932 alla Daytona del 1969](docs/img/simulatore_auto.png)
+![Le cinquantadue auto alla stessa scala, dalle due Ford del 1932 alla Daytona del 1969](docs/img/simulatore_auto.png)
 
 ![La stessa auto vista da tante angolazioni](docs/img/simulatore_vedute.png)
 
-![I quarantasei posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
+![I cinquantadue posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
 
 ## Compilare
 
@@ -522,6 +526,7 @@ Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fian
 | Frecce o WASD | gas, freno e sterzo |
 | Q, E | marcia sotto, marcia sopra |
 | Spazio, Maiusc | freno a mano, frizione |
+| T, Y | sulla Bronco: quattro ruote motrici e ridotte, che entrano solo quasi da fermi |
 | V | cambia vista: da dietro, abitacolo, di fianco |
 | G | guida automatica |
 | R | rimette l'auto in corsia con le ruote dritte e almeno dieci litri di benzina; le ammaccature si pagano in officina |

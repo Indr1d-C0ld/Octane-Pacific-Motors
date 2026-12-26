@@ -12,7 +12,8 @@ Un file per auto, `data/auto/<id>.toml`, con `id` nella forma `marca_modello_ann
    Un campo con una fonte diversa dal resto della sezione ha la sua riga: `"telaio.massa_kg" = "B …"`.
 2. **Le prove non si aggiustano.** `[prove]` riporta quello che le riviste misurarono. Se le fonti non concordano si scrive l'intervallo `[minimo, massimo]`.
 3. **Una taratura si dichiara, e la prova usata per tarare non conta come verifica.** Il campo da tarare è `resa`, e solo sulla velocità d'uscita del quarto di miglio. Se serve altro si scrive qui sotto, fra i tarati, con il motivo.
-4. **Le regole comuni restano comuni.** Se manca il dato si usa il valore della tabella qui sotto, non uno scelto perché il tempo torni.
+4. **I numeri di una prova devono stare insieme.** 0–60, quarto e uscita di riviste diverse non si mescolano: una prova rifiuta le schede che per farli chiederebbero più di un quarto di miglio. Se le riviste sono più d'una, l'intervallo va scritto su tutti e tre.
+5. **Le regole comuni restano comuni.** Se manca il dato si usa il valore della tabella qui sotto, non uno scelto perché il tempo torni.
 
 ## Campi
 
@@ -51,19 +52,18 @@ Potenza e coppia pubblicate comprendono già turbo o compressore: la scheda dice
 
 Sono stime (grado C): forma del ritardo del turbo, miscela consumata (un litro ogni dieci di benzina, quando spinge), effetto della campanatura sulle gomme, scambi di calore ad aria.
 
-Le prove usano sette auto campione in `engine/test/campioni/` e, per il giunto idraulico, la Oldsmobile 88 del gioco. **Non sono schede del gioco**: hanno i dati tecnici del piano del parco e il resto stimato, e servono a controllare la fisica prima che arrivino le auto vere.
+Le prove usano due auto campione in `engine/test/campioni/` e, per il giunto idraulico, la Oldsmobile 88 del gioco. **Non sono schede del gioco**: hanno i dati tecnici del piano del parco e il resto stimato, e servono a controllare la fisica prima che arrivino le auto vere. Quando arriva la scheda vera il campione si toglie, e le prove passano da sole a quella: è già successo a Maggiolino, 356, Mini, Toronado, Jetfire e Bronco.
 
 | Campione | Che cosa prova | 0–60 (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|
-| Volkswagen Beetle 1963 | motore dietro, semiassi oscillanti, aria | 27,7 | – | 57 | – | 74 | 72 |
-| Mini Cooper S 1965 | trazione anteriore | 10,6 | 9,8 | 77 | – | 101 | 100 |
-| Oldsmobile Toronado 1966 | trazione anteriore, automatico | 7,5 | 7,5–9,1 | 93 | 93 | 130 | – |
-| Ford Bronco 1966 | integrale e ridotte | 10,1 | – | 75 | – | 103 | – |
-| Oldsmobile Jetfire 1962 | turbo con miscela | 9,0 | 9,0 | 86 | – | 109 | 110 |
 | Chevrolet Corvair Corsa 1965 | turbo, motore dietro, aria | 10,2 | 10,2–10,9 | 79 | 79 (tarata) | 109 | 114 |
 | Studebaker Avanti R2 1963 | compressore centrifugo | 8,6 | 7,3–7,9 | 93 | 88–93 | 116 | – |
 
-L'Avanti ora torna sul quarto (16,0 s contro 16,1–16,2) e sull'uscita. La scheda si fermava a 5.400 giri, ma la linea rossa era a 6.000: le serviva un cambio marcia in più prima delle 60 miglia/h. Resta indietro del 9% sullo 0–60, tutto nei primi metri: da 70 a 90 miglia/h lo scarto è entro quattro decimi. Non tornano i quarti di miglio di Toronado e Corvair, che la simulazione fa più svelti del 4–6%.
+L'Avanti ora torna sul quarto (16,0 s contro 16,1–16,2) e sull'uscita. La scheda si fermava a 5.400 giri, ma la linea rossa era a 6.000: le serviva un cambio marcia in più prima delle 60 miglia/h. Resta indietro del 9% sullo 0–60, tutto nei primi metri: da 70 a 90 miglia/h lo scarto è entro quattro decimi. Non torna il quarto di miglio della Corvair, che la simulazione fa più svelto del 4–6%.
+
+**Toronado.** I numeri che si leggono dappertutto, 7,5 s, 16,4 s e 93 miglia/h, non stanno insieme: ci vorrebbero almeno 405 metri di pista, e un quarto di miglio ne misura 402. *Car and Driver* 11/1965, *Car Life* 2/1966 e *Motor Trend* 12/1965, lette in originale, danno da 8,6 a 9,5 s e da 82 a 88 miglia/h all'uscita. Con i pesi e le molle veri, una sola `resa` di 0,64 centra l'uscita di *Car and Driver* e quella di *Car Life*. Il 17,8 s di *Car Life* sul quarto non va d'accordo con i suoi stessi tempi parziali, che danno circa 16,5.
+
+**356.** La prova è di *Sports Cars Illustrated* 10/1958, su una 356A con lo stesso motore e lo stesso ponte. Potenza e coppia vanno prese dalla stessa norma: 75 CV e 86 libbre-piede sono DIN, 88 cavalli SAE. Se si mescolano, gli 88 cavalli a 5.000 giri chiedono 92 libbre-piede, più della coppia massima. O si scrivono tutte e due DIN, con la `resa` vicina a 1 perché il DIN si misura già con ventola e marmitta, o si riporta al lordo anche la coppia.
 
 ## Valori comuni quando manca il dato (grado C)
 
@@ -130,7 +130,7 @@ Il primo comando compila e lancia le prove; il secondo rifà le prove su strada 
 
 ## Che cosa torna e che cosa no
 
-Aggiornato al 26/12/2026, quarantasei schede.
+Aggiornato al 26/12/2026, cinquantadue schede.
 
 | Auto | 0–60 (s) | epoca | quarto di miglio (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|---|
@@ -180,6 +180,12 @@ Aggiornato al 26/12/2026, quarantasei schede.
 | Chevrolet Special De Luxe Cabriolet 1940 | 21,4 | – | 21,9 | – | 61 | – | 76 | – |
 | Oldsmobile Super 88 Club Coupe 1952 | 11,3 | – | 17,9 | – | 76 | – | 102 | – |
 | Plymouth Valiant V-100 1963 | 12,7 | 13,0–15,9 | 18,5 | – | 73 | – | 98 | 93–98 |
+| Volkswagen Maggiolino 1200 1963 | 27,3 | 27,5–29,5 | 22,7 | 22,9–23,3 | 57 | 57 | 74 | 72 |
+| Porsche 356B Super 1600 Coupé 1960 | 12,7 | 12,7 | 18,5 | 18,8 | 74 | 73 | 103 | 105 |
+| Mini Cooper S 1275 1965 | 11,4 | 9,8–11,2 | 18,1 | 18,0–18,3 | 75 | – | 98 | 96–100 |
+| Oldsmobile Toronado Deluxe 1966 | 9,3 | 8,6–9,5 | 16,7 | 16,7 | 86 | 88 | 124 | 125–135 |
+| Oldsmobile F-85 Jetfire 1962 | 9,4 | 9,1–9,8 | 16,8 | 17,0–17,1 | 83 | 80–83 | 108 | 103–107 |
+| Ford Bronco Wagon 1966, 289 | 10,9 | – | 18,1 | – | 73 | – | 101 | – |
 
 Tempi parziali, in secondi da fermo:
 
@@ -201,6 +207,10 @@ Tempi parziali, in secondi da fermo:
 | Galaxie 7-Litre, simulazione | 3,6 | 4,8 | 6,5 | 8,2 | 10,2 | 12,9 | 16,6 | 21,2 |
 | Savoy 318 a tre marce, *Car Life* 11/1961 | 3,6 | 5,1 | 7,7 | 10,5 | 14,1 | 18,5 | – | 29,0 |
 | Savoy 318 a tre marce, simulazione a parte | 3,5 | 4,9 | 7,7 | 10,1 | 13,0 | 18,3 | – | 31,6 |
+| Porsche 356A Super, *Sports Cars Illustrated* 10/1958 | 4,1 | 6,0 | 8,6 | 12,7 | 17,3 | 24,3 | 32,3 | – |
+| Porsche 356B Super, simulazione | 4,0 | 6,1 | 8,6 | 12,7 | 16,9 | 24,3 | 34,5 | – |
+| Toronado, *Car Life* 2/1966 | 3,2 | 4,9 | 6,8 | 8,9 | 11,5 | 14,5 | 19,0 | 26,0 |
+| Toronado, simulazione | 3,9 | 5,3 | 6,8 | 9,3 | 11,9 | 15,0 | 19,4 | 25,4 |
 
 Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (Mustang da 210 e 271 CV, Charger R/T), perché non ho trovato una prova completa dell'auto esatta. Quelli della Shelby sono di due sorelle con lo stesso 428: la Mach 1 automatica, più leggera e con il ponte corto, e la GT500 KR 1968 a quattro marce. Quelli della Falcon vengono da due 170 diverse. Quelli della Firebird sono di due sorelle automatiche del 1968 che non vanno d'accordo. Per la Styleline non c'è nessuna prova d'epoca, solo stime in rete, scritte nella scheda; peso, motore, cambio e sterzo vengono invece dai fogli di fabbrica. Non hanno una prova d'epoca neanche la Pontiac del 1950, la Fairlane del 1955, la Mercury del 1960, la Mercury Custom del 1956, la Fury e la Fairlane del 1964: le schede citano le parenti più vicine. Della Master De Luxe del 1938, della Ford Victoria del 1951 e delle due Chevrolet del 1940 non si è trovata neanche una parente provata da una rivista; le due del 1940 hanno però il fascicolo di fabbrica, da cui vengono potenza netta, pesi, molle, freni e quote. Anche la Super 88 del 1952 è senza prova: i 12,2 e 19,9 s che si trovano in rete sono gli stessi attribuiti alla 1951 da 135 cavalli. Della V-100 con il 225 non c'è una prova completa: l'intervallo dello 0–60 va da un tempo di Tom McCahill sulla 1962, citato da altri, a quello ricavato da *Motor Trend* 3/1964 per differenza dalla V8.
 
@@ -225,7 +235,7 @@ Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (
 - **Mustang con il 289 K.** Montato in officina, a 0,72 e con il ponte 3,89 torna entro il 9% sui tempi di *Car Life* (0–60 in 8,0 s contro 8,3, 0–100 in 20,6 contro 22,5), ma esce dal quarto a 91 miglia/h contro 85. L'auto della rivista aveva la frizione difettosa.
 - **Corvette 1968, tempi parziali.** Sono di una sorella scoperta con il ponte 3,55 invece di 3,70: a 50 miglia/h la nostra è mezzo secondo più svelta, a 30 è pari e a 90 due decimi più lenta.
 - **Charger 1966, velocità massima.** Esce più alta del 7% di quella pubblicata.
-- **I primi metri.** Quasi tutte le auto arrivano a 30 miglia/h da tre a sette decimi dopo le riviste; la più lontana è la Corvette 1956, che fino a 80 resta indietro fra tre e sei decimi. Le cause sono due, e diverse da un'auto all'altra. La Corvette ha il gas tutto aperto e non arriva al limite delle gomme: le manca coppia, perché `resa` toglie la stessa quota a ogni regime. Charger 1966, Camaro e Polara invece sono ferme al limite delle gomme. Provate tutte e due le correzioni su ventidue auto, e nessuna adottata: togliere meno coppia ai bassi regimi avvicina Corvette e Impala ma allontana Imperial e Falcon, e lo scarto medio su 0–60, quarto e uscita peggiora; l'8% di aderenza in più avvicina la Charger ma porta la Chevelle il 10% sotto il suo 0–60. Partono tardi anche la Lancer 1955 (quasi sei decimi a 30 miglia/h, ma a 60 è mezzo secondo avanti) e la Thunderbird 1961 (sei decimi a 50, contro una decappottabile più pesante). Nelle prove queste auto hanno una tolleranza dichiarata, `partenza_lenta()`.
+- **I primi metri.** Quasi tutte le auto arrivano a 30 miglia/h da tre a sette decimi dopo le riviste; la più lontana è la Corvette 1956, che fino a 80 resta indietro fra tre e sei decimi. Le cause sono due, e diverse da un'auto all'altra. La Corvette ha il gas tutto aperto e non arriva al limite delle gomme: le manca coppia, perché `resa` toglie la stessa quota a ogni regime. Charger 1966, Camaro e Polara invece sono ferme al limite delle gomme. Provate tutte e due le correzioni su ventidue auto, e nessuna adottata: togliere meno coppia ai bassi regimi avvicina Corvette e Impala ma allontana Imperial e Falcon, e lo scarto medio su 0–60, quarto e uscita peggiora; l'8% di aderenza in più avvicina la Charger ma porta la Chevelle il 10% sotto il suo 0–60. Partono tardi anche la Lancer 1955 (quasi sei decimi a 30 miglia/h, ma a 60 è mezzo secondo avanti) e la Thunderbird 1961 (sei decimi a 50, contro una decappottabile più pesante). La Toronado, che con la trazione davanti in partenza scarica proprio le ruote che spingono, arriva a 30 miglia/h in 3,9 s contro i 3,2 di *Car Life* e i 3,4 di *Motor Trend*, e a 50 ha già recuperato. Nelle prove queste auto hanno una tolleranza dichiarata, `partenza_lenta()`.
 - **Camaro, oltre le 80 miglia/h.** Va più forte della prova di *Car and Driver*: 100 miglia/h in 20,0 s contro 23,0. Quell'auto pesava in prova 134 libbre più della nostra.
 - **Cougar, velocità massima.** Della quattro marce con il 390 non c'è una prova d'epoca. Simulata a parte com'era la GT automatica di *Car Life* 7/1967 (3.920 libbre in prova, ponte 3,25, cambiate a 4.900 e 4.700 giri), torna da ferma a 100 miglia/h entro quattro decimi, ma tocca le 122 contro le 115 della rivista, che corrispondono al regime di potenza.
 - **Thunderbird, sorella automatica.** Da 0 a 60 la simulazione impiega 10,0 s contro gli 11,2 di *Sports Cars Illustrated*, mentre il quarto torna. L'uscita vera è incerta: 80 miglia/h nella tabella della rivista, circa 73 nel suo grafico.
@@ -233,5 +243,8 @@ Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (
 - **Chevelle, velocità massima.** Esce più alta del 15%. Con il ponte 3,55 le 120 miglia/h di *Car Life* cadono sui 5.600 giri, il regime di potenza: sembrano calcolate, non misurate.
 - **Falcon, velocità massima.** Esce più alta dell'8% di quella di una cabriolet 170 con cambio non detto. Anche una Falcon 144 Fordomatic del 1960, simulata per confronto, è più svelta di quella vera (0–60 in 18,0 s contro 25,1), mentre la stessa auto con il cambio a mano torna entro il 6%: il Fordomatic vero perdeva più del mio.
 - **Mustang, velocità massima.** La fonte dà 110 miglia/h senza dire chi le misurò.
+- **Bronco 289.** Nessuna prova d'epoca del V8: i cavalli netti sono quelli dell'opuscolo Ford. Il sei cilindri, simulato a parte, è più svelto delle riviste (dall'8 al 14% sullo 0–60), quindi probabilmente lo è anche questa.
+- **Freni del Maggiolino.** Con la forza comune dei tamburi si ferma in 155 piedi da 60 miglia/h, meno dei 186 della 356, che ha la sua misura. È poco credibile: manca una prova d'epoca del Maggiolino.
+- **Frenare in curva senza aiuti.** Su una curva di 60 metri al 92% della tenuta, a volante fermo, un quarto di pedale manda in testacoda tredici auto su cinquantadue. La ripartizione dei freni conta poco: la ruota interna dietro è già scarica, si blocca e la coda parte. Al 75% della tenuta nessuna supera i 45 gradi, ma la Bronco, alta e corta, ci va vicino; la 356 arriva a 32, il Maggiolino a 21, tutte le altre stanno sotto gli 8. Conta anche la marcia: in seconda, vicino alla linea rossa, basta chiudere il gas perché la 356 scarti di 18 gradi; in terza sono 1,5. Con gli aiuti, frenando a fondo da 60 miglia/h in una curva leggera, tutte restano sotto gli 11,5 gradi. Misure d'epoca per confrontarle non ne abbiamo.
 - **Tenuta in curva e sottosterzo.** Nessuna misura d'epoca trovata: i valori nascono dalle regole comuni sulle gomme.
 - **Molle, smorzatori, baricentro e freni** sono in gran parte stime. Le eccezioni sono la Corvette (*Motor Sport*, 1964), in parte la Mustang (*Car Life*, 1965) e, per molle e ripartizione dei freni, le due Chevrolet del 1940 (fascicolo di fabbrica).

@@ -71,7 +71,8 @@ double partenza_lenta(const std::string& id) {
     static const std::map<std::string, double> note{{CORVETTE_56, 0.75}, {"chevrolet_impala_1958", 0.75}, {"dodge_charger_1966", 0.60},
                                                     {"chevrolet_camaro_1967", 0.60}, {"dodge_polara_1962", 0.60}, {SAVOY, 0.60},
                                                     {"dodge_custom_royal_lancer_1955", 0.60}, {"ford_thunderbird_1961", 0.65},
-                                                    {"chevrolet_corvette_1968", 0.60}, {OLDS_442, 0.60}};
+                                                    {"chevrolet_corvette_1968", 0.60}, {OLDS_442, 0.60},
+                                                    {"oldsmobile_toronado_1966", 0.75}};
     const auto n = note.find(id);
     return n == note.end() ? 0.35 : n->second;
 }
@@ -89,6 +90,30 @@ double cavalli_chiesti(const Scheda& s, std::size_t i) {
     const auto [u1, t1] = s.prove.tempi[i];
     const double massa = s.telaio.massa + s.telaio.carico_prova;
     return (0.5 * massa * (u1 * u1 - u0 * u0) / (t1 - t0) + 0.5 * 1.225 * s.aero.cx * s.aero.area * u0 * u0 * u0) / s.motore.potenza;
+}
+
+// Metri che servono almeno per uscire dal quarto di miglio a quella velocità, contando il tempo da fermo: se l'accelerazione cala, la velocità sta sopra le corde.
+// Dove c'è un intervallo si prende l'estremo più comodo. Zero se manca un dato
+double pista_minima(const ProveEpoca& p) {
+    const double t = p.t_0_60.massimo, tempo = p.t_quarto.minimo, v = 60 * MIGLIA_H, uscita = p.v_quarto.minimo;
+    if (t <= 0.0 || tempo <= t || uscita <= v) return 0.0;
+    return 0.5 * v * t + 0.5 * (v + uscita) * (tempo - t);
+}
+
+TEST_CASE("epoca: 0–60, quarto e uscita pubblicati stanno in un quarto di miglio") {
+    int guardate = 0;
+    for (const Scheda& s : catalogo()) {
+        const double metri = pista_minima(s.prove);
+        guardate += metri > 0.0;
+        CHECK_MESSAGE(metri < QUARTO_MIGLIO, s.id << ": " << metri << " m, i numeri vengono da prove diverse");
+    }
+    CHECK(guardate >= 20);
+    // I numeri della Toronado che si leggono dappertutto: nessuna delle riviste lette li riporta insieme
+    ProveEpoca sbagliate;
+    sbagliate.t_0_60 = {7.5, 7.5};
+    sbagliate.t_quarto = {16.4, 16.4};
+    sbagliate.v_quarto = {93 * MIGLIA_H, 93 * MIGLIA_H};
+    CHECK(pista_minima(sbagliate) > QUARTO_MIGLIO);
 }
 
 TEST_CASE("epoca: nessun tempo pubblicato chiede più cavalli di quelli che c'erano") {
@@ -408,6 +433,24 @@ TEST_CASE("aiuti: alzando il piede il manuale tiene la marcia un secondo, l'auto
     CHECK(sale("dodge_charger_1966") < 0.3);
 }
 
+TEST_CASE("aiuti: chi scala fa la doppietta, e la frizione non chiede i giri alle ruote") {
+    for (const Scheda& s : catalogo()) {
+        if (s.trasmissione.tipo != TipoCambio::manuale) continue;
+        InMarcia a(s, 14, 0.85);
+        a.g.gas = 0.3;
+        for (int i = 0; i < 240; ++i) a.v.passo(a.p.traduci(a.g, a.v, PASSO));
+        const int prima = a.v.stato().marcia;
+        if (prima < 2) continue;
+        double slitta = 0;
+        for (int i = 0; i < 480; ++i) {
+            a.g.cambio = i == 0 ? -1 : 0;
+            a.v.passo(a.p.traduci(a.g, a.v, PASSO));
+            for (const StatoRuota& r : a.v.stato().ruote) slitta = std::min(slitta, r.gomma.scorrimento);
+        }
+        CHECK_MESSAGE(slitta > -0.06, s.id << " scala da " << prima << ": " << slitta);
+    }
+}
+
 TEST_CASE("aiuti: scalando in curva sullo scivoloso la coda si allarga poco, e nessuna auto si gira") {
     std::vector<std::future<std::array<double, 2>>> f;
     for (const Scheda& s : catalogo())
@@ -439,7 +482,7 @@ TEST_CASE("aiuti: scalando in curva sullo scivoloso la coda si allarga poco, e n
         CHECK(r[0] < 27);
         media += r[1] / static_cast<double>(f.size());
     }
-    CHECK(media < 15.3);   // 14,1; se il pilota scalasse anche con la coda già in moto, 16,6
+    CHECK(media < 13.6);   // 13,0; se scalando non si facesse la doppietta, 14,1
 }
 
 TEST_CASE("aiuti: la frenata assistita vale quella del miglior pedale che non blocca, asciutto e bagnato") {

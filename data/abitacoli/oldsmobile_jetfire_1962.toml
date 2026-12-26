@@ -1,0 +1,75 @@
+# Posto di guida della Oldsmobile F-85 Jetfire hardtop del 1962. Misure in pixel della tela, 960 × 540.
+# Un cupolino imbottito soltanto davanti a chi guida, con il tachimetro a nastro lungo e i due strumenti ai lati; il resto della plancia è una mensola bassa, con la radio
+# in mezzo e il cassetto dal lato del passeggero. Fra i sedili separati la console satinata: la leva corta delle quattro marce e, subito accanto, il manometro del turbo
+# con la finestrella d'ambra della miscela in fondo al quadrante, lontano dagli occhi come nell'auto vera. Nessun contagiri: la Jetfire non lo offriva.
+# Disposizione dal dépliant Jetfire del marzo 1962 (A), misure a occhio (C).
+sguardo = [442, 206, 618]
+occhio = [0.07, 0.0, 0.05]
+esterno = [64, 304, 21]
+specchio = [688, 56, 186, 48]
+plancia = "vernice"
+sopra = 352
+sotto = 452
+gruppo = [194, 366, 418, 74]
+gruppo_materia = "alluminio"
+cassetto = [770, 376, 176, 58]
+scritta = "JETFIRE"
+radio = [640, 388, 116, 46]
+leva = [668, 492]
+statuina_x = 690
+
+[volante]           # sottile, del colore dell'interno, due razze e mezzo anello cromato
+x = 404
+y = 524
+r = 190
+spessore = 8
+corona = "rosso"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+fori = 0
+clacson = true
+stemma = "F-85"
+
+[[vetro]]   # parabrezza
+punti = [[176, 46, 56], [1010, 38], [1010, 346], [222, 354, 24]]
+spessore = 7
+
+[[vetro]]   # deflettore e finestrino
+punti = [[14, 46, 14], [101, 98, 32], [146, 331, 30], [14, 424, 10]]
+spessore = 6
+
+[[cupola]]   # l'imbottitura del quadro
+punti = [[180, 372, 14], [204, 338, 20], [604, 338, 20], [628, 372, 14]]
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 402
+r = 24
+largo = 112
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 224
+y = 404
+r = 22
+
+[[strumento]]
+tipo = "acqua"
+x = 582
+y = 404
+r = 22
+
+[[strumento]]   # nella console, accanto alla leva
+tipo = "soffio"
+x = 772
+y = 490
+r = 31
+incassato = true
+
+[[spia]]   # la finestrella della miscela, in fondo al quadrante del turbo
+x = 772
+y = 512
+che = "miscela"

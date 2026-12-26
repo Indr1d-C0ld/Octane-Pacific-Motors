@@ -52,9 +52,10 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     a.gruppo_ = rett(T["gruppo"]), a.cassetto_ = rett(T["cassetto"]), a.radio_ = rett(T["radio"]);
     a.plancia_ = T["plancia"].value_or(a.plancia_), a.gruppo_materia_ = T["gruppo_materia"].value_or(a.gruppo_materia_), a.scritta_ = T["scritta"].value_or(std::string{});
     a.sopra_ = T["sopra"].value_or(a.sopra_), a.sotto_ = T["sotto"].value_or(a.sotto_), a.dadi_ = T["dadi"].value_or(false) ? "rossi" : "";
-    a.statuina_x_ = T["statuina_x"].value_or(a.statuina_x_), a.specchio_in_piedi_ = T["specchio_in_piedi"].value_or(false), a.scoperta_ = T["scoperta"].value_or(false);
+    a.statuina_x_ = T["statuina_x"].value_or(a.statuina_x_), a.specchio_in_piedi_ = T["specchio_in_piedi"].value_or(false), a.scoperta_ = T["scoperta"].value_or(false), a.manovella_ = T["manovella"].value_or(true);
     if (const auto* o = T["occhio"].as_array(); o && o->size() == 3) a.occhio = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* o = T["esterno"].as_array(); o && o->size() == 3) a.esterno_ = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
+    if (const auto* l = T["riduttore"].as_array(); l && l->size() == 2) a.riduttore_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
     if (const auto* l = T["leva"].as_array(); l && l->size() == 2) a.leva_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
     const auto v = T["volante"];
     a.volante_x_ = v["x"].value_or(a.volante_x_), a.volante_y_ = v["y"].value_or(a.volante_y_), a.volante_r_ = v["r"].value_or(a.volante_r_), a.volante_s_ = v["spessore"].value_or(a.volante_s_);
@@ -99,14 +100,21 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
             a.vetri_.push_back({contorno(*p, percorso), g["cornice"].value_or(std::string("cromo")), g["spessore"].value_or(7.0f)});
         }
     if (a.vetri_.empty()) errore(percorso, "manca il parabrezza ([[vetro]])");
-    static const std::map<std::string, Tipo> TIPI{{"velocita", Tipo::velocita}, {"giri", Tipo::giri}, {"benzina", Tipo::benzina}, {"acqua", Tipo::acqua}, {"olio", Tipo::olio}, {"ampere", Tipo::ampere}, {"orologio", Tipo::orologio}};
+    static const std::map<std::string, Tipo> TIPI{{"velocita", Tipo::velocita}, {"giri", Tipo::giri}, {"benzina", Tipo::benzina}, {"acqua", Tipo::acqua}, {"olio", Tipo::olio}, {"ampere", Tipo::ampere}, {"orologio", Tipo::orologio}, {"soffio", Tipo::soffio}};
     if (const auto* e = T["strumento"].as_array())
         for (const auto& n : *e) {
             const auto& g = *n.as_table();
             const std::string tipo = g["tipo"].value_or(std::string{});
             if (!TIPI.contains(tipo)) errore(percorso, "strumento sconosciuto «" + tipo + "»");
-            a.strumenti_.push_back({TIPI.at(tipo), g["x"].value_or(0), g["y"].value_or(0), g["r"].value_or(20), g["massimo"].value_or(1.0), g["largo"].value_or(0), g["fondo"].value_or(std::string("nero")), g["incassato"].value_or(false)});
+            a.strumenti_.push_back({TIPI.at(tipo), g["x"].value_or(0), g["y"].value_or(0), g["r"].value_or(20), g["massimo"].value_or(1.0), g["largo"].value_or(0), g["fondo"].value_or(std::string("nero")), g["incassato"].value_or(false), g["tamburo"].value_or(false)});
+            if (const auto& s = a.strumenti_.back(); s.tamburo && (s.tipo != Tipo::velocita || s.largo < 20)) errore(percorso, "un tamburo segna la velocità e vuole «largo»");
             if (const auto& s = a.strumenti_.back(); s.fondo != "nero" && s.fondo != "chiaro" && s.fondo != "cono") errore(percorso, "fondo sconosciuto «" + s.fondo + "»");
+        }
+    if (const auto* e = T["spia"].as_array())
+        for (const auto& n : *e) {
+            const auto& g = *n.as_table();
+            a.spie_.push_back({g["x"].value_or(0), g["y"].value_or(0), g["che"].value_or(std::string{})});
+            if (a.spie_.back().che != "miscela") errore(percorso, "spia sconosciuta «" + a.spie_.back().che + "»");
         }
     a.dipingi(piccolo, medio);
     return a;

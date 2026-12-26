@@ -1,0 +1,139 @@
+[auto]
+nome = "Maggiolino 1200"
+marca = "Volkswagen"
+allestimento = "berlina De Luxe per gli Stati Uniti, boxer da 40 hp SAE (34 CV DIN), quattro marce sincronizzate, indicatore della benzina, paraurti con i rostri alti"
+anno = 1963
+indice = 101
+
+[motore]
+sigla = "Boxer 1200 ad aria"
+cilindrata_cc = 1192
+cilindri = 4
+compressione = 7.0
+potenza_hp = 40
+potenza_giri = 3900
+coppia_lbft = 64
+coppia_giri = 2400
+resa = 0.84
+inerzia_kgm2 = 0.10
+minimo_giri = 600
+massimo_giri = 4600
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.80, 2.06, 1.32, 0.89]
+retromarcia = 3.88
+ponte = 4.375
+rendimento = 0.93
+tempo_cambiata_s = 0.50
+frizione_nm = 150
+
+[telaio]
+massa_kg = 740
+ripartizione_ant = 0.41
+passo_mm = 2400
+carreggiata_ant_mm = 1306
+carreggiata_post_mm = 1288
+baricentro_mm = 540
+lunghezza_mm = 4070
+larghezza_mm = 1539
+altezza_mm = 1500
+sbalzo_ant_mm = 765
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 9
+compressione_ns_m = 600
+estensione_ns_m = 1300
+corsa_mm = 85
+centro_rollio_mm = 20
+cedevolezza_gradi_kn = 0.25
+barra_n_mm = 2.5
+
+[sospensioni_post]
+schema = "oscillante"
+semiasse_mm = 560
+campanatura_gradi = 1
+molla_n_mm = 19
+compressione_ns_m = 700
+estensione_ns_m = 1500
+corsa_mm = 100
+
+[gomme]
+misura = "5.60-15"
+tipo = "tele incrociate"
+raggio_mm = 310
+carico_nominale_n = 3400
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 14
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.85
+ripartizione_ant = 0.55
+massa_ant_kg = 4.5
+massa_post_kg = 4
+
+[aerodinamica]
+cx = 0.48
+area_m2 = 1.80
+portanza_ant = 0.05
+portanza_post = 0.20
+
+[sterzo]
+rapporto = 14.3
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 40
+acqua_l = 0
+olio_minimo_bar = 0.6
+olio_valvola_bar = 3.0
+
+[prove]
+da_0_a_60_s = [27.5, 29.5]
+quarto_miglio_s = [22.9, 23.3]
+quarto_miglio_mph = 56.5
+massima_mph = 72
+
+[fonti]
+motore = "B 40 hp lordi SAE a 3.900 giri e 64 libbre-piede a 2.400 per il 1963: conceptcarz.com, volkswagen beetle; 40 hp SAE dal 1961 su jbugs.com/year-break-differences.html"
+"motore.cilindrata_cc" = "B alesaggio 77 e corsa 64 mm, 1.192 cc: volkswagen-newsroom.com; carbaze.com scrive corsa 77, che darebbe 1.434 cc ed è un errore di stampa"
+"motore.compressione" = "C 7,0 a uno, a memoria e dal progetto del parco"
+"motore.resa" = "B non tarata: è il rapporto fra la potenza DIN, 34 CV metrici cioè 33,5 hp, e i 40 hp lordi SAE dello stesso motore (34 CV dal manuale tedesco del 1963, citato su theautopian.com)"
+"motore.inerzia_kgm2" = "C stima: volano d'acciaio da circa otto chili più la ventola"
+"motore.minimo_giri" = "C a memoria, 550-600 giri"
+"motore.massimo_giri" = "C stima: molle tenere e condotti stretti, oltre i 4.500 non tira più"
+trasmissione = "C 3,80 / 2,06 / 1,32 / 0,89 e retromarcia 3,88, dal progetto del parco e a memoria; B le quattro marce sincronizzate dal 1961: coolairvw.co.uk"
+"trasmissione.ponte" = "B 4,375: progetto del parco; 4,37 su carbaze.com, volkswagen 1200 beetle 1964"
+"trasmissione.rendimento" = "C valore comune dei cambi a mano"
+"trasmissione.tempo_cambiata_s" = "C stima: leva a pavimento, corsa media, asta lunga"
+"trasmissione.frizione_nm" = "C stima, disco da 180 mm"
+telaio = "B passo 2.400, lunghezza 4.070, altezza 1.500 mm: volkswagen-newsroom.com, vehicle-data-beetle-kaefer-12001200l; larghezza 60,6 pollici e carreggiate 51,4 e 50,7 sulla 1964, uguale: conceptcarz.com, volkswagen beetle 1200"
+"telaio.massa_kg" = "B 739 kg in ordine di marcia sulla 1964: carbaze.com. Conceptcarz dà 1.600 libbre, cioè 726 kg, senza dire se con i liquidi; il progetto del parco diceva 760"
+"telaio.ripartizione_ant" = "C a memoria, circa 41 e 59 per cento a vuoto"
+"telaio.baricentro_mm" = "C stima"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio sulle fotografie di fianco"
+sospensioni_ant = "C stime; due pacchi di lamelle di torsione nei tubi, fusi a snodo cilindrico fino al 1965 e barra antirollio dal 1959-60 (B, jbugs.com e coolairvw.co.uk)"
+sospensioni_post = "C smorzatori e corse stimati; semiassi oscillanti e barre di torsione (B, conceptcarz.com)"
+"sospensioni_post.molla_n_mm" = "C calcolata: barra da 22 mm lunga 552, acciaio, braccio di circa 420 mm; diametro e lunghezza a memoria"
+"sospensioni_post.semiasse_mm" = "C stima dalla carreggiata e dalla larghezza del differenziale"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "B 5.60-15, conceptcarz.com"
+"gomme.raggio_mm" = "C ricavato: le 72 miglia/h dichiarate a 3.900 giri vogliono circa 307 mm; preso 310"
+freni = "C stime; quattro tamburi idraulici senza servofreno, a memoria 230 mm"
+aerodinamica = "B area 1,80 m2 e Cx fra 0,46 e 0,48: kfz-tech.de (0,46 e 1,8), Wikipedia, automobile drag coefficient (0,48)"
+"aerodinamica.portanza_ant" = "C stima"
+"aerodinamica.portanza_post" = "C stima: una cupola che scende dolce alleggerisce la coda"
+sterzo = "C 14,3 a uno e circa due giri e mezzo da un fermo all'altro, a memoria; vite e rullo dal 1962 (B, coolairvw.co.uk)"
+liquidi = "C stime; niente acqua, l'olio sono due litri e mezzo"
+"liquidi.serbatoio_l" = "C 10,6 galloni, a memoria; carsales.com.au ne scrive 10,8"
+prove = "B 0-60 in 27,5 s e quarto in 22,9 s, Autocar 1962; 29,5 s e 23,3 s a 56,5 miglia/h, Motor Trend 1964, stesso motore: tutti letti su 0-60specs.com/volkswagen/beetle-0-60-times, non sulle riviste. Massima 72 miglia/h, dichiarata dalla casa: conceptcarz.com"

@@ -34,7 +34,7 @@ std::string virgolette(const std::string& s) {   // una stringa TOML
 // Un'auto nel salvataggio: gli stessi campi in rimessa e in mano ai rivali
 void scrivi(std::ostream& o, const Esemplare& e) {
     const auto fila = [&](const auto& v) { for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << std::fixed << v[i]; o << std::defaultfloat; };
-    o << "colore = \"" << e.colore << "\"\nbenzina_l = " << std::fixed << e.benzina << "\nkm = " << e.km << "\nrecord_s = " << e.record << "\nrecord_kmh = " << e.record_kmh << std::defaultfloat;
+    o << "colore = \"" << e.colore << "\"\nbenzina_l = " << std::fixed << e.benzina << "\nmiscela_l = " << e.miscela << "\nkm = " << e.km << "\nrecord_s = " << e.record << "\nrecord_kmh = " << e.record_kmh << std::defaultfloat;
     o << "\nammaccatura_m = [", fila(e.ammaccatura), o << "]\nruote_storte_rad = [", fila(e.storta), o << "]\nmontati = { ";
     for (std::size_t k = 0; k < e.montati.size(); ++k) o << (k ? ", " : "") << e.tipo->catalogo.pezzi[k].id << " = \"" << e.tipo->catalogo.pezzi[k].scelte[static_cast<std::size_t>(e.montati[k])].nome << '"';
     o << " }\nscorte = { ";
@@ -121,6 +121,8 @@ Esemplare leggi(const toml::table& q) {
         e.vendita.chi = (*v)["chi"].value_or(std::string{}), e.vendita.offerta = std::clamp((*v)["offerta"].value_or(0), 0, 1000000), e.vendita.fino = (*v)["fino"].value_or(0);
     }
     e.benzina = sano(q["benzina_l"].value_or(0.0), 0, e.serbatoio());   // dopo i pezzi: il serbatoio può essere quello grande
+    const double miscela = e.scheda(e.montati).liquidi.miscela;
+    e.miscela = sano(q["miscela_l"].value_or(miscela), 0, miscela);
     return e;
 }
 
@@ -138,7 +140,7 @@ std::shared_ptr<const Tipo> tipo_di(const std::string& id) {   // quello che non
 Esemplare Esemplare::nuovo(const std::string& id) {
     const auto t = tipo_di(id);
     Esemplare e;
-    e.colore = t->modello.colore, e.montati = t->catalogo.di_serie(), e.benzina = std::round(t->scheda.liquidi.serbatoio * 0.5);
+    e.colore = t->modello.colore, e.montati = t->catalogo.di_serie(), e.benzina = std::round(t->scheda.liquidi.serbatoio * 0.5), e.miscela = t->scheda.liquidi.miscela;
     for (const Pezzo& p : t->catalogo.pezzi) {
         e.scorte.emplace_back(p.scelte.size(), false);
         e.scorte.back()[0] = true;
@@ -195,7 +197,7 @@ std::map<std::string, std::string> Esemplare::arredo(const std::vector<int>& sce
 Allestimento Esemplare::allestimento() const {
     Allestimento a;
     a.id = tipo->id, a.scheda = scheda(montati), a.colore = colore, a.ribasso = ribasso(tipo->catalogo, montati);
-    a.benzina = benzina, a.ammaccatura = ammaccatura, a.storta = storta, a.danni_restano = true;
+    a.benzina = benzina, a.miscela = std::min(miscela, a.scheda.liquidi.miscela), a.ammaccatura = ammaccatura, a.storta = storta, a.danni_restano = true;
     a.voce = voce(tipo->catalogo, montati, a.scheda), a.veste = veste(stile), a.arredo = arredo(stile), a.cerchi = ruote();
     return a;
 }
@@ -210,7 +212,7 @@ double Esemplare::usura_massima() const { return montati.usura.empty() ? 0.0 : *
 
 void Esemplare::segna(const Veicolo& v, const Fatica& f) {
     const auto& st = v.stato();
-    benzina = std::clamp(st.liquidi.benzina, 0.0, serbatoio()), km += f.km;
+    benzina = std::clamp(st.liquidi.benzina, 0.0, serbatoio()), miscela = std::max(0.0, st.liquidi.miscela), km += f.km;
     const Catalogo& c = tipo->catalogo;
     for (std::size_t i = 0; i < c.ricambi.size(); ++i) montati.usura[i] = std::min(1.0, montati.usura[i] + f.di(c.ricambi[i].misura) * logorio(c, montati, c.ricambi[i]) / c.ricambi[i].durata);
     ammaccatura = st.urto.ammaccatura, storta = st.urto.storta;
@@ -579,6 +581,21 @@ Conto Partita::ripara() {
 int Partita::prezzo_benzina(double litri) const {
     const double entra = std::clamp(litri, 0.0, std::max(0.0, attiva().serbatoio() - attiva().benzina));
     return static_cast<int>(std::ceil(entra / GALLONE * AL_GALLONE - 1e-9));
+}
+
+int Partita::prezzo_miscela() const {
+    const Esemplare& e = attiva();
+    return static_cast<int>(std::ceil(std::max(0.0, e.scheda(e.montati).liquidi.miscela - e.miscela) * AL_LITRO_MISCELA - 1e-9));
+}
+
+Conto Partita::rabbocca() {
+    Esemplare& e = attiva();
+    const double pieno = e.scheda(e.montati).liquidi.miscela;
+    if (pieno - e.miscela < 0.02) return Conto::gia_cosi;
+    const int costa = prezzo_miscela();
+    if (!paga(costa)) return Conto::pochi_soldi;
+    e.miscela = pieno, conta("spesa_benzina", costa);
+    return Conto::fatto;
 }
 
 Conto Partita::rifornisci(double litri) {

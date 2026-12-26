@@ -36,6 +36,8 @@ constexpr std::array<DatiAzione, AZIONI> TAVOLA{{
     {"aiuti", "AIUTI ALLA GUIDA", "Turismo, Sportivo, Esperto.", STRADA | PISTA, false, false, false, {C::su, VUOTO}, {58, 0}},
     {"strumenti", "STRUMENTI", "Mostra o nasconde le fasce.", STRADA, false, false, false, {C::destra, VUOTO}, {59, 0}},
     {"da_sola", "GUIDA DA SOLA", "L'auto segue la corsia, tu guardi il mare.", STRADA, false, false, false, {C::sinistra, VUOTO}, {10, 0}},
+    {"quattro_ruote", "QUATTRO RUOTE", "Per chi ha la trazione inseribile: tirano anche le ruote davanti. Sull'asfalto asciutto lo sterzo s'impunta.", STRADA, false, false, false, {C::ls, VUOTO}, {23, 0}},
+    {"ridotte", "RIDOTTE", "Per chi ha il riduttore: marce cortissime per le salite. Entrano ed escono quasi da fermi.", STRADA, false, false, false, {C::rs, VUOTO}, {28, 0}},
     {"pausa", "PAUSA", "Ferma tutto e apre il menu.", STRADA | PISTA, false, false, true, {C::start, VUOTO}, {41, 19}},
     {"su", "SU", "Nei menu.", MENU, false, true, true, {C::su, C::ly_meno}, {82, 0}},
     {"giu", "GIÙ", "Nei menu.", MENU, false, true, true, {C::giu, C::ly_piu}, {81, 0}},

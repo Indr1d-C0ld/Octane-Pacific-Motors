@@ -236,7 +236,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 47]
+soglie = [1, 4, 8, 53]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -339,7 +339,7 @@ id = "passo_cordata"
 categoria = "montagna"
 conta = "passo_vinte:*"
 nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
-soglie = [3, 8, 18, 47]
+soglie = [3, 8, 18, 53]
 testo = "Batti {n} rivali diversi sul Passo."
 
 [[serie]]
@@ -347,7 +347,7 @@ id = "passo_arca"
 categoria = "montagna"
 conta = "modelli:passo_corse:1"
 nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
-soglie = [2, 6, 15, 46]
+soglie = [2, 6, 15, 52]
 testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
 
 [[serie]]
@@ -451,7 +451,7 @@ id = "collina_compagnia"
 categoria = "montagna"
 conta = "collina_vinte:*"
 nomi = ["Tre intorno al falò", "Mezza squadra", "Turno di notte al completo", "Tutti giù dalla collina"]
-soglie = [3, 8, 18, 47]
+soglie = [3, 8, 18, 53]
 testo = "Batti {n} rivali diversi sulla Collina."
 
 [[serie]]
@@ -459,7 +459,7 @@ id = "collina_modelli"
 categoria = "montagna"
 conta = "modelli:collina_corse:1"
 nomi = ["Due al parcheggio", "Mezza dozzina di cofani", "Concessionaria con vista", "Tutta la rimessa in cima"]
-soglie = [2, 6, 15, 46]
+soglie = [2, 6, 15, 52]
 testo = "Fai almeno una corsa sulla Collina con {n} modelli diversi."
 
 [[serie]]
@@ -991,6 +991,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti George {n} volte."
 uno = "Batti George, il bagnino."
 
+[[serie]]
+id = "greta"
+categoria = "rivali"
+conta = "vinte:greta"
+nomi = ["Secondo punto del grafico", "Fuori dalla barra d'errore", "Ipotesi da rivedere", "Teoria confutata"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Greta {n} volte."
+uno = "Batti Greta, la studentessa di fisica."
+
+[[serie]]
+id = "otto"
+categoria = "rivali"
+conta = "vinte:otto"
+nomi = ["Fettuccia da tarare", "Un dito in meno", "Messa a fuoco", "Misurato due volte"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Otto {n} volte."
+uno = "Batti Otto, l'ottico che misura tutto."
+
+[[serie]]
+id = "dottie"
+categoria = "rivali"
+conta = "vinte:dottie"
+nomi = ["Respinta al mittente", "Ricevuta di ritorno", "Posta prioritaria", "Civico quaranta"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Dottie {n} volte."
+uno = "Batti Dottie, la postina."
+
+[[serie]]
+id = "madge"
+categoria = "rivali"
+conta = "vinte:madge"
+nomi = ["Mobile in stile", "Cambio di tappezzeria", "Fuori moda", "Il 1985 può attendere"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Madge {n} volte."
+uno = "Batti Madge, l'arredatrice."
+
+[[serie]]
+id = "fergus"
+categoria = "rivali"
+conta = "vinte:fergus"
+nomi = ["Capitolo sette", "Nota a piè di pagina", "Livello controllato", "Errata corrige"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Fergus {n} volte."
+uno = "Batti Fergus, il perito agronomo."
+
+[[serie]]
+id = "amos"
+categoria = "rivali"
+conta = "vinte:amos"
+nomi = ["Orme fresche", "Sentiero segnato", "Passo da cervo", "Riserva di caccia"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Amos {n} volte."
+uno = "Batti Amos, il guardiacaccia in pensione."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -1022,7 +1076,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 10, 46]
+soglie = [1, 3, 10, 52]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -1176,7 +1230,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 12, 46]
+soglie = [2, 5, 12, 52]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -2800,6 +2854,263 @@ nome = "Stessa annata, un tetto in meno"
 conta = "chevrolet_cabriolet_1940|vinte:hank"
 testo = "Batti la Master 85 di Hank con la Cabriolet: il sole lo prendi solo tu."
 
+# ---------------------------------------------------------------- Volkswagen Maggiolino del 1963
+
+[[serie]]
+id = "maggiolino_quarto"
+categoria = "marche"
+conta = "volkswagen_beetle_1963|quarto_min"
+sotto = true
+nomi = ["Con calma", "Ronzio in salita", "Puntura d'insetto", "Sciame"]
+soglie = [21.0, 19.0, 17.0, 15.0]
+testo = "Copri i 400 metri in meno di {n} secondi con il Maggiolino."
+
+[[serie]]
+id = "maggiolino_km"
+categoria = "marche"
+conta = "volkswagen_beetle_1963|km"
+nomi = ["Motore appena rodato", "Prima traduzione", "Cinque cifre", "Giro del contachilometri"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con il Maggiolino."
+
+[[impresa]]
+id = "maggiolino_banco"
+categoria = "marche"
+nome = "Il triplo, senz'acqua"
+conta = "volkswagen_beetle_1963|banco_cv_max"
+soglia = 110
+testo = "Tira fuori 110 CV al banco dal Maggiolino: ne aveva trentaquattro."
+
+[[impresa]]
+id = "maggiolino_vernice"
+categoria = "marche"
+nome = "Estate a Berkeley"
+conta = "volkswagen_beetle_1963|verniciature"
+soglia = 5
+testo = "Rivernicia il Maggiolino 5 volte."
+
+[[impresa]]
+id = "maggiolino_uscite"
+categoria = "marche"
+nome = "Parte sempre"
+conta = "volkswagen_beetle_1963|uscite_strada"
+soglia = 63
+testo = "Esci in strada 63 volte con il Maggiolino: l'annuncio diceva il vero."
+
+# ---------------------------------------------------------------- Porsche 356B Super del 1960
+
+[[serie]]
+id = "uovo_quarto"
+categoria = "marche"
+conta = "porsche_356_1960|quarto_min"
+sotto = true
+nomi = ["Sodo", "Alla coque", "Strapazzato", "Uovo di cannone"]
+soglie = [18, 17, 16, 15]
+testo = "Copri i 400 metri in meno di {n} secondi con la 356."
+
+[[serie]]
+id = "uovo_litoranea"
+categoria = "marche"
+conta = "porsche_356_1960|km_litoranea"
+nomi = ["Coda educata", "Coda pensierosa", "Coda impaziente", "Coda domata"]
+soglie = [10, 50, 200, 500]
+testo = "Percorri {n} km di Litoranea con la 356, senza mai alzare il piede a metà curva. O quasi."
+
+[[impresa]]
+id = "uovo_cento"
+categoria = "marche"
+nome = "Aria calda"
+conta = "porsche_356_1960|banco_cv_max"
+soglia = 120
+testo = "Tira fuori 120 CV al banco dalla 356: di serie sono 75, e senza un goccio d'acqua."
+
+[[impresa]]
+id = "uovo_campionario"
+categoria = "marche"
+nome = "Numero 6011"
+conta = "porsche_356_1960|verniciature"
+soglia = 3
+testo = "Rivernicia 3 volte la 356: sul campionario del '59 le tinte hanno il numero."
+
+[[impresa]]
+id = "uovo_quaderno"
+categoria = "marche"
+nome = "Il quaderno del dentista"
+conta = "porsche_356_1960|km"
+soglia = 300
+testo = "Percorri 300 km con la 356: il dentista che la vendeva segnava anche quelli."
+
+# ---------------------------------------------------------------- Austin Mini Cooper S del 1965
+
+[[serie]]
+id = "mini_quarto"
+categoria = "marche"
+conta = "mini_cooper_s_1965|quarto_min"
+sotto = true
+nomi = ["Dieci pollici bastano", "Zanzara", "Vespa nel casco", "Calabrone impossibile"]
+soglie = [17.5, 16.5, 15.3, 14.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Mini."
+
+[[serie]]
+id = "mini_passo"
+categoria = "marche"
+conta = "mini_cooper_s_1965|passo_vinte"
+nomi = ["Muso dentro", "Navigatore pallido", "Turini di casa", "Tornanti in tasca"]
+soglie = [1, 3, 6, 12]
+testo = "Vinci {n} corse sul Passo con la Mini: tira chi sterza."
+
+[[serie]]
+id = "mini_banco"
+categoria = "marche"
+conta = "mini_cooper_s_1965|banco_cv_max"
+nomi = ["Stadio uno", "Aria di Downton", "Gruppo Due", "Scatola da scarpe"]
+soglie = [88, 112, 140, 170]
+testo = "Tira fuori {n} CV al banco dalla Mini."
+
+[[impresa]]
+id = "mini_carnaby"
+categoria = "marche"
+nome = "Carnaby Street"
+conta = "mini_cooper_s_1965|stile_max"
+soglia = 8
+testo = "Porta la Mini ad avere 8 voci di stile cambiate insieme: tre metri, e neanche un centimetro di timidezza."
+
+[[impresa]]
+id = "mini_onesta"
+categoria = "marche"
+nome = "Sana come da Longbridge"
+conta = "mini_cooper_s_1965|quarto_di_serie_min"
+sotto = true
+soglia = 18.3
+testo = "Copri i 400 metri in meno di 18,3 secondi con una Mini tutta di serie: vuol dire averla comprata bene."
+
+# ---------------------------------------------------------------- Oldsmobile Toronado Deluxe del 1966
+
+[[serie]]
+id = "toronado_quarto"
+categoria = "marche"
+conta = "oldsmobile_toronado_1966|quarto_min"
+sotto = true
+nomi = ["Muso basso", "Due tonnellate leggere", "Fumo davanti", "Tirare è elegante"]
+soglie = [16.4, 15.6, 14.8, 14.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Toronado."
+
+[[serie]]
+id = "toronado_stile"
+categoria = "marche"
+conta = "oldsmobile_toronado_1966|stile_max"
+nomi = ["Un tappeto chiaro", "Niente frange", "Soggiorno viaggiante", "Interno con vista"]
+soglie = [3, 6, 9, 11]
+testo = "Porta la Toronado ad avere {n} voci di stile cambiate insieme."
+
+[[impresa]]
+id = "toronado_banco"
+categoria = "marche"
+nome = "Larga due pollici"
+conta = "oldsmobile_toronado_1966|banco_cv_max"
+soglia = 400
+testo = "Tira fuori 400 CV al banco dalla Toronado: passano tutti da una catena, e poi da due ruote che devono anche girare."
+
+[[impresa]]
+id = "toronado_litoranea"
+categoria = "marche"
+nome = "Il muso comanda"
+conta = "oldsmobile_toronado_1966|km_litoranea"
+soglia = 40
+testo = "Percorri 40 km di Litoranea con la Toronado: davanti si tira, si sterza e si frena, dietro si guarda il mare."
+
+[[impresa]]
+id = "toronado_madge"
+categoria = "marche"
+nome = "Più elegante di così"
+conta = "oldsmobile_toronado_1966|vinte:madge"
+testo = "Batti Madge con una Toronado come la sua. Dirà che i mobili erano già suoi."
+
+# ---------------------------------------------------------------- Oldsmobile F-85 Jetfire del 1962
+
+[[serie]]
+id = "jetfire_quarto"
+categoria = "marche"
+conta = "oldsmobile_jetfire_1962|quarto_min"
+sotto = true
+nomi = ["Lancetta che trema", "Zona rossa", "Pressione piena", "Novantamila giri"]
+soglie = [17.2, 16.2, 15.2, 14.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la Jetfire."
+
+[[serie]]
+id = "jetfire_km"
+categoria = "marche"
+conta = "oldsmobile_jetfire_1962|km"
+nomi = ["Prima bottiglia", "Scorta nel baule", "Metà acqua, metà metanolo", "Pieno di razzo"]
+soglie = [30, 120, 400, 900]
+testo = "Percorri {n} km con la Jetfire, con un occhio al livello della miscela."
+
+[[impresa]]
+id = "jetfire_pollice"
+categoria = "marche"
+nome = "Un cavallo per pollice, davvero"
+conta = "oldsmobile_jetfire_1962|banco_cv_max"
+soglia = 215
+testo = "Tira fuori 215 CV al banco dalla Jetfire: quelli che il dépliant contava senza accessori."
+
+[[impresa]]
+id = "jetfire_vernice"
+categoria = "marche"
+nome = "Quindici tinte"
+conta = "oldsmobile_jetfire_1962|verniciature"
+soglia = 3
+testo = "Rivernicia 3 volte la Jetfire: il campionario del '62 ne aveva quindici."
+
+[[impresa]]
+id = "jetfire_fergus"
+categoria = "marche"
+nome = "Letto anche le note"
+conta = "oldsmobile_jetfire_1962|vinte:fergus"
+testo = "Batti Fergus con una Jetfire come la sua: il manuale, a quanto pare, lo avevi aperto anche tu."
+
+# ---------------------------------------------------------------- Ford Bronco Wagon del 1966
+
+[[serie]]
+id = "bronco_quarto"
+categoria = "marche"
+conta = "ford_bronco_1966|quarto_min"
+sotto = true
+nomi = ["Capra al palo", "Capra al trotto", "Toro sciolto", "Cavallo imbizzarrito"]
+soglie = [17.4, 16.2, 14.9, 13.8]
+testo = "Copri i 400 metri in meno di {n} secondi con la Bronco."
+
+[[serie]]
+id = "bronco_sterrato"
+categoria = "marche"
+conta = "ford_bronco_1966|sterrato_m"
+nomi = ["Due ruote sull'erba", "Fuori sentiero", "Il letto del fiume", "La strada è un'opinione"]
+soglie = [500, 2500, 8000, 20000]
+testo = "Porta la Bronco fuori dall'asfalto per {n} metri."
+
+[[serie]]
+id = "bronco_stile"
+categoria = "marche"
+conta = "ford_bronco_1966|stile_max"
+nomi = ["Lavata e pettinata", "Il barattolo del tetto", "Mandria di un solo capo", "Cavallo da parata"]
+soglie = [3, 6, 9, 11]
+testo = "Porta la Bronco ad avere {n} voci di stile cambiate insieme."
+
+[[impresa]]
+id = "bronco_baja"
+categoria = "marche"
+nome = "Quasi a La Paz"
+conta = "ford_bronco_1966|banco_cv_max"
+soglia = 320
+testo = "Tira fuori 320 CV al banco dalla Bronco: nel deserto non c'è nessuno che si lamenti del rumore."
+
+[[impresa]]
+id = "bronco_affare"
+categoria = "marche"
+nome = "Ruggine a cavallo"
+conta = "ford_bronco_1966|guadagno_max"
+soglia = 400
+testo = "Guadagna 400 dollari rivendendo una Bronco: basta non dire dov'era la capra."
+
 # ---------------------------------------------------------------- imprese
 
 [[impresa]]
@@ -3355,7 +3666,7 @@ id = "canale_battuti"
 categoria = "canale"
 conta = "acquedotto_vinte:*"
 nomi = ["Cinque nomi sul cemento", "Dodici graffiti", "Il muro è pieno", "Tutta la città qui sotto"]
-soglie = [5, 12, 22, 47]
+soglie = [5, 12, 22, 53]
 testo = "Batti {n} rivali diversi all'Acquedotto."
 
 [[serie]]
@@ -3381,7 +3692,7 @@ id = "canale_modelli"
 categoria = "canale"
 conta = "modelli:acquedotto_corse:1"
 nomi = ["Due nel letto asciutto", "Sei sotto l'arco", "Sfilata di piena", "Tutta la rimessa a mollo"]
-soglie = [2, 6, 15, 46]
+soglie = [2, 6, 15, 52]
 testo = "Fai almeno una corsa all'Acquedotto con {n} modelli diversi."
 
 [[impresa]]
@@ -3601,7 +3912,7 @@ id = "vetta_battuti"
 categoria = "vetta"
 conta = "alto_vinte:*"
 nomi = ["Cinque firme sul libro", "Dodici guidoni", "Il palo dei cartelli", "Scolpiti nella montagna"]
-soglie = [5, 12, 22, 47]
+soglie = [5, 12, 22, 53]
 testo = "Batti {n} rivali diversi sul Passo Alto."
 
 [[serie]]
@@ -3627,7 +3938,7 @@ id = "vetta_modelli"
 categoria = "vetta"
 conta = "modelli:alto_corse:1"
 nomi = ["Due in cordata", "Sei al rifugio", "Carovana d'inverno", "Tutta la rimessa sotto la neve"]
-soglie = [2, 6, 15, 46]
+soglie = [2, 6, 15, 52]
 testo = "Fai almeno una corsa sul Passo Alto con {n} modelli diversi."
 
 [[impresa]]

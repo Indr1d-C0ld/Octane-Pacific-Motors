@@ -21,7 +21,7 @@ const Campo CAMPI[] = {
     CAMPO("motore.potenza_hp", motore.potenza, CAVALLI), CAMPO("motore.potenza_giri", motore.omega_potenza, GIRI), CAMPO("motore.coppia_lbft", motore.coppia, LBFT),
     CAMPO("motore.coppia_giri", motore.omega_coppia, GIRI), CAMPO("motore.compressione", motore.compressione, 1), CAMPO("motore.resa", motore.resa, 1), CAMPO("motore.cilindrata_cc", motore.cilindrata, KG_CM2),
     CAMPO("motore.inerzia_kgm2", motore.inerzia, 1), CAMPO("motore.minimo_giri", motore.omega_minimo, GIRI), CAMPO("motore.massimo_giri", motore.omega_massimo, GIRI), CAMPO("motore.ritardo_gas_s", motore.ritardo_gas, 1),
-    CAMPO("motore.sovrapressione_bar", motore.sovrapressione, 1), CAMPO("motore.soffio_pieno_giri", motore.omega_soffio_pieno, GIRI),
+    CAMPO("motore.sovrapressione_bar", motore.sovrapressione, 1), CAMPO("motore.soffio_giri", motore.omega_soffio, GIRI), CAMPO("motore.ritardo_soffio_s", motore.ritardo_soffio, 1), CAMPO("trasmissione.ridotte", trasmissione.ridotte, 1), CAMPO("liquidi.miscela_l", liquidi.miscela, 1), CAMPO("motore.soffio_pieno_giri", motore.omega_soffio_pieno, GIRI),
     CAMPO("trasmissione.ponte", trasmissione.ponte, 1), CAMPO("trasmissione.retromarcia", trasmissione.retromarcia, 1), CAMPO("trasmissione.rendimento", trasmissione.rendimento, 1), CAMPO("trasmissione.tempo_cambiata_s", trasmissione.tempo_cambiata, 1),
     CAMPO("trasmissione.frizione_nm", trasmissione.coppia_frizione, 1), CAMPO("trasmissione.stallo_giri", trasmissione.omega_stallo, GIRI), CAMPO("trasmissione.moltiplicazione", trasmissione.moltiplicazione, 1),
     CAMPO("trasmissione.precarico_nm", trasmissione.precarico, 1), CAMPO("trasmissione.rampa", trasmissione.rampa, 1),
@@ -30,6 +30,7 @@ const Campo CAMPI[] = {
     CAMPO("sospensioni_ant.molla_n_mm", ant.molla, 1000), CAMPO("sospensioni_ant.barra_n_mm", ant.barra, 1000), CAMPO("sospensioni_ant.compressione_ns_m", ant.smorz_compressione, 1),
     CAMPO("sospensioni_ant.estensione_ns_m", ant.smorz_estensione, 1), CAMPO("sospensioni_ant.corsa_mm", ant.corsa, MM), CAMPO("sospensioni_ant.antiaffondamento", ant.antiaffondamento, 1),
     CAMPO("sospensioni_ant.centro_rollio_mm", ant.centro_rollio, MM), CAMPO("sospensioni_ant.cedevolezza_gradi_kn", ant.cedevolezza, GRADI / 1000), CAMPO("sospensioni_ant.sterzata_rollio", ant.sterzata_rollio, 1),
+    CAMPO("sospensioni_post.campanatura_gradi", post.campanatura, GRADI),
     CAMPO("sospensioni_post.molla_n_mm", post.molla, 1000), CAMPO("sospensioni_post.barra_n_mm", post.barra, 1000), CAMPO("sospensioni_post.compressione_ns_m", post.smorz_compressione, 1),
     CAMPO("sospensioni_post.estensione_ns_m", post.smorz_estensione, 1), CAMPO("sospensioni_post.corsa_mm", post.corsa, MM), CAMPO("sospensioni_post.antiaffondamento", post.antiaffondamento, 1),
     CAMPO("sospensioni_post.centro_rollio_mm", post.centro_rollio, MM), CAMPO("sospensioni_post.cedevolezza_gradi_kn", post.cedevolezza, GRADI / 1000), CAMPO("sospensioni_post.sterzata_rollio", post.sterzata_rollio, 1),
@@ -57,9 +58,10 @@ std::vector<double> numeri(const std::string& t) {
     return v;
 }
 
-Soffio soffio(const std::string& t) {   // il turbo vuole anche i suoi tempi, e finora non si monta in officina
+Soffio soffio(const std::string& t) {   // il turbo vuole anche i suoi tempi: soffio_giri e ritardo_soffio_s
     if (t == "nessuno") return Soffio::nessuno;
     if (t == "centrifugo") return Soffio::centrifugo;
+    if (t == "turbo") return Soffio::turbo;
     throw std::runtime_error("soffio sconosciuto «" + t + "»");
 }
 
@@ -487,7 +489,7 @@ double logorio(const Catalogo& c, const Montaggio& m, const Ricambio& r) {
 Voce voce(const Catalogo& c, const Montaggio& m, const Scheda& s) {
     Voce v;
     const auto k = static_cast<std::size_t>(c.trova("camme"));
-    v.scoppi = c.scoppi, v.scarico = std::min(2, figure(c, m).scarico), v.camme = std::min(2, c.pezzi[k].scelte[static_cast<std::size_t>(m.at(k))].figura), v.litri = s.motore.cilindrata * 1000;
+    v.scoppi = c.scoppi, v.scarico = std::min(2, figure(c, m).scarico), v.camme = std::min(2, c.pezzi[k].scelte[static_cast<std::size_t>(m.at(k))].figura), v.litri = s.motore.cilindrata * 1000, v.aria = s.liquidi.acqua <= 0;
     for (std::size_t i = 0; i < c.pezzi.size(); ++i) {
         const Scelta& montata = c.pezzi[i].scelte[static_cast<std::size_t>(m.at(i))];
         v.compressore = v.compressore || montata.soffia;

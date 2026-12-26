@@ -95,6 +95,16 @@ void Sintesi::motore(Motore& m, const SuonoAuto& a, float& sinistra, float& dest
             const float f = static_cast<float>(m.fischio * DUE_PI);
             fuori += (0.6f * std::sin(f) + 0.28f * std::sin(2 * f + 0.7f) + 0.12f * std::sin(3 * f)) * (0.03f + 0.10f * carico) * (0.25f + 0.75f * regime);
         }
+        if (a.voce.aria) {                      // la ventola gira quasi al doppio dell'albero, e la lamiera delle alette la fa sentire
+            m.pale += w / DUE_PI * 1.8 * 14 * static_cast<double>(DT), m.pale -= std::floor(m.pale);
+            const float f = static_cast<float>(m.pale * DUE_PI);
+            fuori += (0.7f * std::sin(f) + 0.3f * std::sin(2 * f + 0.4f) + 0.8f * ruvido * batte) * 0.045f * regime * regime + ruvido * batte * 0.012f;
+        }
+        m.turbina = verso(m.turbina, static_cast<float>(a.turbina), 0.05f);
+        if (m.turbina > 0.01f) {                // la turbina ha i suoi giri: sale di tono con la pressione, non con il motore
+            m.sibilo += (2100 + 4300 * static_cast<double>(m.turbina)) * static_cast<double>(DT), m.sibilo -= std::floor(m.sibilo);
+            fuori += std::sin(static_cast<float>(m.sibilo * DUE_PI)) * 0.035f * m.turbina * (0.3f + 0.7f * carico);
+        }
         // la distribuzione: un ticchettio secco, che si sente solo piano
         const float tic = static_cast<float>(m.fase * n * 2) - std::floor(static_cast<float>(m.fase * n * 2));
         fuori += ruvido * std::exp(-tic * 26) * 0.020f;

@@ -1,0 +1,72 @@
+# Posto di guida della Ford Bronco Wagon 1966. Misure in pixel della tela, 960 × 540.
+# Dalle fotografie di Motor Trend, settembre 1965, e Car Life, aprile 1966: imbottitura nera sul bordo, sotto una sola tavola di lamiera in tinta,
+# da parete a parete; un solo strumento tondo a sinistra del piantone, col tachimetro da 100 miglia/h in mezzo e benzina, acqua, olio e corrente nell'anello:
+# qui i quattro indicatori gli fanno un arco sopra, dove il volante non li copre. Cambio al volante, leva del riduttore sul tunnel con il pomello a T, volante grande a tre razze.
+# Il contagiri Rotunda era un accessorio del concessionario, e la nostra non ce l'ha. Forme e posti: A dalle foto, ricavati a occhio: C.
+sguardo = [440, 206, 620]
+occhio = [0.02, 0.0, -0.20]   # la sagoma alta alzerebbe gli occhi quasi al tetto (1,60 m): qui stanno a 1,40, e il cofano piatto si vede. Grado C
+esterno = [52, 296, 24]
+specchio = [662, 40, 176, 42]
+plancia = "vernice"
+sopra = 342
+sotto = 474
+gruppo = [190, 358, 356, 108]
+gruppo_materia = "vernice"
+cassetto = [792, 380, 146, 74]
+scritta = "BRONCO"
+radio = [612, 398, 108, 40]
+riduttore = [690, 486]
+statuina_x = 560
+
+[volante]
+x = 404
+y = 522
+r = 210
+spessore = 9
+corona = "nero"
+razze = 3
+razze_giro_gradi = 90
+razze_materia = "nero"
+fori = 0
+clacson = true
+stemma = "V8"
+
+[[vetro]]   # parabrezza piatto e dritto
+punti = [[160, 34, 18], [1010, 34], [1010, 336], [196, 340, 14]]
+spessore = 9
+cornice = "nero"
+[[vetro]]   # deflettore
+punti = [[78, 40, 8], [118, 40, 8], [146, 334, 8], [78, 344, 6]]
+spessore = 6
+cornice = "nero"
+[[vetro]]   # cristallo della porta
+punti = [[6, 40, 8], [68, 40, 8], [68, 346, 6], [6, 354, 8]]
+spessore = 6
+cornice = "nero"
+
+[[strumento]]
+tipo = "velocita"
+x = 300
+y = 418
+r = 33
+massimo = 100
+[[strumento]]
+tipo = "benzina"
+x = 256
+y = 408
+r = 13
+[[strumento]]
+tipo = "acqua"
+x = 280
+y = 377
+r = 13
+[[strumento]]
+tipo = "olio"
+x = 320
+y = 377
+r = 13
+[[strumento]]
+tipo = "ampere"
+x = 344
+y = 408
+r = 13

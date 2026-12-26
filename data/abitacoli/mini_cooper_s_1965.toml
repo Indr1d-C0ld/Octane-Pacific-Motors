@@ -1,0 +1,72 @@
+# Posto di guida della Austin Mini Cooper S 1275 Mk I, 1965, guida a sinistra. Misure in pixel della tela, 960 × 540.
+# Niente plancia vera: una mensola da un lato all'altro e, in mezzo, la nicchia ovale con il tachimetro grande, l'acqua e l'olio ai lati.
+# La benzina sta dentro il tachimetro, in basso. Niente contagiri: di serie non c'era. Volante quasi orizzontale, da furgone.
+# Leva lunga che arriva da sotto la mensola. Gli strumenti dentro l'ovale sono di grado B, posizioni (acqua a sinistra, olio a destra) e misure a memoria: grado C.
+sguardo = [438, 200, 610]
+occhio = [0.05, 0.0, 0.03]
+specchio = [664, 54, 150, 40]
+plancia = "nero"
+sopra = 356
+sotto = 470
+gruppo = [574, 382, 244, 70]
+gruppo_materia = "nero"
+manovella = false
+leva = [650, 498]
+statuina_x = 868
+
+[volante]
+x = 398
+y = 494
+r = 184
+spessore = 8
+corona = "nero"
+razze = 2
+razze_giro_gradi = -10
+razze_materia = "nero"
+clacson = false
+stemma = "S"
+schiaccia = 0.34
+
+[[vetro]]   # parabrezza: basso, largo e quasi piatto
+punti = [[160, 48, 40], [1010, 44], [1010, 350], [206, 358, 26]]
+spessore = 7
+
+[[vetro]]   # la metà davanti del cristallo scorrevole
+punti = [[-20, 46, 6], [34, 62, 16], [58, 356, 10], [-20, 420, 6]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]   # e quella dietro, che le scorre accanto
+punti = [[46, 62, 12], [92, 88, 26], [142, 340, 26], [70, 360, 10]]
+cornice = "cromo"
+spessore = 5
+
+[[strumento]]   # al centro, dove lo leggono tutti e quattro
+tipo = "velocita"
+x = 696
+y = 417
+r = 52
+massimo = 130
+fondo = "nero"
+
+[[strumento]]   # nella parte bassa del tachimetro
+tipo = "benzina"
+x = 696
+y = 449
+r = 18
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "acqua"
+x = 609
+y = 417
+r = 25
+fondo = "nero"
+
+[[strumento]]
+tipo = "olio"
+x = 783
+y = 417
+r = 25
+fondo = "nero"

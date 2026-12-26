@@ -1,0 +1,145 @@
+# Austin Mini Cooper S 1275 del 1965, esportazione. Fascia dal progetto del parco, difetti da manuali e conoscenza generale del modello: grado C.
+versione = 1
+fascia = [700, 1600]
+rarita = 4
+km = [35000, 120000]
+
+[[difetto]]
+id = "telaietto"
+nome = "TELAIETTO MARCIO"
+zona = "sotto"
+segno = "Dietro, le due ruote sono chiuse in alto in modo diverso, e la chiave lascia un'impronta nel ferro."
+testo = "Il telaietto posteriore raccoglie acqua e sale. Si cambia intero: rattopparlo costa due volte."
+costo = 110
+cambia = ["gomme.quota_laterale * 0.94", "sospensioni_post.estensione_ns_m * 0.85"]
+
+[[difetto]]
+id = "omocinetico"
+nome = "GIUNTO OMOCINETICO"
+zona = "prova"
+segno = "Partendo a volante tutto girato si sente un toc-toc-toc che accelera insieme all'auto."
+testo = "Le sfere hanno scavato la gabbia: la cuffia era strappata da mesi e dentro c'era sabbia."
+costo = 40
+cambia = ["trasmissione.rendimento * 0.95", "sospensioni_ant.cedevolezza_gradi_kn * 1.5"]
+
+[[difetto]]
+id = "spinterogeno"
+nome = "ACCENSIONE BAGNATA"
+zona = "cofano"
+segno = "Dietro la mascherina i cavi hanno una crosta bianca, e la calotta mostra una riga sottile come un capello."
+testo = "La pioggia entra dritta e la scintilla scappa per la crepa. Calotta e cavi nuovi, e un guanto di gomma sopra."
+costo = 12
+cambia = ["motore.potenza_hp * 0.93", "motore.massimo_giri * 0.94"]
+
+[[difetto]]
+id = "hydro_perde"
+nome = "HYDROLASTIC SCARICO"
+zona = "fuori"
+segno = "Da un lato fra gomma e lamiera passa la mano, dall'altro il giornale piegato in due."
+testo = "Perde un tubo o una boccia. Le ruote dello stesso lato scendono insieme, perché si dividono il liquido."
+costo = 55
+cambia = ["sospensioni_ant.corsa_mm * 0.72", "sospensioni_post.corsa_mm * 0.72", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "seconda_gratta"
+nome = "SINCRONIZZATORE"
+zona = "prova"
+segno = "Scalando svelti in seconda la leva raspa e torna indietro di un dito."
+testo = "L'anello della seconda è finito. Il cambio sta nella coppa: per arrivarci si tira fuori tutto il motore."
+costo = 95
+cambia = ["trasmissione.tempo_cambiata_s * 1.40"]
+
+[[difetto]]
+id = "paraolio"
+nome = "PARAOLIO DELLA FRIZIONE"
+zona = "sotto"
+segno = "Sotto la campana di destra c'è una goccia lucida, e in salita i giri vanno su prima dell'auto."
+testo = "L'olio passa dietro il volano e unge il disco. Pezzo da due dollari, attrezzo da venti."
+costo = 34
+cambia = ["trasmissione.frizione_nm * 0.58"]
+
+[[difetto]]
+id = "sottoporta"
+nome = "SOTTOPORTA DI STUCCO"
+zona = "fuori"
+segno = "Le feritoie sotto la porta non ci sono più: il bordo è liscio e bello, da tutte e due le parti."
+testo = "Sotto lo stucco il ferro è finito, e il pianale tiene per abitudine. Si taglia e si risalda."
+costo = 90
+attrezzo = "calamita"
+cambia = ["gomme.aderenza * 0.96"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le lamiere sono saldate con l'orlo in fuori, come una scatola aperta male, e si vede da due metri."
+testo = "Issigonis le ha volute così: costa meno, entra più gente e la pinza del saldatore ci arriva."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore è messo di traverso e il radiatore guarda la ruota, non la strada."
+testo = "È il segreto di tutta l'auto: ottanta centimetri di meccanica, il resto ai passeggeri."
+
+[[normale]]
+zona = "cofano"
+segno = "Sull'astina l'olio sa di ingranaggi, e il tappo della coppa esce con una barba di limatura fine."
+testo = "Motore e cambio usano lo stesso olio. Una peluria sulla calamita è normale, le schegge no."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra la ruota davanti e quella dietro corre un tubo grosso come un dito, che non è né freno né benzina."
+testo = "È l'Hydrolastic: il liquido passa da una ruota all'altra e l'auto non beccheggia."
+
+[[normale]]
+zona = "dentro"
+segno = "Il vetro della porta non scende: metà scorre dietro l'altra metà, e per uscire si tira un cordino."
+testo = "Il vetro non deve sparire dentro la porta, che resta vuota: diventa la tasca più grande mai vista su un'auto così piccola."
+
+[[normale]]
+zona = "dentro"
+segno = "Davanti a chi guida non c'è nessuno strumento: stanno tutti in mezzo, dentro un ovale."
+testo = "Così la stessa plancia va bene per Londra e per Los Angeles. Il passeggero controlla la velocità, purtroppo."
+
+[[normale]]
+zona = "prova"
+segno = "Al minimo, in folle, sotto il cofano c'è un chiacchiericcio che sparisce premendo la frizione."
+testo = "Sono gli ingranaggi di rinvio. Le Mini lo fanno da nuove; se tace, qualcuno ci ha messo olio troppo denso."
+
+[[normale]]
+zona = "prova"
+segno = "Accelerando forte lo sterzo tira prima di qua e poi di là, e alzando il piede il muso rientra da solo."
+testo = "Davanti ci sono sia il tiro sia lo sterzo. Ci si abitua in un'ora, poi le altre sembrano barche."
+
+[[annuncio]]
+chi = "dottore"
+testo = "AUSTIN COOPER S. La usavo per le visite a domicilio. Si parcheggia dove le altre non entrano. Libretto dei tagliandi completo."
+stato = [0.62, 0.90]
+storia = "Un medico, seicento visite e una multa: parcheggiata in un'aiuola per un parto."
+
+[[annuncio]]
+chi = "aviere"
+testo = "Mini Cooper S del '65, portata dall'Inghilterra a fine turno. Mia moglie la chiama il bagaglio. Trasferito, vendo entro venerdì."
+stato = [0.45, 0.78]
+storia = "Base di Lakenheath, poi la stiva di una nave. Sotto il sedile c'erano ancora due scellini."
+colore = "rosso_tartan"
+
+[[annuncio]]
+chi = "smanettone"
+testo = "COOPER S con Weber e 649. Ha già mangiato due Mustang a colazione. Solo intenditori, solo contanti, solo di sera."
+stato = [0.40, 0.74]
+storia = "Corsa a Riverside con il numero attaccato con lo scotch. Un terzo posto, e un paletto."
+colore = "verde_british_racing"
+prezzo = 1950
+pezzi = { aspirazione = "WEBER 45 DCOE", camme = "649 SPRINT", scarico = "TRE IN UNO LIBERO", ruote = "MINILITE", gomme = "CINTURATO 145-10" }
+stile = { strisce_cofano = "BIANCHE", tondo = "BIANCO PORCELLANA", volante = "SPRINGALL DI PELLE" }
+
+[[annuncio]]
+chi = "studente"
+testo = "MINI inglese, velocissima credo. Ci siamo entrati in undici per una scommessa. Una porta da allora chiude con lo spago."
+stato = [0.15, 0.48]
+storia = "Undici in un'utilitaria, primavera del '67. La foto è nel giornale del campus, il conto pure."
+colore = "giallo_fiesta"
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "AUSTIN COOPER S 1275. Il fenomeno europeo! Trazione anteriore, dischi, due serbatoi. Vinceva i rally, vincerà la vostra fiducia."
+stato = [0.55, 0.85]
+storia = "Presa in permuta da un cliente alto un metro e novantacinque. Ha pianto, ma respirava."

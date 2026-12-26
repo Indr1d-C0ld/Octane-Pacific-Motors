@@ -177,7 +177,7 @@ void Abitacolo::quadrante(Tela& t, const Strumento& s, const Carattere& c) const
             c.disegna(t, X(r - (s.tipo == Tipo::velocita ? 18 : 16)) + 1, Y(r - (s.tipo == Tipo::velocita ? 17 : 16)) - 3, b, segno, Allinea::centro);
         }
     }
-    const char* nome = s.tipo == Tipo::velocita ? "MPH" : s.tipo == Tipo::giri ? "RPM" : s.tipo == Tipo::benzina ? "FUEL" : s.tipo == Tipo::acqua ? "TEMP" : s.tipo == Tipo::olio ? "OIL" : s.tipo == Tipo::ampere ? "AMP" : "";
+    const char* nome = s.tipo == Tipo::velocita ? "MPH" : s.tipo == Tipo::giri ? "RPM" : s.tipo == Tipo::benzina ? "FUEL" : s.tipo == Tipo::acqua ? "TEMP" : s.tipo == Tipo::olio ? "OIL" : s.tipo == Tipo::ampere ? "AMP" : s.tipo == Tipo::soffio ? "BOOST" : "";
     c.disegna(t, s.x + 1, s.y + static_cast<int>(r * (grande ? 0.52f : 0.34f)), nome, s.fondo == "chiaro" ? tinta::NERO : grande ? tinta::SABBIA : tinta::GIALLO, Allinea::centro);
     mano.anello(qx, qy, r, grande ? 3.2f : 2.4f, "cromo");
 }
@@ -187,6 +187,7 @@ void Abitacolo::nastro(Tela& t, const Strumento& s, const Carattere& c) const {
     const Mano mano{t, nullptr};
     const auto bordo = tondo({s.x - s.largo, s.y - s.r, 2 * s.largo, 2 * s.r}, static_cast<float>(std::min(s.r / 2, 6)));
     mano.campitura(bordo, [&](Punto2 p) { return Tinta{VETRO, p.y < static_cast<float>(s.y - s.r + 3) ? 0.0f : 1.0f}; });
+    if (s.tamburo) { mano.tondino(bordo, 2.6f, true, "cromo"); return; }   // i numeri scorrono: li disegna tamburo()
     const bool grande = s.tipo == Tipo::velocita || s.tipo == Tipo::giri;
     const int x0 = s.x - s.largo + margine(s), x1 = s.x + s.largo - margine(s), giu = s.y + s.r - 4;
     if (grande) {
@@ -202,6 +203,23 @@ void Abitacolo::nastro(Tela& t, const Strumento& s, const Carattere& c) const {
         c.disegna(t, s.x + 1, s.y - s.r + 4, nome, tinta::TURCHESE, Allinea::centro);
     }
     mano.tondino(bordo, grande ? 2.6f : 1.8f, true, "cromo");
+}
+
+// Il tachimetro della Toronado: un cilindro coi numeri che gira dietro a una finestra, e un filo rosso fermo a metà
+void Abitacolo::tamburo(Tela& t, const Strumento& s, double mph) const {
+    constexpr double RAGGI = 1.35;                                   // rad fra il centro della finestra e il suo bordo
+    const int x0 = s.x - s.largo + 5, x1 = s.x + s.largo - 5, alto = s.r - 4;
+    const double passo = 0.066;                                      // rad per miglio
+    for (int v = 0; v <= static_cast<int>(s.massimo); v += 5) {
+        const double a = (v - std::clamp(mph, 0.0, s.massimo)) * passo;
+        if (std::abs(a) > RAGGI) continue;
+        const int y = s.y - static_cast<int>(std::lround(std::sin(a) / std::sin(RAGGI) * alto));
+        const bool lontano = std::abs(a) > 0.95;                     // verso i bordi il cilindro volta e si legge meno
+        const std::uint8_t tinta_ = lontano ? tinta::GRIGIO : tinta::BIANCO;
+        t.linea_orizzontale(x0, x0 + (v % 10 ? 6 : 11), y, tinta_), t.linea_orizzontale(x1 - (v % 10 ? 6 : 11), x1, y, tinta_);
+        if (v % 10 == 0 && std::abs(y - s.y) < alto - 5) (lontano ? piccolo_ : medio_)->disegna(t, s.x + 1, y - (lontano ? 3 : 7), std::to_string(v), tinta_, Allinea::centro);
+    }
+    t.linea_orizzontale(x0 - 2, x0 + 14, s.y, tinta::ARANCIO), t.linea_orizzontale(x1 - 14, x1 + 2, s.y, tinta::ARANCIO);
 }
 
 void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
@@ -231,7 +249,7 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
         return Tinta{CROMO, std::clamp(1.0f + 7.5f * k + (std::fmod(p.x * 0.80f + 400 - p.y * 0.60f, 22.0f) < 2.5f ? -2.4f : 0.0f), 0.0f, 9.0f)};
     });
     mano.tondino({{-6, 452}, {70, 470}, {128, 548}}, 9, false, plancia_ == "vernice" ? "vernice" : "nero");
-    mano.tondino({{40, 508}, {74, 486}}, 3.5f, false, "cromo"), mano.sfera(76, 484, 7, "nero"), mano.sfera(38, 509, 6, "cromo");
+    if (manovella_) mano.tondino({{40, 508}, {74, 486}}, 3.5f, false, "cromo"), mano.sfera(76, 484, 7, "nero"), mano.sfera(38, 509, 6, "cromo");
     // plancia: imbottitura, filo di luce, fascia, parte bassa
     mano.campitura({{168, sopra}, {W + 6, sopra - 4}, {W + 6, H + 6}, {214, H + 6}}, [&](Punto2 p) {
         const float y = p.y - sopra;
@@ -264,7 +282,9 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
             for (int i = 0; i < 4; ++i) piccolo.disegna(strato_, v.x + v.w / 2 + 1, v.y + 3 + i * (v.h - 11) / 3, scala[i], LUCI * 16 + 8, Allinea::centro);
             for (int x = v.x + 2; x < v.x + v.w - 2; ++x) strato_.pixel(x, v.y + v.h * 4 / 9, tinta::ROSSO);
         } else {
-            piccolo.disegna(strato_, v.x + v.w / 2 + 1, v.y + 3, "6 8 10 14", LUCI * 16 + 8, Allinea::centro);
+            const char* scala = "6 8 10 14";   // le radio strette ne mostrano meno, mai un numero tagliato
+            for (const char* corta : {"6 8 10", "8 10"}) if (piccolo.misura(scala) > v.w) scala = corta;
+            piccolo.disegna(strato_, v.x + v.w / 2 + 1, v.y + 3, scala, LUCI * 16 + 8, Allinea::centro);
             strato_.linea_verticale(v.x + v.w * 5 / 9, v.y + 2, v.y + v.h - 3, tinta::ROSSO);
         }
         for (const int x : {radio_.x + 12, radio_.x + radio_.w - 12}) mano.sfera(static_cast<float>(x), static_cast<float>(ritta ? radio_.y + radio_.h - 14 : radio_.y + 16), 7, "cromo");
@@ -443,7 +463,9 @@ void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, T
             case Tipo::olio: f = l.olio; break;
             case Tipo::ampere: f = l.ampere; break;
             case Tipo::orologio: f = 0.42; break;
+            case Tipo::soffio: f = l.turbo ? l.soffio : 0.5; break;
         }
+        if (s.tamburo) { tamburo(t, s, l.mph); continue; }
         if (s.largo > 0) {   // la barra luminosa e il suo indice
             const int g = margine(s), x0 = s.x - s.largo + g, x1 = s.x + s.largo - g, x = x0 + static_cast<int>(std::lround((x1 - x0) * std::clamp(f, 0.0, 1.0))), giu = s.y + s.r - 4;
             for (int y = giu - 5; y < giu - 1; ++y)
@@ -460,6 +482,11 @@ void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, T
         for (int o = 0; o < (grande ? 2 : 1); ++o)
             t.linea(s.x + o - static_cast<int>(std::lround(5 * ca)), s.y + static_cast<int>(std::lround(5 * sa)), s.x + o + static_cast<int>(std::lround((s.r - 8) * ca)), s.y - static_cast<int>(std::lround((s.r - 8) * sa)), s.fondo == "chiaro" ? tinta::ROSSO : grande ? tinta::ARANCIO : tinta::BIANCO);
         mano.sfera(static_cast<float>(s.x), static_cast<float>(s.y), s.r > 30 ? 4.0f : 2.0f, "cromo");
+    }
+    for (const Spia& s : spie_) {                 // la gemma rossa: accesa quando la miscela sta per finire
+        const bool accesa = l.miscela >= 0 && l.miscela < 0.15;
+        mano.sfera(static_cast<float>(s.x), static_cast<float>(s.y), 6, "cromo");
+        for (int y = -3; y <= 3; ++y) for (int x = -3; x <= 3; ++x) if (x * x + y * y < 12) t.pixel(s.x + x, s.y + y, accesa ? (x + y < -2 ? tinta::BIANCO : tinta::ROSSO) : tinta::VINO);
     }
     for (const Tastiera& k : tastiere_) {
         if (!k.cambio) continue;
@@ -530,6 +557,12 @@ void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, T
             }
     });
     if (vy < static_cast<float>(ALTEZZA_TELA) - 18) piccolo_->disegna(t, volante_x_ + 1, volante_y_ - 3, stemma_, tinta::BIANCO, Allinea::centro);
+    if (riduttore_.x > 0) {   // la leva corta del riduttore: avanti due ruote, in mezzo quattro, indietro ridotte
+        const float kx = riduttore_.x, ky = riduttore_.y + 9 * static_cast<float>(std::max(0, l.riduttore));
+        mano.tondino({{kx + 6, 548}, {kx + 3, mescola(544.0f, ky, 0.5f)}, {kx, ky}}, 3.4f, false, "cromo");
+        mano.sfera(kx, ky, 10, "nero");
+        piccolo_->disegna(t, static_cast<int>(kx) + 1, static_cast<int>(ky) - 3, l.riduttore == 2 ? "4L" : l.riduttore == 1 ? "4H" : "2H", tinta::BIANCO, Allinea::centro);
+    }
     if (leva_.x > 0) {   // la leva sta dove sta la marcia
         const int m = l.marcia;
         const float col = l.automatico ? 0.0f : m <= 0 ? (m == 0 ? 0.0f : -1.0f) : static_cast<float>((m - 1) / 2) - 0.5f, rig = l.automatico ? static_cast<float>(m) * 0.5f - 1.0f : m == 0 ? 0.0f : m < 0 || m % 2 == 1 ? -1.0f : 1.0f;

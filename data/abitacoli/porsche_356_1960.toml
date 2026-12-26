@@ -1,0 +1,90 @@
+# Posto di guida della Porsche 356B coupé 1960. Misure in pixel della tela, 960 × 540.
+# Disposizione dalla fotografia e dallo schema numerato in Sports Cars Illustrated, maggio 1960, pagina 50 (A): lamiera in tinta con il bordo imbottito, tre quadranti
+# neri uguali sotto una palpebra sola; al centro, un dito più in alto, il contagiri, a destra il tachimetro da 120, a sinistra lo strumento doppio.
+# Nella vera lo strumento doppio è un quadrante unico: temperatura dell'olio in cima, benzina in fondo. Il programma non ne disegna di doppi: qui sono due piccoli
+# nello stesso posto, uno sopra l'altro. Quello di sopra segna le teste, perché il motore di calcolo non ha la temperatura dell'olio. La pressione è una spia: nessun manometro.
+# L'orologio in mezzo alla plancia e le manopole nere da Motor Sport, 1960 (B). Il volante nero a calice con tre razze di lamiera è nuovo di quell'anno.
+sguardo = [440, 214, 640]
+occhio = [0.02, 0.0, -0.045]
+esterno = [70, 306, 19]
+specchio = [640, 62, 118, 30]
+plancia = "vernice"
+sopra = 352
+sotto = 474
+gruppo = [232, 358, 344, 104]
+gruppo_materia = "vernice"
+radio = [632, 398, 104, 34]
+cassetto = [782, 386, 160, 66]
+leva = [690, 500]
+statuina_x = 850
+
+[volante]
+x = 404
+y = 526
+r = 196
+spessore = 9
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 0
+stemma = "356"
+
+[[vetro]]          # parabrezza curvo in un pezzo solo, basso e tondo ai lati
+punti = [[176, 84, 70], [400, 50, 200], [1010, 52], [1010, 350], [150, 352, 40]]
+cornice = "cromo"
+spessore = 7
+
+[[vetro]]          # deflettore
+punti = [[84, 110, 10], [124, 112, 10], [110, 350, 14], [70, 362, 8]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]          # cristallo della porta
+punti = [[0, 104], [72, 108, 8], [58, 366, 8], [0, 384]]
+cornice = "cromo"
+spessore = 5
+
+[[cupola]]         # la palpebra imbottita: tre archi in uno, col colmo sul contagiri
+punti = [[216, 368], [262, 328, 60], [404, 314, 160], [546, 328, 60], [592, 368]]
+
+[[strumento]]      # il quadrante doppio di sinistra: in alto la temperatura...
+tipo = "acqua"
+x = 314
+y = 386
+r = 20
+fondo = "nero"
+incassato = true
+
+[[strumento]]      # ...e in basso la benzina
+tipo = "benzina"
+x = 314
+y = 429
+r = 20
+fondo = "nero"
+incassato = true
+
+[[strumento]]      # contagiri: verde da 2.500 a 5.000, rosso fino a 5.500
+tipo = "giri"
+x = 404
+y = 400
+r = 43
+massimo = 6000
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 494
+y = 404
+r = 42
+massimo = 120
+fondo = "nero"
+incassato = true
+
+[[strumento]]      # orologio elettrico, sopra la radio
+tipo = "orologio"
+x = 684
+y = 374
+r = 15
+incassato = true

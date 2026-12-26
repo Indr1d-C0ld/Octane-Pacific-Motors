@@ -4,14 +4,14 @@ Progetto del 24/12/2026, chiesto dall'utente: un parco vasto e vario, con tutti 
 
 Siamo in California nel 1969. Le auto vanno dal 1923 al 1969: quelle che allora si trovavano sul giornale, nei campi, nei lotti dell'usato e, le ultime, in vetrina.
 
-**Stato: si guidano quarantasei auto su 120.** Alle prime sei si sono aggiunte fra il 24 e il 26/12/2026 sette ondate, tutte da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; poi De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968; poi Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino GT 1968 e Firebird 400 1969; poi Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 500 Hi-Po 1964 e Galaxie 7-Litre 1966; infine Master 85 e Special De Luxe Cabriolet 1940, Super 88 1952 e Valiant V-100 1963. **I due giochi originali ci sono tutti.** Questa pagina e le schede dicono che cosa saranno le altre 74.
+**Stato: si guidano cinquantadue auto su 120.** Alle prime sei si sono aggiunte fra il 24 e il 26/12/2026 otto ondate, le prime sette da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; poi De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968; poi Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino GT 1968 e Firebird 400 1969; poi Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 500 Hi-Po 1964 e Galaxie 7-Litre 1966; poi Master 85 e Special De Luxe Cabriolet 1940, Super 88 1952 e Valiant V-100 1963. **I due giochi originali ci sono tutti.** L'ottava porta le prime auto fuori da quell'elenco: Maggiolino 1963, Porsche 356B Super 1960, Mini Cooper S 1965, Toronado 1966, Jetfire 1962 e Bronco 1966. Questa pagina e le schede dicono che cosa saranno le altre 68.
 
 <!-- numeri -->
 | | |
 |---|--:|
 | Auto previste in tutto | 120 |
-| Si guidano già | 46 |
-| Progettate qui, comprese 40 che si guidano | 114 |
+| Si guidano già | 52 |
+| Progettate qui, comprese 46 che si guidano | 114 |
 | Pezzi di officina (diversi fra loro) | 1100 (912) |
 | Motori e trapianti | 433 |
 | Ricambi | 571 |
@@ -160,18 +160,18 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Plymouth Fury Hardtop 1962**](schede/1959_1963.md#plymouth-fury-hardtop-1962) ² | berlina | V8 a valvole in testa (serie A, 5,2 l | 230 | 1 545 | – | $180-$650 | 2 | Mitch |
 | [Pontiac Catalina 421 Super Duty 1962](schede/1959_1963.md#pontiac-catalina-421-super-duty-1962) | muscle | V8 a valvole in testa, 6,9 l | 405 | 1 700 | 13,9 s | $900-$2.200 | 4 | Wade |
 | [Chevrolet Bel Air Sport Coupe 409 1962](schede/1959_1963.md#chevrolet-bel-air-sport-coupe-409-1962) | muscle | V8 a valvole in testa, 6,7 l | 409 | 1 720 | – | $1.000-$2.500 | 4 | Duane |
-| [Oldsmobile F-85 Jetfire 1962](schede/1959_1963.md#oldsmobile-f-85-jetfire-1962) | sportiva | V8 d'alluminio a valvole in testa, 3,5 l | 215 | 1 295 | – | $350-$1.100 | 4 | Fergus |
+| [**Oldsmobile F-85 Jetfire 1962**](schede/1959_1963.md#oldsmobile-f-85-jetfire-1962) | sportiva | V8 d'alluminio a valvole in testa, 3,5 l | 215 | 1 295 | 17,0 s | $350-$1.100 | 4 | Fergus |
 | [**Plymouth Valiant V100 1963**](schede/1959_1963.md#plymouth-valiant-v100-1963) ¹ | utilitaria | L6 a valvole in testa, 3,7 l | 145 | 1 215 | – | $250-$800 | 1 | Spike |
 | [**Ford Falcon Futura 1963**](schede/1959_1963.md#ford-falcon-futura-1963) ² | utilitaria | L6 a valvole in testa, 2,8 l | 101 | 1 150 | – | $250-$750 | 1 | Robert |
 | [Studebaker Avanti R2 1963](schede/1959_1963.md#studebaker-avanti-r2-1963) | sportiva | V8 a valvole in testa con compressore centrifugo, 4,7 l | 289 | 1 425 | 16,2 s | $1.100-$2.500 | 4 | Claudette |
 | [Ford Galaxie 500 427 1963½](schede/1959_1963.md#ford-galaxie-500-427-1963½) | muscle | V8 a valvole in testa (serie FE), 7,0 l | 425 | 1 815 | – | $900-$2.300 | 3 | Dale |
 | [Dodge 330 Max Wedge 1963](schede/1959_1963.md#dodge-330-max-wedge-1963) | factory drag | V8 a valvole in testa con camere a cuneo (serie RB), 7,0 l | 415 | 1 520 | – | $800-$2.000 | 4 | Gus |
-| [Volkswagen Maggiolino 1963](schede/1959_1963.md#volkswagen-maggiolino-1963) | utilitaria | boxer 4 ad aria con aste e bilancieri, 1,2 l | 40 | 760 | – | $300-$900 | 1 | Greta |
+| [**Volkswagen Maggiolino 1963**](schede/1959_1963.md#volkswagen-maggiolino-1963) | utilitaria | boxer 4 ad aria con aste e bilancieri, 1,2 l | 40 | 740 | 22,9 s | $300-$900 | 1 | Greta |
 | [Volkswagen Tipo 2 Deluxe 1963](schede/1959_1963.md#volkswagen-tipo-2-deluxe-1963) | furgone | boxer 4 ad aria con aste e bilancieri, 1,5 l | 53 | 1 080 | – | $600-$1.500 | 2 | Marigold |
 | [Jaguar E-Type Coupé 1963](schede/1959_1963.md#jaguar-e-type-coupé-1963) | sportiva | L6 bialbero in testa, 3,8 l | 265 | 1 315 | – | $1.800-$3.500 | 3 | Nigel |
 | [Austin-Healey 3000 Mark II 1962](schede/1959_1963.md#austin-healey-3000-mark-ii-1962) | sportiva | L6 a valvole in testa, 2,9 l | 132 | 1 155 | – | $700-$1.800 | 3 | Nora |
-| [Porsche 356B Super 1600 1960](schede/1959_1963.md#porsche-356b-super-1600-1960) | sportiva | boxer 4 ad aria con aste e bilancieri, 1,6 l | 88 | 935 | – | $1.300-$2.800 | 3 | Otto |
-| [Austin Mini Cooper S 1965](schede/1959_1963.md#austin-mini-cooper-s-1965) | utilitaria | L4 a valvole in testa, 1,3 l | 76 | 640 | – | $700-$1.600 | 4 | Dottie |
+| [**Porsche 356B Super 1600 1960**](schede/1959_1963.md#porsche-356b-super-1600-1960) | sportiva | boxer 4 ad aria con aste e bilancieri, 1,6 l | 88 | 935 | 18,8 s | $1.300-$2.800 | 3 | Otto |
+| [**Austin Mini Cooper S 1965**](schede/1959_1963.md#austin-mini-cooper-s-1965) | utilitaria | L4 a valvole in testa, 1,3 l | 76 | 700 | 18,0 s | $700-$1.600 | 4 | Dottie |
 
 ### Dal 1964 al 1967: nascono muscle e pony car
 
@@ -193,9 +193,9 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Dodge Charger 426 Hemi 1966**](schede/1964_1967.md#dodge-charger-426-hemi-1966) ² | muscle | V8 HEMI a valvole in testa, 7,0 l | 425 | 1 885 | 14,16 s | $2.400-$4.200 | 4 | William |
 | [Chevrolet Chevy II Nova SS 1966](schede/1964_1967.md#chevrolet-chevy-ii-nova-ss-1966) | compatta sportiva | V8 a valvole in testa, 5,4 l | 350 | 1 425 | 15,1 s | $1.300-$2.400 | 3 | Bonnie |
 | [Chevrolet Biscayne 427 1966](schede/1964_1967.md#chevrolet-biscayne-427-1966) | muscle | V8 a valvole in testa, 7,0 l | 425 | 1 770 | – | $900-$2.100 | 4 | Manny |
-| [Oldsmobile Toronado 1966](schede/1964_1967.md#oldsmobile-toronado-1966) | coupé di lusso | V8 a valvole in testa, 7,0 l | 385 | 2 040 | 16,4 s | $1.500-$3.000 | 2 | Madge |
+| [**Oldsmobile Toronado 1966**](schede/1964_1967.md#oldsmobile-toronado-1966) | coupé di lusso | V8 a valvole in testa, 7,0 l | 385 | 2 115 | 16,7 s | $1.500-$3.000 | 2 | Madge |
 | [Shelby Cobra 427 1966](schede/1964_1967.md#shelby-cobra-427-1966) | sportiva | V8 a valvole in testa, 7,0 l | 425 | 1 145 | 12,2 s | $4.000-$7.000 | 5 | Tex |
-| [Ford Bronco Wagon 1966](schede/1964_1967.md#ford-bronco-wagon-1966) | fuoristrada | V8 a valvole in testa, 4,7 l | 200 | 1 540 | – | $1.200-$2.200 | 3 | Amos |
+| [**Ford Bronco Wagon 1966**](schede/1964_1967.md#ford-bronco-wagon-1966) | fuoristrada | V8 a valvole in testa, 4,7 l | 200 | 1 545 | – | $1.200-$2.200 | 3 | Amos |
 | [Meyers Manx 1966](schede/1964_1967.md#meyers-manx-1966) | fuoristrada | boxer 4 ad aria, 1,2 l | 40 | 590 | – | $600-$1.400 | 3 | Frisco |
 | [**Mercury Cougar XR-7 GT 1967**](schede/1964_1967.md#mercury-cougar-xr-7-gt-1967) ² | pony car | V8 FE a valvole in testa, 6,4 l | 320 | 1 585 | 15,4 s | $1.900-$2.900 | 2 | Johnny |
 | [**Chevrolet Camaro SS 350 1967**](schede/1964_1967.md#chevrolet-camaro-ss-350-1967) ² | pony car | V8 a valvole in testa, 5,7 l | 295 | 1 420 | 15,4 s | $1.600-$2.600 | 2 | Lawrence |
@@ -233,7 +233,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 ## 3. Che cosa deve avere un'auto per dirsi finita
 
-Le quarantasei di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
+Le cinquantadue di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
 
 1. **Scheda tecnica** con fonti, e il collaudo che rifà le prove d'epoca e mostra lo scarto. Dove una prova non esiste, il risultato si confronta con un'auto simile e il grado resta C.
 2. **Carrozzeria** disegnata dalle sue linee, con 1.428 vedute, e i suoi colori di listino.
@@ -317,7 +317,7 @@ A ondate di sei auto, ognuna completa in tutto prima di passare alla successiva.
 5. **Fisica nuova**: Maggiolino, 356, Mini, Toronado, Jetfire, Bronco, una per ogni voce della tabella qui sopra.
 6. **Le altre**, seguendo le classi rimaste corte.
 
-**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 82 MB le quarantasei, circa 220 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
+**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 92 MB le cinquantadue, circa 210 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
 
 L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con diciotto auto il giornale ha qualcosa da dire.
 
@@ -326,7 +326,7 @@ L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con dici
 - **74 auto hanno dati tecnici di grado B, 40 di grado C, nessuna di grado A.** Diverse pagine non si lasciavano leggere per intero e molti numeri vengono dai riassunti delle ricerche. Rapporti, ponti, pesi, carreggiate e prezzi dell'usato sono spesso stime.
 - **57 auto non hanno una prova d'epoca.** Alcune delle altre sono di un allestimento vicino, e la scheda lo dice.
 - **Difetti, pezzi e colori** vengono da conoscenza generale del modello: vanno riletti con un manuale o un catalogo quando si disegna l'officina.
-- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. E con la terza: la Thunderbird aveva il ponte 3,56 e non 3,70, la Polara era compressa 9 a 1 e non 10, la Camaro pesava settantacinque chili di meno. Con la quarta: i 5,4 secondi della Corvette, attribuiti a Car Life, in quel numero non ci sono, e la Savoy montava gomme da 7.50 e non da 6.50. Con la quinta: la Corvette del '61 provata da Road & Track aveva il ponte 4,11 e non 3,70, e la prova era di gennaio e non di giugno; il 272 da 182 cavalli della Victoria si vendeva solo con il Fordomatic. Con la sesta: le porte della Chevrolet del '38 non avevano più legno, i rapporti della Victoria del '51 erano quelli della Ford del '40, la Fairlane del '64 non aveva più le pinne e la Galaxie provata da Car Life montava gomme da 8.15. Con la settima: la Master 85 aveva il ponte 3,73 e non 4,11, la Super 88 le balestre dietro e non le molle, e le 2.510 libbre della Valiant V-100 erano il peso di spedizione. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
+- Prima di scrivere una scheda in `data/auto/` ogni numero va riverificato. Con la prima ondata è servito: il peso della Charger era di un'auto del 1968, i tempi della GTO venivano da un esemplare preparato, il ponte della Belvedere non era quello dell'auto provata. Con la seconda anche: la Corvette del '56 provata dalle riviste aveva il tre marce e il ponte 3,55, e i 335 cavalli della Shelby erano quelli scritti per l'assicurazione. E con la terza: la Thunderbird aveva il ponte 3,56 e non 3,70, la Polara era compressa 9 a 1 e non 10, la Camaro pesava settantacinque chili di meno. Con la quarta: i 5,4 secondi della Corvette, attribuiti a Car Life, in quel numero non ci sono, e la Savoy montava gomme da 7.50 e non da 6.50. Con la quinta: la Corvette del '61 provata da Road & Track aveva il ponte 4,11 e non 3,70, e la prova era di gennaio e non di giugno; il 272 da 182 cavalli della Victoria si vendeva solo con il Fordomatic. Con la sesta: le porte della Chevrolet del '38 non avevano più legno, i rapporti della Victoria del '51 erano quelli della Ford del '40, la Fairlane del '64 non aveva più le pinne e la Galaxie provata da Car Life montava gomme da 8.15. Con la settima: la Master 85 aveva il ponte 3,73 e non 4,11, la Super 88 le balestre dietro e non le molle, e le 2.510 libbre della Valiant V-100 erano il peso di spedizione. Con l'ottava: i 7,5 secondi della Toronado e i 15,5 della Porsche non stavano in nessuna delle prove lette, e la Mini con l'Hydrolastic pesa 698 chili e non 640. Qui i dati sono già corretti; per le auto in gioco fa fede la scheda in `data/auto/`.
 
 **Dove la quarta ondata non torna.** Le prove d'epoca sono la meta, non un vincolo da forzare:
 
@@ -356,6 +356,14 @@ L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con dici
 - della Super 88 in rete ci sono solo numeri senza rivista né data: il gioco è dal 6 al 10% più svelto da 0 a 60, con la stessa resa della 88 del 1949, tarata sulle prove;
 - la Valiant V-100 arriva a 60 in 12,7 s contro i 13,0–15,9 raccolti e tocca 98 miglia orarie contro 93–98. Il quarto di miglio non è verificato. Frena in 168 piedi contro 156, ma la prova è di una Signet V8 del 1964. Il suo 225 è tarato sulla sua auto e rende meno di quello che si monta sulla V-200 del '61;
 - la Cabriolet ha un solo coefficiente d'aria, quello a capote giù, anche quando la capote è alzata.
+
+**Dove l'ottava ondata non torna.**
+
+- la Toronado parte piano: 3,9 s contro 3,2 da 0 a 30 miglia orarie; a 60 ha recuperato, e il quarto di miglio è quello di Car and Driver. Il suo 425 rende meno di quello della 4-4-2, per il condizionatore e lo scarico unico;
+- la Mini fa lo 0–60 in 11,4 s contro 9,8–11,2; quarto di miglio e massima tornano. Le riviste originali non si sono trovate;
+- del V8 della Bronco non c'è una prova. La sorella a sei cilindri, che una prova ce l'ha, nella simulazione è più svelta: 19,5 s contro 21,2–22,6 da 0 a 60;
+- la Porsche frena da 60 miglia orarie in 186 piedi, dalle dieci frenate di Sports Cars Illustrated, e il Maggiolino in 155, da una stima: è probabile che sia il Maggiolino a frenare troppo bene;
+- le prove della Jetfire sono del 1963, con lo stesso motore e il quattro marce; quelle del 1962 erano di un'automatica.
 
 **Scelte e dubbi.**
 

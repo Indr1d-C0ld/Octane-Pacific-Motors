@@ -45,7 +45,7 @@ TEST_CASE("acqua: in viaggio sta vicino al termostato e l'olio un po' sopra o so
         const StatoLiquidi t = a_lungo(s, giri_a(s, 88), 88, 0.30, 40, 20);
         INFO(s.id << " acqua " << t.acqua << " olio " << t.olio << " pressione " << t.pressione_olio);
         CHECK(t.acqua > 55);
-        CHECK(t.acqua < 95);
+        CHECK(t.acqua < (s.liquidi.acqua > 0.0 ? 95 : 140));   // ad aria è la temperatura delle teste
         CHECK(t.olio > 60);
         CHECK(t.olio < 115);
         CHECK_FALSE(t.bolle);

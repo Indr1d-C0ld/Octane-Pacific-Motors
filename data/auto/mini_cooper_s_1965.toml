@@ -1,0 +1,134 @@
+[auto]
+nome = "Mini Cooper S 1275"
+marca = "Austin"
+allestimento = "Mk I da esportazione, guida a sinistra, due SU, Hydrolastic, secondo serbatoio a richiesta"
+anno = 1965
+indice = 103
+
+[motore]
+sigla = "SERIE A 1275 S"
+cilindrata_cc = 1275
+cilindri = 4
+compressione = 9.75
+potenza_hp = 76
+potenza_giri = 5800
+coppia_lbft = 79
+coppia_giri = 3000
+resa = 0.95
+inerzia_kgm2 = 0.095
+minimo_giri = 800
+massimo_giri = 6500
+
+[trasmissione]
+tipo = "manuale"
+trazione = "anteriore"
+rapporti = [3.20, 1.916, 1.357, 1.00]
+retromarcia = 3.20
+ponte = 3.44
+rendimento = 0.91
+tempo_cambiata_s = 0.45
+frizione_nm = 165
+
+[telaio]
+massa_kg = 698
+ripartizione_ant = 0.61
+passo_mm = 2036
+carreggiata_ant_mm = 1233
+carreggiata_post_mm = 1202
+baricentro_mm = 480
+lunghezza_mm = 3054
+larghezza_mm = 1410
+altezza_mm = 1346
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 22
+compressione_ns_m = 750
+estensione_ns_m = 1500
+corsa_mm = 65
+centro_rollio_mm = 60
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "indipendente"
+molla_n_mm = 19
+compressione_ns_m = 520
+estensione_ns_m = 1100
+corsa_mm = 70
+centro_rollio_mm = 10
+
+[gomme]
+misura = "145-10"
+tipo = "cinturate Dunlop SP41"
+raggio_mm = 238
+carico_nominale_n = 2800
+aderenza = 0.92
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 9
+scorrimento_picco = 0.12
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 9
+
+[freni]
+ant = "disco"
+post = "tamburo"
+decelerazione_g = 0.92
+ripartizione_ant = 0.68
+massa_ant_kg = 3.6
+massa_post_kg = 3
+
+[aerodinamica]
+cx = 0.48
+area_m2 = 1.54
+portanza_ant = 0.10
+portanza_post = 0.12
+
+[sterzo]
+rapporto = 15
+angolo_massimo_gradi = 28
+
+[liquidi]
+serbatoio_l = 50
+acqua_l = 3.6
+olio_minimo_bar = 1.0
+olio_valvola_bar = 4.1
+
+[prove]
+da_0_a_60_s = [9.8, 11.2]
+quarto_miglio_s = [18.0, 18.3]
+massima_mph = [96, 100]
+
+[fonti]
+motore = "B 1275 cc, 9,75:1, due SU HS2, 75-76 hp a 5.800 giri e 79 libbre-piede: https://www.supercars.net/blog/1965-austin-mini-cooper-s-mki, bmwgroup-classic.com (75 a 5.800), https://en.wikipedia.org/wiki/Mark_I_Mini (76 a 6.000, coppia a 3.000)"
+"motore.resa" = "C non tarata: 75-76 hp sono già netti (hp, non CV metrici). Per il Nord America automobile-catalog.com dà 78 hp lordi alla stessa auto, letti nel riassunto di una ricerca: 0,95 toglie solo dinamo e ventola"
+"motore.inerzia_kgm2" = "C stima: volano d'acciaio con la frizione appesa"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C a memoria: molle doppie e albero nitrurato, 6.500 giri senza rischi"
+trasmissione = "B 3,20 / 1,92 / 1,36 / 1 e retromarcia 3,20: theminiforum.co.uk; ponte 3,44: minimania.com e il suo elenco dei ponti a richiesta, letti nel riassunto di una ricerca. ultimatespecs.com scrive 3,77"
+"trasmissione.rendimento" = "C stima: ingranaggi di rinvio in più, ma nessun albero e nessuna coppia conica"
+"trasmissione.tempo_cambiata_s" = "C stima: prima non sincronizzata"
+"trasmissione.frizione_nm" = "C stima"
+telaio = "B passo 2.036 e lunghezza 3.054 mm: https://en.wikipedia.org/wiki/Mini; larghezza 1.410 e altezza 1.346: supercars.net e https://www.ultimatespecs.com/car-specs/Austin/15990/Austin-Mini-Cooper-1275S.html"
+"telaio.massa_kg" = "B circa 1.540 libbre la Cooper S con l'Hydrolastic, 640 kg quella con i coni: dati di minimania.com, letti nel riassunto di una ricerca. Le 1.411 libbre di supercars.net sono quindi dell'auto con i coni"
+"telaio.carreggiata_ant_mm" = "B 1.233 con i cerchi da 4,5 pollici (1.207 con quelli da 3,5): minimania.com, riassunto di una ricerca"
+"telaio.carreggiata_post_mm" = "B 1.202 con i cerchi da 4,5 pollici (1.176 con quelli da 3,5): come sopra"
+"telaio.ripartizione_ant" = "C a memoria: poco più del 60% davanti"
+"telaio.baricentro_mm" = "C stima"
+sospensioni_ant = "C quadrilateri e Hydrolastic; rigidezze, corse e centro di rollio stimati. L'interconnessione fra davanti e dietro il nucleo non la simula"
+sospensioni_post = "C bracci longitudinali: il centro di rollio sta quasi a terra; rigidezze stimate"
+gomme = "C coefficienti stimati, fra le tele incrociate (0,85) e le cinturate serie 70 (0,95) della tabella comune"
+"gomme.misura" = "C 145-10 Dunlop SP41 a memoria, coerente con le radiali a 28 e 26 libbre di minimania.com"
+"gomme.raggio_mm" = "C da circa 14,8 miglia/h per mille giri con il ponte 3,77, a memoria"
+freni = "B dischi da 7,5 pollici davanti e tamburi da 7 dietro: supercars.net; servofreno: classicandsportscar.com, riassunto di una ricerca"
+"freni.decelerazione_g" = "C stima, come le altre con i dischi davanti"
+"freni.ripartizione_ant" = "C stima"
+"freni.massa_ant_kg" = "C stima dal diametro"
+"freni.massa_post_kg" = "C stima dal diametro"
+aerodinamica = "C area 0,81 per larghezza per altezza, la regola comune; Cx 0,48 a memoria"
+sterzo = "B due giri e un terzo da fermo a fermo e diametro di volta 9,63 m: minimania.com, riassunto di una ricerca. Il rapporto e l'angolo medio vengono da questi due numeri"
+liquidi = "C acqua, termostato e olio a memoria e stime"
+"liquidi.serbatoio_l" = "B 50 litri con i due serbatoi, ultimatespecs.com. Il secondo è di serie dal 1966 (https://en.wikipedia.org/wiki/Mini): su questa del 1965 è l'accessorio a richiesta"
+prove = "B Road & Track, novembre 1965, quarto di miglio in 18 secondi: https://simanaitissays.com/2016/11/19/mini-thoughts/; 11,2 s, 18,3 s e 96 miglia/h: carfolio.com, senza testata, letto nel riassunto di una ricerca; 9,8 s e 100 miglia/h: supercars.net, senza testata"

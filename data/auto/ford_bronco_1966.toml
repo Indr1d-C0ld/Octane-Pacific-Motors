@@ -1,0 +1,136 @@
+[auto]
+nome = "Bronco Wagon"
+marca = "Ford"
+allestimento = "wagon a tetto intero, 289 doppio corpo da 200 hp, 3 marce al volante, quattro ruote motrici inseribili, ponte da 3.300 libbre con il 3,50"
+anno = 1966
+indice = 106
+
+[motore]
+sigla = "V8 289 DOPPIO CORPO"
+cilindrata_cc = 4727
+cilindri = 8
+compressione = 9.3
+potenza_hp = 200
+potenza_giri = 4400
+coppia_lbft = 282
+coppia_giri = 2400
+resa = 0.75
+inerzia_kgm2 = 0.22
+minimo_giri = 600
+massimo_giri = 5000
+
+[trasmissione]
+tipo = "manuale"
+trazione = "integrale"
+ridotte = 2.46
+rapporti = [2.99, 1.75, 1.00]
+retromarcia = 3.17
+ponte = 3.50
+rendimento = 0.86
+tempo_cambiata_s = 0.65
+frizione_nm = 560
+
+[telaio]
+massa_kg = 1547
+ripartizione_ant = 0.53
+passo_mm = 2337
+carreggiata_ant_mm = 1458
+carreggiata_post_mm = 1458
+baricentro_mm = 690
+lunghezza_mm = 3863
+larghezza_mm = 1748
+altezza_mm = 1814
+sbalzo_ant_mm = 683
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 30
+compressione_ns_m = 1200
+estensione_ns_m = 2600
+corsa_mm = 90
+centro_rollio_mm = 420
+cedevolezza_gradi_kn = 0.15
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 33
+compressione_ns_m = 1200
+estensione_ns_m = 2600
+corsa_mm = 95
+centro_rollio_mm = 480
+antiaffondamento = 0.35
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.35-15"
+tipo = "tele incrociate"
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+raggio_mm = 339
+carico_nominale_n = 5700
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.77
+ripartizione_ant = 0.58
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.56
+area_m2 = 2.54
+portanza_ant = 0.05
+portanza_post = 0.05
+
+[sterzo]
+rapporto = 24.1
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 54.9
+acqua_l = 14.2
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.8
+
+[fonti]
+motore = 'A 289 doppio corpo, 200 hp lordi a 4.400 giri e 282 libbre-piede a 2.400, compressione 9,3, alesaggio 4,00 e corsa 2,87 pollici, "in vendita da metà marzo 1966" su tutte le Bronco: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf'
+"motore.cilindrata_cc" = 'B dal calcolo di alesaggio e corsa; la Ford scriveva 289 pollici cubi'
+"motore.resa" = 'A dai cavalli netti dell’opuscolo Ford FDT 6611, revisione 1/66: 150 netti contro 200 lordi a 4.400 giri. Non tarata. La sorella con il 170, simulata con la sua resa netta 0,85 (89 su 105) e il rendimento di questa scheda, resta più svelta delle riviste: 0-60 in 19,5 s contro 22,6 (Car Life 4/1966) e 19,5 contro 21,2 (Motor Trend 9/1965), quarto in 21,1 contro 21,9 e 21,0 contro 21,5. Lo scarto è dichiarato, non corretto'
+"motore.inerzia_kgm2" = 'C stima, volano grande per la frizione da 11 pollici'
+"motore.minimo_giri" = 'C a memoria'
+"motore.massimo_giri" = 'C stima: Motor Trend indica 4.500 giri come linea rossa del sei, il V8 a punterie idrauliche arriva poco oltre'
+trasmissione = 'B 2,99 / 1,75 / 1,00, il tre marce Ford RAN delle Bronco V8: tabella di https://www.wildhorses4x4.com/category/224 . Il sei aveva 3,41 / 1,86 (A, Car Life). Che il V8 del 1966 avesse già il RAN è C: la scheda di Over-Drive scrive 2,79 / 1,70, ma accanto mette un automatico e un quattro marce che la Bronco non ebbe'
+"trasmissione.trazione" = 'A inseribile con una leva sola sul pavimento, Dana 20 a presa diretta; cambio al volante: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf'
+"trasmissione.ridotte" = 'A 2,46: Car Life, aprile 1966: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-04-CL-1966-Ford-Bronco-Test-1-5.pdf'
+"trasmissione.retromarcia" = 'C a memoria'
+"trasmissione.ponte" = 'A 3,50 a richiesta con l’assale posteriore da 3.300 libbre; di serie 4,11 con quello da 2.780, a richiesta 4,57: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf . Il 2,80 della scheda di Over-Drive non compare nell’opuscolo'
+"trasmissione.rendimento" = 'C stima: 0,92 di un cambio a mano con il riduttore in presa diretta, meno sei punti per albero, ponte e semiassi davanti, che con i mozzi fissi girano sempre'
+"trasmissione.tempo_cambiata_s" = 'C stima, leva al volante'
+"trasmissione.frizione_nm" = 'C stima; disco da 11 pollici con il V8 (A, opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf)'
+telaio = 'A passo 92,0, carreggiate 57,4, lunghezza 152,1, larghezza 68,8, altezza della wagon 71,4, sbalzo davanti 26,9 pollici, dal disegno quotato: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf'
+"telaio.massa_kg" = 'C stima di 3.410 libbre. Partenza: 3.277 in ordine di marcia della wagon a sei cilindri con sedili separati, panca dietro e scorta sul portellone (A, Car Life, aprile 1966: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-04-CL-1966-Ford-Bronco-Test-1-5.pdf), più circa 135 fra motore, frizione e radiatore del V8'
+"telaio.ripartizione_ant" = 'C stima: 50 e 50 il sei cilindri (A, Car Life 4/1966), più il peso del V8 quasi tutto sul muso'
+"telaio.baricentro_mm" = 'C stima, il 38% dell’altezza: il telaio e i ponti pesano in basso'
+sospensioni_ant = 'C rigidezze, smorzatori e corse stimati. A lo schema: assale tubolare Mono-Beam, molle elicoidali, due bracci forgiati e barra Panhard da un pollice; molle da 850 libbre di portata con il V8: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf'
+sospensioni_post = 'C rigidezze, smorzatori e corse stimati. A lo schema: ponte rigido, balestre progressive da 930 libbre di portata: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf . Le 950 di Car Life sotto "ride rate" sono la portata, non la rigidezza'
+gomme = 'C coefficienti comuni alle tele incrociate degli anni Sessanta'
+"gomme.misura" = 'A 7.35-15 a quattro tele, di serie: opuscolo Ford FDT 6611, revisione 1/66: https://over-drive-magazine.com/wp-content/uploads/2023/06/1966-Ford-Bronco-Brochure-1-12C.pdf'
+"gomme.raggio_mm" = 'A dalle 19,3 miglia/h per 1.000 giri con il ponte 4,11: Motor Trend, settembre 1965: https://over-drive-magazine.com/wp-content/uploads/2023/06/1965-09-MT-Ford-Bronco-Test-1-6.pdf'
+freni = 'A tamburi autocentranti, 11 x 2 davanti e, con l’assale da 3.300 libbre, 11 x 1,75 dietro: Car Life 4/1966 e opuscolo Ford. Masse e ripartizione stimate'
+"freni.decelerazione_g" = 'A 23 piedi/s² da 70 miglia/h in tutte e due le frenate, 0,71 g, Car Life 4/1966; il valore a pedale pieno è appena sopra, come sulla Fairlane'
+"aerodinamica.area_m2" = 'A 27,3 piedi quadrati, Car Life 4/1966'
+"aerodinamica.cx" = 'A ricavato dalle 184 libbre di resistenza totale a 60 miglia/h di Car Life 4/1966, togliendo il rotolamento comune; comprende gli attriti della trasmissione'
+aerodinamica = 'C portanze stimate, piccole: una scatola dritta'
+sterzo = 'A 24,1:1, vite e rullo, 5,3 giri: Car Life 4/1966. Angolo medio delle ruote ricavato dai 33,6 piedi di diametro di sterzata dell’opuscolo; quella interna arriva a 37 gradi (Motor Trend 9/1965)'
+liquidi = 'C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit, tappo da 12 libbre'
+"liquidi.serbatoio_l" = 'A 14,5 galloni, Car Life 4/1966'
+"liquidi.acqua_l" = 'C 15 quarti come il 289 della Mustang; il sei ne prende 12,7 (A, Car Life)'
+prove = 'A nessuna prova d’epoca del V8 trovata, quindi niente tempi in [prove]. Del sei cilindri: Car Life 4/1966, ponte 4,57, 0-60 in 22,6 s, quarto in 21,9 a 59 miglia/h, massima 74; Motor Trend 9/1965, ponte 4,11, 21,2 s, 21,5 a 62, massima 80'

@@ -37,9 +37,19 @@ const Scheda& auto_(const char* id) {
             if (s.id == id) return s;
     throw std::runtime_error(std::string("manca ") + id);
 }
+// Le auto di meccanica diversa, dovunque stia la loro scheda
+const std::vector<Scheda>& diverse() {
+    static const std::vector<Scheda> d = [] {
+        std::vector<Scheda> v;
+        for (const char* id : {"volkswagen_beetle_1963", "porsche_356_1960", "mini_cooper_s_1965", "oldsmobile_toronado_1966", "ford_bronco_1966", "oldsmobile_jetfire_1962", "chevrolet_corvair_corsa_1965", "studebaker_avanti_1963"}) v.push_back(auto_(id));
+        return v;
+    }();
+    return d;
+}
 Collaudo prova(const char* id) { return collauda(auto_(id)); }
 
 constexpr const char* MAGGIOLINO = "volkswagen_beetle_1963";
+constexpr const char* PORSCHE = "porsche_356_1960";
 constexpr const char* MINI = "mini_cooper_s_1965";
 constexpr const char* TORONADO = "oldsmobile_toronado_1966";
 constexpr const char* BRONCO = "ford_bronco_1966";
@@ -82,14 +92,18 @@ Traiettoria curva(const Scheda& s, double g_laterali, double gas_dopo) {
     return r;
 }
 
-std::string errore_con(const char* id, const std::string& da, const std::string& a) {
+// L'errore del lettore se nella scheda la prima riga di quel campo diventa un'altra
+std::string errore_con(const char* id, const std::string& campo, const std::string& riga) {
     std::ifstream f(std::string(OCTANE_CAMPIONI "/") + id + ".toml");
-    std::stringstream b;
-    b << f.rdbuf();
-    std::string t = b.str();
-    const auto i = t.find(da);
-    REQUIRE(i != std::string::npos);
-    t.replace(i, da.size(), a);
+    if (!f) f = std::ifstream(std::string(OCTANE_DATI "/auto/") + id + ".toml");
+    std::string t, r;
+    bool trovato = false;
+    while (std::getline(f, r)) {
+        const bool questa = !trovato && r.starts_with(campo + " = ");
+        t += (questa ? riga : r) + "\n";
+        trovato = trovato || questa;
+    }
+    REQUIRE(trovato);
     const fs::path p = fs::temp_directory_path() / ("octane_campione_" + std::to_string(getpid()) + ".toml");
     std::ofstream(p) << t;
     std::string e;
@@ -107,12 +121,16 @@ std::string errore_con(const char* id, const std::string& da, const std::string&
 TEST_CASE("campioni: contro le prove d'epoca") {
     auto mini = std::async(std::launch::async, prova, MINI), toro = std::async(std::launch::async, prova, TORONADO), jet = std::async(std::launch::async, prova, JETFIRE);
     auto corvair = std::async(std::launch::async, prova, CORVAIR), rocket = std::async(std::launch::async, prova, ROCKET), vw = std::async(std::launch::async, prova, MAGGIOLINO);
+    auto porsche = std::async(std::launch::async, prova, PORSCHE);
     const auto vicino = [](const Intervallo& epoca, double valore, double quanto) { return std::abs(epoca.scarto(valore)) < quanto; };
-    const Collaudo m = mini.get(), t = toro.get(), j = jet.get(), c = corvair.get(), r = rocket.get(), v = vw.get();
+    const Collaudo m = mini.get(), t = toro.get(), j = jet.get(), c = corvair.get(), r = rocket.get(), v = vw.get(), p = porsche.get();
     CHECK(vicino(auto_(MINI).prove.t_0_60, m.scatto.t_0_60, 0.10));
     CHECK(vicino(auto_(MINI).prove.v_massima, m.v_massima, 0.05));
     CHECK(vicino(auto_(TORONADO).prove.t_0_60, t.scatto.t_0_60, 0.05));
     CHECK(vicino(auto_(TORONADO).prove.v_quarto, t.scatto.v_quarto, 0.05));
+    CHECK(vicino(auto_(TORONADO).prove.t_quarto, t.scatto.t_quarto, 0.03));
+    CHECK(vicino(auto_(TORONADO).prove.v_massima, t.v_massima, 0.06));
+    CHECK(vicino(auto_(TORONADO).prove.frenata_60, t.frenata_60, 0.06));
     CHECK(vicino(auto_(JETFIRE).prove.t_0_60, j.scatto.t_0_60, 0.05));
     CHECK(vicino(auto_(JETFIRE).prove.v_massima, j.v_massima, 0.05));
     CHECK(vicino(auto_(CORVAIR).prove.t_0_60, c.scatto.t_0_60, 0.05));      // la resa è tarata sulla sola velocità d'uscita
@@ -124,7 +142,12 @@ TEST_CASE("campioni: contro le prove d'epoca") {
     CHECK(vicino(auto_(ROCKET).prove.t_0_60, r.scatto.t_0_60, 0.05));
     CHECK(vicino(auto_(ROCKET).prove.v_massima, r.v_massima, 0.05));
     CHECK(vicino(auto_(MAGGIOLINO).prove.v_massima, v.v_massima, 0.05));
+    CHECK(vicino(auto_(PORSCHE).prove.t_0_60, p.scatto.t_0_60, 0.06));
+    CHECK(vicino(auto_(PORSCHE).prove.t_quarto, p.scatto.t_quarto, 0.03));
+    CHECK(vicino(auto_(PORSCHE).prove.v_quarto, p.scatto.v_quarto, 0.03));   // la resa è tarata qui
+    CHECK(vicino(auto_(PORSCHE).prove.v_massima, p.v_massima, 0.05));
     CHECK(v.sottosterzo < 0.5);          // motore dietro: neutra o sovrasterzante
+    CHECK(p.sottosterzo < 0.5);
     CHECK(m.sottosterzo > v.sottosterzo + 1.0);
     CHECK(t.sottosterzo > v.sottosterzo + 1.0);
 }
@@ -216,20 +239,23 @@ TEST_CASE("integrale: chi non ce l'ha ignora le leve") {
 }
 
 TEST_CASE("semiassi: oscillanti, in curva la coda si alza, il peso resta il peso, e a gas chiuso si stringe") {
-    const Scheda& s = auto_(MAGGIOLINO);
-    const Traiettoria piano = curva(s, 0.15, 0.0), forte = curva(s, 0.60, 0.0);
-    CHECK(forte.regime.z > piano.regime.z + 0.004);
-    double somma = 0.0;
-    for (const StatoRuota& r : forte.regime.ruote) somma += r.carico;
-    CHECK(somma == doctest::Approx((s.telaio.massa + s.telaio.carico_prova) * GRAVITA).epsilon(0.015));
-    CHECK(forte.raggio < 45.0);
-    // Con un retrotreno indipendente normale, allo stesso peso, la stessa manovra stringe meno e la cassa non sale
-    Scheda n = s;
-    n.post.semiasse = 0.0;
-    n.post.centro_rollio = 0.10;
-    const Traiettoria altra = curva(n, 0.60, 0.0);
-    CHECK(altra.regime.z < forte.regime.z - 0.004);
-    CHECK(altra.raggio > forte.raggio);
+    for (const char* id : {MAGGIOLINO, PORSCHE}) {
+        INFO(id);
+        const Scheda& s = auto_(id);
+        const Traiettoria piano = curva(s, 0.15, 0.0), forte = curva(s, 0.60, 0.0);
+        CHECK(forte.regime.z > piano.regime.z + 0.004);
+        double somma = 0.0;
+        for (const StatoRuota& r : forte.regime.ruote) somma += r.carico;
+        CHECK(somma == doctest::Approx((s.telaio.massa + s.telaio.carico_prova) * GRAVITA).epsilon(0.015));
+        CHECK(forte.raggio < 45.0);
+        // Con un retrotreno indipendente normale, allo stesso peso, la stessa manovra stringe meno e la cassa non sale
+        Scheda n = s;
+        n.post.semiasse = 0.0;
+        n.post.centro_rollio = 0.10;
+        const Traiettoria altra = curva(n, 0.60, 0.0);
+        CHECK(altra.regime.z < forte.regime.z - 0.004);
+        CHECK(altra.raggio > forte.raggio);
+    }
 }
 
 TEST_CASE("semiassi: oscillanti, simmetrici a destra e a sinistra") {
@@ -331,7 +357,7 @@ TEST_CASE("turbo: il ritardo costa tempo, e la potenza a regime resta quella pub
 }
 
 TEST_CASE("campioni: nessun motore supera la potenza dichiarata, nemmeno con il fuorigiri lontano") {
-    for (const Scheda& s : campioni())
+    for (const Scheda& s : diverse())
         for (const double oltre : {1.10, 1.25, 1.35, 1.45, 1.70}) {
             DatiMotore d = s.motore;
             d.omega_massimo = oltre * d.omega_potenza;
@@ -392,7 +418,7 @@ TEST_CASE("giunto: idraulico, non moltiplica la coppia, e in piano al minimo l'a
 }
 
 TEST_CASE("ad aria: niente acqua che bolle, teste e olio seguono la ventola") {
-    for (const char* id : {MAGGIOLINO, CORVAIR}) {
+    for (const char* id : {MAGGIOLINO, PORSCHE, CORVAIR}) {
         INFO(id);
         const Scheda& s = auto_(id);
         const Motore m(s.motore);
@@ -420,7 +446,7 @@ TEST_CASE("ad aria: niente acqua che bolle, teste e olio seguono la ventola") {
 
 TEST_CASE("campioni: stessi comandi stesso stato, comandi a caso senza esplosioni, ferme restano ferme") {
     std::vector<std::future<int>> f;
-    for (const Scheda& s : campioni())
+    for (const Scheda& s : diverse())
         f.push_back(std::async(std::launch::async, [&s] {
             const auto corri = [&s](unsigned seme, bool& bene) {
                 std::mt19937 g(seme);
@@ -467,12 +493,12 @@ TEST_CASE("campioni: stessi comandi stesso stato, comandi a caso senza esplosion
             }
             return 0;
         }));
-    for (std::size_t i = 0; i < f.size(); ++i) CHECK_MESSAGE(f[i].get() == 0, campioni()[i].id);
+    for (std::size_t i = 0; i < f.size(); ++i) CHECK_MESSAGE(f[i].get() == 0, diverse()[i].id);
 }
 
 TEST_CASE("Turismo: in curva col gas le auto nuove non si girano") {
     std::vector<std::future<int>> f;
-    for (const Scheda& s : campioni())
+    for (const Scheda& s : diverse())
         f.push_back(std::async(std::launch::async, [&s] {
             int girate = 0;
             for (const double u : {12.0, 20.0, 28.0, 35.0})
@@ -497,23 +523,23 @@ TEST_CASE("Turismo: in curva col gas le auto nuove non si girano") {
                         }
             return girate;
         }));
-    for (std::size_t i = 0; i < f.size(); ++i) CHECK_MESSAGE(f[i].get() == 0, campioni()[i].id);
+    for (std::size_t i = 0; i < f.size(); ++i) CHECK_MESSAGE(f[i].get() == 0, diverse()[i].id);
 }
 
 TEST_CASE("schede: i campi nuovi si controllano come gli altri") {
-    CHECK(errore_con(MINI, "trazione = \"anteriore\"", "trazione = \"posteriore\"").empty());
-    CHECK(errore_con(MINI, "trazione = \"anteriore\"", "trazione = \"laterale\"").find("trazione") != std::string::npos);
-    CHECK(errore_con(MINI, "trazione = \"anteriore\"", "trazione = \"anteriore\"\nridotte = 2.0").find("ridotte") != std::string::npos);
-    CHECK(errore_con(BRONCO, "ridotte = 2.46", "ridotte = 9").find("ridotte") != std::string::npos);
-    CHECK(errore_con(JETFIRE, "soffio = \"turbo\"", "soffio = \"mantice\"").find("soffio") != std::string::npos);
-    CHECK(errore_con(JETFIRE, "soffio_giri = 1000", "soffio_giri = 3500").find("soffio_giri") != std::string::npos);
-    CHECK(errore_con(AVANTI, "soffio = \"centrifugo\"", "soffio = \"centrifugo\"\nsoffio_giri = 1500").find("sconosciuto") != std::string::npos);
-    CHECK(errore_con(AVANTI, "soffio_pieno_giri = 3500", "soffio_pieno_giri = 300").find("soffio_pieno_giri") != std::string::npos);
-    CHECK(errore_con(JETFIRE, "soffio_giri = 1000", "soffio_giri = 1000\nsoffio_pieno_giri = 3000").find("sconosciuto") != std::string::npos);
-    CHECK(errore_con(TORONADO, "tipo = \"automatico\"", "tipo = \"automatico\"\nparte_in = 2").empty());
-    CHECK(errore_con(TORONADO, "tipo = \"automatico\"", "tipo = \"automatico\"\nparte_in = 3").find("parte_in") != std::string::npos);
-    CHECK(errore_con(MINI, "tipo = \"manuale\"", "tipo = \"manuale\"\nparte_in = 2").find("sconosciuto") != std::string::npos);
-    CHECK(errore_con(MAGGIOLINO, "semiasse_mm = 560", "semiasse_mm = 700").find("semiasse_mm") != std::string::npos);
-    CHECK(errore_con(MAGGIOLINO, "semiasse_mm = 560", "semiasse_mm = 560\ncentro_rollio_mm = 300").find("centro_rollio_mm") != std::string::npos);
-    CHECK(errore_con(CORVAIR, "acqua_l = 0", "acqua_l = 1").find("acqua_l") != std::string::npos);
+    CHECK(errore_con(MINI, "trazione", "trazione = \"posteriore\"").empty());
+    CHECK(errore_con(MINI, "trazione", "trazione = \"laterale\"").find("trazione") != std::string::npos);
+    CHECK(errore_con(MINI, "trazione", "trazione = \"anteriore\"\nridotte = 2.0").find("ridotte") != std::string::npos);
+    CHECK(errore_con(BRONCO, "ridotte", "ridotte = 9").find("ridotte") != std::string::npos);
+    CHECK(errore_con(JETFIRE, "soffio", "soffio = \"mantice\"").find("soffio") != std::string::npos);
+    CHECK(errore_con(JETFIRE, "soffio_giri", "soffio_giri = 3500").find("soffio_giri") != std::string::npos);
+    CHECK(errore_con(AVANTI, "soffio", "soffio = \"centrifugo\"\nsoffio_giri = 1500").find("sconosciuto") != std::string::npos);
+    CHECK(errore_con(AVANTI, "soffio_pieno_giri", "soffio_pieno_giri = 300").find("soffio_pieno_giri") != std::string::npos);
+    CHECK(errore_con(JETFIRE, "soffio_giri", "soffio_giri = 1000\nsoffio_pieno_giri = 3000").find("sconosciuto") != std::string::npos);
+    CHECK(errore_con(TORONADO, "tipo", "tipo = \"automatico\"\nparte_in = 2").empty());
+    CHECK(errore_con(TORONADO, "tipo", "tipo = \"automatico\"\nparte_in = 3").find("parte_in") != std::string::npos);
+    CHECK(errore_con(MINI, "tipo", "tipo = \"manuale\"\nparte_in = 2").find("sconosciuto") != std::string::npos);
+    CHECK(errore_con(MAGGIOLINO, "semiasse_mm", "semiasse_mm = 700").find("semiasse_mm") != std::string::npos);
+    CHECK(errore_con(MAGGIOLINO, "semiasse_mm", "semiasse_mm = 560\ncentro_rollio_mm = 300").find("centro_rollio_mm") != std::string::npos);
+    CHECK(errore_con(CORVAIR, "acqua_l", "acqua_l = 1").find("acqua_l") != std::string::npos);
 }

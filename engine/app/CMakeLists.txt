@@ -33,7 +33,7 @@ add_executable(prove_grafica ../test/prove_grafica.cpp $<TARGET_OBJECTS:doctest_
 target_include_directories(prove_grafica SYSTEM PRIVATE ../terzi)
 target_link_libraries(prove_grafica PRIVATE scene)
 target_compile_definitions(prove_grafica PRIVATE OCTANE_SORGENTI="${CMAKE_CURRENT_SOURCE_DIR}")
-foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi pezzi officina diario obiettivi telemetria partita gara passo collina acquedotto alto piloti garage libretto usato suono comandi)
+foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi miscela riduttore pezzi officina diario obiettivi telemetria partita gara passo collina acquedotto alto piloti garage libretto usato suono comandi)
   add_test(NAME grafica_${gruppo} COMMAND prove_grafica "--test-case=${gruppo}:*")
   set_tests_properties(grafica_${gruppo} PROPERTIES FAIL_REGULAR_EXPRESSION "test cases: +0 ")   # un gruppo vuoto non è un gruppo riuscito
 endforeach()

@@ -1,0 +1,169 @@
+# Volkswagen Maggiolino 1200 1963. Batteria, valvola del terzo e scambiatori dal progetto del parco (C); fusi, cavo della frizione, guida del comando del cambio: punti deboli noti del modello, C.
+# Fascia dal progetto del parco: C.
+versione = 1
+fascia = [300, 900]
+rarita = 1
+km = [60000, 210000]
+
+[[difetto]]
+id = "vaschetta_batteria"
+nome = "PIANALE MARCIO"
+zona = "dentro"
+segno = "Alzando il divano dietro si sente odore di uova, e a destra il tappeto è rigido come un biscotto."
+testo = "Lì sotto c'è la batteria: l'acido ha mangiato la lamiera. Si salda una vaschetta nuova, prima che la batteria scenda a terra."
+costo = 45
+cambia = ["sospensioni_post.cedevolezza_gradi_kn + 0.05", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "terzo_cilindro"
+nome = "VALVOLA DEL TERZO ARSA"
+zona = "prova"
+segno = "Al minimo un colpo su quattro manca all'appello, e accelerando si sente un soffio dietro a sinistra."
+testo = "È quello che respira l'aria già scaldata dall'olio, e brucia per primo. Si smonta la testa, che per fortuna pesa quanto un pollo."
+costo = 60
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90"]
+
+[[difetto]]
+id = "scambiatori"
+nome = "SCAMBIATORI FORATI"
+zona = "sotto"
+segno = "I due gusci ai lati del motore sono color cannella, e a batterli con le nocche cade una manciata di scaglie."
+testo = "Il caldo dell'abitacolo passa di lì, insieme ai gas di scarico. Si guida con i vetri aperti finché non si cambiano."
+costo = 35
+cambia = ["motore.resa * 0.96"]
+
+[[difetto]]
+id = "gioco_albero"
+nome = "GIOCO DELL'ALBERO"
+zona = "cofano"
+segno = "Afferrando la puleggia in basso con due mani si muove avanti e indietro, con un piccolo toc."
+testo = "Il banco è mangiato dal volano. Se balla più di un capello si apre il carter, e aperto quello si apre anche il portafoglio."
+costo = 130
+cambia = ["motore.potenza_hp * 0.94", "motore.massimo_giri * 0.90", "liquidi.olio_minimo_bar * 0.6"]
+
+[[difetto]]
+id = "fusi_secchi"
+nome = "PERNI FUSI CONSUMATI"
+zona = "sotto"
+segno = "Con il muso sul cric la ruota si scuote in alto e in basso, e gli ingrassatori sono coperti di vernice."
+testo = "Vogliono il grasso ogni 1.500 miglia. Qualcuno li ha verniciati invece di ingrassarli, e lo sterzo va a memoria."
+costo = 55
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "cavo_sfilacciato"
+nome = "TUBO GUIDA STACCATO"
+zona = "prova"
+segno = "Il pedale di sinistra scende con uno scricchiolio nel tunnel, e l'auto riparte a strattoni come un cavallo svogliato."
+testo = "Il cavo della frizione passa in un tubicino saldato al tunnel, e la saldatura ha ceduto. Il cavo si sega da solo, filo per filo."
+costo = 32
+cambia = ["trasmissione.frizione_nm * 0.88", "trasmissione.tempo_cambiata_s * 1.12"]
+
+[[difetto]]
+id = "canali_marci"
+nome = "BRANCARDI STUCCATI"
+zona = "fuori"
+segno = "Sopra la pedana la vernice è liscia come porcellana, e la porta destra per chiudersi va sollevata di un dito."
+testo = "Dentro passano i canali del riscaldamento, e tengono in piedi l'auto. Qui li tengono giornali, rete da polli e resina."
+costo = 95
+attrezzo = "calamita"
+cambia = ["telaio.massa_kg * 1.01", "sospensioni_post.cedevolezza_gradi_kn + 0.05"]
+
+[[difetto]]
+id = "aria_falsa"
+nome = "ARIA FALSA"
+zona = "cofano"
+segno = "Spruzzando benzina intorno al piede del carburatore il minimo sale da solo, poi torna giù."
+testo = "La guarnizione di carta sotto la flangia è aperta. Tira aria falsa, gira magra e scalda: tre bulloni e dieci centesimi."
+costo = 8
+cambia = ["motore.potenza_hp * 0.94", "motore.coppia_lbft * 0.95"]
+
+[[normale]]
+zona = "fuori"
+segno = "La porta non si chiude finché un vetro non è aperto di un dito. Poi va con un tonfo da cassaforte."
+testo = "È stagna, e l'aria non sa da dove uscire. Preoccupa quella che si chiude al primo colpo: ha un buco da qualche parte."
+
+[[normale]]
+zona = "fuori"
+segno = "Vista da dietro, con il muso sul cric, le ruote pendono con la punta dentro, come i piedi di chi è timido."
+testo = "Sono i semiassi oscillanti: quando la coda si alza, le ruote si chiudono sotto. Appena torna a terra si raddrizzano."
+
+[[normale]]
+zona = "cofano"
+segno = "Aprendo davanti c'è una valigia, una ruota e un serbatoio. Il motore non si trova."
+testo = "È dall'altra parte. Succede a tutti, la prima volta, e il venditore di solito aspetta di vedere la faccia."
+
+[[normale]]
+zona = "cofano"
+segno = "Nessun tappo, nessun manicotto, neanche una goccia d'acqua da nessuna parte."
+testo = "Si raffredda con una ventola e con due litri e mezzo d'olio. In inverno non gela, in agosto non bolle: al massimo borbotta."
+
+[[normale]]
+zona = "sotto"
+segno = "Sotto è tutto chiuso da un pavimento piatto, e il tubo di scarico finisce a metà strada fra le ruote dietro."
+testo = "Il pianale è fatto così, una lastra sola con la spina in mezzo. E lo scarico è corto, perché è corta la strada."
+
+[[normale]]
+zona = "dentro"
+segno = "C'è uno strumento solo con le miglia, e uno piccolo per la benzina. Acqua, olio e volt non li segna nessuno."
+testo = "Due spie bastano, dicevano a Wolfsburg. E quello della benzina è già un lusso: fino al '61 c'era solo un rubinetto."
+
+[[normale]]
+zona = "dentro"
+segno = "I tergicristalli di notte rallentano, e con la freccia accesa i fari respirano."
+testo = "Sei volt per tutta l'auto. Fa luce come un lampione a gas, e come un lampione a gas dura un secolo."
+
+[[normale]]
+zona = "prova"
+segno = "Dalla coda esce un fischio doppio che sale con i giri, e in rilascio diventa quasi una melodia."
+testo = "Sono i due codini con il silenziatore dentro. Se non fischia, qualcuno li ha cambiati o ci abita un topo."
+
+[[annuncio]]
+chi = "studente"
+testo = "VW '63, parte sempre. Le margherite sono di Carol. Carol non è compresa. $500 o cambio con sacco a pelo e differenza."
+stato = [0.45, 0.72]
+storia = "Due anni di Berkeley, tre manifestazioni, un matrimonio. Sul libretto c'è ancora un numero di telefono."
+colore = "bianco_perla"
+stile = { margherite = "ROSSO PAPAVERO", specchietto = "ALBERELLO" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Maggiolino azzurro, unica proprietaria. Tagliandi ogni tremila miglia, con le date. Nessuno ci ha mai mangiato dentro."
+stato = [0.72, 0.95]
+storia = "Sei anni di casa e scuola. Nel cassetto c'è un quaderno a righe con ogni pieno, ogni litro, ogni miglio."
+colore = "azzurro_gulf"
+
+[[annuncio]]
+chi = "smanettone"
+prezzo = 1150
+testo = "VW 1600 del Fastback, camme, quattro tubi, muso a terra, cromo zero. Ha battuto cose che non credereste. $1150."
+stato = [0.70, 0.90]
+storia = "Orange County. Il sabato sera sta in seconda fila, e la prima fila se ne accorge al verde."
+colore = "rosso_rubino"
+pezzi = { monoblocco = "1600 DOPPI CONDOTTI", camme = "TRE QUARTI EMPI", scarico = "QUATTRO TUBI EMPI", assetto = "CAL LOOK", frizione = "DA 200 DEL 1500", compensatrice = "COMPENSATRICE EMPI", ruote = "BRM DI MAGNESIO" }
+stile = { cromature = "TUTTO IN NERO", volante = "EMPI TRE RAZZE" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Volkswagen 1963 con compressore Judson, montato nel '64 e sempre lubrificato. Seconda auto. Solo intenditori, solo di giorno."
+stato = [0.66, 0.88]
+storia = "Andava in ospedale prima dell'ambulanza. La boccetta dell'olio del compressore la riempiva l'infermiera."
+colore = "grigio_antracite"
+pezzi = { aspirazione = "COMPRESSORE JUDSON", ventola = "RADIATORE DELL'OLIO" }
+stile = { interni = "TEK DA BARCA" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "Maggiolino del '63. Va nei campi meglio del trattore e beve meno. Un parafango è di un altro, ma si trovano bene."
+stato = [0.20, 0.50]
+storia = "Ha seminato, raccolto e portato le uova in città. Le uova sono arrivate quasi sempre."
+colore = "turchese"
+stile = { parafanghi = "GRIGIO PRIMER" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "VOLKSWAGEN! Quaranta miglia con un gallone! Motore dietro, dove non dà fastidio! Rate da ventidue dollari!"
+stato = [0.40, 0.75]
+storia = "Data dentro per una Camaro. Il meccanico del piazzale cercava il radiatore, e ha messo un cartello: SENZA ACQUA."
+stile = { fascia = "BIANCHI LARGHI", tetto = "BIANCO PERLA" }

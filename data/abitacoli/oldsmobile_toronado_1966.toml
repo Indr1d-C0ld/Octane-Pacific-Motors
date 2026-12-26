@@ -1,0 +1,82 @@
+# Posto di guida della Oldsmobile Toronado Deluxe 1966. Misure in pixel della tela, 960 × 540.
+# Il quadro sta tutto davanti a chi guida, alto e a trapezio, dentro una cornice satinata; il resto della plancia è basso e liscio fino alla porta di destra.
+# In mezzo una torretta con il tamburo: non si muove una lancetta, gira il cilindro dei numeri dietro a una finestra. A sinistra benzina e acqua, a destra amperometro e olio,
+# e in fondo l'orologio tondo. Contagiri nessuno, nemmeno a richiesta. Radio a destra, in basso; leva sul piantone; pavimento piatto, perché sotto non passa nessun albero.
+# Il volante ha due razze, ognuna fatta di due bacchette cromate a V (qui una sola lama per parte), e una coppa larga al centro. Disposizione dalle fotografie di Car and Driver 11/1965 e Car Life 2/1966 (A), misure a occhio (C).
+# Deflettori non ce n'erano, prima General Motors di serie: il vetro della porta è uno solo.
+sguardo = [440, 204, 616]
+occhio = [0.07, 0.0, 0.07]
+esterno = [52, 304, 20]
+specchio = [652, 60, 176, 44]
+plancia = "nero"
+sopra = 358
+sotto = 470
+gruppo = [176, 350, 514, 110]
+gruppo_materia = "nero"
+cassetto = [742, 410, 204, 50]
+scritta = "TORONADO"
+radio = [596, 419, 86, 35]
+leva = [646, 494]
+statuina_x = 780
+
+[volante]
+x = 400
+y = 520
+r = 190
+spessore = 10
+corona = "nero"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+clacson = false
+stemma = "OLDS"
+
+[[vetro]]          # il montante scappa indietro e il vetro arriva fin sopra la testa
+punti = [[206, 40, 50], [1010, 32], [1010, 350], [158, 354, 24]]
+spessore = 7
+
+[[vetro]]          # il cristallo della porta, tutto d'un pezzo
+punti = [[-20, 44], [150, 62, 26], [104, 344, 14], [-20, 392]]
+spessore = 6
+
+[[cupola]]         # la palpebra del quadro
+punti = [[158, 398], [172, 348, 22], [214, 332, 30], [400, 324, 60], [644, 332, 30], [690, 348, 22], [706, 398], [678, 366, 12], [400, 350], [186, 366, 12]]
+
+[[strumento]]      # il tamburo
+tipo = "velocita"
+x = 400
+y = 398
+r = 36
+largo = 50
+tamburo = true
+massimo = 130
+
+[[strumento]]
+tipo = "benzina"
+x = 220
+y = 390
+r = 24
+
+[[strumento]]
+tipo = "acqua"
+x = 306
+y = 390
+r = 21
+
+[[strumento]]
+tipo = "ampere"
+x = 494
+y = 390
+r = 21
+
+[[strumento]]
+tipo = "olio"
+x = 576
+y = 388
+r = 21
+
+[[strumento]]
+tipo = "orologio"
+x = 642
+y = 388
+r = 22

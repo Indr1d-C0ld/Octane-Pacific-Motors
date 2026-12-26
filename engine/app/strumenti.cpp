@@ -52,7 +52,17 @@ void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitac
         t.rettangolo_pieno(x, y + 26, 64, 20, tinta::NOTTE);
         for (int i = 0; i < 10; ++i) t.rettangolo_pieno(x + 2 + i * 6, y + 29, 5, 14, (i + 0.5) / 10 <= f ? (male ? tinta::ROSSO : tinta::TURCHESE) : tinta::BOTTIGLIA);
     };
-    livello(722, "BENZINA", l.benzina, l.benzina < 0.12), livello(800, "ACQUA", l.acqua, l.acqua > 0.80), livello(878, "OLIO", l.olio, l.olio < 0.12);
+    livello(722, "BENZINA", l.benzina, l.benzina < 0.12), livello(800, l.ad_aria ? "TESTE" : "ACQUA", l.acqua, l.acqua > 0.80), livello(878, "OLIO", l.olio, l.olio < 0.12);
+    // chi ha il riduttore vede dove stanno le leve; chi ha il turbo, quanto spinge e quanta miscela resta
+    if (l.riduttore >= 0) piccolo.disegna(t, 206, y + 46, l.riduttore == 2 ? "RIDOTTE" : l.riduttore == 1 ? "4 RUOTE" : "2 RUOTE", l.riduttore ? tinta::ARANCIO : tinta::GRIGIO);
+    if (l.turbo) {
+        const auto barra = [&](int by2, const char* nome, double f, std::uint8_t col) {
+            piccolo.disegna(t, 206, by2, nome, tinta::GRIGIO);
+            t.rettangolo_pieno(244, by2 - 1, 36, 8, tinta::NOTTE), t.rettangolo_pieno(244, by2 - 1, static_cast<int>(36 * std::clamp(f, 0.0, 1.0)), 8, col);
+        };
+        barra(y + 48, "TURBO", (l.soffio - 0.5) / 0.45, tinta::ARANCIO);
+        if (l.miscela >= 0) barra(y + 60, "MISC.", l.miscela, l.miscela < 0.15 ? tinta::ROSSO : tinta::TURCHESE);
+    }
     // seconda riga: i pedali, il messaggio, il tempo
     const auto pedale = [&](int x, const char* nome, double f, std::uint8_t col) {
         piccolo.disegna(t, x, y + 60, nome, tinta::GRIGIO);
@@ -63,7 +73,7 @@ void disegna_strumenti(Tela& t, const Veicolo& v, const Comandi& c, const Abitac
     const int decimi = static_cast<int>(std::floor(q.tempo * 10 + 1e-6));   // si contano i decimi interi: mai «00:60.0»
     std::snprintf(s, sizeof s, "%02d:%02d.%d", decimi / 600, decimi / 10 % 60, decimi % 10);
     doppio.disegna(t, W - 18, y + 56, s, tinta::AVORIO, Allinea::destra);
-    q.legenda->riga(t, W / 2, y + 86, "{sterzo_sinistra}{sterzo_destra} STERZO   {gas} GAS   {freno} FRENO   {marcia_giu}{marcia_su} MARCIA   {freno_a_mano} FRENO A MANO   {vista} VISTA   {aiuti} AIUTI: " + q.aiuti + "   {soccorso} SOCCORSO   {pausa} PAUSA", tinta::GRIGIO);
+    q.legenda->riga(t, W / 2, y + 86, (l.riduttore >= 0 ? "{quattro_ruote} 4 RUOTE   {ridotte} RIDOTTE   " : "{sterzo_sinistra}{sterzo_destra} STERZO   ") + std::string("{gas} GAS   {freno} FRENO   {marcia_giu}{marcia_su} MARCIA   {freno_a_mano} FRENO A MANO   {vista} VISTA   {aiuti} AIUTI: ") + q.aiuti + "   {soccorso} SOCCORSO   {pausa} PAUSA", tinta::GRIGIO);
 }
 
 }  // namespace octane

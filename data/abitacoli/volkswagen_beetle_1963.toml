@@ -1,0 +1,55 @@
+# Posto di guida del Maggiolino 1200 del 1963, versione americana. Misure in pixel della tela, 960 × 540.
+# Plancia di lamiera nella tinta dell'auto, tutta verniciata. Davanti a chi guida un tachimetro tondo solo, fino a 90 miglia/h, con dentro le spie: niente acqua (non c'è),
+# niente olio, niente contagiri. Alla sua destra il piccolo indicatore della benzina, che dal modello 1962 sostituisce il rubinetto della riserva (B, jbugs.com, coolairvw.co.uk):
+# il rubinetto restava solo sulla versione Standard, che in America non si vendeva. In mezzo la radio, a destra il cassetto. Volante a calice a due razze
+# con il semianello cromato del clacson: i pollici arrivano nel '64 (B, stesse fonti). Leva lunga dal tunnel, freno a mano dietro. Niente orologio: era un accessorio. I pomelli a tirante di luci e tergicristallo
+# non si disegnano: la tastiera del formato ha i tasti a bilanciere, che qui sarebbero falsi.
+# Parabrezza piatto, piccolo e vicino, montanti sottili, deflettore. Forme e posti a occhio e a memoria: grado C.
+sguardo = [440, 206, 600]
+occhio = [0.10, 0.0, 0.04]
+esterno = [62, 296, 21]
+specchio = [676, 64, 156, 40]
+plancia = "vernice"
+sopra = 356
+sotto = 470
+gruppo = [336, 364, 176, 96]
+gruppo_materia = "vernice"
+cassetto = [728, 386, 206, 70]
+scritta = "Volkswagen"
+radio = [580, 392, 112, 46]
+leva = [668, 488]
+statuina_x = 800
+
+[volante]
+x = 404
+y = 506
+r = 192
+spessore = 8
+corona = "nero"
+razze = 2
+razze_giro_gradi = 8
+razze_materia = "nero"
+clacson = true
+stemma = "W"
+
+[[vetro]]   # parabrezza: piatto, angoli ben tondi
+punti = [[178, 58, 60], [1010, 48], [1010, 346], [214, 354, 40]]
+spessore = 7
+[[vetro]]   # deflettore
+punti = [[88, 86, 10], [126, 100, 20], [160, 334, 22], [88, 374, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta
+punti = [[10, 54, 14], [76, 80, 8], [76, 384, 8], [10, 424, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 392
+y = 412
+r = 42
+massimo = 90
+[[strumento]]
+tipo = "benzina"
+x = 478
+y = 408
+r = 21

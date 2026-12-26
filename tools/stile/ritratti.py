@@ -5390,6 +5390,812 @@ def _(q):          # la torretta numero sette: il mare di mezzogiorno, la bandie
         q.posa(k & fetta, m1, 3.2 + 0.03 * (x - a)), q.posa(k & ~fetta, m2, 5.8 + 0.02 * (x - a)), q.posa(q.tondo(a, b - g * 0.62, 1.6), "acciaio", 6.4)
 
 
+# --------------------------------------------------------------------------------------------------------------------------- i sei dell'ottava ondata
+
+LUOGHI = {**LUOGHI, "carta": rampa((NEUTRO, 8), (NEUTRO, 9), (NEUTRO, 10), (NEUTRO, 11), (NEUTRO, 12), (NEUTRO, 13), (NEUTRO, 14)), "prato": rampa((VERDE, 4), (VERDE, 5), (VERDE, 7), (VERDE, 8), (VERDE, 9), (VERDE, 10), (VERDE, 11), (VERDE, 12)), "monte": rampa((MARE, 2), (MARE, 4), (MARE, 5), (MARE, 6), (MARE, 7), (MARE, 8), (MARE, 9), (MARE, 11), (MARE, 13)), "alba": rampa((MARE, 9), (MARE, 10), (MARE, 11), (MARE, 12), (LUCI, 14), (NUVOLE, 15), (NUVOLE, 14), (NUVOLE, 13)), "arancio": rampa((TERRA, 5), (TERRA, 7), (TERRA, 8), (TERRA, 9), (TERRA, 10), (TERRA, 11), (TERRA, 12))}
+GRANA_LUOGHI = {**GRANA_LUOGHI, "prato": 0.5, "monte": 0.8, "alba": 0.95, "arancio": 0.6}
+
+
+def dito(q, p, punti, largo, tono=0.0, unghia=0):
+    """Un dito: tondo di traverso, con la punta tonda e, se serve, l'unghia (1 o -1: da che parte del tratto guarda)."""
+    fin, k, u, t, (tx, ty) = q.nastro(punti, lambda s: largo / 2 * (1 - 0.14 * s))
+    m = np.zeros(q.m.shape, bool)
+    m[fin] = k
+    q.ombra_di(m, -1.0, 1.8, 0.7, 2.2)
+    d = -ty * u * 0.62 + tx * u * -0.50 + np.sqrt(np.clip(1 - u * u, 0, 1)) * 0.6
+    q.m[fin][k] = q.nomi.index("pelle")
+    q.t[fin][k] = (p["buio"] + 0.2 + tono + (p["chiaro"] - p["buio"]) * np.clip(d + 0.12, 0, 1) - 0.9 * campana((t - 0.52) / 0.05) - 1.6 * (np.abs(u) > 0.82))[k]
+    if unghia:
+        (a, b), (c_, e) = punti[-2], punti[-1]
+        g = np.arctan2(e - b, c_ - a)
+        k = q.tondo(c_ - 0.4 * cos(g), e - 0.4 * sin(g), largo * 0.36, largo * 0.27, g)
+        q.posa(k, "smalto" if "smalto" in q.nomi else "pelle", 3.4 if "smalto" in q.nomi else p["chiaro"] + 0.9)
+    return m
+
+
+def coste(q, m, passo=3.4, quanto=1.1, giro=0.0, su="stoffa"):
+    """Il velluto a coste: un solco scuro e un dorso chiaro, e la costa segue il pezzo."""
+    f = np.mod(q.x + giro * (q.y - 140), passo) / passo
+    q.tocca(quanto * np.where(f < 0.34, -1.0, 0.45), su, m)
+
+
+# ---- Greta
+
+def greta_dietro(q, p):
+    x, y = q.x, q.y
+    q.posa(q.forma((55, 48), (50, 62), (50, 80), (54, 93), (62, 92), (65, 52)), "capelli", 0.8)
+    q.chioma([[(57, 54), (51, 72), (55, 92)], [(63, 56), (57, 74), (60, 90)]], 9, 3.8, "capelli", 1.8, seme=801, rilievo=1.8)
+    # la crocchia fatta in quattro secondi fra due formule
+    q.posa(q.tondo(66, 20, 19, 14.6, -0.3), "capelli", 0.8)
+    L = fascia(q, [(52, 12), (66, 6), (84, 11)], 4)
+    for r_, b_, seme in ((17, 2.2, 0.3), (12, 3.0, 1.4), (6.4, 3.8, 2.2)):
+        for i in range(8):
+            a = i * pi / 4 + seme
+            pt = [(66 + (r_ + 1.6 * sin(j * 1.7 + i)) * cos(a + j * 0.42), 20 + r_ * 0.78 * sin(a + j * 0.42)) for j in range(5)]
+            q.ciocca(pt, 6.4, "capelli", b_ - 1.2 * max(0, sin(a + 0.8)) + 0.7 * cos(a), rilievo=2.4, lustro=L, forza=2.2, riga=0.8, seme=i, radice=0.25, punta=0.5)
+    for i, pt in enumerate(([(52, 16), (45, 9), (44, 2)], [(60, 8), (57, 2), (60, -3)], [(49, 25), (41, 24), (36, 29)], [(80, 10), (87, 4), (93, 4)])):          # le ciocche scappate
+        q.ciocca(pt, 2.8, "capelli", 3.4, rilievo=1.6, punta=0.9, radice=0.1, seme=i)
+    a, b = (37, 32), (93, 6.4)          # la matita che regge tutto
+    d = lambda u, s=0.0: (a[0] + (b[0] - a[0]) * u + s * 0.48, a[1] + (b[1] - a[1]) * u + s * 0.87)
+    for u0, u1 in ((0.0, 0.22), (0.74, 1.0)):
+        q.tratto([d(u0, 1.6), d(u1, 1.6)], 3.6, "capelli", 0.2, su="capelli"), q.tratto([d(u0), d(u1)], 4.2, "oro", 1.6), q.tratto([d(u0, -0.7), d(u1, -0.7)], 1.3, "oro", 5.4)
+    q.tratto([d(0.92), d(1.0)], 4.2, "metallo", 3.4), q.tratto([d(0.97), d(1.035)], 4.2, "rosso", 4.2)
+    q.tratto([d(-0.05), d(0.0)], 2.8, "bianco", 4.6), q.tratto([d(-0.075), d(-0.045)], 1.5, "nero", 0.8)
+
+
+def greta_davanti(q, p):
+    x, y = q.x, q.y
+    L = np.clip(fascia(q, [(48, 56), (60, 38), (80, 29), (102, 32), (119, 48)], 3.6), 0, 1)
+    m = q.forma((57.6, 86), (52, 74), (48, 58), (50, 42), (60, 29), (76, 22.4), (94, 22.6), (110, 29), (119, 42), (119.6, 58), (117, 73), (114.4, 64), (111, 53), (103, 46), (95, 41.6), (88, 44), (77, 48), (67, 55), (61.6, 66), (59.8, 78))
+    ombra_capelli(q, m, 2.0), q.posa(m, "capelli", 1.2)
+    q.chioma([[(59, 84), (52, 68), (52, 50), (60, 36), (70, 24)], [(62, 66), (60, 54), (64, 42), (70, 32), (74, 23)], [(74, 50), (74, 42), (76, 33), (78, 27), (78, 21)]], 15, 5.0, "capelli", 2.4, seme=802, lustro=L, forza=3.6, disordine=0.8, riga=0.8, punta=0.25)
+    q.chioma([[(117, 70), (119, 54), (113, 40), (100, 29), (84, 22)], [(111, 54), (110, 45), (103, 36), (93, 28), (82, 21)], [(97, 43), (96, 38), (91, 31), (85, 26), (80, 21)]], 14, 5.0, "capelli", 3.2, seme=803, lustro=L, forza=3.6, disordine=0.8, riga=0.8, punta=0.25)
+    q.chioma([[(76, 49), (80, 38), (79, 29), (76, 21)], [(94, 43), (91, 36), (86, 28), (79, 21)]], 8, 4.8, "capelli", 2.8, seme=804, lustro=L, forza=3.6, disordine=0.7, riga=0.8, punta=0.25)
+    # quelle che non stanno ferme: due ai lati del viso, una sulla fronte
+    for i, (pt, w, t) in enumerate((([(61, 52), (55, 68), (55.6, 88), (53, 104), (57, 112)], 5.4, 2.8), ([(63, 50), (59, 64), (59.6, 82), (57, 98)], 3.0, 3.6), ([(113, 50), (118, 66), (117, 84), (119.6, 97), (116, 105)], 5.0, 3.8), ([(111, 47), (115.4, 62), (115.6, 78)], 2.8, 4.4), ([(92, 41), (99, 47), (105, 56), (104, 63)], 2.6, 3.6), ([(90, 41), (84, 47), (74, 51), (69, 59)], 2.6, 3.0))):
+        q.ombra_di(q.forma(*pt, *[(a + 1.4, b) for a, b in pt[::-1]]), -1.0, 2.0, 0.8, 1.4, ("pelle", "peli", "bianco"))
+        q.ciocca(pt, w, "capelli", t, rilievo=2.2, lustro=L, punta=0.75, radice=0.2, riga=0.7, seme=805 + i)
+
+
+def tondi_greta(q, p, u):
+    """Grandi, tondi, di filo d'acciaio: la montatura della mutua, la sola che costava zero."""
+    x, y = q.x, q.y
+    for s, a, w in ((-1, 73.2, 14.0), (1, 104.0, 12.4)):
+        f, d = q.tondo(a, 80.4, w, 13.6), q.tondo(a, 80.4, w - 1.5, 12.1)
+        q.ombra_di(f & ~d, -1.0, 2.2, 0.7, 1.6, ("pelle", "bianco")), q.tocca(0.45, "pelle", d)
+        q.posa(f & ~d, "metallo", 2.4 + 0.9 * (s > 0) + 0.05 * (x - a) - 0.07 * (y - 80)), q.posa((f & ~d) & (y < 73) & (x > a - 3), "metallo", 6.0)
+        q.tocca(1.7, ("pelle", "bianco", "iride"), d & (np.abs((x - a) + (y - 80) * 0.8 - w * 0.44) < 1.2)), q.tocca(1.0, "pelle", d & (np.abs((x - a) + (y - 80) * 0.8 - w * 0.72) < 0.5))
+    q.tratto([(86.4, 78.4), (89.4, 75.8), (92.2, 78)], 1.8, "metallo", 4.6), q.tratto([(60, 77), (56, 76.6), (51, 78)], 1.8, "metallo", 2.4)
+
+
+def angolo_greta(q, p, u):
+    """Sorride solo da una parte: la fossetta di là, e l'angolo della bocca che sale."""
+    if u in ("serio", "parla", "chiusi"):
+        solco(q, [(105.4, 103), (107.8, 107), (106.8, 111.6)], 1.7, 1.7), q.tocca(1.2 * campana(np.hypot((q.x - 110) / 3, (q.y - 100) / 4)), "pelle")
+
+
+def velluto_greta(q, p):
+    """La giacca di velluto a coste, il collo alto verde bottiglia, la toppa di camoscio e il regolo nel taschino."""
+    x, y = q.x, q.y
+    m = spalle(q, "stoffa", 0.9, 4.6, pieghe=((20, 150, 3, 14, -0.55, 1.6), (150, 150, 3, 14, 0.55, 1.6), (136, 160, 2.6, 10, 0.2, 1.2), (34, 160, 2.6, 10, -0.2, 1.2)), larga=p.get("larga", 0))
+    coste(q, m & (x < 86), giro=0.16), coste(q, m & (x >= 86), giro=-0.16)
+    mg = q.forma((60, 126), (111, 125), (105, 150), (97, 176), (76, 176), (67, 150), dritta=True)
+    q.posa(mg, "maglia", 2.6 + 0.04 * (x - 84) - 1.1 * campana((x - 78 - (y - 150) * 0.2) / 1.8) - 0.9 * campana((x - 96 + (y - 150) * 0.2) / 1.6)), q.tocca(-0.7, "maglia", mg & (np.mod(x, 3.0) < 0.9))
+    c_ = q.forma((61.4, 111), (66, 121), (76, 128.6), (88, 131.4), (100, 128), (107.6, 119), (110.4, 110), (113.4, 124), (111, 137), (101, 145), (87, 148.4), (72, 145.4), (61.6, 138), (58.6, 124))
+    q.ombra_di(c_, -0.8, 2.4, 1.0, 2.0, ("maglia", "stoffa"))
+    z = q.gonfia(c_, 7, 6, 1.0)
+    stoffa(q, c_, "maglia", z, 1.2, 4.6), q.tocca(-1.0, "maglia", c_ & (np.mod(x - 86 + (x - 86) * (y - 130) * 0.006, 3.2) < 0.95)), q.tocca(-2.0 * sfuma(q.forma((58, 104), (112, 104), (107, 119), (90, 131), (70, 127), dritta=True), 1.6), "maglia")
+    q.tratto([(60, 128), (68, 136.4), (87, 141), (103, 136), (112, 126)], 1.2, "maglia", 0.6, su="maglia", sfila=(0.2, 0.2))
+    for s, cx in ((-1, 61), (1, 109.6)):          # i revers, coste di traverso
+        ch = 0.8 if s > 0 else 0.0
+        k = pezza(q, "stoffa", 1.4 + ch, 4.2, (cx + s * 2, 124), (cx + s * 10, 128), (cx + s * 19, 141), (cx + s * 25, 143), (cx + s * 18, 157), (cx + s * 2, 176), (cx - s * 17, 176), (cx - s * 8, 158), (cx + s * 1, 142), raggio=2.4, alto=2.2, orlo=1.0, dritta=True)
+        coste(q, k, giro=-s * 0.7), q.tratto([(cx + s * 19, 141), (cx + s * 12, 145)], 1.2, "stoffa", 0.4 + ch)
+    t = pezza(q, "cuoio", 2.0, 3.8, (144, 143), (154, 146.6), (161, 153), (158, 163), (147, 165.6), (139, 158), (138, 148), dritta=False, raggio=3, alto=2, ombra=1.4)          # la toppa
+    cucitura(q, [(144, 145), (153.4, 148.4), (158.8, 154), (156.4, 161.6), (147, 163.6), (141, 157.4), (140, 149.4), (144, 145)], "oro", 4.8)
+    return m
+
+
+def libro_greta(q, p):
+    """Il manuale d'officina: grigio, in tedesco, con i segnalibri di carta millimetrata e un pollice d'olio."""
+    x, y = q.x, q.y
+    for a, b in ((66, 98), (69, 100), (72, 97), (75, 100), (71, 103), (78, 98), (82, 96), (87, 92), (90, 89), (92, 93), (97, 98), (100, 101), (103, 98), (106, 100), (95, 95), (74, 62), (81, 58), (98, 60)):          # le lentiggini, dove le lenti le lasciano vedere
+        if q.m[b * K + 2, a * K + 2] == q.nomi.index("pelle"):
+            k = rettangolo(q, a, b, a + 1, b + 1)
+            q.t[k] = np.minimum(q.t[k] - 1.8, 4.0)
+            q.fermi[b, a] = True
+    q.tratto([(120, 156), (133, 154.8)], 1.6, "stoffa", 0.4)          # il regolo calcolatore, nel taschino
+    k = rettangolo(q, 121, 131, 131, 156)
+    q.ombra_di(k, -1.2, 1.8, 0.8, 1.8), q.posa(k, "bianco", 5.6 + 0.08 * (x - 126)), q.posa(rettangolo(q, 125, 128, 128, 156), "oro", 5.0), q.posa(rettangolo(q, 124, 131, 125, 156) | rettangolo(q, 128, 131, 129, 156), "nero", 3.0)
+    q.posa((rettangolo(q, 121, 133, 123, 154) & (np.mod(y, 2) < 1)) | (rettangolo(q, 130, 133, 131, 154) & (np.mod(y, 3) < 1)) | (rettangolo(q, 126, 130, 127, 154) & (np.mod(y, 4) < 1)), "nero", 1.4)
+    q.posa(rettangolo(q, 120, 139, 132, 140) | rettangolo(q, 120, 145, 132, 146) | rettangolo(q, 120, 139, 121, 146) | rettangolo(q, 131, 139, 132, 146), "metallo", 3.4), q.posa(rettangolo(q, 121, 142, 131, 143), "rosso", 3.6)
+    for a, h, g in ((14, 9, 0.06), (25, 13, -0.04), (33, 7, 0.10), (45, 10, 0.02)):          # i segnalibri
+        s = q.forma((a - 3.4, 126), (a - 3.4 + g * h * 4, 120 - h), (a + 3.4 + g * h * 4, 119.4 - h), (a + 3.4, 126), dritta=True)
+        q.posa(s, "bianco", 6.2), q.posa(s & ((np.mod(x, 2) < 0.9) & (np.mod(y, 2) < 0.9)), "verdino", 2.4)
+    cop = rettangolo(q, 0, 122, 58, 168)
+    q.ombra_di(cop, 1.8, 1.6, 1.4, 2.4)
+    q.posa(rettangolo(q, 2, 119, 59, 124), "bianco", 5.0), q.tocca(-1.6, "bianco", rettangolo(q, 2, 119, 59, 124) & (np.mod(y, 1.6) < 0.7))
+    q.posa(cop, "tela", 3.0 + 0.016 * (x - 28)), q.tocca(0.35 * np.sign(np.sin(x * 3.1) * np.sin(y * 3.1)), "tela"), q.posa(rettangolo(q, 0, 122, 58, 123.2), "tela", 5.4), q.posa(rettangolo(q, 57, 122, 58, 168), "tela", 5.6), q.posa(rettangolo(q, 0, 122, 6, 168), "tela", 1.6), q.posa(rettangolo(q, 6, 122, 7, 168), "tela", 0.6)
+    scrivi(q, "HANDBUCH", 32, 132, "nero", 0.8), scrivi(q, "TYP 1", 32, 142, "rosso", 2.2), q.posa(rettangolo(q, 12, 147.6, 52, 148.6), "nero", 1.6)
+    r = np.hypot((x - 43) / 5.4, (y - 156) / 6.8)          # il pollice
+    q.tocca(-2.0, "tela", (r < 1) & (np.mod(np.hypot((x - 42) / 0.86, y - 158.4), 2.6) < 1.5)), q.tocca(-0.8 * np.clip(1.15 - r, 0, 1), "tela")
+    dito(q, p, [(8, 170), (10, 160), (17, 153.6)], 8.4, unghia=1)          # e il suo, che lo tiene
+
+
+@luogo("greta")
+def _(q):          # il laboratorio di sera: il grafico con un punto solo, il pendolo, l'oscilloscopio che disegna da sé
+    x, y = q.x, q.y
+    q.posa(np.ones_like(q.m, bool), "lavagna", 2.6 - 0.006 * y), q.tocca(1.5 * campana(np.hypot((x - 146) / 44, (y - 94) / 34)), "lavagna")
+    # la finestra
+    f = rett(q, 2, 6, 38, 74)
+    q.ombra_di(f, -2, 2, 1.4, 1.2), q.posa(f, "carta", 1.4), q.posa(rett(q, 4, 8, 36, 72), "aria", 1.0 + 0.09 * (y - 8)), q.posa(rett(q, 19, 8, 21, 72) | rett(q, 4, 39, 36, 41), "carta", 2.4), q.posa(rett(q, 0, 74, 41, 77.4), "carta", 4.4)
+    for a, b in ((9, 16), (14, 28), (28, 13), (32, 24)):
+        q.posa(q.tondo(a, b, 0.7), "ambra", 5.6)
+    q.posa(q.forma((4, 60), (12, 54), (20, 62), (28, 55), (36, 61), (36, 72), (4, 72), dritta=True) & rett(q, 4, 8, 36, 72) & ~rett(q, 19, 8, 21, 72), "buio", 1.0)
+    # la carta millimetrata: due assi, una curva prevista, un punto solo, un punto di domanda
+    g = rett(q, 111, 5, 165, 59)
+    q.ombra_di(g, -2, 2.4, 1.4, 1.6), q.posa(g, "carta", 5.6), q.posa(g & ((np.mod(x - 111, 4) < 0.9) | (np.mod(y - 5, 4) < 0.9)), "turchese", 3.6), q.posa(g & ((np.mod(x - 111, 16) < 0.9) | (np.mod(y - 5, 16) < 0.9)), "turchese", 2.4)
+    q.posa(rett(q, 119, 10, 120.4, 52) | rett(q, 119, 51, 160, 52.4), "buio", 0.6)
+    for i in range(9):
+        a = 122 + i * 4
+        q.tratto([(a, 49 - 0.0225 * (a - 119) ** 2), (a + 2.2, 49 - 0.0225 * (a - 116.8) ** 2)], 1.3, "acqua", 2.4)
+    q.posa(q.tondo(143, 34, 3.0), "fuoco", 3.0), q.posa(q.tondo(143.6, 33.4, 1.0), "fuoco", 5.0), q.posa(scritta(q, "?", 154, 12), "fuoco", 2.6)
+    for a in (113, 163):
+        q.posa(q.tondo(a, 7.4, 1.3), "fuoco", 3.4)
+    # la mensola con il pendolo a cinque biglie
+    q.posa(rett(q, 0, 112, 60, 116), "muro", 5.0), q.posa(rett(q, 0, 112, 60, 113.2), "muro", 7.4), q.tocca(-1.2 * np.clip(1 - (y - 116) / 7, 0, 1), "lavagna", (y > 116) & (x < 60))
+    for a in (7, 45):
+        q.tratto([(a, 111), (a, 87)], 1.6, "acciaio", 3.4), q.tratto([(a + 0.6, 111), (a + 0.6, 87)], 0.7, "acciaio", 6.2)
+    q.posa(rett(q, 6, 86, 46, 88), "acciaio", 5.0), q.posa(rett(q, 4, 109.6, 48, 112), "buio", 1.0)
+    for i in range(5):
+        a, b, a0 = (18.6 + i * 5.0, 104, 18.6 + i * 5.0) if i else (9.4, 99.4, 18.6)
+        q.tratto([(a0, 88), (a, b)], 0.8, "acciaio", 5.0), q.posa(q.tondo(a, b, 2.6), "acciaio", 3.0 + 0.8 * (x - a) - 0.8 * (y - b)), q.posa(q.tondo(a + 0.8, b - 0.8, 0.8), "acciaio", 6.4)
+    # l'oscilloscopio
+    q.posa(rett(q, 112, 116, 168, 168), "muro", 2.4), q.posa(rett(q, 112, 116, 168, 118), "muro", 5.4)
+    c_ = rett(q, 119, 70, 170, 116)
+    q.ombra_di(c_, -2.4, 2, 1.4, 1.6), q.posa(c_, "acciaio", 2.6 + 0.008 * (x - 119)), q.posa(rett(q, 119, 70, 170, 71.4), "acciaio", 5.4), q.posa(rett(q, 119, 70, 120.2, 116), "acciaio", 4.4)
+    v = q.tondo(139, 90, 15.6, 15.0)
+    q.posa(q.tondo(139, 90, 17.4, 16.8), "buio", 0.6), q.posa(v, "lavagna", 1.0 + 1.6 * campana(np.hypot(x - 139, y - 90) / 9)), q.posa(v & ((np.abs(x - 139) < 0.45) | (np.abs(y - 90) < 0.45)), "siepe", 1.6)
+    onda = np.abs(y - 90 + 8.0 * np.sin((x - 139) * 0.42) * np.exp(-0.026 * (x - 123.4)))
+    q.tocca(2.2 * campana(onda / 2.6), "lavagna", v), q.posa(v & (onda < 1.15), "turchese", 3.8)
+    for i, b in enumerate((77, 88, 99)):
+        q.posa(q.tondo(162, b, 3.6), "buio", 0.8), q.posa(q.tondo(162, b, 2.4), "acciaio", 4.6), q.tratto([(162, b), (162 + 2 * cos(i * 2.0), b + 2 * sin(i * 2.0))], 0.9, "buio", 0.6)
+    q.posa(q.tondo(162, 109, 1.8), "fuoco", 4.6), q.tocca(1.4 * campana(np.hypot(x - 162, y - 109) / 4), "acciaio")
+
+
+# ---- Otto
+
+def otto_dietro(q, p):
+    q.posa(q.forma((54, 46), (50, 58), (50, 74), (54, 86), (61, 86), (63, 50)), "capelli", 1.6)
+
+
+def otto_davanti(q, p):
+    x, y = q.x, q.y
+    basette(q, 811, 83, 2.6, 2.6)
+    # la riga si fa con il righello
+    L = np.clip(fascia(q, [(50, 46), (62, 32), (84, 25), (104, 28), (119, 42)], 3.4), 0, 1)
+    m = q.forma((57, 66), (51, 56), (49, 44), (54, 32), (66, 22.6), (84, 18.6), (102, 20.6), (115, 30), (120, 43), (118.6, 58), (114.6, 54), (111, 44.6), (102, 40), (90, 38.4), (78, 38), (71, 40), (66, 46), (61.4, 56))
+    ombra_capelli(q, m, 1.6), q.posa(m, "capelli", 1.6)
+    q.chioma([[(71, 41), (72, 27), (90, 21), (108, 26), (119, 42)], [(73, 41), (80, 30), (94, 27), (108, 32), (117, 48)], [(77, 39.6), (88, 34), (100, 34), (110, 39), (115, 52)]], 20, 4.2, "capelli", 3.0, seme=812, lustro=L, forza=3.0, disordine=0.25, riga=0.8, punta=0.3)
+    q.chioma([[(69, 40), (62, 31), (53, 40), (52, 54)], [(69, 42), (63, 38), (57, 46), (57, 58)], [(68, 44), (65, 45), (62, 50), (60, 60)]], 11, 3.8, "capelli", 2.4, seme=813, lustro=L, forza=2.8, disordine=0.25, riga=0.8, punta=0.35)
+    q.tratto([(70.6, 41.4), (68.6, 32), (70, 24)], 1.3, "capelli", 0.4, su="capelli", sfila=(0.1, 0.5))
+    # la seconda montatura, con le lenti da orafo, alzata sulla fronte
+    q.ombra_di(q.tondo(76, 48, 11.4, 9.4) | q.tondo(101.6, 47.4, 10.6, 9.2), -1.2, 3.0, 1.2, 2.2, ("pelle", "capelli", "peli"))
+    q.tratto([(66, 47), (58, 52), (51.4, 62)], 3.0, "nero", 0.8), q.tratto([(66, 46.2), (58, 51), (51.6, 60.6)], 1.0, "nero", 3.6), q.tratto([(111, 46), (115.4, 50), (118, 57)], 2.6, "nero", 1.4)
+    for s, a, b, w in ((-1, 76, 47.4, 11.0), (1, 101.6, 46.6, 10.2)):
+        f, a1, v = q.tondo(a, b, w, 9.4), q.tondo(a, b, w - 1.7, 7.7), q.tondo(a, b, w - 3.2, 6.2)
+        q.posa(f, "nero", 1.0 + 0.10 * (x - a) - 0.12 * (y - b)), q.posa(a1, "oro", 2.4 + 0.20 * (x - a) - 0.24 * (y - b)), q.posa(v, "lente", 2.0 + 0.16 * (x - a) + 0.42 * (y - b)), q.posa(v & (np.abs((x - a) + (y - b) * 0.8 - 1.4) < 1.2), "lente", 6.4), q.posa(v & (np.abs((x - a) + (y - b) * 0.8 - 4.8) < 0.5), "lente", 5.4)
+    q.tratto([(85.6, 46), (91.6, 45.4)], 3.4, "nero", 1.0), q.tratto([(85.6, 45), (91.6, 44.4)], 1.0, "nero", 4.0), q.posa(q.tondo(88.6, 45.6, 1.5), "oro", 5.0)
+
+
+def tondi_otto(q, p, u):
+    """Piccoli, tondi, d'oro sottile: li ha centrati lui, al decimo."""
+    x, y = q.x, q.y
+    for s, a, w in ((-1, 74.0, 11.4), (1, 103.2, 10.2)):
+        f, d = q.tondo(a, 79.4, w, 10.6), q.tondo(a, 79.4, w - 1.5, 9.1)
+        q.ombra_di(f & ~d, -0.9, 2.0, 0.7, 1.6, ("pelle", "bianco")), q.tocca(0.7, "pelle", d)
+        q.posa(f & ~d, "oro", 2.6 + 0.8 * (s > 0) + 0.08 * (x - a) - 0.10 * (y - 80)), q.posa((f & ~d) & (y < 73) & (x > a), "oro", 6.0)
+        q.tocca(2.0, ("pelle", "bianco", "iride"), d & (np.abs((x - a) + (y - 80) * 0.8 - w * 0.5) < 1.0))
+    q.tratto([(84.8, 77.4), (88.8, 74.8), (93.4, 77)], 1.7, "oro", 4.4), q.tratto([(63, 77), (57, 76), (50, 77.6)], 1.7, "oro", 2.4)
+
+
+def maglia_fina(q, m):
+    """La cravatta di maglia: punti in fila, orizzontali."""
+    q.tocca(0.9 * np.sign(np.sin(q.y * pi)) * 0.5, "cravatta", m), q.tocca(-0.8, "cravatta", m & (np.mod(q.x + (np.floor(q.y) % 2) * 1.0, 2) < 0.8))
+
+
+def camice_otto(q, p):
+    """Il camice, abbottonato fino in alto, e tre penne: la terza è di riserva della seconda."""
+    m = completo(q, dict(p, cravatta="sottile", disegno=maglia_fina, revers=0.72))
+    x, y = q.x, q.y
+    pt = q.forma((116, 153), (142, 151), (143, 178), (116, 178), dritta=True)
+    q.ombra_di(pt, -0.8, 1.6, 0.7, 1.3, "stoffa"), stoffa(q, pt, "stoffa", q.gonfia(pt, 2, 1.6, 0.6), 2.2, 4.0), cucitura(q, [(117, 155.4), (141.4, 153.6)], "stoffa", 2.0)
+    for a, mat, t in ((121.4, "rosso", 3.2), (128, "nero", 1.2), (134.6, "blu", 2.4)):
+        k = q.forma((a - 1.8, 154), (a - 2.2, 142.6), (a + 1.8, 142), (a + 2.2, 153.4), dritta=True)
+        q.ombra_di(k, -1.0, 1.4, 0.6, 1.4, "stoffa"), q.posa(k, mat, t + 0.4 * (x - a)), q.posa(k & (y < 144.4), "metallo", 5.4), q.tratto([(a + 0.4, 144), (a + 0.8, 151.6)], 1.1, "metallo", 6.0)
+    return m
+
+
+def calibro_otto(q, p):
+    """Il calibro d'acciaio, aperto quanto basta per farci entrare chi guarda."""
+    x, y = q.x, q.y
+    asta = rettangolo(q, -2, 142, 62, 150)
+    def acciaio(k, t=0.0):
+        q.ombra_di(k, 1.6, 2.4, 1.0, 2.0), q.posa(k, "metallo", 3.6 + t + 0.018 * (x - 30) - 0.12 * (y - 146) * (y > 141)), q.posa(k & ~np.roll(k, K, 0), "metallo", 6.0), q.posa(k & ~np.roll(k, -K, 0), "metallo", 1.4)
+    acciaio(q.forma((4, 152), (4, 104), (6.4, 99), (12.6, 118), (14.6, 141), (15, 152), dritta=True)), acciaio(asta, 0.4)
+    q.posa(rettangolo(q, 16, 142.8, 62, 143.8), "metallo", 5.6)
+    for i in range(23):          # la scala, che lui legge fino al ventesimo
+        a = 17 + i * 2
+        q.posa(rettangolo(q, a, 143, a + 1, 148 if i % 5 == 0 else 146) & asta, "nero", 0.8)
+    cur = q.forma((49, 152.6), (48.4, 141), (47.6, 121), (52.6, 99), (55, 104), (56.6, 140), (62, 141), (62, 152.6), dritta=True)
+    acciaio(cur, 0.3)
+    for i in range(6):
+        q.posa(rettangolo(q, 51 + i * 2, 148, 52 + i * 2, 151), "nero", 1.0)
+    for i, pt in enumerate(([(20, 176), (18, 164), (22, 153.4)], [(29, 176), (28, 162), (31, 151.6)], [(39, 176), (38.4, 162), (40, 151.4)], [(50, 176), (49, 164), (48.6, 153.4)])):
+        dito(q, p, pt, 9.2 - 0.6 * (i == 3), 0.2 * i, unghia=1)
+
+
+@luogo("otto")
+def _(q):          # la bottega: la tavola ottotipica illuminata, le montature in fila, la cassetta delle lenti di prova
+    x, y = q.x, q.y
+    q.posa(np.ones_like(q.m, bool), "monte", 1.6 - 0.006 * y), q.tocca(0.5 * np.sign(np.sin(x * 2 * pi / 12)), "monte"), q.tocca(1.8 * campana(np.hypot((x - 140) / 40, (y - 44) / 50)), "monte")
+    for j, b in enumerate((22, 48, 74)):          # le montature, distanziate con il calibro
+        q.posa(rett(q, 0, b, 49, b + 2.6), "acciaio", 3.0), q.posa(rett(q, 0, b, 49, b + 1), "acciaio", 5.8), q.tocca(-1.0 * np.clip(1 - (y - b - 2.6) / 5, 0, 1), "monte", (y > b + 2.6) & (y < b + 8) & (x < 49))
+        for i in range(2):
+            a = 12 + i * 24
+            mat, t = (("ambra", 3.0), ("buio", 0.8), ("fuoco", 2.6), ("turchese", 2.6), ("muro", 4.0), ("ambra", 4.4))[(j * 2 + i) % 6]
+            for s in (-1, 1):
+                f, d = (q.tondo(a + s * 5, b - 6.4, 4.6, 4.4), q.tondo(a + s * 5, b - 6.4, 3.0, 2.8)) if (i + j) % 2 else (q.forma((a + s * 1, b - 10), (a + s * 10.4, b - 11.4), (a + s * 9.6, b - 2.4), (a + s * 2, b - 2.4), dritta=True), q.forma((a + s * 2.6, b - 8.4), (a + s * 8.4, b - 9.4), (a + s * 8, b - 4), (a + s * 3.4, b - 4), dritta=True))
+                q.posa(d, "monte", 6.4 + 0.3 * (x - a - s * 5)), q.posa(f & ~d, mat, t + 0.6 * (s > 0))
+            q.posa(rett(q, a - 1.4, b - 8.4, a + 1.4, b - 7.2), mat, t)
+    # la tavola: si legge fino alla riga dove comincia il mestiere
+    t = rett(q, 121, 3, 166, 98)
+    q.tocca(2.0 * np.minimum(1, sfuma(t, 5)), "monte"), q.posa(t, "buio", 0.8), q.posa(rett(q, 122.4, 4.4, 164.6, 96.6), "carta", 6.0)
+    q.posa(scritta(q, "E", 144, 8, 2), "buio", 0.4), q.posa(scritta(q, "F P", 144, 41, 1), "buio", 0.4), q.posa(scritta(q, "TOZ", 144, 60), "buio", 0.4), q.posa(scritta(q, "LPED", 144, 72), "buio", 0.4)
+    q.posa(rett(q, 126, 68.4, 162, 69.4), "siepe", 5.0), q.posa(rett(q, 126, 80.6, 162, 81.8), "fuoco", 3.0)
+    for j, (b, n) in enumerate(((85, 7), (90, 9))):
+        for i in range(n):
+            q.posa(rett(q, 143.4 - n * 2 + i * 4, b, 145 - n * 2 + i * 4, b + 2), "buio", 1.6)
+    # la cassetta delle lenti, in fila per diottria
+    q.posa(rett(q, 0, 104, 168, 168), "muro", 2.4), q.posa(rett(q, 0, 104, 168, 106), "muro", 6.0)
+    q.posa(rett(q, 112, 107, 168, 134), "muro", 1.0), q.posa(rett(q, 114, 109, 168, 134), "fuoco", 0.8)
+    for j in range(2):
+        for i in range(8):
+            a, b = 118 + i * 7, 117 + j * 12
+            q.posa(q.tondo(a, b, 2.9, 5.4), "ambra" if j else "acciaio", 4.0), q.posa(q.tondo(a + 0.3, b, 1.9, 4.4), "monte", 5.0 + 0.5 * (x - a) - 0.3 * (y - b))
+
+
+# ---- Dottie
+
+def dottie_dietro(q, p):
+    q.posa(q.forma((54, 40), (46, 54), (42, 70), (43, 86), (49, 97), (59, 100), (66, 90), (106, 88), (113, 97), (121, 95), (127, 84), (128, 68), (124, 52), (114, 40)), "capelli", 0.8)
+    L = np.clip(fascia(q, [(40, 72), (50, 68), (62, 70)], 3.6) + fascia(q, [(114, 66), (128, 68)], 3.6), 0, 1)
+    q.chioma([[(57, 50), (46, 66), (44, 84), (52, 97)], [(61, 52), (54, 70), (52, 88), (61, 97)]], 11, 6.0, "capelli", 2.2, seme=821, lustro=L, forza=3.2, disordine=0.9, riga=0.7), q.chioma([[(116, 50), (123, 62), (121, 80), (112, 92)], [(119, 50), (128, 64), (126, 82), (118, 95)]], 8, 5.4, "capelli", 3.2, seme=822, lustro=L, forza=3.4, disordine=0.9, riga=0.7)
+
+
+def dottie_davanti(q, p):
+    x, y = q.x, q.y
+    L = np.clip(fascia(q, [(46, 66), (58, 60), (70, 58)], 3.0) + fascia(q, [(104, 58), (120, 64)], 3.0), 0, 1)
+    m = q.forma((62, 44), (50, 54), (45, 68), (46, 84), (52, 92), (57.6, 86), (58, 74), (64, 64), (76, 58), (90, 55), (102, 55), (110, 59), (114.6, 68), (117, 82), (122, 86), (125.6, 74), (123, 58), (112, 44))
+    ombra_capelli(q, m, 2.0), q.posa(m, "capelli", 1.2)
+    q.chioma([[(70, 48), (54, 58), (48, 74), (54, 91)], [(74, 50), (62, 60), (54, 72), (57, 86)]], 11, 5.0, "capelli", 2.6, seme=823, lustro=L, forza=3.4, disordine=0.7, riga=0.8, punta=0.5), q.chioma([[(108, 48), (118, 58), (123, 70), (120, 85)], [(104, 50), (112, 58), (117, 68), (118, 80)]], 8, 4.8, "capelli", 3.6, seme=824, lustro=L, forza=3.4, disordine=0.7, riga=0.8, punta=0.5)
+    q.chioma([[(84, 46), (76, 54), (64, 61)], [(96, 46), (92, 54), (80, 59)], [(106, 46), (107, 54), (99, 58)]], 12, 4.8, "capelli", 3.0, seme=825, lustro=L, forza=3.0, disordine=0.7, riga=0.8, punta=0.6)
+    for pt, w, t in (([(92, 46), (80, 55), (69, 62), (62, 74), (62, 86)], 5.4, 4.4), ([(95, 47), (85, 57), (74, 63), (66, 73), (65, 82)], 3.8, 5.6), ([(90, 45), (76, 54), (64, 62), (58, 74)], 3.0, 3.6)):          # la ciocca grigia: la chiama ricevuta di ritorno
+        q.ciocca(pt, w, "grigi", t, rilievo=2.4, punta=0.7, radice=0.15, riga=0.9)
+    # il berretto: tela azzurra floscia, fascia, visierina di pelle lucida
+    c_ = q.forma((47, 47), (39.6, 38), (42, 26), (55, 15.6), (74, 9.6), (96, 9), (115, 14.6), (128, 25), (130, 37), (122.6, 46.6), (106, 42), (86, 40.6), (66, 42.6))
+    ombra_sopra(q, c_, 4, 2.2)
+    z = q.gonfia(c_, 17, 14, 1.8)
+    for a, b, d, e, h in ((58, 34, 1.9, 9, 0.7), (72, 31, 1.9, 10, 0.3), (88, 30, 1.8, 10, 0.0), (104, 31, 1.9, 10, -0.3), (117, 35, 1.8, 8, -0.7), (84, 16, 14, 1.8, -0.06)):
+        z += 1.5 * campana(np.hypot(((x - a) * cos(h) + (y - b) * sin(h)) / d, ((y - b) * cos(h) - (x - a) * sin(h)) / e))
+    stoffa(q, c_, "stoffa", z, 1.0, 4.8, giro=0.3), q.tratto([(44, 32), (57, 21.6), (76, 16), (96, 15.6), (114, 20.6), (126.6, 31)], 1.0, "stoffa", 1.6, su="stoffa")
+    f = q.forma((47.6, 41), (66, 36.6), (86, 34.6), (106, 36), (123.6, 41), (122.4, 51), (106, 46), (86, 44.6), (66, 47), (49.4, 52))
+    q.ombra_di(f, -0.8, -1.6, 0.8, 1.5, "stoffa"), stoffa(q, f, "blu", q.gonfia(f, 4, 4, 0.8), 1.0, 4.0)
+    v = q.forma((56, 55), (64, 48.4), (77, 45), (91, 44), (105, 45.4), (117, 49.6), (122.6, 56), (113, 58.4), (99, 55.8), (84, 56), (70, 58.6), (61, 61))
+    ombra_capelli(q, v, 2.8), q.ombra_di(v, -0.8, 2.6, 1.0, 2.4, ("capelli", "grigi")), stoffa(q, v, "nero", q.gonfia(v, 6, 5, 1.0), 0.4, 3.0, lucido=3.0, quanto=10, giro=0.3), q.tratto([(66, 50.6), (80, 47), (96, 46.6), (110, 50)], 1.2, "nero", 4.6, su="nero", sfila=(0.4, 0.4))
+    q.tratto([(58, 45.6), (72, 42.6), (90, 41.2), (106, 42.4), (120, 46.4)], 1.5, "oro", 4.0)          # il soggolo
+    # il fregio: una busta d'ottone, senza una parola
+    b_ = q.forma((78, 24), (98, 23.4), (98.4, 37), (78.4, 37.8), dritta=True)
+    q.ombra_di(b_, -1.0, 1.8, 0.8, 2.0), q.posa(b_, "oro", 1.4), q.posa(q.forma((79.2, 25.2), (96.8, 24.7), (97.2, 35.9), (79.5, 36.6), dritta=True), "oro", 3.6 + 0.10 * (x - 88)), q.tratto([(79.4, 25.4), (88.2, 32), (96.8, 24.8)], 1.3, "oro", 1.2), q.tratto([(79.8, 24.8), (88.2, 30.6), (96.4, 24.4)], 0.9, "oro", 6.0)
+    # la matita sopra l'orecchio
+    a, b = (37, 73), (60.6, 63)
+    q.tratto([(a[0], a[1] + 1.8), (b[0], b[1] + 1.8)], 3.2, "capelli", 0.3, su="capelli"), q.tratto([a, b], 3.8, "rosso", 1.8), q.tratto([(a[0], a[1] - 0.8), (b[0], b[1] - 0.8)], 1.1, "rosso", 5.2), q.tratto([(32.4, 75), (37, 73)], 3.0, "bianco", 5.0), q.tratto([(30.8, 75.7), (33, 74.7)], 1.7, "nero", 0.8)
+    q.posa(q.tondo(53, 97.4, 2.4), "oro", 2.4), q.posa(q.tondo(53.5, 96.8, 1.2), "oro", 6.0)
+
+
+def sole_dottie(q, p, u):
+    """Metà viso l'ha abbronzata il finestrino: il confine passa per il naso."""
+    x, y = q.x, q.y
+    q.tocca(0.7 * (x < 88), "pelle", q.viso)
+
+
+def camicia_dottie(q, p):
+    """Camicia azzurra dell'uniforme, foulard rosso a pallini, la tracolla e la borsa gonfia."""
+    x, y = q.x, q.y
+    m = camicia_aperta(q, dict(p, apre=152))
+    f = q.forma((61, 119), (67, 129), (78, 135.4), (91, 136), (103, 130), (109.6, 118), (114, 125), (110, 137.6), (99, 145), (86, 147.6), (72, 144), (61, 136), (57, 126))
+    q.ombra_di(f, -1.2, 2.6, 1.0, 2.2)
+    z = q.gonfia(f, 7, 6, 1.0)
+    for a, b, h in ((66, 133, 0.75), (76, 139.6, 0.4), (97, 139.6, -0.4), (106, 131, -0.9)):
+        z -= 1.7 * campana(np.hypot(((x - a) * -sin(h) + (y - b) * cos(h)) / 1.1, ((x - a) * cos(h) + (y - b) * sin(h)) / 9))
+    stoffa(q, f, "rosso", z, 0.6, 4.8), q.tocca(-1.8 * sfuma(q.forma((58, 108), (112, 108), (107, 122), (91, 133), (72, 128), dritta=True), 1.4), "rosso")
+    punte = [q.forma((90, 142), (82, 150), (75, 163), (84, 165), (90, 156), (93, 146)), q.forma((93, 142), (101, 149), (111, 158), (105, 165), (97, 157), (91, 147))]
+    for k in punte:
+        q.ombra_di(k, -1.0, 2.2, 0.9, 2.0), stoffa(q, k, "rosso", q.gonfia(k, 4, 4, 0.8), 1.0, 4.6)
+    n = q.forma((86.4, 138.6), (95, 137.6), (97.6, 144), (94, 149), (87, 149), (84.4, 144))
+    tutto = f | punte[0] | punte[1]
+    lum = q.t.copy()
+    for i in range(14):
+        for j in range(12):
+            q.posa(tutto & q.tondo(55 + i * 5.4 + (j % 2) * 2.7, 119 + j * 4.4, 1.05), "bianco", 1.8 + lum * 0.95)
+    q.ombra_di(n, -0.6, 1.6, 0.8, 2.0), stoffa(q, n, "rosso", q.gonfia(n, 4, 4, 0.7), 1.0, 4.8)
+    # la tracolla, e la borsa
+    tr = q.forma((116, 118), (140, 126), (127, 142), (102, 155), (54, 172), (48, 163), (92, 146.6), (111, 136), dritta=False) & m & ~f
+    q.ombra_di(tr, -1.4, 2.6, 1.0, 2.2, ("stoffa", "rosso", "bianco")), stoffa(q, tr, "cuoio", q.gonfia(tr, 3, 2.2, 0.6), 1.2, 4.0), cucitura(q, [(119.4, 130.6), (113, 137.6), (93, 148.4), (52, 164.4)], "oro", 4.4), cucitura(q, [(131.6, 135), (125, 141.4), (101, 153), (55, 169.4)], "oro", 4.4)
+    return m
+
+
+def borsa_dottie(q, p):
+    x, y = q.x, q.y
+    a_ = (q.m == q.nomi.index("pelle")) & (x + 1.6 * np.sin(y * 0.9) + 0.9 * np.sin(y * 2.1) > 91 - 0.04 * (y - 90))          # di qua ha preso il sole, di là no
+    q.m[a_] = q.nomi.index("cotta")
+    q.t[a_] -= 0.5
+    # lettere e la cartina piegata male, prima della patta
+    for pt, t in ((((3, 142), (0, 124), (15, 121), (18, 142)), 5.4), (((40, 143), (42, 128), (55, 131), (52, 146)), 4.8)):
+        k = q.forma(*pt, dritta=True)
+        q.ombra_di(k, -1.4, 1.4, 0.8, 1.6), q.posa(k, "bianco", t)
+    q.posa(q.forma((9.6, 123.6), (14, 122.8), (14.8, 127.4), (10.4, 128), dritta=True), "rosso", 3.0)
+    lembi = (((12, 144), (9, 117), (20, 111), (24, 144)), ((20, 144), (18.6, 111), (30, 115), (32, 144)), ((28, 144), (29, 114.4), (41, 107), (43, 144)), ((38, 144), (40.6, 107.4), (49, 113), (47, 144)))
+    for i, pt in enumerate(lembi):
+        k = q.forma(*pt, dritta=True)
+        q.ombra_di(k, -1.2, 1.0, 0.7, 1.4), q.posa(k, "carta", 5.0 if i % 2 == 0 else 3.4), q.tocca(0.10 * (x - pt[1][0]) * (1 if i % 2 else -1), "carta", k)
+        for a, b, d, e, mat, t in (((-2, 121, 14, 127, "blu", 3.0), (2, 110, 9, 144, "rosso", 3.4), (-2, 137, 14, 131, "blu", 3.6)), ((-2, 118, 14, 122, "blu", 3.6), (-2, 134, 14, 128, "rosso", 3.4), (9, 108, 5, 144, "blu", 3.0)), ((-2, 124, 14, 116, "blu", 3.0), (3, 106, 11, 144, "rosso", 3.4), (-2, 139, 14, 136, "blu", 3.6)), ((-2, 117, 14, 124, "rosso", 3.4), (-2, 132, 14, 134, "blu", 3.0)))[i]:          # i vicoli
+            o = pt[1][0]
+            q.posa(k & (np.abs((x - o - a) * (e - b) - (y - b) * (d - a)) / np.hypot(d - a, e - b) < 0.6), mat, t)
+        q.tratto([pt[1], pt[2]], 0.9, "bianco", 6.4)
+    c_ = q.forma((-6, 142), (12, 137.6), (34, 137.6), (50, 142), (56, 154), (56, 172), (-6, 172))
+    q.ombra_di(c_, 1.6, 1.0, 1.2, 2.4)
+    z = q.gonfia(c_, 12, 10, 1.4)
+    for a, b, d, e, h in ((20, 158, 18, 2.0, 0.12), (40, 152, 1.8, 9, -0.4), (6, 152, 1.8, 9, 0.3)):
+        z += 1.5 * campana(np.hypot(((x - a) * cos(h) + (y - b) * sin(h)) / d, ((y - b) * cos(h) - (x - a) * sin(h)) / e))
+    stoffa(q, c_, "cuoio", z, 1.0, 4.4, lucido=1.6, quanto=10, giro=0.3)
+    q.tratto([(-2, 144.6), (12, 140), (34, 140), (48.4, 144), (53.4, 154), (53.6, 166)], 1.0, "cuoio", 0.8, su="cuoio"), cucitura(q, [(-2, 147), (12, 142.4), (34, 142.4), (46.6, 146), (51, 155), (51.2, 166)], "oro", 4.4)
+    k = rettangolo(q, 20, 148, 30, 172)
+    q.ombra_di(k, -1.0, 1.4, 0.7, 1.6, "cuoio"), q.posa(k, "cuoio", 3.0 + 0.16 * (x - 25)), cucitura(q, [(21.4, 149), (21.4, 166)], "oro", 4.4), cucitura(q, [(28.8, 149), (28.8, 166)], "oro", 4.6)
+    q.posa(rettangolo(q, 17.6, 154, 32.4, 162), "oro", 4.2), q.posa(rettangolo(q, 20, 156, 30, 160), "cuoio", 2.4), q.posa(rettangolo(q, 24, 154, 26, 161), "oro", 5.8), q.posa(rettangolo(q, 17.6, 154, 32.4, 155), "oro", 6.0)
+
+
+@luogo("dottie")
+def _(q):          # il vicolo delle undici: muri storti, i panni fra una finestra e l'altra, le cassette della posta, e la Mini che ci passa
+    x, y = q.x, q.y
+    q.posa(np.ones_like(q.m, bool), "giorno", 2.2 + 0.05 * y), q.posa(q.tondo(86, 34, 26, 4) | q.tondo(98, 29, 14, 5), "giorno", 7.6)
+    sx, dx = q.forma((-2, -2), (47, -2), (45, 118), (-2, 124), dritta=True), q.forma((170, -2), (121, -2), (124, 118), (170, 124), dritta=True)
+    q.posa(sx, "ambra", 3.0 - 0.014 * y + 0.012 * x), q.posa(dx, "rosa", 4.2 - 0.016 * y)
+    r = np.random.default_rng(826)
+    for a0, a1, mat in ((0, 44, "ambra"), (124, 168, "rosa")):          # l'intonaco caduto, e i mattoni sotto
+        for _ in range(3):
+            a, b = r.uniform(a0 + 4, a1 - 4), r.uniform(6, 104)
+            k = (q.tondo(a, b, r.uniform(5, 9), r.uniform(4, 7)) | q.tondo(a + 5, b + 3, 5, 4)) & (sx if a0 == 0 else dx)
+            q.posa(k, "muro", 5.4), q.posa(k & ((np.mod(y, 4) < 0.9) | (np.mod(x + 3 * (np.floor(y / 4) % 2), 7) < 0.9)), "muro", 3.0)
+    def finestra(a, b, w, h, mat, t):
+        q.posa(rett(q, a - 1.6, b - 1.6, a + w + 1.6, b + h + 1.6), "acciaio", 5.4), q.posa(rett(q, a, b, a + w, b + h), "buio", 1.6 + 0.05 * (y - b)), q.posa(rett(q, a + w / 2 - 0.6, b, a + w / 2 + 0.6, b + h) | rett(q, a, b + h / 2 - 0.6, a + w, b + h / 2 + 0.6), "acciaio", 4.6)
+        for c0 in (a - 8.6, a + w + 1.6):
+            q.posa(rett(q, c0, b - 1, c0 + 7, b + h + 1), mat, t), q.tocca(-1.0, mat, rett(q, c0 + 1, b, c0 + 6, b + h) & (np.mod(y, 2.4) < 1.0))
+        q.posa(rett(q, a - 3, b + h + 1.6, a + w + 3, b + h + 4), "acciaio", 5.8)
+        for i in range(7):
+            q.posa(q.tondo(a - 1 + i * (w + 2) / 6, b + h + (i % 2) * 1.2, 1.9), "siepe", 4.4 + (i % 3)), q.posa(q.tondo(a - 1 + i * (w + 2) / 6, b + h - 1.6 + (i % 2), 1.0), "fuoco", 4.0 + (i % 2))
+    finestra(14, 28, 15, 21, "siepe", 3.4), finestra(141, 26, 15, 21, "turchese", 2.4)
+    # i panni
+    for (a0, b0), (a1, b1), roba in (((44, 5), (124, 3), ((50, 9, 14, "fuoco", 3.6), (62, 11, 11, "acciaio", 6.4), (104, 10, 12, "ambra", 4.4), (115, 7, 13, "turchese", 3.4))),):
+        q.tratto([(a0, b0), ((a0 + a1) / 2, b0 + 4), (a1, b1)], 0.9, "buio", 1.0)
+        for a, w, h, mat, t in roba:
+            b = b0 + 3.6 * (1 - ((a + w / 2 - 84) / 42) ** 2)
+            k = q.forma((a, b), (a + w, b), (a + w - 0.6, b + h), (a + w * 0.5, b + h + 1.4), (a + 0.8, b + h - 0.4), dritta=True)
+            q.posa(k, mat, t + 0.7 * np.sin((x - a) * 1.1)), q.posa(rett(q, a + 0.6, b - 1.4, a + 1.6, b + 1.6) | rett(q, a + w - 1.6, b - 1.4, a + w - 0.6, b + 1.6), "ambra", 2.6)
+    # le cassette, una per famiglia
+    for i, (mat, t) in enumerate((("fuoco", 2.8), ("turchese", 2.2), ("ambra", 3.6), ("siepe", 3.6))):
+        a, b = 129 + (i % 2) * 19, 66 + (i // 2) * 22
+        k = rett(q, a, b, a + 15, b + 16) | q.tondo(a + 7.5, b, 7.5, 4.6)
+        q.ombra_di(k, -2, 2, 1.2, 1.6), q.posa(k, mat, t + 0.05 * (x - a)), q.posa(rett(q, a + 2.4, b + 2, a + 12.6, b + 4), "buio", 0.6), q.posa(rett(q, a + 1.4, b + 0.8, a + 13.6, b + 2), mat, t + 1.6), q.posa(rett(q, a + 7, b + 9, a + 8, b + 12), "buio", 1.0)
+        if i in (0, 3):
+            q.posa(q.forma((a + 4, b + 3.4), (a + 11.6, b + 2.6), (a + 11, b - 3), (a + 4.4, b - 2.4), dritta=True), "acciaio", 6.4)
+    # il selciato, e la Mini
+    q.posa(y > 114 + 0.02 * np.abs(x - 84), "acciaio", 2.6), q.tocca(0.8 * np.sign(np.sin(x * 0.9 + np.floor(y / 4) * 1.7)), "acciaio", y > 114)
+    a, b = 22, 100
+    q.posa(q.tondo(a, 117.4, 21, 2.6), "buio", 0.6)
+    for s in (-1, 1):
+        q.posa(rett(q, a + s * 14 - 3, 108, a + s * 14 + 3, 118), "buio", 0.4)
+    q.posa(q.forma((a - 13, b - 6), (a - 10.6, b - 17), (a + 10.6, b - 17), (a + 13, b - 6), dritta=True), "acciaio", 6.4), q.posa(q.forma((a - 11.4, b - 6), (a - 9.4, b - 14), (a + 9.4, b - 14), (a + 11.4, b - 6), dritta=True), "monte", 1.4 + 0.12 * (x - a + 10)), q.posa(q.forma((a + 2, b - 6), (a + 5, b - 14), (a + 7, b - 14), (a + 4, b - 6), dritta=True), "monte", 6.0)
+    q.posa(q.forma((a - 17, b + 13), (a - 18, b + 1), (a - 13, b - 6), (a, b - 7), (a + 13, b - 6), (a + 18, b + 1), (a + 17, b + 13)), "fuoco", 2.8 + 0.05 * (x - a) - 0.05 * (y - b)), q.posa(rett(q, a - 4, b - 6, a - 2.4, b + 1) | rett(q, a + 2.4, b - 6, a + 4, b + 1), "acciaio", 6.4)
+    q.posa(q.forma((a - 7.6, b + 3), (a + 7.6, b + 3), (a + 6.4, b + 10), (a - 6.4, b + 10)), "acciaio", 5.8), q.posa(q.forma((a - 6, b + 4), (a + 6, b + 4), (a + 5, b + 9), (a - 5, b + 9)), "buio", 0.8), q.posa(rett(q, a - 6, b + 6, a + 6, b + 7), "acciaio", 5.0)
+    for s in (-1, 1):
+        q.posa(q.tondo(a + s * 12.4, b + 3.6, 4.0), "acciaio", 6.4), q.posa(q.tondo(a + s * 12.4, b + 3.6, 2.8), "ambra", 5.6), q.posa(q.tondo(a + s * 12.6, b + 10, 1.4), "ambra", 3.6)
+    q.posa(rett(q, a - 18, b + 11.6, a + 18, b + 14), "acciaio", 4.6), q.posa(rett(q, a - 18, b + 11.6, a + 18, b + 12.4), "acciaio", 6.6)
+
+
+# ---- Madge
+
+def madge_dietro(q, p):
+    q.posa(q.forma((86, 9), (64, 12), (47, 25), (38, 46), (35, 72), (34, 100), (36, 113), (50, 111), (66, 104), (106, 101), (118, 105), (130, 104), (133, 88), (132, 62), (126, 38), (110, 16)), "capelli", 0.6)
+    L = np.clip(fascia(q, [(33, 66), (46, 60), (60, 62)], 4.6) + fascia(q, [(112, 58), (132, 62)], 4.6), 0, 1)
+    q.chioma([[(60, 26), (44, 48), (39, 78), (36, 111)], [(62, 34), (52, 60), (50, 86), (51, 109)], [(64, 42), (59, 66), (60, 88), (62, 104)]], 19, 5.4, "capelli", 1.6, seme=831, lustro=L, forza=4.4, disordine=0.15, riga=0.8, punta=0.08), q.chioma([[(110, 30), (118, 54), (118, 80), (117, 103)], [(114, 24), (128, 50), (129, 78), (129, 103)]], 11, 5.2, "capelli", 2.4, seme=832, lustro=L, forza=4.6, disordine=0.15, riga=0.8, punta=0.08)
+
+
+def madge_davanti(q, p):
+    x, y = q.x, q.y
+    L = np.clip(fascia(q, [(38, 62), (50, 40), (72, 27), (100, 27), (122, 42), (131, 60)], 4.0), 0, 1)
+    # il caschetto: tagliato con la squadra, corto di qua e a punta di là
+    m = q.forma((88, 10), (66, 13), (49, 26), (40, 46), (37, 72), (36.6, 98), (44, 101), (52, 104), (60, 107.4), (59.4, 92), (58.6, 76), (60.4, 62), (74, 58.6), (90, 53.6), (104, 47.6), (110, 45), (114, 58), (116.6, 74), (117, 92), (116.6, 105.4), (124, 101), (130.6, 97.4), (131, 72), (128, 46), (116, 22), (104, 13), dritta=False)
+    ombra_capelli(q, m, 2.6), q.posa(m, "capelli", 0.8)
+    q.chioma([[(98, 16), (70, 22), (50, 42), (42, 70), (39, 98)], [(99, 19), (76, 28), (58, 46), (50, 72), (49, 102)], [(100, 22), (82, 34), (66, 50), (58, 72), (58.4, 106)]], 21, 5.0, "capelli", 1.6, seme=833, lustro=L, forza=5.0, disordine=0.12, riga=0.8, punta=0.05, radice=0.15)
+    q.chioma([[(100, 16), (118, 28), (127, 52), (128, 76), (128, 98)], [(101, 20), (112, 34), (120, 54), (122, 76), (122, 101)], [(102, 25), (108, 40), (114, 56), (117.6, 76), (117.6, 104)]], 14, 4.8, "capelli", 2.6, seme=834, lustro=L, forza=5.0, disordine=0.12, riga=0.8, punta=0.05, radice=0.15)
+    q.chioma([[(102, 18), (80, 32), (66, 48), (61, 61)], [(104, 20), (94, 34), (84, 46), (76, 58)], [(106, 22), (104, 34), (99, 42), (92, 53)], [(107, 24), (111, 34), (110, 40), (108, 46)]], 24, 5.0, "capelli", 2.0, seme=835, lustro=L, forza=4.8, disordine=0.12, riga=0.8, punta=0.08, radice=0.15)
+    for d, w, t in ((0, 5.0, 4.4), (3.4, 4.0, 5.4), (-3.0, 3.0, 3.6)):          # la ciocca bianca: l'unica cosa che non ha scelto lei, e adesso la chiedono tutte
+        q.ciocca([(103 + d * 0.2, 19), (92 + d * 0.6, 31), (82 + d, 45), (78 + d * 1.1, 58.4 - d * 0.36)], w, "grigi", t, rilievo=2.6, lustro=L, forza=1.6, punta=0.06, radice=0.15, riga=0.9)
+    # gli occhiali bianchi spinti sui capelli
+    f = [q.forma((a - s * 12, b + 1.4), (a - s * 5, b - 6), (a + s * 6, b - 7.4), (a + s * 13.4, b - 4), (a + s * 12, b + 4.4), (a + s * 3, b + 7.4), (a - s * 7, b + 6)) for s, a, b in ((-1, 71, 29.6), (1, 100.6, 27.6))]
+    for i, (s, a, b) in enumerate(((-1, 71, 29.6), (1, 100.6, 27.6))):
+        k = f[i]
+        q.ombra_di(k, -1.6, 2.8, 1.2, 2.2, ("capelli", "grigi")), stoffa(q, k, "bianco", q.gonfia(k, 3, 3, 0.6), 2.8 + 0.6 * i, 4.2, giro=0.4)
+        d = np.roll(q.gonfia(k, 3.0, 1, 0.01) > 0.985, 0)
+        q.posa(d, "lente", 1.0 + 0.12 * (x - a) + 0.36 * (y - b + 5)), q.posa(d & (np.abs((x - a) + (y - b) * 0.9 - 3.4) < 1.2), "lente", 6.0), q.posa(d & (np.abs((x - a) + (y - b) * 0.9 - 7) < 0.5), "lente", 5.0)
+    q.tratto([(82, 28.6), (85.6, 26.8), (89, 27.6)], 3.0, "bianco", 5.6), q.tratto([(58.6, 30), (51, 37), (46, 47)], 3.0, "bianco", 3.8), q.tratto([(113.4, 24.6), (119.6, 31), (123.6, 41)], 2.8, "bianco", 5.4)
+    # gli orecchini a disco
+    for a, b, g in ((49, 107, 9.6), (124.4, 105, 8.4)):
+        k = q.tondo(a, b, g * 0.94, g)
+        q.ombra_di(k, -1.4, 2.6, 1.0, 2.6), q.posa(k, "bianco", 4.8 + 0.12 * (x - a) - 0.12 * (y - b)), q.posa(k & ~q.tondo(a - 0.5, b + 0.6, g * 0.94 - 1.0, g - 1.0), "bianco", 7.0), q.posa(q.tondo(a, b - g + 0.6, 1.4), "metallo", 5.4)
+
+
+def guancia_madge(q, p, u):
+    """L'arancio della parete, che torna sulla guancia in ombra."""
+    q.tocca(0.9 * campana(np.hypot((q.x - 60) / 4, (q.y - 100) / 12)), "pelle", q.viso)
+    if u in ("serio", "parla", "chiusi"):          # il mezzo sorriso
+        solco(q, [(105, 102.4), (107.4, 106.4), (106.4, 111)], 1.6, 1.5)
+
+
+def tubino_madge(q, p):
+    """Il tubino d'argento: niente maniche, collo alto, e una cucitura sola, perché due sarebbero decorazione."""
+    x, y = q.x, q.y
+    q.collo_nudo = q.copia()
+    spalle(q, "pelle", p["buio"] - 0.2, p["chiaro"] - p["buio"] - 0.4, lucido=1.0, larga=p.get("larga", 0), pieghe=((24, 156, 9, 13, 0.3, 3.4), (148, 156, 9, 13, -0.3, 3.4)))
+    m = q.forma((60, 112), (66, 122), (78, 129), (89, 131), (100, 128), (107.4, 119), (110.6, 111), (113, 126), (121, 131), (132, 137), (129, 150), (131, 164), (136, 180), (36, 180), (41, 164), (43, 150), (40, 138), (52, 132), (58.6, 126))
+    q.ombra_di(m, -0.8, 1.8, 1.0, 2.0, "pelle")
+    z = q.gonfia(m, 12, 10, 1.4)
+    for a, b, d, e, h, al in ((62, 152, 2.2, 12, 0.35, 1.6), (72, 160, 2.0, 11, 0.15, 1.2), (110, 151, 2.2, 12, -0.35, 1.6), (99, 160, 2.0, 11, -0.15, 1.2), (60, 164, 13, 8, 0, 2.6), (112, 164, 13, 8, 0, 2.6)):
+        z += al * campana(np.hypot(((x - a) * cos(h) + (y - b) * sin(h)) / d, ((y - b) * cos(h) - (x - a) * sin(h)) / e))
+    stoffa(q, m, "stoffa", z, 0.6, 4.4, lucido=3.6, quanto=9, giro=0.3), q.tocca(1.3 * np.sin(x * 0.30 + 1.2 * np.sin(y * 0.16)) * campana((y - 152) / 14), "stoffa", m)
+    q.tocca(-2.0 * sfuma(q.forma((57, 104), (113, 104), (108, 120), (90, 133), (69, 128), dritta=True), 1.5), "stoffa")
+    q.tratto([(59, 127), (68, 136), (88, 140.4), (103, 136), (113, 127)], 1.3, "stoffa", 0.6, su="stoffa"), q.tratto([(59.6, 128.4), (68, 137.4), (88, 141.8), (103, 137.4), (112.6, 128.4)], 1.0, "stoffa", 6.0, su="stoffa")
+    q.tratto([(61.6, 113), (68, 122.4), (78, 128.4), (89, 130.4), (100, 127.4), (107, 119), (110, 112)], 1.2, "stoffa", 5.6, su="stoffa")
+    for pt in ([(40.6, 139), (43.6, 150), (41.6, 164)], [(131.4, 138), (128.6, 150), (130.6, 164)]):
+        q.tratto(pt, 1.6, "stoffa", 5.8, su="stoffa")
+    return m
+
+
+def ventaglio_madge(q, p):
+    """Il campionario, aperto sull'arancio come una mano di carte."""
+    x, y = q.x, q.y
+    cx, cy = 143, 176
+    tinte_ = (("blu", 2.0), ("blu", 3.6), ("verdino", 2.4), ("verdino", 3.8), ("oro", 4.6), ("arancio", 4.0), ("rosso", 3.6), ("rosso", 2.0), ("viola", 2.4))
+    ordine = [0, 8, 1, 7, 2, 6, 3, 4, 5]
+    for i in ordine:
+        g = (-52 + i * 11.6) * pi / 180
+        su = 6.0 if i == 5 else 0.0          # l'arancio lo tira fuori
+        ux, uy, vx, vy = sin(g), -cos(g), cos(g), sin(g)
+        def p_(l, w):
+            return (cx + ux * (l + su) + vx * w, cy + uy * (l + su) + vy * w)
+        k = q.forma(p_(10, -5.6), p_(58, -6.8), p_(60, -5.6), p_(60, 5.6), p_(58, 6.8), p_(10, 5.6), dritta=True)
+        q.ombra_di(k, -1.2, 1.4, 0.9, 1.8), q.posa(k, "bianco", 6.2)
+        l, w = (x - cx) * ux + (y - cy) * uy - su, (x - cx) * vx + (y - cy) * vy
+        mat, t = tinte_[i]
+        for j, dt in enumerate((0.0, 0.9, -0.9)):
+            q.posa(k & (np.abs(w) < 5.0) & (l > 45.4 - j * 12.4) & (l < 57.4 - j * 12.4), mat, t + dt + (0.5 if i == 5 else 0) + 0.06 * w)
+    dito(q, p, [(168, 172), (157, 163), (148, 156)], 9.0, 0.3, unghia=1)
+    for pt in ([(120, 176), (126, 168), (131, 161)],):
+        dito(q, p, pt, 8.0, -0.4, unghia=1)
+
+
+@luogo("madge")
+def _(q):          # il soggiorno del 1985: un arco bianco, l'arancio pieno, la lampada a palla, la poltrona a uovo
+    x, y = q.x, q.y
+    q.posa(np.ones_like(q.m, bool), "arancio", 3.0 + 0.010 * x - 0.004 * y)
+    def arco(d):
+        return (q.tondo(84, 76, 74 - d) & (y <= 76)) | ((np.abs(x - 84) < 74 - d) & (y > 76))
+    q.ombra_di(arco(0), -2, 2, 2, 1.4), q.posa(arco(0), "carta", 4.4 + 0.016 * (x - 60)), q.posa(arco(0) & ~arco(1.6), "carta", 6.4), q.posa(arco(9), "carta", 2.0 + 0.012 * (x - 60)), q.posa(arco(12.4), "turchese", 1.7 - 0.007 * (y - 60) + 0.004 * (x - 80))
+    q.tocca(1.7 * campana(np.hypot((x - 140) / 30, (y - 40) / 34)), "turchese")
+    # la lampada
+    q.tratto([(141, -2), (141, 26)], 1.4, "acciaio", 5.0), q.posa(rett(q, 137, 23, 145, 27.4), "acciaio", 5.6)
+    b_ = q.tondo(141, 43, 17)
+    q.posa(b_, "carta", 5.6 + 0.05 * (x - 141) - 0.06 * (y - 43)), q.posa(q.tondo(143, 40, 10), "ambra", 5.6), q.posa(q.tondo(144, 39, 6), "carta", 6.6), q.tocca(1.2 * campana(np.hypot(x - 141, y - 43) / 20), "arancio")
+    # la mensola curva, con un solo vaso
+    q.posa(rett(q, 22, 70, 60, 73.6), "carta", 5.8), q.posa(rett(q, 22, 72.6, 60, 73.8), "carta", 2.0)
+    q.posa(q.forma((31, 70), (28.4, 60), (32, 54), (33, 46), (38, 46), (39, 54), (42.6, 60), (40, 70)), "arancio", 4.0 + 0.20 * (x - 35))
+    for a, b in ((30, 28), (37, 22), (43, 31)):
+        q.tratto([(35.6, 46), ((a + 35.6) / 2, 38), (a, b)], 0.9, "siepe", 3.0), q.posa(q.tondo(a, b, 3.2), "carta", 6.0), q.posa(q.tondo(a, b, 1.2), "ambra", 4.4)
+    # la poltrona a uovo
+    q.posa(rett(q, 0, 126, 168, 168), "carta", 3.4 + 0.012 * (y - 126)), q.posa(rett(q, 0, 126, 168, 127), "carta", 1.6)
+    u_ = q.tondo(21, 112, 26, 29)
+    q.ombra_di(u_, 2, 2, 1.6, 1.4), q.posa(u_, "carta", 4.4 + 0.05 * (x - 21) - 0.04 * (y - 112)), q.posa(q.tondo(25, 113, 20, 23.4), "fuoco", 1.0 + 0.05 * (x - 10)), q.posa(q.tondo(26, 128, 18, 9), "fuoco", 3.2 - 0.10 * (y - 126)), q.posa(q.tondo(27, 106, 12, 9), "arancio", 4.6 + 0.06 * (x - 27) - 0.07 * (y - 106)), q.posa(q.tondo(27, 106, 1.3), "arancio", 2.0)
+
+
+# ---- Fergus
+
+def fergus_dietro(q, p):
+    q.posa(q.forma((53, 46), (50, 58), (50, 74), (54, 85), (61, 85), (63, 50)), "capelli", 1.2)
+
+
+def cappello_fergus(q, p, u):
+    """Il sole gli arriva fino alla riga del cappello; sopra, la fronte è quella di un impiegato."""
+    x, y = q.x, q.y
+    riga = 55.4 + 0.0042 * (x - 86) ** 2
+    q.tocca(-1.5 * campana(np.hypot((x - 67) / 8, (y - 95) / 7)) * 0.5 - 0.8 * campana(np.hypot((x - 95) / 6, (y - 96) / 5)), "pelle", q.viso)
+    k = q.viso & (y < riga) & (q.m == q.nomi.index("pelle"))
+    q.posa(k, "fronte", q.t + 0.6), q.tocca(-0.9 * campana((y - riga) / 0.9), "pelle", q.viso)
+
+
+def fergus_davanti(q, p):
+    x, y = q.x, q.y
+    basette(q, 841, 82, 3.6, 2.6)
+    L = np.clip(fascia(q, [(52, 40), (66, 29), (88, 25), (108, 30), (119, 42)], 2.8), 0, 1)
+    # tagliati corti, a spazzola, con le tempie che si sono già ritirate
+    m = q.forma((57, 62), (52, 54), (50, 42), (55, 30), (66, 22), (82, 18), (100, 19), (113, 27), (119, 40), (118.6, 56), (114, 57), (112.4, 42), (107, 36), (102, 39.6), (92, 41.4), (81, 40.6), (74, 35.6), (67, 39), (62, 48), (60, 57))
+    ombra_capelli(q, m, 1.3), q.tocca(-1.1 * sfuma(np.roll(m, 2 * K, 0), 1.0), "fronte", ~m), q.posa(m, "capelli", 2.4)
+    r = np.random.default_rng(842)
+    yy, xx = np.nonzero(m)
+    for i in sorted(r.choice(len(yy), 420, replace=False), key=lambda i: yy[i]):
+        a, b = xx[i] / K, yy[i] / K
+        g = (a - 86) / 34
+        q.tratto([(a, b + 1.6), (a + g * 1.6 + r.normal(0, 0.4), b - 2.8)], 1.3, "capelli", 4.0 + 0.022 * (a - 86) + 2.0 * float(L[yy[i], xx[i]]) + r.normal(0, 0.9), sfila=(0, 0.6), su=("capelli", "vuoto"))
+    q.posa(q.forma((104, 34), (116, 36), (119, 52), (112, 56)) & (q.m == 0), "capelli", 2.4)
+    for a in np.arange(56, 117, 2.6):          # il bordo a spazzola
+        b = 18.6 + 0.0135 * (a - 88) ** 2
+        q.tratto([(a, b + 3), (a + (a - 88) * 0.05, b - 1.8 - r.uniform(0, 1.4))], 1.5, "capelli", 4.6 + 0.03 * (a - 86), sfila=(0, 0.7))
+    solco(q, [(112, 84), (116, 87)], 1.2, 1.2)
+
+
+def lettura_fergus(q, p, u):
+    """Da lettura, scesi sul naso: sopra ci controlla te, sotto la nota a piè di pagina."""
+    x, y = q.x, q.y
+    for s, (x0, x1) in ((-1, (62.6, 87.6)), (1, (94.4, 115.6))):
+        w = x1 - x0
+        def lente(d):
+            return q.forma((x0 + d, 84.6 + d), (x0 + w * 0.5, 83.8 + d), (x1 - d, 84.6 + d), (x1 - d * 0.8, 89), (x1 - w * 0.12 - d * 0.4, 93.6 - d), (x0 + w * 0.5, 94.6 - d), (x0 + w * 0.12 + d * 0.4, 93.6 - d), (x0 + d * 0.8, 89))
+        f, d_ = lente(0), lente(1.6)
+        q.ombra_di(f & ~d_, -0.8, 2.0, 0.7, 1.8, "pelle"), q.tocca(0.8, "pelle", d_), q.posa(f & ~d_, "corno", 1.8 + 0.09 * (x - x0) - 0.10 * (y - 92)), q.posa(f & ~d_ & (y < 86.2), "corno", 4.4 + 0.6 * (s > 0)), q.tocca(1.8, "pelle", d_ & (np.abs((x - x0) + (y - 88) * 0.9 - w * 0.66) < 1.3)), q.tocca(1.2, "pelle", d_ & (np.abs((x - x0) + (y - 88) * 0.9 - w * 0.86) < 0.5))
+    q.tratto([(87, 87.6), (91, 85.2), (95, 87.2)], 2.0, "corno", 4.4), q.tratto([(63, 86.2), (56.6, 83), (50, 80)], 2.0, "corno", 2.0)
+
+
+def baffi_fergus(q, p, u):
+    """Sottili, tagliati con il calibro delle candele."""
+    d = {"ride": -1.6, "parla": -1.6, "storto": 0.5}.get(u, 0)
+    for s, cx in ((-1, 90.4), (1, 92.8)):
+        l = 12.6 - 1.0 * (s > 0)
+        k = q.forma((cx, 103.0 + d), (cx + s * l * 0.5, 103.4 + d), (cx + s * l, 107.0 + d * 1.5), (cx + s * l * 0.94, 108.2 + d * 1.5), (cx + s * l * 0.5, 105.6 + d), (cx, 105.4 + d))
+        q.ombra_di(k, -0.5, 1.4, 0.6, 1.4, "pelle"), q.posa(k, "capelli", 2.0 + 0.8 * (s > 0))
+        for i in range(9):
+            t = i / 9
+            q.tratto([(cx + s * l * t, 103.2 + d + 3.0 * t * t), (cx + s * (l * t + 1.6), 105.4 + d + 2.6 * t * t)], 0.9, "capelli", 3.4 + (i % 3) * 0.9, su="capelli")
+
+
+def camicia_fergus(q, p):
+    """Cachi, stirata, la cravatta di lana infilata fra il secondo e il terzo bottone: nelle cinghie non ci deve finire."""
+    x, y = q.x, q.y
+    m = spalle(q, "stoffa", 0.9, 4.8, pieghe=pieghe_camicia(), larga=p.get("larga", 0))
+    q.tocca(0.12 * nd_grana(np.random.default_rng(843), q), "stoffa")
+    ab = q.forma((80, 140), (96, 140), (97, 178), (79, 178), dritta=True)
+    stoffa(q, ab, "stoffa", q.gonfia(ab, 2, 1.4, 0.5), 2.0, 3.8), cucitura(q, [(81, 143), (80.4, 170)], "stoffa", 1.4)
+    sotto = q.forma((60, 122), (111, 121), (104, 139), (88, 146), (70, 140), dritta=True)
+    q.posa(sotto, "stoffa", 1.4)
+    bottone(q, 93.4, 161.6, 1.7, "bianco", 2.4, 6.0)
+    lama = pezza(q, "cravatta", 0.8, 3.8, (83, 145), (91.6, 144.6), (93, 152), (90, 158.4), (84.6, 158.6), (81.6, 152), raggio=3, alto=2.4, ombra=2.0)
+    q.tratto([(80.6, 158.2), (87, 160.2), (95.4, 157.8)], 2.0, "stoffa", 0.4), q.tratto([(80.6, 159.8), (87, 161.8), (95.4, 159.4)], 1.0, "stoffa", 5.6)          # dove sparisce
+    nodo = pezza(q, "cravatta", 1.3, 4.2, (81.6, 136.6), (94, 136), (91.8, 146.4), (84, 146.8), raggio=3, alto=2.6, ombra=1.6)
+    for k in (lama, nodo):
+        q.tocca(0.7 * np.sign(np.sin((x + y) * 2 * pi / 3.2)), "cravatta", k)
+    colletto(q, 1.7, 4.4, 0.8, 1.0, 1.0)
+    for s, cx in ((-1, 62), (1, 108)):
+        ch, tx = (0.8 if s > 0 else 0.0), cx + s * 20
+        pezza(q, "stoffa", 1.4 + ch, 4.0, (tx - 12, 157), (tx + 12, 156.4), (tx + 12, 178), (tx - 12, 178), orlo=0.6, ombra=1.4)
+        pezza(q, "stoffa", 1.6 + ch, 4.2, (tx - 12.6, 155), (tx + 12.6, 154.4), (tx + 12.6, 160.4), (tx, 164.6), (tx - 12.6, 161), orlo=0.8, ombra=1.6)
+    for a, mat, t in ((119, "rosso", 2.8), (124.6, "nero", 1.2)):
+        k = q.forma((a - 1.8, 157), (a - 2.0, 145.6), (a + 1.6, 145.2), (a + 1.8, 156.6), dritta=True)
+        q.ombra_di(k, -1.0, 1.4, 0.6, 1.5, "stoffa"), q.posa(k, mat, t + 0.4 * (x - a)), q.tratto([(a + 0.3, 146.6), (a + 0.5, 154.6)], 1.0, "metallo", 6.0), q.posa(k & (y < 147), "metallo", 5.0)
+    return m
+
+
+def cose_fergus(q, p):
+    """Il manuale con le linguette, e la bottiglia di fluido: metà e metà, con il segno a matita."""
+    x, y = q.x, q.y
+    # il manuale, sotto il braccio
+    for i, (mat, t) in enumerate((("rosso", 3.4), ("oro", 4.6), ("verdino", 3.0), ("celeste", 3.4), ("rosso", 4.6), ("oro", 3.4))):
+        a = 6 + i * 7.2
+        k = q.forma((a, 140), (a, 129.4 - (i % 2) * 2.4), (a + 5.4, 129 - (i % 2) * 2.4), (a + 5.4, 140), dritta=True)
+        q.ombra_di(k, -0.8, 0.8, 0.6, 1.0), q.posa(k, mat, t), q.posa(k & (y < 130.6 - (i % 2) * 2.4), mat, t + 1.4)
+    pag = rettangolo(q, 2, 134, 51, 139)
+    q.posa(pag, "bianco", 5.4), q.tocca(-1.6, "bianco", pag & (np.mod(y, 1.6) < 0.7))
+    c_ = rettangolo(q, 0, 137, 50, 170)
+    q.ombra_di(c_, 1.8, 1.4, 1.2, 2.2), q.posa(c_, "tela", 2.4 + 0.02 * x), q.posa(rettangolo(q, 0, 137, 50, 138.2), "tela", 4.6), q.posa(rettangolo(q, 48.8, 137, 50, 170), "tela", 4.8), q.posa(rettangolo(q, 2, 141, 47, 153), "bianco", 6.0), scrivi(q, "MANUAL", 25, 147, "nero", 0.8)
+    for i in range(3):          # il pollice stilizzato della marca: un razzo piccolo, rosso
+        q.posa(rettangolo(q, 14 + i * 7, 157, 19 + i * 7, 159), "rosso", 3.0 + i * 0.6)
+    # la bottiglia
+    v = q.forma((133, 170), (132.6, 134), (135, 127), (139.6, 122.6), (140, 112), (149, 112), (149.4, 122.6), (154, 127), (156.4, 134), (156, 170), dritta=False)
+    q.ombra_di(v, -1.8, 2.0, 1.2, 2.2)
+    q.posa(v, "vetro", 3.2 + 0.10 * (x - 144)), q.posa(v & (y > 137.4), "fluido", 2.4 + 0.12 * (x - 144)), q.posa(v & (np.abs(y - 137.4) < 1.0), "fluido", 5.4)
+    bordo_ = v & (q.gonfia(v, 1.7, 1, 0.01) < 0.92)
+    q.posa(bordo_ & (y <= 137), "vetro", 1.2 + 0.10 * (x - 134)), q.posa(bordo_ & (y > 137), "fluido", 0.6 + 0.07 * (x - 134))
+    q.posa(v & (np.abs(x - 137) < 0.9) & (y > 129), "vetro", 6.4), q.posa(v & (np.abs(x - 153) < 0.6) & (y > 131), "vetro", 5.4)
+    t_ = rettangolo(q, 138, 104, 151, 114)
+    q.ombra_di(t_, -0.8, 1.4, 0.6, 1.4), q.posa(t_, "rosso", 2.0 + 0.22 * (x - 139)), q.tocca(-1.0, "rosso", t_ & (np.mod(x, 2) < 0.9)), q.posa(rettangolo(q, 138, 104, 151, 105.2), "rosso", 5.4)
+    e_ = rettangolo(q, 134, 142, 155, 154)
+    q.posa(e_, "bianco", 5.4 + 0.05 * (x - 144)), scrivi(q, "1/2", 145, 148.4, "nero", 0.8)
+    q.posa(rettangolo(q, 147, 137, 157, 138), "nero", 1.0), q.posa(rettangolo(q, 151, 132, 155, 133) | rettangolo(q, 151, 127, 153.4, 128), "nero", 2.6)          # il livello, a matita
+    for i, pt in enumerate(([(172, 158), (163, 157), (152.6, 158.6)], [(172, 167), (163, 166.4), (150.6, 167.6)])):
+        dito(q, p, pt, 8.6, 0.2 * i, unghia=1)
+
+
+@luogo("fergus")
+def _(q):          # il campo prova: i filari che corrono dritti, i cartellini delle parcelle, il silo, le nuvole di mezzogiorno
+    x, y = q.x, q.y
+    q.posa(np.ones_like(q.m, bool), "giorno", 0.8 + 0.055 * y)
+    for a, b, l in ((26, 18, 17), (122, 12, 14), (152, 62, 15), (8, 58, 12)):
+        for d, e, g in ((-0.6, 0.6, 0.42), (-0.1, -1.4, 0.56), (0.5, 0.2, 0.46), (0, 2, 0.7)):
+            q.posa(q.tondo(a + d * l, b + e * 2.4, g * l, g * l * 0.5), "giorno", 7.2 - 0.28 * (y - b) + 0.04 * (x - a))
+    q.posa((y > 88 - 2.6 * np.sin(x * 0.035 + 0.6)), "monte", 5.0), q.posa((y > 93 + 1.4 * np.sin(x * 0.06)), "prato", 1.4)
+    # il silo, e la stalla bassa
+    s = q.forma((132, 96), (132, 38), (158, 38), (158, 96), dritta=True)
+    q.posa(q.tondo(145, 38, 13, 10) & (y < 38.4), "acciaio", 4.0 + 0.16 * (x - 145)), q.posa(s, "carta", 2.6 + 3.6 * np.clip((x - 132) / 22, 0, 1)), q.tocca(-0.9, "carta", s & (np.mod(y, 7) < 1.0)), q.posa(rett(q, 143.4, 28, 146.6, 31), "acciaio", 5.6)
+    q.tratto([(136, 36), (136, 95)], 1.0, "acciaio", 2.2), q.tratto([(139, 36), (139, 95)], 1.0, "acciaio", 2.2)
+    for b in range(38, 95, 4):
+        q.posa(rett(q, 136, b, 139, b + 0.9), "acciaio", 2.2)
+    q.posa(rett(q, 150, 80, 170, 97), "fuoco", 1.8), q.tocca(-0.6, "fuoco", rett(q, 150, 80, 170, 97) & (np.mod(x, 3) < 0.8)), q.posa(q.forma((147, 81), (152, 73), (172, 73), (172, 81), dritta=True), "acciaio", 3.4), q.posa(rett(q, 158, 85, 166, 97), "acciaio", 5.8), q.posa(rett(q, 159, 86, 165, 97), "fuoco", 1.0)
+    # i filari di soia: scappano tutti verso lo stesso punto
+    oriz, fx = 97.0, 60.0
+    v = np.clip(y - oriz, 0.01, None)
+    q.posa(y > oriz, "muro", 4.6)
+    fil = np.mod((x - fx) / v * 3.4 + 0.5, 1.0)
+    q.posa((y > oriz) & (fil < 0.66), "prato", 2.4 + 4.0 * np.clip(fil / 0.66, 0, 1) * np.clip(v / 14 + 0.4, 0, 1) + 0.8 * np.sin(y * 1.7 + np.floor((x - fx) / v * 3.4 + 0.5) * 2)), q.posa((y > oriz - 1) & (y < oriz + 2), "prato", 3.0)
+    for a, b, h, mat in ((12, 116, 13, "fuoco"), (32, 108, 9, "turchese"), (118, 110, 10, "ambra")):          # i cartellini
+        q.posa(rett(q, a - 0.7, b - h, a + 0.9, b + 3), "carta", 3.0), q.posa(rett(q, a - h * 0.52, b - h * 1.3, a + h * 0.52, b - h * 0.55), "carta", 6.0), q.posa(rett(q, a - h * 0.52, b - h * 1.3, a + h * 0.52, b - h * 1.1), mat, 2.8)
+
+
+# ---- Amos
+
+def amos_dietro(q, p):
+    x, y = q.x, q.y
+    q.posa(q.forma((52, 50), (48.6, 64), (49, 82), (54, 92), (61, 90), (63, 54)), "capelli", 1.4)
+    q.chioma([[(54, 52), (50, 70), (54, 91)], [(61, 54), (56, 72), (59, 90)]], 8, 3.6, "capelli", 2.4, seme=851, rilievo=1.6)
+    # il bracco: guarda da un'altra parte, come sempre
+    t = q.forma((3, 121), (0.6, 114), (4, 108.6), (14, 106), (20, 100), (28, 92), (39, 90), (49, 96), (54, 110), (56, 132), (52, 152), (28, 152), (25, 136), (17, 131), (8, 128.6))
+    z = q.gonfia(t, 12, 11, 1.2)
+    z += 2.2 * campana(np.hypot((x - 26) / 5, (y - 101) / 4)) - 1.4 * campana(np.hypot((x - 19) / 5, (y - 107) / 3))
+    s_, _ = q.luce(z, giro=0.42)
+    q.posa(t, "cane", 1.4 + 4.6 * s_)
+    r = np.random.default_rng(852)
+    for _ in range(80):          # il mantello trotinato
+        a, b = r.uniform(4, 54), r.uniform(92, 150)
+        q.posa(t & q.tondo(a, b, r.uniform(0.6, 1.3)), "cane", r.uniform(1.0, 2.4))
+    q.posa(q.forma((26, 91.6), (33, 94), (38, 105), (52, 110), (56, 94), (42, 87)) & t, "bruno", 1.6 + 2.4 * s_)
+    q.tratto([(5, 122.6), (12, 123.4), (20, 122), (24, 118.6)], 1.3, "nero", 0.8, sfila=(0.1, 0.5)), q.posa(q.forma((15, 124.6), (22, 123), (25, 129), (20, 131)) & t, "cane", 1.2)
+    n = q.forma((-0.6, 113), (2, 108), (7, 107.6), (8.6, 111.4), (5, 115.6), (1, 116.4))
+    q.posa(n, "nero", 1.0), q.posa(q.tondo(4.6, 109.8, 1.6, 0.9), "bianco", 4.6), q.posa(q.tondo(2.6, 113, 0.9), "nero", 0)
+    q.posa(q.tondo(24.6, 103, 2.7, 2.3), "nero", 0.6), q.posa(q.tondo(24.0, 103, 1.8, 1.7), "oro", 2.6), q.posa(q.tondo(23.4, 103, 1.0), "nero", 0.2), q.posa(q.tondo(24.4, 102, 0.6), "bianco", 7.0), q.tratto([(20.6, 101.4), (24, 99.4), (28, 101)], 1.2, "cane", 5.6, sfila=(0.2, 0.3))
+    o = q.forma((37, 93), (44, 91), (51, 100), (54, 116), (50, 130), (43, 133), (38, 122), (35.6, 106))          # l'orecchio
+    q.ombra_di(o, -1.6, 1.4, 1.2, 2.4), stoffa(q, o, "bruno", q.gonfia(o, 6, 6, 1.0), 0.8, 4.2, giro=0.3), q.tratto([(40, 98), (41, 112), (45, 128)], 1.2, "bruno", 1.0, su="bruno", sfila=(0.2, 0.5))
+
+
+def amos_davanti(q, p):
+    x, y = q.x, q.y
+    basette(q, 853, 90, 3.0, 3.2)
+    k = q.m == q.nomi.index("peli")          # le sopracciglia non sono invecchiate con il resto
+    q.m[k] = q.nomi.index("folte")
+    # il feltro da guardia: tesa piatta come un vassoio, quattro bozze, il cordone di cuoio
+    tesa = q.forma((10, 45), (16, 40.6), (44, 37.6), (86, 36.4), (128, 37.6), (156, 40.6), (163, 45), (156, 50.4), (128, 54.6), (86, 56.4), (44, 55), (17, 50.6))
+    ombra_sopra(q, tesa, 9, 3.0)
+    stoffa(q, tesa, "feltro", 3.6 * campana((y - 44) / 6), 2.0, 4.0, giro=0.35), q.tocca(0.25 * nd_grana(np.random.default_rng(854), q), "feltro")
+    q.tratto([(12, 46.6), (18, 50), (44, 53.8), (86, 55.2), (128, 53.6), (155, 49.8), (161, 46.4)], 1.9, "feltro", 0.8, su="feltro"), q.tratto([(13, 45), (19, 48.4), (44, 52.2), (86, 53.4), (128, 52), (154, 48.4)], 0.9, "feltro", 5.8, su="feltro"), q.tocca(-1.5 * campana((x - 30) / 14) * (y > 44), "feltro", tesa)
+    cup = q.forma((52, 45), (51, 30), (56, 15), (66, 7), (76, 7.4), (87, 3.4), (98, 6.4), (109, 7), (117, 16), (121, 30), (121, 45), (104, 48.6), (86, 49.4), (68, 48.8))
+    q.ombra_di(cup, -2.6, 1.8, 1.4, 2.4, "feltro")
+    z = q.gonfia(cup, 22, 20, 1.8) - 3.6 * campana(np.hypot((x - 72) / 5.4, (y - 17) / 10)) - 3.6 * campana(np.hypot((x - 102) / 5.4, (y - 16) / 10)) + 2.0 * campana((x - 87) / 4) * (y < 30)
+    stoffa(q, cup, "feltro", z, 1.6, 4.4, giro=0.3), q.tocca(0.3 * nd_grana(np.random.default_rng(855), q), "feltro")
+    st = q.forma((87, 19.4), (94.6, 21.4), (94, 29), (87.2, 34), (80.4, 29.4), (79.8, 21.6), dritta=True)          # dove c'era lo stemma il feltro è rimasto nuovo
+    q.posa(st, "feltro", 6.3), q.tratto([(80, 22), (80.6, 29.6), (87.2, 34), (94, 29.2), (94.4, 21.8)], 1.1, "feltro", 3.2, su="feltro")
+    q.posa(rettangolo(q, 83, 24, 84, 25) | rettangolo(q, 91, 24, 92, 25), "nero", 1.0)
+    co = [(51.4, 40.4), (68, 44.2), (86, 45), (104, 44), (121, 40)]
+    q.tratto([(a, b + 1.6) for a, b in co], 5.0, "feltro", 0.6, su="feltro"), q.tratto(co, 4.8, "cuoio", 1.6), q.tratto([(a, b - 1.0) for a, b in co], 1.1, "cuoio", 5.0, su="cuoio")
+    for i in range(18):          # intrecciato
+        a = 53 + i * 3.8
+        b = 45 - 0.0039 * (a - 86) ** 2
+        q.tratto([(a, b + 2.2), (a + 1.8, b - 2.2)], 0.9, "cuoio", 0.4, su="cuoio")
+    solco(q, [(66, 97), (63.6, 106), (67.4, 115)], 2.0, 1.8), solco(q, [(111, 95), (112.8, 103), (109.4, 111)], 1.9, 1.7)
+
+
+def baffi_amos(q, p, u):
+    """Bianchi, spioventi: d'inverno ci si ferma la neve."""
+    d = {"ride": -2.0, "parla": -2.0, "storto": 0.4}.get(u, 0)
+    for s, cx in ((-1, 90.8), (1, 92.6)):
+        l = 17.4 - 1.6 * (s > 0)
+        a, b = [(cx, 101.0 + d), (cx + s * l * 0.5, 101.6 + d), (cx + s * l * 0.94, 107.6 + d * 1.3), (cx + s * l * 1.02, 117 + d), (cx + s * l * 0.95, 125 + d)], [(cx, 106.6 + d), (cx + s * l * 0.40, 107.6 + d), (cx + s * l * 0.72, 111.6 + d * 1.2), (cx + s * l * 0.80, 118 + d), (cx + s * l * 0.90, 125 + d)]
+        q.ombra_di(q.forma(*a, *b[::-1]), -0.9, 2.2, 0.8, 2.2, ("pelle", "bianco")), q.posa(q.forma(*a, *b[::-1]), "capelli", 2.6)
+        q.chioma([a, b], 17, 2.8, "capelli", 4.0 + 0.9 * (s > 0), seme=856 + s, disordine=0.45, rilievo=2.4, radice=0.3, punta=0.55, riga=0.7)
+
+
+def neve_amos(q, p, u):
+    """Gli occhi stretti di chi ha guardato la neve per trentun inverni."""
+    for a, b, l in ((74, 85.6, 8), (103.4, 85, 7)):
+        solco(q, [(a - l, b - 0.6), (a, b + 1.6), (a + l, b - 0.4)], 1.4, 1.5)
+
+
+def gile_amos(q, p):
+    """Flanella verde a quadri e il gilè di tela con quattro tasche: in ognuna c'è uno spago."""
+    x, y = q.x, q.y
+    m = camicia_aperta(q, dict(p, maglietta=True, apre=150))
+    lum = q.t.copy()
+    k = q.m == q.nomi.index("stoffa")
+    xx, yy = x + np.sign(x - 86) * (y - 130) * -0.2, y + 0.10 * np.abs(x - 86)
+    q.posa(k & (np.mod(xx, 13) < 4.6), "scuro", 0.4 + lum * 0.8), q.posa(k & (np.mod(yy, 12) < 4.2), "scuro", 0.2 + lum * 0.75), q.posa(k & (np.mod(xx, 13) < 4.6) & (np.mod(yy, 12) < 4.2), "scuro", -0.8 + lum * 0.6)
+    q.posa(k & ((np.abs(np.mod(xx, 13) - 8.8) < 0.5) | (np.abs(np.mod(yy, 12) - 8.2) < 0.5)), "filo", 0.6 + lum * 0.7)
+    for s in (-1, 1):
+        cx = 86 + s * 24
+        g = q.forma((cx + s * 8, 129.6), (cx + s * 30, 138), (cx + s * 34, 152), (cx + s * 37, 180), (cx - s * 14, 180), (cx - s * 12, 164), (cx - s * 3, 146), dritta=True)
+        q.ombra_di(g, -1.0, 2.2, 0.9, 2.2)
+        z = q.gonfia(g, 5, 4, 0.9)
+        for a, b, d, e, h in ((cx + s * 26, 150, 2, 11, 0.4 * s), (cx + s * 2, 158, 2, 10, -0.2 * s)):
+            z += 1.4 * campana(np.hypot(((x - a) * cos(h) + (y - b) * sin(h)) / d, ((y - b) * cos(h) - (x - a) * sin(h)) / e))
+        stoffa(q, g, "tela", z, 1.2, 4.4), q.tocca(0.3 * nd_grana(np.random.default_rng(857), q), "tela")
+        cucitura(q, [(cx + s * 9.4, 132), (cx - s * 1.4, 147.4), (cx - s * 10.2, 165)], "tela", 1.2), cucitura(q, [(cx + s * 28, 139), (cx + s * 31.6, 153), (cx + s * 34, 170)], "tela", 1.2)
+        a = cx + s * 14
+        pezza(q, "tela", 1.6 + 0.6 * (s > 0), 4.0, (a - 9.6, 153), (a + 9.6, 152.4), (a + 9.6, 180), (a - 9.6, 180), orlo=0.6, ombra=1.4), pezza(q, "tela", 1.8 + 0.6 * (s > 0), 4.2, (a - 10.2, 147.6), (a + 10.2, 147), (a + 10.2, 153), (a, 157), (a - 10.2, 153.6), orlo=1.0, ombra=2.8), bottone(q, a, 153, 1.6, "cuoio", 1.4, 5.0)
+    return m
+
+
+def binocolo_amos(q, p):
+    """D'ottone, consumato dove ci vanno le dita."""
+    x, y = q.x, q.y
+    for pt in ([(60, 124), (62, 132), (68, 140)], [(111, 123), (110, 132), (104, 140)]):
+        q.tratto([(a - 0.8, b + 1.6) for a, b in pt], 3.4, "nero", 0.4), q.tratto(pt, 3.0, "cuoio", 2.2), q.tratto([(a + 0.6, b - 0.4) for a, b in pt], 0.9, "cuoio", 5.2)
+    y = y + 9.0          # tutto il pezzo sta nove pixel più su di com'è quotato
+    su = lambda a, b, w, h=None: ((x - a) / w) ** 2 + ((y - b) / (h or w)) ** 2 < 1
+    ret = lambda a, b, c_, d: (x > a) & (x < c_) & (y > b) & (y < d)
+    for s in (-1, 1):
+        a = 86.6 + s * 13
+        c_ = q.forma((a - 7.4, 141), (a + 7.4, 141), (a + 9.6, 160), (a - 9.6, 160), dritta=True)
+        q.ombra_di(c_, -2.0, 1.8, 1.2, 2.4), q.posa(c_, "ottone", 1.0 + 4.8 * np.clip(1 - np.abs((x - a - 2.6) / 8.6) ** 1.6, 0, 1))
+        q.posa(c_ & (y > 153) & (y < 162), "cuoio", 0.8 + 3.0 * np.clip(1 - np.abs((x - a - 2.6) / 8.0) ** 1.6, 0, 1)), q.tocca(-0.8, "cuoio", c_ & (y > 153) & (y < 162) & (np.mod(x + y, 2) < 0.8))
+        o = su(a, 147.6, 8.4, 3.8) | ret(a - 8.4, 147.6, a + 8.4, 151)
+        q.posa(o, "ottone", 1.4 + 4.6 * np.clip(1 - np.abs((x - a - 3) / 9.4) ** 1.6, 0, 1)), q.posa(su(a, 146.8, 6.6, 2.5), "nero", 0.6), q.posa(su(a + 1.6, 147, 3.2, 1.2), "lente", 4.4), q.posa(o & (np.abs(y - 150.4) < 0.5), "ottone", 1.0)
+        q.posa(su(a - 3, 164.6, 1.6, 0.9), "ottone", 6.0)
+    q.posa(ret(80.6, 152, 92.6, 155.4), "ottone", 3.0), q.posa(ret(80.6, 152, 92.6, 153), "ottone", 5.6), q.posa(ret(84.6, 146, 88.6, 164), "ottone", 2.6 + 0.8 * (x - 86.6)), q.posa(ret(83.4, 156.4, 89.8, 161), "ottone", 4.0), q.tocca(-1.6, "ottone", ret(83.4, 156.4, 89.8, 161) & (np.mod(x, 2) < 0.9))
+
+
+@luogo("amos")
+def _(q):          # sopra Bishop, alle sei: il crinale con l'ultima neve, la nebbia nella valle, i pini, il falco
+    x, y = q.x, q.y
+    q.posa(np.ones_like(q.m, bool), "alba", 0.4 + 0.094 * y)
+    for b, a0, a1 in ((13, 6, 40), (18, 118, 160), (27, 136, 168)):
+        q.posa(q.tondo((a0 + a1) / 2, b, (a1 - a0) / 2, 1.5), "alba", 5.6)
+    def crinale(punti):
+        return y > np.interp(x, [a for a, _ in punti], [b for _, b in punti])
+    cime = [(0, 62), (10, 50), (18, 56), (28, 38), (37, 50), (46, 58), (86, 70), (122, 58), (132, 44), (139, 50), (149, 32), (157, 45), (168, 54)]
+    m = crinale(cime)
+    q.posa(m, "monte", 5.4 - 0.030 * (y - 40))
+    r = np.random.default_rng(858)
+    for (a, b), l in (((28, 38), 20), ((10, 50), 11), ((149, 32), 24), ((132, 44), 13)):          # la neve sta sul lato in ombra; le creste prendono il sole
+        k = m & (y < b + l + 3.0 * np.sin(x * 0.55 + b) + 1.2 * np.sin(x * 1.1)) & (np.abs(x - a) < (y - b) * 0.8 + 1)
+        q.posa(k & (x < a + 0.16 * (y - b)), "monte", 7.0), q.posa(k & (x >= a + 0.16 * (y - b)), "alba", 6.0)
+    q.posa(m & (y > 66), "monte", 5.6 + 0.05 * (y - 66))
+    q.posa(crinale([(0, 84), (20, 78), (46, 88), (120, 86), (146, 76), (168, 82)]), "monte", 3.6 + 0.04 * (y - 80)), q.posa((y > 100) & (y < 112 + 2 * np.sin(x * 0.06)), "monte", 6.6)
+    def pino(a, b, h, mat, t):
+        q.posa(rett(q, a - h * 0.02 - 0.5, b - h * 0.2, a + h * 0.02 + 0.5, b - h * 0.02), mat, t - 1.4)
+        for i in range(7):
+            u = i / 6
+            b0, w = b - h * (1 - u * 0.80), h * (0.05 + 0.20 * u)
+            q.posa(q.forma((a, b0 - h * 0.12), (a + w, b0 + h * 0.13), (a + w * 0.5, b0 + h * 0.10), (a, b0 + h * 0.14), (a - w * 0.5, b0 + h * 0.10), (a - w, b0 + h * 0.13), dritta=True), mat, t + 0.14 * np.clip(x - a, -8, 8) - 0.7 * (u > 0) * np.clip((b0 + h * 0.04 - y) / (h * 0.1), 0, 1))
+    for a, b, h in ((4, 112, 26), (17, 110, 20), (31, 112, 24), (44, 110, 19), (120, 110, 21), (133, 112, 25), (146, 110, 20), (160, 112, 27)):
+        pino(a, b, h, "monte", 1.6)
+    q.posa(y > 120 + 1.6 * np.sin(x * 0.09), "siepe", 1.0)
+    pino(150, 136, 82, "siepe", 2.0), pino(127, 134, 52, "siepe", 1.6), pino(166, 138, 60, "siepe", 1.4), pino(-1, 134, 70, "siepe", 1.4)
+    q.tratto([(120, 26), (125, 23.4), (128, 25.6)], 1.2, "buio", 1.0, sfila=(0.6, 0)), q.tratto([(128, 25.6), (131.6, 23), (137, 25)], 1.2, "buio", 1.0, sfila=(0, 0.6)), q.posa(q.tondo(128, 26, 1.3, 1.0), "buio", 1.0)          # il falco pellegrino
+
+
 def base(**k):
     u = dict(stizza=1.0, donna=False, mandibola=0, mento=0, lungo=0, guance=0.4, collo=0, buio=2.3, chiaro=8.4, ciglio=0.6, naso=dict(largo=1.0, alto=1.0, punta=1.0, giu=0, gobba=0), occhi=dict(aperti=1.0, obliqui=0.0), ciglia=dict(grosse=3.0, arco=0.6, tono=1.4), labbra=dict(larga=10.5, piene=0.86), maglia_tono=4.4)
     u.update(k)
@@ -5713,6 +6519,44 @@ PILOTI = {
                    naso=dict(largo=1.00, alto=1.06, punta=0.98, giu=0.0, gobba=0.3), occhi=dict(aperti=0.88, obliqui=0.5), ciglia=dict(grosse=3.8, arco=1.1, tono=1.4, y=-0.6, severe=0.1), labbra=dict(larga=12.0, piene=0.94),
                    veste=canotta_george, larga=5, maglia_tono=4.4,
                    materie=dict(pelle=COTTA, capelli=RAME, iride=rampa((VERDE, 0), (VERDE, 3), (MARE, 7), (MARE, 9), (MARE, 11), (MARE, 13)), stoffa=rampa((LUCI, 0), (LUCI, 1), (LUCI, 2), (LUCI, 3), (SISTEMA, 7), (LUCI, 4), (LUCI, 5)), maglia=BIANCA, rosso=ROSSO)),
+    # ---- i sei dell'ottava ondata ----
+    # la studentessa di fisica: il manuale in tedesco, la matita nei capelli, e un grafico con un punto solo
+    "greta": base(stizza=0.4, dietro=greta_dietro, davanti=greta_davanti, donna=True, orecchio=True, scala=(0.92, 0.97), mandibola=-1.2, mento=-1.2, lungo=1.6, collo=-5.6, guance=0.5, rossore=0.8, buio=2.8, chiaro=8.8, unto=1.0, sorriso=1.6, alza=1.8, ciglio=0.2,
+                  naso=dict(largo=0.86, alto=0.98, punta=0.96, giu=-0.2, gobba=0.3), occhi=dict(aperti=1.08, obliqui=0.1), ciglia=dict(grosse=2.7, arco=0.6, tono=1.4, y=-1.4, severe=0.5), labbra=dict(larga=9.0, piene=0.98), pelo=angolo_greta, lenti=tondi_greta,
+                  veste=velluto_greta, larga=-6, maglia_tono=3.0, dopo=libro_greta,
+                  materie=dict(pelle=CHIARA, capelli=rampa((TERRA, 4), (LUCI, 6), (LUCI, 10), (LUCI, 11), (LUCI, 12), (LUCI, 12), (LUCI, 13), (LUCI, 14), (NEUTRO, 13)), iride=rampa((CROMO, 1), (CROMO, 5), (CROMO, 7), (CROMO, 8), (CROMO, 9), (CROMO, 11)), rossetto=rampa((TERRA, 3), (TERRA, 5), (NUVOLE, 7), (NUVOLE, 9), (NUVOLE, 10), (NUVOLE, 11), (NUVOLE, 12)),
+                               stoffa=rampa((TERRA, 1), (TERRA, 2), (TERRA, 4), (TERRA, 5), (PAGLIA, 4), (TERRA, 7), (PAGLIA, 6), (LUCI, 7)), maglia=rampa((VERDE, 0), (VERDE, 1), (VERDE, 3), (VERDE, 4), (VERDE, 5), (VERDE, 6), (VERDE, 7), (VERDE, 8)), cuoio=rampa((TERRA, 4), (PAGLIA, 5), (LUCI, 6), (LUCI, 7), (LUCI, 10), (LUCI, 11), (LUCI, 12)), tela=rampa((ASFALTO, 4), (ASFALTO, 8), (ASFALTO, 11), (NEUTRO, 7), (NEUTRO, 8), (NEUTRO, 9), (NEUTRO, 10)), verdino=rampa((MARE, 6), (MARE, 8), (MARE, 10), (MARE, 11)), rosso=ROSSO)),
+    # l'ottico: misura la strada, il cliente e l'aria che c'è in mezzo
+    "otto": base(stizza=0.3, dietro=otto_dietro, davanti=otto_davanti, orecchio=True, scala=(0.90, 1.0), mandibola=-0.8, mento=0.2, lungo=2.6, collo=-2.4, guance=0.9, rossore=1.1, eta=0.6, rughe=0.7, fronte=False, buio=3.4, chiaro=9.2, unto=0.9, sorriso=2.0, alza=1.6,
+                 naso=dict(largo=1.04, alto=1.12, punta=1.18, giu=0.8, gobba=0.2), occhi=dict(aperti=1.10, obliqui=-0.6), ciglia=dict(grosse=2.8, arco=1.4, tono=3.0, y=0.4, severe=-0.8), labbra=dict(larga=9.6, piene=0.74), lenti=tondi_otto,
+                 veste=camice_otto, larga=-6, maglia_tono=5.0, dopo=calibro_otto,
+                 materie=dict(pelle=ROSEA, capelli=ARGENTO, iride=rampa((MARE, 1), (MARE, 4), (MARE, 7), (MARE, 9), (MARE, 11), (MARE, 13)), lente=rampa((MARE, 3), (MARE, 5), (MARE, 7), (MARE, 9), (MARE, 10), (MARE, 12), (MARE, 13), (NEUTRO, 14)), blu=rampa((MARE, 0), (MARE, 2), (CROMO, 4), (CROMO, 5), (CROMO, 7), (CROMO, 9)),
+                              stoffa=BIANCA, maglia=rampa((CROMO, 5), (CROMO, 7), (CROMO, 8), (CROMO, 9), (CROMO, 10), (CROMO, 11), (CROMO, 11), (CROMO, 12)), cravatta=rampa((TERRA, 0), (LUCI, 0), (TERRA, 2), (LUCI, 1), (TERRA, 4), (TERRA, 5)), rosso=ROSSO)),
+    # la postina: abbronzata a metà, dal lato del finestrino
+    "dottie": base(stizza=0.6, dietro=dottie_dietro, davanti=dottie_davanti, donna=True, orecchio=True, scala=(1.05, 0.95), mandibola=0.4, mento=-0.6, lungo=-1.6, paffuto=1.3, collo=-2.6, guance=-0.4, rossore=1.4, eta=0.55, rughe=0.6, fronte=False, buio=3.2, chiaro=9.2, sorriso=2.8, alza=2.2, ciglio=0.2,
+                   naso=dict(largo=1.08, alto=0.86, punta=1.26, giu=-1.2, gobba=0), occhi=dict(aperti=0.98, obliqui=0.0), ciglia=dict(grosse=2.9, arco=1.3, tono=2.0, y=-0.8, severe=-0.8), labbra=dict(larga=11.4, piene=0.96), pelo=sole_dottie,
+                   veste=camicia_dottie, larga=1, maglia_tono=4.6, dopo=borsa_dottie,
+                   materie=dict(pelle=ROSEA, cotta=COTTA, capelli=BRUNI, grigi=ARGENTO, iride=rampa((MARE, 2), (MARE, 6), (MARE, 9), (MARE, 10), (MARE, 12), (MARE, 14)), rossetto=rampa((TERRA, 4), (TERRA, 6), (TERRA, 7), (CIELO, 7), (CIELO, 8), (CIELO, 9), (CIELO, 10)), cuoio=rampa((TERRA, 1), (TERRA, 3), (TERRA, 5), (PAGLIA, 5), (PAGLIA, 6), (PAGLIA, 7), (TERRA, 12)), carta=rampa((LUCI, 11), (LUCI, 12), (LUCI, 13), (LUCI, 14), (NEUTRO, 13), (NEUTRO, 14)), blu=rampa((MARE, 1), (MARE, 3), (MARE, 4), (MARE, 6), (MARE, 7), (MARE, 9)),
+                                stoffa=rampa((MARE, 4), (MARE, 6), (MARE, 8), (MARE, 9), (MARE, 10), (MARE, 11), (MARE, 12), (MARE, 13)), maglia=BIANCA, rosso=ROSSO)),
+    # l'arredatrice: ha già deciso dove va il divano, e che il soffitto è basso
+    "madge": base(stizza=0.7, dietro=madge_dietro, davanti=madge_davanti, donna=True, scala=(0.93, 0.98), mandibola=-1.0, mento=-1.0, lungo=2.2, collo=-6.4, guance=1.0, eta=0.35, buio=3.0, chiaro=9.2, unto=1.2, sorriso=2.8, alza=1.4, ciglio=1.2, sguardo=(0.7, -1.5),
+                  naso=dict(largo=0.84, alto=1.08, punta=0.86, giu=0.4, gobba=0.5), occhi=dict(aperti=0.86, obliqui=0.7), ciglia=dict(grosse=2.1, arco=1.9, tono=0.6, y=-2.2, severe=-1.5), labbra=dict(larga=9.6, piene=1.02), ombretto=True, pelo=guancia_madge,
+                  veste=tubino_madge, larga=-9, maglia_tono=4.6, dopo=ventaglio_madge,
+                  materie=dict(pelle=PALLIDA, capelli=NERI, grigi=CANDIDI, iride=rampa((TERRA, 0), (TERRA, 2), (PAGLIA, 5), (PAGLIA, 7), (PAGLIA, 9), (PAGLIA, 11)), rossetto=rampa((TERRA, 4), (LUCI, 2), (TERRA, 8), (LUCI, 4), (TERRA, 10), (LUCI, 5), (CIELO, 11)), ombretto=rampa((CROMO, 6), (CROMO, 8), (CROMO, 9), (CROMO, 10), (CROMO, 12)), lente=rampa((SISTEMA, 6), (CIELO, 0), (CIELO, 2), (CIELO, 4), (CIELO, 6), (CIELO, 9), (CIELO, 11)),
+                               stoffa=rampa((ASFALTO, 6), (CROMO, 5), (CROMO, 7), (CROMO, 8), (CROMO, 9), (CROMO, 10), (CROMO, 11), (CROMO, 13)), blu=rampa((MARE, 2), (MARE, 4), (MARE, 6), (MARE, 8), (MARE, 10), (MARE, 12)), verdino=rampa((VERDE, 4), (VERDE, 6), (VERDE, 8), (VERDE, 10), (VERDE, 11), (VERDE, 13)), arancio=rampa((TERRA, 6), (TERRA, 8), (TERRA, 9), (TERRA, 10), (TERRA, 11), (TERRA, 12)), viola=rampa((CIELO, 1), (CIELO, 3), (CIELO, 4), (CIELO, 5), (CIELO, 7)), smalto=rampa((TERRA, 6), (TERRA, 8), (LUCI, 4), (LUCI, 5), (CIELO, 11)), maglia=BIANCA, rosso=ROSSO)),
+    # il perito agronomo: legge anche le note, e poi le controlla
+    "fergus": base(stizza=0.2, dietro=fergus_dietro, davanti=fergus_davanti, orecchio=True, scala=(0.98, 1.0), mandibola=1.4, mento=2.2, lungo=2.0, collo=0.6, guance=1.2, eta=0.8, rughe=1.1, fronte=False, buio=2.2, chiaro=8.2, unto=1.6, sorriso=1.8, alza=2.6, sguardo=(0.6, 0.0),
+                   naso=dict(largo=1.02, alto=1.22, punta=0.92, giu=1.0, gobba=1.6), occhi=dict(aperti=0.90, obliqui=-0.2), ciglia=dict(grosse=3.0, arco=0.5, tono=2.0, y=-0.6, severe=0.3), labbra=dict(larga=10.0, piene=0.66), pelo=cappello_fergus, baffoni=baffi_fergus, lenti=lettura_fergus,
+                   veste=camicia_fergus, larga=0, maglia_tono=4.4, dopo=cose_fergus,
+                   materie=dict(pelle=SCOTTATA, fronte=ROSEA, capelli=GRIGI, corno=CORNO, iride=rampa((CIPRESSO, 1), (VERDE, 4), (VERDE, 6), (VERDE, 8), (VERDE, 9), (VERDE, 11)), stoffa=rampa((TERRA, 3), (PAGLIA, 4), (LUCI, 6), (PAGLIA, 7), (LUCI, 10), (LUCI, 11), (LUCI, 12), (LUCI, 13)), cravatta=rampa((CIPRESSO, 0), (CIPRESSO, 3), (VERDE, 4), (VERDE, 5), (VERDE, 6), (VERDE, 7)),
+                                tela=rampa((MARE, 1), (MARE, 3), (MARE, 4), (MARE, 5), (MARE, 6), (MARE, 8)), verdino=rampa((VERDE, 5), (VERDE, 7), (VERDE, 9), (VERDE, 10), (VERDE, 12)), celeste=rampa((MARE, 6), (MARE, 8), (SISTEMA, 12), (SISTEMA, 10), (MARE, 13)), vetro=rampa((MARE, 6), (MARE, 8), (MARE, 9), (MARE, 10), (MARE, 11), (MARE, 12), (NEUTRO, 14)), fluido=rampa((CIPRESSO, 5), (CIPRESSO, 7), (CIPRESSO, 9), (CIPRESSO, 10), (CIPRESSO, 11), (CIPRESSO, 13)), maglia=BIANCA, rosso=ROSSO)),
+    # il guardiacaccia in pensione: trentun anni di sentieri, tre orsi e un ministro
+    "amos": base(stizza=0.3, dietro=amos_dietro, davanti=amos_davanti, orecchio=True, scala=(0.93, 0.98), mandibola=0.4, mento=0.6, lungo=1.4, collo=-1.4, guance=1.9, eta=1.0, rughe=1.6, fronte=False, buio=2.0, chiaro=8.4, unto=1.4, sorriso=1.2,
+                 naso=dict(largo=1.12, alto=1.16, punta=1.02, giu=0.8, gobba=1.2), occhi=dict(aperti=0.70, obliqui=-0.3), ciglia=dict(grosse=4.8, arco=0.7, tono=1.2, y=0.8, severe=0.2), labbra=dict(larga=10.4, piene=0.70), pelo=neve_amos, baffoni=baffi_amos,
+                 veste=gile_amos, larga=-2, maglia_tono=4.0, dopo=binocolo_amos,
+                 materie=dict(pelle=COTTA, capelli=CANDIDI, iride=rampa((MARE, 2), (MARE, 6), (MARE, 9), (MARE, 11), (MARE, 13), (MARE, 14)), feltro=rampa((TERRA, 1), (TERRA, 4), (TERRA, 6), (LUCI, 6), (LUCI, 10), (LUCI, 11), (LUCI, 12), (LUCI, 13)), cuoio=rampa((TERRA, 0), (TERRA, 1), (TERRA, 3), (TERRA, 5), (TERRA, 6), (TERRA, 8), (TERRA, 10)), ottone=ORO, lente=rampa((MARE, 2), (MARE, 4), (MARE, 6), (MARE, 8), (MARE, 10), (MARE, 12)),
+                              stoffa=rampa((VERDE, 2), (VERDE, 4), (VERDE, 5), (VERDE, 6), (VERDE, 7), (VERDE, 8), (VERDE, 9), (VERDE, 10)), scuro=rampa((VERDE, 0), (VERDE, 1), (VERDE, 2), (VERDE, 3), (VERDE, 4), (VERDE, 5), (VERDE, 6)), filo=rampa((TERRA, 4), (PAGLIA, 6), (PAGLIA, 8), (PAGLIA, 10), (PAGLIA, 12)), folte=rampa((TERRA, 0), (TERRA, 1), (ASFALTO, 7), (ASFALTO, 10), (NEUTRO, 7)), tela=rampa((VERDE, 3), (VERDE, 5), (VERDE, 7), (VERDE, 8), (VERDE, 9), (VERDE, 10), (VERDE, 10), (VERDE, 11)),
+                              cane=rampa((ASFALTO, 5), (ASFALTO, 9), (ASFALTO, 12), (NEUTRO, 7), (NEUTRO, 8), (NEUTRO, 9), (NEUTRO, 10)), bruno=rampa((TERRA, 0), (TERRA, 1), (TERRA, 2), (TERRA, 3), (TERRA, 5), (TERRA, 6)), maglia=rampa((VERDE, 0), (VERDE, 1), (VERDE, 2), (VERDE, 3), (VERDE, 4), (VERDE, 5)), rosso=ROSSO)),
 }
 UMORI = ("serio", "ride", "storto", "chiusi", "parla")
 COMUNI = dict(bianco=BIANCO, nero=NERO, oro=ORO, metallo=CROMATO, bocca=BOCCA)

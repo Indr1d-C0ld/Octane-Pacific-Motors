@@ -1,0 +1,153 @@
+[auto]
+nome = "F-85 Jetfire Hardtop Coupe"
+marca = "Oldsmobile"
+allestimento = "215 Turbo-Rocket da 215 CV, 4 marce Warner T-10 a rapporti larghi, ponte 3,36"
+anno = 1962
+indice = 105
+
+[motore]
+sigla = "V8 215 Turbo-Rocket"
+cilindrata_cc = 3531
+cilindri = 8
+compressione = 10.25
+potenza_hp = 215
+potenza_giri = 4800
+coppia_lbft = 300
+coppia_giri = 3200
+resa = 0.72
+inerzia_kgm2 = 0.16
+minimo_giri = 600
+massimo_giri = 5300
+soffio = "turbo"
+sovrapressione_bar = 0.34
+soffio_giri = 1200
+ritardo_soffio_s = 0.6
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.54, 1.92, 1.51, 1.00]
+retromarcia = 2.61
+ponte = 3.36
+rendimento = 0.93
+tempo_cambiata_s = 0.50
+frizione_nm = 560
+
+[telaio]
+massa_kg = 1297
+carico_prova_kg = 150
+ripartizione_ant = 0.54
+passo_mm = 2845
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 520
+lunghezza_mm = 4780
+larghezza_mm = 1819
+altezza_mm = 1328
+sbalzo_ant_mm = 800
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 17.0
+barra_n_mm = 4.0
+compressione_ns_m = 850
+estensione_ns_m = 1950
+corsa_mm = 88
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.27
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.0
+barra_n_mm = 0.0
+compressione_ns_m = 780
+estensione_ns_m = 1800
+corsa_mm = 95
+centro_rollio_mm = 300
+antiaffondamento = 0.40
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.50-13"
+tipo = "a tele incrociate, 6,50 pollici su cerchio da tredici"
+raggio_mm = 302
+carico_nominale_n = 4600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 15.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.80
+ripartizione_ant = 0.60
+massa_ant_kg = 5.5
+massa_post_kg = 5
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.96
+portanza_ant = 0.18
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 24
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 11.8
+miscela_l = 4.7
+termostato_c = 77
+olio_minimo_bar = 0.8
+olio_valvola_bar = 2.8
+
+[prove]
+da_0_a_60_s = [9.1, 9.8]
+quarto_miglio_s = [17.0, 17.1]
+quarto_miglio_mph = [80, 83]
+massima_mph = [103, 107]
+
+[fonti]
+motore = "A dépliant Oldsmobile Jetfire, stampato nel marzo 1962: 215 hp SAE lordi a 4.800 giri, 300 libbre-piede a 3.200, 10,25:1, 215 pollici cubi ( https://oldcarbrochures.org/United%20States/Oldsmobile/1962%20Oldsmobile/1962_Oldsmobile_Jetfire_Folder/index.html ). Le fonti secondarie scrivono 4.600 giri: vale di più il dépliant"
+"motore.cilindrata_cc" = "A 215 pollici cubi, alesaggio e corsa 3,5 x 2,8 pollici: catalogo F-85 del 1962, https://oldcarbrochures.org/United%20States/Oldsmobile/1962%20Oldsmobile/1962%20Oldsmobile%20F-85%20Brochure/index.html"
+"motore.resa" = "B i 155 hp netti stimati da Roger Huntington sui 215 lordi, riportati da https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4 ; non è tarata"
+"motore.inerzia_kgm2" = "C stima: albero piccolo, corsa di 71 millimetri"
+"motore.minimo_giri" = "C stima"
+"motore.massimo_giri" = "C stima: Motor Trend 9/1962, riassunta da theautopian.com, dice che oltre i 4.600 la spinta finiva"
+"motore.soffio" = "B turbo Garrett AiResearch T-5 con valvola limitatrice nel corpo: https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/3/"
+"motore.sovrapressione_bar" = "B 5 libbre dichiarate, 5-6 nel manuale d'officina, 5,5 misurate da Huntington: https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4"
+"motore.soffio_giri" = "B la pressione comincia verso i 1.200 giri: https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4"
+"motore.ritardo_soffio_s" = "C stima: la rivista scrisse che il ritardo si notava poco, e la turbina è di soli 61 millimetri"
+trasmissione = "B 4 marce Warner T-10 a rapporti larghi 2,54 / 1,92 / 1,51 / 1, retromarcia 2,61: https://over-drive-magazine.com/2025/03/10/1963-oldsmobile-mid-size-cars-fact-sheet/ (tabella del 1963, stesso cambio). Che si vendesse con il turbo e il ponte 3,36 lo dice il dépliant del marzo 1962 (A). Di serie c'era un tre marce al piantone, ordinato da sedici clienti nel 1962"
+"trasmissione.ponte" = "A 3,36 di serie su ogni Jetfire, con tutti i cambi: dépliant Jetfire 3/1962, https://oldcarbrochures.org/United%20States/Oldsmobile/1962%20Oldsmobile/1962_Oldsmobile_Jetfire_Folder/index.html"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima: leva di fabbrica, corsa lunga"
+"trasmissione.frizione_nm" = "C stima, un terzo sopra la coppia netta"
+telaio = "A passo 112, lunghezza 188,2, larghezza 71,6, altezza 52,3 pollici: catalogo F-85 del 1962, https://oldcarbrochures.org/United%20States/Oldsmobile/1962%20Oldsmobile/1962%20Oldsmobile%20F-85%20Brochure/index.html"
+"telaio.massa_kg" = "B 2.860 libbre in ordine di marcia per Car Life 6/1962, 2.856 per Motor Trend 9/1962, tutte e due con l'Hydra-Matic; riportate da https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4 . Del 1962 con il cambio a mano non c'è una pesata"
+"telaio.carico_prova_kg" = "B valore comune, in mezzo fra le 300 libbre di Car Life 6/1962 e le 394 di Motor Trend 9/1962: https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4"
+"telaio.ripartizione_ant" = "C stima: motore d'alluminio da poco più di 160 chili, più i sedici del turbo"
+"telaio.carreggiata_ant_mm" = "B 56 pollici: https://over-drive-magazine.com/2025/03/10/1963-oldsmobile-mid-size-cars-fact-sheet/"
+"telaio.carreggiata_post_mm" = "B 56 pollici: https://over-drive-magazine.com/2025/03/10/1963-oldsmobile-mid-size-cars-fact-sheet/"
+"telaio.baricentro_mm" = "C stima dall'altezza"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C rigidezze e smorzatori stimati: le riviste la trovarono molle; bracci, molle elicoidali e barra dal catalogo F-85 del 1962 (A)"
+sospensioni_post = "C rigidezze e geometria stimate; ponte rigido con quattro bracci e molle elicoidali dal catalogo F-85 del 1962 (A)"
+gomme = "C coefficienti comuni alle tele incrociate dell'epoca"
+"gomme.misura" = "A 6,50 x 13: catalogo F-85 del 1962, https://oldcarbrochures.org/United%20States/Oldsmobile/1962%20Oldsmobile/1962%20Oldsmobile%20F-85%20Brochure/index.html"
+"gomme.raggio_mm" = "A 847 giri per miglio a 50 miglia/h, dalla scheda di fabbrica della Valiant 1964 con la stessa 6.50-13, già citata nella scheda della Valiant V-100"
+freni = "C forza stimata: ghisa, 130 pollici quadrati di guarnizioni e autoenergizzanti (A, catalogo F-85 del 1962); le riviste si lamentarono della dissolvenza, senza numeri trovati"
+aerodinamica = "C area da larghezza e altezza secondo la regola comune, Cx e portanze stimati"
+sterzo = "C rapporto della scatola a mano stimato; angolo coerente con i 37 piedi di diametro di volta (A, catalogo F-85 del 1962)"
+liquidi = "C pressioni dell'olio e termostato stimati; l'olio era al limite per un motore con il turbo, secondo https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/5"
+"liquidi.serbatoio_l" = "C 16 galloni, da un solo annuncio di una Jetfire del 1963"
+"liquidi.acqua_l" = "A 12,5 quarti: catalogo F-85 del 1962, https://oldcarbrochures.org/United%20States/Oldsmobile/1962%20Oldsmobile/1962%20Oldsmobile%20F-85%20Brochure/index.html . La Jetfire aveva un radiatore più grande, senza cifra"
+"liquidi.miscela_l" = "B cinque quarti di gallone: https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4 . La spia si accende sotto il 15 per cento"
+prove = "B due prove, tutte e due con le 4 marce e il ponte 3,36 come questa, ma su auto del 1963: più lunga di quattro pollici, stesso motore. Car Life 4/1963: 9,8 s, 17,1 s a 80 miglia/h, 3.290 libbre in prova. Motor Trend 4/1963: 9,1 s, 17,0 s a 83, 3.050 libbre. Quelle del 1962 erano con l'Hydra-Matic, stesso ponte: Car Life 6/1962 8,5 s, 16,5 s a 80 (anteprima); Motor Trend 9/1962 10,2 s, 18,7 s a 80. Tutte riportate da https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4"
+"prove.massima_mph" = "B 103-104 nelle prove, 107 calcolate da Car Life: https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4"

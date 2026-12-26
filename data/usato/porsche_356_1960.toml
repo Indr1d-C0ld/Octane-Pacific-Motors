@@ -1,0 +1,169 @@
+# La 356B di seconda mano, nel 1969: ha nove anni, la 911 ha preso il suo posto e i dentisti la danno indietro. Meccanica che dura, lamiera che non dura.
+# Fascia e rarità dal progetto del parco (C). Ruggine nei longheroni, nel vano batteria e nei punti del martinetto, perni dei fusi, impianto a sei volt: guide all'acquisto del modello (B).
+# Il fischio della ventola, la presa del riscaldamento, gli scarichi nei corni, il tachimetro generoso e gli schienali che cadono in avanti: Sports Cars Illustrated, 10/1958 e 5/1960 (A). Il resto è conoscenza generale: C.
+versione = 1
+fascia = [1300, 2800]
+rarita = 3
+km = [55000, 145000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "batteria"
+nome = "VANO BATTERIA BUCATO"
+zona = "fuori"
+segno = "Sollevato il tappeto del bagagliaio, davanti alla scorta si vede l'ombra dell'asfalto a coriandoli."
+testo = "L'acido è colato per anni sulla lamiera. Si taglia, si salda una vaschetta nuova e si vernicia due volte."
+costo = 85
+
+[[difetto]]
+id = "longheroni"
+nome = "LONGHERONI MARCI"
+zona = "sotto"
+segno = "Alzata dal suo attacco del martinetto, la porta si apre bene ma per chiuderla bisogna accompagnarla su."
+testo = "I due scatolati sotto le porte sono metà della macchina: mangiati dentro, la scocca flette. Lavoro lungo."
+costo = 240
+attrezzo = "torcia"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.28", "sospensioni_post.corsa_mm - 8", "gomme.quota_laterale * 0.97"]
+
+[[difetto]]
+id = "fusi"
+nome = "PERNI DEI FUSI LASCHI"
+zona = "sotto"
+segno = "Prendendo la gomma in alto e in basso e scuotendola si sente un doppio clac, e gli ingrassatori sono asciutti."
+testo = "Otto punti da ingrassare e nessuno l'ha fatto. Perni e boccole nuovi, alesati insieme, su tutti e due i lati."
+costo = 72
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.45", "gomme.rotolamento * 1.03"]
+
+[[difetto]]
+id = "sincro"
+nome = "ANELLO DELLA SECONDA"
+zona = "prova"
+segno = "Scendendo dalla terza la leva prende un colpetto nel palmo e dal fondo del tunnel arriva un graffio breve."
+testo = "Il sincronizzatore Porsche è robusto ma non eterno. Si apre il cambio e si cambia l'anello, già che ci si è due."
+costo = 130
+cambia = ["trasmissione.tempo_cambiata_s * 1.35", "trasmissione.rendimento * 0.99"]
+
+[[difetto]]
+id = "valvola"
+nome = "VALVOLA BRUCIATA"
+zona = "cofano"
+segno = "Girato a mano dalla puleggia, il motore oppone quattro resistenze, ma una delle quattro è appena un sospiro."
+testo = "Dietro al radiatore dell'olio il terzo cilindro ha sempre più caldo degli altri: la valvola non chiude più."
+costo = 115
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.90"]
+
+[[difetto]]
+id = "farfalle"
+nome = "ALBERINI DELLE FARFALLE"
+zona = "cofano"
+segno = "Accelerando con la mano, il lato destro risponde e il sinistro ci pensa: al minimo il volante trema."
+testo = "Gli Zenith consumano le sedi degli alberini e tirano aria. Si imboccolano, poi si rifà la sincronia."
+costo = 64
+cambia = ["motore.resa * 0.94", "motore.ritardo_gas_s * 1.40"]
+
+[[difetto]]
+id = "scatole"
+nome = "SCAMBIATORI FORATI"
+zona = "dentro"
+segno = "Aperto il pomello dell'aria calda, dopo un isolato i vetri si appannano e pizzicano gli occhi."
+testo = "I gas di scarico entrano nel riscaldamento attraverso la lamiera bucata: da cambiare prima dell'inverno, o di stasera."
+costo = 98
+cambia = ["motore.resa * 0.975"]
+
+[[difetto]]
+id = "cavo"
+nome = "GUAINA FRIZIONE ROTTA"
+zona = "prova"
+segno = "Il pedale di sinistra scende a scatti, come una scala, e l'ultimo gradino cambia ogni volta."
+testo = "La guaina dentro il tunnel si è dissaldata: il cavo la trascina invece di tirare. Si apre il pavimento e si salda."
+costo = 46
+cambia = ["trasmissione.frizione_nm * 0.80", "trasmissione.tempo_cambiata_s * 1.18"]
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "Vista da dietro, vuota, le ruote stanno appena aperte in basso e i due corni del paraurti sono neri di fuliggine."
+testo = "Semiassi senza carico, e gli scarichi che escono proprio dai corni: così è uscita da Stoccarda."
+
+[[normale]]
+zona = "fuori"
+segno = "Il coperchio dietro ha una griglia sola, mentre un'altra uguale, al parcheggio, ne mostrava due."
+testo = "La doppia griglia arriva con la carrozzeria del 1962. Nel 1960 una sola è quella giusta."
+
+[[normale]]
+zona = "cofano"
+segno = "Tolto il tappo, l'astina segna mezzo dito in più a freddo che dopo il giro, e il tappo è caldo come una tazza."
+testo = "L'olio è anche il liquido di raffreddamento: gira, si allarga nel radiatorino e torna. Si misura a motore tiepido."
+
+[[normale]]
+zona = "cofano"
+segno = "Appena spento, dal vano motore viene un ticchettio fitto che dura dieci minuti buoni."
+testo = "Sono le alette d'alluminio e i cilindri di ghisa che si raffreddano ognuno col suo passo."
+
+[[normale]]
+zona = "sotto"
+segno = "Sotto il motore ci sono quattro gocce scure, sempre negli stessi quattro posti."
+testo = "I tubi delle aste trasudano dalle guarnizioni di sughero. Finché le gocce si contano, va tutto bene."
+
+[[normale]]
+zona = "dentro"
+segno = "In frenata gli schienali di dietro cadono in avanti da soli, tutti e due, con un tonfo."
+testo = "Nella 356B sono divisi in due e non hanno nessun fermo. Se ne lamentò perfino una rivista."
+
+[[normale]]
+zona = "dentro"
+segno = "Non c'è nessun manometro: girata la chiave si accende una lucina verde, e sul quadrante di sinistra c'è scritto OEL."
+testo = "La pressione è una spia. Quella che ha la lancetta è la temperatura dell'olio, ed è la più importante."
+
+[[normale]]
+zona = "prova"
+segno = "Con la lancetta a sessanta, l'auto di un amico che segue a fianco ne segna cinquantasette."
+testo = "Il tachimetro è ottimista di serie: tre miglia all'ora di orgoglio, misurate anche dalle riviste."
+
+# ================================================================= annunci
+[[annuncio]]
+chi = "dottore"
+testo = "PORSCHE 356B Super, 1960, rubino. Uso studio-casa. Tagliandi timbrati. Passo alla sei cilindri. Preferisco un colto."
+stato = [0.70, 0.92]
+storia = "Dal nuovo a un dentista di Pasadena, che annotava pressioni e pieni in un quaderno a quadretti."
+
+[[annuncio]]
+chi = "meccanico"
+testo = "356 coupé del '60, motore rifatto da me con pezzi del Super 90. La lamiera non l'ho fatta io, e si vede."
+stato = [0.40, 0.68]
+storia = "Tre anni dietro un'officina di Glendale, coperta da un telo, in attesa di un lattoniere mai arrivato."
+colore = "grigio_ardesia"
+pezzi = { monoblocco = "SUPER 90, 616/7", aspirazione = "SOLEX 40 PII-4", frizione = "DA 200 DEL SUPER 90" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "Portata dalla Germania con la nave dell'Air Force. Targa ovale ancora nel baule. Riparto a giorni, decidete voi."
+stato = [0.50, 0.80]
+storia = "Comprata a Wiesbaden in contanti, sbarcata a Oakland nel '64. Ha visto più neve di tutta la contea."
+colore = "grigio_airone"
+pezzi = { gomme = "MICHELIN X 165" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Porsche da club, gabbia no ma cuore sì: Sebring, Weber, bassa. Mia moglie dice o lei o l'auto. Ho tempo fino a sabato."
+stato = [0.45, 0.72]
+storia = "Quarantadue gare di club in tre stagioni, due coppe di latta e un cono stradale rimasto incastrato."
+colore = "avorio"
+pezzi = { aspirazione = "WEBER 46 IDA", scarico = "SEBRING", assetto = "DUE DENTI IN MENO", compensatrice = "DEL SUPER 90" }
+stile = { tondi = "NERI", cromature = "FUORILEGGE, NERO" }
+prezzo = 2450
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendo macchinetta tedesca, simpatica, motore nel posto sbagliato. Consuma niente. Ci sta tutta la mia seconda B, a turno."
+stato = [0.55, 0.82]
+storia = "Ereditata da un fratello partito per Zurigo. Lavata ogni venerdì dagli alunni in punizione."
+colore = "verde_fjord"
+
+[[annuncio]]
+chi = "demolitore"
+testo = "PORSCHE '60 intera, gira. Davanti storta il giusto. A pezzi vale di più: chi la vuole viva faccia presto."
+stato = [0.15, 0.38]
+storia = "Entrata nel recinto con il carro attrezzi dopo un incontro con un idrante di Culver City."
+colore = "grigio_primer"

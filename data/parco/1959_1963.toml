@@ -1076,30 +1076,32 @@ cc = 3531
 cilindri = 8
 compressione = 10.25
 hp = 215
-hp_giri = 4600
+hp_giri = 4800
 lbft = 300
 lbft_giri = 3200
 alimentazione = "un carburatore monocorpo Rochester soffiato dal turbo, con acqua, metanolo e inibitore"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.54, 1.91, 1.51, 1.0]
+rapporti = [2.54, 1.92, 1.51, 1.0]
 ponte = 3.36
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2850
+massa_lb = 2860
 passo_in = 112.0
 lunghezza_in = 188.2
-larghezza_in = 71.5
+larghezza_in = 71.6
 gomme = "6.50-13"
 freni = "tamburi 9,5 in"
 sospensioni = "ruote indipendenti davanti, assale rigido a elica dietro, scocca portante"
+altezza_in = 52.3
 
 [auto.prove]
-da_0_a_60_s = 9.0
-massima_mph = 110
-prova_di = "prove dell'epoca, riportate da fonte secondaria"
+da_0_a_60_s = 9.1
+massima_mph = 107
+prova_di = "prove dell'aprile 1963, stesso motore con il 4 marce: 0-60 in 9,1-9,8 s, quarto in 17,0-17,1 s, massima 103-107"
+quarto_miglio_s = 17.0
 
 [auto.mercato]
 prezzo_nuovo_usd = 3049
@@ -1146,9 +1148,9 @@ testo = "Percorri cento miglia sotto pressione senza mai restare a secco di Turb
 
 [auto.fonti]
 tecnica = "B"
-prove = "C"
+prove = "B"
 link = ["https://auto.howstuffworks.com/1962-1963-oldsmobile-f85-jetfire.htm", "https://www.curbsideclassic.com/curbside-classics-american/curbside-clairvoyant-1962-63-olds-jetfire-with-turbo-rocket-fluid", "https://www.conceptcarz.com/s26873/oldsmobile-f-85.aspx"]
-note = "Regimi, rapporti, ponte, massa, larghezza, gomme e freni di memoria o stima (C): controllare sulla scheda AMA."
+note = "In gioco con 1297 kg, potenza a 4800 giri dal dépliant e 4,7 litri di miscela (B). Regimi, rapporti, ponte, massa, larghezza, gomme e freni di memoria o stima (C): controllare sulla scheda AMA."
 
 [[auto]]
 id = "plymouth_valiant_v100_1963"
@@ -1609,7 +1611,7 @@ ponte = 4.375
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 1675
+massa_lb = 1631
 passo_in = 94.5
 lunghezza_in = 160.2
 larghezza_in = 60.6
@@ -1622,7 +1624,10 @@ sospensioni = "barre di torsione sulle quattro ruote, semiassi oscillanti dietro
 
 [auto.prove]
 massima_mph = 72
-prova_di = "dato dichiarato dalla casa, riportato da fonte secondaria"
+prova_di = "Autocar 1962 e Motor Trend 1964 (29,5 e 23,3 s), riportate da fonte secondaria; massima dichiarata dalla casa"
+da_0_a_60_s = 27.5
+quarto_miglio_s = 22.9
+quarto_miglio_mph = 56.5
 
 [auto.mercato]
 prezzo_nuovo_usd = 1595
@@ -1670,7 +1675,7 @@ testo = "Raggiungi il capanno in cima alla collina fangosa senza fermarti."
 tecnica = "B"
 prove = "C"
 link = ["https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-12001200l-profile-19585", "https://carbaze.com/car-11405/volkswagen-1200-beetle", "https://www.volkswagen-newsroom.com/en/engine-versions-beetle-kaefer-12001200l-profile-19586"]
-note = "Confermati da ricerca potenza, cilindrata, misure principali, quarta e ponte. Massa, carreggiate, compressione, marce 1-3, listino $1595 e gomme di memoria (C)."
+note = "In gioco con 740 kg in ordine di marcia. Le riviste del 1962 e del 1964 sono riportate da un elenco (B); freni stimati (C), da rivedere se si trova una prova con la frenata. Confermati da ricerca potenza, cilindrata, misure principali, quarta e ponte. Massa, carreggiate, compressione, marce 1-3, listino $1595 e gomme di memoria (C)."
 
 [[auto]]
 id = "volkswagen_bus_1963"
@@ -1980,9 +1985,11 @@ freni = "tamburi in lega alettati"
 sospensioni = "barre di torsione sulle quattro ruote, semiassi oscillanti dietro"
 
 [auto.prove]
-da_0_a_60_s = 15.5
-massima_mph = 97
-prova_di = "dato secondario senza testata"
+da_0_a_60_s = 12.7
+massima_mph = 105
+prova_di = "Sports Cars Illustrated, ottobre 1958: 356A con lo stesso 1600 Super"
+quarto_miglio_s = 18.8
+quarto_miglio_mph = 73
 
 [auto.mercato]
 prezzo_nuovo_usd = 4100
@@ -2028,9 +2035,9 @@ testo = "Chiudi la gimcana senza abbattere nemmeno un cono con il tempo migliore
 
 [auto.fonti]
 tecnica = "B"
-prove = "C"
+prove = "A"
 link = ["https://www.motorsportmagazine.com/archive/article/august-1962/20/analysis-of-the-type-356b-porche-super-75", "https://stuttcars.com/porsche-356-a-1600-s-1956-1959/", "https://stuttcars.com/?p=450242", "https://www.stuttcars.com/porsche-356-b-1600-s-1959-1963/"]
-note = "88 hp SAE (75 DIN) a 5000 confermati. Coppia lorda non trovata: 86 lb-ft a 3700 è la cifra europea (l'altra fonte dà 87 a 5000). Ponte 4.43, carreggiate, altezza, gomme di memoria (C). Listino circa $4103 per la 1600 S secondo una fonte moderna."
+note = "In gioco con 935 kg e i freni tarati sulle dieci frenate di Sports Cars Illustrated; i 15,5 s senza testata del progetto sono stati tolti. 88 hp SAE (75 DIN) a 5000 confermati. Coppia lorda non trovata: 86 lb-ft a 3700 è la cifra europea (l'altra fonte dà 87 a 5000). Ponte 4.43, carreggiate, altezza, gomme di memoria (C). Listino circa $4103 per la 1600 S secondo una fonte moderna."
 
 [[auto]]
 id = "mini_cooper_s_1965"
@@ -2059,7 +2066,7 @@ ponte = 3.44
 trazione = "anteriore"
 
 [auto.misure]
-massa_lb = 1411
+massa_lb = 1539
 passo_in = 80.0
 lunghezza_in = 120.0
 larghezza_in = 55.5
@@ -2073,7 +2080,8 @@ sospensioni = "quattro ruote indipendenti con coni di gomma o Hydrolastic"
 [auto.prove]
 da_0_a_60_s = 9.8
 massima_mph = 100
-prova_di = "dato secondario senza testata"
+prova_di = "dati secondari senza testata: 0-60 in 9,8-11,2 s, quarto in 18,0-18,3 s"
+quarto_miglio_s = 18.0
 
 [auto.mercato]
 prezzo_nuovo_usd = 2350
@@ -2122,4 +2130,4 @@ testo = "Attraversa il quartiere del porto in meno di quattro minuti passando pe
 tecnica = "B"
 prove = "C"
 link = ["https://www.supercars.net/blog/1965-austin-mini-cooper-s-mki", "https://www.motorsportmagazine.com/archive/article/november-1975/38/the-mini-revisited/"]
-note = "La fonte dà 75 hp e l'altra 78 hp e 80 lb-ft: tenuti 76 e 79 pubblicati dalla casa (netti, non SAE lordi). Rapporti, gomme, listino USA e usato di memoria o stima (C)."
+note = "In gioco con 698 kg: le 1411 lb erano dell'auto con i coni di gomma, qui c'è l'Hydrolastic. La fonte dà 75 hp e l'altra 78 hp e 80 lb-ft: tenuti 76 e 79 pubblicati dalla casa (netti, non SAE lordi). Rapporti, gomme, listino USA e usato di memoria o stima (C)."

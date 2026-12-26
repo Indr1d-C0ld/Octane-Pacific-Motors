@@ -14,6 +14,49 @@
 versione = 1
 
 [[pilota]]
+id = "greta"
+nome = "GRETA"
+detto = "STUDENTESSA DI FISICA, MANUALE IN TEDESCO"
+auto = "volkswagen_beetle_1963"
+colore = "verde_berillo"
+pezzi = { aspirazione = "SOLEX 30 PICT", testate = "SPIANATE E LUCIDATE", accensione = "BOSCH 010", scarico = "QUATTRO TUBI EMPI", olio = "COPPA EMPI", compensatrice = "COMPENSATRICE EMPI" }
+a_punto = true
+stile = { margherite = "BIANCHE", cerchi = "BIANCO CREMA", specchietto = "ALBERELLO", statuina = "BUSSOLA" }
+riserva = { auto = "ford_v8_tudor_1932", colore = "nero_ford", pezzi = {}, stile = {} }
+stacco_s = 0.21
+incerto_s = 0.04
+giri = 0.90
+piede = 0.92
+borsa = 35
+sfida = "Massa per accelerazione: lo so anch'io che perdo. Mi serve un secondo punto per il grafico."
+vince = "Interessante. Devo rifare i conti, perché secondo i conti non era possibile."
+perde = "Come previsto, a meno di due decimi. Ha confermato la teoria. Grazie della collaborazione."
+prende = "Il libretto? Lo metto nel manuale, al capitolo sei. Poi lo traduco."
+cede = "Eccolo. Il manuale però resta a me: tu a pagina uno ti fermeresti."
+ha_la_tua = "La tua ha un radiatore. Ci ho messo un'ora a capire a che cosa serve, e non sono convinta."
+rivuole = "Questa Ford è del mio relatore, ed è più vecchia di me. Ridammi la mia: ho una tesi da finire."
+[pilota.passo]
+curve = 0.90
+sfida = "In salita conta dove sta il peso. Ho fatto i conti sulla mia. Tu sulla tua li hai fatti?"
+vince = "Non ho mai alzato il piede in curva. A pagina quarantadue spiegano il perché, con un disegno."
+perde = "Ho alzato il piede una volta sola. La coda ha letto pagina quarantadue insieme a me."
+[pilota.collina]
+curve = 0.86
+sfida = "Dal dosso in poi è un problema di balistica. Primo anno, secondo esercizio."
+vince = "Parabola perfetta. Ho trascurato l'attrito dell'aria, e l'aria ha trascurato me."
+perde = "Il calcolo era giusto. Era sbagliata l'ipotesi che tu frenassi."
+[pilota.acquedotto]
+curve = 0.90
+sfida = "Per superare quel limite mi servirebbe un chilometro in discesa. I varchi, per me, sono arredamento."
+vince = "Moto uniforme. Tu acceleri e freni, io no: alla fine l'integrale dà ragione a me."
+perde = "Nell'acqua ho misurato la spinta di Archimede. Il tuo vantaggio, invece, a occhio."
+[pilota.alto]
+curve = 0.88
+sfida = "Duemilaottocento metri, sotto zero. L'acqua gela a zero gradi esatti. Il tuo motore lo sa?"
+vince = "Il gommista ha misurato le mie: come nuove. L'attrito costa, e io sono una studentessa."
+perde = "Il ghiaccio del parabrezza l'ho grattato da dentro, con il regolo. Vedevo solo i decimali."
+
+[[pilota]]
 id = "dick"
 nome = "DICK"
 detto = "COMMESSO DEL FERRAMENTA"
@@ -487,6 +530,49 @@ vince = "Il gommista ha misurato e mi ha stretto la mano. Quel battistrada deve 
 perde = "A quest'altezza il carburatore ingrassa. Avevo la corsa in testa, ma sentivo gocciolare i soldi."
 
 [[pilota]]
+id = "otto"
+nome = "OTTO"
+detto = "OTTICO, MISURA TUTTO DUE VOLTE"
+auto = "porsche_356_1960"
+colore = "argento_metallizzato"
+pezzi = { monoblocco = "SUPER 90, 616/7", aspirazione = "FILTRI A RETE", accensione = "BOBINA BLU E MASSE 050", leva = "CORSA CORTA", gomme = "SUPERSPORT 5.90", ammortizzatori = "KONI SPECIAL", compensatrice = "DEL SUPER 90" }
+a_punto = true
+stile = { coppe = "CON LO STEMMA", interni = "PELLE NERA", volante = "NARDI IN LEGNO", pomello = "LEGNO DI PERO", ricordi = "BUSSOLA A BAGNO" }
+riserva = { auto = "plymouth_valiant_v200_1961", colore = "argento_silver", pezzi = { accensione = "BOBINA E CAVI", cambio = "4 MARCE" }, stile = { cerchi = "ACCIAIO NUDO", interni = "NERI DA GARA", pomello = "AVORIO" } }
+stacco_s = 0.24
+incerto_s = 0.02
+giri = 0.96
+piede = 0.93
+borsa = 68
+sfida = "Quattrocentodue metri e trentaquattro centimetri. L'ho rimisurata stamattina: mancava un dito."
+vince = "Come da calcolo. Se vuole, le faccio vedere il foglio: il suo tempo era a pagina due."
+perde = "Interessante. O ha barato lei, o la mia fettuccia. Domani la porto a tarare."
+prende = "La prendo. Ma prima la peso, la fotografo e controllo che il contachilometri non dica bugie."
+cede = "Nel cassetto c'è il quaderno: pressioni, pieni, temperature. Non salti una riga, per favore."
+ha_la_tua = "La sua è in bolla, in cortile. Era storta di quattro millimetri: adesso non più."
+rivuole = "Con questa vedo sfocato. Rimetto in palio la differenza: quella argento, prego, con il quaderno."
+[pilota.passo]
+curve = 0.84
+sfida = "Il terzo tornante stringe di undici gradi. Non lo dico a tutti: lei ha una bella montatura."
+vince = "In rilascio la coda parte, quindi non rilascio. Sembra coraggio, è geometria."
+perde = "Ho alzato il piede mezzo secondo. Con il motore là dietro, mezzo secondo è un romanzo."
+[pilota.collina]
+curve = 0.86
+sfida = "Dal dosso si vola. Ho calcolato dove si atterra e ci ho messo un sassolino bianco."
+vince = "Atterrato a un palmo dal sassolino. Il sassolino era messo male."
+perde = "In volo le ruote dietro si chiudono come occhiali. Non l'avevo mai visto così da vicino."
+[pilota.acquedotto]
+curve = 0.80
+sfida = "Il mio tachimetro segna sessanta quando sono cinquantasette. Ai varchi io so la verità."
+vince = "Varchi presi al decimo, pozze scansate, lenti asciutte. Una mattina ben spesa."
+perde = "Uno schizzo sugli occhiali, e ho guidato a memoria. La memoria ha due diottrie in meno."
+[pilota.alto]
+curve = 0.80
+sfida = "Con il motore sulle ruote dietro, sul ghiaccio ho il cinquantasette per cento di ragione."
+vince = "Sei decimi di millimetro di gomma. Il gommista ha chiesto in prestito il mio calibro."
+perde = "Il ghiaccio, di notte, ha lo stesso indice di rifrazione dell'asfalto bagnato. Me lo segno."
+
+[[pilota]]
 id = "eddie"
 nome = "EDDIE"
 detto = "BARBIERE DEL CENTRO"
@@ -528,6 +614,49 @@ curve = 0.74
 sfida = "Quassù l'aria è così secca che la brillantina gela. Ho messo il cappello, e mi costa."
 vince = "Una passata sola, leggera, senza irritare la gomma. È tutta questione di polso."
 perde = "Una lastra mi ha fatto la riga in mezzo. In trent'anni non me l'ero mai permessa."
+
+[[pilota]]
+id = "amos"
+nome = "AMOS"
+detto = "GUARDIACACCIA IN PENSIONE"
+auto = "ford_bronco_1966"
+colore = "verde_forestale"
+pezzi = { aspirazione = "AUTOLITE 480", mozzi = "WARN A MANOPOLA", ponte = "4,11", gomme = "9.15-15 ALTA PORTANZA", ammortizzatori = "OTTO IN TUTTO", serbatoio = "PIASTRE E DUE TANICHE" }
+a_punto = true
+stile = { cerchi = "ACCIAIO BIANCO", spalla = "TUTTO NERO", selleria = "CUOIO DA SELLA", compagnia = "BUSSOLA ROTUNDA" }
+riserva = { auto = "ford_deluxe_1940", colore = "verde_yosemite", pezzi = { gomme = "6.50-16 A SEI TELE" }, stile = { interni = "COPERTA NAVAJO", specchietto = "BUSSOLA DA BOSCO" } }
+stacco_s = 0.27
+incerto_s = 0.05
+giri = 0.90
+piede = 0.92
+borsa = 70
+sfida = "Di solito corro nel letto asciutto del fiume. Sull'asfalto sono capaci tutti. Vediamo se anche lei."
+vince = "La strada è un'opinione. La mia era più corta della sua."
+perde = "Bel passo. Un cervo così lo avrei lasciato andare anch'io, e poi l'avrei raccontato."
+prende = "La lascio fuori, sotto i pini. Se di notte sente grattare è l'orso: non apra, ha solo fame."
+cede = "I mozzi si girano a mano, tutti e due. E il cane non è compreso, anche se lui crede di sì."
+ha_la_tua = "La sua è su alla baita. Ci dorme dentro una famiglia di scoiattoli. Se la vuole, prima vinca."
+rivuole = "Con questa resto in panne nel primo guado. Mi ridia la Bronco, che ormai conosce la strada."
+[pilota.passo]
+curve = 0.74
+sfida = "Questa montagna l'ho sorvegliata trentun anni. Quei barili non li ho mai autorizzati."
+vince = "Ho tagliato per dove passano i mufloni. Scherzo. Ma loro ci mettono anche meno."
+perde = "Lei scende come una frana. Lo dico con ammirazione: le frane le ho studiate."
+[pilota.collina]
+curve = 0.76
+sfida = "Un dosso solo? Nel greto ne conto quaranta, e nessuno è dipinto."
+vince = "Si atterra con le ginocchia molli. Vale per i cavalli, per le Bronco e per i pensionati."
+perde = "Lei vola meglio. Io però ho visto un falco pellegrino, quindi la giornata è salva."
+[pilota.acquedotto]
+curve = 0.78
+sfida = "Il cartello dice un limite e io lo rispetto. Di cartelli ne ho piantati novecento."
+vince = "Acqua fino al mozzo, mai sopra. E davanti ai guardiani si saluta, piano, col cappello."
+perde = "Mi ha schizzato il binocolo. In trentun anni non c'era riuscito nemmeno un alce."
+[pilota.alto]
+curve = 0.77
+sfida = "Di notte, col ghiaccio. Le orme vanno tutte in giù: la gente intelligente è già passata."
+vince = "Quattro ruote che tirano piano. La fretta, sulla neve, è un modo di fermarsi."
+perde = "Andava forte e non ha svegliato neanche un gufo. Le firmo il permesso stagionale."
 
 [[pilota]]
 id = "betty"
@@ -702,6 +831,49 @@ vince = "Battistrada intatto. La pressione l'avevo misurata due volte."
 perde = "A quest'altezza la miscela è grassa. L'antigelo invece era giusto, se le interessa."
 
 [[pilota]]
+id = "dottie"
+nome = "DOTTIE"
+detto = "POSTINA, CONOSCE OGNI VICOLO"
+auto = "mini_cooper_s_1965"
+colore = "rosso_tartan"
+pezzi = { aspirazione = "DUE SU HS4 DOWNTON", testate = "SPIANATA", camme = "731 DA RALLY", accensione = "ANTICIPO DA CORSA", scarico = "PECO DOPPIA CODA", coppa = "PESCANTE CENTRALE", frizione = "DIAFRAMMA ARANCIO", gomme = "CINTURATO 145-10", freni = "FERODO DS11", assetto = "HYDROLASTIC SGONFIO", ammortizzatori = "DUE DAVANTI IN PIÙ", sterzo = "BRACCETTI CORTI", muso = "SCUDO PARACOPPA" }
+a_punto = true
+stile = { strisce_cofano = "BIANCHE", cerchi = "BIANCHI", volante = "SPRINGALL DI PELLE", statuina = "CANE CHE ANNUISCE" }
+riserva = { auto = "chevrolet_coupe_1940", colore = "grigio_dusk", pezzi = { scarico = "TUBO DRITTO", accensione = "BOBINA DA AUTOBUS", gomme = "TOWN & COUNTRY" }, stile = { cartello = "AZZURRO PASTELLO" } }
+stacco_s = 0.18
+incerto_s = 0.04
+giri = 0.92
+piede = 0.93
+borsa = 75
+sfida = "Raccomandata per te. C'è scritto: allo spiazzo, adesso. Firma qui e metti in moto."
+vince = "Consegnato. La ricevuta è quella riga nera corta: ho le ruote piccole."
+perde = "Respinta al mittente. Non mi succedeva dal cane del civico quaranta."
+prende = "Pacco voluminoso. Nella mia via non ci passa: lo tengo in deposito."
+cede = "Le chiavi sono in busta, affrancata. Il vetro si apre a metà: per le lettere bastava."
+ha_la_tua = "La tua è in giacenza. Trenta giorni, poi torna a chi corre di più."
+rivuole = "Faccio il giro con una coupé del quaranta. Ridammi la mia: quella nei vicoli ci entra."
+[pilota.passo]
+curve = 0.97
+sfida = "Lassù ci sono undici cassette. So quali tornanti hanno il cane e quali la ghiaia."
+vince = "Undici cassette, undici curve, nessun reclamo. I barili li ho salutati uno per uno."
+perde = "Conoscevo la strada. Non conoscevo te. Domani segno anche il tuo indirizzo."
+[pilota.collina]
+curve = 0.90
+sfida = "Il dosso è al civico nove. Se la borsa si apre in volo, le bollette le raccogli tu."
+vince = "Posta aerea. Atterrata in piedi, e il cane sulla mensola dice ancora di sì."
+perde = "Con dieci pollici di ruota ogni buca è un quartiere. Tu ci sei passato sopra e basta."
+[pilota.acquedotto]
+curve = 0.96
+sfida = "Due sportelli con l'orario, poi scivolo libero. Io agli sportelli sto in fila, sempre."
+vince = "Fra due pilastri ci passo con le porte aperte. Tu hai dovuto prendere le misure."
+perde = "Le lettere si sono bagnate e sono arrivata seconda. Oggi scrivo io, al reclamo."
+[pilota.alto]
+curve = 0.95
+sfida = "Né neve né pioggia né buio: lo dicono di noi. Del ghiaccio non parla nessuno. Provo io."
+vince = "Battistrada intatto, corrispondenza asciutta. Il gommista mi ha offerto il caffè."
+perde = "Tirano le ruote davanti, ma tu tiravi di più. Lascio l'avviso e ripasso domani."
+
+[[pilota]]
 id = "dora"
 nome = "DORA"
 detto = "OFFICINA RAMIREZ & FIGLIA"
@@ -874,6 +1046,49 @@ vince = "Al valico ho chiesto un documento a tutti e due: tu e la montagna. Siet
 perde = "Sono scivolato. Io. Se lo racconti in giro, comincia dicendo che era buio."
 
 [[pilota]]
+id = "fergus"
+nome = "FERGUS"
+detto = "PERITO AGRONOMO, LEGGE ANCHE LE NOTE"
+auto = "oldsmobile_jetfire_1962"
+colore = "verde_willow"
+pezzi = { valvola = "MOLLA DA SEI E MEZZO", miscela = "DUE GALLONI", scarico = "MARMITTA DIRITTA", accensione = "PUNTINE DOPPIE", olio = "COPPA DA SEI QUARTI", radiatore = "ANTIGELO GIUSTO, 180°", differenziale = "ANTI-SPIN", frizione = "DISCO RINFORZATO", testate = "CONDOTTI RACCORDATI" }
+a_punto = true
+stile = { tetto = "SPORT-TOP BIANCO", cofano = "BIANCO PROVINCIAL", interni = "CUOIO NATURALE", pomello = "LEGNO", statuina = "BUSSOLA", vetri = "SOFT-RAY VERDE" }
+riserva = { auto = "oldsmobile_88_1952", colore = "verde_glade", pezzi = { olio = "COPPA CON PARATIE", ammortizzatori = "TELESCOPICI DAVANTI" }, stile = { zeta = "BIANCO SWAN", statuina = "BUSSOLA DI LISTINO" } }
+stacco_s = 0.30
+incerto_s = 0.04
+giri = 0.92
+piede = 0.86
+borsa = 95
+sfida = "Da 30 a 80 miglia, in quarta. Prima però si controlla il livello, davanti a tutti."
+vince = "Controlla il livello. Il mio, dico. Il tuo è la fiducia."
+perde = "Capitolo sette, pagina 41: può capitare. Non credevo a me."
+prende = "La metto accanto al silo. Ti ho scritto a matita gli intervalli dell'olio sull'aletta parasole."
+cede = "Le chiavi, il manuale e due bottiglie. Metà acqua, metà metanolo. Metà. Te lo scrivo."
+ha_la_tua = "La tua sta nel fienile, sollevata sui cavalletti. Le gomme riposano, è a pagina 12."
+rivuole = "Questa ha un carburatore che non mi spiega niente. Mi manca la mia, e il suo manuale."
+[pilota.passo]
+curve = 0.80
+sfida = "Il manuale dice di non insistere in salita. Non dice niente dei barili."
+vince = "Turbo caldo, fluido a metà, olio a posto. Tu com'eri messo, a pagine?"
+perde = "Il ritardo del turbo è di sei decimi. Nei tornanti sono molti più di sei."
+[pilota.collina]
+curve = 0.84
+sfida = "Da lassù si vede il campo prova di soia. Dopo il dosso, invece, non si vede niente."
+vince = "Quattro ruote in aria, pressione costante. Lo annoto alla voce miscellanea."
+perde = "Ho alzato il piede sul dosso. In aria il turbo si spegne, e io con lui."
+[pilota.acquedotto]
+curve = 0.83
+sfida = "L'acqua del canale va ai limoni. Ai varchi io rallento: c'è scritto."
+vince = "Ho letto tutti i cartelli. Uno diceva la velocità, e gli ho dato retta. Tu quale leggevi?"
+perde = "Le pozze sono acqua sprecata. Un pilastro mi ha distratto, ci ho pensato troppo."
+[pilota.alto]
+curve = 0.79
+sfida = "A novemila piedi l'aria è poca. Il turbo la va a cercare, tu come ti organizzi?"
+vince = "Il gommista ha misurato il battistrada e mi ha chiesto il metodo. Gli ho dato il manuale."
+perde = "Il termometro segnava meno sei. Nella tabella finivo a zero, e da lì in poi ho improvvisato."
+
+[[pilota]]
 id = "juan"
 nome = "JUAN"
 detto = "TAPPEZZIERE, TRAPUNTA SEDILI E PADIGLIONI"
@@ -1001,6 +1216,49 @@ curve = 0.96
 sfida = "Il tramonto stasera è finito da un pezzo. Per te faccio un'eccezione: guarda chi c'è lassù."
 vince = "Sopra le nuvole la notte è chiara. Io spegnevo i fari sui dritti. Non te n'eri accorto?"
 perde = "Porto il suo nome, e per una volta la luna ha fatto luce a un altro. Va bene così."
+
+[[pilota]]
+id = "madge"
+nome = "MADGE"
+detto = "ARREDATRICE, ABITA GIÀ NEL 1985"
+auto = "oldsmobile_toronado_1966"
+colore = "argento_silver"
+pezzi = { monoblocco = "455 W-34", scarico = "DOPPIO W-34", aria = "TUBI DEL W-34", convertitore = "STATORE BLOCCATO", cambio = "KIT DI PASSAGGI SECCHI", clima = "INNESTO STACCATO", ruote = "N98 CROMATI", gomme = "WIDE OVAL SUPER SPORT", freni = "GANASCE METALLICHE", ammortizzatori = "KONI REGOLABILI" }
+a_punto = true
+stile = { tetto = "VINILE NERO", coda = "ARGENTO", cerchi = "ROSSO CINA", interni = "PERGAMENA", volante = "TEAK A DUE RAZZE", vetri = "FUMÉ" }
+riserva = { auto = "plymouth_fury_1962", colore = "turchese_luminous", pezzi = { scarico = "DOPPIO, DA DUE POLLICI", cambio = "GOVERNATORE SPOSTATO" }, stile = { tetto = "SCAGLIE D'ARGENTO", interni = "TURCHESE COMPLETO", volante = "NERO LUCIDO" } }
+stacco_s = 0.18
+incerto_s = 0.05
+giri = 0.95
+piede = 0.94
+borsa = 112
+sfida = "Tirare è più elegante che spingere. Venga, le mostro la differenza: dura sedici secondi."
+vince = "Vede? Il motore davanti, le ruote davanti, io davanti. Quando tutto è al suo posto, funziona."
+perde = "Ha vinto il passato. Capita: anche i mobili in stile, ogni tanto, si vendono."
+prende = "La terrò in soggiorno, contro la parete lunga. Prima, però, le tolgo quel colore."
+cede = "Il pavimento è piatto: ci metta un tappeto chiaro. E la prego, niente frange."
+ha_la_tua = "La sua l'ho arredata. Adesso ha due cose in meno e sembra il doppio. Se la rivuole, corra."
+rivuole = "Questa è asimmetrica apposta, ma spinge da dietro. Mi restituisca il futuro: glielo gioco."
+[pilota.passo]
+curve = 0.86
+sfida = "Tornanti e barili: lo spazio è gestito male, ma la vista è splendida. Cominciamo?"
+vince = "In curva si dà gas e l'auto si tira fuori da sola. È come avere un buon architetto."
+perde = "Alla quarta discesa il pedale è diventato un poggiapiedi. Comodo, ma non era il momento."
+[pilota.collina]
+curve = 0.84
+sfida = "Due tonnellate sopra un dosso. La gravità è un'idea vecchia, vediamo se regge ancora."
+vince = "Per un attimo non toccava terra niente. Il mio ideale di soggiorno, finalmente."
+perde = "È atterrata di naso, con molto carattere. Il lampadario di casa ha fatto lo stesso."
+[pilota.acquedotto]
+curve = 0.87
+sfida = "Cemento a vista, luce radente, acqua per terra. Chi l'ha disegnato? Vorrei assumerlo."
+vince = "Sul bagnato le ruote davanti sanno dove andare. Quelle dietro prendono appunti."
+perde = "Mi sono distratta: quella terza arcata, con due poltrone basse, sarebbe perfetta."
+[pilota.alto]
+curve = 0.86
+sfida = "Bianco ovunque, nessun soprammobile. Finalmente qualcuno che ha capito l'arredamento."
+vince = "Sul ghiaccio è meglio essere tirati che spinti. Lo dico da anni anche ai clienti."
+perde = "Il gommista ha guardato le ruote davanti e poi me. Ho pagato prima che parlasse."
 
 [[pilota]]
 id = "frank"

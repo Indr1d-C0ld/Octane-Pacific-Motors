@@ -1,0 +1,153 @@
+# Ford Bronco Wagon del 1966, 289 doppio corpo. Ruggine di pianale e vano posteriore, sterzo che saltella, riduttore che trasuda: punti deboli noti del modello.
+# Fascia, costi e perdite: grado C. Prezzo da nuova provata 3.149 dollari (Car Life 4/1966, A), V8 compreso solo da metà marzo 1966 (opuscolo Ford 1/66, A).
+versione = 1
+fascia = [1200, 2200]
+rarita = 3
+km = [28000, 105000]
+
+[[difetto]]
+id = "vano_marcio"
+nome = "PIANALE BUCATO"
+zona = "dentro"
+segno = "Alzato il tappeto di gomma dietro, la moneta che cade si sente toccare l'asfalto."
+testo = "L'acqua entra dal portellone e resta sotto la gomma. Si taglia, si salda e si fora dove doveva uscire."
+costo = 110
+cambia = ["gomme.aderenza * 0.98", "telaio.massa_kg + 5"]
+
+[[difetto]]
+id = "saltello"
+nome = "STERZO CHE SALTELLA"
+zona = "prova"
+segno = "Preso un tombino a sessanta, il volante comincia a sbattere e smette soltanto da fermi."
+testo = "Gommini della barra trasversale andati e testine lasche: il ponte rigido davanti balla da solo."
+costo = 60
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.45", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "riduttore_perde"
+nome = "RIDUTTORE CHE PERDE"
+zona = "sotto"
+segno = "A metà auto c'è una goccia nera appesa, e per terra ce ne sono già tre in fila."
+testo = "Il paraolio dell'uscita davanti è secco. Il livello è sceso e gli ingranaggi hanno preso un colore da arrosto."
+costo = 35
+cambia = ["trasmissione.rendimento * 0.975"]
+
+[[difetto]]
+id = "telaio_piegato"
+nome = "TELAIO PIEGATO"
+zona = "sotto"
+segno = "Fra ruota davanti e ruota dietro, a sinistra ci sono due dita in più che a destra."
+testo = "Un atterraggio lungo, un masso corto. Va sul banco con le catene, mezza giornata per ogni dito."
+costo = 200
+attrezzo = "torcia"
+cambia = ["gomme.aderenza * 0.93", "gomme.rotolamento * 1.12"]
+
+[[difetto]]
+id = "acqua_ponte"
+nome = "ACQUA NEL PONTE"
+zona = "sotto"
+segno = "Dal tappo di livello, dietro, esce una cosa color caffellatte."
+testo = "Un guado con l'assale caldo: raffreddandosi ha bevuto dallo sfiato. Cuscinetti e olio nuovi, e lo sfiato più in alto."
+costo = 78
+cambia = ["trasmissione.rendimento * 0.96"]
+
+[[difetto]]
+id = "calotta_umida"
+nome = "SCINTILLA CHE SCAPPA"
+zona = "cofano"
+segno = "La calotta dello spinterogeno ha un baffo di fango secco che arriva fin sotto i cavi."
+testo = "Sta davanti a tutto e la ventola le lancia l'acqua. La crepa conduce la scintilla dove le pare."
+costo = 14
+cambia = ["motore.resa * 0.95", "motore.massimo_giri * 0.94"]
+
+[[difetto]]
+id = "tamburo_ovale"
+nome = "TAMBURI OVALI"
+zona = "prova"
+segno = "In discesa il pedale pulsa sotto il piede e il muso cerca sempre il ciglio destro."
+testo = "Scaldati forte e poi bagnati nel torrente. Due passate al tornio, ceppi nuovi e un po' di educazione."
+costo = 48
+cambia = ["freni.decelerazione_g * 0.88"]
+
+[[normale]]
+zona = "fuori"
+segno = "I tergicristalli rallentano fin quasi a fermarsi ogni volta che si accelera in salita."
+testo = "Vanno a depressione, presa dal motore. Quando il motore lavora, loro riposano: è fatta così."
+
+[[normale]]
+zona = "fuori"
+segno = "Tutti i vetri sono piatti e il parabrezza ha due cerniere in basso."
+testo = "Si ribalta sul cofano, tolto il tetto. I vetri piatti si tagliano da qualunque vetraio, anche di paese."
+
+[[normale]]
+zona = "cofano"
+segno = "Il V8 non ha l'etichetta del 1965 e nemmeno quella dell'autunno: la data è di primavera."
+testo = "L'otto cilindri si poteva avere solo da metà marzo del '66. Una data più vecchia vuol dire motore trapiantato."
+
+[[normale]]
+zona = "sotto"
+segno = "Anche davanti c'è un ponte intero, con la scatola spostata tutta da una parte."
+testo = "Assale rigido su spirali, scatola di fianco all'albero del riduttore. Non è storto, l'hanno voluto lì."
+
+[[normale]]
+zona = "dentro"
+segno = "C'è un solo quadrante, e attorno quattro lancette grandi come un'unghia."
+testo = "Benzina, acqua, olio e corrente: tutti strumenti veri, niente spie. Il contagiri non c'era."
+
+[[normale]]
+zona = "dentro"
+segno = "In mezzo ai piedi spunta una leva corta con il pomello a T, che da ferma non vuole muoversi."
+testo = "È il riduttore. Tutto indietro si va a quattro ruote, tutto avanti a quattro ruote e ridotte. Le ridotte da fermi."
+
+[[normale]]
+zona = "prova"
+segno = "A volante tutto girato il cerchio che descrive è piccolissimo, poco più di un cortile."
+testo = "Novantadue pollici di passo. Gira stretta come promesso, e sull'autostrada nervosa per lo stesso motivo."
+
+[[annuncio]]
+chi = "contadino"
+testo = "Ford Bronco del '66, V8. Ha tirato fuori due trattori e un prete. Si vede qui, dopo la mungitura."
+stato = [0.40, 0.68]
+storia = "Tre anni in un frutteto di Gilroy. La panca dietro non è mai stata usata, tranne che da una capra."
+colore = "beige_sahara"
+pezzi = { gomme = "6.50-16 DA AUTOCARRO", mozzi = "WARN A MANOPOLA" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Wagon bianca e azzurra, acquistata per le visite in montagna. I pazienti si sono trasferiti tutti a valle."
+stato = [0.74, 0.94]
+storia = "Lavata ogni domenica. Le quattro ruote motrici le ha usate una volta, per errore, nel parcheggio dell'ospedale."
+colore = "azzurro_arcadian"
+pezzi = { radiatore = "VENTOLA E CONVOGLIO" }
+stile = { cromo = "PACCHETTO CUSTOM" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "BRONCO 289, quadricorpo, tubi lunghi, otto ammortizzatori. Ha fatto la Baja. Quasi tutta. $2.200."
+stato = [0.46, 0.76]
+storia = "Partita da Ensenada con il numero 71 sulla porta, tornata su un camion di pomodori quattro giorni dopo."
+colore = "arancio_baja"
+prezzo = 2200
+pezzi = { aspirazione = "AUTOLITE 480", scarico = "TUBI LUNGHI DA BAJA", ammortizzatori = "OTTO IN TUTTO", gomme = "10-15 TASSELLATE", gabbia = "ARCO DIETRO I SEDILI", mozzi = "WARN A MANOPOLA" }
+stile = { guado = "NERO OPACO", spalla = "TUTTO NERO" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FORD BRONCO! Al lavoro, a messa, a pesca, all'opera! Pavimento lavabile e carattere forte. Rate comode."
+stato = [0.50, 0.78]
+storia = "Usata come carro attrezzi dal concessionario stesso, che ha tolto il verricello ma non i quattro fori."
+colore = "giallo_springtime"
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendo la mia Bronco rossa. Ha portato undici bambini e un tasso a scuola per due inverni. Non insieme."
+stato = [0.55, 0.82]
+storia = "Scuola di una sola aula sopra Bishop, strada mai spalata. Sotto il sedile c'erano gessetti e una pagella."
+colore = "rosso_rangoon"
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Bronco del '66, si è appoggiata su un fianco. L'altro fianco è come nuovo. Il motore gira, l'ho sentito."
+stato = [0.08, 0.32]
+storia = "Ritrovata in un canalone con la radio accesa. La batteria era buona, il resto era in discussione."
+colore = "grigio_primer"

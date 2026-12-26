@@ -308,7 +308,7 @@ std::vector<Annuncio> annunci(std::uint64_t seme, int giorno) {
 
 const std::string& saluto(const Annuncio& a) { return a.chi->saluti[mescola(impronta(a.chiave)) % a.chi->saluti.size()]; }
 
-int chiesto_oggi(const Annuncio& a, int giorno) { return tondo(a.prezzo * std::pow(1 - a.chi->fretta, std::max(0, giorno - a.esce))); }
+int chiesto_oggi(const Annuncio& a, int giorno) { return std::min(a.prezzo, tondo(a.prezzo * std::pow(1 - a.chi->fretta, std::max(0, giorno - a.esce)))); }   // l'arrotondamento non alza mai il prezzo stampato
 
 int valore(const Esemplare& e, bool tutto) {
     const Usato& u = Usato::di(e.tipo->id);

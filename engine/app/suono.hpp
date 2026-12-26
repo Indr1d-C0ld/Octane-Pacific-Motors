@@ -18,6 +18,7 @@ struct Voce {
     int camme = 0;                              // più sono spinte, più il minimo zoppica
     bool compressore = false;
     double litri = 4.7;
+    bool aria = false;                          // raffreddato ad aria: niente acqua che smorza, e una ventola che ulula con i giri
 };
 
 struct SuonoAuto {
@@ -26,6 +27,7 @@ struct SuonoAuto {
     double carico = 0;                          // 0–1: quanto spinge
     bool acceso = false;
     double gomme = 0;                           // 0–1: quanto stridono
+    double turbina = 0;                         // 0–1: quanto spinge il turbo
     double volume = 1, lato = 0, altezza = 1;   // lontananza, da che parte (-1 sinistra, +1 destra), effetto Doppler
     bool dentro = false;                        // si ascolta dal posto di guida
 };
@@ -61,7 +63,8 @@ private:
         std::array<float, 16> forza{};          // ogni scoppio è un po' diverso dal precedente
         int ultimo = -1;
         float aspira1 = 0, aspira2 = 0, cassa1 = 0, cassa2 = 0, soffio = 0, scoppietto = 0;
-        double fischio = 0, vibra = 0, stride = 0;
+        double fischio = 0, vibra = 0, stride = 0, pale = 0, sibilo = 0;
+        float turbina = 0;
         float r1 = 0, r2 = 0;
     };
     void motore(Motore& m, const SuonoAuto& a, float& s, float& d);

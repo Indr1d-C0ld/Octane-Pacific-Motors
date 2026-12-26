@@ -1,0 +1,143 @@
+# Oldsmobile F-85 Jetfire del 1962. Fascia: grado B, dal progetto del parco. Fluido finito o mai rabboccato, tappo a pressione, perdite a motore spento, cuscinetti del turbo cotti, antigelo
+# sbagliato, freni che svaniscono, manometro e spia poco visibili, conversioni a quadricorpo offerte dalla fabbrica (B, https://ateupwithmotor.com/model-histories/sports-cars-muscle-cars/oldsmobile-f-85-jetfire/4 e /5 ).
+# Tre marce non sincronizzate in prima, Hydra-Matic lento (B, stessa fonte). Il resto è grado C.
+versione = 1
+fascia = [350, 1100]
+rarita = 4
+km = [30000, 120000]
+
+[[difetto]]
+id = "sfera_incollata"
+nome = "MISCELA BLOCCATA"
+zona = "cofano"
+segno = "Il livello nel serbatoio del fluido non è sceso di un dito, e il cartellino dice che è lì da due anni."
+testo = "La sfera di non ritorno è incollata: il fluido non arriva, e la farfalla di sicurezza tiene la spinta quasi a zero."
+costo = 45
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.91", "motore.sovrapressione_bar * 0.45"]
+
+[[difetto]]
+id = "turbina_cotta"
+nome = "BOCCOLA TURBINA COTTA"
+zona = "prova"
+segno = "Spegnendo dopo una tirata, un fischio sottile scende per tre secondi e finisce con un raschio."
+testo = "L'olio si è carbonizzato nella boccola: la girante tocca la cassa. Colpa di chi spegne senza un minuto al minimo."
+costo = 130
+cambia = ["motore.potenza_hp * 0.91", "motore.ritardo_soffio_s * 1.90", "motore.soffio_giri * 1.25"]
+
+[[difetto]]
+id = "tappo_sfiatato"
+nome = "TAPPO CHE NON TIENE"
+zona = "sotto"
+segno = "Dalla bocchetta del serbatoietto esce un filo d'aria e sul longherone c'è una riga di sale bianco."
+testo = "La guarnizione sfiata già a due libbre: il fluido non ha pressione e il turbo resta a mezza forza."
+costo = 18
+cambia = ["motore.potenza_hp * 0.94", "motore.coppia_lbft * 0.93", "motore.sovrapressione_bar * 0.70"]
+
+[[difetto]]
+id = "testata_bucata"
+nome = "GUARNIZIONE BRUCIATA"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Due cilindri vicini, sul lato destro, segnano la stessa cifra e quella cifra è trenta libbre sotto le altre."
+testo = "Antigelo comune nell'alluminio, e la testata si è mangiata da dentro. Il fluido ha fatto il resto."
+costo = 140
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.92", "liquidi.radiatore * 0.82"]
+
+[[difetto]]
+id = "tamburi_ovali"
+nome = "FRENI OVALIZZATI"
+zona = "prova"
+segno = "Da sessanta miglia il pedale pulsa sotto la scarpa a ogni giro di ruota, e dopo la terza volta affonda."
+testo = "Centotrenta pollici di guarnizione non bastano: si sono surriscaldati e la ghisa si è deformata."
+costo = 62
+cambia = ["freni.decelerazione_g * 0.88", "freni.massa_ant_kg * 0.88"]
+
+[[difetto]]
+id = "bracci_dietro"
+nome = "BOCCOLE DEL PONTE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Alla luce della pila, fra i bracci e la scocca, il gommino nero è schiacciato a mezzaluna."
+testo = "Quattro bracci e otto gommini: con questi il ponte si sposta di lato appena arriva la coppia."
+costo = 40
+cambia = ["sospensioni_post.sterzata_rollio * 1.70", "gomme.coda * 0.95"]
+
+[[difetto]]
+id = "vano_ruota"
+nome = "FONDO DEL BAULE MARCIO"
+zona = "fuori"
+segno = "Sollevando il tappeto accanto alla scorta, vicino al passaruota destro si vede un puntino d'asfalto."
+testo = "L'acqua entra dalla guarnizione del lunotto e si raccoglie nel pozzo della ruota. Si taglia, si salda, si vernicia."
+costo = 95
+
+[[normale]]
+zona = "fuori"
+segno = "I finestrini abbassati non lasciano nessun montante fra la porta e il vetro di dietro."
+testo = "È un hardtop: il montante non c'è mai stato. Chi vuole la F-85 con il montante cerca una berlina."
+
+[[normale]]
+zona = "fuori"
+segno = "La fascia chiara lungo il fianco è di metallo e non di vernice, e ha l'aspetto opaco."
+testo = "Alluminio satinato in fabbrica. Lucidarlo con la pasta è il modo sicuro di rovinarlo."
+
+[[normale]]
+zona = "cofano"
+segno = "Sotto il cofano c'è una bottiglia con scritto Turbo-Rocket Fluid, mezza piena di liquido trasparente."
+testo = "È la miscela di acqua e metanolo: si rabbocca ogni due o tre pieni. Se manca, il motore si protegge da solo."
+
+[[normale]]
+zona = "cofano"
+segno = "Il carburatore è messo di lato ed è uno solo, con la bocca rivolta verso il parafango."
+testo = "Rochester RC a tiraggio laterale: aspira nella turbina, e la turbina spinge nel motore. Uno basta."
+
+[[normale]]
+zona = "sotto"
+segno = "Il basamento e le teste sono di metallo chiaro, e la calamita non ci si attacca."
+testo = "Tutto alluminio: il motore nudo pesa quanto due uomini robusti. Non è una riparazione, è un'idea della fabbrica."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla console c'è un orologio con una zona verde e una rossa che non segna né ore né litri."
+testo = "È il manometro del turbo: a sinistra il vuoto, a destra la spinta. Sta lì in basso, dove nessuno lo guarda."
+
+[[normale]]
+zona = "prova"
+segno = "Accelerando dal minimo passano quasi due secondi prima che la spinta arrivi, e poi arriva tutta."
+testo = "Il turbo deve prendere giri. Chi è abituato ai compressori a cinghia pensa a un guasto."
+
+[[annuncio]]
+chi = "dottore"
+testo = "OLDSMOBILE JETFIRE 1962. Turbo originale, manuale e bottiglia di fluido inclusi. Un solo proprietario, tranquillo."
+stato = [0.72, 0.95]
+storia = "Consegnata a Glendale con l'Hydra-Matic. Lui prescriveva riposo agli altri e al turbo non lo prescriveva mai."
+pezzi = { cambio = "HYDRA-MATIC ROTO" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Jetfire '62, turbo tolto e in uno scatolone. Quadricorpo Cutlass montato bene. Va, punto. Lo scatolone è vostro."
+stato = [0.55, 0.85]
+storia = "Conversione del '65 pagata dalla fabbrica: il primo proprietario aveva smesso di comprare la bottiglia."
+pezzi = { monoblocco = "215 CUTLASS" }
+prezzo = 520
+
+[[annuncio]]
+chi = "studente"
+testo = "F-85 Jetfire. Ha un turbo, dicono. Io non l'ho mai sentito. Vendo per tasse universitarie."
+stato = [0.30, 0.62]
+storia = "Tre anni nel parcheggio di un college a Pomona. Nessuno ha mai aperto il tappo del serbatoietto."
+prezzo = 390
+
+[[annuncio]]
+chi = "smanettone"
+testo = "JETFIRE molla dura e serbatoio doppio, 4 marce, 3,90. A Irwindale non ci credono, poi tacciono."
+stato = [0.45, 0.80]
+storia = "Quaranta sabati a Irwindale, con un quaderno di pressioni. L'ultima pagina è strappata."
+pezzi = { valvola = "MOLLA DA SEI E MEZZO", miscela = "DUE GALLONI", ponte = "3,90", differenziale = "ANTI-SPIN" }
+prezzo = 1090
+
+[[annuncio]]
+chi = "maestra"
+testo = "Oldsmobile rossa, 1962, due porte. Va forte per quello che serve a me. Ha una spia che non so spiegare."
+stato = [0.50, 0.82]
+storia = "Usata per andare a scuola a Oxnard, due miglia al giorno. La spia, dice, è accesa da Natale."
+colore = "rosso_garnet"

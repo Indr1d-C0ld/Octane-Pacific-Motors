@@ -237,13 +237,13 @@ TEST_CASE("autoscontro: comandi a caso in un recinto, nessuna esplode e nessuna 
     for (std::size_t n = 0; n < catalogo().size(); ++n)
         f.push_back(std::async(std::launch::async, [n]() -> std::string {
             const Scheda &s = catalogo()[n], &z = catalogo()[(n + 1) % catalogo().size()];
+            int colpi = 0;   // in tutto: con comandi a caso due auto piccole e poco potenti possono non incontrarsi, una volta su sei
             for (unsigned seme = 1; seme <= 6; ++seme) {
                 std::mt19937 caos(seme);
                 const auto caso = [&](double p, double q) { return p + (q - p) * (static_cast<double>(caos()) / 4294967296.0); };
                 Corpo a(s, -12, 0, 0, 60), b(z, 12, 0.5, 180, 60);
                 ContattoAuto k;
                 Comandi ca, cb;
-                int colpi = 0;
                 for (int i = 0; i < 240 * 30; ++i) {
                     if (i % 80 == 0)
                         for (Comandi* c : {&ca, &cb}) {
@@ -276,8 +276,8 @@ TEST_CASE("autoscontro: comandi a caso in un recinto, nessuna esplode e nessuna 
                     if (std::hypot(pa.x - pb.x, pa.y - pb.y) < 0.9)
                         return s.id + " attraversa, seme " + std::to_string(seme) + " passo " + std::to_string(i) + " distanza " + std::to_string(std::hypot(pa.x - pb.x, pa.y - pb.y));
                 }
-                if (colpi == 0) return s.id + " seme " + std::to_string(seme) + ": non si sono mai toccate";
             }
+            if (colpi == 0) return s.id + ": non si sono mai toccate";
             return {};
         }));
     for (auto& x : f) CHECK(x.get() == "");

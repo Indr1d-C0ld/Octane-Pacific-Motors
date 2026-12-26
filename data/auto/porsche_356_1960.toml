@@ -1,0 +1,138 @@
+[auto]
+nome = "356B Super 1600 Coupé"
+marca = "Porsche"
+allestimento = "coupé Reutter T5, motore 616/2 da 75 CV DIN, 4 marce sincronizzate"
+anno = 1960
+indice = 102
+
+[motore]
+sigla = "BOXER 1600 S TIPO 616/2"
+cilindrata_cc = 1582
+cilindri = 4
+compressione = 8.5
+potenza_hp = 88
+potenza_giri = 5000
+coppia_lbft = 102
+coppia_giri = 3700
+resa = 0.84
+inerzia_kgm2 = 0.11
+minimo_giri = 700
+massimo_giri = 5670
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.091, 1.765, 1.130, 0.815]
+retromarcia = 3.56
+ponte = 4.428
+rendimento = 0.93
+tempo_cambiata_s = 0.42
+frizione_nm = 180
+
+[telaio]
+massa_kg = 935
+carico_prova_kg = 113
+ripartizione_ant = 0.43
+passo_mm = 2100
+carreggiata_ant_mm = 1306
+carreggiata_post_mm = 1272
+baricentro_mm = 490
+lunghezza_mm = 4010
+larghezza_mm = 1670
+altezza_mm = 1330
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 11
+barra_n_mm = 4
+compressione_ns_m = 700
+estensione_ns_m = 1500
+corsa_mm = 80
+centro_rollio_mm = 20
+cedevolezza_gradi_kn = 0.22
+
+[sospensioni_post]
+schema = "oscillante"
+semiasse_mm = 560
+campanatura_gradi = 0.5
+molla_n_mm = 23
+compressione_ns_m = 900
+estensione_ns_m = 1900
+corsa_mm = 95
+
+[gomme]
+misura = "5.60-15"
+tipo = "tele incrociate"
+raggio_mm = 307
+carico_nominale_n = 3600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 15
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.65
+ripartizione_ant = 0.58
+massa_ant_kg = 6
+massa_post_kg = 5.5
+
+[aerodinamica]
+cx = 0.398
+area_m2 = 1.70
+portanza_ant = 0.08
+portanza_post = 0.20
+
+[sterzo]
+rapporto = 16
+angolo_massimo_gradi = 30
+
+[liquidi]
+serbatoio_l = 51.9
+acqua_l = 0
+olio_minimo_bar = 0.8
+olio_valvola_bar = 3.5
+
+[prove]
+da_0_a_60_s = 12.7
+quarto_miglio_s = 18.8
+quarto_miglio_mph = 73
+massima_mph = 105
+tempi_mph = [30, 40, 50, 60, 70, 80, 90]
+tempi_s = [4.1, 6.0, 8.6, 12.7, 17.3, 24.3, 32.3]
+
+[fonti]
+motore = "A 1.582 cc, 82,5 x 74, compressione 8,5, due Zenith 32 NDIX, 75 CV metrici DIN cioè 88 hp SAE a 5.000 giri: Sports Cars Illustrated, ottobre 1958, scansione su https://www.stuttcars.com/the-road-test-of-the-porsche-356b-hardtop-super-1600/ (il titolo della pagina dice 356B, ma è una 356A con lo stesso 1600 S). Per la B gli stessi numeri li dà Motor Sport 8/1962 (B, letto nell'estratto)"
+"motore.potenza_hp" = "A 88 hp SAE lordi, la cifra per gli americani: la scheda usa quella, come tutte le altre"
+"motore.coppia_lbft" = "C calcolata: la rivista dà 86 libbre-piede DIN a 3.700 giri (A); qui sono riportate al lordo con la stessa resa, 86 / 0,84 = 102, perché al volano ne tornino 86. Una cifra SAE del 1600 S non l'ho trovata"
+"motore.resa" = "C non tarata: è il rapporto fra i due numeri della casa, 75 CV metrici DIN cioè 74 hp, diviso 88 SAE. Il DIN si misura già con ventola, dinamo e marmitta"
+"motore.inerzia_kgm2" = "C stima: poco sopra il Maggiolino"
+"motore.minimo_giri" = "A fra 600 e 800, Sports Cars Illustrated 10/1958"
+"motore.massimo_giri" = "A la rivista cambiò a 5.500, il fondo del settore rosso, cioè al 97% di questo valore"
+trasmissione = "A 3,09 / 1,77 / 1,13 / 0,82, retromarcia 3,56 non sincronizzata, ponte 4,43: Sports Cars Illustrated, maggio 1960, prova della 356B 1600 e Super 90, scansione su https://www.stuttcars.com/road-research-report-porsche-356b-super-90/. Decimali da https://motor-car.net/porsche/item/27458-porsche-356-B (B). L'auto della prova del 1958 aveva la prima da 3,18"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima: sincronizzatori Porsche e leva più corta dal 1960, ma il rinvio arriva fino in coda"
+"trasmissione.frizione_nm" = "C stima: una volta e mezza la coppia netta. La rivista del 1958 la trovò indecisa nelle partenze"
+telaio = "A passo 82,7 pollici, carreggiate 51 e mezzo e 50, lunghezza 158: Sports Cars Illustrated 5/1960; i millimetri, larghezza e altezza comprese, da https://motor-car.net/porsche/item/27458-porsche-356-B (B)"
+"telaio.massa_kg" = "B 935 kg: motor-car.net e https://www.auto-motor-und-sport.de/marken-modelle/porsche/356/b/ (935-955). Sta fra i due pesi con il pieno di Sports Cars Illustrated 5/1960 (A): 1.970 libbre, 893 kg, la 1600 normale; 2.080, 943 kg, la Super 90. La Super di mezzo non fu pesata"
+"telaio.carico_prova_kg" = "A 2.310 libbre in prova, Sports Cars Illustrated 10/1958: 1.048 kg in tutto"
+"telaio.ripartizione_ant" = "A 57% sulle ruote motrici, Sports Cars Illustrated 5/1960; 43/57 anche in prova nel 1958"
+"telaio.baricentro_mm" = "C stima: motore boxer basso, tetto a 1.330"
+sospensioni_ant = "C tutto stimato. Che ci siano barre di torsione a lamelle, bracci longitudinali e barra antirollio è di grado A, Sports Cars Illustrated 10/1958; la molla è scelta per circa 1,2 oscillazioni al secondo"
+sospensioni_post = "C molla calcolata: barra di torsione tonda da 24 mm (B, https://supercarnostalgia.com/blog/porsche-356-b) lunga circa 63 cm, su un braccio di circa 42 (a memoria). Ammortizzatori, corsa, semiasse e campanatura stimati"
+gomme = "C coefficienti comuni alle tele incrociate, 0,85 / 0,87. Misura 5.60-15 di grado A, Sports Cars Illustrated 5/1960. L'auto del 1958 aveva le Michelin X"
+"gomme.raggio_mm" = "A ricavato: 19,8 miglia/h per 1.000 giri in quarta nel 1960 (305 mm), 20,0 nel 1958 (308)"
+freni = "C ripartizione e masse stimate. Tamburi d'alluminio alettati, due ceppi avvolgenti davanti e uno dietro, 124 pollici quadrati (A, Sports Cars Illustrated 10/1958)"
+"freni.decelerazione_g" = "B tarata sulle dieci frenate di fila da 60 miglia/h di Sports Cars Illustrated 10/1958, appena sotto il bloccaggio: 63% la prima, 61% l'ultima (A). I tamburi del 1960 hanno altre alette, trasversali: di quelli non c'è una misura"
+aerodinamica = "C portanze stimate"
+"aerodinamica.cx" = "B 0,398 per la 356B: https://motor-car.net/porsche/item/27458-porsche-356-B"
+"aerodinamica.area_m2" = "C 0,765 x larghezza x altezza, il valore comune alle carrozzerie tonde di fine anni Quaranta: la forma è del 1950"
+sterzo = "A ricavato: un giro e un terzo dal centro al fermo e 32 piedi di diametro di volta, Sports Cars Illustrated 5/1960, danno circa 30 gradi e 16 a uno"
+liquidi = "A serbatoio da 13,7 galloni, Sports Cars Illustrated 10/1958. Niente acqua: raffredda la ventola. Pressioni dell'olio: C, stima"
+prove = "A Sports Cars Illustrated, ottobre 1958, pagina 25: 356A Hardtop con lo stesso motore 1600 S, 2.310 libbre in prova, cambiate a 5.500 giri. Della 356B Super non ho trovato una prova con la tabella: la Super 90 di Sports Cars Illustrated 5/1960, più pesante (2.400 libbre in prova), si legge dal grafico in circa 19 s a 73; Autocar 15/4/1960 citerebbe 11,4 s da 0 a 60 (B, estratto di https://www.autocar.co.uk/node/75651). I 15,5 s e le 97 miglia/h che girano in rete non hanno una testata e non si usano"
+"prove.massima_mph" = "A media nei due sensi; 107 nel verso migliore. La casa e molti elenchi dicono 109-110"

@@ -1,0 +1,158 @@
+[auto]
+nome = "Toronado Deluxe"
+marca = "Oldsmobile"
+allestimento = "Deluxe 9687, 425 da 385 CV, Turbo-Hydramatic a catena, aria condizionata, radio AM-FM"
+anno = 1966
+indice = 104
+
+[motore]
+sigla = "V8 425 TORONADO ROCKET"
+cilindrata_cc = 6965
+cilindri = 8
+compressione = 10.5
+potenza_hp = 385
+potenza_giri = 4800
+coppia_lbft = 475
+coppia_giri = 3200
+resa = 0.64
+inerzia_kgm2 = 0.32
+minimo_giri = 550
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "automatico"
+trazione = "anteriore"
+rapporti = [2.48, 1.48, 1.00]
+retromarcia = 2.08
+ponte = 3.21
+rendimento = 0.90
+tempo_cambiata_s = 0.45
+stallo_giri = 2300
+moltiplicazione = 2.2
+cambiate_giri = [4500, 4800]
+
+[telaio]
+massa_kg = 2114
+carico_prova_kg = 141
+ripartizione_ant = 0.61
+passo_mm = 3023
+carreggiata_ant_mm = 1613
+carreggiata_post_mm = 1600
+baricentro_mm = 530
+lunghezza_mm = 5359
+larghezza_mm = 1994
+altezza_mm = 1341
+sbalzo_ant_mm = 1035
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 28.4
+barra_n_mm = 9.0
+compressione_ns_m = 1500
+estensione_ns_m = 3300
+corsa_mm = 85
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.17
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 27.5
+compressione_ns_m = 1150
+estensione_ns_m = 2700
+corsa_mm = 100
+centro_rollio_mm = 260
+
+[gomme]
+misura = "8.85-15"
+tipo = "Firestone TFD a tele incrociate, fianco rinforzato"
+raggio_mm = 352
+carico_nominale_n = 7200
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 195
+massa_ruota_kg = 27
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.78
+ripartizione_ant = 0.65
+massa_ant_kg = 8
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.14
+portanza_ant = 0.20
+portanza_post = 0.12
+
+[sterzo]
+rapporto = 17.8
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 90.8
+acqua_l = 16.6
+termostato_c = 82
+ebollizione_c = 121
+olio_minimo_bar = 1.1
+olio_valvola_bar = 3.1
+
+[prove]
+da_0_a_60_s = [8.6, 9.5]
+quarto_miglio_s = 16.7
+quarto_miglio_mph = 88
+massima_mph = [125, 135]
+frenata_60_piedi = 167
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [3.2, 4.9, 6.8, 8.9, 11.5, 14.5, 19.0, 26.0]
+
+[fonti]
+motore = "A Toronado Rocket V-8, 4,125 x 3,975 pollici, compressione 10,50, 385 CV (hp SAE lordi) a 4.800 giri, 475 libbre-piede a 3.200: fascicolo SPECS per i venditori Oldsmobile, ottobre 1965, https://over-drive-magazine.com/wp-content/uploads/2024/01/1966_Oldsmobile_SPECS_Oct_1965.pdf ; stessi numeri in Car Life 2/1966, https://over-drive-magazine.com/wp-content/uploads/2026/06/1966-02-CL-1966-Oldsmobile-Toronado-Test-1-5.pdf"
+"motore.resa" = "C tarata sul quarto di miglio e sull'uscita di Car and Driver 11/1965, 16,7 s a 88 miglia/h. Tre riscontri indipendenti: le tre letture della Tapley di Car Life (29% a 36 miglia/h, 17% a 54, 10% a 67) chiedono fra 0,53 e 0,64; Aaron Severson di Ate Up With Motor stima 250-270 CV netti, fra 0,65 e 0,70; la tabella dei valori comuni dà 0,65 per le auto di lusso piene di accessori. La 4-4-2 monta in officina lo stesso 425 a 0,80, che là è la regola comune e non è tarata: è un trapianto con cambio a mano, doppio scarico e senza condizionatore; qui ci sono condizionatore, pompe, cinghie e una marmitta di traverso"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore e il pignone della catena: poco sopra il 390 della Thunderbird"
+"motore.minimo_giri" = "C stima, in Drive; Car Life dà 850 giri per la messa in fase, in folle"
+"motore.massimo_giri" = "A linea rossa consigliata a 5.200 giri: Motor Trend 12/1965, https://over-drive-magazine.com/wp-content/uploads/2026/06/1965-12-MT-1966-Toronado-Cross-Country-Test-1-8.pdf ; è anche il limite d'uso di Car and Driver 11/1965"
+trasmissione = "A 2,48 / 1,48 / 1, retromarcia 2,08, rapporto finale 3,21: Car and Driver 11/1965, https://over-drive-magazine.com/wp-content/uploads/2026/06/1965-11-CD-1966-Olds-Toronado-Test-1-13.pdf"
+"trasmissione.moltiplicazione" = "A 2,20 allo stallo: Car Life 2/1966"
+"trasmissione.stallo_giri" = "B circa 2.300 giri con le palette dello statore nella posizione di spunto, da due terzi del gas in su, e circa 1.800 nell'altra: https://en.wikipedia.org/wiki/Super_Turbine_300 , che parla del cambio a due marce con lo stesso statore a passo variabile"
+"trasmissione.cambiate_giri" = "A 4.500 in seconda e 4.800 in terza, 47 e 83 miglia/h: Car Life 2/1966. Motor Trend passò alle stesse velocità, ma il suo contagiri segnava 5.000 e 5.100"
+"trasmissione.rendimento" = "C regola comune degli automatici, come il tempo di cambiata: la catena toglie qualcosa, ma non c'è una coppia ipoide"
+telaio = "A passo 119,0, carreggiate 63,5 e 63,0, lunghezza 211,0, larghezza 78,5, altezza 52,8 pollici: fascicolo SPECS, ottobre 1965, https://over-drive-magazine.com/wp-content/uploads/2024/01/1966_Oldsmobile_SPECS_Oct_1965.pdf"
+"telaio.massa_kg" = "A 4.660 libbre in ordine di marcia, Deluxe con condizionatore, radio AM-FM e cerchi cromati: Car Life 2/1966. Il fascicolo di fabbrica dà 4.366 di spedizione, Car and Driver 4.496 in ordine di marcia, Motor Trend 4.800 con sedile e vetri elettrici. La scheda AMA della Deluxe dice 4.551 senza condizionatore (letta da un collega: a me il documento non si apre), e torna"
+"telaio.carico_prova_kg" = "A 4.970 libbre in prova meno 4.660: Car Life 2/1966"
+"telaio.ripartizione_ant" = "A 61% davanti: Car Life 2/1966; Car and Driver 60,3"
+"telaio.baricentro_mm" = "C stima: più bassa della 4-4-2 di due centimetri, e il cambio sta accanto al motore invece che sotto il pavimento"
+"telaio.sbalzo_ant_mm" = "B misurato sul disegno in scala di Car and Driver 11/1965"
+sospensioni_ant = "A 162 libbre per pollice alla ruota, barra da 1,0 pollici, barre di torsione longitudinali: Car Life 2/1966 e Car and Driver 11/1965"
+"sospensioni_ant.barra_n_mm" = "C calcolo dal diametro della barra, in proporzione a quella della 4-4-2"
+"sospensioni_ant.compressione_ns_m" = "C stima, come l'estensione, la corsa, il centro di rollio e la cedevolezza"
+sospensioni_post = "A 157 libbre per pollice alla ruota, trave stampata su due balestre a foglia unica, quattro ammortizzatori di cui due orizzontali, nessuna barra: Car Life 2/1966 e Car and Driver 11/1965"
+"sospensioni_post.compressione_ns_m" = "C stima, come l'estensione, la corsa e il centro di rollio"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta (0,85 / 0,87). Con quelli delle sportive lo spunto guadagna appena due decimi e la frenata si allontana dalla rivista"
+"gomme.misura" = "A 8.85-15 su cerchi 15 x 6JK, 26 libbre: Car Life 2/1966"
+"gomme.tipo" = "A la TFD nacque per lei, con fianchi più rigidi e battistrada da trazione: Car and Driver 11/1965"
+"gomme.raggio_mm" = "A dalle 25,7 miglia/h per mille giri in terza di Car Life 2/1966 (25,67 per Car and Driver)"
+"gomme.rigidezza_n_mm" = "C stima, un po' sopra le altre tele incrociate per i fianchi rinforzati"
+"gomme.massa_ruota_kg" = "C stima"
+freni = "A tamburi autoregistranti di ghisa alettata da 11 pollici, larghi 2,75 davanti e 2,00 dietro, servofreno, nessuna valvola di ripartizione: Car Life 2/1966 e Car and Driver 11/1965"
+"freni.decelerazione_g" = "C a pedale pieno; il valore è scelto con la ripartizione perché da 60 miglia/h ci si fermi nei 167 piedi di Motor Trend 12/1965, che quindi non sono una verifica"
+"freni.ripartizione_ant" = "C stima dalla larghezza delle ganasce, 2,75 contro 2,00 pollici, che da sola dà il 58%, e dalla frenata di Motor Trend. Con il valore comune, 0,60, servono 181 piedi: bloccano prima le ruote dietro, il difetto che le riviste rimproverarono a quest'auto"
+"freni.massa_ant_kg" = "C come quella di dietro. Volutamente bassa per dei tamburi da 11 pollici: due frenate da 80 miglia/h bastarono a Car Life per scendere da 18 a 12 piedi al secondo quadrato"
+aerodinamica = "C portanze stimate"
+"aerodinamica.area_m2" = "A 23,0 piedi quadrati: Car Life 2/1966"
+"aerodinamica.cx" = "C valore comune delle Oldsmobile del gioco. Le 210 libbre di resistenza totale a 60 miglia/h di Car Life 2/1966 darebbero 0,70, ma comprendono la trasmissione trascinata, che qui è già nel rendimento: con 0,70 la punta scende a 118 miglia/h, sotto tutte le prove"
+sterzo = "A 17,8:1 in tutto, 3,4 giri da un estremo all'altro, servosterzo di serie: Car Life 2/1966; angolo stimato (C)"
+liquidi = "A serbatoio da 24 galloni, acqua 17,5 quarti: fascicolo SPECS, ottobre 1965. Tappo da 15 libbre, olio fra 30 e 45 libbre a 1.900 giri: Car Life 2/1966"
+"liquidi.serbatoio_l" = "A 24 galloni di listino; a Motor Trend, rimasta a secco nello Utah, ne entrarono 22,7"
+"liquidi.termostato_c" = "C lo stesso della 4-4-2, 180 gradi Fahrenheit"
+"liquidi.olio_minimo_bar" = "C stima"
+prove = "A quattro prove di quattro auto; per il quarto vale Car and Driver 11/1965, un'auto di preserie da 4.496 libbre in ordine di marcia e 4.542 in prova: 8,6 s, 16,7 s a 88 miglia/h. Car Life 2/1966: 8,9 s, 17,8 s a 86 miglia/h, ma i suoi stessi parziali danno circa 16,4 s: quel tempo non si usa. Motor Trend 12/1965, due a bordo: 9,5 s, 17,2 s a 82. Cars 9/1966, 5.000 libbre: 9,0 s, 17,9 s a 85 ( https://over-drive-magazine.com/wp-content/uploads/2026/06/1966-09-HPC-1966-Toronado-versus-Riviera-Test-1-8.pdf ). I 7,5 s e i 16,4 s a 93 miglia/h che girano in rete non stanno in nessuna delle quattro e non si usano"
+"prove.massima_mph" = "A 125 per Cars 9/1966; 135 per Car Life, a 5.200 giri, e 133 per Car and Driver, che la dichiara stimata: le ultime due sembrano calcolate. Motor Trend lesse 114 a 5.000 giri"
+"prove.frenata_60_piedi" = "A Motor Trend 12/1965"
+"prove.tempi_s" = "A Car Life 2/1966, tabella"
