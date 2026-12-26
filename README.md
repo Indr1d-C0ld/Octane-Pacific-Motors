@@ -55,7 +55,7 @@ La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/shar
 
 1. Nel **garage** le frecce scelgono, **Invio** conferma, **Esc** torna indietro. In basso ci sono le attività.
 2. Vai in **STRADA**: frecce o WASD per guidare, **V** per cambiare vista, **F1** per gli aiuti. È il modo più tranquillo di conoscere la Mustang.
-3. Entra in **PISTA** e sfida Dick, il più lento. Tieni il gas, aspetta il verde. Chi parte prima ha perso.
+3. Entra in **PISTA** e sfida Dick, fra i più lenti. Tieni il gas, aspetta il verde. Chi parte prima ha perso.
 4. Con la borsa vai in **OFFICINA**: la lavagna misura ogni pezzo prima che tu lo compri. Al **BANCO** si regolano anticipo, getti e valvole, gratis.
 5. Il lunedì e il giovedì apri il **GIORNALE**: c'è sempre un'auto che sembra un affare.
 
@@ -73,7 +73,7 @@ Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le alt
 
 ![La Cabriolet del 1940 di tre quarti in officina, mentre si prova la capote Carson](docs/img/garage_officina_capote.png)
 
-- **Quarantasei officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford, l'overdrive della Bel Air, le sospensioni ad aria della Impala, la pulsantiera della Belvedere, il kit Royal Bobcat della GTO, la testa Wayne a dodici luci della Styleline, il compressore Italmeccanica della Oldsmobile, le orecchie di elefante della Corvette del '56, i mozzi a cinque dadi che servono alla Falcon per avere un V8, le gobbe da aprire della Chevelle, le barre sulle torri della Shelby, gli Stromberg in fila della Monterey, il cofano a rovescio della Fairlane, il compressore di fabbrica della Thunderbird, la pulsantiera e la Ram Induction della Polara, le balestre a una foglia da domare della Camaro, i fari a depressione della Cougar, le balestre da carico della De Luxe del 1940, il PowerFlite da indurire della Lancer, i carburatori codice M della Thunderbird del '61, i collettori corti incrociati della Savoy, le prese d'aria nel paraurti della 4-4-2, gli scarichi laterali della Corvette del '68, i V8 che Wally monta agli altri e che entrano anche nella Silver Streak, il quattro marce da mettere al posto del Fordomatic della Victoria, il Super Marauder della Monterey del '60, il distributore Rochester della Corvette del '61, i 427 da superovale della Torino, le teste Ram Air della Firebird, il GMC 270 da camion e le ginocchia Dubonnet da rifare della Chevrolet del '38, il compressore GMC sul muso della Victoria del '51, il kit M-260 della Mercury del '56, i due quadricorpi incrociati della Fury, le torri da tagliare per far entrare il 427 nella Fairlane del '64, le trombe Hilborn della Galaxie, i perni fuso da rifare della Master 85, i secondari del quadricorpo da regolare e i cuscini d'aria nelle molle della Super 88, la traversa a K da rinforzare della Valiant V-100, il telaio da chiudere a X della Cabriolet. In tutto 980 gruppi e 3.610 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
+- **Cinquantadue officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford, l'overdrive della Bel Air, le sospensioni ad aria della Impala, la pulsantiera della Belvedere, il kit Royal Bobcat della GTO, la testa Wayne a dodici luci della Styleline, il compressore Italmeccanica della Oldsmobile, le orecchie di elefante della Corvette del '56, i mozzi a cinque dadi che servono alla Falcon per avere un V8, le gobbe da aprire della Chevelle, le barre sulle torri della Shelby, gli Stromberg in fila della Monterey, il cofano a rovescio della Fairlane, il compressore di fabbrica della Thunderbird, la pulsantiera e la Ram Induction della Polara, le balestre a una foglia da domare della Camaro, i fari a depressione della Cougar, le balestre da carico della De Luxe del 1940, il PowerFlite da indurire della Lancer, i carburatori codice M della Thunderbird del '61, i collettori corti incrociati della Savoy, le prese d'aria nel paraurti della 4-4-2, gli scarichi laterali della Corvette del '68, i V8 che Wally monta agli altri e che entrano anche nella Silver Streak, il quattro marce da mettere al posto del Fordomatic della Victoria, il Super Marauder della Monterey del '60, il distributore Rochester della Corvette del '61, i 427 da superovale della Torino, le teste Ram Air della Firebird, il GMC 270 da camion e le ginocchia Dubonnet da rifare della Chevrolet del '38, il compressore GMC sul muso della Victoria del '51, il kit M-260 della Mercury del '56, i due quadricorpi incrociati della Fury, le torri da tagliare per far entrare il 427 nella Fairlane del '64, le trombe Hilborn della Galaxie, i perni fuso da rifare della Master 85, i secondari del quadricorpo da regolare e i cuscini d'aria nelle molle della Super 88, la traversa a K da rinforzare della Valiant V-100, il telaio da chiudere a X della Cabriolet. In tutto 980 gruppi e 3.610 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
 - **Ogni pezzo cambia la scheda tecnica**, e il nucleo simula l'auto che ne esce.
 - **Si regola con le mani.** Anticipo, getti, candele, valvole, convergenza, pressioni e altro ancora: gratis, quante volte si vuole. Il punto giusto si sposta con i pezzi montati, e al banco si legge quanta potenza si lascia per strada. Chi non ha tempo paga uno specialista.
 - **Si consuma.** Olio, candele, filtro, frizione, gomme, freni e boccole hanno una durata; un pezzo stanco toglie qualcosa ma non lascia mai a piedi.
@@ -154,6 +154,7 @@ Alla Pacific Dragstrip si sfidano cinquantatré rivali sul quarto di miglio, opp
 
 | Rivale | Auto | Quarto di miglio | Borsa |
 |---|---|---|---|
+| Greta | Volkswagen Maggiolino 1963, con la testa spianata e i quattro tubi | 21,2 s a 98 km/h | $35 |
 | Dick | Styleline 1949, con due carburatori e coda bassa | 20,1 s a 109 km/h | $40 |
 | Milo | Plymouth Valiant V-200 1961 | 19,6 s a 110 km/h | $50 |
 | Hank | Chevrolet Master 85 1940, con due Zenith e il campionario a bordo | 19,4 s a 112 km/h | $51 |
@@ -165,18 +166,23 @@ Alla Pacific Dragstrip si sfidano cinquantatré rivali sul quarto di miglio, opp
 | Robert | Falcon Futura 1963, con il sei della Fairlane | 17,9 s a 121 km/h | $60 |
 | John | Oldsmobile 88 1949, ritoccata | 17,9 s a 121 km/h | $65 |
 | Steve | Mercury Custom 1956, tenuta a libretto | 17,7 s a 126 km/h | $67 |
+| Otto | Porsche 356B Super 1960, con il motore del Super 90 | 17,6 s a 125 km/h | $68 |
 | Eddie | Fairlane 500 1957, con il cambio registrato | 17,5 s a 130 km/h | $70 |
+| Amos | Bronco Wagon 1966, con il quadricorpo e il ponte corto | 17,4 s a 124 km/h | $70 |
 | Betty | Monterey 1960, con il doppio scarico | 17,3 s a 133 km/h | $71 |
 | Otis | Oldsmobile Super 88 1952, con le quattro bocche registrate | 17,2 s a 129 km/h | $72 |
 | Jeb | De Luxe 1940, con il V8 Cadillac da ambulanza | 17,1 s a 133 km/h | $73 |
 | Mitch | Fury 1962, con il doppio scarico e le gomme della Sport Fury | 17,0 s a 133 km/h | $74 |
+| Dottie | Mini Cooper S 1965, da rally | 16,9 s a 130 km/h | $75 |
 | Dora | Ford V8 Tudor 1932, preparata | 16,8 s a 134 km/h | $75 |
 | Butch | Bel Air 1955, preparata | 16,6 s a 132 km/h | $80 |
 | Spike | Valiant V-100 1963, con la Hyper Pak sul sei da 225 | 16,5 s a 136 km/h | $85 |
 | Biff | Impala 1958, con tre carburatori | 16,4 s a 141 km/h | $90 |
+| Fergus | Jetfire 1962, con la molla dura e due galloni di miscela | 16,2 s a 141 km/h | $95 |
 | Juan | Thunderbird 1961, con tre Holley | 16,1 s a 142 km/h | $95 |
 | Erica | Fairlane Victoria 1955, con il quattro marce | 15,9 s a 139 km/h | $98 |
 | Luna | Mustang Fastback 1965, ponte corto e collettore Cobra | 15,8 s a 147 km/h | $100 |
+| Madge | Toronado 1966, con il 455 W-34 | 15,7 s a 145 km/h | $112 |
 | Frank | Belvedere 1958, preparata | 15,6 s a 151 km/h | $115 |
 | George | Chevrolet Cabriolet 1940, con un V8 283 di cui non parla | 15,4 s a 141 km/h | $117 |
 | Bill | Thunderbird 1957, con il kit da 285 cavalli | 15,4 s a 145 km/h | $120 |
@@ -206,6 +212,7 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 
 | Auto | In pista | Al banco prova |
 |---|---|---|
+| Volkswagen Maggiolino 1963 | 22,2 s | 22,7 s |
 | Ford V8 Tudor 1932 | 21,9 s | 22,3 s |
 | Chevrolet Special De Luxe Cabriolet 1940 | 21,6 s | 21,9 s |
 | Chevrolet Master 85 1940 | 21,0 s | 21,4 s |
@@ -220,9 +227,12 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 | Fairlane Victoria 1955, automatica | 19,1 s | 19,4 s |
 | Monterey 1954, con la sovramarcia | 18,3 s | 18,5 s |
 | Oldsmobile 88 1949, automatica a quattro marce | 18,3 s | 18,5 s |
+| Porsche 356B Super 1960 | 18,3 s | 18,5 s |
 | Plymouth Valiant V-100 1963 | 18,2 s | 18,5 s |
 | Monterey 1960, automatica | 18,1 s | 18,3 s |
+| Ford Bronco Wagon 1966 | 17,9 s | 18,1 s |
 | Oldsmobile Super 88 1952, automatica a quattro marce | 17,8 s | 17,9 s |
+| Mini Cooper S 1965 | 17,7 s | 18,1 s |
 | Fairlane 500 1957, automatica | 17,6 s | 17,9 s |
 | Impala 1958, automatica a due marce | 17,4 s | 17,7 s |
 | Bel Air 1955 | 17,4 s | 17,6 s |
@@ -230,6 +240,8 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 | Imperial Crown 1961 | 17,2 s | 17,3 s |
 | Fury 1962, automatica | 17,2 s | 17,5 s |
 | Thunderbird 1961, automatica | 17,1 s | 17,3 s |
+| Oldsmobile Jetfire 1962 | 16,6 s | 16,8 s |
+| Oldsmobile Toronado 1966, automatica | 16,5 s | 16,7 s |
 | Thunderbird 1957 | 16,4 s | 16,6 s |
 | Deuce Coupe 1932 | 16,0 s | 16,3 s |
 | Belvedere 1958 | 16,0 s | 16,0 s |
