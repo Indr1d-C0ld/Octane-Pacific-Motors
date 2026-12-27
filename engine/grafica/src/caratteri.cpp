@@ -1,4 +1,5 @@
 #include "grafica/caratteri.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -28,7 +29,7 @@ std::vector<char32_t> decodifica_utf8(std::string_view s) {
 }
 
 Carattere Carattere::carica(const std::string& percorso) {
-    std::ifstream f(percorso, std::ios::binary);
+    std::ifstream f(dato(percorso), std::ios::binary);
     if (!f) throw std::runtime_error("impossibile aprire " + percorso);
     const std::vector<std::uint8_t> b{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
     std::size_t p = 0;
@@ -105,13 +106,17 @@ int Carattere::avanzamento(char32_t c) const {
     return g ? g->w + spaziatura_ : spazio_;
 }
 
-int Carattere::misura(std::string_view testo) const {
+int Carattere::misura(std::string_view scritto) const { return ci_sono_frasi() ? misura_com_e(tradotta(std::string(scritto))) : misura_com_e(scritto); }
+
+int Carattere::misura_com_e(std::string_view testo) const {
     int w = 0;
     for (const char32_t c : decodifica_utf8(testo)) w += avanzamento(c);
     return testo.empty() || monospazio_ ? w : w - spaziatura_;
 }
 
-Carattere::Ingombro Carattere::ingombro(std::string_view testo) const {
+Carattere::Ingombro Carattere::ingombro(std::string_view scritto) const {
+    const std::string altra = ci_sono_frasi() ? tradotta(std::string(scritto)) : std::string{};
+    const std::string_view testo = altra.empty() ? scritto : std::string_view(altra);
     int x = 0, x0 = 0, x1 = -1, y0 = 0, y1 = -1;
     for (const char32_t c : decodifica_utf8(testo)) {
         if (c != U' ')
@@ -131,8 +136,10 @@ Carattere::Ingombro Carattere::ingombro(std::string_view testo) const {
     return {x0, y0, x1 - x0 + 1, y1 - y0 + 1};
 }
 
-int Carattere::disegna(Tela& t, int x, int y, std::string_view testo, std::uint8_t colore, Allinea a,
+int Carattere::disegna(Tela& t, int x, int y, std::string_view scritto, std::uint8_t colore, Allinea a,
                        std::optional<std::uint8_t> ombra) const {
+    const std::string altra = ci_sono_frasi() ? tradotta(std::string(scritto)) : std::string{};
+    const std::string_view testo = altra.empty() ? scritto : std::string_view(altra);
     if (a == Allinea::destra) x -= misura(testo);
     else if (a == Allinea::centro) x -= misura(testo) / 2;
     for (const char32_t c : decodifica_utf8(testo)) {

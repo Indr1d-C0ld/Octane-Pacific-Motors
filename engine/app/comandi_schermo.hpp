@@ -104,7 +104,7 @@ private:
 
 class Pausa {
 public:
-    enum class Voce { riprendi, vista, aiuti, strumenti, soccorso, suono, comandi, esci };
+    enum class Voce { riprendi, vista, aiuti, strumenti, soccorso, suono, comandi, impostazioni, esci };
     explicit Pausa(bool pista);
     std::optional<Voce> premi(const Lettore& l);                         // la voce scelta in questo quadro
     std::optional<Voce> clicca(int x, int y);

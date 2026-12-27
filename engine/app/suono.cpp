@@ -24,9 +24,9 @@ void Sintesi::ricevi(const QuadroSonoro& q) {
     arrivato_ = q;
 }
 
-void Sintesi::volume(double v) {
+void Sintesi::volumi(const Volumi& v) {
     const std::lock_guard<std::mutex> chiave(serratura_);
-    volume_ = v;
+    volumi_ = v;
 }
 
 float Sintesi::caso() {
@@ -47,7 +47,7 @@ float Sintesi::Tubo::passa(float x, float lungo, float ritorno, float k) {
     return p2 - dc;
 }
 
-void Sintesi::motore(Motore& m, const SuonoAuto& a, float& sinistra, float& destra) {
+void Sintesi::motore(Motore& m, const SuonoAuto& a, float quanto_scarico, float quanto_soffio, float& sinistra, float& destra) {
     const bool gira = a.omega > 8;
     m.volume = verso(m.volume, static_cast<float>(a.volume), 0.03f), m.lato = verso(m.lato, static_cast<float>(a.lato), 0.05f), m.altezza = verso(m.altezza, static_cast<float>(a.altezza), 0.05f);
     m.dentro = verso(m.dentro, a.dentro ? 1.0f : 0.0f, 0.02f), m.gomme = verso(m.gomme, static_cast<float>(a.gomme), 0.06f);
@@ -85,29 +85,29 @@ void Sintesi::motore(Motore& m, const SuonoAuto& a, float& sinistra, float& dest
         float fuori;
         if (sc.uno) fuori = 0.80f * m.tubi[0].passa(pressione[0], sc.lungo * 0.80f, sc.ritorno, k) + 0.62f * m.tubi[1].passa(pressione[1], sc.lungo * 1.28f, sc.ritorno, k);   // un tubo solo: la bancata lontana arriva dopo
         else fuori = 0.66f * (m.tubi[0].passa(pressione[0], sc.lungo, sc.ritorno, k) + m.tubi[1].passa(pressione[1], sc.lungo * 1.07f, sc.ritorno, k));
-        fuori *= sc.forza * (0.86f + 0.03f * static_cast<float>(a.voce.litri));
+        fuori *= quanto_scarico * sc.forza * (0.86f + 0.03f * static_cast<float>(a.voce.litri));
         // l'aspirazione: il fruscio dell'aria che pulsa a ogni valvola, e il fischio dei lobi se c'è un compressore
         const float batte = 0.5f + 0.5f * static_cast<float>(std::sin(DUE_PI * m.fase * n));
         m.aspira1 += (ruvido - m.aspira1) * taglio_a(900 + 1500 * regime), m.aspira2 += (m.aspira1 - m.aspira2) * 0.06f;
-        fuori += (m.aspira1 - m.aspira2) * batte * carico * (0.05f + 0.16f * regime);
+        fuori += quanto_soffio * (m.aspira1 - m.aspira2) * batte * carico * (0.05f + 0.16f * regime);
         if (a.voce.compressore) {
             m.fischio += w / DUE_PI * 1.9 * 6 * static_cast<double>(DT), m.fischio -= std::floor(m.fischio);
             const float f = static_cast<float>(m.fischio * DUE_PI);
-            fuori += (0.6f * std::sin(f) + 0.28f * std::sin(2 * f + 0.7f) + 0.12f * std::sin(3 * f)) * (0.03f + 0.10f * carico) * (0.25f + 0.75f * regime);
+            fuori += quanto_soffio * (0.6f * std::sin(f) + 0.28f * std::sin(2 * f + 0.7f) + 0.12f * std::sin(3 * f)) * (0.03f + 0.10f * carico) * (0.25f + 0.75f * regime);
         }
         if (a.voce.aria) {                      // la ventola gira quasi al doppio dell'albero, e la lamiera delle alette la fa sentire
             m.pale += w / DUE_PI * 1.8 * 14 * static_cast<double>(DT), m.pale -= std::floor(m.pale);
             const float f = static_cast<float>(m.pale * DUE_PI);
-            fuori += (0.7f * std::sin(f) + 0.3f * std::sin(2 * f + 0.4f) + 0.8f * ruvido * batte) * 0.045f * regime * regime + ruvido * batte * 0.012f;
+            fuori += quanto_soffio * ((0.7f * std::sin(f) + 0.3f * std::sin(2 * f + 0.4f) + 0.8f * ruvido * batte) * 0.045f * regime * regime + ruvido * batte * 0.012f);
         }
         m.turbina = verso(m.turbina, static_cast<float>(a.turbina), 0.05f);
         if (m.turbina > 0.01f) {                // la turbina ha i suoi giri: sale di tono con la pressione, non con il motore
             m.sibilo += (2100 + 4300 * static_cast<double>(m.turbina)) * static_cast<double>(DT), m.sibilo -= std::floor(m.sibilo);
-            fuori += std::sin(static_cast<float>(m.sibilo * DUE_PI)) * 0.035f * m.turbina * (0.3f + 0.7f * carico);
+            fuori += quanto_soffio * std::sin(static_cast<float>(m.sibilo * DUE_PI)) * 0.035f * m.turbina * (0.3f + 0.7f * carico);
         }
         // la distribuzione: un ticchettio secco, che si sente solo piano
         const float tic = static_cast<float>(m.fase * n * 2) - std::floor(static_cast<float>(m.fase * n * 2));
-        fuori += ruvido * std::exp(-tic * 26) * 0.020f;
+        fuori += quanto_scarico * ruvido * std::exp(-tic * 26) * 0.020f;
         // da dentro lo scarico è lontano e la lamiera tiene i bassi
         m.cassa1 += (fuori - m.cassa1) * taglio_a(520), m.cassa2 += (m.cassa1 - m.cassa2) * taglio_a(1100);
         suono = fuori * (1 - m.dentro) + (1.25f * m.cassa2 + 0.10f * fuori) * m.dentro;
@@ -119,7 +119,7 @@ void Sintesi::motore(Motore& m, const SuonoAuto& a, float& sinistra, float& dest
         const float forza = caso() * 0.55f + 0.45f * (static_cast<float>(m.stride) * 2 - 1), r = 0.988f, c = 2 * r * std::cos(6.2831853f * hz * DT);
         const float y = forza * 0.030f + c * m.r1 - r * r * m.r2;
         m.r2 = m.r1, m.r1 = y;
-        suono += y * m.gomme * (m.dentro > 0.5f ? 0.13f : 0.24f);
+        suono += vol_.gomme * y * m.gomme * (m.dentro > 0.5f ? 0.13f : 0.24f);
     }
     suono *= m.volume;
     const float l = std::clamp(m.lato, -1.0f, 1.0f) * 0.7f;
@@ -127,10 +127,9 @@ void Sintesi::motore(Motore& m, const SuonoAuto& a, float& sinistra, float& dest
 }
 
 void Sintesi::suona(float* stereo, int coppie) {
-    double volume;
     {
         const std::lock_guard<std::mutex> chiave(serratura_);
-        q_ = arrivato_, volume = volume_;
+        q_ = arrivato_, vol_ = volumi_;
     }
     if (primo_) urti_ = q_.urti, rintocchi_ = q_.rintocchi, primo_ = false;
     if (q_.rintocchi > rintocchi_) campana_ = 0;
@@ -140,25 +139,25 @@ void Sintesi::suona(float* stereo, int coppie) {
     const float v = static_cast<float>(q_.vento);
     for (int i = 0; i < coppie; ++i) {
         float s = 0, d = 0;
-        for (std::size_t k = 0; k < 2; ++k) motore(motori_[k], q_.auto_[k], s, d);
+        for (std::size_t k = 0; k < 2; ++k) motore(motori_[k], q_.auto_[k], k ? vol_.rivale : vol_.motore, k ? vol_.rivale : vol_.soffio, s, d);
         const float r1 = caso(), r2 = caso();
         vento_ = verso(vento_, std::min(1.0f, v * v / 2600.0f), 0.1f), livello_folla_ = verso(livello_folla_, static_cast<float>(q_.folla), 0.35f), livello_mare_ = verso(livello_mare_, static_cast<float>(q_.mare), 0.5f);
         vento1_ += (r1 - vento1_) * taglio_a(240 + 700 * vento_), vento2_ += (r2 - vento2_) * taglio_a(240 + 700 * vento_);
-        s += vento1_ * vento_ * 0.40f, d += vento2_ * vento_ * 0.40f;
+        s += vento1_ * vento_ * 0.40f * vol_.vento, d += vento2_ * vento_ * 0.40f * vol_.vento;
         // la folla: voci, cioè rumore fra 350 e 1500 Hz che sale e scende per conto suo
         onda_ += 0.11 * static_cast<double>(DT), onda_ -= std::floor(onda_);
         const float o = static_cast<float>(onda_ * DUE_PI), respiro = 0.75f + 0.25f * std::sin(o * 3) * std::sin(o * 7 + 1);
         folla1_ += (r1 - folla1_) * taglio_a(1500), folla2_ += (folla1_ - folla2_) * taglio_a(1700), folla3_ += (folla2_ - folla3_) * taglio_a(350);
-        const float urla = (folla2_ - folla3_) * livello_folla_ * livello_folla_ * respiro * 0.55f;
-        s += urla, d += urla * 0.8f + (r2 * 0.02f) * livello_folla_ * livello_folla_;
+        const float urla = (folla2_ - folla3_) * livello_folla_ * livello_folla_ * respiro * 0.55f * vol_.folla;
+        s += urla, d += urla * 0.8f + (r2 * 0.02f) * livello_folla_ * livello_folla_ * vol_.folla;
         // il mare sotto il piazzale: un'onda ogni nove secondi
         const float frangia = 0.35f + 0.65f * std::pow(0.5f + 0.5f * std::sin(o), 3.0f);
         mare1_ += (r1 - mare1_) * taglio_a(500 + 900 * frangia), mare2_ += (r2 - mare2_) * taglio_a(420 + 800 * frangia);
-        s += mare1_ * livello_mare_ * frangia * 0.16f, d += mare2_ * livello_mare_ * frangia * 0.16f;
+        s += mare1_ * livello_mare_ * frangia * 0.16f * vol_.mare, d += mare2_ * livello_mare_ * frangia * 0.16f * vol_.mare;
         if (botto_ > 1e-4f) {                   // l'urto: un tonfo che scende e la lamiera che si piega
             tonfo_ += static_cast<double>(DT) * (48 + 60 * static_cast<double>(botto_));
             const float b = std::sin(static_cast<float>(tonfo_ * DUE_PI)) * botto_ * 0.8f + r1 * ferro_ * ferro_ * 0.9f;
-            s += b, d += b;
+            s += b * vol_.urti, d += b * vol_.urti;
             botto_ *= 1 - DT / 0.16f, ferro_ *= 1 - DT / 0.07f;
         }
         if (campana_ < 1.8) {                   // il campanello del juke-box: quattro note che salgono, con l'armonica della barra di metallo
@@ -169,10 +168,11 @@ void Sintesi::suona(float* stereo, int coppie) {
                     const float w = q * NOTE[k] * static_cast<float>(DUE_PI);
                     c += (std::sin(w) + 0.32f * std::sin(w * 2.756f) * std::exp(-q * 9)) * std::exp(-q * (k == 3 ? 3.2f : 6.0f)) * std::min(1.0f, q * 400);
                 }
-            s += c * 0.075f, d += c * 0.075f, campana_ += static_cast<double>(DT);
+            s += c * 0.075f * vol_.campanello, d += c * 0.075f * vol_.campanello, campana_ += static_cast<double>(DT);
         }
         // oltre metà corsa il fonico abbassa piano: due motori aperti restano forti senza squadrarsi. La tangente ferma solo i colpi secchi
-        const float g = static_cast<float>(volume) * 1.05f, ora = std::max(std::abs(s), std::abs(d)) * g;
+        if (!vol_.stereo) s = d = 0.5f * (s + d);
+        const float g = static_cast<float>(VOLUME) * vol_.generale * 1.05f, ora = std::max(std::abs(s), std::abs(d)) * g;
         livello_ = verso(livello_, ora, ora > livello_ ? 0.004f : 0.35f);
         const float mano = livello_ > 0.5f ? (0.5f + 0.35f * (livello_ - 0.5f)) / livello_ : 1.0f;
         stereo[2 * i] = std::tanh(s * g * mano), stereo[2 * i + 1] = std::tanh(d * g * mano);

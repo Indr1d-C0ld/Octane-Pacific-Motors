@@ -6,6 +6,7 @@
 
 #include "garage.hpp"
 #include "scritte.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
@@ -52,7 +53,7 @@ void Garage::guarda_mia(int quale) {
 const Immagine& Garage::luogo(const std::string& nome) {
     if (const auto q = luoghi_.find(nome); q != luoghi_.end()) return q->second;
     const std::string p = DATI + "/sprite/usato/" + nome + ".png";
-    return luoghi_[nome] = std::filesystem::exists(p) ? Immagine::png(p) : piazzale_;   // una mod può aggiungere un luogo senza disegnarlo
+    return luoghi_[nome] = c_e_dato(p) ? Immagine::png(p) : piazzale_;   // una mod può aggiungere un luogo senza disegnarlo
 }
 
 bool Garage::visita(int quale) {
@@ -129,7 +130,7 @@ void Garage::premi_mie(int oriz, int vert, Tasto t) {
     if (voce_mia_ == PUBBLICA || sul_giornale) {   // un annuncio già uscito si corregge gratis
         const bool togli = voce_mia_ == PUBBLICA && sul_giornale;
         const Conto c = partita_.metti_in_vendita(quale, togli ? 0 : chiedo_, dichiaro_);
-        if (c == Conto::pochi_soldi) return avvisa("L'INSERZIONE COSTA " + soldi(Partita::INSERZIONE), true);
+        if (c == Conto::pochi_soldi) return avvisa("L'INSERZIONE COSTA " + soldi(economia().inserzione), true);
         if (voce_mia_ == PUBBLICA) avvisa(togli ? "ANNUNCIO TOLTO" : "ANNUNCIO SUL GIORNALE: LE OFFERTE ARRIVANO NEI PROSSIMI GIORNI", false);
         ospite_->vendita = partita_.rimessa[quale].vendita, partita_.salva();
     }
@@ -144,7 +145,7 @@ void Garage::premi_visita(int lato, int oriz, int vert, Tasto t) {
     if (zona_ < ZONE) q.viste |= 1 << zona_;
     if (zona_ == AMICO && t == Tasto::conferma) {
         const Conto c = partita_.chiama_amico(a);
-        if (c == Conto::pochi_soldi) return avvisa("DORA VUOLE " + soldi(Partita::AMICO) + " PER IL DISTURBO", true);
+        if (c == Conto::pochi_soldi) return avvisa("DORA VUOLE " + soldi(economia().amico) + " PER IL DISTURBO", true);
         if (c == Conto::gia_cosi) return avvisa("DORA HA GIÀ GUARDATO TUTTO", false);
         if (q.amico >= 0) zona_ = static_cast<int>(a.segni[static_cast<std::size_t>(q.amico)].zona), avvisa("DORA: «QUESTO. QUESTO NON MI PIACE PER NIENTE»", false);
         else avvisa("DORA: «PER ME VA BENE COSÌ COM'È»", false);
@@ -338,9 +339,9 @@ void Garage::disegna_mie(Tela& t) {
     struct Riga { std::string nome, cosa; std::uint8_t tono; bool gira; };
     const Riga r[] = {{"AUTO", grande_scritto(e.tipo->modello.nome) + "   " + n, tinta::AVORIO, true}, {"CHIEDI", soldi(chiedo_) + (chiedo_ > vale * 1.25 ? "   TANTO" : chiedo_ < vale * 0.85 ? "   POCO" : ""), chiedo_ > vale * 1.25 ? tinta::ARANCIO : tinta::AVORIO, true},
         {"DIFETTI", e.guasti_noti() == 0 ? "NESSUNO DA DICHIARARE" : dichiaro_ ? "LI DICI" : "STAI ZITTO, E SPERI", dichiaro_ || !e.guasti_noti() ? tinta::AVORIO : tinta::ARANCIO, true},
-        {"ANNUNCIO", v.chiede > 0 ? "SUL GIORNALE A " + soldi(v.chiede) + ": TOGLILO" : "METTILO SUL GIORNALE, " + soldi(Partita::INSERZIONE), v.chiede > 0 ? tinta::TURCHESE : tinta::AVORIO, false},
+        {"ANNUNCIO", v.chiede > 0 ? "SUL GIORNALE A " + soldi(v.chiede) + ": TOGLILO" : "METTILO SUL GIORNALE, " + soldi(economia().inserzione), v.chiede > 0 ? tinta::TURCHESE : tinta::AVORIO, false},
         {"OFFERTA", v.chi.empty() ? (v.chiede > 0 ? "ANCORA NESSUNA" : "PRIMA CI VUOLE L'ANNUNCIO") : soldi(v.offerta) + " DA " + v.chi, v.chi.empty() ? tinta::GRIGIO : tinta::VERDE, false},
-        {"AL LOTTO", "SUBITO, A " + soldi(I(vale * Partita::AL_LOTTO)), tinta::AVORIO, false}};
+        {"AL LOTTO", "SUBITO, A " + soldi(I(vale * economia().al_lotto)), tinta::AVORIO, false}};
     for (int i = 0; i < 6; ++i) {
         const Rettangolo q{18 + i % 2 * 464, 408 + i / 2 * 32, 460, 28};
         const bool qui = i == voce_mia_;
@@ -448,7 +449,7 @@ void Garage::quadro_visita(Tela& t, const Annuncio& a, const Trattativa& q) {
     const Esemplare& e = auto_();
     if (zona_ >= ZONE) {
         const bool amico = zona_ == AMICO;
-        const std::string s = amico ? (q.amico == -1 ? "Dora Ramirez ripara auto da quando arrivava al parafango. Per " + soldi(Partita::AMICO) + " viene a vedere, e ti indica una cosa che non va, se c'è e se non l'hai già annotata." : "Dora ha già guardato. Ha detto quello che aveva da dire, e adesso si sta pulendo le mani.")
+        const std::string s = amico ? (q.amico == -1 ? "Dora Ramirez ripara auto da quando arrivava al parafango. Per " + soldi(economia().amico) + " viene a vedere, e ti indica una cosa che non va, se c'è e se non l'hai già annotata." : "Dora ha già guardato. Ha detto quello che aveva da dire, e adesso si sta pulendo le mani.")
                                     : "Chiede " + soldi(q.chiede) + ". Sul taccuino hai annotato " + (q.segnati.size() == 1 ? std::string("un segno") : std::to_string(q.segnati.size()) + " segni") + ". Quelli giusti fanno scendere il prezzo; quelli sbagliati fanno perdere la pazienza a chi vende.";
         int y = 418;
         for (const std::string& r : a_capo(doppio_, s, W - 68)) doppio_.disegna(t, 34, y, r, tinta::SABBIA), y += 18;

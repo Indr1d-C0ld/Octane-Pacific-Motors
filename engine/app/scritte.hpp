@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "grafica/caratteri.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
@@ -38,16 +39,18 @@ inline std::string minuti(double s, int decimali = 1) {   // 1:12,4
     return std::to_string(m) + ":" + (q - 60 * m < 9.99999 ? "0" : "") + r;
 }
 
-inline std::vector<std::string> a_capo(const Carattere& c, const std::string& testo, int larga) {
+inline std::vector<std::string> a_capo(const Carattere& c, const std::string& scritto, int larga) {
+    const std::string testo = tradotta(scritto);     // si traduce la frase intera, prima di spezzarla
     std::vector<std::string> righe(1);
     std::size_t i = 0;
     while (i < testo.size()) {
         const std::size_t f = std::min(testo.find(' ', i), testo.size());
         const std::string parola = testo.substr(i, f - i), prova = righe.back().empty() ? parola : righe.back() + ' ' + parola;
-        if (c.misura(prova) > larga && !righe.back().empty()) righe.push_back(parola);
+        if (c.misura_com_e(prova) > larga && !righe.back().empty()) righe.push_back(parola);
         else righe.back() = prova;
         i = f + 1;
     }
+    if (righe.size() > 1) for (const std::string& r : righe) gia_tradotta(r);
     return righe;
 }
 

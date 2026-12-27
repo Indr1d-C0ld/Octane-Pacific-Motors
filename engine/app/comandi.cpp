@@ -13,6 +13,7 @@
 #include "scritte.hpp"
 #include "suono.hpp"
 #include "toml.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 namespace {
@@ -50,6 +51,8 @@ constexpr std::array<DatiAzione, AZIONI> TAVOLA{{
     {"suono", "SUONO", "Acceso o spento.", OVUNQUE, false, false, false, {VUOTO, VUOTO}, {16, 0}},
     {"schermo_intero", "SCHERMO INTERO", "Avanti e indietro.", OVUNQUE, false, false, false, {VUOTO, VUOTO}, {68, 0}},
     {"comandi", "COMANDI", "Questa schermata, da ogni posto.", OVUNQUE, false, false, false, {C::back, VUOTO}, {67, 0}},
+    {"impostazioni", "IMPOSTAZIONI", "Video, suono, gioco, interfaccia: da ogni posto.", OVUNQUE, false, false, false, {VUOTO, VUOTO}, {66, 0}},
+    {"ripristina", "DI SERIE", "Nelle impostazioni: la voce dove si è torna com'era.", MENU, false, false, false, {C::x, VUOTO}, {76, 42}},
 }};
 
 constexpr std::array<const char*, CONTROLLI> NOMI{"a", "b", "x", "y", "lb", "rb", "back", "start", "home", "ls", "rs", "su", "giu", "sinistra", "destra", "toccato", "extra", "p1", "p2", "p3", "p4",
@@ -236,7 +239,7 @@ double TaraturaPad::corretto(Asse a, double g) const {
 
 Preset Preset::carica(const std::string& file) {
     toml::table t;
-    try { t = toml::parse_file(file); }
+    try { t = toml::parse_file(dato(file)); }
     catch (const toml::parse_error& e) { sbaglio(file + ":" + std::to_string(e.source().begin.line), std::string(e.description())); }
     Preset p;
     p.id = std::filesystem::path(file).stem().string();
@@ -287,7 +290,7 @@ void LibroComandi::rileggi() {
         std::sort(v.begin(), v.end());
         return v;
     };
-    for (const auto& f : cartella(DATI + "/comandi")) libreria_.push_back(Preset::carica(f));
+    for (const auto& f : elenco_dati(DATI + "/comandi", ".toml")) libreria_.push_back(Preset::carica(f));
     const auto ultimo = [](const Preset& p) { return p.id == "volante" ? 2 : p.id == "generico" ? 1 : 0; };
     std::stable_sort(libreria_.begin(), libreria_.end(), [&](const Preset& a, const Preset& b) { return std::pair(ultimo(a), a.nome) < std::pair(ultimo(b), b.nome); });
     if (cartella_.empty()) return;
@@ -358,7 +361,7 @@ LibroComandi LibroComandi::carica(const std::string& file, const std::string& mi
     c.rileggi();
     if (file.empty() || !std::filesystem::exists(file)) return c;
     try {
-        const toml::table t = toml::parse_file(file);
+        const toml::table t = toml::parse_file(dato(file));
         if (const auto* k = t["tasti"].as_table())
             for (const auto& [nome, v] : *k) {
                 const auto a = azione(std::string(nome.str()));

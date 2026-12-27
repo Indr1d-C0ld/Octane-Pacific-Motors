@@ -1,0 +1,22 @@
+# I soldi del gioco: quanto si guadagna e quanto costa. Lo legge Economia (engine/app/economia.cpp).
+# Chi vuole una vita più facile o più dura cambia qui, con una mod: basta un ritocco con le sole righe diverse.
+versione = 1
+
+[partenza]                    # vale per una partita nuova
+cassa = 950
+rimessa = ["ford_mustang_fastback_1965", "ford_v8_tudor_1932"]     # la prima è quella con cui si comincia
+
+[paga]
+giorno_di_lavoro = 50
+presenza = 10                 # a chi arriva secondo
+borse = 1.0                   # per quanto si moltiplicano le borse della pista e le collette delle strade
+
+[prezzi]
+officina = 1.0                # per quanto si moltiplicano i pezzi, i ricambi e lo stile
+verniciatura = 35
+revisione = 15                # chi la guarda a fondo e trova i difetti
+inserzione = 5                # tre righe sul giornale
+amico = 10                    # chi ti accompagna a vedere un'auto
+al_lotto = 0.55               # quanta parte del valore dà il lotto, che compra subito
+gallone = 0.299               # la benzina, quanto dice l'insegna
+litro_di_miscela = 0.55       # olio e benzina per i due tempi

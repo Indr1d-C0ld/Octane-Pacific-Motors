@@ -1,4 +1,5 @@
 #include "grafica/acquedotto.hpp"
+#include "grafica/dati.hpp"
 
 #include <cstdio>
 #include <map>
@@ -53,7 +54,7 @@ Acquedotto::Strada Acquedotto::leggi(const std::string& nome, const std::string&
     Strada q;
     Montagna::Giornata& g = q.giornata;
     g.strada = Percorso::carica(file), g.codice = codice;
-    const toml::table t = toml::parse_file(file);            // se non si legge l'ha già detto carica()
+    const toml::table t = toml::parse_file(dato(file));            // se non si legge l'ha già detto carica()
     const auto numeri = [&](const char* k) {
         std::vector<float> v;
         if (const auto* a = t[k].as_array()) for (const auto& e : *a) v.push_back(e.value_or(0.0f));

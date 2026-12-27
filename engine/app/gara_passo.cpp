@@ -184,7 +184,7 @@ void GaraPasso::avanza(double dt, const ComandiGiocatore& g, bool molla) {
     if (finita()) return;
     molla_ = molla_ || molla;
     const auto prima = fogli_[0];
-    if (fase_ == Fase::corsa && prima.arrivo == 0) aiuto_ = std::min(aiuto_, guida_.aiuti()), dentro_ = dentro_ && guida_.inquadratura() == Inquadratura::abitacolo;
+    if (fase_ == Fase::corsa && prima.arrivo == 0) aiuto_ = std::min(aiuto_, guida_.aiuti() % 3), dentro_ = dentro_ && guida_.inquadratura() == Inquadratura::abitacolo;
     guida_.annuncia(messaggio());
     guida_.avanza(dt, g);
     const FoglioPasso& f = fogli_[0];

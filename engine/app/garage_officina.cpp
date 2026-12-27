@@ -359,7 +359,7 @@ void Garage::disegna_officina(Tela& t) {
         case Genere::vernice:
             scelta = grande_scritto(tipo.modello.colori[k].first), testo = "Una mano di fondo, tre di smalto e la cera. I primi colori sono quelli del listino dell'epoca, gli ultimi no.";
             if (variante_ == montata()) prezzo = "È LA SUA", tono = tinta::TURCHESE;
-            else costa(Partita::VERNICIATURA);
+            else costa(economia().verniciatura);
             break;
         case Genere::stile: scelta = c.stili[i].scelte[k].nome, testo = c.stili[i].scelte[k].testo, offri(partita_.prezzo_stile(static_cast<int>(i), variante_), "COSÌ"); break;
         case Genere::ripara: {
@@ -373,7 +373,7 @@ void Garage::disegna_officina(Tela& t) {
         }
         case Genere::revisione:
             scelta = "DA CIMA A FONDO", testo = "Un'ora sul ponte con la lampada, il compressimetro e uno che non ha interesse a vendertela. Se c'è un difetto nascosto, viene fuori.";
-            costa(Partita::REVISIONE);
+            costa(economia().revisione);
             break;
         case Genere::guasto:
             if (const Difetto* d = Usato::di(tipo.id).trova(qui().id)) scelta = "DA RIPARARE", testo = d->testo, costa(d->costo);

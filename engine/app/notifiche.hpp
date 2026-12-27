@@ -16,6 +16,7 @@ public:
     void disegna(Tela& t) const;
     void mostra(const Obiettivo& o) { coda_.push_back(&o); }   // per foto e prove
     int rintocchi() const { return rintocchi_; }   // uno per cartellino, quando compare: lo suona la sintesi
+    void per_strada(bool si) { strada_ = si; }   // i cartellini possono aspettare il garage: si sceglie nelle impostazioni
     bool ferme() const { return coda_.empty(); }
 
 private:
@@ -25,6 +26,8 @@ private:
     std::deque<const Obiettivo*> coda_;         // il primo è quello che si vede
     double da_ = 0, controllo_ = 0;
     int rintocchi_ = 0;
+    bool strada_ = false;
+    bool aspetta() const;
 };
 
 }  // namespace octane

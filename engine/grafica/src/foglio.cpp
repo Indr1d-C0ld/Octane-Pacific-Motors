@@ -1,4 +1,5 @@
 #include "grafica/foglio.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -91,7 +92,7 @@ void incolla(Tela& t, const Immagine& f, const std::vector<Vignetta>& strati, co
 namespace {
 
 std::vector<std::vector<std::string>> elenco(const std::string& percorso) {
-    std::ifstream f(percorso);
+    std::ifstream f(dato(percorso));
     if (!f) throw std::runtime_error("impossibile aprire " + percorso);
     std::vector<std::vector<std::string>> righe;
     for (std::string r; std::getline(f, r);) {
@@ -122,7 +123,7 @@ struct FoglioAuto::Pagina {
     std::vector<Vista> viste;
 
     void apri() {
-        if (std::filesystem::exists(nome + ".png")) disteso = leggi_disteso(nome);
+        if (c_e_dato(nome + ".png")) disteso = leggi_disteso(nome);
         else stretto.emplace(leggi_file(nome + ".fgs"));
     }
     int blocchi() const { return stretto ? stretto->blocchi() : 0; }
@@ -170,7 +171,7 @@ FoglioAuto FoglioAuto::apri(const std::string& cartella) {
         for (int g = alta ? scala_sprite::PRIMO_ALTO : 0; g < (alta ? scala_sprite::GRADINI_ALTI : scala_sprite::GRADINI); ++g) {
             auto p = std::make_shared<Pagina>();
             p->nome = cartella + (alta ? "/alta_" : "/bassa_") + std::to_string(g);
-            const auto ha = [&](const char* tipo) { return std::filesystem::exists(p->nome + tipo); };
+            const auto ha = [&](const char* tipo) { return c_e_dato(p->nome + tipo); };
             if (ha(".png") ? !ha(".fgl") : !ha(".fgs")) throw std::runtime_error(p->nome + (ha(".png") ? ".fgl" : ".fgs") + ": non c'è, rifare il foglio con tools/stile/fogli.py");
             u.pagine_[alta][static_cast<std::size_t>(g)] = std::move(p);
         }
@@ -232,6 +233,28 @@ FoglioCose FoglioCose::carica(const std::string& base) {
         if (r.size() < 8) throw std::runtime_error(base + ".fgl: riga incompleta");
         if (u.cose_.empty() || u.cose_.back().nome != r[0]) u.cose_.push_back({r[0], {}});
         u.cose_.back().misure.emplace_back(std::stof(r[1]), vignetta(r, 2, u.foglio_, base + ".fgl"));
+    }
+    // Una mod può aggiungere disegni senza rifare il foglio: «piloti+gino.png» e «piloti+gino.fgl» si attaccano sotto. Con lo stesso nome vincono loro
+    const std::string cartella = base.substr(0, base.rfind('/')), nome = base.substr(cartella.size() + 1) + "+";
+    for (const std::string& f : elenco_dati(cartella, ".fgl")) {
+        if (f.compare(cartella.size() + 1, nome.size(), nome) != 0) continue;
+        const Immagine im = Immagine::png(f.substr(0, f.size() - 4) + ".png");
+        const int larga = std::max(u.foglio_.w, im.w), sotto = u.foglio_.h;
+        Immagine tutto;
+        tutto.w = larga, tutto.h = sotto + im.h, tutto.px.assign(static_cast<std::size_t>(larga) * static_cast<std::size_t>(tutto.h), 0);
+        for (int y = 0; y < tutto.h; ++y) {
+            const Immagine& da = y < sotto ? u.foglio_ : im;
+            std::copy_n(da.riga(y < sotto ? y : y - sotto), da.w, tutto.px.begin() + static_cast<std::ptrdiff_t>(y) * larga);
+        }
+        u.foglio_ = std::move(tutto);
+        std::string ultimo;
+        for (const auto& r : elenco(f)) {
+            if (r.size() < 8) throw std::runtime_error(f + ": riga incompleta");
+            Vignetta v = vignetta(r, 2, im, f);
+            v.y += sotto;
+            if (r[0] != ultimo) std::erase_if(u.cose_, [&](const Cosa& c) { return c.nome == r[0]; }), u.cose_.push_back({r[0], {}}), ultimo = r[0];
+            u.cose_.back().misure.emplace_back(std::stof(r[1]), v);
+        }
     }
     for (Cosa& c : u.cose_) std::sort(c.misure.begin(), c.misure.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
     return u;

@@ -1,4 +1,5 @@
 #include "garage.hpp"
+#include "impostazioni.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -17,7 +18,7 @@ constexpr float GIRO = 360.0f;
 
 struct Bottone { const char *icona, *nome, *sotto; int larga; };
 constexpr Bottone BOTTONI[] = {{"icona_ripara", "OFFICINA", "PEZZI E STILE", 150}, {"icona_camme", "BANCO", "MOTORE", 111}, {"icona_ponte", "PISTA", "LE SFIDE", 110}, {"icona_passo", "FUORI", "4 STRADE", 123},
-                               {"icona_gomme", "STRADA", "SUL MARE", 123}, {"icona_testate", "LAVORA", "$50 AL DÌ", 123}, {"icona_giornale", "", "GIORNALE", 58}, {"icona_diario", "", "DIARIO", 58}, {"", "", "COMANDI", 58}};   // senza nome: stretto, con la scritta sotto
+                               {"icona_gomme", "STRADA", "SUL MARE", 123}, {"icona_testate", "LAVORA", "$50 AL DÌ", 123}, {"icona_giornale", "", "GIORNALE", 58}, {"icona_diario", "", "DIARIO", 58}, {"", "", "OPZIONI", 58}};   // senza nome: stretto, con la scritta sotto
 
 constexpr int FUORI = 3;                     // il suo posto nella riga
 constexpr Garage::Stanza STRADE[] = {Garage::Stanza::passo, Garage::Stanza::collina, Garage::Stanza::acquedotto, Garage::Stanza::alto};
@@ -132,7 +133,7 @@ void Garage::premi(Tasto t) {
             bottone_ = (bottone_ + oriz + n) % n;
             if (vert) cambia_auto(vert);
             if (t == Tasto::indietro) {         // sul pad il tasto per tornare indietro si preme anche per sbaglio
-                if (!legenda_->dal_pad() || tempo_ < esce_fino_) uscita_ = Uscita::chiudi;
+                if (const int chiede = impostazioni().di(V::uscita); chiede == 0 || (chiede == 1 && !legenda_->dal_pad()) || tempo_ < esce_fino_) uscita_ = Uscita::chiudi;
                 else esce_fino_ = tempo_ + 2.6, avvisa("ANCORA UNA VOLTA PER USCIRE DAL GIOCO", false);
             }
             if (t != Tasto::conferma) return;
@@ -145,10 +146,10 @@ void Garage::premi(Tasto t) {
             }
             if (bottone_ == 6) apri_usato(partita_.novita.empty() ? ANNUNCI : MIE_AUTO), partita_.novita.clear();
             if (bottone_ == 7) vai(Stanza::diario);
-            if (bottone_ == 8) uscita_ = Uscita::comandi;
+            if (bottone_ == 8) uscita_ = Uscita::opzioni;
             if (bottone_ == 5) {
                 partita_.lavora(), partita_.salva();
-                avvisa("UN GIORNO DI LAVORO: +$" + std::to_string(Partita::PAGA) + (partita_.novita.empty() ? "" : ". " + partita_.novita.back()), false);
+                avvisa("UN GIORNO DI LAVORO: +$" + std::to_string(economia().paga) + (partita_.novita.empty() ? "" : ". " + partita_.novita.back()), false);
             }
             return;
         }
@@ -177,6 +178,15 @@ void Garage::premi(Tasto t) {
         case Stanza::acquedotto:
         case Stanza::alto: return premi_lassu(t);
     }
+}
+
+std::string Garage::marca_adesso() const { return marca_di(auto_().tipo->id, impostazioni().ritmo(), stanza_ == Stanza::pista ? "pista" : stanza_ == Stanza::collina ? "collina" : stanza_ == Stanza::acquedotto ? "acquedotto" : stanza_ == Stanza::alto ? "passoalto" : "passo"); }
+const char* Garage::a_parte(const std::string& m) { return m == "lento" ? "AL RALLENTATORE: TEMPO SEGNATO A PARTE" : m == "mod" ? "CON UNA MOD ACCESA: TEMPO SEGNATO A PARTE" : ""; }
+double Garage::mio(const std::string& chiave) const {
+    const std::string m = marca_adesso();
+    if (m.empty() || !Diario::da_confrontare(chiave)) return partita_.diario.di(auto_().tipo->id, chiave);
+    const auto q = partita_.diario.conti.find("~" + m + " " + auto_().tipo->id + "/" + chiave);
+    return q == partita_.diario.conti.end() ? 0.0 : q->second;
 }
 
 void Garage::ruota(double gradi) { angolo_ = std::remainder(angolo_ + static_cast<float>(gradi), GIRO); }
@@ -269,7 +279,7 @@ void Garage::fascia(Tela& t, const std::string& titolo) {
 
 void Garage::aiuto(Tela& t, const std::string& s) {
     if (tempo_ < avviso_fino_) t.rettangolo_pieno(0, 520, W, 20, tinta::NOTTE), doppio_.disegna(t, W / 2, 523, avviso_, avviso_male_ ? tinta::ARANCIO : tinta::VERDE, Allinea::centro);
-    else legenda_->riga(t, W / 2, 527, s, tinta::GRIGIO, Allinea::centro);
+    else if (impostazioni().si(V::tasti)) legenda_->riga(t, W / 2, 527, s, tinta::GRIGIO, Allinea::centro);
 }
 
 int Garage::a_terra(int y, int gradino, float gradi, int fondo) const {
@@ -386,7 +396,11 @@ void Garage::disegna_piazzale(Tela& t) {
         const bool stretto = !*BOTTONI[i].nome;
         p.x = static_cast<float>(stretto ? b.x + b.w / 2 : b.x + 21), p.y = static_cast<float>(b.y + (stretto ? 25 : 31));
         if (*BOTTONI[i].icona) icona(t, BOTTONI[i].icona, p);
-        else legenda_->icona(t, b.x + b.w / 2, b.y + 25);
+        else for (int k = 0; k < 3; ++k) {       // tre cursori
+            const int cx5 = b.x + b.w / 2, y5 = b.y + 13 + k * 12, dove5 = cx5 - 18 + (k == 0 ? 24 : k == 1 ? 9 : 17);
+            t.rettangolo_pieno(cx5 - 18, y5 - 1, 37, 3, tinta::GRIGIO), t.rettangolo_pieno(cx5 - 18, y5 - 1, dove5 - cx5 + 18, 3, tinta::TURCHESE);
+            t.rettangolo_pieno(dove5 - 3, y5 - 5, 7, 11, tinta::INCHIOSTRO), t.rettangolo_pieno(dove5 - 2, y5 - 4, 5, 9, tinta::AVORIO), t.linea_verticale(dove5 + 2, y5 - 4, y5 + 4, tinta::SABBIA);
+        }
         doppio_.disegna(t, b.x + 49, b.y + 16, BOTTONI[i].nome, qui ? tinta::AVORIO : tinta::SABBIA);
         if (stretto) piccolo_.disegna(t, b.x + b.w / 2, b.y + 51, BOTTONI[i].sotto, qui ? tinta::AVORIO : tinta::SABBIA, Allinea::centro);
         else piccolo_.disegna(t, b.x + 49, b.y + 39, BOTTONI[i].sotto, qui ? tinta::SABBIA : tinta::GRIGIO);
@@ -419,7 +433,7 @@ void Garage::disegna_piazzale(Tela& t) {
         zona({0, 0, W, ALTEZZA_TELA}, [this] { nuvola_ = -1; });
     }
     zona({cx - lunga / 2, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_sinistra); }), zona({cx, SCENA + 150, lunga / 2, 190}, [this] { premi(Tasto::gira_a_destra); });
-    aiuto(t, "{sinistra}{destra} SCEGLI   {conferma} ENTRA   {su}{giu} CAMBIA AUTO   {gira_sinistra}{gira_destra} GIRA L'AUTO   {suono} SUONO   {schermo_intero} SCHERMO INTERO   {comandi} COMANDI   {indietro} ESCE");
+    aiuto(t, "{sinistra}{destra} SCEGLI   {conferma} ENTRA   {su}{giu} CAMBIA AUTO   {gira_sinistra}{gira_destra} GIRA L'AUTO   {suono} SUONO   {impostazioni} IMPOSTAZIONI   {comandi} COMANDI   {indietro} ESCE");
 }
 
 // Il motore in sezione, con sopra e ai lati i pezzi scelti

@@ -1,0 +1,24 @@
+[auto]
+nome = "Fastback Leggera"
+allestimento = "alluminio e vetroresina, 289 preparato"
+
+[motore]
+sigla = "V8 289 PREPARATO"
+potenza_hp = 285
+potenza_giri = 5800
+coppia_lbft = "* 1.05"
+massimo_giri = 6500
+
+[telaio]
+massa_kg = "- 210"
+baricentro_mm = "- 20"
+
+[freni]
+ant = "disco"
+
+[trasmissione]
+ponte = 3.50
+
+[fonti]
+motore = "C inventato per la mod d'esempio"
+telaio = "C inventato per la mod d'esempio"

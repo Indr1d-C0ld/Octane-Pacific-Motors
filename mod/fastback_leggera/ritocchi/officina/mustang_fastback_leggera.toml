@@ -1,0 +1,10 @@
+# Un pezzo che c'è si ritrova dal suo id; una variante, dal suo nome. Un nome nuovo aggiunge una variante
+[[pezzo]]
+id = "camme"
+scelte = [
+  { nome = "A MANO, UN PEZZO SOLO", prezzo = 420, figura = 2, testo = "Limato in un garage di Oxnard da chi non ne ha mai fatto un secondo. Sotto i tremila non risponde nessuno.", sposta = { anticipo = 3, getti = 1 }, logora = { candele = 1.3 }, cambia = ["motore.potenza_hp * 1.24", "motore.potenza_giri * 1.18", "motore.coppia_giri * 1.18", "motore.massimo_giri + 700", "motore.minimo_giri + 350"] },
+]
+
+[[pezzo]]
+id = "scarico"
+scelte = [ { nome = "TRI-Y", prezzo = 150 } ]

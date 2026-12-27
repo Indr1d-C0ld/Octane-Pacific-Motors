@@ -1,4 +1,5 @@
 #include "grafica/collina.hpp"
+#include "grafica/dati.hpp"
 
 #include <cstdio>
 #include <map>
@@ -37,7 +38,7 @@ Collina::Strada Collina::leggi(const std::string& cartella) {
     const std::string file = cartella + "/collina.toml";
     Strada q;
     q.giornata.strada = Percorso::carica(file);
-    const toml::table t = toml::parse_file(file);            // se non si legge l'ha già detto carica()
+    const toml::table t = toml::parse_file(dato(file));            // se non si legge l'ha già detto carica()
     q.giornata.partenza = t["partenza"].value_or(0.0f), q.giornata.arrivo = t["arrivo"].value_or(0.0f), q.dosso = t["dosso"].value_or(0.0f);
     if (!(q.giornata.partenza > 10 && q.dosso > q.giornata.partenza + 50 && q.giornata.arrivo > q.dosso + 50 && q.giornata.strada.lunghezza() > q.giornata.arrivo + 200))
         throw std::runtime_error(file + ": partenza, dosso e arrivo vanno in quest'ordine, con 200 metri per fermarsi");

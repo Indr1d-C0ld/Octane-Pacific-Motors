@@ -1,4 +1,5 @@
 #include "grafica/strizza.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <bit>
@@ -449,7 +450,7 @@ void leggi_insieme(int quanti, const std::function<void(int)>& f) {
 }
 
 std::vector<U8> leggi_file(const std::string& percorso) {
-    std::ifstream f(percorso, std::ios::binary | std::ios::ate);
+    std::ifstream f(dato(percorso), std::ios::binary | std::ios::ate);
     if (!f) throw std::runtime_error("impossibile aprire " + percorso);
     std::vector<U8> v(static_cast<std::size_t>(f.tellg()));
     f.seekg(0).read(reinterpret_cast<char*>(v.data()), static_cast<std::streamsize>(v.size()));
@@ -468,7 +469,7 @@ FoglioDisteso leggi_stretto(const std::string& percorso) try {
 FoglioDisteso leggi_disteso(const std::string& base) {
     FoglioDisteso u;
     u.im = Immagine::png(base + ".png");
-    std::ifstream f(base + ".fgl");
+    std::ifstream f(dato(base + ".fgl"));
     if (!f) throw std::runtime_error("impossibile aprire " + base + ".fgl");
     for (std::string r; std::getline(f, r);) {
         if (r.empty() || r[0] == '#') continue;

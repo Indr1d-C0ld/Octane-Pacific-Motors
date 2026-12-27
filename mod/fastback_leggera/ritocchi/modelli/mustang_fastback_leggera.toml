@@ -1,0 +1,6 @@
+nome = "Fastback Leggera"
+colore = "alluminio_nudo"
+
+[colori]
+alluminio_nudo = [170, 174, 180]
+giallo_prova = [226, 176, 36]

@@ -4,11 +4,12 @@
 #include <stdexcept>
 
 #include "toml.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
 std::vector<Rivale> carica_piloti(const std::string& percorso) {
-    const toml::table t = toml::parse_file(percorso);
+    const toml::table t = toml::parse_file(dato(percorso));
     const toml::array* a = t["pilota"].as_array();
     if (!a || a->empty()) throw std::runtime_error(percorso + ": nessun pilota");
     std::vector<Rivale> v;

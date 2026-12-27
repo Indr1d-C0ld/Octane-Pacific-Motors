@@ -1,0 +1,7 @@
+# nome misura  x y larghezza altezza  ancora_x ancora_y (dal bordo del ritaglio)
+june_serio 1 168 0 168 164 84 164
+june_ride 1 336 0 168 164 84 164
+june_storto 1 504 0 168 164 84 164
+june_chiusi 1 672 0 168 164 84 164
+june_parla 1 840 0 168 164 84 164
+june_fondo 1 0 0 168 166 84 166

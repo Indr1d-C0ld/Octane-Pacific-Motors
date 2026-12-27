@@ -15,6 +15,8 @@
 #include "grafica/passoalto.hpp"
 #include "grafica/pista.hpp"
 #include "grafica/rumore.hpp"
+#include "grafica/dati.hpp"
+#include "impostazioni.hpp"
 
 namespace octane {
 
@@ -49,7 +51,7 @@ std::string maiuscole(std::string s) {
 
 Allestimento Allestimento::di_serie(const std::string& id, const std::string& colore) {
     Allestimento a;
-    a.id = id, a.scheda = Scheda::carica(DATI + "/auto/" + id + ".toml"), a.colore = colore;
+    a.id = id, a.scheda = Scheda::carica(dato(DATI + "/auto/" + id + ".toml")), a.colore = colore;
     const Catalogo c = Catalogo::carica(DATI + "/officina/" + id + ".toml");
     a.voce = octane::voce(c, c.di_serie(), a.scheda);
     return a;
@@ -59,9 +61,10 @@ std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id) {
     static std::mutex m;
     static std::map<std::string, std::weak_ptr<const FoglioAuto>> letti;
     const std::lock_guard blocco(m);
-    if (auto f = letti[id].lock()) return f;
+    const std::string chiave = std::to_string(giro_dati()) + " " + id;
+    if (auto f = letti[chiave].lock()) return f;
     auto f = std::make_shared<const FoglioAuto>(FoglioAuto::apri(DATI + "/sprite/auto/" + id));
-    letti[id] = f;
+    letti[chiave] = f;
     return f;
 }
 
@@ -69,12 +72,13 @@ std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id) {
     static std::mutex m;
     static std::vector<std::pair<std::string, std::shared_ptr<const FoglioAuto>>> ultimi;   // l'ultimo usato in fondo
     const std::lock_guard blocco(m);
-    if (const auto q = std::find_if(ultimi.begin(), ultimi.end(), [&](const auto& x) { return x.first == id; }); q != ultimi.end()) {
+    const std::string chiave = std::to_string(giro_dati()) + " " + id;
+    if (const auto q = std::find_if(ultimi.begin(), ultimi.end(), [&](const auto& x) { return x.first == chiave; }); q != ultimi.end()) {
         std::rotate(q, q + 1, ultimi.end());
         return ultimi.back().second;
     }
     if (ultimi.size() >= 2) ultimi.erase(ultimi.begin());   // prima si fa posto, poi si legge
-    ultimi.emplace_back(id, std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + id)));
+    ultimi.emplace_back(chiave, std::make_shared<const FoglioAuto>(FoglioAuto::carica(DATI + "/sprite/auto/" + id)));
     return ultimi.back().second;
 }
 
@@ -315,6 +319,7 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
     : percorso_(percorso_di(luogo)), luogo_(apri(luogo, percorso_)), io_(mia, percorso_, *luogo_, luogo_->ripresa().corsia_mia), piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")),
       medio_(Carattere::carica(DATI + "/caratteri/stampino16.fnt")), doppio_(piccolo_.doppio()), grande_(doppio_.doppio()), abitacolo_(Abitacolo::carica(DATI + "/abitacoli/" + mia.id + ".toml", piccolo_, medio_, mia.arredo)),
       palette_(Palette::carica(DATI + "/palette/tramonto.pal")), specchio_(abitacolo_.specchio.w, abitacolo_.specchio.h) {
+    nome_luogo_ = luogo;
     luogo_->carica_sprite(DATI + "/sprite");
     ombra_ = palette_.ombra(0.62);
     danni_restano_ = mia.danni_restano;
@@ -525,9 +530,11 @@ void Guida::fuma(const Mezzo& m, float h) {
         const auto& r = st.ruote[i];
         const double slitta = std::abs(r.omega * m.veicolo->scheda().gomme.raggio - st.u);
         if (r.impegno < 1.3 || slitta < 2.0) continue;
-        da_fumare_ += h * F(std::min(26.0, 5.0 + 2.2 * slitta));
+        static constexpr float QUANTO[] = {0, 0.4f, 1, 2};      // il fumo si sceglie nelle impostazioni: si vede, e non tocca niente altro
+        const auto voglio = static_cast<std::size_t>(impostazioni().di(V::fumo));
+        da_fumare_ += h * QUANTO[voglio] * F(std::min(26.0, 5.0 + 2.2 * slitta));
         for (; da_fumare_ > 1; --da_fumare_) {
-            if (fumo_.size() > 90) fumo_.erase(fumo_.begin());
+            if (fumo_.size() > (voglio == 3 ? 180u : 90u)) fumo_.erase(fumo_.begin());
             const float x = -F(m.veicolo->braccio_post()) - 0.35f, y = (i == 2 ? 0.5f : -0.5f) * F(m.veicolo->scheda().telaio.carreggiata_post), q = sorte(++sbuffi_, 3) - 0.5f;
             fumo_.push_back({{p.x + c * (x - 0.4f * q) - s * (y + 0.3f * q), p.y + s * (x - 0.4f * q) + c * (y + 0.3f * q), p.z + 0.12f}, 0, 0.7f + 0.9f * sorte(sbuffi_, 4), 0.16f, sbuffi_});
         }
@@ -824,15 +831,21 @@ void Guida::leva_ridotte() {
 }
 
 void Guida::cambia_aiuti() {
-    aiuti((livello_aiuti_ + 1) % 3);
+    aiuti((livello_aiuti_ + 1) % (impostazioni().di(V::aiuti) == 3 ? 4 : 3));   // MIEI c'è per chi se li è regolati
 }
 
 void Guida::aiuti(int livello) {
-    livello_aiuti_ = std::clamp(livello, 0, 2);
-    io_.pilota.aiuti() = livello_aiuti_ == 0 ? Aiuti::turismo() : livello_aiuti_ == 1 ? Aiuti::sportivo() : Aiuti::esperto();
+    livello_aiuti_ = std::clamp(livello, 0, 3);
+    io_.pilota.aiuti() = livello_aiuti_ == 0 ? Aiuti::turismo() : livello_aiuti_ == 1 ? Aiuti::sportivo() : livello_aiuti_ == 2 ? Aiuti::esperto() : impostazioni().miei_aiuti();
 }
 
-const char* Guida::nome_aiuti() const { return livello_aiuti_ == 0 ? "TURISMO" : livello_aiuti_ == 1 ? "SPORTIVO" : "ESPERTO"; }
+const char* Guida::nome_aiuti() const { return livello_aiuti_ == 0 ? "TURISMO" : livello_aiuti_ == 1 ? "SPORTIVO" : livello_aiuti_ == 2 ? "ESPERTO" : "MIEI"; }
+
+std::string marca_di(const std::string& modello, double ritmo, const std::string& luogo) {
+    if (ritmo < 0.999) return "lento";
+    return coperto("auto/" + modello + ".") || coperto("officina/" + modello + ".") || coperto("luoghi/" + luogo.substr(0, luogo.find('_')) + ".") ? "mod" : "";
+}
+std::string Guida::marca() const { return marca_di(io_.id, lenta_ ? 0 : ritmo_, nome_luogo_); }
 
 void Guida::disegna_scena(Tela& t) {
     const Sguardo g = sguardo();

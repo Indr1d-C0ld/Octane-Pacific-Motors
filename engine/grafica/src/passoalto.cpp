@@ -1,4 +1,5 @@
 #include "grafica/passoalto.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -65,7 +66,7 @@ Montagna::Giornata PassoAlto::giornata_di(const std::string& nome, const std::st
     const std::string file = cartella + "/passoalto.toml";
     Montagna::Giornata g;
     g.strada = Percorso::carica(file);
-    const toml::table t = toml::parse_file(file);
+    const toml::table t = toml::parse_file(dato(file));
     const auto numero = [&](const char* k) {
         const auto v = t[k].value<double>();
         if (!v) throw std::runtime_error(file + ": manca " + k);

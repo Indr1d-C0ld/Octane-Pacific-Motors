@@ -9,7 +9,6 @@
 namespace octane {
 
 namespace {
-const std::string DATI = OCTANE_DATI;
 constexpr int W = LARGHEZZA_TELA, SCENA = 36, QUADRO = 400;
 constexpr std::array<int, 5> POSTE{0, 10, 25, 50, 100};
 constexpr int TERRA_Y = 378;                    // dove poggiano le ruote, in pixel
@@ -112,6 +111,7 @@ void Garage::risultato(const Gara& g) {
     const double tempo = s.io.valida() ? s.io.tempo() : 0;
     s.mia = auto_();
     // il taccuino: quello che si conta di una gara, prima che i libretti passino di mano
+    partita_.diario.a_parte = g.guida().marca(), s.marca = g.guida().marca();
     partita_.conta("lanci");
     if (r) partita_.conta("gare");
     if (s.io.rossa) partita_.conta("rosse");
@@ -123,6 +123,7 @@ void Garage::risultato(const Gara& g) {
     if (r) s.sua = sua(), s.soldi = partita_.corsa(r->id, r->borsa, messi, s.vinta, tempo, s.io.v_quarto);
     else s.soldi.record = partita_.cronometro(tempo, s.io.v_quarto);
     s.numero = partita_.vinte + partita_.perse;
+    partita_.diario.a_parte.clear();
     if (s.soldi.borsa > 0 && s.vinta) partita_.conta("borsa_max", s.soldi.borsa);
     if (in_palio) {
         s.libretto = true, s.ripresa = !partita_.libretti[r->id].presi.empty();
@@ -158,7 +159,7 @@ void Garage::confronto(Tela& t) {
         y += 20;
     }
     t.linea_orizzontale(q.x + 12, q.x + q.w - 13, y + 2, tinta::NOTTE);
-    piccolo_.disegna(t, q.x + 14, y + 11, e.record > 0 ? "IL TUO RECORD " + numero(e.record, 2) + " S A " + numero(e.record_kmh) + " KM/H" : "CON QUEST'AUTO NON HAI ANCORA UN TEMPO", tinta::GRIGIO);
+    piccolo_.disegna(t, q.x + 14, y + 11, e.primato(marca_adesso()).s > 0 ? "IL TUO RECORD " + numero(e.primato(marca_adesso()).s, 2) + " S A " + numero(e.primato(marca_adesso()).kmh) + " KM/H" : "CON QUEST'AUTO NON HAI ANCORA UN TEMPO", tinta::GRIGIO);
 }
 
 // Un foglietto di carta con il bordo strappato, e la sua ombra a scacchiera
@@ -237,8 +238,9 @@ void Garage::scontrino(Tela& t) {
         const double scarto = std::abs(s.io.al_traguardo - s.lui.al_traguardo);
         motivo = std::string(s.vinta ? "DAVANTI PER " : "DIETRO PER ") + numero(scarto, 3) + " S, " + numero(scarto * (s.vinta ? s.lui.v_quarto : s.io.v_quarto) / 3.6, 1) + " METRI";
         if (s.vinta == (s.io.tempo() > s.lui.tempo())) motivo += ", PER LA PARTENZA";
-    } else motivo = s.soldi.record ? "" : "RECORD " + numero(auto_().record, 2) + " S";
+    } else motivo = s.soldi.record ? "" : "RECORD " + numero(auto_().primato(s.marca).s, 2) + " S";
     if (!motivo.empty()) piccolo_.disegna(t, cx, y, motivo, nero, Allinea::centro), y += 14;
+    if (*a_parte(s.marca)) piccolo_.disegna(t, cx, y, a_parte(s.marca), LUCI * 16 + 3, Allinea::centro), y += 14;
     if (s.soldi.record) piccolo_.disegna(t, cx, y, "NUOVO RECORD PER QUEST'AUTO", LUCI * 16 + 3, Allinea::centro), y += 14;
     if (s.contro) {
         const auto soldi = [&](const std::string& nome, int v) {
@@ -372,8 +374,9 @@ void Garage::ritratto(Tela& t, const Rivale& r, const Esemplare& lei, const std:
     else if (umore != "ride" && std::fmod(tempo_, 3.7) < 0.14) umore = "chiusi";
     Posa_sprite p;                              // dietro c'è il suo posto: il drive-in, l'officina, la costa
     p.x = static_cast<float>(q.x + q.w / 2), p.y = static_cast<float>(q.y + q.h - 2);
-    volti_.incolla(t, volti_.trova(r.id + "_fondo"), 1, p, tinte_uguali(), ombra_);
-    volti_.incolla(t, volti_.trova(r.id + "_" + umore), 1, p, tinte_uguali(), ombra_);
+    if (!volti_.ha(r.id + "_fondo") || !volti_.ha(r.id + "_" + umore)) {   // una mod può aggiungere un pilota senza ritratto: c'è la sua iniziale
+        t.rettangolo_pieno(q.x, q.y, q.w, q.h, tinta::NOTTE), grande_.disegna(t, q.x + q.w / 2, q.y + q.h / 2 - 14, r.nome.substr(0, 1), tinta::TURCHESE, Allinea::centro);
+    } else volti_.incolla(t, volti_.trova(r.id + "_fondo"), 1, p, tinte_uguali(), ombra_), volti_.incolla(t, volti_.trova(r.id + "_" + umore), 1, p, tinte_uguali(), ombra_);
     t.cornice(q.x, q.y, q.w, q.h, tinta::FUMO), t.cornice(q.x + 1, q.y + 1, q.w - 2, q.h - 2, tinta::INCHIOSTRO);
     const Rettangolo b = esito ? Rettangolo{16, SCENA + 14, 300, 170} : Rettangolo{340, SCENA + 14, W - 16 - 172 - 8 - 340, 170};
     t.rettangolo_pieno(b.x, b.y, b.w, b.h, tinta::INCHIOSTRO), t.cornice(b.x, b.y, b.w, b.h, tinta::FUMO), t.linea_orizzontale(b.x, b.x + b.w - 1, b.y, tinta::SABBIA);
@@ -486,7 +489,7 @@ void Garage::disegna_pista(Tela& t) {
             if (si) zona(c, [this] { posta_ = LIBRETTO; });
         }
         const bool gia = partita_.battuto(r->id);
-        std::string conto = !accetta() ? "PRIMA NE VANNO BATTUTI " + std::to_string(r->servono) : massimo < 0 ? "SI PREPARANO LE AUTO…" : scelta == LIBRETTO ? (ha_la_mia ? "SE VINCI TORNA TUA" : "SE VINCI È TUA") + std::string(", SE PERDI È SUA") : "SE VINCI +$" + std::to_string((gia ? r->borsa / 4 : r->borsa) + messi) + "   SE PERDI " + (messi > Partita::PRESENZA ? "-$" : "+$") + std::to_string(std::abs(Partita::PRESENZA - messi));
+        std::string conto = !accetta() ? "PRIMA NE VANNO BATTUTI " + std::to_string(r->servono) : massimo < 0 ? "SI PREPARANO LE AUTO…" : scelta == LIBRETTO ? (ha_la_mia ? "SE VINCI TORNA TUA" : "SE VINCI È TUA") + std::string(", SE PERDI È SUA") : "SE VINCI +$" + std::to_string((gia ? r->borsa / 4 : r->borsa) + messi) + "   SE PERDI " + (messi > economia().presenza ? "-$" : "+$") + std::to_string(std::abs(economia().presenza - messi));
         doppio_.disegna(t, W - 18, 466, conto, accetta() ? tinta::AVORIO : tinta::ARANCIO, Allinea::destra);
         if (scelta == LIBRETTO) piccolo_.disegna(t, 18, 494, "CI SI GIOCA L'AUTO, CON TUTTI I PEZZI NELLE SCORTE. DALLA PRIMA GIALLA IN POI CHI SI RITIRA HA PERSO", tinta::ARANCIO);
         else if (niente.empty()) piccolo_.disegna(t, 18, 494, r->nome + (ha_la_mia ? " TI DÀ LA RIVINCITA: PER RIPRENDERTI L'AUTO PUNTA IL LIBRETTO" : " ACCETTEREBBE DI GIOCARSI L'AUTO: PUNTA IL LIBRETTO"), tinta::VERDE);

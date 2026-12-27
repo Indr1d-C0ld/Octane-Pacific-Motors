@@ -1,4 +1,5 @@
 #include "grafica/percorso.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <numbers>
@@ -25,7 +26,7 @@ std::vector<float> liscia(const std::vector<float>& v, int mezza) {
 Percorso Percorso::carica(const std::string& file) {
     toml::table t;
     try {
-        t = toml::parse_file(file);
+        t = toml::parse_file(dato(file));
     } catch (const toml::parse_error& e) {
         throw std::runtime_error(file + ": " + std::string(e.description()));
     }

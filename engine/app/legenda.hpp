@@ -18,6 +18,7 @@ public:
     static const Legenda& di_serie();                                    // la tastiera com'è di fabbrica: per le foto e le prove
     void mostra(const Profilo* p, bool dal_pad);                         // i tasti di quel pad, o quelli della tastiera
     bool dal_pad() const { return profilo_ != nullptr; }
+    void rileggi();                                                      // caratteri e disegni dei tasti: una mod può averli cambiati
 
     int riga(Tela& t, int x, int y, const std::string& testo, std::uint8_t colore, Allinea a = Allinea::centro) const;   // y è la sommità delle lettere; restituisce la x dopo
     int misura(const std::string& testo) const;

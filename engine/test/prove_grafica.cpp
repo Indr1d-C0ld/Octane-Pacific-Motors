@@ -710,15 +710,15 @@ TEST_CASE("pezzi: un compressore centrifugo spinge con i giri, e un cambio nuovo
 
 TEST_CASE("partita: soldi, scorte, danni e benzina") {
     Partita p = Partita::nuova();
-    CHECK(p.cassa == Partita::CASSA_INIZIALE);
+    CHECK(p.cassa == economia().cassa);
     const int ponte = p.attiva().tipo->catalogo.trova("ponte"), aria = p.attiva().tipo->catalogo.trova("aspirazione");
     const int costo = p.prezzo(ponte, 3);
     CHECK(p.monta(ponte, 3) == Conto::fatto);
-    CHECK(p.cassa == Partita::CASSA_INIZIALE - costo);
+    CHECK(p.cassa == economia().cassa - costo);
     CHECK(p.monta(ponte, 3) == Conto::gia_cosi);
     CHECK(p.monta(ponte, 0) == Conto::fatto);      // rimettere quello di serie non costa
     CHECK(p.monta(ponte, 3) == Conto::fatto);      // e nemmeno riprendere dalle scorte
-    CHECK(p.cassa == Partita::CASSA_INIZIALE - costo);
+    CHECK(p.cassa == economia().cassa - costo);
     p.cassa = 100;
     CHECK(p.monta(aria, 2) == Conto::pochi_soldi);
     CHECK(p.attiva().montati[static_cast<std::size_t>(aria)] == 0);
@@ -880,7 +880,7 @@ TEST_CASE("garage: le tre stanze si disegnano per ogni auto, sempre uguali") {
             for (int k = 0; k < LARGHEZZA_TELA * ALTEZZA_TELA; ++k) quanti += colori[a.dati()[k]]++ == 0;
             CHECK(quanti > 90);
         }
-        CHECK(p.cassa == Partita::CASSA_INIZIALE);   // guardare non costa
+        CHECK(p.cassa == economia().cassa);   // guardare non costa
     }
 }
 
@@ -905,7 +905,7 @@ TEST_CASE("garage: dai tasti alla partita") {
     CHECK(tetto(dopo) >= tetto(prima) + 3);
     g.premi(T::conferma);
     CHECK(p.attiva().montati[static_cast<std::size_t>(assetto)] == 2);   // i bracci spostati di Shelby
-    CHECK(p.cassa == Partita::CASSA_INIZIALE - 160);
+    CHECK(p.cassa == economia().cassa - 160);
     // il ponte sale da solo quando serve lavorare sotto
     g.scegli("scarico", 0);
     for (int i = 0; i < 180; ++i) g.avanza(1.0 / 60);
@@ -915,7 +915,7 @@ TEST_CASE("garage: dai tasti alla partita") {
     // con il mouse: il quarto pulsante apre la nuvoletta delle salite, il quinto apre la nuvoletta della strada, il sesto paga la giornata
     g.disegna(prima);
     g.clicca(690, 480);
-    CHECK(p.cassa == Partita::CASSA_INIZIALE - 160 + Partita::PAGA);
+    CHECK(p.cassa == economia().cassa - 160 + economia().paga);
     CHECK(g.uscita() == Garage::Uscita::resta);
     g.clicca(452, 480), g.disegna(prima);
     CHECK(g.stanza() == Garage::Stanza::piazzale);
@@ -952,7 +952,7 @@ TEST_CASE("partita: la gara muove soldi, giorni e record") {
     CHECK(i.borsa == 12);
     CHECK_FALSE((i.prima_volta || i.record));
     i = p.corsa("dora", 75, 100, false, 15.8, 146);     // perde ma arriva: il tempo conta lo stesso
-    CHECK(i.totale() == Partita::PRESENZA - 100);
+    CHECK(i.totale() == economia().presenza - 100);
     CHECK(i.record);
     p.cassa = 30;
     p.corsa("dora", 75, 100, false, 0, 0);               // la cassa non va mai sotto zero
@@ -1191,7 +1191,7 @@ TEST_CASE("garage: in pista si sceglie, si punta, si corre e si legge lo scontri
     corri(gara);
     const double benzina = p.attiva().benzina;
     g.risultato(gara);
-    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara.vinta() ? 200 : Partita::PRESENZA - 100));
+    CHECK(p.cassa == economia().cassa + (gara.vinta() ? 200 : economia().presenza - 100));
     CHECK(p.giorno == 2);
     CHECK(p.battuto("luna") == gara.vinta());
     CHECK(p.attiva().record == doctest::Approx(gara.mio().tempo()));
@@ -1706,7 +1706,7 @@ TEST_CASE("garage: all'Acquedotto si corre, si passano i varchi e i conti restan
     CHECK(p.diario.di("", "acquedotto_min") == doctest::Approx(gara->mio().tempo()));
     CHECK(p.diario.di("", "acquedotto_varchi") + p.diario.di("", "acquedotto_multe") == 2);
     CHECK(p.diario.di("", "acquedotto_bagnato_max") == doctest::Approx(gara->mio().bagnato_kmh));
-    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara->vinta() ? g.sfidante()->colletta("acquedotto") : Partita::PRESENZA));
+    CHECK(p.cassa == economia().cassa + (gara->vinta() ? g.sfidante()->colletta("acquedotto") : economia().presenza));
 }
 
 TEST_CASE("alto: ogni notte barili, ghiaccio e limite diversi, e accanto a ogni lastra resta la strada") {
@@ -1862,7 +1862,7 @@ TEST_CASE("garage: sul Passo Alto si sceglie il verso, si corre e i conti restan
     CHECK(di("alto_usura_min") == doctest::Approx(f.usura));
     CHECK(di("alto_lastre") + di("alto_lastre_schivate") == static_cast<double>(c.pozze.size()));
     CHECK(di("alto_urti") == f.urti);
-    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara->vinta() ? g.sfidante()->colletta("alto") : Partita::PRESENZA));
+    CHECK(p.cassa == economia().cassa + (gara->vinta() ? g.sfidante()->colletta("alto") : economia().presenza));
 }
 
 TEST_CASE("garage: sulla Collina si corre, si vola e i conti restano") {
@@ -1892,7 +1892,7 @@ TEST_CASE("garage: sulla Collina si corre, si vola e i conti restano") {
     CHECK(p.diario.di("", "collina_min") == doctest::Approx(gara->mio().tempo()));
     CHECK(p.diario.di("", "collina_dosso_max") == doctest::Approx(gara->mio().dosso_kmh));
     CHECK(p.diario.di("", "collina_salti") + p.diario.di("", "collina_a_terra") == 1);
-    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara->vinta() ? g.sfidante()->colletta("collina") : Partita::PRESENZA));
+    CHECK(p.cassa == economia().cassa + (gara->vinta() ? g.sfidante()->colletta("collina") : economia().presenza));
     g.disegna(b);
     CHECK(!uguali(a, b));
 }
@@ -1956,7 +1956,7 @@ TEST_CASE("garage: sul Passo si sceglie il verso, si corre e si legge il foglio 
     CHECK(p.diario.quanto("passo_codice:*") == 1);
     CHECK(p.diario.di("", "passo_giu_min") == doctest::Approx(gara->mio().tempo()));
     CHECK(p.diario.di("", "tornanti") == gara->mio().tornanti);
-    CHECK(p.cassa == Partita::CASSA_INIZIALE + (gara->vinta() ? g.sfidante()->colletta("passo") : Partita::PRESENZA));
+    CHECK(p.cassa == economia().cassa + (gara->vinta() ? g.sfidante()->colletta("passo") : economia().presenza));
     CHECK(p.battuti.empty());                                // la pista è un'altra classifica
     g.disegna(b);
     g.premi(T::conferma);
@@ -2350,7 +2350,7 @@ TEST_CASE("usato: comprare, dare in cambio, riparare, vendere") {
     const std::size_t quale = p.scelta;
     const int cassa = p.cassa, vale = valore(p.rimessa[quale]);
     CHECK(p.metti_in_vendita(quale, vale, true) == Conto::fatto);
-    CHECK(p.cassa == cassa - Partita::INSERZIONE);
+    CHECK(p.cassa == cassa - economia().inserzione);
     CHECK(!p.vendi(quale, false));              // nessuno ha ancora chiamato
     int giorni = 0;
     while (p.rimessa[quale].vendita.chi.empty() && giorni < 60) p.passa_giorno(), ++giorni;
@@ -2452,7 +2452,7 @@ TEST_CASE("garage: dal giornale alla rimessa, solo con i tasti") {
         g.premi(T::destra);
     }
     g.disegna(t), g.premi(T::conferma), g.disegna(t);   // chi accompagna indica una cosa e porta lì
-    CHECK(p.cassa <= 100000 - Partita::AMICO);
+    CHECK(p.cassa <= 100000 - economia().amico);
     for (int i = 0; i < 7 && p.rimessa.size() == prima; ++i) {   // fino alla linguetta del prezzo, poi si offre quello che chiede
         g.premi(T::destra), g.disegna(t);
     }
@@ -3065,7 +3065,7 @@ TEST_CASE("comandi: con il pad dal gioco non si esce per sbaglio") {
     CHECK(g.uscita() == Garage::Uscita::chiudi);
     Tela t;
     g.disegna(t), g.clicca(920, 480);
-    CHECK(g.uscita() == Garage::Uscita::comandi);
+    CHECK(g.uscita() == Garage::Uscita::opzioni);
     // le righe di aiuto più lunghe stanno nello schermo, da tastiera e con ogni pad
     std::vector<std::string> righe;
     for (const char* f : {"garage.cpp", "garage_diario.cpp", "garage_officina.cpp", "garage_pista.cpp", "garage_usato.cpp", "strumenti.cpp", "gara.cpp", "comandi_schermo.cpp"}) {

@@ -25,6 +25,7 @@ public:
                 std::optional<std::uint8_t> ombra = std::nullopt) const;
     Carattere doppio() const;       // lo stesso carattere al doppio, con gli spigoli smussati (Scale2x)
     int misura(std::string_view testo) const;
+    int misura_com_e(std::string_view testo) const;      // senza cercare se una mod lo traduce
     // L'inchiostro di una riga scritta con la x a sinistra e la y data (0.83.1): scostamento dall'origine e misure del rettangolo che contiene tutti
     // i punti accesi, accenti e discendenti compresi. Vuoto ({0, 0, 0, 0}) se la riga non accende niente
     struct Ingombro {

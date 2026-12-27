@@ -14,6 +14,7 @@ namespace octane {
 
 namespace {
 float F(double v) { return static_cast<float>(v); }
+constexpr const char* RALLENTATA = ", AL RALLENTATORE";
 constexpr const char* TESTA = "t_s;metri;kmh;giri;gas;freno;sterzo_gradi;ax_g;ay_g;slittamento_ms;acqua_c;olio_bar;freni_c;marcia";
 }  // namespace
 
@@ -157,7 +158,9 @@ void Osservatore::guarda(bool traccia) {
 }
 
 void Osservatore::versa() {
+    partita_.diario.a_parte = g_.marca();
     for (const auto& [k, q] : conti_) if (q != 0) partita_.conta(k, q);
+    partita_.diario.a_parte.clear();
     conti_.clear();
 }
 
@@ -174,6 +177,7 @@ void Osservatore::chiudi(double tempo) {
         std::replace(testo.begin(), testo.end(), '.', ',');
         partita_.annota("strada", traccia_.titolo + ": " + testo);
     }
+    if (g_.marca() == "lento") traccia_.titolo += RALLENTATA;   // il tempo resta scritto, ma si sa come è venuto
     traccia_.tempo = traccia_.gara || g_.versante() || tempo > 0 ? tempo : traccia_.punti.empty() ? 0 : traccia_.punti.back().t - traccia_.punti.front().t;
     partita_.tracce.metti(std::move(traccia_));
 }

@@ -7,6 +7,9 @@
 
 #include "comandi.hpp"
 #include "doctest/doctest.h"
+#include "grafica/palette.hpp"
+#include "grafica/tela.hpp"
+#include "piattaforma/finestra.hpp"
 #include "piattaforma/periferiche.hpp"
 
 using namespace octane;
@@ -139,4 +142,75 @@ TEST_CASE("un volante sconosciuto si collega, si insegna e da lì in poi è un p
     CHECK(i.assi[RT] == doctest::Approx(1));
     CHECK(i.assi[LT] == doctest::Approx(0));
     CHECK(i.pulsanti[idx(Controllo::b)]);
+}
+
+TEST_CASE("finestra: l'immagine riempie, nelle tre maniere") {
+    const auto e = [](Riquadro r, float x, float y, float w, float h) { return r.x == x && r.y == y && r.w == w && r.h == h; };
+    CHECK(e(riquadro(1920, 1080, Aspetto::in_proporzione), 0, 0, 1920, 1080));
+    CHECK(e(riquadro(1366, 768, Aspetto::in_proporzione), 0, 0, 1365, 768));
+    CHECK(e(riquadro(2560, 1080, Aspetto::in_proporzione), 320, 0, 1920, 1080));
+    CHECK(e(riquadro(1280, 1024, Aspetto::in_proporzione), 0, 152, 1280, 720));
+    CHECK(e(riquadro(1280, 1024, Aspetto::stirata), 0, 0, 1280, 1024));
+    CHECK(e(riquadro(1900, 1000, Aspetto::multipli_interi), 470, 230, 960, 540));
+    CHECK(e(riquadro(3840, 2160, Aspetto::multipli_interi), 0, 0, 3840, 2160));
+    CHECK(riquadro(640, 480, Aspetto::multipli_interi).w == 640);   // più piccola della tela: si vede tutta lo stesso
+}
+
+TEST_CASE("finestra: i colori di serie sono quelli della tavolozza, e le regolazioni fanno quello che dicono") {
+    const std::uint32_t c = 0xffc04020u;
+    Aspetto a;
+    CHECK(corretto(c, a) == c);
+    a.saturazione = 0;
+    const std::uint32_t g = corretto(c, a);
+    CHECK((g >> 16 & 255) == (g & 255));
+    a = {}, a.luminosita = 1.5;
+    CHECK((corretto(c, a) >> 8 & 255) == 96);
+    a = {}, a.contrasto = 0.5;
+    CHECK((corretto(0xff000000u, a) & 255) == 64);
+    a = {}, a.gamma = 2;
+    CHECK(corretto(0xffffffffu, a) == 0xffffffffu);
+    CHECK((corretto(c, a) & 255) > 0x20);
+    for (a = {}, a.occhi = 1; a.occhi <= 3; ++a.occhi) {
+        CHECK(std::abs(static_cast<int>(corretto(0xff808080u, a) & 255) - 128) <= 4);      // i grigi non prendono colore
+        CHECK(corretto(0xffff0000u, a) != corretto(0xff00ff00u, a));
+    }
+}
+
+TEST_CASE("finestra: a ogni misura si vede la tela intera, e il mouse trova il pixel giusto") {
+    Tela t;
+    const Palette p = Palette::carica(std::string(OCTANE_DATI) + "/palette/tramonto.pal");
+    t.rettangolo_pieno(0, 0, LARGHEZZA_TELA, ALTEZZA_TELA, 40);
+    t.rettangolo_pieno(0, 0, 20, 20, 200), t.rettangolo_pieno(LARGHEZZA_TELA - 20, ALTEZZA_TELA - 20, 20, 20, 120);
+    Aspetto a;
+    a.vsync = false, a.misura = 1;
+    Finestra f("prova", a);
+    Finestra::Copia c;
+    f.copia(&c);
+    for (const int misura : {1, 2, 3})
+        for (int modo = 0; modo < 3; ++modo)
+            for (int pixel = 0; pixel < 3; ++pixel)
+                for (int righe = 0; righe < 2; ++righe) {
+                    CAPTURE(misura); CAPTURE(modo); CAPTURE(pixel);
+                    a.misura = misura, a.riempimento = modo, a.pixel = pixel, a.righe = righe;
+                    f.aspetto(a);
+                    for (SDL_Event e; SDL_PollEvent(&e);) {}
+                    f.presenta(t, p);
+                    REQUIRE(c.w == 480 * (misura + 1));
+                    const Riquadro q = riquadro(c.w, c.h, modo);
+                    const auto lo = [&](float x, float y) { return c.argb[static_cast<std::size_t>(q.y + y * q.h / ALTEZZA_TELA) * static_cast<std::size_t>(c.w) + static_cast<std::size_t>(q.x + x * q.w / LARGHEZZA_TELA)] | 0xff000000u; };
+                    CHECK(lo(10, 10) == (p.argb(200) | 0xff000000u));
+                    CHECK(lo(950, 530) == (p.argb(120) | 0xff000000u));
+                    CHECK(lo(480, 270) == (p.argb(40) | 0xff000000u));
+                    SDL_Event e{};
+                    e.type = SDL_EVENT_MOUSE_BUTTON_DOWN, e.button.windowID = 1;
+                    e.button.x = q.x + 700.5f * q.w / LARGHEZZA_TELA, e.button.y = q.y + 100.5f * q.h / ALTEZZA_TELA;
+                    f.sulla_tela(e);
+                    CHECK(e.button.x == 700);
+                    CHECK(e.button.y == 100);
+                }
+    a = {}, a.vsync = false, a.intero = true;                    // schermo intero, qualunque misura abbia
+    f.aspetto(a), f.presenta(t, p);
+    CHECK((c.w >= 960 || c.h >= 540));
+    a.intero = false, f.aspetto(a), f.presenta(t, p);
+    CHECK(c.w > 0);
 }

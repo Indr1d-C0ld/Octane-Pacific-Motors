@@ -35,6 +35,9 @@ public:
     bool primato(const std::string& modello, const std::string& chiave, double valore);     // vero se nel totale è il nuovo primato
     void annota(int giorno, const std::string& tipo, const std::string& testo);
 
+    // Una corsa che non si confronta con le altre: «lento» al rallentatore, «mod» con un'auto o una strada cambiate da una mod. Le somme valgono, i primati vanno in un cassetto loro
+    std::string a_parte;
+    static bool da_confrontare(const std::string& chiave);   // vero per tempi, velocità e misure di guida; falso per cassa, rimessa e serie
     double di(const std::string& modello, const std::string& chiave) const;   // zero se non è mai successo; modello vuoto: il totale
     // Un conto per nome; «vinte:*» quante chiavi cominciano così; «modelli:km:50» quanti modelli hanno quel conto almeno a 50; «ford_v8_tudor_1932|km» di un modello
     double quanto(const std::string& espressione) const;

@@ -8,6 +8,7 @@
 
 #include "scritte.hpp"
 #include "toml.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
@@ -61,7 +62,7 @@ template <class F> void ogni(const toml::table& t, const char* k, F f) {
 
 Usato leggi(const std::string& percorso) {
     Usato u;
-    const toml::table t = toml::parse_file(percorso);
+    const toml::table t = toml::parse_file(dato(percorso));
     ogni(t, "difetto", [&](const toml::table& q) {
         Difetto d;
         d.id = parola(q, "id", percorso);
@@ -98,8 +99,7 @@ Usato leggi(const std::string& percorso) {
 }
 
 const Usato& comuni() {
-    static const Usato u = leggi(DATI + "/usato/comuni.toml");
-    return u;
+    return letto<Usato>([] { return leggi(DATI + "/usato/comuni.toml"); });
 }
 
 // Veste l'auto come dice l'annuncio. Un nome sbagliato si scopre qui, e una prova li passa tutti
@@ -224,29 +224,29 @@ const Difetto* Usato::trova(const std::string& id) const {
 }
 
 const Usato& Usato::di(const std::string& modello) {
-    static std::map<std::string, Usato> letti;
-    if (const auto q = letti.find(modello); q != letti.end()) return q->second;
+    static std::map<std::string, Usato> letti;                    // con il giro degli strati nel nome: cambiando le mod si rilegge
+    const std::string chiave = std::to_string(giro_dati()) + " " + modello;
+    if (const auto q = letti.find(chiave); q != letti.end()) return q->second;
     const std::string p = DATI + "/usato/" + modello + ".toml";
-    return letti[modello] = std::filesystem::exists(p) ? leggi(p) : Usato{};   // un'auto senza il suo file (una mod) si guida lo stesso, ma nessuno la vende
+    return letti[chiave] = c_e_dato(p) ? leggi(p) : Usato{};   // un'auto senza il suo file (una mod) si guida lo stesso, ma nessuno la vende
 }
 
 const std::vector<std::string>& Usato::modelli() {
-    static const std::vector<std::string> v = [] {
+    return letto<std::vector<std::string>>([] {
         std::vector<std::string> r;
-        for (const auto& f : std::filesystem::directory_iterator(DATI + "/usato")) {
-            const std::string id = f.path().stem().string();
-            if (f.path().extension() == ".toml" && id != "comuni" && std::filesystem::exists(DATI + "/officina/" + id + ".toml") && di(id).rarita > 0 && !di(id).proposte.empty()) r.push_back(id);
+        for (const std::string& f : elenco_dati(DATI + "/usato", ".toml")) {
+            const std::string id = std::filesystem::path(f).stem().string();
+            if (id != "comuni" && c_e_dato(DATI + "/officina/" + id + ".toml") && di(id).rarita > 0 && !di(id).proposte.empty()) r.push_back(id);
         }
         std::sort(r.begin(), r.end());
         return r;
-    }();
-    return v;
+    });
 }
 
 const std::vector<Venditore>& Venditore::tutti() {
-    static const std::vector<Venditore> v = [] {
+    return letto<std::vector<Venditore>>([] {
         const std::string percorso = DATI + "/venditori.toml";
-        const toml::table t = toml::parse_file(percorso);
+        const toml::table t = toml::parse_file(dato(percorso));
         std::vector<Venditore> r;
         ogni(t, "venditore", [&](const toml::table& q) {
             Venditore x;
@@ -267,8 +267,7 @@ const std::vector<Venditore>& Venditore::tutti() {
             r.push_back(std::move(x));
         });
         return r;
-    }();
-    return v;
+    });
 }
 
 const Venditore& Venditore::di(const std::string& id) {

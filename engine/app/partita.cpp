@@ -14,13 +14,13 @@
 #include "cartelle.hpp"
 #include "scritte.hpp"
 #include "usato.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
 namespace {
 
 const std::string DATI = OCTANE_DATI;
-constexpr const char* IN_RIMESSA[] = {"ford_mustang_fastback_1965", "ford_v8_tudor_1932"};   // la prima come in gioco/, la seconda per avere una riserva. Le altre si vincono
 
 // Un numero del salvataggio: nei limiti, e zero se non è un numero. Veicolo::liquidi non controlla niente, e i prezzi si calcolano da qui
 double sano(double v, double minimo, double massimo) { return std::isfinite(v) ? std::clamp(v, minimo, massimo) : 0.0; }
@@ -70,20 +70,30 @@ void scrivi(std::ostream& o, const Esemplare& e) {
         for (std::size_t k = 0; k < e.storia.size(); ++k) o << (k ? ", " : "") << '[' << e.storia[k].giorno << ", " << virgolette(e.storia[k].testo) << ']';
         o << "]\n";
     }
+    if (!e.sospesi.empty()) {
+        o << "sospesi = [";
+        for (std::size_t k = 0; k < e.sospesi.size(); ++k) o << (k ? ", " : "") << '[' << virgolette(e.sospesi[k][0]) << ", " << virgolette(e.sospesi[k][1]) << ", " << virgolette(e.sospesi[k][2]) << ']';
+        o << "]\n";
+    }
+    for (const auto& [k, p] : e.a_parte) o << "record_" << k << " = [" << std::fixed << p.s << ", " << p.kmh << std::defaultfloat << "]\n";
     if (e.scalati > 0) o << "scalati_km = " << std::fixed << e.scalati << std::defaultfloat << '\n';
     if (e.pagata > 0) o << "pagata = " << e.pagata << '\n';
     if (e.vendita.chiede > 0)
         o << "vendita = { chiede = " << e.vendita.chiede << ", dichiara = " << (e.vendita.dichiara ? "true" : "false") << ", chi = " << virgolette(e.vendita.chi) << ", offerta = " << e.vendita.offerta << ", fino = " << e.vendita.fino << " }\n";
 }
 
+std::string scritta(const toml::table& t) { std::ostringstream o; o << t; return o.str(); }
+
 Esemplare leggi(const toml::table& q) {
     const std::string id = q["id"].value_or(std::string{});
-    if (id.empty() || id.find_first_of("/\\.") != std::string::npos || !std::filesystem::exists(DATI + "/officina/" + id + ".toml")) throw std::runtime_error("auto sconosciuta «" + id + "»");
+    if (id.empty() || id.find_first_of("/\\.") != std::string::npos || !c_e_dato(DATI + "/officina/" + id + ".toml")) throw std::runtime_error("auto sconosciuta «" + id + "»");
     Esemplare e = Esemplare::nuovo(id);
     const auto& colori = e.tipo->modello.colori;
     if (const std::string c = q["colore"].value_or(std::string{}); std::any_of(colori.begin(), colori.end(), [&](const auto& x) { return x.first == c; })) e.colore = c;
     e.km = sano(q["km"].value_or(0.0), 0, 1e7);
     e.record = sano(q["record_s"].value_or(0.0), 0, 60), e.record_kmh = sano(q["record_kmh"].value_or(0.0), 0, 500);
+    for (const char* k : {"lento", "mod"})
+        if (const double s = sano(q["record_" + std::string(k)][0].value_or(0.0), 0, 60); s > 0) e.a_parte[k] = {s, sano(q["record_" + std::string(k)][1].value_or(0.0), 0, 500)};
     for (std::size_t i = 0; i < SPIGOLI; ++i) e.ammaccatura[i] = sano(q["ammaccatura_m"][i].value_or(0.0), 0, 0.80);   // gli stessi limiti di Veicolo::danni
     for (std::size_t i = 0; i < 2; ++i) e.storta[i] = sano(q["ruote_storte_rad"][i].value_or(0.0), -3 * PI / 180, 3 * PI / 180);
     for (std::size_t i = 0; i < e.montati.size(); ++i) {   // per nome: se il catalogo cambia, resta quello che esiste ancora
@@ -107,6 +117,15 @@ Esemplare leggi(const toml::table& q) {
             for (const auto& v : *a) if (const int k = x.trova(v.value_or(std::string{})); k >= 0) e.pagati[i][static_cast<std::size_t>(k)] = true;
         if (const int k = x.trova(q["stile"][x.id].value_or(std::string{})); k >= 0) e.stile[i] = k, e.pagati[i][static_cast<std::size_t>(k)] = true;
     }
+    const auto sospendi = [&](const std::string& genere, const std::string& chi, const std::string& nome) {   // pagato è pagato: se il catalogo non lo conosce si tiene da parte, se lo conosce torna suo
+        if (nome.empty()) return;
+        for (std::size_t i = 0; genere == "scorte" && i < c.pezzi.size(); ++i) if (c.pezzi[i].id == chi) if (const int k = c.pezzi[i].trova(nome); k >= 0) { e.scorte[i][static_cast<std::size_t>(k)] = true; return; }
+        for (std::size_t i = 0; genere == "stile" && i < c.stili.size(); ++i) if (c.stili[i].id == chi) if (const int k = c.stili[i].trova(nome); k >= 0) { e.pagati[i][static_cast<std::size_t>(k)] = true; return; }
+        if (std::array<std::string, 3> x{genere, chi, nome}; std::find(e.sospesi.begin(), e.sospesi.end(), x) == e.sospesi.end()) e.sospesi.push_back(std::move(x));
+    };
+    for (const auto& [dove, genere] : {std::pair{"scorte", "scorte"}, {"stili_pagati", "stile"}})
+        if (const auto* a = q[dove].as_table()) for (const auto& [chi, nomi] : *a) if (const auto* v = nomi.as_array()) for (const auto& n : *v) sospendi(genere, std::string(chi.str()), n.value_or(std::string{}));
+    if (const auto* a = q["sospesi"].as_array()) for (const auto& n : *a) if (const auto* v = n.as_array(); v && v->size() == 3) sospendi((*v)[0].value_or(std::string{}), (*v)[1].value_or(std::string{}), (*v)[2].value_or(std::string{}));
     if (const auto* a = q["guasti"].as_array())
         for (const auto& n : *a)
             if (const auto* g = n.as_table()) {
@@ -128,10 +147,11 @@ Esemplare leggi(const toml::table& q) {
 
 std::shared_ptr<const Tipo> tipo_di(const std::string& id) {   // quello che non cambia si legge una volta sola, finché qualcuno lo usa
     static std::map<std::string, std::weak_ptr<const Tipo>> letti;
-    if (auto t = letti[id].lock()) return t;
+    const std::string chiave = std::to_string(giro_dati()) + " " + id;
+    if (auto t = letti[chiave].lock()) return t;
     auto t = std::make_shared<Tipo>();
-    t->id = id, t->scheda = Scheda::carica(DATI + "/auto/" + id + ".toml"), t->catalogo = Catalogo::carica(DATI + "/officina/" + id + ".toml"), t->modello = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml");
-    letti[id] = t;
+    t->id = id, t->scheda = Scheda::carica(dato(DATI + "/auto/" + id + ".toml")), t->catalogo = Catalogo::carica(DATI + "/officina/" + id + ".toml"), t->modello = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml");
+    letti[chiave] = t;
     return t;
 }
 
@@ -220,13 +240,20 @@ void Esemplare::segna(const Veicolo& v, const Fatica& f) {
 
 Partita Partita::nuova() {
     Partita p;
-    for (const char* id : IN_RIMESSA) p.rimessa.push_back(Esemplare::nuovo(id));
+    for (const std::string& id : economia().rimessa) p.rimessa.push_back(Esemplare::nuovo(id));
     p.rimessa.back().storia.push_back({1, "Era in garage da prima di te. Nessuno ricorda chi ce l'ha portata."});
     return p;
 }
 
 std::string Partita::percorso_normale() {
     return (cartella_personale() / "partita.toml").string();
+}
+
+void Partita::accogli(const std::string& di, const std::string& pilota, const std::string& id, const std::string& testo) {
+    if (!id.empty() && id.find_first_of("/\\.") == std::string::npos && !c_e_dato(DATI + "/officina/" + id + ".toml")) return deposito.push_back({di, pilota, id, testo}), void();
+    const Esemplare e = leggi(toml::parse(testo));
+    if (di == "persa") libretti[pilota].presi.push_back(e);
+    else rimessa.push_back(e);
 }
 
 Partita Partita::carica(const std::string& percorso) {
@@ -252,13 +279,18 @@ Partita Partita::carica(const std::string& percorso) {
             const auto* q = n.as_table();
             if (!q) throw std::runtime_error("un'auto non è una tabella");
             if ((*q)["attiva"].value_or(false)) p.scelta = p.rimessa.size();
-            p.rimessa.push_back(leggi(*q));
+            p.accogli("auto", "", (*q)["id"].value_or(std::string{}), scritta(*q));
         }
         if (const auto* c = t["libretti_ceduti"].as_array())
             for (const auto& n : *c) if (const auto s = n.value<std::string>()) p.libretti[*s].ceduto = true;
         if (const auto* c = t["persa"].as_array())
             for (const auto& n : *c)
-                if (const auto* q = n.as_table()) p.libretti[(*q)["pilota"].value_or(std::string{})].presi.push_back(leggi(*q));
+                if (const auto* q = n.as_table()) p.accogli("persa", (*q)["pilota"].value_or(std::string{}), (*q)["id"].value_or(std::string{}), scritta(*q));
+        if (const auto* c = t["deposito"].as_array())
+            for (const auto& n : *c)
+                if (const auto* q = n.as_table()) p.accogli((*q)["di"].value_or(std::string{}), (*q)["pilota"].value_or(std::string{}), (*q)["id"].value_or(std::string{}), (*q)["testo"].value_or(std::string{}));
+        if (p.rimessa.empty()) p.rimessa = nuova().rimessa;      // tutte le sue auto erano di mod spente: intanto si gira con quelle di partenza
+        if (p.scelta >= p.rimessa.size()) p.scelta = 0;
         if (const auto* u = t["usato"].as_table()) {
             p.seme = static_cast<std::uint64_t>(std::max<std::int64_t>(0, (*u)["seme"].value_or(std::int64_t{1969}))), p.fama = std::clamp((*u)["fama"].value_or(0), -3, 3);
             if (const auto* v = (*u)["attrezzi"].as_array()) for (const auto& n : *v) if (const auto s = n.value<std::string>(); s && !p.ha(*s)) p.attrezzi.push_back(*s);
@@ -299,6 +331,7 @@ void Partita::salva() const {
     for (std::size_t i = 0; i < rimessa.size(); ++i) o << "\n[[auto]]\nid = \"" << rimessa[i].tipo->id << "\"\nattiva = " << (i == scelta ? "true" : "false") << '\n', scrivi(o, rimessa[i]);
     for (const auto& [chi, l] : libretti)
         for (const Esemplare& e : l.presi) o << "\n[[persa]]\npilota = \"" << chi << "\"\nid = \"" << e.tipo->id << "\"\n", scrivi(o, e);
+    for (const Deposito& x : deposito) o << "\n[[deposito]]\ndi = " << virgolette(x.di) << "\npilota = " << virgolette(x.pilota) << "\nid = " << virgolette(x.id) << "\ntesto = " << toml::value<std::string>(x.testo) << '\n';
     o << "\n[usato]\nseme = " << seme << "\nfama = " << fama << "\nattrezzi = ", nomi(attrezzi);
     for (const auto& [k, x] : trattative) {
         const auto fila = [&](const std::vector<int>& v) { o << '['; for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << v[i]; o << "]\n"; };
@@ -398,7 +431,7 @@ Conto Partita::vesti(int s, int k) {
 }
 
 void Partita::lavora() {
-    cassa += PAGA, conta("giorni_lavoro"), conta("paghe", PAGA);
+    cassa += economia().paga, conta("giorni_lavoro"), conta("paghe", economia().paga);
     diario.primato("", "cassa_max", cassa), passa_giorno();
 }
 
@@ -475,7 +508,7 @@ Conto Partita::compra(const Annuncio& a, int dollari, int in_cambio) {
 Conto Partita::chiama_amico(const Annuncio& a) {
     Trattativa& t = tratta(a);
     if (t.amico != -1) return Conto::gia_cosi;
-    if (!paga(AMICO)) return Conto::pochi_soldi;
+    if (!paga(economia().amico)) return Conto::pochi_soldi;
     t.amico = -2, conta("amico");               // -2: è venuto e non ha trovato altro
     for (int i = 0; i < static_cast<int>(a.segni.size()); ++i)
         if (!a.segni[static_cast<std::size_t>(i)].difetto.empty() && std::find(t.segnati.begin(), t.segnati.end(), i) == t.segnati.end()) {
@@ -495,10 +528,10 @@ Conto Partita::prendi_attrezzo(const std::string& id) {
 }
 
 Conto Partita::revisione() {
-    if (!paga(REVISIONE)) return Conto::pochi_soldi;
+    if (!paga(economia().revisione)) return Conto::pochi_soldi;
     int trovati = 0;
     for (Guasto& g : attiva().guasti) trovati += !g.noto, g.noto = true;
-    conta("revisioni"), conta("difetti_scoperti", trovati), conta("spesa_officina", REVISIONE), annota("officina", trovati ? "REVISIONE: " + std::to_string(trovati) + (trovati == 1 ? " DIFETTO" : " DIFETTI") : std::string("REVISIONE: TUTTO IN ORDINE"));
+    conta("revisioni"), conta("difetti_scoperti", trovati), conta("spesa_officina", economia().revisione), annota("officina", trovati ? "REVISIONE: " + std::to_string(trovati) + (trovati == 1 ? " DIFETTO" : " DIFETTI") : std::string("REVISIONE: TUTTO IN ORDINE"));
     return Conto::fatto;
 }
 
@@ -523,7 +556,7 @@ Conto Partita::metti_in_vendita(std::size_t quale, int dollari, bool dichiara) {
         return Conto::fatto;
     }
     if (v.chiede <= 0) {
-        if (!paga(INSERZIONE)) return Conto::pochi_soldi;
+        if (!paga(economia().inserzione)) return Conto::pochi_soldi;
         conta("inserzioni");
     }
     v.chiede = dollari, v.dichiara = dichiara;
@@ -534,7 +567,7 @@ bool Partita::vendi(std::size_t quale, bool al_lotto) {
     if (rimessa.size() < 2 || quale >= rimessa.size()) return false;
     const Esemplare& e = rimessa[quale];
     if (!al_lotto && e.vendita.chi.empty()) return false;
-    const int noti = e.guasti_noti(), prezzo = al_lotto ? static_cast<int>(std::lround(valore(e) * AL_LOTTO)) : e.vendita.offerta;
+    const int noti = e.guasti_noti(), prezzo = al_lotto ? static_cast<int>(std::lround(valore(e) * economia().al_lotto)) : e.vendita.offerta;
     if (!al_lotto && noti > 0) {
         if (e.vendita.dichiara) fama = std::min(3, fama + 1), conta("vendite_oneste");
         else {                                  // tre volte su cinque se ne accorge, e torna
@@ -556,8 +589,8 @@ bool Partita::vendi(std::size_t quale, bool al_lotto) {
 
 Conto Partita::vernicia(const std::string& colore) {
     if (attiva().colore == colore) return Conto::gia_cosi;
-    if (!paga(VERNICIATURA)) return Conto::pochi_soldi;
-    attiva().colore = colore, conta("verniciature"), conta("spesa_stile", VERNICIATURA), conta("tinta:" + attiva().tipo->id + ":" + colore);
+    if (!paga(economia().verniciatura)) return Conto::pochi_soldi;
+    attiva().colore = colore, conta("verniciature"), conta("spesa_stile", economia().verniciatura), conta("tinta:" + attiva().tipo->id + ":" + colore);
     return Conto::fatto;
 }
 
@@ -580,12 +613,12 @@ Conto Partita::ripara() {
 
 int Partita::prezzo_benzina(double litri) const {
     const double entra = std::clamp(litri, 0.0, std::max(0.0, attiva().serbatoio() - attiva().benzina));
-    return static_cast<int>(std::ceil(entra / GALLONE * AL_GALLONE - 1e-9));
+    return static_cast<int>(std::ceil(entra / GALLONE * economia().al_gallone - 1e-9));
 }
 
 int Partita::prezzo_miscela() const {
     const Esemplare& e = attiva();
-    return static_cast<int>(std::ceil(std::max(0.0, e.scheda(e.montati).liquidi.miscela - e.miscela) * AL_LITRO_MISCELA - 1e-9));
+    return static_cast<int>(std::ceil(std::max(0.0, e.scheda(e.montati).liquidi.miscela - e.miscela) * economia().al_litro_miscela - 1e-9));
 }
 
 Conto Partita::rabbocca() {
@@ -615,7 +648,8 @@ void Partita::torna(const Guida& g) {
 
 bool Partita::cronometro(double tempo, double kmh) {
     Esemplare& e = attiva();
-    if (tempo <= 0 || (e.record > 0 && tempo >= e.record)) return false;
+    if (const double prima = e.primato(diario.a_parte).s; tempo <= 0 || (prima > 0 && tempo >= prima)) return false;
+    if (!diario.a_parte.empty()) return e.a_parte[diario.a_parte] = {tempo, kmh}, true;
     e.record = tempo, e.record_kmh = kmh;
     return true;
 }
@@ -623,7 +657,7 @@ bool Partita::cronometro(double tempo, double kmh) {
 Incasso Partita::corsa(const std::string& rivale, int borsa, int posta, bool vinta, double tempo, double kmh) {
     Incasso i;
     i.record = cronometro(tempo, kmh), i.prima_volta = vinta && !battuto(rivale);
-    i.borsa = i.prima_volta ? borsa : vinta ? borsa / 4 : tempo > 0 ? PRESENZA : 0;
+    i.borsa = i.prima_volta ? economia().borsa(borsa) : vinta ? economia().borsa(borsa) / 4 : tempo > 0 ? economia().presenza : 0;
     i.posta = vinta ? posta : -std::min(posta, cassa);
     if (i.prima_volta) battuti.push_back(rivale);
     ++(vinta ? vinte : perse), cassa += i.totale();
@@ -637,7 +671,7 @@ Incasso Partita::corsa(const std::string& rivale, int borsa, int posta, bool vin
 Incasso Partita::corsa_su(const std::string& luogo, const std::string& rivale, int colletta, int posta, bool vinta, bool arrivata) {
     Incasso i;
     i.prima_volta = vinta && diario.di("", luogo + "_vinte:" + rivale) == 0;
-    i.borsa = i.prima_volta ? colletta : vinta ? colletta / 4 : arrivata ? PRESENZA : 0;
+    i.borsa = i.prima_volta ? economia().borsa(colletta) : vinta ? economia().borsa(colletta) / 4 : arrivata ? economia().presenza : 0;
     i.posta = vinta ? posta : -std::min(posta, cassa);
     cassa += i.totale();
     conta(vinta ? luogo + "_vinte" : luogo + "_perse"), conta((vinta ? luogo + "_vinte:" : luogo + "_perse:") + rivale), conta("incassi", std::max(0, i.totale()));

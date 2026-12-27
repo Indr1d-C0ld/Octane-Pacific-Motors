@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 #include "toml.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
@@ -23,7 +24,7 @@ constexpr const char* GRADI[] = {"bronzo", "argento", "oro", "platino"};
 Obiettivi Obiettivi::carica(const std::string& percorso) {
     std::string dove;
     try {
-        const toml::table t = toml::parse_file(percorso);
+        const toml::table t = toml::parse_file(dato(percorso));
         Obiettivi o;
         if (const auto* a = t["categoria"].as_array())
             for (const auto& e : *a) o.categorie.emplace_back((*e.as_table())["id"].value_or(std::string{}), (*e.as_table())["nome"].value_or(std::string{}));
@@ -72,8 +73,7 @@ Obiettivi Obiettivi::carica(const std::string& percorso) {
 }
 
 const Obiettivi& Obiettivi::del_gioco() {
-    static const Obiettivi o = carica(std::string(OCTANE_DATI) + "/obiettivi.toml");
-    return o;
+    return letto<Obiettivi>([] { return carica(std::string(OCTANE_DATI) + "/obiettivi.toml"); });
 }
 
 const Obiettivo* Obiettivi::trova(const std::string& id) const {
@@ -93,6 +93,12 @@ void Diario::conta(const std::string& modello, const std::string& chiave, double
 bool Diario::primato(const std::string& modello, const std::string& chiave, double v) {
     if (!std::isfinite(v) || v <= 0) return false;
     const bool basso = finisce(chiave, "_min");
+    if (!a_parte.empty() && da_confrontare(chiave)) {
+        double& ora = conti["~" + a_parte + " " + modello + "/" + chiave];   // con la barra, i conti per modello non la vedono
+        if (ora > 0 && (basso ? v >= ora : v <= ora)) return false;
+        ora = v;
+        return true;
+    }
     const auto batte = [&](const std::string& k) {
         double& ora = conti[k];
         if (ora > 0 && (basso ? v >= ora : v <= ora)) return false;
@@ -108,7 +114,16 @@ void Diario::annota(int giorno, const std::string& tipo, const std::string& test
     if (note.size() > NOTE) note.erase(note.begin(), note.begin() + static_cast<std::ptrdiff_t>(note.size() - NOTE));
 }
 
+bool Diario::da_confrontare(const std::string& chiave) {
+    static constexpr const char* NO[] = {"cassa_max", "auto_max", "borsa_max", "guadagno_max", "modifiche_max", "stile_max", "banco_cv_max", "uscita_max"};
+    return !finisce(chiave, "serie_max") && std::none_of(std::begin(NO), std::end(NO), [&](const char* k) { return chiave == k; });
+}
+
 double Diario::di(const std::string& modello, const std::string& chiave) const {
+    if (!a_parte.empty() && (finisce(chiave, "_min") || finisce(chiave, "_max")) && da_confrontare(chiave)) {
+        const auto p = conti.find("~" + a_parte + " " + modello + "/" + chiave);
+        return p == conti.end() ? 0.0 : p->second;
+    }
     const auto q = conti.find(modello.empty() ? chiave : modello + "|" + chiave);
     return q == conti.end() ? 0.0 : q->second;
 }

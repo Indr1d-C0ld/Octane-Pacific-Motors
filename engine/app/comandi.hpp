@@ -17,7 +17,7 @@
 namespace octane {
 
 enum class Azione { gas, freno, sterzo_sinistra, sterzo_destra, marcia_su, marcia_giu, frizione, freno_a_mano, partenza, vista, soccorso, aiuti, strumenti, da_sola, quattro_ruote, ridotte, pausa,
-                    su, giu, sinistra, destra, conferma, indietro, gira_sinistra, gira_destra, suono, schermo_intero, comandi, N };
+                    su, giu, sinistra, destra, conferma, indietro, gira_sinistra, gira_destra, suono, schermo_intero, comandi, impostazioni, ripristina, N };
 inline constexpr std::size_t AZIONI = static_cast<std::size_t>(Azione::N);
 
 enum Contesto : unsigned { STRADA = 1, PISTA = 2, MENU = 4, OVUNQUE = 7 };   // dove un'azione ha senso: lo stesso tasto può farne due se non si incontrano mai

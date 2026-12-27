@@ -8,6 +8,8 @@
 #include "nucleo/collaudo.hpp"
 #include "grafica/abitacolo.hpp"
 #include "toml.hpp"
+#include "economia.hpp"
+#include "grafica/dati.hpp"
 
 namespace octane {
 
@@ -224,7 +226,7 @@ double Fatica::di(const std::string& m) const { return m == "km" ? km : m == "go
 Catalogo Catalogo::carica(const std::string& percorso) {
     std::string dove;
     try {
-        const Tavola t = toml::parse_file(percorso);
+        const Tavola t = toml::parse_file(dato(percorso));
         Catalogo c;
         c.motore = t["motore"].value_or(std::string{});
         c.scoppi = t["scoppi"].value_or(std::string{});
@@ -249,7 +251,7 @@ Catalogo Catalogo::carica(const std::string& percorso) {
                     const Tavola& w = *v.as_table();
                     Scelta s;
                     s.nome = w["nome"].value_or(std::string{}), s.testo = w["testo"].value_or(std::string{});
-                    s.prezzo = w["prezzo"].value_or(0), s.figura = w["figura"].value_or(0), s.motore = w["motore"].value_or(std::string{}), s.presa = w["presa"].value_or(-1), s.ruote = w["ruote"].value_or(-1), s.soffia = w["soffia"].value_or(false);
+                    s.prezzo = economia().in_officina(w["prezzo"].value_or(0)), s.figura = w["figura"].value_or(0), s.motore = w["motore"].value_or(std::string{}), s.presa = w["presa"].value_or(-1), s.ruote = w["ruote"].value_or(-1), s.soffia = w["soffia"].value_or(false);
                     if (w.contains("scoppi")) accensione(s.scoppi = w["scoppi"].value_or(std::string{}));
                     for (std::size_t i = 0; i < 2; ++i) s.ribasso[i] = w["ribasso"][i].value_or(0.0) * MM;
                     s.cambia = modifiche(w["cambia"], false), s.vuole = condizioni(w["vuole"]), s.sposta = quantita(w["sposta"]), s.logora = quantita(w["logora"]), s.era = elenco(w["era"]);
@@ -289,7 +291,7 @@ Catalogo Catalogo::carica(const std::string& percorso) {
                 const Tavola& p = *e.as_table();
                 Ricambio z;
                 z.id = dove = p["id"].value_or(std::string{}), z.nome = p["nome"].value_or(std::string{}), z.testo = p["testo"].value_or(std::string{}), z.icona = p["icona"].value_or(z.id), z.pezzo = p["pezzo"].value_or(std::string{});
-                z.misura = p["misura"].value_or(std::string{}), z.prezzo = p["prezzo"].value_or(0), z.durata = p["durata"].value_or(0.0), z.alzata = altezza(p, "terra"), z.cambia = modifiche(p["cambia"], true);
+                z.misura = p["misura"].value_or(std::string{}), z.prezzo = economia().in_officina(p["prezzo"].value_or(0)), z.durata = p["durata"].value_or(0.0), z.alzata = altezza(p, "terra"), z.cambia = modifiche(p["cambia"], true);
                 if (z.id.empty() || z.nome.empty() || z.testo.empty() || c.trova_ricambio(z.id) >= 0 || z.prezzo <= 0 || z.durata <= 0 || z.cambia.empty()) throw std::runtime_error("a un ricambio servono id, nome, testo, prezzo, durata e quello che succede quando è finito");
                 if (z.misura != "km" && z.misura != "gomme" && z.misura != "freni" && z.misura != "frizione" && z.misura != "giri") throw std::runtime_error("misura sconosciuta «" + z.misura + "»");
                 if (!z.pezzo.empty() && c.trova(z.pezzo) < 0) throw std::runtime_error("quest'auto non ha il gruppo «" + z.pezzo + "»");
@@ -304,7 +306,7 @@ Catalogo Catalogo::carica(const std::string& percorso) {
                     for (const auto& v : *scelte) {
                         const Tavola& w = *v.as_table();
                         Stile::Scelta s;
-                        s.nome = w["nome"].value_or(std::string{}), s.testo = w["testo"].value_or(std::string{}), s.prezzo = w["prezzo"].value_or(0);
+                        s.nome = w["nome"].value_or(std::string{}), s.testo = w["testo"].value_or(std::string{}), s.prezzo = economia().in_officina(w["prezzo"].value_or(0));
                         if (const auto* q = w["veste"].as_table())
                             for (const auto& [zona, tinta] : *q) {
                                 Veste x{std::string(zona.str()), {-1, -1, -1}};
@@ -326,7 +328,7 @@ Catalogo Catalogo::carica(const std::string& percorso) {
                 c.stili.push_back(std::move(z));
             }
         dove = "messa_a_punto";
-        c.messa_a_punto.chi = t[dove]["chi"].value_or(std::string{}), c.messa_a_punto.testo = t[dove]["testo"].value_or(std::string{}), c.messa_a_punto.prezzo = t[dove]["prezzo"].value_or(0);
+        c.messa_a_punto.chi = t[dove]["chi"].value_or(std::string{}), c.messa_a_punto.testo = t[dove]["testo"].value_or(std::string{}), c.messa_a_punto.prezzo = economia().in_officina(t[dove]["prezzo"].value_or(0));
         if (c.messa_a_punto.chi.empty() || c.messa_a_punto.testo.empty() || c.messa_a_punto.prezzo <= 0) throw std::runtime_error("servono chi, testo e prezzo");
         // le condizioni e gli spostamenti nominano cose che esistono
         const auto controlla = [&](const std::vector<Condizione>& v) {

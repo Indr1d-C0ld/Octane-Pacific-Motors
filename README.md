@@ -15,9 +15,9 @@ OCTANE è un simulatore di auto d'epoca ambientato sulla costa americana degli a
 
 Funziona senza rete e **non ha bisogno dei file dei giochi originali**. I testi del gioco sono in italiano.
 
-[Scaricare](#scaricare) · [Primo giro](#primo-giro) · [Il gioco](#il-gioco) · [Il parco auto](#il-parco-auto) · [Compilare](#compilare) · [La versione in Python](#la-prima-versione-in-python) · [Licenza](#licenza-e-crediti)
+[Scaricare](#scaricare) · [Primo giro](#primo-giro) · [Il gioco](#il-gioco) · [Impostazioni](#le-impostazioni) · [Mod](#le-mod) · [Il parco auto](#il-parco-auto) · [Compilare](#compilare) · [La versione in Python](#la-prima-versione-in-python) · [Licenza](#licenza-e-crediti)
 
-> **In English** · OCTANE is a simulator of classic cars on the American coast, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 52 cars, including every car in *Street Rod* I and II, each with its own parts catalogue, interior and used-car quirks, plus 53 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
+> **In English** · OCTANE is a simulator of classic cars on the American coast, 1932–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 52 cars, including every car in *Street Rod* I and II, each with its own parts catalogue, interior and used-car quirks, plus 53 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian; an example mod turns menus, settings and instruments into English. Settings, game speed and a full mod system are built in. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
 
 | | |
 |---|---|
@@ -28,6 +28,8 @@ Funziona senza rete e **non ha bisogno dei file dei giochi originali**. I testi 
 | Obiettivi | 1.305, ognuno con la sua icona |
 | Registri | statistiche, diario, scheda di ogni auto, telemetria a confronto |
 | Comandi | tastiera e pad, tutti da cambiare, con 14 profili pronti |
+| Impostazioni | video, audio, comandi, gioco, interfaccia: ogni voce spiegata, vale subito; velocità dal 30 al 200 % |
+| Mod | si accendono, si ordinano, si creano e si esportano dal gioco; cinque d'esempio e una guida |
 | Grafica | 960 × 540, 256 colori, sprite in 1.428 vedute per auto |
 
 ## Scaricare
@@ -47,7 +49,9 @@ Su Debian il gioco compare fra le applicazioni e si apre anche con `octane-pacif
 
 La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/share/octane` su Linux.
 
-**È un'anteprima.** La versione Windows è compilata da Linux e provata con Wine, non ancora su un Windows vero. Suono, pad e fluidità su uno schermo vero sono da verificare: le [segnalazioni](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues) aiutano. Mancano ancora il traffico, l'editor di missioni, le mod e il meteo; di notte si guida solo sul Passo Alto. Le ammaccature si pagano ma non si vedono.
+**È un'anteprima.** La versione Windows è compilata da Linux e provata con Wine, non ancora su un Windows vero. Suono, pad e fluidità su uno schermo vero sono da verificare: le [segnalazioni](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues) aiutano. Mancano ancora il traffico, l'editor di missioni e il meteo; di notte si guida solo sul Passo Alto. Le ammaccature si pagano ma non si vedono.
+
+Impostazioni, velocità di gioco e mod sono nel codice di questo ramo e arrivano nei pacchetti con la prossima versione: la 0.5.0 non le ha.
 
 ## Primo giro
 
@@ -430,6 +434,54 @@ Si collega un pad e si gioca. Il gioco lo riconosce, carica il suo profilo e cam
 
 I profili sono preparati sui dati tecnici. Una prova automatica attraversa tutto il gioco con un Muta virtuale, ma **nessun profilo è ancora stato provato con il pad vero in mano**. Le zone morte sono una partenza prudente, la taratura le corregge.
 
+### Le impostazioni
+
+![La pagina VIDEO delle impostazioni: schermo, fluidità e colori, con la spiegazione della voce scelta](docs/img/impostazioni.png)
+
+Si aprono con **F9** dal garage e dalla pausa, o dal bottone OPZIONI. Ogni voce ha la sua spiegazione, vale subito, si salva da sola e si riporta com'era: lei, la sua pagina o tutto.
+
+- **Video**: schermo intero, quale schermo, misura della finestra; immagine in proporzione, stirata o a multipli interi; pixel puliti, netti o morbidi; righe del monitor; sincronia e limite dei quadri; fumo; luminosità, contrasto, saturazione, gamma; colori per chi li confonde.
+- **Audio**: un volume per ogni famiglia di suoni (motore, aspirazione, gomme, vento, urti, l'altra auto, pubblico, mare, campanello), con un assaggio quando si cambia.
+- **Comandi**: le tre schermate dei [comandi](#i-comandi), la vibrazione, la pausa quando il pad si stacca.
+- **Gioco**: velocità, vista e aiuti con cui si parte, un livello di aiuti fatto su misura, le pause, le mod.
+- **Interfaccia**: ogni parte degli strumenti di strada, chilometri o miglia, righe dei tasti, puntatore, cartellini degli obiettivi.
+
+L'immagine riempie la finestra a qualunque misura, anche tirandola per un angolo.
+
+![La pagina GIOCO, con la velocità dal 30 al 200 per cento](docs/img/impostazioni_gioco.png)
+
+La **velocità di gioco** va dal 30 al 200 %. Cambia solo quanto tempo si ha per pensare: la fisica fa gli stessi passi e la stessa corsa finisce con lo stesso tempo. Al rallentatore soldi, vittorie e chilometri valgono; tempi e primati si segnano a parte.
+
+### Le mod
+
+![LE MIE MOD: l'elenco da accendere e ordinare, e la scheda di June del drive-in con quello che cambia](docs/img/mod.png)
+
+I dati del gioco stanno in file leggibili, e una mod ne cambia quanti ne vuole: auto, pezzi, usato, rivali, obiettivi, strade, regole dei soldi, tavolozza, disegni, caratteri, parole. Dentro ci sono solo dati, mai programmi.
+
+- **Dal gioco** si accendono, si spengono, si mettono in ordine, si creano, si copiano, si esportano in un file solo e si importano, anche lasciando cadere il pacchetto sulla finestra.
+- **I dati si consultano** nella pagina DATI DEL GIOCO. Premendo destra su un numero nasce una mod che lo cambia.
+- **Basta scrivere le voci diverse**: `massa_kg = "- 40"`, `borsa = "* 1.2"`. Il resto rimane quello del gioco.
+- **Ogni mod viene provata prima di entrare.** Se qualcosa non va resta ferma, e la sua scheda dice quale file, quale voce e che cosa ci voleva. Se due mod toccano la stessa cosa, dice quale delle due vince.
+- **La partita non si perde**: auto e pezzi di una mod spenta aspettano in deposito. I tempi fatti con auto o strade cambiate si segnano a parte.
+
+![La pagina DATI DEL GIOCO, aperta sulla scheda tecnica della Mustang](docs/img/mod_dati.png)
+
+Cinque esempi arrivano spenti con il gioco, in [mod](mod):
+
+| Mod | Che cosa mostra |
+|---|---|
+| Tempi duri | il ritocco più piccolo: le regole dei soldi |
+| June del drive-in | una rivale nuova con ritratto, frasi, auto e un obiettivo |
+| Fastback leggera | un'auto nuova che parte da una che c'è, con la sua officina e i suoi annunci |
+| Diapositiva 1969 | un'altra tavolozza per tutto il gioco |
+| English | menu, impostazioni, strumenti e garage in inglese; dialoghi e pezzi restano in italiano |
+
+![June, la rivale di una mod d'esempio, al Pacific Dragstrip](docs/img/mod_june.png)
+
+![La Litoranea con la tavolozza della mod Diapositiva 1969](docs/img/mod_diapositiva.png)
+
+La guida completa si legge nel gioco e in [guida_mod.md](data/guida_mod.md).
+
 ### Il parco auto
 
 Il progetto prevede **120 modelli dal 1923 al 1969**: le cinquantadue che si guidano già e altre 68. Le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, sono tutte in gioco, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
@@ -542,9 +594,11 @@ Con `--rivale nessuno` si guida da soli. Con `--vista abitacolo` o `--vista fian
 | R | rimette l'auto in corsia con le ruote dritte e almeno dieci litri di benzina; le ammaccature si pagano in officina |
 | Esc | pausa; da lì si torna al garage |
 | F1 | aiuti: Turismo, Sportivo, Esperto |
-| F2, F10, F11, M | strumenti, comandi, schermo intero, suono |
+| F2, F9, F10, F11, M | strumenti, impostazioni, comandi, schermo intero, suono |
 
 Questi sono i tasti di serie: dalla schermata [COMANDI](#i-comandi) si cambiano tutti, e ogni riga di aiuto del gioco si aggiorna da sola.
+
+Con `--senza-mod` si parte senza mod e con `--mod june,english` solo con quelle; `--frasi file.txt` scrive tutte le frasi che passano a schermo, per chi traduce.
 
 Il disegno usa solo il processore. Su uno Xeon E5-2696 v2 da 12 core, occupato anche da altri lavori, un quadro richiede sulla Litoranea in media 3 ms da dietro, 2 ms di fianco e 7 ms dall'abitacolo; sul Passo, dove il terreno si dipinge pixel per pixel, da 7 a 14 ms da dietro, 9 ms di fianco e da 17 a 21 ms dall'abitacolo; da 3 a 7 ms in pista, 2 ms nel garage. Con la macchina così carica qualche quadro arriva a 40 ms. Misure prese senza finestra: su uno schermo vero la fluidità è ancora da provare.
 

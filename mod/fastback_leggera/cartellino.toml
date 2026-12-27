@@ -1,0 +1,8 @@
+nome = "Fastback leggera"
+autore = "Pacific Motors"
+versione = "1.0"
+descrizione = "Un'auto in più, fatta partendo da una che c'è: una Mustang Fastback alleggerita da un'officina che non è mai esistita. Prende disegni, strumenti, pezzi e annunci della Fastback del 1965 e cambia i numeri, due colori, due pezzi e l'usato. I valori sono inventati, non misurati: serve a far vedere come si fa."
+
+# auto nuova = "auto da cui prende tutti i file". Poi si cambia quello che si vuole in ritocchi, con il nome nuovo
+[eredita]
+mustang_fastback_leggera = "ford_mustang_fastback_1965"

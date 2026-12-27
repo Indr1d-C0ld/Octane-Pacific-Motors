@@ -1,4 +1,5 @@
 #include "grafica/palette.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <array>
@@ -43,7 +44,7 @@ Lab mescola(Lab a, Lab b, double t) { return {a.l + (b.l - a.l) * t, a.a + (b.a 
 }  // namespace
 
 Palette Palette::carica(const std::string& percorso) {
-    std::ifstream f(percorso, std::ios::binary);
+    std::ifstream f(dato(percorso), std::ios::binary);
     if (!f) throw std::runtime_error("impossibile aprire " + percorso);
     const std::vector<char> b{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
     if (b.size() != 768) throw std::runtime_error(percorso + ": una tavolozza deve avere 768 byte");

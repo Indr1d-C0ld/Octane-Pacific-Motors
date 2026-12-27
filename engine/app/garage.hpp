@@ -28,7 +28,7 @@ class Garage {
 public:
     enum class Stanza { piazzale, officina, banco, pista, diario, usato, passo, collina, acquedotto, alto };
     enum class Tasto { su, giu, sinistra, destra, conferma, indietro, gira_a_sinistra, gira_a_destra };
-    enum class Uscita { resta, da_solo, con_rivale, gara, lassu, comandi, chiudi };
+    enum class Uscita { resta, da_solo, con_rivale, gara, lassu, comandi, opzioni, chiudi };
 
     explicit Garage(Partita& p);
 
@@ -75,6 +75,9 @@ private:
     enum class Genere { pezzo, taratura, punto, ricambio, vernice, stile, ripara, revisione, guasto, benzina };
     enum Linguetta { MOTORE, TRASMISSIONE, TELAIO, CARROZZERIA, TARATURE, RICAMBI, STILE, SERVIZI, LINGUETTE };
     struct Voce_officina { Genere genere; int indice; Linguetta linguetta; std::string nome, id, icona; int alzata = 0; };
+    double mio(const std::string& chiave) const;   // il mio primato con quest'auto, fra quelli con cui ci si confronta
+    static const char* a_parte(const std::string& marca);   // come si dice a chi ha corso; vuoto se è una corsa come le altre
+    std::string marca_adesso() const;           // con quali tempi si confronterebbe una corsa fatta adesso con quest'auto
     const Rivale& compagno_di_oggi() const;
     std::string compagno_nome() const;
     void elenca();                              // rifà voci_ per l'auto attiva
@@ -220,7 +223,7 @@ private:
         Biglietto io, lui;
         Incasso soldi;
         bool vinta = false, contro = false, ritirato = false, libretto = false, ripresa = false;   // ripresa: era un'auto di chi gioca
-        std::string chi;
+        std::string chi, marca;                 // marca: «lento» o «mod» se il tempo non si confronta con gli altri
         int numero = 0;
         Esemplare mia, sua;                     // le auto che hanno corso: dopo il libretto non sono più quelle di adesso
     };
@@ -230,7 +233,7 @@ private:
         FoglioPasso io, lui;
         Incasso soldi;
         bool vinta = false, contro = false, ritirato = false, salita = true, record = false;
-        std::string chi;
+        std::string chi, marca;
         int codice = 0, giorno = 0, barili = 0, limite = 0, lastre = 0;
         double metri = 0, prima = 0;            // prima: il tempo da battere con quest'auto su questa strada
         std::vector<Montagna::Varco> varchi;

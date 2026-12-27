@@ -107,6 +107,8 @@ public:
     virtual void dopo() = 0;
 };
 
+std::string marca_di(const std::string& modello, double ritmo, const std::string& luogo);   // la stessa cosa, prima di partire
+
 class Passo;
 class Collina;
 class Acquedotto;
@@ -148,6 +150,9 @@ public:
     const Legenda& legenda() const { return *legenda_; }
     void cambia_inquadratura() { vista_ = static_cast<Inquadratura>((static_cast<int>(vista_) + 1) % static_cast<int>(Inquadratura::N)); }
     void inquadra(Inquadratura v) { vista_ = v; }
+    void ritmo(double k) { ritmo_ = k, lenta_ = lenta_ || k < 0.999; }   // a che velocità va il gioco. La fisica non lo sa: serve a non mescolare i tempi
+    double ritmo() const { return ritmo_; }
+    std::string marca() const;                                 // «lento», «mod» o niente: con quali altri tempi si confronta questa corsa
     void cambia_aiuti();
     void leva_quattro_ruote();                                // chi non ha il riduttore se lo sente dire
     void leva_ridotte();
@@ -245,6 +250,9 @@ private:
     float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
     Immagine cofano_;                                          // quello che si vede oltre il parabrezza, dal posto di guida
     float dado_ = 0, vdado_ = 0;                               // i dadi appesi: un pendolo mosso dall'accelerazione
+    double ritmo_ = 1;
+    std::string nome_luogo_;
+    bool lenta_ = false;                                       // anche solo per un momento
     int livello_aiuti_ = 0, rientri_ = 0;
     Inquadratura vista_ = Inquadratura::inseguimento;
 };

@@ -12,7 +12,7 @@ namespace {
 
 const std::string DATI = OCTANE_DATI;
 constexpr int W = LARGHEZZA_TELA, FASCIA = 36, CX = 480, CY = 214;       // il centro del pad disegnato
-constexpr int RIGA = 15, PRIMA = 58;                                      // la tabella delle azioni
+constexpr int RIGA = 14, PRIMA = 58;                                      // la tabella delle azioni
 constexpr const char* PAGINE[] = {"IL PAD", "CHI FA COSA", "REGOLAZIONI"};
 constexpr const char* BOTTONI_NOMI[] = {"PROFILO", "TARA LE LEVE", "INSEGNA I TASTI", "PROVA A VIBRARE", "TORNA DI SERIE", "ESPORTA", "ALTRO PAD"};
 constexpr const char* BOTTONI_SPIEGA[] = {"SU E GIÙ CAMBIA PRESET: DISPOSIZIONE, NOMI DEI TASTI E REGOLAZIONI. LA TARATURA RESTA",
@@ -682,20 +682,21 @@ void SchermataComandi::disegna(Tela& t) {
 // ---------------------------------------------------------------- la pausa
 
 Pausa::Pausa(bool pista) : piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")), doppio_(piccolo_.doppio()), pista_(pista) {
-    if (pista) voci_ = {Voce::riprendi, Voce::vista, Voce::suono, Voce::comandi, Voce::esci};
-    else voci_ = {Voce::riprendi, Voce::vista, Voce::aiuti, Voce::strumenti, Voce::soccorso, Voce::suono, Voce::comandi, Voce::esci};
+    if (pista) voci_ = {Voce::riprendi, Voce::vista, Voce::suono, Voce::comandi, Voce::impostazioni, Voce::esci};
+    else voci_ = {Voce::riprendi, Voce::vista, Voce::aiuti, Voce::strumenti, Voce::soccorso, Voce::suono, Voce::comandi, Voce::impostazioni, Voce::esci};
 }
 
 std::optional<Pausa::Voce> Pausa::premi(const Lettore& l) {
     qui_ = (qui_ + voci_.size() + static_cast<std::size_t>(l.scatta(Azione::giu)) - static_cast<std::size_t>(l.scatta(Azione::su))) % voci_.size();
     if (l.scatta(Azione::indietro)) return Voce::riprendi;
     if (l.scatta(Azione::comandi)) return Voce::comandi;
+    if (l.scatta(Azione::impostazioni)) return Voce::impostazioni;
     if (l.scatta(Azione::conferma)) return voci_[qui_];
     return std::nullopt;
 }
 
 namespace {
-constexpr int PX = 330, PY = 120, PW = 300, PRIGA = 30;
+constexpr int PX = 330, PY = 104, PW = 300, PRIGA = 30;
 }
 
 std::optional<Pausa::Voce> Pausa::clicca(int x, int y) {
@@ -722,6 +723,7 @@ void Pausa::disegna(Tela& t, const Legenda& l, const std::string& vista, const s
             case Voce::soccorso: s = "SOCCORSO"; break;
             case Voce::suono: s = "SUONO", v = muto ? "SPENTO" : "ACCESO"; break;
             case Voce::comandi: s = "COMANDI"; break;
+            case Voce::impostazioni: s = "IMPOSTAZIONI"; break;
             case Voce::esci: s = pista_ ? "RITIRATI" : "TORNA AL GARAGE"; break;
         }
         doppio_.disegna(t, PX + 22, y + 1, s, qui ? tinta::AVORIO : tinta::SABBIA);

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "impostazioni.hpp"
 #include "scritte.hpp"
 
 namespace octane {
@@ -15,22 +16,24 @@ constexpr std::uint8_t METALLO[] = {TERRA * 16 + 9, CROMO * 16 + 12, LUCI * 16 +
 
 Notifiche::Notifiche() : piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")), doppio_(piccolo_.doppio()), icone_(FoglioCose::carica(DATI + "/sprite/traguardi")) {}
 
+bool Notifiche::aspetta() const { return strada_ && impostazioni().di(V::annunci) == 1 && da_ == 0; }
+
 void Notifiche::avanza(double dt, Partita& p) {
     if ((controllo_ += dt) >= 0.5) {
         controllo_ = 0;
         for (const Obiettivo* o : p.diario.controlla(p.giorno, Obiettivi::del_gioco())) {
-            coda_.push_back(o);
+            if (impostazioni().si(V::annunci)) coda_.push_back(o);
             p.annota("obiettivo", grande_scritto(o->nome) + ": " + std::string(TITOLO[o->grado]));
         }
     }
-    if (coda_.empty()) return;
+    if (coda_.empty() || aspetta()) return;
     if (da_ == 0) ++rintocchi_;
     // se ne arrivano tanti insieme, ognuno si ferma meno
-    if ((da_ += dt * (coda_.size() > 3 ? 1.8 : 1.0)) >= DURA) coda_.pop_front(), da_ = 0;
+    if ((da_ += dt * (coda_.size() > 3 ? 1.8 : 1.0) / std::max(0.5, impostazioni().cento(V::durata_annunci))) >= DURA) coda_.pop_front(), da_ = 0;
 }
 
 void Notifiche::disegna(Tela& t) const {
-    if (coda_.empty()) return;
+    if (coda_.empty() || aspetta()) return;
     const Obiettivo& o = *coda_.front();
     const std::string nome = grande_scritto(o.nome);
     constexpr int ALTO = 62;
@@ -46,7 +49,7 @@ void Notifiche::disegna(Tela& t) const {
     Posa_sprite p;
     p.x = static_cast<float>(x + 35), p.y = static_cast<float>(y + ALTO / 2);
     const std::string icona = o.serie.empty() ? o.id : o.serie + "_" + std::to_string(o.grado);
-    icone_.incolla(t, icone_.trova(icona), 1, p, tinte_uguali(), tinte_uguali());
+    icone_.incolla(t, icone_.trova(icone_.ha(icona) ? icona : "ignota"), 1, p, tinte_uguali(), tinte_uguali());
     piccolo_.disegna(t, x + 78, y + 10, TITOLO[o.grado], METALLO[o.grado]);
     doppio_.disegna(t, x + 78, y + 22, nome, tinta::AVORIO), piccolo_.disegna(t, x + 78, y + 44, o.testo, tinta::SABBIA);
     // il riflesso che corre sul metallo, una volta

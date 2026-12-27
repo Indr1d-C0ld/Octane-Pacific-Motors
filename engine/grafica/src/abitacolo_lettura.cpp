@@ -2,6 +2,7 @@
 #include <stdexcept>
 
 #include "grafica/abitacolo.hpp"
+#include "grafica/dati.hpp"
 #include "toml.hpp"
 
 namespace octane {
@@ -41,7 +42,7 @@ Rettangolo rett(const toml::node_view<const toml::node>& n) {
 Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio, const std::map<std::string, std::string>& arredo) {
     toml::table t;
     try {
-        t = toml::parse_file(percorso);
+        t = toml::parse_file(dato(percorso));
     } catch (const toml::parse_error& e) {
         errore(percorso, std::string(e.description()) + ", riga " + std::to_string(e.source().begin.line));
     }

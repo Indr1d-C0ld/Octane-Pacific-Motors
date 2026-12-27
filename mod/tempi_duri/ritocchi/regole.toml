@@ -1,0 +1,11 @@
+# Solo le voci che cambiano: tutte le altre di data/regole.toml restano com'erano
+[partenza]
+cassa = 400                   # vale per una partita nuova
+
+[paga]
+giorno_di_lavoro = 35
+borse = 0.75
+
+[prezzi]
+officina = "* 1.25"           # un conto, non una cifra: insieme a un'altra mod che tocca i prezzi, le due si sommano
+al_lotto = 0.45

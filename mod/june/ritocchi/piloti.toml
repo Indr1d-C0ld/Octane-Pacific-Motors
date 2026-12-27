@@ -1,0 +1,44 @@
+# Un id che non c'è aggiunge un pilota. Servono tutte le voci: se ne manca una, la mod resta ferma e dice quale
+[[pilota]]
+_dopo = "luna"                # il suo posto nell'elenco della pista; senza, va in fondo
+id = "june"
+nome = "JUNE"
+detto = "BIGLIETTERIA DEL DRIVE-IN"
+auto = "chevrolet_impala_1958"
+colore = "corallo_cay"
+pezzi = { aspirazione = "SUPER TURBO-THRUST", camme = "STRADALE", accensione = "DOPPIO RUTTORE", scarico = "LATERALI DA LAGO", cambio = "TRE MARCE AL VOLANTE", ponte = "3,55", differenziale = "POSITRACTION", assetto = "SPIRALI TAGLIATE", ruote = "ASTRO SUPREME" }
+a_punto = true
+stile = { tetto = "BIANCO SNOWCREST", specchietto = "DADI ROSSI", statuina = "PALMA" }
+riserva = { auto = "ford_v8_tudor_1932", colore = "nero_ford", pezzi = { scarico = "DOPPIO" }, stile = {} }
+stacco_s = 0.15
+incerto_s = 0.05
+giri = 0.92
+piede = 0.86
+borsa = 105
+sfida = "Lo spettacolo comincia fra dodici minuti. Me ne bastano meno di uno."
+vince = "Fine del primo tempo. I popcorn sono in fondo a destra."
+perde = "Questo finale non l'avevo mai visto. Lo rimettiamo dall'inizio?"
+prende = "Il libretto lo tengo in cassa, fra i biglietti da due posti."
+cede = "Tieni. Il sedile dietro sa di burro: è compreso nel prezzo."
+ha_la_tua = "La tua l'ho messa in prima fila. Copre lo schermo a tutti, ma non reclama nessuno."
+rivuole = "Con la Ford arrivo sempre dopo i titoli di testa. Rivoglio la mia."
+[pilota.passo]
+curve = 0.88
+sfida = "Una strada di montagna, di notte, da sola. Ho visto come va a finire. Vado lo stesso."
+vince = "Nel film a quest'altezza usciva il mostro. Eri tu, ma lontano."
+perde = "La prossima volta porto la musica giusta. Ho sbagliato colonna sonora."
+[pilota.collina]
+curve = 0.87
+sfida = "Il salto lo fanno sempre fare alla controfigura. Io la controfigura non ce l'ho."
+vince = "Buona la prima. Stampate."
+perde = "Tagliamo la scena dell'atterraggio. Nessuno deve sapere."
+[pilota.acquedotto]
+curve = 0.88
+sfida = "Di giorno qui girano i film di fantascienza. Le formiche giganti passano a sinistra."
+vince = "Il pubblico in piedi. Va bene, c'era solo un airone."
+perde = "Mi sono fermata a guardare l'inquadratura. Era bella, però."
+[pilota.alto]
+curve = 0.87
+sfida = "Neve vera. Da noi la fanno con i fiocchi di mais."
+vince = "Primo piano, dissolvenza, titoli. Il mio nome è quello grande."
+perde = "Ho perso le gomme al secondo rullo. Colpa del montaggio."

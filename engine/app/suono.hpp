@@ -42,12 +42,18 @@ struct QuadroSonoro {
     double colpo = 0;                           // m/s dell'ultimo
 };
 
+// Quanto si sente ogni famiglia di suoni: 1 è com'è nato
+struct Volumi {
+    float generale = 1, motore = 1, soffio = 1, gomme = 1, vento = 1, urti = 1, rivale = 1, folla = 1, mare = 1, campanello = 1;
+    bool stereo = true;
+};
+
 class Sintesi {
 public:
     static constexpr int CAMPIONI = 48000;      // al secondo
     void ricevi(const QuadroSonoro& q);         // dal filo del gioco
     void suona(float* stereo, int coppie);      // dal filo audio: sinistra, destra, sinistra…
-    void volume(double v);
+    void volumi(const Volumi& v);
 
 private:
     struct Tubo {                               // una colonna di gas: l'onda torna indietro capovolta dalla bocca aperta
@@ -67,12 +73,13 @@ private:
         float turbina = 0;
         float r1 = 0, r2 = 0;
     };
-    void motore(Motore& m, const SuonoAuto& a, float& s, float& d);
+    void motore(Motore& m, const SuonoAuto& a, float scarico, float soffio, float& s, float& d);
     float caso();                               // -1..1
 
     std::mutex serratura_;
     QuadroSonoro arrivato_, q_;
-    double volume_ = 0.64;
+    static constexpr double VOLUME = 0.64;
+    Volumi volumi_, vol_;
     std::array<Motore, 2> motori_;
     std::uint32_t seme_ = 0x9E3779B9u;
     float vento1_ = 0, vento2_ = 0, folla1_ = 0, folla2_ = 0, folla3_ = 0, mare1_ = 0, mare2_ = 0, vento_ = 0, livello_folla_ = 0, livello_mare_ = 0, colpo_ = 0, botto_ = 0, ferro_ = 0, livello_ = 0;

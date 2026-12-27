@@ -1,4 +1,5 @@
 #include "grafica/tracciato.hpp"
+#include "grafica/dati.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -29,7 +30,7 @@ struct Dado {   // un sorteggio dietro l'altro dallo stesso numero
 Montagna Montagna::carica(const std::string& file) {
     toml::table t;
     try {
-        t = toml::parse_file(file);
+        t = toml::parse_file(dato(file));
     } catch (const toml::parse_error& e) {
         throw std::runtime_error(file + ": " + std::string(e.description()));
     }

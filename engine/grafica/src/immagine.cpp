@@ -1,4 +1,5 @@
 #include "grafica/immagine.hpp"
+#include "grafica/dati.hpp"
 
 #include <array>
 #include <cstdlib>
@@ -123,7 +124,7 @@ private:
 }  // namespace
 
 Immagine Immagine::png(const std::string& percorso) try {
-    std::ifstream f(percorso, std::ios::binary);
+    std::ifstream f(dato(percorso), std::ios::binary);
     if (!f) throw std::runtime_error("non si apre");
     const std::vector<char> c{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
     const std::vector<std::uint8_t> b(c.begin(), c.end());

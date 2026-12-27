@@ -11,6 +11,7 @@
 
 #include "grafica/modello_auto.hpp"
 #include "diario.hpp"
+#include "economia.hpp"
 #include "guida.hpp"
 #include "pezzi.hpp"
 #include "telemetria.hpp"
@@ -46,10 +47,15 @@ struct Esemplare {
     std::array<double, 2> storta{};
     std::vector<Guasto> guasti;                 // quelli che ha, scoperti o no: pesano sulla scheda comunque
     std::vector<Passaggio> storia;              // da dove viene
+    std::vector<std::array<std::string, 3>> sospesi;   // roba pagata che adesso nessun catalogo conosce, perché la sua mod è spenta: scorte o stile, quale pezzo, quale scelta
     Vendita vendita;
     double scalati = 0;                         // i chilometri che il contachilometri non dice
     int pagata = 0;                             // dollari
     double record = 0, record_kmh = 0;          // il miglior tempo sul quarto di miglio, s, e la velocità d'uscita di quella volta; zero se non ha mai corso
+
+    struct Primato { double s = 0, kmh = 0; };
+    std::map<std::string, Primato> a_parte;     // il quarto di miglio delle corse «lento» e «mod»
+    Primato primato(const std::string& marca) const { if (marca.empty()) return {record, record_kmh}; const auto q = a_parte.find(marca); return q == a_parte.end() ? Primato{} : q->second; }
 
     static Esemplare nuovo(const std::string& id);   // di serie, con mezzo serbatoio
     Scheda scheda(const Montaggio& m) const;    // con quei pezzi, e con i guasti che ha
@@ -98,11 +104,8 @@ enum class Conto { fatto, gia_cosi, pochi_soldi, non_va };   // non_va: manca un
 
 class Partita {
 public:
-    static constexpr int CASSA_INIZIALE = 950, PAGA = 50, VERNICIATURA = 35;   // le cifre di gioco/
-    static constexpr int PRESENZA = 10;         // a chi arriva secondo
-    static constexpr int REVISIONE = 15, INSERZIONE = 5, AMICO = 10;           // chi la guarda a fondo, tre righe sul giornale, chi ti accompagna a vedere un'auto
-    static constexpr double AL_LOTTO = 0.55;    // il lotto compra subito, a poco più di metà
-    static constexpr double AL_LITRO_MISCELA = 0.55, AL_GALLONE = 0.299, GALLONE = 3.785411784;         // il prezzo sull'insegna
+    // le cifre fisse stanno in data/regole.toml: economia()
+    static constexpr double GALLONE = 3.785411784;
 
     static Partita nuova();
     static Partita carica(const std::string& percorso);   // lancia std::runtime_error se il file c'è ma non si legge; se non c'è, partita nuova
@@ -159,11 +162,13 @@ public:
     Diario diario;
     Archivio tracce;                            // le ultime uscite, di fianco al salvataggio
     std::vector<std::string> tolti;
-    int giorno = 1, cassa = CASSA_INIZIALE;
+    int giorno = 1, cassa = economia().cassa;
     std::size_t scelta = 0;
     std::vector<std::string> battuti;           // i rivali della pista già battuti almeno una volta
     int vinte = 0, perse = 0, serie = 0;        // serie: vittorie di fila
     std::vector<Esemplare> rimessa;             // non è mai vuota
+    struct Deposito { std::string di, pilota, id, testo; };   // un'auto di una mod spenta: aspetta com'era, e torna quando torna la mod
+    std::vector<Deposito> deposito;
     std::map<std::string, Libretti> libretti;   // per rivale; chi manca non ha mai corso per il libretto
     std::uint64_t seme = 1969;                  // da qui nasce il giornale: ogni partita ha il suo
     std::map<std::string, Trattativa> trattative;   // per annuncio, finché dura
@@ -174,6 +179,7 @@ public:
 
 private:
     bool paga(int quanto);
+    void accogli(const std::string& di, const std::string& pilota, const std::string& id, const std::string& testo);   // in rimessa, fra i libretti presi, o in deposito
     std::string percorso_;
 };
 

@@ -1,4 +1,5 @@
 #include "gara.hpp"
+#include "impostazioni.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -221,8 +222,9 @@ void Gara::disegna(Tela& t, const std::string& nome) {
     const int y = FASCIA_BASSA;
     char s[96];
     t.rettangolo_pieno(0, y, W, ALTEZZA_TELA - y, tinta::INCHIOSTRO), t.rettangolo_pieno(0, y, W, 3, tinta::TURCHESE);
-    std::snprintf(s, sizeof s, "%03.0f", l.mph * 1.609344);
-    doppio.disegna(t, grande.disegna(t, 18, y + 14, s, tinta::AVORIO) + 4, y + 28, "KM/H", tinta::GRIGIO);
+    const bool miglia = impostazioni().si(V::unita);
+    std::snprintf(s, sizeof s, "%03.0f", l.mph * (miglia ? 1.0 : 1.609344));
+    doppio.disegna(t, grande.disegna(t, 18, y + 14, s, tinta::AVORIO) + 4, y + 28, miglia ? "MPH" : "KM/H", tinta::GRIGIO);
     std::snprintf(s, sizeof s, "%s%d", l.automatico ? "A" : "M", l.marcia);
     grande.disegna(t, 206, y + 14, s, tinta::SABBIA);
     std::snprintf(s, sizeof s, "%04.0f GIRI", l.giri);
@@ -245,7 +247,7 @@ void Gara::disegna(Tela& t, const std::string& nome) {
         piccolo.disegna(t, x, y + 60, n, tinta::GRIGIO);
         t.rettangolo_pieno(x + 38, y + 59, 52, 8, tinta::NOTTE), t.rettangolo_pieno(x + 38, y + 59, static_cast<int>(52 * std::clamp(f, 0.0, 1.0)), 8, col);
     };
-    pedale(18, "GAS", io.ultimi.gas, tinta::TURCHESE), pedale(120, "FRENO", io.ultimi.freno, tinta::ROSSO);
+    if (impostazioni().si(V::pedali)) pedale(18, "GAS", io.ultimi.gas, tinta::TURCHESE), pedale(120, "FRENO", io.ultimi.freno, tinta::ROSSO);
     if (const std::string m = messaggio(); !m.empty()) doppio.disegna(t, 294, y + 56, m, b.rossa || b.invasa ? tinta::ROSSO : tinta::SABBIA);
     for (int i = 0; i < 5; ++i) {                             // i parziali, man mano che le fotocellule scattano
         static constexpr const char* NOMI[] = {"60 FT", "330", "1/8 MI", "1000", "1/4 MI"};
@@ -254,7 +256,7 @@ void Gara::disegna(Tela& t, const std::string& nome) {
         std::snprintf(s, sizeof s, "%s %.2f", NOMI[i], b.parziali[k]);
         piccolo.disegna(t, 722 + (i % 3) * 74, y + 58 + (i / 3) * 11, virgola(s), tinta::GRIGIO);
     }
-    guida_.legenda().riga(t, W / 2, y + 86, std::string("{gas} GAS   {freno} FRENO   {partenza} PARTENZA   {marcia_giu}{marcia_su} MARCIA   {vista} VISTA   {aiuti} AIUTI: ") + guida_.nome_aiuti() + "   {pausa} PAUSA", tinta::GRIGIO);
+    if (impostazioni().si(V::tasti)) guida_.legenda().riga(t, W / 2, y + 86, std::string("{gas} GAS   {freno} FRENO   {partenza} PARTENZA   {marcia_giu}{marcia_su} MARCIA   {vista} VISTA   {aiuti} AIUTI: ") + guida_.nome_aiuti() + "   {pausa} PAUSA", tinta::GRIGIO);
 }
 
 }  // namespace octane

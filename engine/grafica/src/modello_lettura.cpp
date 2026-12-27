@@ -4,6 +4,7 @@
 #include <stdexcept>
 
 #include "grafica/modello_auto.hpp"
+#include "grafica/dati.hpp"
 #include "toml.hpp"
 
 namespace octane {
@@ -22,7 +23,7 @@ const std::map<std::string, Materia> NOMI_MATERIA{
 ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
     toml::table t;
     try {
-        t = toml::parse_file(percorso);
+        t = toml::parse_file(dato(percorso));
     } catch (const toml::parse_error& e) {
         errore(percorso, std::string(e.description()));
     }

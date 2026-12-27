@@ -44,6 +44,8 @@ std::string glifo(Controllo c, const Preset& p) {   // il disegno, se ne ha uno;
 
 Legenda::Legenda(const LibroComandi& l) : libro_(l), piccolo_(Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt")), doppio_(piccolo_.doppio()), glifi_(FoglioCose::carica(DATI + "/sprite/comandi/glifi")) {}
 
+void Legenda::rileggi() { piccolo_ = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt"), doppio_ = piccolo_.doppio(), glifi_ = FoglioCose::carica(DATI + "/sprite/comandi/glifi"); }
+
 const Legenda& Legenda::di_serie() {
     static const LibroComandi LIBRO = LibroComandi::carica("");
     static const Legenda L(LIBRO);
