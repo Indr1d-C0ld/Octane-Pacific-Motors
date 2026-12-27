@@ -38,11 +38,11 @@ I pacchetti sono nella pagina delle [**versioni**](https://github.com/Indr1d-C0l
 
 | Sistema | File | Come si installa |
 |---|---|---|
-| Windows 10 (dal 1903) e 11, 64 bit | `Octane-Pacific-Motors-0.5.0-windows-x86_64.zip` | si estrae tutta la cartella e si apre `octane.exe` |
-| Debian 13 e derivate, 64 bit | `octane-pacific-motors_0.5.0_amd64.deb` | con il comando qui sotto |
+| Windows 10 (dal 1903) e 11, 64 bit | `Octane-Pacific-Motors-0.6.0-windows-x86_64.zip` | si estrae tutta la cartella e si apre `octane.exe` |
+| Debian 13 e derivate, 64 bit | `octane-pacific-motors_0.6.0_amd64.deb` | con il comando qui sotto |
 
 ```bash
-sudo apt install ./octane-pacific-motors_0.5.0_amd64.deb
+sudo apt install ./octane-pacific-motors_0.6.0_amd64.deb
 ```
 
 Su Debian il gioco compare fra le applicazioni e si apre anche con `octane-pacific-motors`. Su Windows il programma non è firmato, quindi al primo avvio può comparire l'avviso di SmartScreen.
@@ -50,8 +50,6 @@ Su Debian il gioco compare fra le applicazioni e si apre anche con `octane-pacif
 La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/share/octane` su Linux.
 
 **È un'anteprima.** La versione Windows è compilata da Linux e provata con Wine, non ancora su un Windows vero. Suono, pad e fluidità su uno schermo vero sono da verificare: le [segnalazioni](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/issues) aiutano. Mancano ancora il traffico, l'editor di missioni e il meteo; di notte si guida solo sul Passo Alto. Le ammaccature si pagano ma non si vedono.
-
-Impostazioni, velocità di gioco e mod sono nel codice di questo ramo e arrivano nei pacchetti con la prossima versione: la 0.5.0 non le ha.
 
 ## Primo giro
 

@@ -52,7 +52,9 @@ Description: simulatore di auto d'epoca in pixel art
  dosso, canale dell'Acquedotto e Passo Alto di notte, contro cinquantatré
  rivali.
  .
- Grafica a 960x540 e 256 colori, testi in italiano.
+ Grafica a 960x540 e 256 colori. Impostazioni per ogni aspetto del gioco e mod
+ da accendere, creare e condividere. Testi in italiano, con una mod d'esempio
+ che traduce i menu in inglese.
 F
 (cd "$T" && find usr -type f -print0 | sort -z | xargs -0 md5sum) > "$T/DEBIAN/md5sums"
 find "$T" -type d -exec chmod 755 {} +; find "$T/usr/share" -type f -exec chmod 644 {} +
