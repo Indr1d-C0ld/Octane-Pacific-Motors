@@ -171,6 +171,8 @@ In California il certificato di proprietà era rosa: da lì «pink slip». I due
 
 Quattro pagine di carta a righe e a quadretti, scritte a penna blu e matita rossa, e una bacheca scura per gli obiettivi. Le icone (`tools/stile/traguardi.py`) dicono due cose con la cornice. La forma è l'argomento: scudo stradale per la strada, arcata di pietra per l'Acquedotto, cristallo di neve per il Passo Alto, pneumatico per la pista, moneta per i soldi, dado per l'officina e così via. Il metallo è il valore: bronzo, argento, oro e platino secondo il valore; la ruota dentata per le imprese. Finché non si raggiungono restano in penombra.
 
+Gli elenchi dei rivali stanno in due mezze colonne da ventisette righe. Da 55 rivali in su continuano sul foglio dopo, e in fondo a destra c'è scritto da dove a dove si sta leggendo.
+
 ![Le icone degli obiettivi](img/obiettivi.png)
 
 ## 15. La schermata dei comandi

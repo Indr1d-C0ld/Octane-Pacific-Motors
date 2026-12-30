@@ -116,7 +116,7 @@ Difetti, segni e annunci sono scritti modello per modello in [`data/usato`](data
 
 Tutto quello che si fa resta scritto, dal primo metro:
 
-- **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi, auto comprate e vendute.
+- **Statistiche** della partita e di ogni auto: chilometri, primati, sgommate, cambiate, soldi, auto comprate e vendute. Ogni strada ha l'elenco dei rivali battuti, nome per nome; quando non ci stanno tutti, si volta il foglio.
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
 - **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo, sulla Collina, all'Acquedotto o sul Passo Alto con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.

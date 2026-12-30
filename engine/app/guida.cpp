@@ -57,15 +57,35 @@ Allestimento Allestimento::di_serie(const std::string& id, const std::string& co
     return a;
 }
 
+namespace {
+struct Guardate {
+    std::mutex m;
+    std::map<std::string, std::weak_ptr<const FoglioAuto>> tutte;   // anche quelle che tiene qualcun altro
+    std::vector<std::shared_ptr<const FoglioAuto>> ultime;          // l'ultima guardata in fondo
+};
+Guardate& guardate() { static Guardate g; return g; }
+}  // namespace
+
 std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id) {
-    static std::mutex m;
-    static std::map<std::string, std::weak_ptr<const FoglioAuto>> letti;
-    const std::lock_guard blocco(m);
+    Guardate& g = guardate();
+    const std::lock_guard blocco(g.m);
     const std::string chiave = std::to_string(giro_dati()) + " " + id;
-    if (auto f = letti[chiave].lock()) return f;
-    auto f = std::make_shared<const FoglioAuto>(FoglioAuto::apri(DATI + "/sprite/auto/" + id));
-    letti[chiave] = f;
+    const auto c = g.tutte.find(chiave);
+    auto f = c == g.tutte.end() ? nullptr : c->second.lock();
+    if (const auto q = std::find(g.ultime.begin(), g.ultime.end(), f); f && q != g.ultime.end()) return std::rotate(q, q + 1, g.ultime.end()), f;
+    if (g.ultime.size() >= AUTO_PRONTE) g.ultime.erase(g.ultime.begin());   // prima si fa posto, poi si legge
+    if (!f) {
+        std::erase_if(g.tutte, [](const auto& x) { return x.second.expired(); });
+        g.tutte[chiave] = f = std::make_shared<const FoglioAuto>(FoglioAuto::apri(DATI + "/sprite/auto/" + id));
+    }
+    g.ultime.push_back(f);
     return f;
+}
+
+std::size_t fogli_in_memoria() {
+    Guardate& g = guardate();
+    const std::lock_guard blocco(g.m);
+    return static_cast<std::size_t>(std::count_if(g.tutte.begin(), g.tutte.end(), [](const auto& x) { return !x.second.expired(); }));
 }
 
 std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id) {

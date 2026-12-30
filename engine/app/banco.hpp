@@ -1,11 +1,12 @@
 #pragma once
 // I numeri di un'auto con certi pezzi, misurati dal nucleo con le stesse prove delle riviste d'epoca. Girano in sottofondo e si tengono da parte.
+// Se il banco se ne va prima della fine nessuno le aspetta: hanno la loro copia della scheda, e nel nucleo non c'è niente di condiviso.
 
-#include <future>
 #include <map>
 #include <string>
 #include <vector>
 
+#include "lavoro.hpp"
 #include "nucleo/collaudo.hpp"
 
 namespace octane {
@@ -27,7 +28,7 @@ public:
     const Numeri& attendi(const std::string& chiave, const Scheda& s);                  // aspetta la fine: per foto e prove
 
 private:
-    struct Prova { Numeri n; std::vector<std::future<Numeri>> f; bool partita = false; };
+    struct Prova { Numeri n; std::vector<Lavoro<Numeri>> f; bool partita = false; };
     void raccogli(Prova& p, bool aspetta);
     std::map<std::string, Prova> prove_;
 };

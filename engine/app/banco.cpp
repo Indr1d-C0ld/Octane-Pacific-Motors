@@ -1,7 +1,5 @@
 #include "banco.hpp"
 
-#include <chrono>
-
 #include "nucleo/motore.hpp"
 
 namespace octane {
@@ -9,9 +7,9 @@ namespace octane {
 void Banco::raccogli(Prova& p, bool aspetta) {
     if (p.f.empty()) return;
     for (const auto& f : p.f)
-        if (!aspetta && f.wait_for(std::chrono::seconds(0)) != std::future_status::ready) return;
-    for (auto& f : p.f) {   // ogni prova riempie i suoi campi e lascia gli altri a zero
-        const Numeri n = f.get();
+        if (!aspetta && !f.pronto()) return;
+    for (const auto& f : p.f) {   // ogni prova riempie i suoi campi e lascia gli altri a zero
+        const Numeri& n = f.esito();
         p.n.t100 += n.t100, p.n.t400 += n.t400, p.n.v400 += n.v400, p.n.massima += n.massima, p.n.frenata += n.frenata, p.n.calda += n.calda, p.n.tenuta += n.tenuta;
     }
     p.f.clear(), p.n.pronti = true;
@@ -29,7 +27,7 @@ const Numeri& Banco::chiedi(const std::string& chiave, const Scheda& s) {
     }
     if (!p.partita && in_corso < 2) {
         p.partita = true;
-        const auto via = [&](auto prova) { p.f.push_back(std::async(std::launch::async, prova)); };
+        const auto via = [&](auto prova) { p.f.emplace_back(prova); };
         via([s] { const Accelerazione a = prova_scatto(s); Numeri n; n.t100 = a.t_0_100, n.t400 = a.t_quarto, n.v400 = a.v_quarto * 3.6; return n; });
         via([s] { Numeri n; n.massima = prova_velocita(s) * 3.6; return n; });
         via([s] { Numeri n; n.frenata = prova_frenata(s), n.calda = prova_frenata(s, da_caldi(s) / 3.6, 5); return n; });

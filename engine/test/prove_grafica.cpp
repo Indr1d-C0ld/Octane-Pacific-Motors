@@ -1,14 +1,19 @@
 // Prove del disegno: le carrozzerie rispettano le schede, il disegno non tocca la fisica, la strada torna su sé stessa.
 
+#include <atomic>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <future>
+#include <iterator>
 #include <map>
 #include <random>
 #include <set>
 #include <sstream>
+#include <stop_token>
+#include <thread>
 
 #include "comandi_schermo.hpp"
 #include "doctest/doctest.h"
@@ -17,6 +22,7 @@
 #include "gara_passo.hpp"
 #include "garage.hpp"
 #include "grafica/costa.hpp"
+#include "grafica/dati.hpp"
 #include "grafica/strizza.hpp"
 #include "guida.hpp"
 #include "notifiche.hpp"
@@ -2789,6 +2795,129 @@ TEST_CASE("telemetria: il taccuino si sfoglia tutto, vuoto e pieno") {
         for (int i = 0; i < 300; ++i) s.avanza(1.0 / 60, s.pilota_automatico(25)), o.guarda();
         o.chiudi();
         for (int i = 0; i < 60; ++i) p.annota("strada", "RIGA " + std::to_string(i));
+    }
+}
+
+TEST_CASE("taccuino: gli elenchi dei rivali ci stanno tutti, quanti che siano") {
+    struct Fine { ~Fine() { raccogli_frasi(nullptr), strati_dati("", {}); } } fine;
+    std::ostringstream letto_;
+    letto_ << std::ifstream(DATI + "/piloti.toml").rdbuf();
+    const std::string tutti = letto_.str();
+    const auto primo = tutti.find("[[pilota]]"), secondo = tutti.find("[[pilota]]", primo + 1);
+    REQUIRE(secondo != std::string::npos);
+    const std::string greta = tutti.substr(primo, secondo - primo);
+    const int di_serie = static_cast<int>(carica_piloti(DATI + "/piloti.toml").size());
+    const auto cambia = [](std::string s, const std::string& a, const std::string& b) { return s.replace(s.find(a), a.size(), b); };
+    const std::string file = (std::filesystem::temp_directory_path() / ("octane_tanti_" + solo_mio() + ".toml")).string();
+    for (const int quanti : {di_serie, std::max(di_serie, 54), std::max(di_serie, 54) + 1, 120}) {
+        CAPTURE(quanti);
+        std::set<std::string> nomi;
+        {
+            std::ofstream f(file);
+            f << tutti;
+            for (int i = di_serie; i < quanti; ++i) {   // lettere e non cifre: chi raccoglie le frasi scambia i numeri per cancelletti
+                const std::string sigla{static_cast<char>('A' + i / 26), static_cast<char>('A' + i % 26)};
+                f << '\n' << cambia(cambia(greta, "\"greta\"", "\"nuovo_" + sigla + "\""), "\"GRETA\"", "\"NUOVO " + sigla + "\"");
+            }
+        }
+        strati_dati(DATI, {{"piloti.toml", file}});
+        const auto piloti = carica_piloti(DATI + "/piloti.toml");
+        REQUIRE(static_cast<int>(piloti.size()) == quanti);
+        for (const Rivale& r : piloti) nomi.insert(r.nome);
+        Partita p = tutte();
+        Garage g(p);
+        Tela prima, t;
+        g.sfoglia(0), g.disegna(prima);
+        const int fogli = (quanti + 53) / 54;               // due mezze colonne da ventisette
+        std::map<std::string, std::set<std::string>> visti;
+        std::map<std::string, int> volte;
+        for (int k = 0; k < 2 + 4 * fogli; ++k) {
+            std::set<std::string> frasi;
+            raccogli_frasi(&frasi), g.disegna(t), raccogli_frasi(nullptr);
+            CHECK((k == 0) == uguali(prima, t));
+            for (const char* titolo : {"BATTUTI LASSÙ", "BATTUTI FRA I POZZI", "BATTUTI QUAGGIÙ", "BATTUTI IN QUOTA"})
+                if (frasi.contains(titolo)) {
+                    ++volte[titolo];
+                    std::set_intersection(frasi.begin(), frasi.end(), nomi.begin(), nomi.end(), std::inserter(visti[titolo], visti[titolo].end()));
+                }
+            g.premi(Garage::Tasto::giu);
+        }
+        g.disegna(t);
+        CHECK(uguali(prima, t));                             // e dopo l'ultimo foglio si ricomincia dal primo
+        CHECK(visti.size() == 4);
+        for (const auto& [titolo, chi] : visti) { CAPTURE(titolo); CHECK(volte[titolo] == fogli); CHECK(chi == nomi); }
+        g.sfoglia(0, 1000), g.disegna(t);                     // una pagina che non c'è più: l'ultima, senza cadere
+    }
+    std::filesystem::remove(file);
+}
+
+TEST_CASE("memoria: guardare tutte le auto non le tiene tutte") {
+    if (sola()) return;
+    const auto ids = modelli();
+    REQUIRE(ids.size() > AUTO_PRONTE + 2);
+    const auto mia = fogli_di(ids[0]);                       // quella che qualcuno tiene resta, e resta una sola
+    for (const auto& id : ids) CHECK(fogli_di(id) != nullptr);
+    CHECK(fogli_in_memoria() == AUTO_PRONTE + 1);
+    CHECK(fogli_di(ids[0]) == mia);
+    CHECK(fogli_di(ids.back()) == fogli_di(ids.back()));
+    CHECK(fogli_di(ids[1])->scegli(false, 90, scala_sprite::misura(3)).foglio->w > 0);   // una lasciata andare si rilegge
+    CHECK(fogli_in_memoria() <= AUTO_PRONTE + 1);
+    Partita p = tutte();
+    Garage g(p);
+    Tela t;
+    const auto piloti = carica_piloti(DATI + "/piloti.toml");
+    g.vai(Garage::Stanza::pista);
+    for (std::size_t i = 0; i < std::min(piloti.size(), AUTO_PRONTE + 5); ++i) g.sfida(piloti[i].id), g.disegna(t);
+    CHECK(fogli_in_memoria() <= AUTO_PRONTE + 2);             // la prima di questa prova, e quella nel garage
+}
+
+TEST_CASE("lavori: chi lascia un calcolo non resta ad aspettarlo") {
+    SUBCASE("uno che non si può fermare finisce per conto suo") {
+        const auto via = std::make_shared<std::promise<void>>(), finito = std::make_shared<std::promise<void>>();
+        auto fine = finito->get_future();
+        { const Lavoro<int> l([via, finito] { via->get_future().wait(), finito->set_value(); return 1; }); CHECK_FALSE(l.pronto()); }   // se la chiusura aspettasse, da qui non si uscirebbe più
+        via->set_value();
+        fine.wait();
+    }
+    SUBCASE("uno che si può fermare si ferma, e quando se ne va ha finito") {
+        const auto partito = std::make_shared<std::promise<void>>();
+        const auto fermato = std::make_shared<std::atomic<bool>>(false);
+        auto via = partito->get_future();
+        {
+            const Lavoro<int> l([partito, fermato](std::stop_token ferma) { partito->set_value(); while (!ferma.stop_requested()) std::this_thread::yield(); *fermato = true; return 0; });
+            via.wait();
+        }
+        CHECK(*fermato);
+        std::map<std::string, Lavoro<int>> tanti;              // anche a svuotare una mappa, o a metterci sopra un altro
+        for (const char* k : {"a", "b", "c"}) tanti.emplace(k, Lavoro<int>([](std::stop_token ferma) { while (!ferma.stop_requested()) std::this_thread::yield(); return 0; }));
+        tanti["a"] = Lavoro<int>([] { return 7; });
+        CHECK(tanti["a"].esito() == 7);
+        CHECK(tanti["a"].pronto());
+        tanti.clear();
+    }
+    SUBCASE("un errore arriva a chi chiede l'esito") {
+        const Lavoro<int> l([]() -> int { throw std::runtime_error("non torna"); });
+        CHECK_THROWS_WITH_AS(l.esito(), "non torna", std::runtime_error);
+        CHECK_FALSE(Lavoro<int>().pronto());
+    }
+}
+
+TEST_CASE("lavori: il banco e il cronometro delle strade si lasciano a metà") {
+    const Scheda s = Scheda::carica(DATI + "/auto/ford_v8_tudor_1932.toml");
+    { Banco b; CHECK_FALSE(b.chiedi("ford", s).pronti); }       // le prove sono appena partite, e il banco non c'è più
+    Banco b;
+    const Numeri n = b.attendi("ford", s);
+    CHECK(n.pronti);
+    CHECK(n.t400 == prova_scatto(s).t_quarto);
+    std::stop_source ferma;
+    ferma.request_stop();
+    CHECK(cronometra(Allestimento::di_serie("ford_v8_tudor_1932"), Passo::giornata_di(Passo::nome_di(208, true), DATI + "/luoghi"), 0.8, 0, 0.25, -1.62f, 0, ferma.get_token()).tempo == 0);
+    Partita p = tutte();
+    for (const auto stanza : {Garage::Stanza::passo, Garage::Stanza::collina, Garage::Stanza::acquedotto, Garage::Stanza::alto}) {   // si guarda una strada e si va via prima che i tempi siano pronti
+        Garage g(p);
+        Tela t;
+        g.vai(stanza), g.sfida("milo"), g.disegna(t), g.verso(false), g.disegna(t);
+        ++p.giorno, g.disegna(t);                             // il giorno dopo la strada è un'altra: i calcoli di ieri si buttano
     }
 }
 

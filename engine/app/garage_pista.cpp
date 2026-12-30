@@ -279,8 +279,7 @@ void Garage::foglio_rosa(Tela& t, int x, int y, const Esemplare& e, const std::s
     // la foto dell'auto di fianco
     const Rettangolo f{x + 22, y + 74, w - 44, 84};
     for (int j = 0; j < f.h; ++j) t.linea_orizzontale(f.x, f.x + f.w - 1, f.y + j, static_cast<std::uint8_t>(j > f.h - 18 ? ASFALTO * 16 + 5 : CIELO * 16 + 5 + j * 9 / f.h));
-    auto& foglio = fogli_[e.tipo->id];
-    if (!foglio) foglio = fogli_di(e.tipo->id);
+    const auto foglio = fogli_di(e.tipo->id);
     const auto s = foglio->scegli(false, 90, scala_sprite::misura(3));
     const Vignetta& sagoma = s.vista->scocca;
     Posa_sprite p;
@@ -351,8 +350,7 @@ void Garage::disegna_firma(Tela& t) {
 }
 
 void Garage::in_posa(Tela& t, const Esemplare& chi, const Tinte& tinte, float gradi, int bordo, float misura, int terra) {
-    auto& foglio = fogli_[chi.tipo->id];
-    if (!foglio) foglio = fogli_di(chi.tipo->id);
+    const auto foglio = fogli_di(chi.tipo->id);
     const auto s = foglio->scegli(false, gradi, misura);
     const auto basso = ribasso(chi.tipo->catalogo, chi.montati);
     Posa_sprite p;

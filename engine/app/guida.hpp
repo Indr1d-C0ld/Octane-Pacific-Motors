@@ -257,8 +257,11 @@ private:
     Inquadratura vista_ = Inquadratura::inseguimento;
 };
 
-// I fogli di un'auto, letti una volta sola finché qualcuno li tiene. Chi la guarda da fermo prende le pagine che gli servono; chi la guida li vuole interi, e le ultime due auto restano pronte per la prossima corsa
+// I fogli di un'auto, letti una volta sola finché qualcuno li tiene. Chi la guarda da fermo prende le pagine che gli servono, e le ultime auto guardate restano
+// pronte: si può richiamare a ogni quadro. Chi la guida li vuole interi, e le ultime due restano pronte per la prossima corsa
+inline constexpr std::size_t AUTO_PRONTE = 10;                 // in un quadro se ne vedono al massimo tre
 std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id);
+std::size_t fogli_in_memoria();                                // quante auto ci sono adesso fra quelle guardate, chiunque le tenga
 std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id);
 // Dal colore di listino alle tinte degli sprite: riempie il banco di vernice e ridipinge le seconde tinte. Lancia std::runtime_error se il colore non c'è
 Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste = {});

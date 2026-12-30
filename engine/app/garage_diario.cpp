@@ -27,7 +27,13 @@ std::string durata(double s) {
 }
 
 struct Misura { const char *nome, *conta, *unita; double fattore = 1; int decimali = 0; };
-struct Gruppo { const char* nome; std::vector<Misura> misure; };
+struct Gruppo {
+    const char* nome;
+    std::vector<Misura> misure;
+    bool elenco = false;                        // una riga per persona: accanto al titolo quante ce ne sono, e se non ci sta tutto si volta il foglio
+};
+constexpr int ALTE = 27, INTERO = 270, MEZZO = 128;   // righe in una colonna, sotto il titolo; larghezza di una colonna intera e di una delle due metà
+int fogli_di_un_elenco(const Gruppo& g) { return g.elenco ? std::max(1, (static_cast<int>(g.misure.size()) + 2 * ALTE - 1) / (2 * ALTE)) : 1; }
 std::vector<Misura> da_chi() {                  // una riga per venditore, dai dati
     const auto& v = Venditore::tutti();
     const auto& conti = letto<std::vector<std::string>>([&] { std::vector<std::string> c; for (const Venditore& x : v) c.push_back("comprata_da:" + x.id); return c; });   // i puntatori restano buoni
@@ -69,7 +75,7 @@ std::vector<Facciata> tutte_le_facciate() {       // guidare e lavorare; il Pass
                                  {"SENZA AIUTI", "passo_esperto", ""}, {"DAL POSTO DI GUIDA", "passo_abitacolo", ""}, {"TUTTA DI SERIE", "passo_serie", ""}, {"VITTORIA PIÙ STRETTA", "passo_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "passo_false", ""}}},
          {"PRIMATI", {{"SALITA PIÙ SVELTA", "passo_su_min", "s", 1, 2}, {"DISCESA PIÙ SVELTA", "passo_giu_min", "s", 1, 2}, {"MEDIA", "passo_media_max", "km/h", 1, 1}, {"VELOCITÀ", "passo_kmh_max", "km/h", 1, 1}, {"DENTRO UN TORNANTE", "tornante_kmh_max", "km/h", 1, 1}, {"FRENI PIÙ CALDI", "passo_freni_max", "°C"},
                       {"STRADALE SEMINATA", "passo_battuta", "volte"}, {"DI QUANTO", "passo_margine_max", "%", 1, 1}}}},
-        {{"BATTUTI LASSÙ", battuti_lassu<0>()}}};
+        {{"BATTUTI LASSÙ", battuti_lassu<0>(), true}}};
     const Facciata COLLINA{
         {{"SULLA COLLINA", {{"CORSE ARRIVATE IN FONDO", "collina_corse", ""}, {"CHILOMETRI", "km_collina", "km", 1, 1}, {"CORSE PULITE", "collina_pulite", ""}, {"PULITE DI FILA", "collina_pulite_serie_max", ""}, {"USCITE DI STRADA", "uscite_collina", ""}, {"FINITI SOTTO IL CIGLIO", "collina_fuori", "volte"}}},
          {"IL DOSSO", {{"IL PASSAGGIO PIÙ FORTE", "collina_dosso_max", "km/h", 1, 1}, {"IL PIÙ FORTE SENZA STACCARSI", "collina_a_terra_max", "km/h", 1, 1}, {"SEMPRE A TERRA", "collina_a_terra", "volte"}, {"VOLI", "collina_salti", ""}, {"VOLO PIÙ LUNGO", "collina_volo_max", "m", 1, 1}, {"IN ARIA PER", "collina_volo_s_max", "s", 1, 2},
@@ -77,7 +83,7 @@ std::vector<Facciata> tutte_le_facciate() {       // guidare e lavorare; il Pass
         {{"LE SFIDE SUL DOSSO", {{"GARE", "collina_gare", ""}, {"VINTE", "collina_vinte", ""}, {"PERSE", "collina_perse", ""}, {"VITTORIE DI FILA", "collina_serie_max", ""}, {"IN RIMONTA", "collina_rimonte", ""}, {"SENZA AIUTI", "collina_esperto", ""},
                                   {"DAL POSTO DI GUIDA", "collina_abitacolo", ""}, {"TUTTA DI SERIE", "collina_serie", ""}, {"VITTORIA PIÙ STRETTA", "collina_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "collina_false", ""}}},
          {"PRIMATI", {{"MEZZO MIGLIO", "collina_min", "s", 1, 2}, {"MEDIA", "collina_media_max", "km/h", 1, 1}, {"VELOCITÀ", "collina_kmh_max", "km/h", 1, 1}, {"CAPOSQUADRA SEMINATO", "collina_battuta", "volte"}, {"DI QUANTO", "collina_margine_max", "%", 1, 1}}}},
-        {{"BATTUTI FRA I POZZI", battuti_lassu<1>()}}};
+        {{"BATTUTI FRA I POZZI", battuti_lassu<1>(), true}}};
     const Facciata ACQUEDOTTO{
         {{"SOTTO LE ARCATE", {{"CORSE ARRIVATE IN FONDO", "acquedotto_corse", ""}, {"GIORNATE DIVERSE", "acquedotto_codice:*", ""}, {"CHILOMETRI", "km_acquedotto", "km", 1, 1}, {"CORSE PULITE", "acquedotto_pulite", ""}, {"PULITE DI FILA", "acquedotto_pulite_serie_max", ""}, {"USCITE NEL CANALE", "uscite_acquedotto", ""},
                               {"PIÙ FORTE NELL'ACQUA", "acquedotto_bagnato_max", "km/h", 1, 1}, {"IN DERAPATA", "acquedotto_derapata_m", "m"}}},
@@ -86,7 +92,7 @@ std::vector<Facciata> tutte_le_facciate() {       // guidare e lavorare; il Pass
         {{"LE SFIDE NEL CANALE", {{"GARE", "acquedotto_gare", ""}, {"VINTE", "acquedotto_vinte", ""}, {"PERSE", "acquedotto_perse", ""}, {"VITTORIE DI FILA", "acquedotto_serie_max", ""}, {"IN RIMONTA", "acquedotto_rimonte", ""}, {"SENZA AIUTI", "acquedotto_esperto", ""},
                                   {"DAL POSTO DI GUIDA", "acquedotto_abitacolo", ""}, {"TUTTA DI SERIE", "acquedotto_serie", ""}, {"NONOSTANTE UNA MULTA", "acquedotto_vinta_con_multa", ""}, {"VITTORIA PIÙ STRETTA", "acquedotto_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "acquedotto_false", ""}}},
          {"PRIMATI", {{"1.800 METRI", "acquedotto_min", "s", 1, 2}, {"MEDIA", "acquedotto_media_max", "km/h", 1, 1}, {"VELOCITÀ", "acquedotto_kmh_max", "km/h", 1, 1}, {"GUARDIANO SEMINATO", "acquedotto_battuta", "volte"}, {"DI QUANTO", "acquedotto_margine_max", "%", 1, 1}}}},
-        {{"BATTUTI QUAGGIÙ", battuti_lassu<2>()}}};
+        {{"BATTUTI QUAGGIÙ", battuti_lassu<2>(), true}}};
     const Facciata ALTO{
         {{"IN CRESTA", {{"CORSE ARRIVATE IN FONDO", "alto_corse", ""}, {"VERSO EST", "alto_est", ""}, {"VERSO OVEST", "alto_ovest", ""}, {"NOTTI DIVERSE", "alto_codice:*", ""}, {"CHILOMETRI", "km_alto", "km", 1, 1}, {"CORSE PULITE", "alto_pulite", ""}, {"PULITE DI FILA", "alto_pulite_serie_max", ""},
                         {"URTI", "alto_urti", ""}, {"FINITI DI SOTTO", "alto_voli", "volte"}, {"IN DERAPATA", "alto_derapata_m", "m"}}},
@@ -95,7 +101,7 @@ std::vector<Facciata> tutte_le_facciate() {       // guidare e lavorare; il Pass
         {{"LE SFIDE DI NOTTE", {{"GARE", "alto_gare", ""}, {"VINTE", "alto_vinte", ""}, {"PERSE", "alto_perse", ""}, {"VITTORIE DI FILA", "alto_serie_max", ""}, {"VINTE VERSO EST", "alto_vinte_est", ""}, {"VINTE VERSO OVEST", "alto_vinte_ovest", ""}, {"IN RIMONTA", "alto_rimonte", ""}, {"SENZA AIUTI", "alto_esperto", ""},
                                  {"DAL POSTO DI GUIDA", "alto_abitacolo", ""}, {"TUTTA DI SERIE", "alto_serie", ""}, {"NONOSTANTE UNA PENALE", "alto_vinta_con_pena", ""}, {"VITTORIA PIÙ STRETTA", "alto_scarto_min", "s", 1, 2}, {"PARTENZE ANTICIPATE", "alto_false", ""}}},
          {"PRIMATI", {{"VERSO EST", "alto_est_min", "s", 1, 2}, {"VERSO OVEST", "alto_ovest_min", "s", 1, 2}, {"MEDIA", "alto_media_max", "km/h", 1, 1}, {"VELOCITÀ", "alto_kmh_max", "km/h", 1, 1}, {"CORRIERE SEMINATO", "alto_battuta", "volte"}, {"DI QUANTO", "alto_margine_max", "%", 1, 1}}}},
-        {{"BATTUTI IN QUOTA", battuti_lassu<3>()}}};
+        {{"BATTUTI IN QUOTA", battuti_lassu<3>(), true}}};
     const Facciata USATO{
         {{"ANNUNCI E VISITE", {{"AUTO VISTE", "visite", ""}, {"DIFETTI MESSI SUL TAVOLO", "segni_giusti", ""}, {"SCAMBIATI PER DIFETTI", "segni_sbagliati", ""}, {"VISITE CON DORA", "amico", ""}, {"ATTREZZI COMPRATI", "attrezzi", ""},
                                {"OFFERTE FATTE", "offerte", ""}, {"MANDATO VIA", "trattative_rotte", ""}}},
@@ -103,10 +109,24 @@ std::vector<Facciata> tutte_le_facciate() {       // guidare e lavorare; il Pass
         {{"VENDUTE", {{"INSERZIONI", "inserzioni", ""}, {"AUTO", "vendute", ""}, {"INCASSATI", "incasso_auto", "$"}, {"GUADAGNATI", "guadagno_auto", "$"}, {"GUADAGNO PIÙ GROSSO", "guadagno_max", "$"}, {"DICENDO TUTTO", "vendite_oneste", ""},
                       {"TACENDO QUALCOSA", "vendite_furbe", ""}, {"COMPRATORI TORNATI", "compratori_tornati", ""}}},
          {"DIFETTI", {{"REVISIONI", "revisioni", ""}, {"SCOPERTI", "difetti_scoperti", ""}, {"RIPARATI", "difetti_riparati", ""}}}},
-        {{"COMPRATE DA", da_chi()}}};
+        {{"COMPRATE DA", da_chi(), true}}};
     return std::vector<Facciata>{STRADA, PASSO, COLLINA, ACQUEDOTTO, ALTO, USATO};
 }
 const std::vector<Facciata>& facciate() { return letto<std::vector<Facciata>>([] { return tutte_le_facciate(); }); }
+// Voltando pagina si passano una dopo l'altra le facciate, e di ognuna tutti i fogli del suo elenco più lungo
+struct Foglio_aperto { std::size_t facciata; int foglio; };
+const std::vector<Foglio_aperto>& fogli_aperti() {
+    return letto<std::vector<Foglio_aperto>>([] {
+        std::vector<Foglio_aperto> v;
+        const auto& F = facciate();
+        for (std::size_t i = 0; i < F.size(); ++i) {
+            int quanti = 1;
+            for (const auto& colonna : F[i]) for (const Gruppo& g : colonna) quanti = std::max(quanti, fogli_di_un_elenco(g));
+            for (int k = 0; k < quanti; ++k) v.push_back({i, k});
+        }
+        return v;
+    });
+}
 }  // namespace
 
 const std::vector<Garage::Targa>& Garage::targhe() {
@@ -129,7 +149,7 @@ void Garage::premi_diario(Tasto t) {
     if (t == Tasto::indietro) { vai(Stanza::piazzale); return; }
     if (t == Tasto::gira_a_destra || t == Tasto::gira_a_sinistra) return gira(pagina_, t == Tasto::gira_a_destra ? 1 : -1, PAGINE);
     switch (pagina_) {
-        case STATISTICHE: gira(colonna_[p], oriz, static_cast<int>(partita_.rimessa.size()) + 1), gira(riga_[p], vert, static_cast<int>(facciate().size())); break;
+        case STATISTICHE: gira(colonna_[p], oriz, static_cast<int>(partita_.rimessa.size()) + 1), gira(riga_[p], vert, static_cast<int>(fogli_aperti().size())); break;
         case SCHEDA_AUTO: gira(colonna_[p], oriz + vert, static_cast<int>(partita_.rimessa.size())); break;
         case REGISTRO: ferma(riga_[p], vert + oriz * 20, static_cast<int>(partita_.diario.note.size())); break;
         case TELEMETRIA: gira(riga_[p], vert, static_cast<int>(partita_.tracce.tracce().size())), ferma(colonna_[p], oriz * 2, 101); break;
@@ -178,17 +198,25 @@ void Garage::pagina_statistiche(Tela& t) {
     const std::string modello = quale ? partita_.rimessa[static_cast<std::size_t>(quale - 1)].tipo->id : "";
     doppio_.disegna(t, SINISTRA + 24, CIMA + 8, quale ? grande_scritto(partita_.rimessa[static_cast<std::size_t>(quale - 1)].tipo->modello.nome) : "TUTTA LA PARTITA", CORREZIONE);
     piccolo_.disegna(t, DESTRA - 24, CIMA + 12, std::to_string(quale + 1) + " DI " + std::to_string(partita_.rimessa.size() + 1), MATITA, Allinea::destra);
+    const Foglio_aperto& aperto = fogli_aperti()[std::min(static_cast<std::size_t>(std::max(0, riga_[STATISTICHE])), fogli_aperti().size() - 1)];
+    const auto vale = [&](const Misura& m) {
+        const std::string chiave = m.conta;
+        return chiave.back() == '*' ? partita_.diario.quanto(modello.empty() ? chiave : modello + "|" + chiave) : partita_.diario.di(modello, chiave);
+    };
     int x = SINISTRA + 24;
-    for (const auto& colonna : facciate()[static_cast<std::size_t>(riga_[STATISTICHE])]) {
+    for (const auto& colonna : facciate()[aperto.facciata]) {
         int y = CIMA + 24 + 2 * RIGA - 10;
         for (const Gruppo& g : colonna) {
-            piccolo_.disegna(t, x, y, g.nome, BLU), t.linea_orizzontale(x, x + 270, y + 9, BLU), y += RIGA;
-            const int n = static_cast<int>(g.misure.size()), meta = n > 26 ? (n + 1) / 2 : n, largo = n > 26 ? 128 : 270;   // un elenco troppo lungo va su due mezze colonne
+            const int tutte = static_cast<int>(g.misure.size()), fogli = fogli_di_un_elenco(g);
+            piccolo_.disegna(t, x, y, g.nome, BLU), t.linea_orizzontale(x, x + INTERO, y + 9, BLU);
+            if (g.elenco) piccolo_.disegna(t, x + INTERO, y, std::to_string(std::count_if(g.misure.begin(), g.misure.end(), [&](const Misura& m) { return vale(m) > 0; })) + " SU " + std::to_string(tutte), BLU, Allinea::destra);
+            y += RIGA;
+            const int da = std::min(aperto.foglio, fogli - 1) * 2 * ALTE, n = std::min(tutte - da, fogli > 1 ? 2 * ALTE : tutte);
+            const int meta = fogli > 1 ? ALTE : n >= ALTE ? (n + 1) / 2 : n, largo = tutte >= ALTE ? MEZZO : INTERO;   // un elenco lungo va su due mezze colonne; uno più lungo ancora continua sul foglio dopo
             for (int i = 0; i < n; ++i) {
-                const Misura& m = g.misure[static_cast<std::size_t>(i)];
-                const int xi = x + i / meta * (270 - largo), yi = y + i % meta * RIGA;
-                const std::string chiave = m.conta;
-                const double v = chiave.back() == '*' ? partita_.diario.quanto(modello.empty() ? chiave : modello + "|" + chiave) : partita_.diario.di(modello, chiave);
+                const Misura& m = g.misure[static_cast<std::size_t>(da + i)];
+                const int xi = x + i / meta * (INTERO - largo), yi = y + i % meta * RIGA;
+                const double v = vale(m);
                 const std::string u = m.unita;
                 piccolo_.disegna(t, xi, yi, m.nome, PENNA);
                 const std::string f = v == 0 ? "-" : u == "t" ? durata(v) : u == "$" ? "$" + conto(v) : conto(v * m.fattore, m.decimali) + (u.empty() ? "" : " " + grande_scritto(u));
@@ -196,6 +224,10 @@ void Garage::pagina_statistiche(Tela& t) {
                 for (int k = xi + piccolo_.misura(m.nome) + 8; k < xi + largo - 6 - piccolo_.misura(f); k += 4) t.pixel(k, yi + 6, MATITA);   // i puntini che portano al numero
             }
             y += meta * RIGA;
+            if (fogli > 1) {
+                piccolo_.disegna(t, x + INTERO, y, "DA " + std::to_string(da + 1) + " A " + std::to_string(da + n) + (da + n < tutte ? ", CONTINUA" : ""), CORREZIONE, Allinea::destra);
+                zona({x + INTERO - MEZZO, y - 3, MEZZO, RIGA}, [this] { premi_diario(Tasto::giu); });
+            }
             y += RIGA;
         }
         x += 304;
@@ -209,8 +241,7 @@ void Garage::pagina_auto(Tela& t) {
     const Esemplare& e = partita_.rimessa[static_cast<std::size_t>(std::min(colonna_[SCHEDA_AUTO], static_cast<int>(partita_.rimessa.size()) - 1))];
     const Catalogo& c = e.tipo->catalogo;
     const Scheda s = e.scheda(e.montati);
-    auto& foglio = fogli_[e.tipo->id];
-    if (!foglio) foglio = fogli_di(e.tipo->id);
+    const auto foglio = fogli_di(e.tipo->id);
     const float misura = std::min(scala_sprite::misura(1), 372.0f / static_cast<float>(s.telaio.lunghezza));
     const auto v = foglio->scegli(false, 90, misura);
     const Tinte tinte = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile));

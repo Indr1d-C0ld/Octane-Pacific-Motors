@@ -359,8 +359,7 @@ void Garage::disegna_piazzale(Tela& t) {
     }
     if (partita_.rimessa.size() > 1 && tipo.scheda.telaio.lunghezza < 5.4) {   // la prossima auto aspetta alla ringhiera, a metà strada fra qui e il mare; le più lunghe la coprirebbero
         const Esemplare& x = partita_.rimessa[(partita_.scelta + 1) % partita_.rimessa.size()];
-        auto& foglio = fogli_[x.tipo->id];
-        if (!foglio) foglio = fogli_di(x.tipo->id);
+        const auto foglio = fogli_di(x.tipo->id);
         const float misura = scala_sprite::misura(0) * 0.35f;
         const auto v = foglio->scegli(false, 90, misura);
         const Tinte sue = tinte_auto(palette_, x.tipo->modello, x.colore, VERNICE_B, x.veste(x.stile));

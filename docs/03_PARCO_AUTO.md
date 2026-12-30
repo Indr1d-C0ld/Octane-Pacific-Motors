@@ -317,7 +317,7 @@ A ondate di sei auto, ognuna completa in tutto prima di passare alla successiva.
 5. **Fisica nuova**: Maggiolino, 356, Mini, Toronado, Jetfire, Bronco, una per ogni voce della tabella qui sopra.
 6. **Le altre**, seguendo le classi rimaste corte.
 
-**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 92 MB le cinquantadue, circa 210 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e per guidare restano caricate al più due auto.
+**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 92 MB le cinquantadue, circa 210 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e restano pronte le ultime dieci auto guardate (`AUTO_PRONTE` in `engine/app/guida.hpp`), mentre per guidare restano caricate al più due auto. Così la memoria non cresce con il parco.
 
 L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con diciotto auto il giornale ha qualcosa da dire.
 

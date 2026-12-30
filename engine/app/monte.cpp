@@ -161,7 +161,7 @@ ComandiGiocatore Scalatore::guida(const Mezzo& io, const Mezzo* altro, double dt
 
 float intertempo(const Montagna::Giornata& g, int quale) { return g.partenza + (g.arrivo - g.partenza) * 0.25f * static_cast<float>(quale + 1); }
 
-TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme, double reazione, float corsia, float dosso) {
+TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double curve, std::uint32_t seme, double reazione, float corsia, float dosso, std::stop_token ferma) {
     const Nudo nudo(g);
     Mezzo m(a, g.strada, nudo, corsia);
     m.colloca(g.partenza - F(m.veicolo->braccio_ant()), 0.0), m.in_linea = true;
@@ -170,7 +170,7 @@ TempoMonte cronometra(const Allestimento& a, const Montagna::Giornata& g, double
     TempoMonte t;
     std::size_t tornante = 0;
     double minima = 1e9, multe = 0;
-    for (double ora = -1.5; ora < 400; ora += PASSO) {
+    for (double ora = -1.5; ora < 400 && !ferma.stop_requested(); ora += PASSO) {
         if (ora >= reazione && m.in_linea) m.in_linea = false, m.pilota.regime_partenza(regime);
         ComandiGiocatore c = pilota.guida(m, nullptr);
         if (m.in_linea) c.gas = 1, c.freno = 0;

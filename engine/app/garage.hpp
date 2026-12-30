@@ -4,7 +4,6 @@
 
 #include <array>
 #include <functional>
-#include <future>
 #include <map>
 #include <memory>
 #include <optional>
@@ -16,6 +15,7 @@
 #include "grafica/caratteri.hpp"
 #include "grafica/foglio.hpp"
 #include "grafica/pista.hpp"
+#include "lavoro.hpp"
 #include "legenda.hpp"
 #include "gara_passo.hpp"
 #include "partita.hpp"
@@ -218,7 +218,6 @@ private:
     std::optional<Percorso> dritto_;            // si caricano la prima volta che si va in pista
     std::unique_ptr<Pista> pista_;
     FoglioCose volti_;
-    std::map<std::string, std::shared_ptr<const FoglioAuto>> fogli_;   // le auto già guardate, con le sole pagine viste: si tengono, se no si rileggono a ogni quadro
     struct Scontrino {
         Biglietto io, lui;
         Incasso soldi;
@@ -247,7 +246,7 @@ private:
     std::unique_ptr<Acquedotto> canale_;
     std::array<std::unique_ptr<PassoAlto>, 2> valichi_;   // verso ovest e verso est
     bool salita_ = true;
-    std::map<std::string, std::shared_future<TempoMonte>> stime_;
+    std::map<std::string, Lavoro<TempoMonte>> stime_;
     int nuvola_ = -1;                           // nel piazzale: il bottone con la nuvoletta aperta. FUORI chiede dove, STRADA con chi
     int con_chi_ = 0, dove_si_va_ = 0;          // la voce scelta di ognuna
 

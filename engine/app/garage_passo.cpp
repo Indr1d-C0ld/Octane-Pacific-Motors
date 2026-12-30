@@ -1,6 +1,5 @@
 // La stanza delle quattro strade fuori città, il Passo, la Collina, l'Acquedotto e il Passo Alto: la strada sulla carta, chi si presenta stasera, quanto ci mette la Stradale (sulla Collina il caposquadra dei pozzi, all'Acquedotto il guardiano, sul Passo Alto il corriere della posta). Dopo la corsa, il foglio dei tempi
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 
 #include "garage.hpp"
@@ -66,12 +65,11 @@ const TempoMonte* Garage::stima(const std::string& chiave, const Allestimento& a
     const std::string k = chiave + (alto_qui ? " alto " + tre_cifre(valico().giornata().codice) + (salita_ ? " est " : " ovest ") : canale_qui ? " acquedotto " + tre_cifre(canale().giornata().codice) + " " : colle_qui ? " collina " : salita_ ? " su " : " giu ") + numero(curve, 3);
     auto q = stime_.find(k);
     if (q == stime_.end()) {
-        const auto in_corso = std::count_if(stime_.begin(), stime_.end(), [](const auto& x) { return x.second.wait_for(std::chrono::seconds(0)) != std::future_status::ready; });
+        const auto in_corso = std::count_if(stime_.begin(), stime_.end(), [](const auto& x) { return !x.second.pronto(); });
         if (in_corso >= 2 && !aspetta) return nullptr;
-        q = stime_.emplace(k, std::async(std::launch::async, [a, g = strada_di_gara(), curve, corsia = canale_qui || colle_qui || alto_qui ? lassu().ripresa().corsia_mia : -1.62f, dosso = colle_qui ? colle().dosso() : 0.0f] { return cronometra(a, g, curve, 0, 0.25, corsia, dosso); }).share()).first;
+        q = stime_.emplace(k, Lavoro<TempoMonte>([a, g = strada_di_gara(), curve, corsia = canale_qui || colle_qui || alto_qui ? lassu().ripresa().corsia_mia : -1.62f, dosso = colle_qui ? colle().dosso() : 0.0f](std::stop_token ferma) { return cronometra(a, g, curve, 0, 0.25, corsia, dosso, ferma); })).first;
     }
-    if (aspetta) q->second.wait();
-    return q->second.wait_for(std::chrono::seconds(0)) == std::future_status::ready ? &q->second.get() : nullptr;
+    return aspetta || q->second.pronto() ? &q->second.esito() : nullptr;
 }
 const TempoMonte* Garage::stima_mia(bool aspetta) { return stima(auto_().chiave(auto_().montati), auto_().allestimento(), BUONA_MANO, aspetta); }
 const TempoMonte* Garage::stima_sua(bool aspetta) { return sfidante() ? stima(sua().chiave(sua().montati), sua().allestimento(), sfidante()->su(dove()).curve, aspetta) : nullptr; }
