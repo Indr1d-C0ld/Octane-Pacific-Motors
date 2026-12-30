@@ -47,9 +47,9 @@ Installed-Size: $(du -sk "$T/usr" | cut -f1)
 Depends: $DIP
 Homepage: https://github.com/Indr1d-C0ld/Octane-Pacific-Motors
 Description: simulatore di auto d'epoca in pixel art
- Cinquantadue auto dal 1932 al 1969, ognuna con la sua scheda tecnica, i suoi
+ Cinquantotto auto dal 1932 al 1969, ognuna con la sua scheda tecnica, i suoi
  interni e la sua officina. Quarto di miglio, strada di montagna, salita con
- dosso, canale dell'Acquedotto e Passo Alto di notte, contro cinquantatré
+ dosso, canale dell'Acquedotto e Passo Alto di notte, contro cinquantanove
  rivali.
  .
  Grafica a 960x540 e 256 colori. Impostazioni per ogni aspetto del gioco e mod
