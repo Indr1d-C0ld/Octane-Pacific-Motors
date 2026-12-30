@@ -82,6 +82,14 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
     };
     if (t.contains("capote")) m.scoperta = true, m.capote = tinta("capote");
     if (t.contains("sedili")) m.sedili = tinta("sedili");
+    if (t.contains("cassone")) {
+        const auto* c = t["cassone"].as_array();
+        if (!c || c->size() != 4) errore(percorso, "cassone: servono testa, coda, mezza larghezza e altezza del pianale");
+        const auto n = [&](std::size_t i) { return static_cast<float>((*c)[i].value_or(0.0)); };
+        m.cassone = Cassone{n(0), n(1), n(2), n(3)};
+        if (m.cassone->a - m.cassone->da < 0.5f || m.cassone->largo < 0.3f || m.cassone->fondo < 0.2f) errore(percorso, "cassone: misure impossibili");
+        if (m.scoperta) errore(percorso, "cassone: un'auto con la capote non ha il cassone");
+    }
     // «quando»: segni e tubi che ci sono solo a capote su, o solo a capote giù
     const auto adesso = [&](const toml::table& g, const char* cosa) {
         if (!g.contains("quando")) return true;

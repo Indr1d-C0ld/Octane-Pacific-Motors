@@ -1,0 +1,160 @@
+# Chevrolet 3100 Pickup 1953, sei 216. Prezzo da nuovo intorno ai 1.400 dollari (C: 1.407 non confermato, 1.419 nel 1954). Fascia e chilometri: grado C.
+# Stranezze normali: serbatoio in cabina e bocchettone dietro la porta, tubo di spinta chiuso, paraurti verniciati per la guerra di Corea, un solo fanale di serie, tachimetro da 90 (B, guide dei ricambisti e dei restauratori, fonti nella scheda);
+# avviamento a pedale, manometro basso e freni che bloccano a vuoto: a memoria, C.
+versione = 1
+fascia = [200, 900]
+rarita = 1
+km = [110000, 290000]
+
+[[difetto]]
+id = "angoli_cabina"
+nome = "ANGOLI CABINA MARCI"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sotto lo spigolo di dietro, dove finisce la porta, la calamita non resta attaccata né a destra né a sinistra."
+testo = "Lì dentro si ammucchiano terra e semi, e l'acqua non esce più. Qualcuno ha chiuso i buchi con la rete e lo stucco."
+costo = 80
+
+[[difetto]]
+id = "pianale"
+nome = "TRAVERSE DEL CASSONE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Le assi viste da sopra sono verniciate di fresco. Viste da sotto finiscono nel vuoto, a un palmo dal telaio."
+testo = "Letame e fertilizzante si sono mangiati le traverse di lamiera: il carico lo reggono le stecche e l'abitudine."
+costo = 70
+cambia = ["telaio.massa_kg * 1.006", "sospensioni_post.cedevolezza_gradi_kn * 1.4"]
+
+[[difetto]]
+id = "bielle_cariche"
+nome = "BIELLE SBATTUTE"
+zona = "prova"
+segno = "In salita, appena si lascia il gas, da sotto bussa qualcuno: due colpi, una pausa, due colpi."
+testo = "Anni di seconda a tavoletta col rimorchio. L'olio arriva a cucchiaiate e il metallo bianco ha smesso di aspettarlo."
+costo = 110
+cambia = ["motore.potenza_hp * 0.93", "motore.massimo_giri * 0.88", "liquidi.olio_minimo_bar * 0.72"]
+
+[[difetto]]
+id = "scatola_lasca"
+nome = "SCATOLA GUIDA LASCA"
+zona = "dentro"
+segno = "Da fermo il volante fa un palmo di strada prima che le ruote davanti si accorgano di qualcosa."
+testo = "Settore consumato nel mezzo, dove si va dritti. Stringere la vite non basta: poi si pianta a tutto sterzo."
+costo = 45
+cambia = ["sterzo.rapporto * 1.12", "sospensioni_ant.cedevolezza_gradi_kn * 1.5"]
+
+[[difetto]]
+id = "foglia_rotta"
+nome = "FOGLIA SPEZZATA"
+zona = "sotto"
+segno = "Dietro a sinistra le lame d'acciaio sono sette, a destra otto, e il cassone pende verso le sette."
+testo = "Troppa ghiaia in un viaggio solo. Il ponte si muove di traverso e in curva a sinistra il pick-up fa una riverenza."
+costo = 34
+cambia = ["sospensioni_post.molla_n_mm * 0.86", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "testa_crepata"
+nome = "TESTA CREPATA"
+zona = "cofano"
+segno = "A motore acceso, nel collo del radiatore salgono bollicine piccole e regolari, come nell'acqua minerale."
+testo = "Un agosto senza acqua, poi un secchio freddo tutto insieme. La crepa sta fra due valvole e si allarga col caldo."
+costo = 85
+cambia = ["motore.coppia_lbft * 0.93", "motore.potenza_hp * 0.92", "liquidi.radiatore * 0.80"]
+
+[[difetto]]
+id = "anelli_ponte"
+nome = "PIGNONE MANGIATO"
+zona = "prova"
+segno = "A cinquanta miglia canta una nota sola, che scende col gas e risale senza."
+testo = "Il ponte ha girato mesi con l'olio a metà: i denti del pignone sono a gradini, e ne parlano."
+costo = 52
+cambia = ["trasmissione.rendimento * 0.955"]
+
+[[difetto]]
+id = "cilindretti"
+nome = "CILINDRETTI PIANTATI"
+zona = "sotto"
+segno = "Dopo due isolati il cerchio davanti a destra scotta, quello a sinistra è freddo come al mattino."
+testo = "Un pistoncino è incollato aperto, l'altro incollato chiuso. Si ferma, ma sempre davanti alla casa del vicino."
+costo = 24
+cambia = ["freni.decelerazione_g * 0.90", "gomme.rotolamento * 1.10"]
+
+[[normale]]
+zona = "fuori"
+segno = "Di luce rossa dietro ce n'è una sola, a sinistra. A destra non ci sono nemmeno i buchi."
+testo = "Il secondo fanale era un accessorio, come il paraurti di dietro. La legge del '53 si accontentava, il ragioniere pure."
+
+[[normale]]
+zona = "fuori"
+segno = "Paraurti e coppette non hanno cromo: grattando con l'unghia, sotto la vernice grigia c'è solo ferro."
+testo = "C'era la guerra di Corea e il cromo andava altrove. Uscivano verniciati dalla fabbrica: chi li ha lucidi li ha cambiati."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motorone ha un solo carburatore, con una gola larga come una tazzina da caffè."
+testo = "È tutto quello che gli serve per novantadue cavalli. Il filtro sopra è quattro volte più grande, perché la polvere è di più."
+
+[[normale]]
+zona = "sotto"
+segno = "Il ponte è agganciato a un grosso tubo di ferro che arriva fino al cambio: di alberi che girano, nessuno."
+testo = "L'albero gira lì dentro. Il tubo spinge avanti tutto il pick-up, le balestre portano soltanto. Così fino al '54."
+
+[[normale]]
+zona = "dentro"
+segno = "Quando si frena, qualcosa sciaborda dietro la schiena, e la cabina sa un poco di distributore."
+testo = "Il serbatoio sta dietro la panca, e il tappo esce dietro la porta di destra. L'odore, se leggero, è di serie."
+
+[[normale]]
+zona = "dentro"
+segno = "Con la chiave girata non si avvia niente. Vicino all'acceleratore c'è un bottone di ferro, lucido di suole."
+testo = "È l'avviamento: si schiaccia col piede. Tacco sul bottone, punta sul gas, e per un attimo si balla."
+
+[[normale]]
+zona = "prova"
+segno = "A cassone vuoto, sulle giunture della strada, la coda saltella e si sposta di lato di una spanna."
+testo = "Le balestre aspettano mezza tonnellata. Con due sacchi di sabbia si calma, con dieci casse di frutta diventa una signora."
+
+[[normale]]
+zona = "prova"
+segno = "Quando si frena forte senza carico, le ruote dietro stridono molto prima di quelle davanti."
+testo = "I tamburi sono fatti per fermare anche il raccolto. Da scarico si frena col piede leggero, o ci si gira a guardare."
+
+[[annuncio]]
+chi = "contadino"
+testo = "Pick-up Chevrolet '53. Lavora. Ne ho preso uno nuovo e questo mi guarda male. Vederlo la sera, di giorno siamo nei campi."
+stato = [0.25, 0.60]
+storia = "Sedici raccolti di pomodori fuori Tracy. Il contachilometri ha fatto il giro due volte, e la seconda non se l'aspettava."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "CHEVROLET 3100, 1953. Ritirato in permuta con un cavallo. Cabina sana, cassone dritto, tre marce. Il cavallo è già venduto."
+stato = [0.55, 0.85]
+colore = "verde_juniper"
+storia = "Unico proprietario, un vivaista di Lodi: lo lavava con la canna delle serre, tutte le sere alle sei."
+stile = { tetto = "BIANCO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "3100 DEL '53 coi piedi per terra: assale cadente, tre foglie appese al muro, due gole. Beve, balla, piace. No perditempo."
+stato = [0.50, 0.80]
+colore = "grigio_primer"
+prezzo = 780
+pezzi = { assetto = "ASSALE CADENTE", foglie = "TRE IN MENO", aspirazione = "DUE MONOCORPO", scarico = "TUBO DA DUE POLLICI", cambio = "TRE, LEVA A PAVIMENTO" }
+stile = { ruote = "CROMATE A ROVESCIO", visiera = "IN TINTA", camino = "CROMATI" }
+storia = "Abbassato a Manteca da due fratelli che non si parlano: uno ha fatto il davanti, l'altro il dietro."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CHEVY PICK-UP. Va da solo. Le assi sono nuove, il resto è del '53. Lo vendo intero perché a pezzi mi dispiace."
+stato = [0.08, 0.35]
+colore = "patina_ruggine"
+storia = "Quattro anni nel recinto a trasportare portiere altrui. Il cane di guardia ci dormiva sotto."
+
+[[annuncio]]
+chi = "dottore"
+testo = "Pick-up 1953, usato per il giro delle fattorie. Ho aiutato a nascere undici vitelli nel cassone. Lavato con cura."
+stato = [0.65, 0.92]
+colore = "blu_mariner"
+storia = "Veterinario di Escalon: mai sopra le quarantacinque, tranne due notti di marzo del '61."
+pezzi = { olio = "BARATTOLO AC", ammortizzatori = "DA AUTOAMBULANZA" }
+stile = { panca = "TELA DI SACCO" }

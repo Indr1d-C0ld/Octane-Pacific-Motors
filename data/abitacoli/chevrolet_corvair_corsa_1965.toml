@@ -1,0 +1,93 @@
+# Posto di guida della Corvair Corsa coupé del 1965. Misure in pixel della tela, 960 × 540.
+# È il quadro che aveva soltanto la Corsa: un pannello nero con il bordo cromato, tachimetro da 140 a sinistra, contagiri da 6.000 a destra e in mezzo quattro tondi
+# piccoli, due sopra e due sotto. Orologio e temperatura delle teste in alto si leggono in una fotografia dell'auto vera (Wikimedia Commons); che sotto ci siano la benzina
+# a sinistra e il manometro del soffio a destra è una stima (C). Niente acqua e niente manometro dell'olio: per la pressione c'è una spia, con la temperatura.
+# La radio sta in un pilastro del colore dell'auto, a destra del quadro; il cassetto è in fondo al vano nero del passeggero. La leva è lunga: il cambio è dietro la schiena.
+sguardo = [440, 208, 624]
+occhio = [0.05, 0.0, 0.03]
+esterno = [66, 306, 20]
+specchio = [668, 54, 168, 42]
+plancia = "vernice"
+sopra = 350
+sotto = 462
+gruppo = [212, 356, 384, 98]
+gruppo_materia = "nero"
+cassetto = [752, 384, 192, 62]
+scritta = "CORSA"
+radio = [620, 392, 104, 40]
+leva = [694, 474]
+statuina_x = 820
+
+[volante]          # sottile, nero, due razze basse e il mezzo anello del clacson
+x = 404
+y = 526
+r = 194
+spessore = 8
+corona = "nero"
+razze = 2
+razze_giro_gradi = 8
+razze_materia = "cromo"
+fori = 0
+clacson = true
+stemma = "CORVAIR"
+
+[[vetro]]          # parabrezza: montanti sottili, molto inclinati
+punti = [[186, 58, 60], [1010, 42], [1010, 344], [206, 350, 26]]
+cornice = "cromo"
+spessore = 6
+
+[[vetro]]          # deflettore
+punti = [[96, 92, 12], [134, 100, 14], [146, 336, 22], [82, 356, 8]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]          # cristallo della porta: senza cornice, è una hardtop
+punti = [[0, 74], [84, 88, 8], [70, 360, 8], [0, 378]]
+cornice = "cromo"
+spessore = 4
+
+[[cupola]]         # l'imbottitura che fa da visiera al quadro
+punti = [[196, 366, 12], [216, 334, 22], [592, 334, 22], [612, 366, 12]]
+
+[[strumento]]
+tipo = "velocita"
+x = 310
+y = 405
+r = 42
+massimo = 140
+fondo = "nero"
+
+[[strumento]]      # contagiri fino a 6.000
+tipo = "giri"
+x = 498
+y = 405
+r = 42
+massimo = 6000
+fondo = "nero"
+
+[[strumento]]
+tipo = "orologio"
+x = 381
+y = 385
+r = 22
+
+[[strumento]]      # la temperatura delle teste, in gradi Fahrenheit: qui l'acqua non c'è
+tipo = "acqua"
+x = 427
+y = 385
+r = 22
+fondo = "nero"
+
+[[strumento]]
+tipo = "benzina"
+x = 381
+y = 431
+r = 22
+fondo = "nero"
+
+[[strumento]]      # il manometro del soffio, al suo posto e non fra i sedili
+tipo = "soffio"
+x = 427
+y = 431
+r = 22
+fondo = "nero"

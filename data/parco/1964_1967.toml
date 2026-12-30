@@ -664,7 +664,7 @@ carattere = "Motore dietro, raffreddato ad aria, con la turbina che arriva quand
 [auto.motore]
 sigla = "BOXER 6 164 TURBO-AIR"
 schema = "boxer 6 ad aria turbocompresso"
-cc = 2687
+cc = 2683
 cilindri = 6
 compressione = 8.0
 hp = 180
@@ -675,16 +675,16 @@ alimentazione = "un Carter YH laterale che soffia nella turbina Thompson"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [3.11, 2.20, 1.47, 1.0]
+rapporti = [3.2, 2.18, 1.44, 1.0]
 ponte = 3.55
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2535
+massa_lb = 2562
 passo_in = 108.0
 lunghezza_in = 183.3
 larghezza_in = 69.7
-altezza_in = 51.0
+altezza_in = 51.3
 carreggiata_ant_in = 55.0
 carreggiata_post_in = 57.2
 gomme = "6.50-13"
@@ -696,7 +696,7 @@ da_0_a_60_s = 10.9
 quarto_miglio_s = 18.1
 quarto_miglio_mph = 79
 massima_mph = 114
-prova_di = "Motor Trend, 1965"
+prova_di = "Motor Trend, gennaio 1965, riportata da fonti secondarie"
 
 [auto.mercato]
 prezzo_nuovo_usd = 2677
@@ -746,7 +746,7 @@ testo = "Completa una salita tenendo la turbina in pressione per 30 secondi comp
 tecnica = "B"
 prove = "B"
 link = ["https://auto.howstuffworks.com/1965-1969-chevrolet-corvair-corsa-monza.htm", "https://autozine.org/Archive/GM/classic/Corvair.html", "https://www.hagerty.com/media/?p=307858"]
-note = "Coppia 265 lbft dalla scheda di fabbrica a memoria (autozine dà 232). Compressione, rapporti, ponte, misure oltre il passo e prezzo stimati (C). Produzione della sola turbo non trovata (28644 Corsa in tutto). Altre prove: 10,2 s sullo 0-60."
+note = "In gioco con 1162 kg in ordine di marcia; 3,11/2,20/1,47 erano i rapporti del 1966. Coppia 265 lbft dalla scheda di fabbrica a memoria (autozine dà 232). Compressione, rapporti, ponte, misure oltre il passo e prezzo stimati (C). Produzione della sola turbo non trovata (28644 Corsa in tutto). Altre prove: 10,2 s sullo 0-60."
 
 [[auto]]
 id = "sunbeam_tiger_1965"

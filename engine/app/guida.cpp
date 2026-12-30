@@ -102,7 +102,7 @@ std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id) {
     return ultimi.back().second;
 }
 
-Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste, int cerchi) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C
     const auto c = std::find_if(m.colori.begin(), m.colori.end(), [&](const auto& x) { return x.first == nome; });
     if (c == m.colori.end()) throw std::runtime_error(m.nome + ": colore sconosciuto «" + nome + "»");
     p.vernicia(banco, c->second);
@@ -114,7 +114,7 @@ Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Ramp
     copia(VERNICE_A, banco);
     for (const Rampa z : {zona::TETTO, zona::LIVREA, zona::FIANCHI}) copia(z, banco);
     if (m.scoperta) p.ritingi(t, zona::TETTO, m.capote);
-    copia(zona::VETRI, VETRO), copia(zona::SEDILI, VETRO), copia(zona::BORCHIE, CROMO), copia(zona::CERCHI, m.ruota.verniciata ? banco : CROMO);
+    copia(zona::VETRI, VETRO), copia(zona::SEDILI, VETRO), copia(zona::BORCHIE, CROMO), copia(zona::CERCHI, m.ruota.verniciata && (cerchi <= 0 || m.altre_ruote.at(static_cast<std::size_t>(cerchi) - 1).verniciata) ? banco : CROMO);   // sull'auto dai cerchi verniciati, quelli cromati montati dopo restano cromati
     if (m.sedili) p.ritingi(t, zona::SEDILI, *m.sedili);
     if (m.fascia == "rossa") p.ritingi(t, zona::FASCIA, {190, 30, 30});
     else piena(zona::FASCIA, static_cast<std::uint8_t>(m.fascia == "nera" ? VETRO * 16 + 2 : NEUTRO * 16 + 14));
@@ -344,13 +344,18 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
     ombra_ = palette_.ombra(0.62);
     danni_restano_ = mia.danni_restano;
     const auto prepara = [&](Mezzo& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste) {
-        m.tinte = tinte_auto(palette_, m.modello, nome, banco, veste);
+        m.tinte = tinte_auto(palette_, m.modello, nome, banco, veste, m.cerchi);
         m.tinte_freno = m.tinte;
         for (std::size_t i = 0; i < 4; ++i) m.tinte_freno[LUCI * 16 + i] = static_cast<std::uint8_t>(LUCI * 16 + 4 + (i > 1));
     };
     const std::string mio = mia.colore.empty() ? io_.modello.colore : mia.colore;
     prepara(io_, mio, VERNICE_A, mia.veste);
     io_.sprite = fogli_interi(mia.id);
+    // chi ha la coda più lunga di quanto la scena contiene: chi insegue guarda un filo più in basso, e il paraurti resta dentro
+    for (const float gradi : {-10.0f, 0.0f, 10.0f}) {
+        const Vignetta& v = io_.sprite->scegli(true, gradi, scala_sprite::misura(1)).vista->scocca;
+        coda_ = std::clamp(146 + static_cast<int>(std::ceil(scala_sprite::QUOTA_ALTA * scala_sprite::misura(1))) + v.h - v.ay + 3 - FASCIA_BASSA, coda_, 40);
+    }
     cofano_ = Immagine::png(DATI + "/sprite/auto/" + mia.id + "/cofano.png");
     if (rivale) {
         rivale_ = std::make_unique<Mezzo>(*rivale, percorso_, *luogo_, luogo_->ripresa().corsia_sua);
@@ -631,7 +636,7 @@ Sguardo Guida::sguardo() const {
         g.pos.x -= std::sin(dir) * (dentro - d), g.pos.y += std::cos(dir) * (dentro - d);
     }
     const float pend = std::sin(q.pendenza) * std::cos(camera_dir_ - q.dir);
-    g.pos.z -= pend * dist, g.orizzonte = 146 + g.focale * pend;
+    g.pos.z -= pend * dist, g.orizzonte = 146 - F(coda_) + g.focale * pend;
     return g;
 }
 

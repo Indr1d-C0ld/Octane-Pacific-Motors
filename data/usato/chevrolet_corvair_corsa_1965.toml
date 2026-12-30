@@ -1,0 +1,168 @@
+# La Corvair Corsa turbo di seconda mano, nel 1969: ha quattro anni, è appena uscita di produzione e la colpa l'ha presa la sorella del 1960, quella dei semiassi oscillanti.
+# Fascia e rarità dal progetto del parco (C). Tubi delle aste che perdono, cinghia che salta, sedi delle valvole, volano chiodato: conoscenza generale del modello e dei club (C).
+# La pressione delle gomme, quindici libbre davanti e ventisei dietro, è a memoria (C). La spinta in ritardo e la temperatura delle teste sul quadro: prove e fotografie d'epoca (B).
+versione = 1
+fascia = [500, 1200]
+rarita = 3
+km = [38000, 98000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "tubi"
+nome = "TUBI DELLE ASTE COTTI"
+zona = "dentro"
+segno = "Aperta l'aria calda, dopo un minuto l'abitacolo sa di friggitoria e il parabrezza si vela."
+testo = "Gli anelli di gomma sono diventati di vetro: l'olio cola sui cilindri e la ventola lo manda dentro. Dodici tubi, anelli di Viton."
+costo = 45
+cambia = ["motore.resa * 0.97", "liquidi.olio_minimo_bar * 0.82"]
+
+[[difetto]]
+id = "cinghia"
+nome = "PULEGGIA STORTA"
+zona = "cofano"
+segno = "Vicino alla ruotina di sinistra c'è polvere nera di gomma, e la chiave da nove sedicesimi è legata lì accanto."
+testo = "La puleggia folle è fuori squadra e la cinghia scappa in rilascio. Il vecchio proprietario ormai la rimetteva a memoria."
+costo = 22
+cambia = ["motore.resa * 0.96", "motore.massimo_giri * 0.93"]
+
+[[difetto]]
+id = "sede"
+nome = "SEDE DI SCARICO MOSSA"
+zona = "cofano"
+segno = "A motore caldo, da un lato, si sente un ticchettio che a freddo non c'era, e la candela di mezzo è bianca."
+testo = "La sede d'acciaio si è allentata nell'alluminio: se cade, buca il pistone. Testa giù, sede nuova con più interferenza."
+costo = 165
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.91"]
+
+[[difetto]]
+id = "pistoni"
+nome = "PISTONI SEGNATI"
+zona = "prova"
+segno = "In terza a fondo, quando la lancetta del soffio passa la metà, un tintinnio di monete e una riga azzurra dietro."
+testo = "Benzina normale e anticipo da furbi: la detonazione ha mangiato i cieli. Tre pistoni, segmenti, e da domani solo super."
+costo = 260
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.93"]
+
+[[difetto]]
+id = "albero"
+nome = "TURBINA CON GIOCO"
+zona = "cofano"
+segno = "Tolto il filtro, la girante si muove di un'unghia in su e in giù, e sul bordo ha una mezzaluna lucida."
+testo = "Spenta sempre di colpo, dopo le tirate: l'olio si è cotto e il cuscinetto pure. Revisione completa, e poi un minuto al minimo."
+costo = 120
+cambia = ["motore.potenza_hp * 0.94", "motore.ritardo_soffio_s * 1.45"]
+
+[[difetto]]
+id = "volano"
+nome = "VOLANO SCHIODATO"
+zona = "prova"
+segno = "In folle, al minimo, da dietro arriva un sonaglio. Appoggiando il piede sul pedale di sinistra tace."
+testo = "È fatto di due lamiere unite da chiodi, e i chiodi hanno ceduto. Si cala il motore e se ne monta uno imbullonato."
+costo = 95
+cambia = ["trasmissione.frizione_nm * 0.84", "trasmissione.tempo_cambiata_s * 1.14"]
+
+[[difetto]]
+id = "crociere"
+nome = "SNODI DEI SEMIASSI"
+zona = "sotto"
+segno = "Tenendo ferma una ruota dietro e girando l'albero con la mano, c'è un clic all'andata e uno al ritorno."
+testo = "Quattro crociere secche: sulle Corvair di prima erano due, e nessuno ha detto agli ingrassatori che erano raddoppiate."
+costo = 52
+cambia = ["trasmissione.rendimento * 0.98", "sospensioni_post.cedevolezza_gradi_kn * 1.50", "gomme.quota_laterale * 0.98"]
+
+[[difetto]]
+id = "parabrezza"
+nome = "BASE DEI VETRI MARCIA"
+zona = "fuori"
+segno = "Negli angoli bassi del lunotto la vernice fa bolle grandi come lenticchie, e la moquette lì sotto è rigida."
+testo = "Sotto la cornice l'acqua ristagna e buca la lamiera. Vetro fuori, pezza saldata, mastice: due giorni e molta pazienza."
+costo = 110
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "Le due gomme davanti hanno la pancia, accanto a quelle dietro che sono tese come tamburi."
+testo = "Quindici libbre davanti e ventisei dietro: lo dice l'adesivo. Chi le pareggia toglie all'auto il suo equilibrio."
+
+[[normale]]
+zona = "fuori"
+segno = "Posteggiata in piano, da vuota, il muso sta due dita più alto della coda e sembra guardare il cielo."
+testo = "Davanti c'è solo un baule. Con una valigia pesante e il serbatoio pieno torna in riga."
+
+[[normale]]
+zona = "cofano"
+segno = "La cinghia lunga gira due volte su sé stessa, e premuta col pollice cede quasi due centimetri."
+testo = "Deve passare da una puleggia in piedi a una ventola coricata. Tirata come le altre mangerebbe il cuscinetto."
+
+[[normale]]
+zona = "cofano"
+segno = "Spento il motore, da destra continua per qualche secondo un fischio che scende piano, come una giostra."
+testo = "È la girante che si ferma da sola. Finché ci mette del tempo, i cuscinetti sono sani."
+
+[[normale]]
+zona = "sotto"
+segno = "Dietro, ai lati della coppa, due sportelli di lamiera sono chiusi a freddo e mezz'ora dopo sono spalancati."
+testo = "Li muovono i termostati: tengono l'aria finché il motore si scalda. È tutto quello che c'è al posto del radiatore."
+
+[[normale]]
+zona = "dentro"
+segno = "In salita la lancetta in alto a destra passa i quattrocento gradi, e resta lì senza vergogna."
+testo = "Fahrenheit, e sulle teste. Ci si preoccupa oltre i cinquecento, quando si accende anche la spia e suona il cicalino."
+
+[[normale]]
+zona = "dentro"
+segno = "In città lo strumento del soffio pende sempre a sinistra dello zero, come se fosse staccato."
+testo = "È il vuoto del collettore. Passa a destra solo con il gas a fondo e più di duemila giri: in centro non capita mai."
+
+[[normale]]
+zona = "prova"
+segno = "Affondato il pedale in seconda non succede niente, si conta fino a uno, e poi arriva tutto insieme."
+testo = "La turbina deve prendere giri prima di spingere. Si impara a schiacciare in anticipo, come con i ragazzi a scuola."
+
+# ================================================================= annunci
+[[annuncio]]
+chi = "studente"
+testo = "CORVAIR Corsa Turbo '65, 4 marce. Parto per Fort Ord il 14, la leva non aspetta. Mai corsa. Quasi mai. Tel. ore pasti."
+stato = [0.50, 0.80]
+storia = "Comprata con due estati da bagnino a Zuma. Nel cassetto ci sono la cartolina e tre cinghie nuove."
+
+[[annuncio]]
+chi = "padre"
+testo = "Chevrolet Corvair 1965, turchese. Ho letto un libro e mia figlia da domani guida una Rambler. L'auto non ha colpe."
+stato = [0.65, 0.90]
+storia = "Il libro parlava delle Corvair fino al '63. Al capitolo seguente il padre non è arrivato."
+colore = "turchese_artesian"
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Corsa bianca, strisce, motore Stage II vero, ricevute di Canonsburg. Niente divano, niente radio, niente perditempo."
+stato = [0.45, 0.72]
+storia = "Due stagioni di club a Willow Springs in categoria D. Il numero 41 si legge ancora sulla porta, in controluce."
+colore = "bianco_ermine"
+pezzi = { monoblocco = "STINGER STAGE II", ventola = "GUIDACINGHIA", olio = "COPPA ALETTATA", sterzo = "RAPIDO, N44", peso = "SENZA DIVANO", freni = "METALLICI SINTERIZZATI" }
+stile = { strisce = "BLU YENKO", cerchi = "GRIGIO MAGNESIO" }
+prezzo = 1450
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "'65 CORSA coupé, turbo 180 CV, radio, vetri azzurrati, interno rosso. La Corvair non si fa più: prendetela finché c'è."
+stato = [0.70, 0.94]
+storia = "Data in cambio di una Camaro da chi aspettava un altro figlio e un baule dalla parte giusta."
+colore = "nero_tuxedo"
+stile = { vetri = "SOFT-RAY, A01", interni = "ROSSO DI LISTINO", volante = "TELESCOPICO IN LEGNO" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Corvair turbo '65. Il motore l'ho aperto io, chiuso io, non perde. La carrozzeria chiedetela a chi parcheggia a orecchio."
+stato = [0.38, 0.66]
+storia = "Pagamento di un conto mai saldato. Ha passato un anno sotto una tettoia di Reseda, con le gomme sui mattoni."
+colore = "sabbia_sierra"
+pezzi = { olio = "COPPA ALETTATA", ventola = "GUIDACINGHIA", testate = "SEDI PROFONDE" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CORVAIR '65 col turbo, intera. Il motore serve a uno che si fa l'aeroplano. Se la volete con le ruote, sbrigatevi."
+stato = [0.14, 0.36]
+storia = "Ferma da quando una cinghia è saltata sulla Grapevine, in agosto, e nessuno ha guardato la spia."
+colore = "grigio_primer"

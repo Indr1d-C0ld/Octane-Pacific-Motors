@@ -1,0 +1,80 @@
+# Posto di guida della Cadillac Eldorado Biarritz 1959. Misure in pixel della tela, 960 × 540.
+# Tachimetro a nastro sotto una visiera lunga, con il parziale; ai lati benzina e temperatura, le due sole lancette che la casa elenca: olio e dinamo hanno soltanto la spia (A, questionario AMA 1959, pagine 7-9).
+# Orologio e radio in mezzo, cassetto davanti a chi siede accanto, volante da 17 pollici a due razze con l'anello del clacson (A le misure e l'anello, stesse pagine).
+# Vetri elettrici: niente manovella. Leva dell'Hydra-Matic al piantone. Niente contagiri: non c'era. Le spie dell'olio e della dinamo il programma le accende sul quadro solo quando serve.
+# Dove cade ogni cosa sulla plancia è a occhio, dalle fotografie d'interni della casa: grado C.
+sguardo = [440, 190, 616]
+occhio = [0.04, 0.0, 0.02]
+specchio = [672, 74, 168, 38]
+manovella = false
+scoperta = true
+esterno = [52, 318, 21]
+plancia = "pelle"
+sopra = 346
+sotto = 474
+gruppo = [214, 366, 404, 68]
+gruppo_materia = "alluminio"
+cassetto = [758, 382, 188, 72]
+scritta = "ELDORADO"
+radio = [636, 384, 108, 56]
+leva = [612, 470]
+statuina_x = 706
+
+[volante]
+x = 402
+y = 520
+r = 204
+spessore = 9
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "cromo"
+clacson = true
+stemma = "390"
+
+[[vetro]]   # parabrezza panoramico: gira verso chi guida
+punti = [[176, 62, 48], [1000, 50], [1000, 338], [150, 350, 34]]
+cornice = "cromo"
+spessore = 9
+
+[[vetro]]   # deflettore, con il gomito del montante che gli gira davanti
+punti = [[66, 96, 12], [124, 78, 18], [104, 352, 12], [54, 372, 8]]
+cornice = "cromo"
+spessore = 6
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 74], [50, 90, 10], [36, 378, 8], [-20, 404]]
+cornice = "cromo"
+spessore = 4
+
+[[cupola]]   # la visiera sopra il quadro
+punti = [[176, 350], [214, 334], [420, 328], [600, 334], [652, 350]]
+
+[[strumento]]
+tipo = "velocita"
+x = 402
+y = 400
+r = 26
+largo = 102
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 268
+y = 401
+r = 21
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "acqua"
+x = 536
+y = 401
+r = 21
+fondo = "chiaro"
+
+[[strumento]]   # l'orologio, fra il quadro e la radio
+tipo = "orologio"
+x = 601
+y = 401
+r = 13
+fondo = "chiaro"

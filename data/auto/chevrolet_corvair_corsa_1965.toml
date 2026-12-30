@@ -1,0 +1,149 @@
+# Chevrolet Corvair Corsa del 1965: seconda serie, motore dietro ad aria, turbo senza valvola di sfogo. I dubbi che restano sono scritti accanto alle fonti.
+# Il fascicolo di fabbrica del 1965 (GM Heritage) esiste ma non si è potuto leggere: scioglierebbe pesi, molle e rapporto di sterzo.
+[auto]
+nome = "Corvair Corsa"
+marca = "Chevrolet"
+allestimento = "coupé hardtop 10737, 164 turbo L87 da 180 CV, 4 marce M20, ponte 3,55"
+anno = 1965
+indice = 112
+
+[motore]
+sigla = "BOXER 6 164 TURBO L87"
+cilindrata_cc = 2683
+cilindri = 6
+compressione = 8.0
+potenza_hp = 180
+potenza_giri = 4000
+coppia_lbft = 265
+coppia_giri = 3200
+resa = 0.64
+inerzia_kgm2 = 0.15
+minimo_giri = 800
+massimo_giri = 5600
+soffio = "turbo"
+sovrapressione_bar = 0.69
+soffio_giri = 1800
+ritardo_soffio_s = 1.2
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.20, 2.18, 1.44, 1.00]
+retromarcia = 3.66
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.50
+frizione_nm = 360
+
+[telaio]
+massa_kg = 1162
+carico_prova_kg = 175
+ripartizione_ant = 0.40
+passo_mm = 2743
+carreggiata_ant_mm = 1397
+carreggiata_post_mm = 1453
+baricentro_mm = 490
+lunghezza_mm = 4656
+larghezza_mm = 1770
+altezza_mm = 1303
+sbalzo_ant_mm = 834
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 13.0
+barra_n_mm = 6.0
+compressione_ns_m = 750
+estensione_ns_m = 1700
+corsa_mm = 88
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "indipendente"
+molla_n_mm = 23.0
+barra_n_mm = 0.0
+compressione_ns_m = 1000
+estensione_ns_m = 2250
+corsa_mm = 95
+centro_rollio_mm = 110
+antiaffondamento = 0.15
+
+[gomme]
+misura = "6.50-13"
+tipo = "a tele incrociate, quattro tele, su cerchio da 5,5 pollici"
+raggio_mm = 302
+carico_nominale_n = 4600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 15.5
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.82
+ripartizione_ant = 0.52
+massa_ant_kg = 6
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.40
+area_m2 = 1.87
+portanza_ant = 0.15
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 23
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 53
+acqua_l = 0
+olio_minimo_bar = 0.7
+olio_valvola_bar = 2.8
+
+[prove]
+da_0_a_60_s = 10.9
+quarto_miglio_s = 18.1
+quarto_miglio_mph = 79
+massima_mph = 114
+
+[fonti]
+motore = "B sei contrapposto 164 pollici cubi, 87,3 x 74,6 mm, 180 hp SAE lordi a 4.000 giri: Corvair Catalog di R. Garrido, https://corvair.org/chapters/southcoast/misc/CorvairCatalog.pdf , e https://en.wikipedia.org/wiki/Chevrolet_Turbo-Air_6_engine"
+"motore.compressione" = "B 8,0 come le teste marcate per il 180: Corvair Gold, https://stock.corvair.org/wordpress/wp-content/uploads/2022/02/Corvair-Gold.pdf . Il Corvair Catalog scrive 8,25"
+"motore.coppia_lbft" = "B 265 libbre-piede a 3.200 giri: Corvair Catalog, https://corvair.org/chapters/southcoast/misc/CorvairCatalog.pdf (359 Nm). Le 232 che si leggono altrove sono del turbo da 150 hp del 1964: a 4.000 giri, 180 hp ne chiedono già 236"
+"motore.resa" = "C tarata sulla sola velocità d'uscita del quarto, 79 miglia/h. Per i fratelli aspirati la casa dava 0,82 fra netto e lordo (95 e 110 hp): qui la contropressione della turbina e l'anticipo ritardato si prendono il resto"
+"motore.inerzia_kgm2" = "C stima"
+"motore.minimo_giri" = "C stima"
+"motore.massimo_giri" = "C stima: il contagiri della Corsa arriva a 6.000 e si colora dopo i 5.000, visto in fotografia"
+"motore.soffio" = "B turbo TRW con carburatore Carter YH laterale, senza valvola di sfogo: https://macsmotorcitygarage.com/turbos-for-the-people-1962-corvair-monza-spyder/ e https://en.wikipedia.org/wiki/Chevrolet_Turbo-Air_6_engine"
+"motore.sovrapressione_bar" = "B 10 libbre al massimo, fermate dalla contropressione: https://en.wikipedia.org/wiki/Chevrolet_Turbo-Air_6_engine . Motor Sport 10/1978 ne vide 6"
+"motore.soffio_giri" = "C stima: Motor Sport 10/1978 sente la spinta da circa 3.000 giri, ma lì la pressione è già quasi tutta. https://www.motorsportmagazine.com/archive/article/october-1978/112/the-british-grand-prix-6/"
+"motore.ritardo_soffio_s" = "C stima, il doppio della Jetfire: girante da 76 mm contro 61, e nessuna valvola che la tenga già in moto"
+trasmissione = "B quattro marce del 1965: 3,20 / 2,18 / 1,44 / 1, retromarcia 3,66. Car and Driver 9/1965 trascritta su https://www.corvaircorsa.com/fitch04.html e Corvair Catalog, https://corvair.org/chapters/southcoast/misc/CorvairCatalog.pdf . I 3,11 / 2,20 / 1,47 sono del cambio Saginaw arrivato nel 1966"
+"trasmissione.ponte" = "B 3,55 (nove e trentadue denti), unico sulla Corsa: Corvair Catalog, https://corvair.org/chapters/southcoast/misc/CorvairCatalog.pdf"
+"trasmissione.rendimento" = "C stima: cambio e differenziale in un pezzo solo, niente albero di trasmissione"
+"trasmissione.tempo_cambiata_s" = "C stima: rinvio lungo fino in coda"
+"trasmissione.frizione_nm" = "C stima, una volta e mezza la coppia netta; disco da 20,3 cm (B, Corvair Catalog)"
+telaio = "B passo 108 pollici, carreggiate 55 e 57,2, lunghezza 183,3, larghezza 69,7, altezza 51,3: Corvair Catalog, https://corvair.org/chapters/southcoast/misc/CorvairCatalog.pdf"
+"telaio.massa_kg" = "B i 1.152 kg in ordine di marcia della Corsa pesata da Car and Driver 9/1965 ( https://www.corvaircorsa.com/fitch04.html ), che aveva i quattro carburatori, più circa dieci stimati per turbina e tubi. Il listino dà 2.475 libbre di spedizione"
+"telaio.carico_prova_kg" = "B 385 libbre: 2.925 in prova meno 2.540 in ordine di marcia, Car and Driver 9/1965, https://www.corvaircorsa.com/fitch04.html . Il carico di Motor Trend non si conosce"
+"telaio.ripartizione_ant" = "B 40 per cento davanti: Car and Driver 9/1965, https://www.corvaircorsa.com/fitch04.html"
+"telaio.baricentro_mm" = "C stima dall'altezza e dal motore piatto"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C rigidezze e smorzatori stimati. Doppi bracci, molle elicoidali e barra di serie: Corvair Catalog (B)"
+sospensioni_post = "C rigidezze e geometria stimate. Dal 1965 ruote indipendenti a bracci multipli con due giunti per semiasse, molle elicoidali: niente più semiassi oscillanti (B, Corvair Catalog)"
+gomme = "C coefficienti comuni alle tele incrociate dell'epoca; misura 6.50-13 su cerchio da 5,5 pollici dal Corvair Catalog (B)"
+"gomme.raggio_mm" = "A 847 giri per miglio a 50 miglia/h, dalla scheda di fabbrica della Valiant 1964 con la stessa 6.50-13. Le 20,36 miglia/h ogni 1.000 giri di Car and Driver 9/1965 darebbero 309 mm"
+freni = "C forza, ripartizione e masse stimate; tamburi da 9,5 pollici davanti e dietro, 268,6 pollici quadrati spazzati (B, Corvair Catalog, https://corvair.org/chapters/southcoast/misc/CorvairCatalog.pdf )"
+aerodinamica = "C portanze stimate; area da larghezza e altezza secondo la regola comune"
+"aerodinamica.cx" = "C stima, controllata simulando a parte la Corsa Sprint di Car and Driver 9/1965: con 0,40-0,42 tornano le 110 miglia/h"
+sterzo = "B scatola 18 a uno e 5,2 giri, in tutto 23 a uno: Corvair Gold, https://stock.corvair.org/wordpress/wp-content/uploads/2022/02/Corvair-Gold.pdf , e il 23 di partenza della Fitch Sprint, https://www.corvaircorsa.com/fitch04.html"
+"sterzo.angolo_massimo_gradi" = "C dalla volta di 38 piedi di Car and Driver 9/1965"
+liquidi = "B serbatoio da 14 galloni, Corvair Catalog. Niente acqua: ventola coricata sopra il motore. Pressioni dell'olio: C, stima"
+prove = "B Motor Trend 1/1965, turbo da 180 hp, riportata da https://classicmoto.rs/news/chevy-corvair-corsa-turbo-the-most-atypical-performance-car-from-the-golden-age-of-muscle-20240917.html e da altri siti, mai letta in originale. La simulazione fa lo 0-60 in 10,5 s e il quarto in 17,5: circa il 4 per cento in meno, dichiarato. L'uscita invece torna, quindi il tempo manca nei primi metri: partenza prudente o turbo pigro"
+"prove.massima_mph" = "B 114, Motor Trend 1/1965, https://classicmoto.rs/news/chevy-corvair-corsa-turbo-the-most-atypical-performance-car-from-the-golden-age-of-muscle-20240917.html . La simulazione ne fa 109"

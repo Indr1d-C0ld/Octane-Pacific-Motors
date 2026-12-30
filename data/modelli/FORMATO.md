@@ -15,6 +15,7 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 | `targa` | testo scritto sulla targa negli sprite: lettere maiuscole, cifre e spazi, al massimo sette caratteri |
 | `seconda_tinta` | fasce, parafanghi, tetto: materia `vernice2` |
 | `capote` | facoltativo, [rosso, verde, blu]: l'auto è una **scoperta**, e questa è la tela di fabbrica. Vedi sotto |
+| `cassone` | facoltativo, `[da, a, mezza_larghezza, fondo]` in metri: l'auto è un **pick-up**. Vedi sotto |
 | `sedili` | facoltativo, [rosso, verde, blu]: la selleria di fabbrica, se non è scura |
 | `[ruota]` | `raggio`, `larghezza`, `cerchio`, `fascia` (`bianca`, `nera`, `rossa`), `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `dadi`, `dadi_raggio`, `verniciata` |
 | `[[altra_ruota]]` | un altro disegno di cerchio, con i soli campi che cambiano rispetto a `[ruota]`. Al massimo tre. I pezzi del gruppo `ruote` dell'officina li richiamano per numero: 1 è il primo |
@@ -60,6 +61,14 @@ Una scoperta ha **una forma sola**, quella con la capote alzata: `gronda` e `col
 `aperto` toglie la lamiera, e si vedono i sedili e chi guida. Servono due buchi, uno di `lato` sopra la cintura e uno `sopra`, dalla testa del parabrezza alla capote ripiegata; vincono su ogni altro segno. Il parabrezza con la sua cornice resta fuori dai buchi. La `tela` di una scoperta prende la tinta di `capote`, e l'officina la ritinge con la zona `tetto`.
 
 I fogli di una scoperta hanno due strati in più: `guida`, chi sta al volante, e `capote`, la capote alzata. In garage l'auto è vuota, in strada c'è qualcuno. Si parte a capote giù; la alza una voce di stile con `arredo = { capote = "su" }`.
+
+## I pick-up
+
+`cassone = [da, a, mezza_larghezza, fondo]` apre il dorso dietro la cabina: `da` e `a` sono le `x` della testa e della coda, `mezza_larghezza` è quella interna e `fondo` l'altezza del pianale da terra. Dentro il gioco disegna otto assi di legno e le quattro sponde, e toglie il divano di dietro. Il bordo delle sponde è quello della carrozzeria in quel tratto. Un pick-up non può avere anche `capote`.
+
+- Con sponde alte un pianale alla quota vera, di tre quarti da dietro, non si vede: se serve si alza `fondo` di qualche centimetro e lo si scrive nel file.
+- La parete dietro della cabina scende con `gronda` e `colmo`, senza spigoli nel `colmo` in quel tratto: con uno spigolo chi guida finisce disegnato nel cassone.
+- Nei passaruota il rovescio della lamiera può restare scoperto: lo chiudono due `[[segno]]` neri.
 
 ## Tubi
 

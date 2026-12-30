@@ -410,7 +410,7 @@ void Garage::disegna_lassu(Tela& t) {
     const Esemplare& e = cronaca_ ? cronaca_->mia : auto_();
     const Rivale* r = sfidante();
     const Esemplare* lei = !r ? nullptr : cronaca_ ? &cronaca_->sua : &sua();
-    if (cronaca_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile));
+    if (cronaca_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote());
     fascia(t, alto_qui ? "IL PASSO ALTO " + tre_cifre(giorno.codice) : canale_qui ? "L'ACQUEDOTTO " + tre_cifre(giorno.codice) : colle_qui ? std::string("LA COLLINA") : "PASSO " + tre_cifre(giorno.codice));
     // la piazzola della partenza, o dell'arrivo se si è già corso, guardata dal lato del monte: dietro le auto c'è la valle
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };
@@ -428,7 +428,7 @@ void Garage::disegna_lassu(Tela& t) {
     std::vector<Luogo::Comparsa> scena;
     scena.push_back({qui, [&](Tela&, int) {
         const auto di_notte = [&](const Tinte& w) { return p.luce(0) ? tinte_di_notte(w, *p.luce(2), 2, false) : w; };   // i falò della partenza rischiarano le fiancate
-        if (r) in_posa(t, *lei, di_notte(tinte_auto(palette_, lei->tipo->modello, lei->colore, VERNICE_B, lei->veste(lei->stile))), 90, W - 12, misura, TERRA_Y);
+        if (r) in_posa(t, *lei, di_notte(tinte_auto(palette_, lei->tipo->modello, lei->colore, VERNICE_B, lei->veste(lei->stile), lei->ruote())), 90, W - 12, misura, TERRA_Y);
         in_posa(t, e, di_notte(tinte_), -90, r ? 12 : 0, misura, TERRA_Y);
     }});
     p.disegna_fianco(t, g, qui, lato * (corsia + g.focale / misura), tempo_, ombra_, std::move(scena));

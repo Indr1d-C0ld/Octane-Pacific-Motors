@@ -1,0 +1,172 @@
+# Ford Super De Luxe Station Wagon 1948. Fascia, rarità e i quattro difetti di partenza (incastri, salsedine, portellone, acqua) dal progetto del parco (C); costi e conseguenze sono stime (C).
+# Hanno una fonte (B): la casa raccomandava di riverniciare il legno ogni anno; telai d'acero o betulla e pannelli di mogano, gomma o acero; file dietro smontabili; luci di coda su una staffa che gira con la ribalta (cataloghi ricambi 21A-13470/71).
+versione = 1
+fascia = [350, 1800]
+rarita = 3
+km = [60000, 230000]
+
+[[difetto]]
+id = "montanti_marci"
+nome = "MONTANTI MARCI"
+zona = "fuori"
+attrezzo = "torcia"
+segno = "In basso, dove la porta incontra il parafango, l'acero è nero come inchiostro e l'unghia affonda fino alla pelle."
+testo = "L'acqua entra dall'alto e si ferma negli incastri in fondo. Il legno buono comincia due spanne più su, e si paga a spanne."
+costo = 300
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.30", "gomme.coda * 0.94", "telaio.massa_kg + 24"]
+
+[[difetto]]
+id = "longheroni_salati"
+nome = "TELAIO MANGIATO DAL SALE"
+zona = "sotto"
+attrezzo = "calamita"
+segno = "Battendo con le nocche sul longherone di sinistra cade un cucchiaio di sabbia rossa, e il suono cambia a metà."
+testo = "Anni di rampe e di battigia. Dentro la scatola del longherone è rimasta la spiaggia, e ha lavorato giorno e notte."
+costo = 100
+cambia = ["gomme.aderenza * 0.95", "sospensioni_ant.cedevolezza_gradi_kn * 1.35", "telaio.massa_kg + 10"]
+
+[[difetto]]
+id = "portellone"
+nome = "PORTELLONE CHE CEDE"
+zona = "prova"
+segno = "Sulle buche, da dietro, un colpo sordo e poi uno più piccolo. Nello specchietto la ruota di scorta fa sì con la testa."
+testo = "Trenta chili di ruota appesi a due cerniere avvitate nel legno. Le viti ci sono ancora; il legno attorno alle viti, meno."
+costo = 80
+cambia = ["gomme.coda * 0.93", "sospensioni_post.estensione_ns_m * 0.88", "aerodinamica.cx * 1.03"]
+
+[[difetto]]
+id = "acqua_stretta"
+nome = "CANALI INTASATI"
+zona = "cofano"
+segno = "Il manicotto di destra scotta, quello di sinistra è tiepido. Sul tappo, un anello di sale color ruggine."
+testo = "Vent'anni di sabbia di fonderia e ruggine nel fondo di una bancata. In piano passa; con otto a bordo, in salita, fischia."
+costo = 55
+cambia = ["liquidi.radiatore * 0.70", "liquidi.acqua_l - 2", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "valvole_basse"
+nome = "VALVOLE BRUCIATE"
+zona = "cofano"
+segno = "Il minimo zoppica sempre con lo stesso piede, e con la mano dietro al tubo si sente uno sbuffo caldo ogni due giri."
+testo = "Lì in mezzo due cilindri si dividono lo stesso scarico, e una valvola che non chiude diventa un cannello."
+costo = 95
+cambia = ["motore.potenza_hp * 0.91", "motore.coppia_lbft * 0.93"]
+
+[[difetto]]
+id = "balestra_rotta"
+nome = "FOGLIE SPEZZATE DIETRO"
+zona = "sotto"
+segno = "Vista da dietro pende dalla parte del pontile, e fra una lama e l'altra c'è una riga lucida e nuova."
+testo = "La balestra di traverso ha portato tavole, cemento e una lavatrice. Due foglie hanno dato le dimissioni."
+costo = 48
+cambia = ["sospensioni_post.molla_n_mm * 0.80", "gomme.coda * 0.95", "sospensioni_post.estensione_ns_m * 0.90"]
+
+[[difetto]]
+id = "ganasce_unte"
+nome = "FRENI PIENI DI GRASSO"
+zona = "prova"
+segno = "Al primo semaforo tira dolcemente verso l'oceano. Al secondo, verso la montagna."
+testo = "I paraoli dei mozzi perdono e i ceppi si ungono a turno. Paraoli nuovi, ceppi nuovi, e una giornata con lo straccio."
+costo = 36
+cambia = ["freni.decelerazione_g * 0.87", "freni.ripartizione_ant * 1.05"]
+
+[[difetto]]
+id = "rondella_spinta"
+nome = "PIGNONE SENZA GIOCO"
+zona = "prova"
+segno = "In terza a quaranta miglia canta una nota sola. Togliendo il gas sale di un tono, come una sirena lontana."
+testo = "I cuscinetti del pignone sono arrivati in fondo, e la coppia lavora storta. Finché canta, si è ancora in tempo."
+costo = 62
+cambia = ["trasmissione.rendimento * 0.95"]
+
+# ----------------------------------------------------------------- stranezze che non sono guasti
+[[normale]]
+zona = "prova"
+segno = "Scricchiola a ogni marciapiede, come una scala di notte. Le porte rispondono una alla volta."
+testo = "Sono più di cento pezzi di legno avvitati insieme. Finché scricchiolano tutti piano, sta bene."
+
+[[normale]]
+zona = "fuori"
+segno = "Il tetto cede sotto il dito e torna su. Lungo il bordo c'è una fila di chiodini, uno ogni due dita."
+testo = "Non è lamiera: è tela impermeabilizzata su un'imbottitura, tirata sopra le centine. Uscì così dalla fabbrica."
+
+[[normale]]
+zona = "fuori"
+segno = "I pannelli delle porte sono più scuri di quelli dietro, e la venatura va in un'altra direzione."
+testo = "Ford montava mogano, gomma o acero secondo quello che c'era in segheria. Due tinte non vogliono dire due auto."
+
+[[normale]]
+zona = "fuori"
+segno = "Abbassando la ribalta i fanalini e la targa girano su una staffa e tornano a guardare indietro."
+testo = "È fatto apposta: si viaggiava con la ribalta aperta e le assi fuori, e chi seguiva doveva vedere le luci."
+
+[[normale]]
+zona = "cofano"
+segno = "Ha due pompe dell'acqua, due manicotti sopra e due sotto. Sembra il radiatore di due automobili."
+testo = "Una pompa per bancata, da sempre. E quelle due pompe reggono anche il motore: gli fanno da supporti."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra motore e cambio non c'è la giunta che ci si aspetta: la campana è un pezzo solo con il blocco."
+testo = "È il segno del 59A. Dal '49 la campana diventò un pezzo separato: se la trovi imbullonata, il motore non è il suo."
+
+[[normale]]
+zona = "dentro"
+segno = "Le due panche dietro ballano appena, tenute al pianale da grossi galletti come quelli delle biciclette."
+testo = "Si smontano a mano, senza chiavi: domenica otto persone, lunedì un pianoforte."
+
+[[normale]]
+zona = "dentro"
+segno = "I cristalli dietro non scendono. Scorrono uno sull'altro, a scatti, e si fermano dove decidono loro."
+testo = "Nella fiancata di legno non c'è posto per un alzacristallo. Un po' di sapone nella guida, e si torna amici."
+
+# ----------------------------------------------------------------- annunci
+[[annuncio]]
+chi = "studente"
+testo = "WOODIE '48. Materasso incluso, tavole incluse, odore incluso. Cerco cambio con qualunque cosa passi i controlli."
+stato = [0.22, 0.55]
+colore = "turchese_laguna"
+storia = "Tre estati fra San Onofre e Rincon. Le lezioni erano al mattino, l'onda purtroppo anche."
+pezzi = { carico = "MATERASSO A RIGHE", scarico = "PORTER E COPPE CORTE", assetto = "FOGLIE SFILATE" }
+stile = { legno_chiaro = "GRIGIO MARE", tavola = "GIALLO UOVO", tendine = "HAWAIANE ROSSE", specchietto = "TIKI DI LAVA" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Giardiniera Ford del 1948, sempre in rimessa. Mio marito dava la vernice ogni aprile. Quest'aprile non l'ha data nessuno."
+stato = [0.70, 0.93]
+colore = "marrone_monsoon"
+storia = "Un proprietario, ventuno barattoli di coppale, tutti in fila sullo scaffale con l'anno scritto sopra."
+
+[[annuncio]]
+chi = "contadino"
+testo = "FORD di legno, porta tutto. Ha portato casse d'avocado e una capra. La capra ha assaggiato una porta."
+stato = [0.12, 0.42]
+colore = "verde_glade"
+storia = "Da un frutteto di Fallbrook. Il morso sulla porta sinistra c'è davvero, ed è stato verniciato."
+pezzi = { balestre = "QUATTORDICI FOGLIE", ponte = "4,11 DA CARICO", carico = "SENZA TERZA FILA" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Woodie con 283 e quattro marce. Va come una Chevrolet perché LO È. Niente flathead-isti, niente prediche."
+stato = [0.78, 0.96]
+colore = "nero"
+storia = "Due anni in un capannone di Costa Mesa. Il flathead originale regge il banco da lavoro, ed è contento."
+pezzi = { monoblocco = "283 POWER PACK", scarico = "DOPPIO CON MARMITTE", radiatore = "MASSA DA AMBULANZA", frizione = "UNDICI POLLICI", cambio = "T-10 A QUATTRO MARCE", gomme = "7.60-15 DA BUICK", freni = "BENDIX LINCOLN", assetto = "ASSALE MOR-DROP", ammortizzatori = "TELESCOPICI" }
+stile = { legno_chiaro = "MIELE SCURO", ruote = "ASTRO SUPREME", volante = "TRE RAZZE NERO" }
+prezzo = 1790
+
+[[annuncio]]
+chi = "demolitore"
+testo = "GIARDINIERA '48, legno da rivedere. Motore gira, porte tre su quattro. Venire con un furgone e una scopa."
+stato = [0.04, 0.26]
+colore = "grigio_primer"
+storia = "Era la rimessa di un motel di Carpinteria, finché il motel non ha comprato un'auto di ferro."
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendo auto della colonia estiva. Otto posti, usati da undici bambini. Il volante è appiccicoso: è limonata, spero."
+stato = [0.45, 0.76]
+colore = "giallo_maize"
+storia = "Dodici estati di gite al faro. Sotto la terza panca c'erano nove biglie e una lettera mai spedita."
+pezzi = { freni = "FERODI DA CONSEGNE", radiatore = "POMPE E SFOGO" }
+stile = { legno_chiaro = "BIANCO DA CABINA", parafanghi = "CREMA" }

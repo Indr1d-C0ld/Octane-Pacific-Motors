@@ -1,0 +1,139 @@
+[auto]
+nome = "Super De Luxe Station Wagon"
+marca = "Ford"
+allestimento = "Serie 89A, giardiniera di legno a otto posti, V8 239 da 100 hp, tre marce al piantone, ponte 3,78"
+anno = 1948
+indice = 108
+
+[motore]
+sigla = "V8 239 59A"
+cilindrata_cc = 3923
+cilindri = 8
+compressione = 6.75
+potenza_hp = 100
+potenza_giri = 3800
+coppia_lbft = 180
+coppia_giri = 2000
+resa = 0.90
+inerzia_kgm2 = 0.29
+minimo_giri = 475
+massimo_giri = 4700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.00]
+retromarcia = 4.00
+ponte = 3.78
+rendimento = 0.90
+tempo_cambiata_s = 0.78
+frizione_nm = 320
+
+[telaio]
+massa_kg = 1669
+ripartizione_ant = 0.45
+passo_mm = 2896
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1524
+baricentro_mm = 660
+lunghezza_mm = 5034
+larghezza_mm = 1862
+altezza_mm = 1803
+sbalzo_ant_mm = 860
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 22
+barra_n_mm = 8
+compressione_ns_m = 850
+estensione_ns_m = 1750
+corsa_mm = 80
+centro_rollio_mm = 480
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 29
+barra_n_mm = 3
+compressione_ns_m = 950
+estensione_ns_m = 1950
+corsa_mm = 95
+centro_rollio_mm = 500
+antiaffondamento = 0.22
+
+[gomme]
+misura = "6.00-16"
+tipo = "tele incrociate a sei tele"
+raggio_mm = 346
+carico_nominale_n = 5900
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.14
+rotolamento = 0.013
+rigidezza_n_mm = 195
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.74
+ripartizione_ant = 0.55
+massa_ant_kg = 9.5
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.56
+area_m2 = 2.48
+portanza_ant = 0.08
+portanza_post = 0.09
+
+[sterzo]
+rapporto = 18.2
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 64.4
+acqua_l = 20.8
+termostato_c = 70
+ebollizione_c = 103
+calore_acqua = 0.33
+radiatore = 0.62
+olio_minimo_bar = 0.7
+olio_valvola_bar = 3.2
+
+[fonti]
+motore = "B 3 3/16 x 3 3/4 pollici, 239 pollici cubi, compressione 6,75, ordine 1-5-4-8-6-3-7-2: https://carnut.com/specs/gen/ford40.html ; 100 hp lordi, tre supporti di banco e doppio corpo Holley 94 anche in https://www.conceptcarz.com/s12927/Ford-Super-Deluxe-V8.aspx"
+"motore.sigla" = "C 59A è il monoblocco del dopoguerra con la campana fusa insieme, a memoria. La serie dell'auto è 89A nel 1948 (B, carnut.com) e i telai portano 899A (C, a memoria)"
+"motore.potenza_hp" = "B 100 hp SAE lordi (non CV metrici): carnut.com e conceptcarz.com"
+"motore.potenza_giri" = "B 3.800 giri: conceptcarz.com per il 1948 e carnut.com per il 1946 e 1947. La riga del 1948 di carnut.com scrive 3.600, che è il numero dell'8BA del 1949: tenuto 3.800"
+"motore.coppia_lbft" = "C 180 libbre-piede, dal progetto del parco e a memoria; è la stessa coppia già usata per il 59A nel catalogo della Ford del 1940. Parente con fonte: 8BA, 180 a 1.900 per carnut.com"
+"motore.coppia_giri" = "C 2.000 giri, come sopra"
+"motore.resa" = "C valore comune, 0,90 come la Ford del 1940 e la Victoria del 1951, che hanno lo stesso motore. Non tarata"
+"motore.inerzia_kgm2" = "C stima, come la Ford del 1940"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima, come il 59A nel catalogo della Ford del 1940"
+trasmissione = "C tempo di cambiata, frizione e rendimento stimati; tre marce manuale con leva al piantone (B, conceptcarz.com per il numero di marce)"
+"trasmissione.rapporti" = "B dai denti del gruppo 1939-48: primario 15, ausiliario 29-24-18-14 (https://cwmoss.com/products/cluster-gear-1939-48), come sulla Ford del 1940"
+"trasmissione.retromarcia" = "C la stessa stima della Ford del 1940, stesso gruppo"
+"trasmissione.ponte" = "B 3,78 nel 1948, dopo il 3,54 dell'anno prima: citazione di un testo d'epoca letta nel riassunto di una ricerca su fordbarn.com, pagina non apribile. Che valga anche per la giardiniera è una deduzione (C)"
+telaio = "C ripartizione e baricentro stimati: cassa di legno alta, sbalzo lungo, scorta appesa al portellone. Nessuna pesata per asse trovata"
+"telaio.massa_kg" = "B 3.520 libbre alla spedizione per la station wagon: https://www.conceptcarz.com/s12927/Ford-Super-Deluxe-V8.aspx , ed è il massimo della serie 89A in carnut.com. Più circa 160 libbre di benzina, acqua e olio (C). Le 3.490 del progetto erano il peso del 1946, e di spedizione"
+"telaio.passo_mm" = "B 114 pollici: carnut.com e conceptcarz.com"
+"telaio.carreggiata_ant_mm" = "C 58 pollici, a memoria: nessuna fonte leggibile trovata"
+"telaio.carreggiata_post_mm" = "C 60 pollici, a memoria: nessuna fonte leggibile trovata"
+"telaio.lunghezza_mm" = "B 198,2 pollici, conceptcarz.com; https://automuseumonline.com/?p=18615 scrive 196,2 per la giardiniera del 1947"
+"telaio.larghezza_mm" = "B 73,3 pollici per la giardiniera del 1947: automuseumonline.com"
+"telaio.altezza_mm" = "C 71 pollici, stima dalle fotografie: la giardiniera era più alta delle berline, e un'altezza con la fonte non l'ho trovata"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "C assale rigido, balestra trasversale e barra stabilizzatrice a memoria; tutte le rigidezze sono stimate"
+sospensioni_post = "C balestra trasversale e tubo di spinta a memoria, con la barra. Rigidezza stimata: più foglie della berlina per portare otto persone"
+gomme = "C coefficienti comuni di fine anni Quaranta; le sei tele e il carico sono a memoria"
+"gomme.misura" = "B 6.00 x 16: carnut.com e conceptcarz.com"
+"gomme.raggio_mm" = "C dalla 6.00-16 della Ford del 1940, un millimetro in più per la carcassa a sei tele"
+freni = "C quattro tamburi idraulici (B, automuseumonline.com); forza, ripartizione e masse stimate, appena sotto la Ford del 1940 perché gli stessi tamburi fermano quasi tre quintali di più"
+aerodinamica = "C area 0,74 per larghezza per altezza, fra lo 0,70 delle carrozzerie con i parafanghi separati e lo 0,765 della tabella; Cx e portanza stimati, non tarati"
+sterzo = "C 18,2 a 1 e angolo della Ford del 1937-40 (Motor Sport 5/1937), stessa famiglia di scatole: per il 1948 non ho trovato il numero"
+liquidi = "C 17 galloni di benzina e 22 quarti d'acqua a memoria; termostati, tappo, radiatore, calore e olio stimati"
+prove = "C nessuna prova d'epoca della giardiniera trovata, quindi nessuna sezione [prove]. Road & Track 6/1947 provò una Ford V8 del 1947 di altra carrozzeria: circa 21 s da 0 a 60 e 81,3 miglia/h (https://autos.ca/?p=43968 e https://www.curbsideclassic.com/ , letti nei riassunti di ricerca). Pesava 3.066 libbre, 454 meno di questa"

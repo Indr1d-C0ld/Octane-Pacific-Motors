@@ -81,6 +81,46 @@ TEST_CASE("modelli: un file sbagliato dice dove") {
     std::filesystem::remove(f);
 }
 
+TEST_CASE("modelli: i cerchi cromati restano cromati anche sull'auto dalle ruote verniciate") {
+    Palette p = Palette::carica(DATI + "/palette/tramonto.pal");
+    const auto rampa = [&](const ModelloAuto& m, int cerchi) { return tinte_auto(p, m, m.colori.front().first, VERNICE_A, {}, cerchi)[static_cast<std::size_t>(zona::CERCHI) * 16 + 9] / 16; };
+    const ModelloAuto toronado = ModelloAuto::carica(DATI + "/modelli/oldsmobile_toronado_1966.toml"), mustang = ModelloAuto::carica(DATI + "/modelli/ford_mustang_fastback_1965.toml");
+    REQUIRE(toronado.ruota.verniciata);
+    REQUIRE(!toronado.altre_ruote.at(1).verniciata);
+    CHECK(rampa(toronado, 0) == VERNICE_A);
+    CHECK(rampa(toronado, 2) == CROMO);
+    for (int k = 0; k <= static_cast<int>(mustang.altre_ruote.size()); ++k) CHECK(rampa(mustang, k) == CROMO);   // di fabbrica erano cromati: chi li vuole tinti lo dice nello stile
+}
+
+TEST_CASE("modelli: dentro il cassone di un pick-up si vedono le assi") {
+    // la Bronco con il tetto tagliato: dall'alto, in mezzo al cassone, c'è il legno, e fuori resta la lamiera
+    std::ifstream da(DATI + "/modelli/ford_bronco_1966.toml");
+    const std::string testo{std::istreambuf_iterator<char>(da), {}};
+    REQUIRE(!testo.empty());
+    const std::string f = (std::filesystem::temp_directory_path() / ("octane_cassone_" + solo_mio() + ".toml")).string();
+    const auto con = [&](const std::string& cassone) { std::ofstream(f) << cassone << testo; return ModelloAuto::carica(f); };
+    const auto dall_alto = [](const ModelloAuto& m, float x) {
+        Camera c;
+        c.pos = {-x, 0.05f, 6.0f}, c.r = {{0, -1, 0}, {1, 0, 0}, {0, 0, -1}}, c.focale = 200, c.cx = 50, c.cy = 50, c.w = 100, c.h = 100;
+        Luce luce;
+        luce.sole = unita(V3{0.3f, -0.4f, 0.8f});
+        Quadro q(100, 100);
+        ModelloAuto::Vista v;
+        m.prepara(v, m.fermo({}), c, luce);
+        a_fasce(100, [&](Fascia fa) { q.pulisci(fa), m.disegna_scocca(q, fa, v, c, luce, 1); });
+        return q.campione(50, 50).rampa;
+    };
+    const ModelloAuto chiusa = con(""), aperta = con("cassone = [1.5, 2.7, 0.55, 0.75]\n");
+    CHECK(!chiusa.cassone);
+    REQUIRE(aperta.cassone);
+    CHECK(dall_alto(chiusa, 2.1f) != TERRA);
+    CHECK(dall_alto(aperta, 2.1f) == TERRA);
+    CHECK(dall_alto(aperta, 0.0f) == dall_alto(chiusa, 0.0f));
+    CHECK_THROWS_WITH_AS(con("cassone = [1.5, 2.7]\n"), doctest::Contains("cassone"), std::runtime_error);
+    CHECK_THROWS_WITH_AS(con("cassone = [2.7, 1.5, 0.55, 0.75]\n"), doctest::Contains("cassone"), std::runtime_error);
+    std::filesystem::remove(f);
+}
+
 TEST_CASE("percorso: da distanza e scarto al mondo, e ritorno") {
     const Percorso p = Percorso::carica(DATI + "/luoghi/litoranea.toml");
     CHECK(p.lunghezza() > 4500);
@@ -347,7 +387,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
                                                        "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960",
                                                        "chevrolet_master_deluxe_1938", "ford_victoria_1951", "mercury_custom_1956", "plymouth_fury_1962", "ford_galaxie_1966",
                                                        "chevrolet_coupe_1940", "chevrolet_cabriolet_1940", "oldsmobile_88_1952", "plymouth_valiant_v100_1963",
-                                                       "mini_cooper_s_1965", "volkswagen_beetle_1963", "ford_bronco_1966", "oldsmobile_toronado_1966", "oldsmobile_jetfire_1962"};
+                                                       "mini_cooper_s_1965", "volkswagen_beetle_1963", "ford_bronco_1966", "oldsmobile_toronado_1966", "oldsmobile_jetfire_1962",
+                                                       "chevrolet_3100_1953", "ford_super_deluxe_woodie_1948", "willys_americar_1941", "cadillac_eldorado_biarritz_1959"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0, l.volante = 0.8;
         CHECK(diversi() > 2000);

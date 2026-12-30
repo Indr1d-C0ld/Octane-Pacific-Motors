@@ -285,13 +285,23 @@ void ModelloAuto::arreda(bool guida) {
         const float y = std::min({0.50f, fianco.in(a).y, fianco.in(b).y, fianco.in((a + b) * 0.5f).y}) - 0.05f;
         B((a + b) * 0.5f, 0, su, (b - a) * 0.5f, y, alto, 0.015f, Materia::nero);
     };
-    cuneo(davanti, -0.45f, terra + 0.5f), cuneo(-0.45f, 0.45f, terra + 0.5f), cuneo(0.45f, parabrezza - 0.35f, terra + 0.5f), cuneo(parabrezza - 0.35f, passo - 0.45f, terra + 0.2f), cuneo(passo - 0.45f, dietro, terra + 0.4f);
+    cuneo(davanti, -0.45f, terra + 0.5f), cuneo(-0.45f, 0.45f, terra + 0.5f), cuneo(0.45f, parabrezza - 0.35f, terra + 0.5f), cuneo(parabrezza - 0.35f, passo - 0.45f, terra + 0.2f), cuneo(passo - 0.45f, dietro, cassone ? cassone->fondo - 0.05f : terra + 0.4f);
     B(parabrezza - 0.22f, 0, cintura.in(parabrezza - 0.22f).z - 0.09f, 0.12f, cintura.in(parabrezza - 0.34f).y - 0.05f, 0.07f, 0.04f, Materia::pelle);   // plancia
     for (const float y : {0.36f, -0.36f}) {
         B(xs - 0.12f, y, seduta - 0.02f, 0.26f, 0.25f, 0.09f, 0.06f, Materia::pelle);
         B(xs + 0.17f, y, seduta + 0.27f, 0.07f, 0.24f, 0.28f, 0.06f, Materia::pelle);
     }
-    B(fondo_sedili, 0, seduta + 0.16f, 0.08f, std::min(yb, cintura.in(fondo_sedili).y) - 0.12f, 0.24f, 0.06f, Materia::pelle);
+    if (!cassone) B(fondo_sedili, 0, seduta + 0.16f, 0.08f, std::min(yb, cintura.in(fondo_sedili).y) - 0.12f, 0.24f, 0.06f, Materia::pelle);
+    if (cassone) {   // il pianale di assi con le stecche di ferro in mezzo, e le quattro sponde viste da dentro
+        const auto& k = *cassone;
+        const float centro = (k.da + k.a) * 0.5f, mezzo = (k.a - k.da) * 0.5f, orlo = cintura.in(centro).z - 0.02f, su = (orlo + k.fondo) * 0.5f, alto = (orlo - k.fondo) * 0.5f;
+        constexpr int ASSI = 8;
+        const float asse = 2 * k.largo / ASSI;
+        B(centro, 0, k.fondo - 0.03f, mezzo, k.largo, 0.015f, 0.005f, Materia::nero);
+        for (int i = 0; i < ASSI; ++i) B(centro, -k.largo + asse * (static_cast<float>(i) + 0.5f), k.fondo - 0.008f, mezzo, asse * 0.41f, 0.010f, 0.004f, Materia::legno);
+        for (const float s : {1.0f, -1.0f}) B(centro, s * (k.largo + 0.012f), su, mezzo, 0.012f, alto, 0.004f, Materia::vernice);
+        B(k.da - 0.012f, 0, su, 0.012f, k.largo, alto, 0.004f, Materia::vernice), B(k.a + 0.012f, 0, su, 0.012f, k.largo, alto, 0.004f, Materia::vernice);
+    }
     // chi guida: busto, spalle, testa, braccia al volante
     if (guida) {
         B(xs + 0.02f, 0.36f, seduta + 0.30f, 0.11f, 0.19f, 0.24f, 0.09f, Materia::stoffa);
@@ -487,6 +497,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
         }
     const Segno::Vista sv = f.materiale == FRONTE ? Segno::fronte : f.materiale == RETRO ? Segno::retro : f.materiale == DORSO ? Segno::sopra : Segno::lato;
     const Punto2 dove = sv == Segno::lato ? Punto2{x, z} : sv == Segno::sopra ? Punto2{x, y} : Punto2{y, z};
+    if (cassone && sv == Segno::sopra && x > cassone->da && x < cassone->a && y < cassone->largo) return {0, 0, Esito::vuoto};
     if (scoperta)   // prima di tutto i buchi: lì non c'è più niente, nemmeno i giunti e i riflessi dei cristalli abbassati
         for (int i = segni_vista_[sv]; i < segni_vista_[sv + 1]; ++i)
             if (const Segno& s = segni_[static_cast<std::size_t>(i)]; s.materia == Materia::aperto && s.distanza(dove) <= 0) return {0, 0, Esito::vuoto};

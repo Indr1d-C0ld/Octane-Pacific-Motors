@@ -1,0 +1,156 @@
+# Willys Americar coupé 1941. Nel 1969 un relitto da finire vale poco e una gasser che corre vale un'auto nuova: fascia di grado C, dal progetto del parco.
+# Fatti veri dietro le stranezze: cofani mai allineati nemmeno da nuovi, baule sproporzionato, tergicristalli in basso solo nel '41 (oldcarsweekly.com, macsmotorcitygarage.com), plancia centrale con i cassetti (autorestorer.com). Difetti: C.
+versione = 1
+fascia = [600, 3000]
+rarita = 4
+km = [40000, 150000]
+
+[[difetto]]
+id = "telaio_svergolato"
+nome = "TELAIO SVERGOLATO"
+zona = "sotto"
+segno = "Attorno ai supporti c'è una colata di cordoni di tre epoche diverse, e una porta si chiude solo sollevandola."
+testo = "Il V8 di prima ha girato i longheroni come uno straccio. Vanno raddrizzati in dima e scatolati."
+costo = 200
+cambia = ["gomme.aderenza * 0.94", "sospensioni_ant.cedevolezza_gradi_kn + 0.06"]
+
+[[difetto]]
+id = "cambio_sdentato"
+nome = "SECONDA SDENTATA"
+zona = "prova"
+segno = "Alzando il piede a trenta miglia la leva torna in folle da sola, con uno schiocco."
+testo = "Il cambietto Willys è rimasto dietro a un motore grosso il doppio. I denti sono in fondo alla scatola."
+costo = 70
+cambia = ["trasmissione.tempo_cambiata_s * 1.12", "trasmissione.rendimento * 0.97"]
+
+[[difetto]]
+id = "sfarfallio"
+nome = "FUSI MONTATI A OCCHIO"
+zona = "prova"
+segno = "Oltre le cinquanta miglia, su un tombino, il volante comincia a sbattere fra le mani e smette solo frenando."
+testo = "L'assale è stato rimesso con poca incidenza e i perni sono ovali. Si rialesa, si inclina e passa."
+costo = 60
+cambia = ["gomme.aderenza * 0.96", "sospensioni_ant.cedevolezza_gradi_kn + 0.08"]
+
+[[difetto]]
+id = "pavimento"
+nome = "PAVIMENTO MARCIO"
+zona = "dentro"
+segno = "Sotto il tappetino spuntano tre targhe del Nevada fissate con i rivetti, e l'aria sale lungo le caviglie."
+testo = "La ruggine ha mangiato la lamiera e qualcuno l'ha rattoppata con quello che aveva. Va rifatta tutta."
+costo = 90
+
+[[difetto]]
+id = "valvole_bruciate"
+nome = "VALVOLE BRUCIATE"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Il minimo zoppica sempre allo stesso punto, e il tubo in fondo sbuffa a colpi come una locomotiva stanca."
+testo = "Due sedi sono andate. Sul quattro laterale si rifanno senza levarlo dal telaio, ma da sdraiati."
+costo = 55
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.94"]
+
+[[difetto]]
+id = "stucco"
+nome = "PARAFANGHI DI STUCCO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Il guancione destro suona sordo, quello sinistro suona come un secchio. La vernice è bellissima."
+testo = "Sotto c'è più pasta che lamiera. Per gli originali serve un demolitore, per la vetroresina un pomeriggio."
+costo = 85
+cambia = ["telaio.massa_kg + 14"]
+
+[[difetto]]
+id = "cilindretti"
+nome = "IDRAULICA CHE TRASUDA"
+zona = "sotto"
+segno = "Sul fianco interno di una gomma c'è una striscia scura e lucida, e la polvere lì non si attacca."
+testo = "Un cilindretto perde e bagna le ganasce. Quel giorno l'auto si ferma con tre ruote e una preghiera."
+costo = 28
+cambia = ["freni.decelerazione_g * 0.84"]
+
+[[normale]]
+zona = "fuori"
+segno = "Il cofano non combacia: a destra entra un dito, a sinistra ne entrano due."
+testo = "Uscivano così già dalla fabbrica di Toledo. Una Willys con le fughe giuste ha avuto un incidente."
+
+[[normale]]
+zona = "fuori"
+segno = "I tergicristalli partono dal basso, mentre le foto dell'anno prima li mostrano appesi in alto."
+testo = "Li spostarono proprio per il 1941. È uno dei modi per riconoscere l'annata senza chiedere."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore balla sui supporti come se volesse scendere, e fa ballare anche lo specchietto."
+testo = "È un quattro cilindri grosso, senza alberi che lo calmino. In guerra lo hanno sopportato in seicentomila."
+
+[[normale]]
+zona = "cofano"
+segno = "Dall'alto non si vede una valvola: solo un coperchio piatto con quattro candele in fila."
+testo = "Stanno di fianco, nel blocco. La testa è una lastra con i buchi per l'acqua e per le candele."
+
+[[normale]]
+zona = "sotto"
+segno = "Davanti non c'è traccia di molle a spirale: una trave intera da ruota a ruota, e due balestre."
+testo = "L'assale rigido lo tenne fino all'ultimo giorno. Chi le trasforma in gasser ringrazia ancora."
+
+[[normale]]
+zona = "dentro"
+segno = "Tutti gli strumenti stanno in mezzo alla plancia, e davanti a chi guida c'è solo lamiera."
+testo = "Con lo stesso stampo si facevano anche quelle per l'esportazione, con il volante a destra."
+
+[[normale]]
+zona = "dentro"
+segno = "La leva del cambio spunta dal piantone e la corsa è lunga come una stretta di mano fra parenti."
+testo = "Era la moda del momento, per far sedere tre persone davanti. In quattro ci si presentava comunque."
+
+[[normale]]
+zona = "prova"
+segno = "A sessanta miglia tutto trema e urla, e dietro si è formata una fila."
+testo = "È quasi la sua velocità massima. Il motore gira a tremilaquattro e non ha altro da aggiungere."
+
+[[annuncio]]
+chi = "contadino"
+testo = "WILLYS coupé '41. Marcia. Ci ho portato le uova fino a novembre. Le uova arrivavano, con calma."
+stato = [0.35, 0.65]
+storia = "Ventotto anni nella stessa fattoria di Chino, sempre con la seconda marcia e un cane a destra."
+
+[[annuncio]]
+chi = "studente"
+testo = "Willys '41 da finire. Il muso in vetroresina c'è. Il motore c'era. Il resto è in cantina da mia nonna."
+stato = [0.15, 0.45]
+storia = "Doveva correre nel '66. È stata spinta in tre garage diversi e in nessuno è mai stata accesa."
+pezzi = { muso = "COFANO E PARAFANGHI", peso = "VIA PANCA E SCORTA" }
+stile = { muso_tinta = "VETRORESINA NUDA" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "GASSER '41 con 327, quattro marce e ponte Olds. Corre in C/Gas. Vendo perché mia moglie sa contare."
+stato = [0.65, 0.92]
+storia = "Due stagioni a San Fernando, quattro coppette e un semiasse rotto tenuto come fermacarte."
+colore = "rosso_ciliegia_candy"
+pezzi = { monoblocco = "CHEVROLET 327", cambio = "T-10 E LEVA HURST", ponte = "OLDSMOBILE 3,90", radiatore = "MASSA PIÙ ALTA", scarico = "FUORI DAI PARAFANGHI", assetto = "MUSO ALTO", gomme = "CHEATER INGLEWOOD", ruote = "TORQ THRUST" }
+stile = { nome_porta = "ORO IN FOGLIA", tinta_cerchi = "LUCIDATI A SPECCHIO", interni = "TRAPUNTA NERA" }
+prezzo = 3200
+
+[[annuncio]]
+chi = "demolitore"
+testo = "WILLYS 41, senza motore buono. Chi passa mi chiede solo i parafanghi. La vendo intera, per principio."
+stato = [0.08, 0.35]
+storia = "Trovata sotto due Hudson. È rimasta schiacciata meno di loro perché è più tonda."
+
+[[annuncio]]
+chi = "maestra"
+testo = "Vendesi piccola Willys del 1941, tenuta con cura. Ai semafori i ragazzi mi fanno offerte: decida lei."
+stato = [0.68, 0.95]
+storia = "Comprata nuova per 634 dollari, la cifra è scritta a matita dentro il cassetto."
+colore = "blu_maumee"
+stile = { tetto = "BIANCO PANNA" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Americar '41 con Olds 303 e La Salle. Il lavoro è mio, i conti del cliente no. Prezzo della fattura."
+stato = [0.50, 0.80]
+storia = "Lasciata in officina da uno partito per l'Alaska. Ha scritto una volta, chiedendo altri soldi."
+pezzi = { monoblocco = "OLDSMOBILE 303", cambio = "LA SALLE DEL '37", ponte = "OLDSMOBILE 3,42", freni = "BENDIX DELLA FORD '48" }
+prezzo = 1850

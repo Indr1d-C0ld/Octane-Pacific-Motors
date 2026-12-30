@@ -1,0 +1,85 @@
+# Posto di guida della Chevrolet 3100 Pickup 1953. Misure in pixel della tela, 960 × 540.
+# Plancia tutta di lamiera in tinta, dritta e alta, senza un grammo d'imbottitura. Due quadranti tondi grandi uguali davanti a chi guida (B, guide dei ricambisti):
+# a sinistra il tachimetro, fino a 90 miglia/h; a destra i quattro indicatori in un quadro solo, benzina, acqua, olio e corrente, con le lancette bianche.
+# Qui il quadro di destra è fatto di quattro tondi stretti fra loro, perché il volante non ne copra metà.
+# Parabrezza in due pezzi, ultimo anno. Volante nero grande a tre razze. La radio era un accessorio del concessionario: nella nostra non c'è, e in mezzo resta la lamiera.
+# Niente contagiri: non c'era. Lo specchietto tondo sta fuori, sulla cerniera della porta. La leva vera sta sul piantone: il pomello marrone esce accanto alla corona.
+# Forme e posti ricavati a occhio: grado C.
+sguardo = [440, 212, 600]
+occhio = [0.02, 0.0, -0.14]    # la sagoma alta darebbe occhi quasi al cielo della cabina
+esterno = [32, 262, 24]
+specchio = [570, 62, 136, 34]
+plancia = "vernice"
+sopra = 356
+sotto = 480
+gruppo = [246, 364, 312, 96]
+gruppo_materia = "vernice"
+cassetto = [778, 384, 158, 70]
+scritta = "CHEVROLET"
+leva = [618, 420]
+statuina_x = 700
+
+[volante]
+x = 404
+y = 516
+r = 216
+spessore = 9
+corona = "nero"
+razze = 3
+razze_giro_gradi = 90
+razze_materia = "nero"
+fori = 0
+clacson = false
+stemma = "3100"
+
+[[vetro]]   # parabrezza, metà sinistra
+punti = [[204, 52, 34], [622, 44, 8], [626, 346, 8], [168, 350, 24]]
+cornice = "nero"
+spessore = 8
+
+[[vetro]]   # metà destra
+punti = [[652, 44, 8], [990, 50], [990, 348], [656, 346, 8]]
+cornice = "nero"
+spessore = 8
+
+[[vetro]]   # deflettore, dal 1951
+punti = [[84, 96, 12], [130, 72, 16], [126, 348, 12], [76, 366, 8]]
+cornice = "nero"
+spessore = 5
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 58], [72, 62, 10], [62, 370, 8], [-20, 392]]
+cornice = "nero"
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 322
+y = 411
+r = 41
+massimo = 90
+fondo = "nero"
+
+[[strumento]]
+tipo = "benzina"
+x = 458
+y = 390
+r = 20
+
+[[strumento]]
+tipo = "acqua"
+x = 502
+y = 390
+r = 20
+
+[[strumento]]
+tipo = "olio"
+x = 458
+y = 434
+r = 20
+
+[[strumento]]
+tipo = "ampere"
+x = 502
+y = 434
+r = 20

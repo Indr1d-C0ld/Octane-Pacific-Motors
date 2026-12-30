@@ -1,0 +1,146 @@
+[auto]
+nome = "E-Type 3.8 Coupé"
+marca = "Jaguar"
+allestimento = "coupé 3.8 Serie 1 per gli Stati Uniti (XK-E), tre SU HD8, 4 marce Moss, ponte 3,31"
+anno = 1963
+indice = 111
+
+[motore]
+sigla = "L6 BIALBERO 3.8 XK \"S\""
+cilindrata_cc = 3781
+cilindri = 6
+compressione = 9.0
+potenza_hp = 265
+potenza_giri = 5500
+coppia_lbft = 260
+coppia_giri = 4000
+resa = 0.82
+inerzia_kgm2 = 0.24
+minimo_giri = 650
+massimo_giri = 5800
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.377, 1.860, 1.283, 1.000]
+retromarcia = 3.377
+ponte = 3.31
+rendimento = 0.92
+tempo_cambiata_s = 0.48
+frizione_nm = 470
+autobloccante = true
+
+[telaio]
+massa_kg = 1232
+ripartizione_ant = 0.50
+passo_mm = 2438
+carreggiata_ant_mm = 1270
+carreggiata_post_mm = 1270
+baricentro_mm = 440
+lunghezza_mm = 4453
+larghezza_mm = 1657
+altezza_mm = 1222
+sbalzo_ant_mm = 875
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20.5
+barra_n_mm = 5.5
+compressione_ns_m = 1100
+estensione_ns_m = 2300
+corsa_mm = 80
+centro_rollio_mm = 60
+cedevolezza_gradi_kn = 0.15
+
+[sospensioni_post]
+schema = "indipendente"
+molla_n_mm = 26.3
+barra_n_mm = 2.0
+compressione_ns_m = 1200
+estensione_ns_m = 2600
+corsa_mm = 85
+centro_rollio_mm = 160
+antiaffondamento = 0.25
+
+[gomme]
+misura = "6.40-15"
+tipo = "tele incrociate sportive"
+raggio_mm = 332
+carico_nominale_n = 4600
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 10.5
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 19
+
+[freni]
+ant = "disco"
+post = "disco"
+decelerazione_g = 0.90
+ripartizione_ant = 0.60
+massa_ant_kg = 6.5
+massa_post_kg = 5
+
+[aerodinamica]
+cx = 0.44
+area_m2 = 1.626
+portanza_ant = 0.20
+portanza_post = 0.12
+
+[sterzo]
+rapporto = 15.5
+angolo_massimo_gradi = 29
+
+[liquidi]
+serbatoio_l = 63.6
+acqua_l = 18.2
+termostato_c = 74
+ebollizione_c = 107
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.2
+
+[prove]
+da_0_a_60_s = [6.4, 7.4]
+quarto_miglio_s = [14.6, 15.2]
+quarto_miglio_mph = [94, 95]
+massima_mph = [149, 150]
+tempi_mph = [60, 100]
+tempi_s = [7.4, 16.7]
+
+[fonti]
+motore = "A 3.781 cc, compressione 9 a 1, 265 bhp a 5.500 e 260 libbre-piede a 4.000: Motor Sport, aprile 1961, https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/. Potenza e coppia sono la stessa coppia di cifre dichiarate dalla fabbrica. Che siano lorde, come le SAE delle altre schede, è una deduzione (C): lo dice il confronto con i cavalli netti alla voce resa"
+"motore.resa" = "B tarata sulla velocità di uscita delle prove americane con ponte 3,31. Conferma da Motor Sport, gennaio 1967, https://www.motorsportmagazine.com/archive/article/january-1967/26/track-testing-the-e/ : una E da corsa con circa 280 cavalli netti ne dichiarava una cinquantina più di una di serie, che quindi sta fra 220 e 230, cioè 0,83-0,87 di 265"
+"motore.inerzia_kgm2" = "C stima: albero lungo a sette supporti e volano pesante"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "B settore rosso del contagiri a 5.500, da https://www.classicregister.com/guides/info-guide-1961-1967-jaguar-e-type-series-1-38l-and-42l ; qui trecento giri oltre, dove il motore smette"
+trasmissione = "A riduzioni totali 11,17 / 6,16 / 4,25 / 3,31 con il ponte 3,31, prima senza sincronizzatore, autobloccante di serie: Motor Sport 4/1961, https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/. I rapporti sono quelle cifre divise per 3,31. Per gli Stati Uniti il 3,31 fu di serie fino all'agosto 1963, poi venne il 3,54 (B, forum di marca)"
+"trasmissione.retromarcia" = "C uguale alla prima, a memoria"
+"trasmissione.rendimento" = "C regola comune, un punto in meno per il ponte ipoide in un telaietto suo"
+"trasmissione.tempo_cambiata_s" = "C stima: il cambio Moss va accompagnato, non spinto"
+"trasmissione.frizione_nm" = "C stima: una volta e mezza la coppia netta. Disco da 10 pollici, A, Motor Sport 4/1961"
+telaio = "A passo 96 pollici, carreggiate 50, lunghezza 14 piedi 7 e 5/16, larghezza 5 piedi e 5, altezza 4 piedi e 1/8: Motor Sport 4/1961, https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/"
+"telaio.massa_kg" = "B 1.232 kg in ordine di marcia, https://supercarnostalgia.com/blog/jaguar-e-type-38-series-1 . Torna con i 22 quintali inglesi e mezzo a secco di Motor Sport 4/1961 (1.143 kg, A) più benzina, acqua e olio, e con le poco più di 2.700 libbre di Road & Track 9/1961 (B, citata su https://simanaitissays.com/2024/11/20/jag-xk-e-the-finest-crumpet-collector-known-to-man-henry-n-manney-iii/ )"
+"telaio.ripartizione_ant" = "B 49/51 con guidatore e pieno in Road & Track 9/1961 (stessa citazione), 51/49 a vuoto per il club inglese, https://www.jec.org.uk : qui a metà"
+"telaio.baricentro_mm" = "C stima: tetto a 1.222, motore alto ma arretrato"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio sulle fotografie di fianco"
+sospensioni_ant = "C ammortizzatori, corsa, barra e cinematica stimati. Quadrilateri e barre di torsione: A, Motor Sport 4/1961"
+"sospensioni_ant.molla_n_mm" = "B 116-117 libbre per pollice alla ruota, documenti Jaguar del 1962 citati su https://forum.etypeuk.com/viewtopic.php?p=172475"
+sospensioni_post = "C ammortizzatori, corsa, barra e cinematica stimati. Quattro molle elicoidali, semiassi che fanno da braccio, freni accanto al differenziale: A, Motor Sport 4/1961"
+"sospensioni_post.molla_n_mm" = "B 150 libbre per pollice alla ruota, dalla stessa discussione, https://forum.etypeuk.com/viewtopic.php?p=172475"
+gomme = "A misura 6.40-15 Dunlop RS5: Motor Sport 4/1961, https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/. Coefficienti: C, tele incrociate sportive"
+"gomme.raggio_mm" = "A ricavato dalle velocità a 4.000 e 5.000 giri di Motor Sport 4/1961: 102 e 127 miglia/h tornano solo con il ponte 3,07, e danno 333 mm"
+"gomme.massa_ruota_kg" = "C stima: il cerchio a settantadue raggi pesa più di quello che sembra"
+freni = "A quattro dischi, 11 pollici davanti e 10 dietro, all'interno; frenata divisa 60 e 40: Motor Sport 4/1961, https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/. Masse: C, stima"
+"freni.decelerazione_g" = "C valore comune ai quattro dischi con gomme a tele incrociate"
+aerodinamica = "B cx 0,44 e 17,5 piedi quadrati, https://forums.jag-lovers.com/t/3-8-vs-4-2-hp-difference/377416 . Portanze: C, stima"
+sterzo = "A ricavato: due giri e un quarto di volante in tutto e 37 piedi di diametro di volta, Motor Sport 4/1961, https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/"
+liquidi = "B acqua 38,5 pinte americane e serbatoio da 16,75 galloni: https://mossmotors.com/media/PDFs/e-type-technical-specifications.pdf. Olio attorno a 40 libbre per pollice, ventola che attacca a 80 gradi e stacca a 72: A, Motor Sport 4/1961"
+"liquidi.radiatore" = "C valore comune. La voce misura il radiatore in corsa, e in corsa bastava: i proprietari raccontano che si scalda in coda, per la ventola, https://forums.jag-lovers.com/t/e-type-overheating-in-traffic/96345"
+"liquidi.termostato_c" = "C a memoria"
+"liquidi.ebollizione_c" = "C calcolata per un tappo da 4 libbre, quello delle prime 3.8; le fonti non vanno d'accordo su quando arrivò quello più duro"
+prove = "B dalla raccolta https://web-cars.com/e-type/performance.php, che cita le riviste: Sports Car Graphic 6/1961, coupé, 6,4 s, 14,6 a 95, 148,8 miglia/h; Road & Track 9/1961, roadster, 7,4 s, 15,2 a 94, 150. Motore, cambio e ponte sono gli stessi del coupé 1963"
+"prove.massima_mph" = "B le macchine prestate alla stampa inglese nel 1961 avevano condotti rifiniti e gomme Dunlop da corsa, https://www.autocar.co.uk/node/47614 : da lì vengono i 149,1 di Autocar 17/3/1961 e i 149 di The Motor. La simulazione, con 220 CV netti, cx 0,44 e gomme di serie, si ferma a 135: lo scarto è dichiarato, non corretto"
+"prove.tempi_s" = "B Road & Track 9/1961, roadster, dalla stessa raccolta: 0-100 in 16,7 s"

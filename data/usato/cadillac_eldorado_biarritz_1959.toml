@@ -1,0 +1,145 @@
+# Cadillac Eldorado Biarritz 1959, 390 a tre carburatori. Fascia dal progetto del parco (B/C); difetti e stranezze: grado C, salvo dove si cita il questionario AMA 1959 (A).
+# Nuova costava 7.401 dollari e se ne fecero 1.320 (B, over-drive-magazine.com). Nessun prezzo dagli annunci DOS: in Street Rod non c'era.
+versione = 1
+fascia = [700, 2200]
+rarita = 4
+km = [70000, 175000]
+
+[[difetto]]
+id = "soffietti_crepati"
+nome = "SOFFIETTI CREPATI"
+zona = "fuori"
+segno = "La mattina sta seduta sull'angolo dietro a destra. Dopo dieci minuti di motore si alza, un lato alla volta."
+testo = "La gomma dei sacchi d'aria è cotta. Il compressore la rigonfia ogni volta, finché ce la fa."
+costo = 118
+cambia = ["sospensioni_post.corsa_mm * 0.90", "sospensioni_post.estensione_ns_m * 0.90", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "martinetti"
+nome = "MARTINETTI CHE PERDONO"
+zona = "dentro"
+segno = "Dietro il divano la moquette è umida e lucida, e sa di officina. La tela sale solo se la si aiuta in due."
+testo = "I due cilindri della capote buttano olio nel vano. Si rifanno guarnizioni e tubi, poi anche la moquette."
+costo = 72
+
+[[difetto]]
+id = "esterni_bloccati"
+nome = "CARBURATORI INCOLLATI"
+zona = "cofano"
+segno = "Quattro farfalle su sei hanno la polvere sopra. Tirando l'astina a mano, quelle davanti e dietro non seguono."
+testo = "I due carburatori di fuori non si aprono da anni: chi la guidava non pestava mai, e la benzina li ha fermati."
+costo = 48
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "giunto_piccolo"
+nome = "PARAOLI DEL CAMBIO DURI"
+zona = "prova"
+segno = "Fra la seconda e la terza il motore sale di mille giri, si schiarisce la voce, poi la spinta torna."
+testo = "Il secondo giunto della Hydra-Matic si svuota troppo presto. Intanto i dischi slittano e si bruciano."
+costo = 134
+cambia = ["trasmissione.rendimento * 0.94", "trasmissione.tempo_cambiata_s * 1.70"]
+
+[[difetto]]
+id = "telaio_x"
+nome = "TELAIO MARCIO AL CENTRO"
+zona = "sotto"
+segno = "Dove le quattro gambe si incontrano la vernice nera è nuova. Battendo con le nocche, un punto risponde sordo."
+testo = "La X è fatta di tubo: l'acqua entra e non esce. Ci hanno messo una toppa e della vernice da stufe."
+costo = 168
+attrezzo = "torcia"
+cambia = ["gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "stucco_pinna"
+nome = "CODA RIFATTA DI STUCCO"
+zona = "fuori"
+segno = "Le due pinne non sono gemelle: quella di sinistra finisce mezzo dito più in basso, e il suo cromo fa una piega."
+testo = "Un garage basso, o un palo. Dentro la lama c'è più pasta che lamiera, e la punta vera è rimasta nel muro."
+costo = 95
+attrezzo = "calamita"
+
+[[difetto]]
+id = "servofreno_perde"
+nome = "MEMBRANA DEL SERVOFRENO"
+zona = "prova"
+segno = "Tenendo premuto il pedale a motore acceso si sente un soffio, e il minimo comincia a zoppicare."
+testo = "Aspira aria falsa: frena meno e smagrisce il motore. Due guai, un pezzo di gomma da pochi dollari."
+costo = 46
+cambia = ["freni.decelerazione_g * 0.90", "motore.resa * 0.97"]
+
+[[normale]]
+zona = "fuori"
+segno = "In coda c'è una seconda griglia di gemme, uguale a quella davanti, e il tappo della benzina non si trova."
+testo = "Sta proprio in mezzo alla griglia di dietro. Un benzinaio su due gira intorno all'auto tre volte."
+
+[[normale]]
+zona = "fuori"
+segno = "I due vetri bianchi dentro le bocche del paraurti restano spenti anche con tutte le luci accese."
+testo = "Sono le luci di retromarcia: si accendono solo con la leva in R. Il disegno viene dai motori dei jet."
+
+[[normale]]
+zona = "cofano"
+segno = "Di tre carburatori ne lavora uno solo. Gli altri due, al minimo e a passeggio, restano chiusi."
+testo = "È fatta così: i due esterni si aprono solo con il pedale quasi in fondo. Fino a lì è un'auto a due gole."
+
+[[normale]]
+zona = "cofano"
+segno = "Accanto al motore c'è una pompetta a due cilindri che batte per un po', poi si zittisce da sola."
+testo = "È il compressore delle sospensioni, e tiene in pressione il serbatoio. Se tace, vuol dire che non ci sono perdite."
+
+[[normale]]
+zona = "sotto"
+segno = "Sotto le porte non passa nessun longherone: il telaio si stringe in mezzo come una clessidra."
+testo = "Dal '57 le Cadillac hanno il telaio a X. Tiene il pavimento basso, e lascia le porte senza niente dietro."
+
+[[normale]]
+zona = "dentro"
+segno = "Il quadro ha due lancette in tutto, benzina e temperatura. Dell'olio non si sa niente, solo un vetrino rosso spento."
+testo = "Olio e dinamo hanno soltanto la spia, di serie. La Cadillac pensava che i manometri mettessero ansia."
+
+[[normale]]
+zona = "dentro"
+segno = "Il freno di stazionamento non tiene: appena si mette la leva in Drive il pedale scatta su, con un colpo."
+testo = "È lo sgancio a depressione: si parte e il freno si toglie da sé. Quello che lo tiene fermo è il Park."
+
+[[normale]]
+zona = "prova"
+segno = "Partendo piano si sente un solo cambio di marcia, poi più niente. Il venditore giura che sono quattro."
+testo = "Ci sono tutte: il secondo giunto le mette senza farsi notare. A tutto gas la quarta entra a 76-81 miglia all'ora."
+
+[[annuncio]]
+chi = "vedova"
+testo = "CADILLAC Eldorado '59 scoperta, rosa. La prese per festeggiare. Io non ho più niente da festeggiare. Contanti."
+stato = [0.70, 0.94]
+storia = "Una sola famiglia e trecento domeniche. Il tappo della benzina lo trovava solo lui."
+colore = "legno_di_rosa"
+
+[[annuncio]]
+chi = "dottore"
+testo = "ELDORADO Biarritz 1959, bianca. Dieci anni di Palm Springs, mai pioggia. Vendo perché il garage nuovo è più corto."
+stato = [0.78, 0.97]
+storia = "Molle elicoidali montate nel 1964, dopo la terza mattina passata ad aspettare che si alzasse."
+colore = "bianco_dover"
+pezzi = { aria = "CONVERSIONE A MOLLE" }
+
+[[annuncio]]
+chi = "piazzista"
+testo = "BIARRITZ '59! Una delle 1.320! Tutto elettrico, tutto funziona, quasi sempre! Portate gli amici, ci stanno in sei!"
+stato = [0.40, 0.76]
+storia = "Quattro passaggi in due anni. Il cassetto è pieno di fusibili nuovi."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Eldorado '59 bassa, sei gole con tiranti rigidi, lame Sabre. Chi ride, prima salga. Dopo non ride."
+stato = [0.48, 0.80]
+storia = "Vista tre sabati di fila a Whittier Boulevard, sempre in diagonale sui dossi."
+colore = "nero_ebony"
+pezzi = { aspirazione = "TIRANTI RIGIDI", assetto = "DUE DITA SOTTO", scarico = "VIA I RISONATORI" }
+stile = { coppe = "LAME SABRE" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "CADILLAC scoperta '59, seduta per terra e senza coppe. Le pinne sono buone. Prezzo al chilo, o tutta."
+stato = [0.10, 0.42]
+storia = "Lasciata in un parcheggio di Las Vegas con le chiavi dentro. Nessuno è mai tornato a chiederla."

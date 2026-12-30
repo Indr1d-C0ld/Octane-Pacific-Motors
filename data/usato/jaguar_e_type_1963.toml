@@ -1,0 +1,171 @@
+# La E-Type 3.8 coupé di seconda mano, nel 1969: ha sei anni, costa meno di metà di quanto costava e fa paura a tutti i meccanici di quartiere, che lo dicono scrollando la testa.
+# Fascia dal progetto del parco (C). Sottoporta, pianali e telaietto che arrugginiscono, dischi interni sporchi d'olio, cambio Moss, chiusure del cofano: guide all'acquisto del modello (B).
+# Massa positiva, pompa della benzina immersa, soffietto del servofreno, paraolio di corda, pressioni e ventola: libretto e conoscenza generale del modello (C), pressioni e ventola da Motor Sport 4/1961 (A).
+versione = 1
+fascia = [1800, 3500]
+rarita = 3
+km = [38000, 118000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "sottoporta"
+nome = "SOTTOPORTA MARCI"
+zona = "sotto"
+segno = "Bussando con le nocche sotto la porta, davanti suona come una campana e a metà come una scatola di biscotti."
+testo = "La scocca sta in piedi su quei due scatolati e sui pianali. Si tagliano e si rifanno, con l'auto su un tavolo diritto."
+costo = 220
+attrezzo = "calamita"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.25", "gomme.quota_laterale * 0.97", "sospensioni_post.corsa_mm - 6"]
+
+[[difetto]]
+id = "telaietto"
+nome = "TUBO DAVANTI CRINATO"
+zona = "cofano"
+segno = "Dove il quadrilatero incontra il tubo, la vernice ha un capello di ruggine lungo un'unghia."
+testo = "Il telaietto quadro è leggero e non perdona chi lo salda male: si sostituisce intero, bullone per bullone."
+costo = 185
+attrezzo = "torcia"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.35"]
+
+[[difetto]]
+id = "paraoli_ponte"
+nome = "DISCHI DIETRO UNTI"
+zona = "prova"
+segno = "Frenando forte il muso si pianta e la coda resta a guardare. Dopo la terza volta c'è odore di frittura."
+testo = "I paraoli del ponte hanno ceduto e bagnano le pastiglie interne. Si cala tutto il telaietto: due giorni."
+costo = 145
+cambia = ["freni.decelerazione_g * 0.88", "freni.ripartizione_ant + 0.08"]
+
+[[difetto]]
+id = "guarnizione"
+nome = "ALETTE OTTURATE"
+zona = "prova"
+segno = "Ferma al semaforo la lancetta dell'acqua passa la metà e tira dritto. Appena ci si muove, torna indietro."
+testo = "Il radiatore d'alluminio è mezzo chiuso dal calcare. Bollitura, guarnizioni e manicotti, prima che ci pensi la testa."
+costo = 75
+cambia = ["liquidi.radiatore * 0.76", "motore.resa * 0.985"]
+
+[[difetto]]
+id = "lucas"
+nome = "MASSE OSSIDATE"
+zona = "dentro"
+segno = "Accendendo i fari la benzina scende di un quarto, e con la freccia a destra sale l'acqua."
+testo = "Gli strumenti si scambiano la corrente dietro il pannello. Due viti, si ribalta e si rifanno tutti i capicorda."
+costo = 40
+
+[[difetto]]
+id = "catena"
+nome = "CATENA ALTA LENTA"
+zona = "cofano"
+segno = "A freddo, dal coperchio davanti viene un frullo di monete che a mille giri smette e a duemila ritorna."
+testo = "La fasatura salta di qualche grado e i cavalli la seguono. Si tende con l'attrezzo giusto, se la rampa ce n'ha ancora."
+costo = 88
+cambia = ["motore.potenza_hp * 0.93", "motore.massimo_giri * 0.95"]
+
+[[difetto]]
+id = "soffietto"
+nome = "SOFFIETTO BUCATO"
+zona = "dentro"
+segno = "Premendo il pedale di mezzo si sente un respiro lungo vicino alla caviglia, e il minimo sale di duecento giri."
+testo = "Il servofreno Kelsey-Hayes aspira aria dalla pelle rotta: serve più gamba, e il motore smagrisce."
+costo = 96
+cambia = ["freni.decelerazione_g * 0.93", "motore.resa * 0.98"]
+
+[[difetto]]
+id = "chiusura_cofano"
+nome = "COFANO FUORI QUADRO"
+zona = "fuori"
+segno = "Fra parafango e porta a sinistra passa una moneta da un dollaro, a destra non passa il cartoncino del parcheggio."
+testo = "Un colpetto al muso, anni fa. Il cofano è fatto di pezzi avvitati fra loro: si smonta, si raddrizza e si litiga."
+costo = 130
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "Il portellone si apre verso il marciapiede sbagliato, e i cardini stanno tutti da un lato."
+testo = "Pensato per scaricare le valigie sui marciapiedi di Londra. Anche quelle per l'America nacquero così."
+
+[[normale]]
+zona = "fuori"
+segno = "Sul parabrezza riposano tre tergicristalli, e quello in mezzo sembra aggiunto da qualcuno."
+testo = "Tre, di fabbrica. Il vetro è così largo e basso che con due restavano asciutti solo i due angoli."
+
+[[normale]]
+zona = "cofano"
+segno = "Aperto il cofano, la testa del motore è dipinta di un color oro che non somiglia a nient'altro là dentro."
+testo = "È la tinta della testa a condotti dritti, quella della S: se è grigia, qualcuno l'ha cambiata."
+
+[[normale]]
+zona = "sotto"
+segno = "Dove è stata ferma la notte c'è una macchia tonda come un piattino, esattamente sotto la campana della frizione."
+testo = "La tenuta posteriore dell'albero è una corda di amianto. Un piattino a notte è salute, una zuppiera no."
+
+[[normale]]
+zona = "sotto"
+segno = "Le ruote di dietro sono senza dischi: ci si guarda in mezzo e si vede solo un albero lucido."
+testo = "I freni ci sono, ma stanno in mezzo all'auto, contro il differenziale. Così la ruota pesa meno."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla batteria il cavo grosso che va alla carrozzeria esce dal polo con il segno più."
+testo = "Massa positiva: nel 1963 a Coventry si usava. Chi collega una radio americana al solito modo ne compra due."
+
+[[normale]]
+zona = "prova"
+segno = "In prima e in retromarcia, sotto sforzo, si alza un lamento da tram in salita. In seconda tace."
+testo = "La prima del Moss ha i denti dritti. Se canta è lei. Se canta anche in quarta, si apre un'altra conversazione."
+
+[[normale]]
+zona = "prova"
+segno = "Girata la chiave, prima di avviare, da dietro il sedile arriva un ticchettio che poi rallenta e si spegne."
+testo = "È la pompa elettrica che riempie le tre vaschette. Quando tace, si può premere il bottone."
+
+# ================================================================= annunci
+[[annuncio]]
+chi = "dottore"
+testo = "JAGUAR XK-E '63, coupé, bordeaux. Manutenzione presso specialista. Vendo per acquisto barca. Astenersi curiosi."
+stato = [0.68, 0.92]
+storia = "Dal nuovo a un ortopedico di Santa Barbara. Le fatture del meccanico occupano due raccoglitori, etichettati."
+colore = "opalescent_maroon"
+pezzi = { radiatore = "DI RAME, DELLA 4.2", ventola = "DUE VENTOLE" }
+stile = { cerchi = "RAGGI CROMATI" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "E-TYPE 1963, la macchina delle 150 miglia orarie. Permuta gradita, finanziamento. Oggi parte al primo colpo."
+stato = [0.45, 0.75]
+storia = "Terza permuta in due anni nello stesso piazzale. Ogni volta torna con meno strada e più lucido."
+colore = "carmen_red"
+
+[[annuncio]]
+chi = "studente"
+testo = "Jaguar vera, comprata con la borsa di studio. Va benissimo di giorno. Cerco qualcosa che vada anche di notte."
+stato = [0.28, 0.55]
+storia = "Dottorato in filosofia interrotto al terzo impianto elettrico. L'auto invece ha finito tutti gli esami."
+colore = "cotswold_blue"
+
+[[annuncio]]
+chi = "smanettone"
+testo = "XK-E da corsa club, tre Weber, tubi, bassa. Tolto tutto quello che era inglese e si rompeva. È rimasto poco."
+stato = [0.50, 0.78]
+storia = "Due stagioni a Willow Springs con il numero 61. Il casco verde è incluso, la licenza del pilota no."
+colore = "british_racing_green"
+pezzi = { aspirazione = "TRE WEBER 45 DCO3", scarico = "SEI IN DUE, TUBOLARI", assetto = "BARRE DA 0,835", ponte = "13 A 46, 3,54", freni = "PASTIGLIE FERODO DS11" }
+stile = { lancia = "BIANCA", cerchi = "DISCHI DUNLOP" }
+prezzo = 3900
+
+[[annuncio]]
+chi = "meccanico"
+testo = "E-Type '63. Il motore inglese era stanco, adesso è di Flint e parte sempre. Agli amici del club non lo dico io."
+stato = [0.48, 0.76]
+storia = "Il sei cilindri originale è in una cassa di legno a Burbank, avvolto in una coperta. Non compreso nel prezzo."
+colore = "opalescent_gunmetal"
+pezzi = { monoblocco = "327 CHEVROLET, 300 CV", cambio = "T-10 AMERICANO", radiatore = "DI RAME, DELLA 4.2" }
+prezzo = 2650
+
+[[annuncio]]
+chi = "demolitore"
+testo = "JAGUAR coupé, muso corto da un lato. Dietro è perfetta. Motore gira a mano. Portare carrello e pazienza."
+stato = [0.10, 0.32]
+storia = "Ha preso una mucca vicino a Bakersfield. La mucca ha testimoniato in tribunale, per iscritto."
+colore = "primer_grigio"

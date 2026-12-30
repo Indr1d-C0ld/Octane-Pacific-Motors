@@ -800,14 +800,14 @@ alimentazione = "un monocorpo Carter"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.67, 1.56, 1.0]
+rapporti = [2.665, 1.564, 1.0]
 ponte = 4.3
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2300
+massa_lb = 2249
 passo_in = 104.0
-lunghezza_in = 170.0
+lunghezza_in = 181.0
 gomme = "5.50-16"
 freni = "quattro tamburi idraulici"
 sospensioni = "assale rigido a balestre davanti e dietro"
@@ -859,7 +859,7 @@ testo = "Stacca le ruote anteriori alla partenza e chiudi il quarto di miglio so
 [auto.fonti]
 tecnica = "C"
 link = ["https://en.wikipedia.org/wiki/Willys_Americar", "https://www.conceptcarz.com/s17252/willys-americar.aspx.aspx"]
-note = "Wikipedia dà 60 hp, conceptcarz 63: preso 63. Peso circa (fonte appassionata). Coppia, compressione, rapporti, ponte, gomme da memoria; altre misure omesse."
+note = "In gioco con 1020 kg in ordine di marcia e 181 pollici con i paraurti. Nessuna prova d'epoca trovata. Wikipedia dà 60 hp, conceptcarz 63: preso 63. Peso circa (fonte appassionata). Coppia, compressione, rapporti, ponte, gomme da memoria; altre misure omesse."
 
 [[auto]]
 id = "ford_super_deluxe_woodie_1948"
@@ -888,9 +888,9 @@ ponte = 3.78
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3490
+massa_lb = 3680
 passo_in = 114.0
-lunghezza_in = 198.0
+lunghezza_in = 198.2
 gomme = "6.00-16"
 freni = "quattro tamburi idraulici"
 sospensioni = "assale rigido davanti e ponte rigido dietro, balestre trasversali"
@@ -943,7 +943,7 @@ testo = "Raggiungi la spiaggia a nord con tre tavole sul tetto prima delle sei s
 [auto.fonti]
 tecnica = "C"
 link = ["https://auto.howstuffworks.com/1941-1948-ford-super-deluxe7.htm", "https://en.wikipedia.org/wiki/Ford_flathead_V8_engine", "https://www.hagerty.com/valuation-tools/ford/super_deluxe/1948"]
-note = "Prezzo e produzione confermati. Peso, misure, coppia, rapporti, ponte, colori da memoria (C). Larghezza, altezza e carreggiate omesse."
+note = "In gioco con 1669 kg in ordine di marcia: 3520 lb di spedizione più i liquidi. Nessuna prova d'epoca della giardiniera; contro la Ford 1947 di Road & Track la simulazione è più svelta del 17% da 0 a 60. Prezzo e produzione confermati. Peso, misure, coppia, rapporti, ponte, colori da memoria (C). Larghezza, altezza e carreggiate omesse."
 
 [[auto]]
 id = "chevrolet_styleline_1949"
@@ -1763,9 +1763,9 @@ ponte = 4.11
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3200
+massa_lb = 3286
 passo_in = 116.0
-lunghezza_in = 196.0
+lunghezza_in = 191.3
 gomme = "6.00-16"
 freni = "quattro tamburi idraulici"
 sospensioni = "assale rigido a balestre davanti e dietro"
@@ -1817,7 +1817,7 @@ testo = "Porta un carico di cassette al mercato prima delle sette senza superare
 [auto.fonti]
 tecnica = "C"
 link = ["https://en.wikipedia.org/wiki/Chevrolet_Stovebolt_engine", "https://www.conceptcarz.com/s23573/chevrolet-model-3100.aspx"]
-note = "conceptcarz indica 235, ma nel 1953 il 3100 montava il 216 (235 dal 1954). Coppia 176 (Wikipedia) contro 170. Peso, lunghezza, prezzo, rapporti, ponte e colori da memoria."
+note = "In gioco con 1491 kg in ordine di marcia e 191,3 pollici. Freni autocentranti e ammortizzatori telescopici erano di serie. Nessuna prova d'epoca trovata. conceptcarz indica 235, ma nel 1953 il 3100 montava il 216 (235 dal 1954). Coppia 176 (Wikipedia) contro 170. Peso, lunghezza, prezzo, rapporti, ponte e colori da memoria."
 
 [[auto]]
 id = "studebaker_commander_starliner_1953"

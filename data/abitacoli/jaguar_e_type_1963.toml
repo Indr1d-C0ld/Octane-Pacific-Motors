@@ -1,0 +1,115 @@
+# Posto di guida della Jaguar E-Type coupé 3.8 del 1963, guida a sinistra. Misure in pixel della tela, 960 × 540.
+# Due quadranti grandi davanti a chi guida; in mezzo il pannello d'alluminio lavorato (fino all'autunno del 1963, poi vinile nero) con quattro strumenti piccoli
+# in fila, da sinistra acqua, olio, benzina e amperometro, e sotto gli interruttori a levetta uno accanto all'altro (B, https://www.classicregister.com/guides/info-guide-1961-1967-jaguar-e-type-series-1-38l-and-42l ).
+# Volante d'alluminio a tre razze forate con la corona di legno, tachimetro da 160 e contagiri con l'orologio dentro. Le quote, e quale dei due quadranti grandi stia a sinistra: a occhio, C.
+# Il programma non disegna un orologio dentro un altro strumento: qui sta appena sopra, incassato nella palpebra. Gli interruttori sono fatti con le tastiere a un tasto solo.
+sguardo = [440, 200, 640]
+occhio = [0.12, 0.0, 0.075]
+esterno = [70, 312, 18]
+specchio = [650, 74, 132, 30]
+plancia = "nero"
+sopra = 352
+sotto = 468
+gruppo = [592, 378, 208, 84]
+gruppo_materia = "alluminio"
+radio = [614, 476, 92, 34]
+leva = [744, 498]
+statuina_x = 872
+
+[volante]
+x = 404
+y = 510
+r = 190
+spessore = 9
+corona = "legno"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+stemma = "E"
+
+[[vetro]]          # parabrezza basso e largo, molto inclinato
+punti = [[184, 84, 56], [470, 60, 120], [1010, 58], [1010, 348], [168, 350, 34]]
+cornice = "cromo"
+spessore = 6
+
+[[vetro]]          # cristallo della porta, senza deflettore
+punti = [[0, 112], [108, 106, 26], [132, 344, 26], [0, 386]]
+cornice = "cromo"
+spessore = 6
+
+[[cupola]]         # la palpebra sui due quadranti grandi
+punti = [[244, 366], [274, 330, 40], [534, 328, 40], [564, 366]]
+
+[[strumento]]
+tipo = "velocita"
+x = 338
+y = 408
+r = 45
+massimo = 160
+fondo = "nero"
+incassato = true
+
+[[strumento]]      # rosso da 5.500
+tipo = "giri"
+x = 470
+y = 408
+r = 45
+massimo = 6000
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "orologio"
+x = 404
+y = 372
+r = 14
+incassato = true
+
+[[strumento]]
+tipo = "acqua"
+x = 618
+y = 402
+r = 20
+
+[[strumento]]
+tipo = "olio"
+x = 667
+y = 402
+r = 20
+
+[[strumento]]
+tipo = "benzina"
+x = 728
+y = 402
+r = 20
+
+[[strumento]]
+tipo = "ampere"
+x = 774
+y = 402
+r = 20
+
+[[tastiera]]
+posto = [616, 435, 10, 18]
+tasti = [" "]
+
+[[tastiera]]
+posto = [638, 435, 10, 18]
+tasti = [" "]
+
+[[tastiera]]
+posto = [660, 435, 10, 18]
+tasti = [" "]
+
+[[tastiera]]
+posto = [722, 435, 10, 18]
+tasti = [" "]
+
+[[tastiera]]
+posto = [744, 435, 10, 18]
+tasti = [" "]
+
+[[tastiera]]
+posto = [766, 435, 10, 18]
+tasti = [" "]

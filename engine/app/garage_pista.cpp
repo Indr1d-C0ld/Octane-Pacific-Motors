@@ -335,7 +335,7 @@ void Garage::disegna_firma(Tela& t) {
     const bool tua = !partita_.libretti[r.id].presi.empty();
     for (int y = SCENA; y < QUADRO; ++y) for (int x = 0; x < W; ++x) t.pixel(x, y, ombra_[t.at(x, y)]);
     foglio_rosa(t, 112, SCENA + 14, io, "TU", tinte_, false, banco_.chiedi(io.chiave(io.montati), io.scheda(io.montati)).t400);
-    foglio_rosa(t, 518, SCENA + 14, lei, r.nome, tinte_auto(palette_, lei.tipo->modello, lei.colore, VERNICE_B, lei.veste(lei.stile)), true, banco_.chiedi(lei.chiave(lei.montati), lei.scheda(lei.montati)).t400);
+    foglio_rosa(t, 518, SCENA + 14, lei, r.nome, tinte_auto(palette_, lei.tipo->modello, lei.colore, VERNICE_B, lei.veste(lei.stile), lei.ruote()), true, banco_.chiedi(lei.chiave(lei.montati), lei.scheda(lei.montati)).t400);
     doppio_.disegna(t, W / 2, 414, tua ? r.nome + " HA GIÀ FIRMATO. SE VINCI TI RIPRENDI L'AUTO, SE PERDI GLIENE LASCI UN'ALTRA" : r.nome + " HA GIÀ FIRMATO. CHI ARRIVA PRIMO TORNA A CASA CON TUTTE E DUE", tinta::SABBIA, Allinea::centro);
     piccolo_.disegna(t, W / 2, 438, "I PEZZI NELLE SCORTE PASSANO CON L'AUTO. DALLA PRIMA GIALLA IN POI RITIRARSI È PERDERE. UN'AUTO PERSA SI PUÒ RIPRENDERE, CORRENDO", tinta::GRIGIO, Allinea::centro);
     for (const bool si : {false, true}) {
@@ -427,7 +427,7 @@ void Garage::disegna_pista(Tela& t) {
     const Esemplare& e = scontrino_ ? scontrino_->mia : auto_();   // finché c'è lo scontrino, in scena restano le auto che hanno corso
     const Rivale* r = sfidante();
     const Esemplare* lei = !r ? nullptr : scontrino_ ? &scontrino_->sua : &sua();
-    if (scontrino_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile));
+    if (scontrino_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote());
     fascia(t, "PACIFIC DRAGSTRIP");
     // il rettilineo vero, visto dal bordo: le due auto stanno muso contro muso nella corsia di qua
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };
@@ -443,7 +443,7 @@ void Garage::disegna_pista(Tela& t) {
     std::vector<Luogo::Comparsa> scena;
     scena.push_back({via, [&](Tela&, int) {
         if (r) {
-            posa(*lei, tinte_auto(palette_, lei->tipo->modello, lei->colore, VERNICE_B, lei->veste(lei->stile)), 90, W - 12);
+            posa(*lei, tinte_auto(palette_, lei->tipo->modello, lei->colore, VERNICE_B, lei->veste(lei->stile), lei->ruote()), 90, W - 12);
         }
         posa(e, tinte_, -90, r ? 12 : 0);
     }});

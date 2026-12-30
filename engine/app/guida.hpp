@@ -247,6 +247,7 @@ private:
     std::string annuncio_, avvisa_leva_;
     double leva_da_ = 99;                                      // s dall'ultima mossa alle leve del riduttore
     std::optional<Sguardo> dal_ciglio_;                       // chi insegue si ferma lì, quando l'auto va di sotto
+    int coda_ = 0;                                             // pixel di coda che uscirebbero dal fondo della scena: di tanto si abbassa lo sguardo di chi insegue
     float camera_d_ = 0, camera_dir_ = 0;                      // chi insegue: scarto laterale e direzione, con un poco di ritardo
     Immagine cofano_;                                          // quello che si vede oltre il parabrezza, dal posto di guida
     float dado_ = 0, vdado_ = 0;                               // i dadi appesi: un pendolo mosso dall'accelerazione
@@ -264,7 +265,7 @@ std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id);
 std::size_t fogli_in_memoria();                                // quante auto ci sono adesso fra quelle guardate, chiunque le tenga
 std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id);
 // Dal colore di listino alle tinte degli sprite: riempie il banco di vernice e ridipinge le seconde tinte. Lancia std::runtime_error se il colore non c'è
-Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste = {});
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste, int cerchi);   // cerchi: il disegno montato
 
 // Le due fasce delle viste esterne, come in gioco/: sopra il percorso e il rivale, sotto velocità, giri, livelli e messaggi
 inline constexpr int FASCIA_ALTA = 36, FASCIA_BASSA = 436;

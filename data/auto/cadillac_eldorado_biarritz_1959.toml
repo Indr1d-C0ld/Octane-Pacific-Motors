@@ -1,0 +1,133 @@
+[auto]
+nome = "Eldorado Biarritz"
+marca = "Cadillac"
+allestimento = "V8 390 «Q» a tre doppio corpo, Hydra-Matic a quattro marce, ponte 3,21, sospensioni ad aria"
+anno = 1959
+indice = 110
+
+[motore]
+sigla = "V8 390 Tri-Power"
+cilindrata_cc = 6384
+cilindri = 8
+compressione = 10.5
+potenza_hp = 345
+potenza_giri = 4800
+coppia_lbft = 435
+coppia_giri = 3400
+resa = 0.65
+inerzia_kgm2 = 0.32
+minimo_giri = 450
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [3.9666, 2.5532, 1.5536, 1.0]
+retromarcia = 3.74
+ponte = 3.21
+rendimento = 0.92
+tempo_cambiata_s = 0.55
+stallo_giri = 1950
+moltiplicazione = 1
+cambiate_giri = [4600, 4600, 4600]
+
+[telaio]
+massa_kg = 2362
+ripartizione_ant = 0.516
+passo_mm = 3302
+carreggiata_ant_mm = 1549
+carreggiata_post_mm = 1549
+baricentro_mm = 565
+lunghezza_mm = 5715
+larghezza_mm = 2037
+altezza_mm = 1395
+sbalzo_ant_mm = 876
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 10.5
+barra_n_mm = 4.5
+compressione_ns_m = 1150
+estensione_ns_m = 2700
+corsa_mm = 100
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.20
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 13.1
+compressione_ns_m = 1100
+estensione_ns_m = 2500
+corsa_mm = 108
+centro_rollio_mm = 330
+antiaffondamento = 0.40
+sterzata_rollio = 0.03
+
+[gomme]
+misura = "8.20-15"
+tipo = "tele incrociate"
+raggio_mm = 361
+carico_nominale_n = 7000
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0115
+rigidezza_n_mm = 210
+massa_ruota_kg = 27
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.86
+ripartizione_ant = 0.56
+massa_ant_kg = 12
+massa_post_kg = 12
+
+[aerodinamica]
+cx = 0.45
+area_m2 = 2.30
+portanza_ant = 0.13
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 18.9
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 79.5
+acqua_l = 18.2
+termostato_c = 74
+ebollizione_c = 119
+olio_minimo_bar = 1.0
+olio_valvola_bar = 2.4
+
+[fonti]
+motore = "A 390 pollici cubi (4,000 x 3,875), 10,5:1, 345 hp SAE lordi a 4.800 giri e 435 libbre-piede a 3.400 con tre Rochester doppio corpo, di serie sulle Eldorado: questionario AMA Cadillac 1959, pagine 1, 2 e 6, https://over-drive-magazine.com/wp-content/uploads/2023/08/1959-Cadillac-AMA-Specifications-1-28.pdf . La pagina di Over-Drive scrive 405 libbre-piede: è la coppia del 365 del 1958 (Motor Trend, gennaio 1958)"
+"motore.resa" = "C quella dell'Imperial 1961, tarata su Car Life: auto di lusso piena di accessori, tabella di FORMATO.md. Non tarata qui: nessuna prova d'epoca di questa auto"
+"motore.inerzia_kgm2" = "C stima, come l'Imperial"
+"motore.minimo_giri" = "A 450 giri con la marcia inserita: questionario AMA 1959, pagina 2"
+"motore.massimo_giri" = "C stima: punterie idrauliche, una molla sola per valvola, alzata 0,451 pollici (A, pagina 5)"
+trasmissione = "A Hydra-Matic con giunto idraulico, 3,9666 / 2,5532 / 1,5536 / 1, retromarcia 3,74; ponte 3,21 (45/14) di serie sulle Eldorado, 2,94 a richiesta: questionario AMA 1959, pagine 1, 13 e 14. Over-Drive scrive 2,2553 in seconda: due cifre scambiate"
+"trasmissione.cambiate_giri" = "A la quarta entra a tutto gas fra 76 e 81 miglia/h (questionario AMA 1959, pagina 13), che con 709 giri per miglio fanno circa 4.600 giri. C le altre due, messe allo stesso regime"
+"trasmissione.rendimento" = "C come le Hydra-Matic delle Oldsmobile, tarato sulla 88 del 1949"
+"trasmissione.tempo_cambiata_s" = "C stima: mezzo decimo più lenta di quella del 1952, perché il secondo giunto si riempie e si vuota per addolcire i passaggi"
+"trasmissione.stallo_giri" = "C ricavato: i 1.660 giri della Super 88 del 1952 per la radice del rapporto fra le coppie farebbero 2.060; il giunto grande del 1956 lega un po' prima"
+telaio = "A passo 130, carreggiate 61 e 61, lunghezza 225,0, larghezza 80,2, altezza 54,9 carica e a vuoto (è l'aria che tiene il livello), sbalzo davanti 34,5 e dietro 60,5 pollici: questionario AMA 1959, pagine 1 e 21-23"
+"telaio.massa_kg" = "A 5.207 libbre in ordine di marcia, 2.688 davanti e 2.519 dietro, scritte a mano e sbiadite: la somma torna solo così. Questionario AMA 1959, pagina 26. Di spedizione erano 5.060 (B, tabella di produzione di Over-Drive)"
+"telaio.ripartizione_ant" = "A dalle due pesate della pagina 26"
+"telaio.baricentro_mm" = "C stima: poco sotto l'Imperial, che ha il tetto di lamiera"
+sospensioni_ant = "A ruote indipendenti, molle ad aria a soffietto da 60 libbre/pollice, barra da 3/4 di pollice, una valvola di livello davanti e due dietro, compressore Delco a due cilindri: questionario AMA 1959, supplemento alla pagina 16 e pagina 17. C barra, smorzatori, corse e centri di rollio stimati"
+sospensioni_post = "A ponte rigido con quattro bracci, molle ad aria da 75 libbre/pollice, nessuna barra: questionario AMA 1959, pagine 16 e 18. Le elicoidali della decappottabile facevano 116 davanti e 141 dietro. C il resto, stimato"
+gomme = "C coefficienti stimati, comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "A 8.20 x 15 a quattro tele con la fascia bianca: questionario AMA 1959, pagine 1 e 15"
+"gomme.raggio_mm" = "A 709 giri per miglio a 30 miglia/h, cioè 361 millimetri di raggio di rotolamento: questionario AMA 1959, pagina 15"
+"gomme.rotolamento" = "C come l'Imperial, che ha la stessa misura e la resistenza misurata da Car Life"
+freni = "A tamburi duo-servo da 12 pollici con servofreno a depressione, 210,3 pollici quadrati: questionario AMA 1959, pagina 15. C decelerazione e masse stimate"
+"freni.ripartizione_ant" = "C ricavata dai cilindretti, 1,12 pollici davanti e 1 dietro (A, pagina 15): i ceppi sono uguali"
+aerodinamica = "C area 0,81 per larghezza per altezza; Cx come l'Imperial, dove viene dalla resistenza misurata da Car Life; portanze stimate"
+sterzo = "A servosterzo Saginaw di serie, 18,9 a 1 in tutto, 3,7 giri da un estremo all'altro: questionario AMA 1959, pagina 17"
+"sterzo.angolo_massimo_gradi" = "C ricavato dal diametro di volta fra marciapiedi, 46-48 piedi (A, stessa pagina)"
+liquidi = "A 21 galloni di benzina, 19,25 quarti d'acqua con il riscaldatore, termostato a 163-168 °F, tappo da 12-15 libbre, 30-35 libbre d'olio a 30 miglia/h: questionario AMA 1959, pagine 6 e 7. C la pressione al minimo e i 119 °C, calcolati dal tappo"
+prove = "C nessuna prova d'epoca di una Cadillac del 1959 letta con rivista e condizioni, quindi nessuna sezione [prove]. In rete, senza dire chi misurò, da 10,2 a 10,4 s da 0 a 60 e 17,5-17,6 s sul quarto: sono calcoli di automobile-catalog.com. Confronto indiretto: la Coupe de Ville del 1958, 310 hp, fece 3,9 s fino a 30, 7,4 fino a 45 e 11,7 fino a 60 miglia/h sotto una pioggia fredda (A, Motor Trend, gennaio 1958, p. 26)"

@@ -236,7 +236,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 53]
+soglie = [1, 4, 8, 59]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -339,7 +339,7 @@ id = "passo_cordata"
 categoria = "montagna"
 conta = "passo_vinte:*"
 nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
-soglie = [3, 8, 18, 53]
+soglie = [3, 8, 18, 59]
 testo = "Batti {n} rivali diversi sul Passo."
 
 [[serie]]
@@ -347,7 +347,7 @@ id = "passo_arca"
 categoria = "montagna"
 conta = "modelli:passo_corse:1"
 nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
-soglie = [2, 6, 15, 52]
+soglie = [2, 6, 15, 58]
 testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
 
 [[serie]]
@@ -451,7 +451,7 @@ id = "collina_compagnia"
 categoria = "montagna"
 conta = "collina_vinte:*"
 nomi = ["Tre intorno al falò", "Mezza squadra", "Turno di notte al completo", "Tutti giù dalla collina"]
-soglie = [3, 8, 18, 53]
+soglie = [3, 8, 18, 59]
 testo = "Batti {n} rivali diversi sulla Collina."
 
 [[serie]]
@@ -459,7 +459,7 @@ id = "collina_modelli"
 categoria = "montagna"
 conta = "modelli:collina_corse:1"
 nomi = ["Due al parcheggio", "Mezza dozzina di cofani", "Concessionaria con vista", "Tutta la rimessa in cima"]
-soglie = [2, 6, 15, 52]
+soglie = [2, 6, 15, 58]
 testo = "Fai almeno una corsa sulla Collina con {n} modelli diversi."
 
 [[serie]]
@@ -1045,6 +1045,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti Amos {n} volte."
 uno = "Batti Amos, il guardiacaccia in pensione."
 
+[[serie]]
+id = "maggie"
+categoria = "rivali"
+conta = "vinte:maggie"
+nomi = ["Una pesca al volo", "Mezza cassetta", "Il banco è chiuso", "Raccolto intero"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Maggie {n} volte."
+uno = "Batti Maggie, che coltiva pesche e le consegna di persona."
+
+[[serie]]
+id = "sunny"
+categoria = "rivali"
+conta = "vinte:sunny"
+nomi = ["Acqua alle ginocchia", "Serie da tre", "Alta marea", "L'onda dell'anno"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Sunny {n} volte."
+uno = "Batti Sunny, che fa tavole da surf e non porta le scarpe."
+
+[[serie]]
+id = "stubby"
+categoria = "rivali"
+conta = "vinte:stubby"
+nomi = ["Sveglia, c'è un cliente", "Pieno e olio", "Fuori orario", "Il furgone è tuo"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Stubby {n} volte."
+uno = "Batti Stubby, il benzinaio che dorme a bordo pista."
+
+[[serie]]
+id = "sol"
+categoria = "rivali"
+conta = "vinte:sol"
+nomi = ["Primo cartellino", "Pegno scaduto", "Tre palle d'oro", "Il banco trema"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Sol {n} volte."
+uno = "Batti Sol, che presta soldi su pegno."
+
+[[serie]]
+id = "nigel"
+categoria = "rivali"
+conta = "vinte:nigel"
+nomi = ["Eclissi parziale", "Orbita chiusa", "Tè freddo", "Magnitudine negativa"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Nigel {n} volte."
+uno = "Batti Nigel, il professore inglese."
+
+[[serie]]
+id = "eugene"
+categoria = "rivali"
+conta = "vinte:eugene"
+nomi = ["Sufficiente", "Discreto, con riserva", "Dieci e gesso", "La cattedra è tua"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Eugene {n} volte."
+uno = "Batti Eugene, che insegna fisica al liceo serale."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -1076,7 +1130,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 10, 52]
+soglie = [1, 3, 10, 58]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -1230,7 +1284,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 12, 52]
+soglie = [2, 5, 12, 58]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -3111,6 +3165,264 @@ conta = "ford_bronco_1966|guadagno_max"
 soglia = 400
 testo = "Guadagna 400 dollari rivendendo una Bronco: basta non dire dov'era la capra."
 
+# ---------------------------------------------------------------- Chevrolet 3100 del 1953
+
+[[serie]]
+id = "pickup_quarto"
+categoria = "marche"
+conta = "chevrolet_3100_1953|quarto_min"
+sotto = true
+nomi = ["Prima delle otto", "Frutta fresca", "Mercato di Oakland", "Primizia"]
+soglie = [20.0, 18.0, 16.2, 14.6]
+testo = "Copri i 400 metri in meno di {n} secondi con il pick-up 3100."
+
+[[serie]]
+id = "pickup_stile"
+categoria = "marche"
+conta = "chevrolet_3100_1953|stile_max"
+nomi = ["Lavato col tubo", "Insegna nuova", "Da fiera di contea", "Primo premio, davanti al maiale"]
+soglie = [3, 6, 9, 12]
+testo = "Porta il 3100 ad avere {n} voci di stile cambiate insieme."
+
+[[impresa]]
+id = "pickup_pesche"
+categoria = "marche"
+nome = "Le pesche intere"
+conta = "chevrolet_3100_1953|km_litoranea"
+soglia = 60
+testo = "Porta il 3100 per 60 km sulla Litoranea: chi compra le pesche guarda anche le ammaccature."
+
+[[impresa]]
+id = "pickup_banco"
+categoria = "marche"
+nome = "La cinghia della trebbia"
+conta = "chevrolet_3100_1953|banco_cv_max"
+soglia = 250
+testo = "Tira fuori 250 CV al banco dal 3100. La trebbiatrice, nel capannone accanto, rivuole la sua cinghia."
+
+[[impresa]]
+id = "pickup_affare"
+categoria = "marche"
+nome = "Il cavallo era già venduto"
+conta = "chevrolet_3100_1953|guadagno_max"
+soglia = 300
+testo = "Guadagna 300 dollari rivendendo un 3100: l'odore di benzina in cabina, spiega, è di serie."
+
+# ---------------------------------------------------------------- Ford Super De Luxe Station Wagon del 1948
+
+[[serie]]
+id = "woodie_costa"
+categoria = "marche"
+conta = "ford_super_deluxe_woodie_1948|km_litoranea"
+nomi = ["Prima dell'alba", "Bassa marea", "Da Rincon a San Onofre", "L'estate non finisce"]
+soglie = [15, 60, 180, 450]
+testo = "Percorri {n} km di Litoranea con la giardiniera del '48: l'onda buona è sempre alla spiaggia dopo."
+
+[[serie]]
+id = "woodie_quarto"
+categoria = "marche"
+conta = "ford_super_deluxe_woodie_1948|quarto_min"
+sotto = true
+nomi = ["Mobile d'epoca", "Armadio in discesa", "Credenza volante", "Legno da ardere"]
+soglie = [19.5, 17.5, 15.7, 14.2]
+testo = "Copri i 400 metri in meno di {n} secondi con la giardiniera di legno."
+
+[[impresa]]
+id = "woodie_cavalli"
+categoria = "marche"
+nome = "Un cavallo per chiodo"
+conta = "ford_super_deluxe_woodie_1948|banco_cv_max"
+soglia = 200
+testo = "Porta la giardiniera del '48 a 200 CV al banco: più di quanti sono i pezzi di legno."
+
+[[impresa]]
+id = "woodie_stile"
+categoria = "marche"
+nome = "Falegnameria aperta"
+conta = "ford_super_deluxe_woodie_1948|stile_max"
+soglia = 9
+testo = "Porta la giardiniera del '48 ad avere 9 voci di stile cambiate insieme, legno compreso."
+
+[[impresa]]
+id = "woodie_restauro"
+categoria = "marche"
+nome = "L'unghia affonda"
+conta = "ford_super_deluxe_woodie_1948|difetti_riparati"
+soglia = 4
+testo = "Ripara 4 difetti della giardiniera del '48: il quinto, di solito, è sotto il quarto."
+
+# ---------------------------------------------------------------- Willys Americar del 1941
+
+[[serie]]
+id = "willys_velocita"
+categoria = "marche"
+conta = "willys_americar_1941|kmh_max"
+nomi = ["Uova intere", "Uova sbattute", "Frittata", "Omelette in orbita"]
+soglie = [120, 160, 200, 240]
+testo = "Raggiungi i {n} km/h con la Willys: di serie si ferma a 121, in discesa, pregando."
+
+[[serie]]
+id = "willys_banco"
+categoria = "marche"
+conta = "willys_americar_1941|banco_cv_max"
+nomi = ["Il doppio non basta", "Rocket di provincia", "Scuola di chimica", "Dieci volte tanto"]
+soglie = [110, 250, 400, 560]
+testo = "Tira fuori {n} CV al banco dalla Willys: a Toledo ne avevano messi 63, lordi."
+
+[[impresa]]
+id = "willys_ruote"
+categoria = "marche"
+nome = "Le ruote in aria"
+conta = "willys_americar_1941|quarto_min"
+sotto = true
+soglia = 12
+testo = "Copri i 400 metri in meno di 12 secondi con la Willys: di serie ce ne metteva ventidue."
+
+[[impresa]]
+id = "willys_candy"
+categoria = "marche"
+nome = "Rosso caramella"
+conta = "willys_americar_1941|verniciature"
+soglia = 3
+testo = "Rivernicia 3 volte la Willys: il rosso candy vuole una mano d'oro sotto, e una scusa per ogni ripensamento."
+
+[[impresa]]
+id = "willys_uova"
+categoria = "marche"
+nome = "Una settimana di uova"
+conta = "willys_americar_1941|km"
+soglia = 150
+testo = "Percorri 150 km con la Willys: prima di volare, per ventotto anni, ha portato la spesa."
+
+# ---------------------------------------------------------------- Cadillac Eldorado Biarritz del 1959
+
+[[serie]]
+id = "biarritz_litoranea"
+categoria = "marche"
+conta = "cadillac_eldorado_biarritz_1959|km_litoranea"
+nomi = ["Cappello in mano", "Vento sul divano", "Sei in vacanza", "Capote arrugginita"]
+soglie = [10, 50, 200, 500]
+testo = "Percorri {n} km di Litoranea con la Biarritz: è fatta per essere guardata passare."
+
+[[serie]]
+id = "biarritz_quarto"
+categoria = "marche"
+conta = "cadillac_eldorado_biarritz_1959|quarto_min"
+sotto = true
+nomi = ["Passo di danza", "Tre carburatori", "Due tonnellate in fuga", "Razzo da salotto"]
+soglie = [16.4, 15.4, 14.4, 13.4]
+testo = "Copri i 400 metri in meno di {n} secondi con la Biarritz."
+
+[[impresa]]
+id = "biarritz_cavalli"
+categoria = "marche"
+nome = "Metro di paragone"
+conta = "cadillac_eldorado_biarritz_1959|banco_cv_max"
+soglia = 480
+testo = "Porta la Biarritz a 480 CV al banco: senza un compressore non ci si arriva."
+
+[[impresa]]
+id = "biarritz_stile"
+categoria = "marche"
+nome = "Più di così"
+conta = "cadillac_eldorado_biarritz_1959|stile_max"
+soglia = 9
+testo = "Monta 9 voci di stile insieme sulla Biarritz: qualcuno diceva che non ne aveva bisogno."
+
+[[impresa]]
+id = "biarritz_pegno"
+categoria = "marche"
+nome = "Novanta giorni"
+conta = "cadillac_eldorado_biarritz_1959|guadagno_max"
+soglia = 400
+testo = "Guadagna 400 dollari rivendendo una Biarritz: comprata seduta, venduta in piedi."
+
+# ---------------------------------------------------------------- Jaguar E-Type del 1963
+
+[[serie]]
+id = "etype_velocita"
+categoria = "marche"
+conta = "jaguar_e_type_1963|kmh_max"
+nomi = ["Fuori città", "Senza limiti di contea", "Gomme da stampa", "Le centocinquanta vere"]
+soglie = [170, 200, 220, 241]
+testo = "Raggiungi i {n} km/h con la E-Type: le 150 miglia della pubblicità sono 241."
+
+[[serie]]
+id = "etype_quarto"
+categoria = "marche"
+conta = "jaguar_e_type_1963|quarto_min"
+sotto = true
+nomi = ["Prima che canta", "Tre campane", "Bocca spalancata", "Testa d'alluminio"]
+soglie = [15, 14.4, 13.5, 12.7]
+testo = "Copri i 400 metri in meno di {n} secondi con la E-Type."
+
+[[serie]]
+id = "etype_stile"
+categoria = "marche"
+conta = "jaguar_e_type_1963|stile_max"
+nomi = ["Un filo d'oro", "Sarto di Savile Row", "Concorso d'eleganza", "Esposta al museo"]
+soglie = [3, 6, 9, 12]
+testo = "Porta la E-Type ad avere {n} voci di stile cambiate insieme."
+
+[[impresa]]
+id = "etype_banco"
+categoria = "marche"
+nome = "Finalmente 265"
+conta = "jaguar_e_type_1963|banco_cv_max"
+soglia = 265
+testo = "Leggi al banco 265 CV veri sulla E-Type: quelli del listino erano misurati con ottimismo."
+
+[[impresa]]
+id = "etype_uscite"
+categoria = "marche"
+nome = "Si accende anche di notte"
+conta = "jaguar_e_type_1963|uscite_strada"
+soglia = 50
+testo = "Esci in strada 50 volte con la E-Type: ogni volta si è accesa anche la luce."
+
+# ---------------------------------------------------------------- Chevrolet Corvair Corsa del 1965
+
+[[serie]]
+id = "corvair_quarto"
+categoria = "marche"
+conta = "chevrolet_corvair_corsa_1965|quarto_min"
+sotto = true
+nomi = ["Turbina addormentata", "Turbina sveglia", "Dieci libbre piene", "Soffio lungo"]
+soglie = [17.2, 16.2, 15, 14]
+testo = "Copri i 400 metri in meno di {n} secondi con la Corvair."
+
+[[impresa]]
+id = "corvair_carico"
+categoria = "marche"
+nome = "Trasferimento di carico"
+conta = "chevrolet_corvair_corsa_1965|passo_vinte"
+soglia = 5
+testo = "Vinci 5 corse sul Passo con la Corvair: in salita il peso va dietro, e dietro c'è già il motore."
+
+[[impresa]]
+id = "corvair_centottanta"
+categoria = "marche"
+nome = "Centottanta, stavolta davvero"
+conta = "chevrolet_corvair_corsa_1965|banco_cv_max"
+soglia = 180
+testo = "Tira fuori 180 CV al banco dalla Corvair: quelli del listino, ma contati dopo la ventola."
+
+[[impresa]]
+id = "corvair_coda"
+categoria = "marche"
+nome = "Vestita a festa"
+conta = "chevrolet_corvair_corsa_1965|stile_max"
+soglia = 7
+testo = "Cambia 7 voci d'aspetto della Corvair, pannello di coda compreso o no."
+
+[[impresa]]
+id = "corvair_cinghia"
+categoria = "marche"
+nome = "La cinghia di scorta"
+conta = "chevrolet_corvair_corsa_1965|km"
+soglia = 500
+testo = "Percorri 500 km con la Corvair: quanti ne fece lo studente che la vendeva per partire soldato."
+
 # ---------------------------------------------------------------- imprese
 
 [[impresa]]
@@ -3666,7 +3978,7 @@ id = "canale_battuti"
 categoria = "canale"
 conta = "acquedotto_vinte:*"
 nomi = ["Cinque nomi sul cemento", "Dodici graffiti", "Il muro è pieno", "Tutta la città qui sotto"]
-soglie = [5, 12, 22, 53]
+soglie = [5, 12, 22, 59]
 testo = "Batti {n} rivali diversi all'Acquedotto."
 
 [[serie]]
@@ -3692,7 +4004,7 @@ id = "canale_modelli"
 categoria = "canale"
 conta = "modelli:acquedotto_corse:1"
 nomi = ["Due nel letto asciutto", "Sei sotto l'arco", "Sfilata di piena", "Tutta la rimessa a mollo"]
-soglie = [2, 6, 15, 52]
+soglie = [2, 6, 15, 58]
 testo = "Fai almeno una corsa all'Acquedotto con {n} modelli diversi."
 
 [[impresa]]
@@ -3912,7 +4224,7 @@ id = "vetta_battuti"
 categoria = "vetta"
 conta = "alto_vinte:*"
 nomi = ["Cinque firme sul libro", "Dodici guidoni", "Il palo dei cartelli", "Scolpiti nella montagna"]
-soglie = [5, 12, 22, 53]
+soglie = [5, 12, 22, 59]
 testo = "Batti {n} rivali diversi sul Passo Alto."
 
 [[serie]]
@@ -3938,7 +4250,7 @@ id = "vetta_modelli"
 categoria = "vetta"
 conta = "modelli:alto_corse:1"
 nomi = ["Due in cordata", "Sei al rifugio", "Carovana d'inverno", "Tutta la rimessa sotto la neve"]
-soglie = [2, 6, 15, 52]
+soglie = [2, 6, 15, 58]
 testo = "Fai almeno una corsa sul Passo Alto con {n} modelli diversi."
 
 [[impresa]]

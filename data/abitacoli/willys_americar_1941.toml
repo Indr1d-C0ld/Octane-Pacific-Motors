@@ -1,0 +1,79 @@
+# Posto di guida della Willys Americar coupé 1941, modello 441. Misure in pixel della tela, 960 × 540.
+# Gli strumenti stanno in un quadro orizzontale al centro della plancia, con un cassetto per parte (B, autorestorer.com): si guida con gli occhi che scappano a destra.
+# Un tachimetro e quattro indicatori: benzina, olio, acqua, amperometro. Contagiri e orologio non c'erano: qui un minuto valeva poco e i giri si sentivano.
+# Plancia di lamiera del colore dell'auto, leva al piantone (B, consumerguide.com), volante nero a tre razze, abitacolo stretto. Parabrezza in due lastre piane. Proporzioni a memoria: grado C.
+sguardo = [440, 194, 602]
+occhio = [0.00, 0.0, -0.05]
+specchio = [560, 62, 104, 27]
+plancia = "vernice"
+sopra = 352
+sotto = 464
+gruppo = [536, 362, 262, 84]
+gruppo_materia = "alluminio"
+cassetto = [820, 374, 122, 62]
+scritta = "WILLYS"
+leva = [470, 474]
+statuina_x = 700
+
+[volante]
+x = 330
+y = 520
+r = 206
+spessore = 8
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "nero"
+clacson = false
+stemma = "W"
+
+[[vetro]]   # parabrezza, lastra sinistra
+punti = [[210, 78, 22], [592, 64, 6], [596, 340, 6], [178, 344, 16]]
+cornice = "nero"
+spessore = 7
+
+[[vetro]]   # lastra destra
+punti = [[626, 64, 6], [934, 76, 22], [962, 344, 16], [630, 340, 6]]
+cornice = "nero"
+spessore = 7
+
+[[vetro]]   # il cristallo della porta, tutto intero: niente deflettore sulla Speedway
+punti = [[-20, 78], [120, 88, 20], [140, 350, 10], [-20, 398]]
+cornice = "vernice"
+spessore = 8
+
+[[strumento]]
+tipo = "velocita"
+x = 667
+y = 404
+r = 37
+massimo = 90
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "benzina"
+x = 563
+y = 404
+r = 18
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "olio"
+x = 607
+y = 404
+r = 18
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "acqua"
+x = 727
+y = 404
+r = 18
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "ampere"
+x = 771
+y = 404
+r = 18
+fondo = "chiaro"

@@ -73,7 +73,7 @@ void Garage::rivernicia() {
     const auto& m = auto_().tipo->modello;
     std::string c = auto_().colore;
     if (stanza_ == Stanza::officina && guarda(Genere::vernice)) c = m.colori[static_cast<std::size_t>(variante_)].first;
-    tinte_ = tinte_auto(palette_, m, c, VERNICE_A, auto_().veste(stile_visto()));
+    tinte_ = tinte_auto(palette_, m, c, VERNICE_A, auto_().veste(stile_visto()), cerchi(auto_().tipo->catalogo, visto(), stile_visto()));
     const Tinte spento = palette_.ombra(0.30);
     for (std::size_t i = 0; i < 256; ++i) riflesso_[i] = spento[i];
 }
@@ -284,7 +284,7 @@ void Garage::aiuto(Tela& t, const std::string& s) {
 
 int Garage::a_terra(int y, int gradino, float gradi, int fondo) const {
     const auto s = sprite_->scegli(false, gradi, scala_sprite::misura(gradino));
-    int sotto = 0;
+    int sotto = s.vista->scocca.h - s.vista->scocca.ay;      // di solito comanda la ruota; dietro a un'ammiraglia con la coda lunga, il paraurti
     const auto& ruote = s.vista->ruote();
     for (std::size_t i = 1; i < ruote.size(); ++i) sotto = std::max(sotto, ruote[i].h - ruote[i].ay);   // la prima è l'ombra, che può uscire
     return std::min(y, fondo - sotto);
@@ -362,7 +362,7 @@ void Garage::disegna_piazzale(Tela& t) {
         const auto foglio = fogli_di(x.tipo->id);
         const float misura = scala_sprite::misura(0) * 0.35f;
         const auto v = foglio->scegli(false, 90, misura);
-        const Tinte sue = tinte_auto(palette_, x.tipo->modello, x.colore, VERNICE_B, x.veste(x.stile));
+        const Tinte sue = tinte_auto(palette_, x.tipo->modello, x.colore, VERNICE_B, x.veste(x.stile), x.ruote());
         Posa_sprite p;
         p.x = static_cast<float>(W - 14) - static_cast<float>(x.tipo->scheda.telaio.lunghezza) * misura / 2, p.y = SCENA + 264, p.scala = misura / v.misura;
         incolla(t, *v.foglio, v.vista->ruote(x.ruote()), p, sue, ombra_), incolla(t, *v.foglio, v.vista->cassa(false, x.capote()), p, sue, ombra_);
@@ -518,8 +518,11 @@ void Garage::disegna_banco(Tela& t) {
         const Rettangolo q{18 + i * larga, 404, larga - 6, 30};
         t.rettangolo_pieno(q.x, q.y, q.w, q.h, i == qui ? tinta::BOTTIGLIA : tinta::NOTTE), t.cornice(q.x, q.y, q.w, q.h, i == qui ? tinta::TURCHESE : tinta::FUMO);
         std::uint8_t tono = 0;
-        const std::string come = lettura(x, e.montati, scatto, tono);
+        std::string come = lettura(x, e.montati, scatto, tono);
         const int dopo = piccolo_.disegna(t, q.x + 8, q.y + 6, x.nome, i == qui ? tinta::AVORIO : tinta::GRIGIO);
+        const int posto = q.x + q.w - 16 - (dopo + 8 + piccolo_.misura(x.scritto(scatto)));   // con tre registri in fila certi nomi non lasciano spazio: prima si perde il giudizio, poi la percentuale
+        if (piccolo_.misura(come) > posto) come = come.starts_with("UN PELO ") ? come.substr(8) : come.starts_with("TROPPO ") ? come.substr(7) : come;
+        if (piccolo_.misura(come) > posto) come = come.substr(0, come.find("  "));
         piccolo_.disegna(t, dopo + 8, q.y + 6, x.scritto(scatto), tinta::SABBIA), piccolo_.disegna(t, q.x + q.w - 8, q.y + 6, come, tono, Allinea::destra);
         cursore(t, x, scatto, q.x + 10, q.x + q.w - 12, q.y + 24);
         zona(q, [this, i] { registro_ = i; });

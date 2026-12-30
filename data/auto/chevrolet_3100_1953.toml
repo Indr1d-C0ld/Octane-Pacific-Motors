@@ -1,0 +1,134 @@
+[auto]
+nome = "3100 Pickup"
+marca = "Chevrolet"
+allestimento = "mezza tonnellata a cassone corto, cabina standard, 216 Thriftmaster, tre marce al piantone, ponte 4,11"
+anno = 1953
+indice = 107
+
+[motore]
+sigla = "Sei 216 Thriftmaster"
+cilindrata_cc = 3548
+cilindri = 6
+compressione = 6.6
+potenza_hp = 92
+potenza_giri = 3400
+coppia_lbft = 176
+coppia_giri = 1500
+resa = 0.92
+inerzia_kgm2 = 0.32
+minimo_giri = 475
+massimo_giri = 4100
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.94, 1.68, 1.00]
+retromarcia = 2.94
+ponte = 4.11
+rendimento = 0.90
+tempo_cambiata_s = 0.80
+frizione_nm = 300
+
+[telaio]
+massa_kg = 1491
+ripartizione_ant = 0.57
+passo_mm = 2946
+carreggiata_ant_mm = 1448
+carreggiata_post_mm = 1492
+baricentro_mm = 690
+lunghezza_mm = 4859
+larghezza_mm = 1830
+altezza_mm = 1880
+sbalzo_ant_mm = 762
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 29
+compressione_ns_m = 1000
+estensione_ns_m = 2150
+corsa_mm = 80
+centro_rollio_mm = 420
+cedevolezza_gradi_kn = 0.22
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 34
+compressione_ns_m = 950
+estensione_ns_m = 2000
+corsa_mm = 115
+centro_rollio_mm = 460
+antiaffondamento = 0.30
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.00-16"
+tipo = "tele incrociate a sei tele"
+raggio_mm = 349
+carico_nominale_n = 5300
+aderenza = 0.78
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0135
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.74
+ripartizione_ant = 0.57
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.59
+area_m2 = 2.65
+portanza_ant = 0.08
+portanza_post = 0.06
+
+[sterzo]
+rapporto = 23
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 68
+acqua_l = 14.2
+termostato_c = 62
+ebollizione_c = 107
+olio_minimo_bar = 0.35
+olio_valvola_bar = 1.0
+
+[fonti]
+motore = "B 92 hp lordi (85 netti) e 176 libbre-piede da 1.000 a 2.000 giri, unico motore delle 3100, 3600 e 3800 del 1953: https://classiccars.com/listings/view/2146008/1953-chevrolet-3100-for-sale-in-morgantown-pennsylvania-19543 . Potenza a 3.400 giri: https://www.conceptcarz.com/w21364/chevrolet-model-3100.aspx . Il 1953 è l'ultimo anno del 216: https://en.wikipedia.org/wiki/Chevrolet_Advance_Design ; il 235 che conceptcarz dà al 3100 del 1953 è un errore"
+"motore.compressione" = "B 6,6 a 1, alesaggio e corsa 3 1/2 per 3 3/4 pollici: https://itstillruns.com/1953-chevy-truck-specs-7489952.html ; gli stessi del 216 delle berline (A, Chevrolet 1949 Specifications)"
+"motore.coppia_giri" = "B la fabbrica la dà piatta da 1.000 a 2.000 giri; la scheda vuole un numero solo e prende il centro"
+"motore.resa" = "B 85 hp netti su 92 lordi: 0,924. È la stessa resa della Styleline del 1949, che ha lo stesso motore (0,92). Non tarata"
+"motore.inerzia_kgm2" = "C stima: i numeri della Styleline più il volano della frizione da autocarro"
+"motore.minimo_giri" = "B da 450 a 500 giri, come il 216 della berlina del 1949"
+"motore.massimo_giri" = "C stima: la curva di fabbrica del 216 da berlina finisce a 4.200; qui lo stesso motore, governato con più prudenza"
+trasmissione = "B tre marce di serie con la leva al piantone (dal 1948), quattro a richiesta: https://en.wikipedia.org/wiki/Chevrolet_Advance_Design . Rapporti 2,94 / 1,68 / 1 del tre marce Chevrolet, letti nei fogli di fabbrica del 1949 per la berlina (A); che la 3100 li avesse uguali è C"
+"trasmissione.ponte" = "B 4,11 sulle mezze tonnellate dal 1940 al 1953, 3,90 dal 1954: discussioni di stovebolt.com e vccachat.org, lette in riassunto: https://www.stovebolt.com/ubbthreads/ubbthreads.php/topics/830515/weeds"
+"trasmissione.rendimento" = "C 0,90 come la Styleline (A lì): stesso tubo di spinta e stesso tipo di ponte"
+"trasmissione.tempo_cambiata_s" = "C stima: leveraggio al piantone, più lungo di quello della berlina"
+"trasmissione.frizione_nm" = "C stima: disco da autocarro, un po' sopra le 200 libbre-piede dichiarate per la berlina"
+telaio = "B passo 116 pollici, lunghezza 191,3 pollici nel 1953: https://en.wikipedia.org/wiki/Chevrolet_Advance_Design . Le 196,6 di Old Cars Weekly valgono fino al 1952, con il paraurti dietro; sulla nostra non c'è"
+"telaio.massa_kg" = "B 3.286 libbre in ordine di marcia, la più leggera della serie: https://en.wikipedia.org/wiki/Chevrolet_Advance_Design . Torna con le 3.120 di spedizione di Old Cars Weekly più benzina, acqua e olio: https://www.oldcarsweekly.com/features/car-of-the-week-1951-chevrolet-3100-pickup"
+"telaio.ripartizione_ant" = "C stima: motore e cabina davanti, cassone vuoto dietro. Nessuna pesata per asse trovata"
+"telaio.carreggiata_ant_mm" = "B 57,0 davanti e 58,8 pollici dietro: https://www.conceptcarz.com/s11020/chevrolet-3100-pickup.aspx"
+"telaio.larghezza_mm" = "B 1,83 m di larghezza e 1,88 di altezza: https://fastestlaps.com/models/chevrolet-series-3100-pickup"
+"telaio.baricentro_mm" = "C stima, il 37% dell'altezza: cabina alta ma vuota, telaio e ponti in basso"
+"telaio.sbalzo_ant_mm" = "C a occhio, dalle fotografie"
+sospensioni_ant = "C rigidezze, smorzatori e corse stimati; lo smorzamento relativo è quello della Styleline. B lo schema: assale a trave con balestre semiellittiche (https://www.conceptcarz.com/s23573/chevrolet-model-3100.aspx) e ammortizzatori telescopici dal 1950 (https://en.wikipedia.org/wiki/Chevrolet_Advance_Design)"
+sospensioni_post = "C rigidezze, smorzatori e corse stimati: balestre da carico, dure per il poco che portano a vuoto, e ammortizzatori tarati per il carico: lo smorzamento relativo, a vuoto, non scende sotto quello della Styleline. B lo schema: ponte rigido, balestre semiellittiche, tubo di spinta chiuso fino al 1954"
+gomme = "C coefficienti fra quelli della Styleline (0,80) e quelli degli anni Trenta: battistrada da autocarro, mescola dura"
+"gomme.misura" = "B 6.00-16 di serie, 6.50-16 a richiesta: https://www.oldcarsweekly.com/features/car-of-the-week-1951-chevrolet-3100-pickup"
+"gomme.raggio_mm" = "C stima da circa 735 giri per miglio"
+freni = "B Bendix autocentranti sulle mezze tonnellate dal 1951, al posto degli Huck: https://oldchevytrucks.com/blog/2010/02/brake-system-changes ; ceppi da 11 x 2 pollici. Decelerazione, ripartizione e masse stimate, C"
+aerodinamica = "C area 0,77 per larghezza per altezza. Cx e portanze stimati: cabina tonda ma alta, parafanghi staccati e un cassone aperto che fa da paracadute"
+sterzo = "C rapporto stimato. L'angolo viene dai 41 piedi di diametro di sterzata fra i marciapiedi della mezza tonnellata del 1954 (B, letti in riassunto)"
+liquidi = "C 18 galloni a memoria, 15 quarti d'acqua come la berlina. B il serbatoio sta in cabina dietro il sedile, e nel 1953 lo strumento dell'acqua arriva a 220 gradi Fahrenheit per via dei tappi in pressione: https://oldchevytrucks.com/blog/2010/02/advance-design-gauge-cluster/"
+"liquidi.ebollizione_c" = "C calcolata per un tappo da 4 libbre, quello di tutte le Chevrolet del 1953 secondo i ricambisti e i forum di marca: https://classicparts.com/1953-55-1st-series-radiator-cap-4"
+"liquidi.olio_valvola_bar" = "B 14 libbre, il valore di fabbrica del 216 (A sulla Styleline): bielle servite a cucchiaio"
+prove = "C nessuna prova d'epoca trovata, quindi nessuna sezione [prove]. Per confronto resta la Styleline del gioco, stesso motore e quasi lo stesso peso"

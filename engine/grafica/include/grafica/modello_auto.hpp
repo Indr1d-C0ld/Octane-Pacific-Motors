@@ -80,6 +80,8 @@ public:
     bool scoperta = false;                  // ha una capote: i fogli hanno due strati in più, chi guida e la capote alzata
     Rgb capote{200, 184, 150};              // la tela di fabbrica
     std::optional<Rgb> sedili;              // la selleria di fabbrica, se non è scura
+    struct Cassone { float da, a, largo, fondo; };   // x di testa e di coda, mezza larghezza, altezza del pianale: m
+    std::optional<Cassone> cassone;         // un pick-up: dietro la cabina la lamiera è aperta, e si vede il pianale di assi
 
     // Pose predefinite: ferma, dritta, all'assetto di progetto
     AspettoAuto fermo(const Posa& a_terra) const;

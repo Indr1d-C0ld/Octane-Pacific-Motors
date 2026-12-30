@@ -22,12 +22,12 @@ alimentazione = "tre doppio corpo Rochester 2GC"
 
 [auto.trasmissione]
 tipo = "automatico"
-rapporti = [3.97, 2.26, 1.55, 1.0]
+rapporti = [3.97, 2.55, 1.55, 1.0]
 ponte = 3.21
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 5060
+massa_lb = 5207
 passo_in = 130.0
 lunghezza_in = 225.0
 larghezza_in = 80.2
@@ -87,10 +87,10 @@ titolo = "IL CONTO DEL CASINÒ"
 testo = "Porta un cliente dalla città al lago in meno di venti minuti senza mai superare 0,35 g in curva o in frenata, con la capote abbassata."
 
 [auto.fonti]
-tecnica = "B"
+tecnica = "A"
 prove = "C"
 link = ["https://over-drive-magazine.com/2023/08/29/1959-cadillac-fact-sheet", "https://www.supercars.net/blog/1959-cadillac-eldorado-biarritz/"]
-note = "La coppia è data 435 lb-ft a 3400 da una fonte e 405 dalla scheda Over-Drive: tenuta 435. Nessuna prova d'epoca trovata. Massa 5060 lb dal listino per modello."
+note = "In gioco con 2362 kg in ordine di marcia, dal questionario AMA della Cadillac 1959 (A): i 5060 lb erano il peso di spedizione, il 405 della coppia era del 1958. Senza una prova d'epoca, la simulazione può essere troppo svelta di circa un secondo da 0 a 60. La coppia è data 435 lb-ft a 3400 da una fonte e 405 dalla scheda Over-Drive: tenuta 435. Nessuna prova d'epoca trovata. "
 
 [[auto]]
 id = "chevrolet_el_camino_1959"
@@ -1788,7 +1788,7 @@ ponte = 3.31
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2900
+massa_lb = 2716
 passo_in = 96.0
 lunghezza_in = 175.3
 larghezza_in = 65.3
@@ -1800,8 +1800,11 @@ freni = "dischi sulle quattro ruote, posteriori interni"
 sospensioni = "barre di torsione davanti, ruote posteriori indipendenti a quattro molle, scocca con telaietto tubolare"
 
 [auto.prove]
-da_0_a_60_s = 7.2
-prova_di = "Autocar, 1963 (versione inglese)"
+da_0_a_60_s = 7.4
+prova_di = "riviste americane del 1961, da una raccolta in rete: 0-60 fra 6,4 e 7,4 s, quarto fra 14,6 e 15,2 s"
+quarto_miglio_s = 15.2
+quarto_miglio_mph = 94
+massima_mph = 149
 
 [auto.mercato]
 prezzo_nuovo_usd = 5895
@@ -1855,7 +1858,7 @@ testo = "Sali e scendi dalla strada di montagna in meno di quindici minuti senza
 tecnica = "B"
 prove = "B"
 link = ["https://en.wikipedia.org/wiki/Jaguar_E-Type", "https://www.conceptcarz.com/s1826/Jaguar-XKE-E-Type.aspx", "https://www.motorsportmagazine.com/archive/article/april-1961/35/the-new-38-litre-jaguar-e-type-gt/"]
-note = "Rapporti, ponte, carreggiate, compressione e gomme di memoria (C). Listino $5599-5895 secondo conceptcarz. Peso in altre fonti 2520-2709 lb. Produzione di tutte le coupé 3.8."
+note = "In gioco con 1232 kg in ordine di marcia. La prova di Autocar del 1963 non si è trovata. La massima simulata è 135 miglia orarie contro 149: le auto prestate alla stampa avevano gomme da corsa e condotti rifiniti. Rapporti, ponte, carreggiate, compressione e gomme di memoria (C). Listino $5599-5895 secondo conceptcarz. Peso in altre fonti 2520-2709 lb. Produzione di tutte le coupé 3.8."
 
 [[auto]]
 id = "austin_healey_3000_1962"

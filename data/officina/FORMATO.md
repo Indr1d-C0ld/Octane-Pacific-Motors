@@ -148,7 +148,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 26/12/2026. Quarantotto auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 30/12/2026. Cinquantotto auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -200,6 +200,12 @@ Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 26/12/2026
 | Toronado 1966 | 250 → 472 | 2114 → 1931 | 9,8 → 5,7 | 16,67 → 13,38 | 138 → 176 | 200 → 253 | 51,0 → 47,2 | 0,69 → 0,84 |
 | Jetfire 1962 | 157 → 367 | 1297 → 1173 | 9,9 → 4,7 | 16,80 → 12,63 | 134 → 184 | 174 → 258 | 49,4 → 45,6 | 0,68 → 0,83 |
 | Bronco Wagon 1966 | 152 → 357 | 1547 → 1405 | 11,8 → 5,6 | 18,11 → 13,32 | 117 → 162 | 163 → 222 | 57,6 → 52,8 | 0,67 → 0,83 |
+| Chevrolet 3100 1953 | 86 → 337 | 1491 → 1482 | 21,2 → 6,1 | 21,25 → 13,94 | 101 → 162 | 125 → 201 | 61,4 → 52,6 | 0,62 → 0,77 |
+| Giardiniera Ford 1948 | 91 → 352 | 1669 → 1485 | 21,3 → 5,6 | 21,10 → 13,54 | 100 → 163 | 138 → 206 | 52,1 → 49,2 | 0,65 → 0,89 |
+| Willys Americar 1941 | 57 → 486 | 1020 → 1054 | 23,6 → 3,7 | 21,94 → 11,35 | 98 → 198 | 121 → 267 | 60,7 → 41,2 | 0,62 → 0,96 |
+| Eldorado Biarritz 1959 | 227 → 562 | 2362 → 2034 | 10,1 → 5,2 | 16,78 → 12,77 | 132 → 184 | 203 → 273 | 51,3 → 43,3 | 0,68 → 0,88 |
+| Jaguar E-Type 3.8 1963 | 220 → 274 | 1232 → 1055 | 7,6 → 5,0 | 15,26 → 12,74 | 154 → 178 | 217 → 241 | 44,0 → 41,1 | 0,76 → 0,96 |
+| Corvair Corsa 1965 | 117 → 283 | 1162 → 1029 | 11,1 → 5,0 | 17,51 → 12,91 | 126 → 177 | 175 → 255 | 46,3 → 38,7 | 0,70 → 0,88 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

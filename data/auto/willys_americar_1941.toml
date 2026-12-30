@@ -1,0 +1,141 @@
+[auto]
+nome = "Americar Coupe"
+marca = "Willys"
+allestimento = "Modello 441 Speedway, quattro 134 a valvole laterali, tre marce al piantone, ponte ipoide 4,30"
+anno = 1941
+indice = 109
+
+[motore]
+sigla = "Quattro Go-Devil 134"
+cilindrata_cc = 2199
+cilindri = 4
+compressione = 6.48
+potenza_hp = 63
+potenza_giri = 3800
+coppia_lbft = 105
+coppia_giri = 2000
+resa = 0.90
+inerzia_kgm2 = 0.20
+minimo_giri = 600
+massimo_giri = 4400
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.665, 1.564, 1.00]
+retromarcia = 3.554
+ponte = 4.30
+rendimento = 0.90
+tempo_cambiata_s = 0.80
+frizione_nm = 179
+
+[telaio]
+massa_kg = 1020
+ripartizione_ant = 0.515
+passo_mm = 2642
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 590
+lunghezza_mm = 4597
+larghezza_mm = 1730
+altezza_mm = 1690
+sbalzo_ant_mm = 790
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 23
+compressione_ns_m = 700
+estensione_ns_m = 1500
+corsa_mm = 76
+centro_rollio_mm = 430
+cedevolezza_gradi_kn = 0.30
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19
+compressione_ns_m = 600
+estensione_ns_m = 1500
+corsa_mm = 92
+centro_rollio_mm = 330
+antiaffondamento = 0.22
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "5.50-16"
+tipo = "tele incrociate a quattro tele, strette"
+raggio_mm = 333
+carico_nominale_n = 4300
+aderenza = 0.75
+quota_laterale = 0.88
+coda = 0.81
+deriva_picco_gradi = 13.0
+scorrimento_picco = 0.15
+sensibilita_carico = 0.14
+rotolamento = 0.0138
+rigidezza_n_mm = 165
+massa_ruota_kg = 17
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.73
+ripartizione_ant = 0.52
+massa_ant_kg = 6
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.54
+area_m2 = 2.05
+portanza_ant = 0.08
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 17.0
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 30.0
+acqua_l = 10.4
+termostato_c = 71
+ebollizione_c = 100
+calore_acqua = 0.32
+radiatore = 0.72
+olio_minimo_bar = 0.7
+olio_valvola_bar = 3.1
+
+[fonti]
+motore = "A alesaggio 3 1/8 e corsa 4 3/8 pollici, 134,2 pollici cubi, compressione 6,48, ordine di scoppio 1-3-4-2: manuale TM 9-803 della jeep, stesso motore, paragrafo 50: https://www.ibiblio.org/hyperwar/USA/ref/TM/pdfs/TM9-803.pdf"
+"motore.potenza_hp" = "B 63 hp SAE lordi (61 nel 1940): https://blog.consumerguide.com/photo-feature-1941-willys-441-station-wagon/ e https://macsmotorcitygarage.com/mcg-car-spotters-guide-to-the-1937-to-1942-willys/ . Wikipedia scrive 60, che è la cifra della jeep"
+"motore.potenza_giri" = "C 3.800 giri, a memoria; la jeep dà i suoi 60 a 4.000 (TM 9-803)"
+"motore.coppia_lbft" = "C 105 libbre-piede lorde a 2.000 giri, a memoria. Il TM 9-803 ne dà 95 nette (A), e 95 diviso 0,90 fa 105,6: tornano"
+"motore.coppia_giri" = "C 2.000 giri, a memoria"
+"motore.resa" = "A la jeep con lo stesso motore ha 54 hp netti (TM 9-803, paragrafo 50) su 60 lordi (B, https://en.wikipedia.org/wiki/Willys_MB): 0,90. Niente è tarato sui tempi"
+"motore.inerzia_kgm2" = "C stima, quattro cilindri con volano di ghisa"
+"motore.minimo_giri" = "A 600 giri: TM 9-803, pagina 11"
+"motore.massimo_giri" = "C stima: 65 miglia/h di limite sulla jeep sono circa 3.900 giri, corsa da 4 3/8"
+trasmissione = "B tre marce sincronizzate con la leva al piantone e ponte ipoide dal 1941: https://blog.consumerguide.com/photo-feature-1941-willys-441-station-wagon/ . Tempo di cambiata e rendimento stimati, C"
+"trasmissione.rapporti" = "C 2,665, 1,564 e 1 sono del Warner T-84 della jeep (A per la jeep: TM 9-803, paragrafo 113); che la 441 avesse gli stessi denti lo dico a memoria"
+"trasmissione.retromarcia" = "C stesso T-84, stessa riserva: TM 9-803, paragrafo 113"
+"trasmissione.ponte" = "C 4,30 a memoria. Lo scioglierebbe il cartellino di un ponte originale o il manuale d'officina 1941"
+"trasmissione.frizione_nm" = "A disco da 132 libbre-piede: TM 9-803, paragrafo 107, stessa campana"
+telaio = "C ripartizione, baricentro, larghezza e altezza stimati dalle fotografie; le due misure in un pieghevole del 1941 scioglierebbero il dubbio"
+"telaio.massa_kg" = "C calcolo: 2.116 libbre la 441 più leggera, a secco (B, https://autorestorer.com/articles/1941_willys_americar_coupe-610), più acqua, olio, benzina e ruota di scorta. Il Savoy Museum dà 2.400 libbre per la coupé De Luxe del 1940"
+"telaio.passo_mm" = "B 104 pollici, due più del 1940: https://macsmotorcitygarage.com/mcg-car-spotters-guide-to-the-1937-to-1942-willys/"
+"telaio.carreggiata_ant_mm" = "B 56 pollici, serie 37-48: https://motor-car.net/american-makes/willys/item/23106-willys-37 ; per la 441 è una deduzione"
+"telaio.carreggiata_post_mm" = "B come davanti; altrove si legge 58 dietro, ma senza una fonte che lo dica per la 441"
+"telaio.lunghezza_mm" = "C 181 pollici coi paraurti: la coupé del 1940, passo 102, ne misura 180 (B, https://savoymuseum.org/?p=7815). I 170 che si leggono dappertutto (https://www.conceptcarz.com/s17252/willys-americar.aspx.aspx) sono verosimili solo senza paraurti"
+"telaio.sbalzo_ant_mm" = "C dalle fotografie, paraurti compreso"
+sospensioni_ant = "B assale a I di tipo Elliott rovesciato e balestre longitudinali: https://blog.consumerguide.com/photo-feature-1941-willys-441-station-wagon/ . Rigidezze, smorzatori, corsa e centro di rollio stimati, C"
+sospensioni_post = "B assale rigido semiflottante e balestre longitudinali, stessa fonte; numeri stimati, C"
+gomme = "C coefficienti della Chevrolet del 1940, stessa epoca, con carico e rigidezza in proporzione alla sezione più stretta"
+"gomme.misura" = "B 5.50 x 16: https://motor-car.net/american-makes/willys/item/23106-willys-37"
+"gomme.raggio_mm" = "C stima dai 343 mm della 6.00-16 (A sulla Chevrolet del 1940), meno mezzo pollice scarso"
+freni = "B idraulici su tutte le Willys dal 1940: https://macsmotorcitygarage.com/mcg-car-spotters-guide-to-the-1937-to-1942-willys/ ; forza, ripartizione e masse stimate, C"
+aerodinamica = "C area 0,70 per larghezza per altezza, perché i parafanghi sono separati; Cx come le coupé del 1940; niente è tarato"
+sterzo = "C vite e settore (B, motor-car.net); rapporto stimato, angolo dai 17 piedi di raggio di sterzata della stessa pagina"
+liquidi = "A acqua 11 quarti, la jeep con lo stesso motore: TM 9-803, pagina 12. Radiatore e calore stimati, C"
+"liquidi.serbatoio_l" = "B 6,6 galloni, presi per imperiali: https://motor-car.net/american-makes/willys/item/23106-willys-37 ; sulla 441 potrebbe essere cresciuto"
+"liquidi.termostato_c" = "C da 160 gradi Fahrenheit, dentro la fascia 160-185 del TM 9-803"
+"liquidi.ebollizione_c" = "C tappo senza pressione"
+"liquidi.olio_minimo_bar" = "C almeno 10 libbre al minimo, a memoria"
+"liquidi.olio_valvola_bar" = "C circa 45 libbre in marcia, a memoria sulla jeep"
+prove = "C nessuna prova d'epoca trovata, quindi nessuna sezione [prove]. Per confronto: massima 70-75 miglia/h per la coupé del 1940 (B, Savoy Museum) e circa 65 su un esemplare di oggi (B, autorestorer.com)"
