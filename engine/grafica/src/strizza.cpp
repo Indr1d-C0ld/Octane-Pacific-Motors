@@ -342,7 +342,7 @@ std::vector<U8> strizza(const FoglioDisteso& f) {
     Piano p;
     std::map<std::string, int> visti;   // due ritagli con gli stessi pixel si salvano una volta sola
     const auto ritaglio = [&](const Vignetta& v) {
-        if (v.x < 0 || v.y < 0 || v.w < 1 || v.h < 1 || v.x + v.w > f.im.w || v.y + v.h > f.im.h) throw std::runtime_error("un ritaglio esce dal foglio");
+        if (!sta_nel_foglio(v, f.im)) throw std::runtime_error("un ritaglio esce dal foglio");
         std::vector<U8> u;
         for (int y = 0; y < v.h; ++y) u.insert(u.end(), f.im.riga(v.y + y) + v.x, f.im.riga(v.y + y) + v.x + v.w);
         return u;
@@ -477,7 +477,7 @@ FoglioDisteso leggi_disteso(const std::string& base) {
         Disegno d;
         Vignetta& v = d.v;
         if (!(s >> d.angolo >> d.strato >> v.x >> v.y >> v.w >> v.h >> v.ax >> v.ay)) throw std::runtime_error(base + ".fgl: riga incompleta");
-        if (v.x < 0 || v.y < 0 || v.w < 1 || v.h < 1 || v.x + v.w > u.im.w || v.y + v.h > u.im.h) throw std::runtime_error(base + ".fgl: «" + r + "» esce dal foglio");
+        if (!sta_nel_foglio(v, u.im)) throw std::runtime_error(base + ".fgl: «" + r + "» esce dal foglio");
         u.disegni.push_back(std::move(d));
     }
     return u;

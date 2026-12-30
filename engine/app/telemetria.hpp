@@ -32,9 +32,10 @@ public:
     void apri(const std::string& cartella);     // vuota: resta tutto in memoria
     void metti(Traccia t);                      // in cima; le più vecchie si buttano, ma la gara migliore di ogni modello resta
     const std::vector<Traccia>& tracce() const { return tracce_; }   // dalla più nuova
+    const std::string& guaio() const { return guaio_; }              // perché l'ultima non è finita su disco; vuoto se c'è andata. In memoria resta comunque
 
 private:
-    std::string cartella_;
+    std::string cartella_, guaio_;
     std::vector<Traccia> tracce_;
     std::vector<std::string> file_;
     int prossima_ = 1;

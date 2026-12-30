@@ -10,6 +10,7 @@
 #include <stdexcept>
 
 #include "cartelle.hpp"
+#include "file_sicuro.hpp"
 #include "scritte.hpp"
 #include "suono.hpp"
 #include "toml.hpp"
@@ -65,12 +66,6 @@ constexpr std::pair<int, const char*> SCRITTE[] = {{40, "INVIO"}, {41, "ESC"}, {
 
 [[noreturn]] void sbaglio(const std::string& file, const std::string& cosa) { throw std::runtime_error(file + ": " + cosa); }
 
-std::string sicura(const std::string& s) {   // fra virgolette in un file TOML
-    std::string v;
-    for (const char c : s) if (c == '"' || c == '\\') v += '\\', v += c; else if (static_cast<unsigned char>(c) >= 32) v += c;
-    return v;
-}
-
 void leggi_regole(const toml::table& t, Regole& r, const std::string& file) {
     for (const auto& [k, v] : t) {
         const auto& tutte = regole();
@@ -100,19 +95,8 @@ void scrivi_regole(std::ostream& o, const Regole& r) { for (const Regola& x : re
 
 template <class T, class F> void scrivi_coppia(std::ostream& o, const char* id, const std::array<T, 2>& v, T vuoto, F nome) {
     o << id << " = [";
-    for (std::size_t i = 0, k = 0; i < 2; ++i) if (v[i] != vuoto) o << (k++ ? ", " : "") << '"' << sicura(nome(v[i])) << '"';
+    for (std::size_t i = 0, k = 0; i < 2; ++i) if (v[i] != vuoto) o << (k++ ? ", " : "") << fra_virgolette(nome(v[i]));
     o << "]\n";
-}
-
-void al_sicuro(const std::string& file, const std::string& testo) {   // prima di fianco e poi al suo posto: se manca la corrente resta quello di prima
-    std::filesystem::create_directories(std::filesystem::path(file).parent_path());
-    const std::string nuovo = file + ".nuovo";
-    {
-        std::ofstream f(nuovo, std::ios::binary);
-        f << testo;
-        if (!f.flush()) throw std::runtime_error("non riesco a scrivere " + nuovo);
-    }
-    std::filesystem::rename(nuovo, file);
 }
 
 template <class D, class T, class F> EsitoComando dai(D& d, Azione a, std::size_t posto, T c, T vuoto, F nome) {
@@ -239,7 +223,7 @@ double TaraturaPad::corretto(Asse a, double g) const {
 
 Preset Preset::carica(const std::string& file) {
     toml::table t;
-    try { t = toml::parse_file(dato(file)); }
+    try { t = toml::parse(leggi_ragionevole(dato(file))); }      // un preset può arrivare da un altro giocatore
     catch (const toml::parse_error& e) { sbaglio(file + ":" + std::to_string(e.source().begin.line), std::string(e.description())); }
     Preset p;
     p.id = std::filesystem::path(file).stem().string();
@@ -264,17 +248,17 @@ Preset Preset::carica(const std::string& file) {
 
 void Preset::scrivi(const std::string& file) const {
     std::ostringstream o;
-    o << "# Un preset di comandi di OCTANE, esportato dalla schermata COMANDI. Il formato è spiegato in data/comandi/LEGGIMI.md\nversione = 1\nnome = \"" << sicura(nome) << "\"\nbreve = \"" << sicura(breve) << "\"\nfoggia = \"" << sicura(foggia)
-      << "\"\nnota = \"" << sicura(nota) << "\"\nriconosce = [";
-    for (std::size_t i = 0; i < riconosce.size(); ++i) o << (i ? ", " : "") << '"' << sicura(riconosce[i]) << '"';
+    o << "# Un preset di comandi di OCTANE, esportato dalla schermata COMANDI. Il formato è spiegato in data/comandi/LEGGIMI.md\nversione = 1\nnome = " << fra_virgolette(nome) << "\nbreve = " << fra_virgolette(breve) << "\nfoggia = " << fra_virgolette(foggia)
+      << "\nnota = " << fra_virgolette(nota) << "\nriconosce = [";
+    for (std::size_t i = 0; i < riconosce.size(); ++i) o << (i ? ", " : "") << fra_virgolette(riconosce[i]);
     o << "]\n";
-    if (!mappa.empty()) o << "mappa = \"" << sicura(mappa) << "\"\n";
+    if (!mappa.empty()) o << "mappa = " << fra_virgolette(mappa) << "\n";
     o << "\n[etichette]\n";
-    for (std::size_t i = 0; i < CONTROLLI; ++i) if (!etichette[i].empty()) o << NOMI[i] << " = \"" << sicura(etichette[i]) << "\"\n";
+    for (std::size_t i = 0; i < CONTROLLI; ++i) if (!etichette[i].empty()) o << NOMI[i] << " = " << fra_virgolette(etichette[i]) << "\n";
     o << "\n[regole]\n", scrivi_regole(o, regole), o << "\n[azioni]\n";
     const Disposizione serie = disposizione_di_serie();
     for (std::size_t i = 0; i < AZIONI; ++i) if (pad[i] != serie[i]) scrivi_coppia(o, TAVOLA[i].id, pad[i], VUOTO, id_controllo);
-    al_sicuro(file, o.str());
+    scrivi_al_sicuro(file, o.str());
 }
 
 std::string LibroComandi::percorso_normale() {
@@ -411,8 +395,8 @@ void LibroComandi::salva() const {
     o << "\n[tastiera]\n";
     for (const RegolaTasti& r : regole_tasti()) o << r.id << " = " << mano.*(r.campo) << '\n';
     for (const auto& [sigla, q] : visti) {
-        o << "\n[[pad]]\nsigla = \"" << sigla << "\"\nnome = \"" << sicura(q.nome) << "\"\npreset = \"" << sicura(q.preset) << "\"\n";
-        if (!q.mappa.empty()) o << "mappa = \"" << sicura(q.mappa) << "\"\n";
+        o << "\n[[pad]]\nsigla = " << fra_virgolette(sigla) << "\nnome = " << fra_virgolette(q.nome) << "\npreset = " << fra_virgolette(q.preset) << "\n";
+        if (!q.mappa.empty()) o << "mappa = " << fra_virgolette(q.mappa) << "\n";
         o << "[pad.regole]\n", scrivi_regole(o, q.regole), o << "[pad.azioni]\n";
         for (std::size_t i = 0; i < AZIONI; ++i) scrivi_coppia(o, TAVOLA[i].id, q.pad[i], VUOTO, id_controllo);
         if (!q.taratura.fatta) continue;
@@ -423,7 +407,7 @@ void LibroComandi::salva() const {
             o << "]\n";
         }
     }
-    al_sicuro(file_, o.str());
+    scrivi_al_sicuro(file_, o.str());
 }
 
 // ---------------------------------------------------------------- cambiare un comando

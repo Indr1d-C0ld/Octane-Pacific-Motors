@@ -1,6 +1,6 @@
 # I programmi: octane (il gioco) e officina (le fotografie da cui nascono gli sprite)
 find_package(Threads REQUIRED)
-add_library(scene STATIC impostazioni.cpp impostazioni_schermo.cpp economia.cpp pacco.cpp mod.cpp mod_schermo.cpp guida.cpp strumenti.cpp pezzi.cpp partita.cpp usato.cpp banco.cpp garage.cpp garage_usato.cpp garage_officina.cpp garage_diario.cpp garage_pista.cpp garage_passo.cpp gara.cpp monte.cpp gara_passo.cpp piloti.cpp suono.cpp diario.cpp telemetria.cpp notifiche.cpp comandi.cpp legenda.cpp comandi_schermo.cpp)
+add_library(scene STATIC file_sicuro.cpp impostazioni.cpp impostazioni_schermo.cpp economia.cpp pacco.cpp mod.cpp mod_schermo.cpp guida.cpp strumenti.cpp pezzi.cpp partita.cpp usato.cpp banco.cpp garage.cpp garage_usato.cpp garage_officina.cpp garage_diario.cpp garage_pista.cpp garage_passo.cpp gara.cpp monte.cpp gara_passo.cpp piloti.cpp suono.cpp diario.cpp telemetria.cpp notifiche.cpp comandi.cpp legenda.cpp comandi_schermo.cpp)
 target_link_libraries(scene PUBLIC nucleo grafica Threads::Threads)
 target_include_directories(scene SYSTEM PRIVATE ../terzi/tomlplusplus)
 target_compile_definitions(scene PRIVATE "TOML_ASSERT=(void)sizeof")   # un file rovinato dà un errore, non un assert: uguale in ogni modulo
@@ -33,7 +33,7 @@ enable_testing()
 add_executable(prove_grafica ../test/prove_grafica.cpp ../test/prove_opzioni.cpp $<TARGET_OBJECTS:doctest_main>)
 target_include_directories(prove_grafica SYSTEM PRIVATE ../terzi)
 target_link_libraries(prove_grafica PRIVATE scene)
-target_compile_definitions(prove_grafica PRIVATE OCTANE_SORGENTI="${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(prove_grafica PRIVATE OCTANE_SORGENTI="${CMAKE_CURRENT_SOURCE_DIR}" "TOML_ASSERT=(void)sizeof")
 foreach(gruppo modelli percorso colori sprite disegno abitacolo bordi rivale liquidi miscela riduttore pezzi officina diario obiettivi telemetria partita gara passo collina acquedotto alto piloti garage libretto usato suono comandi impostazioni velocita mod)
   add_test(NAME grafica_${gruppo} COMMAND prove_grafica "--test-case=${gruppo}:*")
   set_tests_properties(grafica_${gruppo} PROPERTIES FAIL_REGULAR_EXPRESSION "test cases: +0 ")   # un gruppo vuoto non è un gruppo riuscito

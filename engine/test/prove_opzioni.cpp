@@ -1,7 +1,9 @@
 // Prove delle impostazioni, della velocità di gioco e delle mod.
 
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <random>
@@ -261,6 +263,7 @@ struct Banco_mod {                                 // una cartella di mod vuota,
     const Mod& prova(const std::string& id) { g.accendi(id, true), g.applica(); return *g.trova(id); }
 };
 bool contiene(const std::string& s, const std::string& x) { return s.find(x) != std::string::npos; }
+double di_lavoro(std::clock_t da) { return static_cast<double>(std::clock() - da) / CLOCKS_PER_SEC; }   // secondi di processore: con il computer carico l'orologio va avanti anche se il gioco è svelto
 }  // namespace
 
 TEST_CASE("mod: quelle che arrivano con il gioco vanno, da sole e tutte insieme, e spente non lasciano niente") {
@@ -380,13 +383,16 @@ TEST_CASE("mod: una sbagliata resta ferma, dice dove, e le altre vanno") {
 TEST_CASE("mod: un valore rovinato a caso in qualunque file non fa mai cadere il gioco") {
     Banco_mod b;
     b.mod("caso");
-    std::mt19937 r(1965);
-    const std::vector<std::string> strani{"-1", "0", "1e300", "nan", "\"\"", "[]", "true", "999999999", "{}", "[[]]", "\"greta\"", "-0.0001"};
+    const auto da_fuori = [](const char* nome, int normale) { const char* v = std::getenv(nome); return v ? std::atoi(v) : normale; };   // per cercare più a lungo: OCTANE_GIRI=2000 OCTANE_SEME=7
+    const int giri = da_fuori("OCTANE_GIRI", 70);
+    std::mt19937 r(static_cast<unsigned>(da_fuori("OCTANE_SEME", 1965)));
+    const std::vector<std::string> strani{"-1", "0", "1e300", "nan", "\"\"", "[]", "true", "999999999", "{}", "[[]]", "\"greta\"", "-0.0001", "1e8", "2147483647", "-2147483648", "\"* 1e9\"", "[0, 0, 0]", "\"\\\"\""};
     std::vector<std::string> file;
     for (const std::string& f : b.g.elenco()) if (f.ends_with(".toml")) file.push_back(f);
     int ferme = 0, vive = 0;
-    for (int giro = 0; giro < 50; ++giro) {
+    for (int giro = 0; giro < giri; ++giro) {
         const std::string f = file[r() % file.size()];
+        const std::clock_t da = std::clock();
         std::vector<std::string> righe;
         std::istringstream s(b.g.testo(f));
         for (std::string x; std::getline(s, x);) righe.push_back(x);
@@ -411,10 +417,197 @@ TEST_CASE("mod: un valore rovinato a caso in qualunque file non fa mai cadere il
         Garage g(p);
         Tela t;
         for (const auto stanza : {Garage::Stanza::piazzale, Garage::Stanza::officina, Garage::Stanza::pista, Garage::Stanza::usato, Garage::Stanza::passo}) g.vai(stanza), g.avanza(0.1), g.disegna(t);
+        CHECK(di_lavoro(da) < 90);   // e senza restare fermo a disegnare
     }
     MESSAGE("ferme " << ferme << ", accettate " << vive);
     CHECK(ferme > 5);
     CHECK(vive > 3);
+}
+
+namespace {
+// Un PNG senza compressione di un solo colore. `troppi`: byte in più di quelli che servono alle sue misure
+std::string png_piatto(int w, int h, std::size_t troppi = 0) {
+    std::string s = "\x89PNG\r\n\x1a\n";
+    const auto quattro = [](std::size_t n) { std::string x; for (int k = 3; k >= 0; --k) x += static_cast<char>(n >> (8 * k) & 255); return x; };
+    const auto pezzo = [&](const char* nome, const std::string& d) { s += quattro(d.size()) + nome + d + std::string(4, '\0'); };
+    pezzo("IHDR", quattro(static_cast<std::size_t>(w)) + quattro(static_cast<std::size_t>(h)) + std::string("\x08\x03\0\0\0", 5));
+    pezzo("PLTE", std::string(768, '\x20'));
+    std::string z = "\x78\x01";
+    for (std::size_t n = static_cast<std::size_t>(w + 1) * static_cast<std::size_t>(h) + troppi; n > 0;) {
+        const std::size_t q = std::min<std::size_t>(n, 65535);
+        n -= q;
+        z += static_cast<char>(n == 0), z += static_cast<char>(q & 255), z += static_cast<char>(q >> 8), z += static_cast<char>(~q & 255), z += static_cast<char>(~q >> 8 & 255), z += std::string(q, '\0');
+    }
+    pezzo("IDAT", z + std::string(4, '\0')), pezzo("IEND", "");
+    return s;
+}
+}  // namespace
+
+TEST_CASE("mod: quelle che facevano cadere o bloccare il gioco restano ferme e dicono perché") {
+    Banco_mod b;
+    const auto prova = [&](const std::string& id, const std::string& file, const std::string& testo, const std::string& dice) {
+        CAPTURE(id);
+        b.scrivi(id + "/" + file, testo), b.mod(id);
+        const std::clock_t da = std::clock();
+        CHECK_NOTHROW(b.prova(id));
+        CHECK(di_lavoro(da) < 60);   // prima erano minuti, o per sempre
+        const Mod& m = *b.g.trova(id);
+        CAPTURE(m.errore);
+        CHECK_FALSE(m.in_uso);
+        CHECK(contiene(m.errore, dice));
+        b.g.butta(id);
+    };
+    const std::string MUSTANG = "ritocchi/officina/ford_mustang_fastback_1965.toml", FALCON = "ford_falcon_1963.toml";
+    const auto pezzo = [](const std::string& cambia) { return "[[pezzo]]\nid = \"cambio\"\nscelte = [ { nome = \"NUOVO\", prezzo = 10, testo = \"x\", cambia = [\"" + cambia + "\"] } ]\n"; };
+    prova("c-rapporti", MUSTANG, pezzo("trasmissione.rapporti = "), "manca il valore");
+    prova("c-rapporto-zero", MUSTANG, pezzo("trasmissione.rapporti = 0 0 0"), "trasmissione.rapporti");
+    prova("c-massa", MUSTANG, pezzo("telaio.massa * 0"), "telaio.massa");
+    prova("c-potenza", MUSTANG, pezzo("motore.potenza * -1"), "motore.potenza");
+    prova("c-infinito", MUSTANG, pezzo("telaio.massa * 1e308"), "telaio.massa");
+    prova("c-bloccante", MUSTANG, pezzo("trasmissione.autobloccante = true"), "si o no");
+    prova("c-barili", "ritocchi/luoghi/passoalto.toml", "barili = 2000000000\n", "barili");
+    prova("c-volante", "ritocchi/abitacoli/" + FALCON, "[volante]\nr = 1e8\n", "volante.r");
+    prova("c-razze", "ritocchi/abitacoli/" + FALCON, "[volante]\nr = 900\n", "volante");
+    prova("c-modello", "ritocchi/modelli/" + FALCON, "passo = 200\n", "passo");
+    {
+        std::string t = b.g.testo("modelli/" + FALCON) + "\n[[tubo]]\nraggio = 0.02\ncolore = \"cromo\"\n";
+        prova("c-tubo", "dati/modelli/" + FALCON, t, "tubo");
+    }
+    // i fogli di disegni
+    const auto foglio = [&](const std::string& id, const std::string& fgl, const std::string& png, const std::string& dice) {
+        b.scrivi(id + "/dati/sprite/passo+mia.png", png);
+        prova(id, "dati/sprite/passo+mia.fgl", fgl, dice);
+    };
+    foglio("c-ritaglio", "folla_1_0 96 2147483647 0 20 20 5 19\n", png_piatto(64, 64), "esce dal foglio");
+    foglio("c-ancora", "folla_1_0 96 0 0 20 20 2147483647 19\n", png_piatto(64, 64), "esce dal foglio");
+    foglio("c-misura", "folla_1_0 1e-30 0 0 20 20 5 19\n", png_piatto(64, 64), "folla_1_0");
+    foglio("c-gonfio", "folla_1_0 96 0 0 20 20 5 19\n", png_piatto(64, 64, 300000), "più dati");
+    foglio("c-enorme", "folla_1_0 96 0 0 20 20 5 19\n", png_piatto(16384, 1).replace(20, 4, std::string("\0\1\0\0", 4)), "troppo grande");
+    // un TOML fatto apposta per far cadere chi lo legge
+    std::string profondo = "a";
+    for (int i = 0; i < 200000; ++i) profondo += ".a";
+    prova("c-punti", "ritocchi/regole.toml", profondo + " = 1\n", "troppi punti");
+    prova("c-parentesi", "ritocchi/regole.toml", "a = " + std::string(200000, '['), "troppe parentesi");
+    prova("c-tabelle", "ritocchi/regole.toml", "a = " + [] { std::string s; for (int i = 0; i < 9000; ++i) s += "{a="; return s; }(), "troppe parentesi");
+    prova("c-pesante", "ritocchi/regole.toml", std::string(5u << 20, '#'), "troppo grande");
+    // e gli obiettivi scritti a metà
+    const auto obiettivo = [](const std::string& conta, const std::string& soglia) { return "[[impresa]]\nid = \"x\"\nnome = \"X\"\ncategoria = \"strada\"\nconta = \"" + conta + "\"\nsoglia = " + soglia + "\ntesto = \"x\"\n"; };
+    prova("c-modelli", "ritocchi/obiettivi.toml", obiettivo("modelli:km", "3"), "modelli:conto:quanto");
+    prova("c-modelli-x", "ritocchi/obiettivi.toml", obiettivo("modelli:km:x", "3"), "modelli:conto:quanto");
+    prova("c-soglia", "ritocchi/obiettivi.toml", obiettivo("km", "0"), "soglia");
+
+    // anche dal cartellino, che si legge a ogni avvio
+    for (const std::string& male : {profondo + " = 1\n", std::string(1u << 20, ' ')}) {
+        b.scrivi("d-cartellino/cartellino.toml", male);
+        CHECK_NOTHROW(b.g.rileggi());
+        CHECK_FALSE(b.g.trova("d-cartellino")->errore.empty());
+    }
+    // i punti dentro una stringa o un commento non contano, e nemmeno quelli di trentadue nomi diversi
+    std::string buono = "# " + profondo.substr(0, 400) + "\nnome = \"" + std::string(300, '.') + "\"\nautore = '" + std::string(90, '[') + "'\n";
+    b.scrivi("e-buona/cartellino.toml", buono), b.g.rileggi();
+    CHECK(b.g.trova("e-buona")->errore == "");
+}
+
+TEST_CASE("mod: un foglio che ridisegna un solo fotogramma lascia gli altri al loro posto") {
+    Banco_mod b;
+    const FoglioCose prima = FoglioCose::carica(DATI + "/sprite/passo");
+    b.scrivi("folla/dati/sprite/passo+mia.png", png_piatto(64, 64)), b.scrivi("folla/dati/sprite/passo+mia.fgl", "folla_1_0 96 0 0 20 20 5 19\nnuova_0 40 20 20 9 9 4 8\nnuova_1 40 30 20 9 9 4 8\n"), b.mod("folla");
+    REQUIRE(b.prova("folla").errore == "");
+    const FoglioCose dopo = FoglioCose::carica(DATI + "/sprite/passo");
+    CHECK(dopo.quante() == prima.quante() + 2);
+    CHECK(dopo.cosa(dopo.trova("folla_1_0")).misure.size() == 1);
+    CHECK(dopo.trova("nuova_1") == dopo.trova("nuova_0") + 1);
+    int in_fila = 0;
+    for (int i = 0; i < prima.quante(); ++i) {               // chi disegna prende «folla_1_0» e va avanti di uno: i fotogrammi devono restare vicini
+        const std::string& n = prima.cosa(i).nome;
+        if (!n.ends_with("_0")) continue;
+        for (int k = 1; prima.ha(n.substr(0, n.size() - 1) + std::to_string(k)); ++k, ++in_fila) {
+            CAPTURE(n); CAPTURE(k);
+            CHECK(dopo.trova(n.substr(0, n.size() - 1) + std::to_string(k)) - dopo.trova(n) == k);
+        }
+    }
+    CHECK(in_fila > 10);
+}
+
+TEST_CASE("mod: i nomi che servono al gestore, o che Windows non dà, non si possono prendere") {
+    Banco_mod b;
+    for (const std::string id : {"unione", "cestino", "pacchetti"}) {
+        CAPTURE(id);
+        Pacco p;
+        p.voci = {{id + "/cartellino.toml", "nome = \"X\"\n"}};
+        std::ofstream(b.c.dove / "x.zip", std::ios::binary) << p.zip();
+        std::string dove;
+        CHECK_NOTHROW(dove = b.g.importa(b.c.dove / "x.zip"));   // entra con un altro nome, e la cartella del gestore resta sua
+        CHECK(dove != id);
+        CHECK(b.g.trova(id) == nullptr);
+        REQUIRE(b.g.trova(dove) != nullptr);
+        CHECK(b.g.trova(dove)->errore == "");
+        CHECK(b.g.trova(b.g.crea(id))->id != id);
+    }
+    for (const std::string id : {"con", "nul", "com1", "in_corso"}) {
+        CAPTURE(id);
+        CHECK(b.g.crea(id) != id);
+    }
+}
+
+TEST_CASE("mod: chi importa un pacchetto lo ritrova spento, anche se ne sostituisce una accesa") {
+    Banco_mod b;
+    const std::string id = b.g.crea("Prova");
+    b.g.ritocca(id, "regole.toml", {"paga", "presenza"}, "7");
+    const std::string pacchetto = b.g.esporta(id);
+    b.g.accendi(id, true);
+    REQUIRE(b.g.importa(pacchetto) == id);
+    CHECK_FALSE(b.g.trova(id)->accesa);
+    b.g.rileggi();
+    CHECK_FALSE(b.g.trova(id)->accesa);
+}
+
+TEST_CASE("mod: se il gioco cade mentre ne prova una, alla ripartenza si spegne solo quella") {
+    Cartella c;
+    const GestoreMod::Cartelle dove{DATI, std::filesystem::path(DATI).parent_path() / "mod", c.dove / "mod"};
+    struct Fine { ~Fine() { strati_dati("", {}), frasi_dati({}); } } fine;
+    std::string scritto;
+    {
+        GestoreMod g(dove);
+        g.accendi("tempi_duri", true), g.accendi("june", true);
+        g.applica([&](const std::string& nome) {             // a metà della prova: quello che si troverebbe se il gioco cadesse qui
+            std::getline(std::ifstream(c.dove / "mod" / "in_corso"), scritto);
+            CHECK(g.trova(scritto)->nome == nome);
+        });
+        std::getline(std::ifstream(c.dove / "mod" / "in_corso"), scritto);
+        CHECK(scritto == "");                                // provate tutte: se cade adesso non si sa di chi è la colpa
+    }
+    std::ofstream(c.dove / "mod" / "in_corso") << "june\n";
+    {
+        GestoreMod g(dove);
+        CHECK_FALSE(g.trova("june")->accesa);
+        CHECK(g.trova("tempi_duri")->accesa);
+        CHECK(contiene(g.avviso(), "june"));
+    }
+    CHECK_FALSE(std::filesystem::exists(c.dove / "mod" / "in_corso"));
+    // senza mod non si apre nemmeno la cartella: è la via d'uscita se una non lascia partire il gioco
+    std::ofstream(c.dove / "mod" / "in_corso") << "\n";
+    {
+        GestoreMod g(dove, false);
+        CHECK(g.tutte().empty());
+        CHECK_NOTHROW(g.applica());
+        g.chiudi();
+    }
+    CHECK(std::filesystem::exists(c.dove / "mod" / "in_corso"));
+}
+
+TEST_CASE("mod: se la cartella non si scrive il gioco parte lo stesso") {
+    Cartella c;
+    std::ofstream(c.dove / "mod") << "un file al posto della cartella";
+    const GestoreMod::Cartelle dove{DATI, std::filesystem::path(DATI).parent_path() / "mod", c.dove / "mod"};
+    struct Fine { ~Fine() { strati_dati("", {}), frasi_dati({}); } } fine;
+    std::unique_ptr<GestoreMod> g;
+    REQUIRE_NOTHROW(g = std::make_unique<GestoreMod>(dove));
+    CHECK(g->tutte().size() >= 5);
+    CHECK_NOTHROW(g->solo({"tempi_duri"}));
+    CHECK_NOTHROW(g->applica());
+    CHECK_NOTHROW((void)g->da_applicare());
+    CHECK_NOTHROW(g->chiudi());
 }
 
 TEST_CASE("mod: l'auto e i pezzi di una mod spenta aspettano in deposito e tornano") {

@@ -2,20 +2,18 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <ostream>
 #include <stdexcept>
 
 #include "toml.hpp"
+#include "file_sicuro.hpp"
 #include "grafica/dati.hpp"
 
 namespace octane {
 
 namespace {
 bool finisce(const std::string& s, const char* con) { const std::string c = con; return s.size() >= c.size() && s.compare(s.size() - c.size(), c.size(), c) == 0; }
-std::string pulita(std::string s) {   // dentro le virgolette del salvataggio
-    for (char& c : s) if (c == '"' || c == '\\' || static_cast<unsigned char>(c) < 32) c = c == '"' ? '\'' : ' ';
-    return s;
-}
 constexpr const char* GRADI[] = {"bronzo", "argento", "oro", "platino"};
 }  // namespace
 
@@ -32,6 +30,14 @@ Obiettivi Obiettivi::carica(const std::string& percorso) {
         const auto metti = [&](Obiettivo x) {
             dove = x.id;
             if (x.id.empty() || x.nome.empty() || x.testo.empty() || x.conta.empty()) throw std::runtime_error("mancano id, nome, testo o conta");
+            if (!(x.soglia > 0)) throw std::runtime_error("la soglia dev'essere maggiore di zero");   // a zero sarebbe già preso, appena si comincia
+            if (x.conta.compare(0, 8, "modelli:") == 0) {        // modelli:<conto>:<almeno>, con un numero in fondo
+                const auto due = x.conta.rfind(':');
+                char* fine = nullptr;
+                const std::string almeno = x.conta.substr(due + 1);
+                const double n = std::strtod(almeno.c_str(), &fine);
+                if (due < 9 || almeno.empty() || *fine || !(n > 0) || !std::isfinite(n)) throw std::runtime_error("conta: «" + x.conta + "» si scrive modelli:conto:quanto, per esempio modelli:km:100");
+            }
             if (!nota(x.categoria)) throw std::runtime_error("categoria sconosciuta «" + x.categoria + "»");
             if (o.trova(x.id)) throw std::runtime_error("due obiettivi con lo stesso id");
             o.tutti.push_back(std::move(x));
@@ -165,11 +171,11 @@ std::vector<const Obiettivo*> Diario::controlla(int giorno, const Obiettivi& o) 
 
 void Diario::scrivi(std::ostream& o) const {
     o << "\n[diario]\nnote = [";
-    for (std::size_t i = 0; i < note.size(); ++i) o << (i ? ",\n    " : "\n    ") << '[' << note[i].giorno << ", \"" << pulita(note[i].tipo) << "\", \"" << pulita(note[i].testo) << "\"]";
+    for (std::size_t i = 0; i < note.size(); ++i) o << (i ? ",\n    " : "\n    ") << '[' << note[i].giorno << ", " << fra_virgolette(note[i].tipo) << ", " << fra_virgolette(note[i].testo) << ']';
     o << "]\n\n[diario.conti]\n";
-    for (const auto& [k, v] : conti) o << '"' << pulita(k) << "\" = " << std::fixed << v << std::defaultfloat << '\n';
+    for (const auto& [k, v] : conti) o << fra_virgolette(k) << " = " << std::fixed << v << std::defaultfloat << '\n';
     o << "\n[diario.obiettivi]\n";
-    for (const auto& [k, g] : sbloccati) o << '"' << pulita(k) << "\" = " << g << '\n';
+    for (const auto& [k, g] : sbloccati) o << fra_virgolette(k) << " = " << g << '\n';
 }
 
 }  // namespace octane

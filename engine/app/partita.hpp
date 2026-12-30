@@ -109,7 +109,11 @@ public:
 
     static Partita nuova();
     static Partita carica(const std::string& percorso);   // lancia std::runtime_error se il file c'è ma non si legge; se non c'è, partita nuova
-    void salva() const;                         // dove è stata caricata; una partita senza file non si salva
+    // Come carica, ma tiene le copie degli ultimi avvii accanto al salvataggio: se quello non si legge lo mette da parte e riprende dalla copia più nuova che va
+    static Partita riprendi(const std::string& percorso);
+    void salva() const;                         // dove è stata caricata; una partita senza file non si salva. Non lancia: se non ci riesce lo dice guaio(), e si riprova più tardi
+    const std::string& guaio() const { return guaio_; }     // perché l'ultimo salvataggio non è riuscito; vuoto se è andato
+    const std::string& avviso() const { return avviso_; }   // che cosa è successo riprendendola, da dire all'avvio
     static std::string percorso_normale();      // ~/.local/share/octane/partita.toml
 
     Esemplare& attiva() { return rimessa[scelta]; }
@@ -180,7 +184,9 @@ public:
 private:
     bool paga(int quanto);
     void accogli(const std::string& di, const std::string& pilota, const std::string& id, const std::string& testo);   // in rimessa, fra i libretti presi, o in deposito
-    std::string percorso_;
+    static std::string copia(const std::string& percorso, int k);
+    std::string percorso_, avviso_;
+    mutable std::string guaio_;
 };
 
 }  // namespace octane

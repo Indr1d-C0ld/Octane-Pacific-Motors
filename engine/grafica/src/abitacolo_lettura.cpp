@@ -10,6 +10,8 @@ namespace octane {
 namespace {
 [[noreturn]] void errore(const std::string& f, const std::string& m) { throw std::runtime_error(f + ": " + m); }
 
+bool vicino(int v) { return v >= -4000 && v <= 4000; }   // allo schermo: un quadrante può uscirne, non perdersi
+
 // Un contorno con gli angoli smussati: [x, y, raggio]
 std::vector<Punto2> contorno(const toml::array& a, const std::string& f) {
     std::vector<std::array<float, 3>> p;
@@ -62,6 +64,8 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     a.volante_x_ = v["x"].value_or(a.volante_x_), a.volante_y_ = v["y"].value_or(a.volante_y_), a.volante_r_ = v["r"].value_or(a.volante_r_), a.volante_s_ = v["spessore"].value_or(a.volante_s_);
     a.razze_ = v["razze"].value_or(a.razze_), a.fori_ = v["fori"].value_or(0), a.razze_giro_ = v["razze_giro_gradi"].value_or(0.0f) * 3.14159265f / 180, a.corona_ = v["corona"].value_or(a.corona_);
     a.razze_materia_ = v["razze_materia"].value_or(a.razze_materia_), a.stemma_ = v["stemma"].value_or(a.stemma_), a.clacson_ = v["clacson"].value_or(false);
+    if (!(a.volante_r_ >= 20 && a.volante_r_ <= 400 && vicino(a.volante_x_) && vicino(a.volante_y_) && a.volante_s_ >= 0 && a.volante_s_ <= 100)) errore(percorso, "volante: r sta fra 20 e 400 pixel, spessore fino a 100, e il centro vicino allo schermo");
+    if (a.razze_ < 0 || a.razze_ > 12 || a.fori_ < 0 || a.fori_ > 24) errore(percorso, "volante: al massimo 12 razze e 24 fori");
     a.volante_schiaccia_ = std::clamp(v["schiaccia"].value_or(0.0f), 0.0f, 0.4f);
     for (const auto& [voce, come] : arredo) {   // chi guida ci ha messo le mani
         if (!arredo_noto(voce, come)) errore(percorso, "arredo sconosciuto «" + voce + " = " + come + "»");
@@ -108,6 +112,7 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
             const std::string tipo = g["tipo"].value_or(std::string{});
             if (!TIPI.contains(tipo)) errore(percorso, "strumento sconosciuto «" + tipo + "»");
             a.strumenti_.push_back({TIPI.at(tipo), g["x"].value_or(0), g["y"].value_or(0), g["r"].value_or(20), g["massimo"].value_or(1.0), g["largo"].value_or(0), g["fondo"].value_or(std::string("nero")), g["incassato"].value_or(false), g["tamburo"].value_or(false)});
+            if (const auto& s = a.strumenti_.back(); s.r < 4 || s.r > 300 || !vicino(s.x) || !vicino(s.y) || s.largo < 0 || s.largo > 960 || !(s.massimo > 0 && s.massimo <= 20000)) errore(percorso, "strumento «" + tipo + "»: r fra 4 e 300 pixel, largo fino a 960, massimo fra 0 e 20000");
             if (const auto& s = a.strumenti_.back(); s.tamburo && (s.tipo != Tipo::velocita || s.largo < 20)) errore(percorso, "un tamburo segna la velocità e vuole «largo»");
             if (const auto& s = a.strumenti_.back(); s.fondo != "nero" && s.fondo != "chiaro" && s.fondo != "cono") errore(percorso, "fondo sconosciuto «" + s.fondo + "»");
         }

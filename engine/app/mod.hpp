@@ -34,7 +34,7 @@ class GestoreMod {
 public:
     struct Cartelle { std::filesystem::path base, comprese, mie; };   // i dati del gioco, le mod che arrivano con lui, quelle di chi gioca
     static Cartelle normali();
-    explicit GestoreMod(Cartelle c = normali());
+    explicit GestoreMod(Cartelle c = normali(), bool leggi_subito = true);   // senza leggere: finché qualcuno non chiama rileggi() è come se le cartelle fossero vuote
     void chiudi();                                       // il gioco è finito bene: toglie il segnale. Se non ci arriva, la prossima volta le mod partono spente
     GestoreMod(const GestoreMod&) = delete;
     GestoreMod& operator=(const GestoreMod&) = delete;
@@ -68,6 +68,7 @@ public:
 private:
     void leggi_ordine();
     void salva_ordine() const;
+    void segnale(const std::string& id) const;           // la mod che si sta provando; vuoto: sono dentro tutte
     Mod leggi(const std::filesystem::path& dove, bool compresa) const;
     Mod& mia(const std::string& id);                     // lancia se non c'è o se è compresa
     std::string id_libero(const std::string& nome) const;
@@ -76,7 +77,7 @@ private:
     Cartelle c_;
     std::vector<Mod> mod_;
     std::vector<std::string> usate_;                     // le mod accese quando si è applicato, con la loro firma
-    bool applicata_ = false;
+    bool applicata_ = false, senza_ = false;             // senza_: si è chiesto di partire senza mod
     std::string avviso_;
 };
 

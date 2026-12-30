@@ -12,6 +12,7 @@
 #include "cartelle.hpp"
 #include "comandi.hpp"
 #include "economia.hpp"
+#include "file_sicuro.hpp"
 #include "grafica/abitacolo.hpp"
 #include "grafica/caratteri.hpp"
 #include "grafica/dati.hpp"
@@ -36,6 +37,9 @@ namespace {
 const std::string DATI = OCTANE_DATI;
 [[noreturn]] void no(const std::string& s) { throw std::runtime_error(s); }
 
+// Quanto può pesare un file di testo di una mod. Il più grande del gioco, piloti.toml, pesa 140 KB
+constexpr std::uintmax_t CARTELLINO = 64u << 10, TESTO = 2u << 20;
+
 std::string leggi_tutto(const fs::path& p) {
     std::ifstream f(p, std::ios::binary);
     if (!f) no("non si apre " + p.filename().string());
@@ -49,12 +53,14 @@ void scrivi_tutto(const fs::path& p, const std::string& s) {
 }
 
 // Un file TOML, con l'errore detto come lo direbbe una persona: quale file, che riga
-toml::table tavola(const fs::path& file, const std::string& nome) {
-    try { return toml::parse(leggi_tutto(file)); }
+toml::table tavola(const fs::path& file, const std::string& nome, std::uintmax_t massimo = TESTO) {
+    try { return toml::parse(leggi_ragionevole(file, massimo)); }
     catch (const toml::parse_error& e) { no(nome + ", riga " + std::to_string(e.source().begin.line) + ": " + std::string(e.description())); }
 }
 
-bool id_buono(const std::string& s) { return s.size() >= 2 && s.size() <= 48 && s.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-") == std::string::npos && s[0] != '-'; }
+// Le cartelle che il gestore tiene per sé accanto alle mod, e i nomi che Windows non dà a nessuno: una mod che si chiama così non si troverebbe più
+bool nostra(const std::string& s) { return s == "unione" || s == "cestino" || s == "pacchetti"; }
+bool id_buono(const std::string& s) { return !nostra(s) && s != "in_corso" && percorso_sicuro(s) && s.size() >= 2 && s.size() <= 48 && s.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-") == std::string::npos && s[0] != '-'; }
 
 // Dove il gioco va a leggere: un file messo altrove non servirebbe a niente, e chi l'ha fatto lo deve sapere
 bool lo_legge(const std::string& r) {
@@ -153,32 +159,41 @@ struct Forma {
     std::set<char> tipi;                                // n numero, s testo, b sì o no, t tabella, e elenco
     std::map<std::string, Forma> voci;                  // di una tabella
     std::shared_ptr<Forma> dentro;                      // di un elenco
+    double massimo = 0;                                 // di un numero: il più grande che si sia visto, senza segno
 
     static char tipo(const toml::node& n) { return n.is_number() ? 'n' : n.is_string() ? 's' : n.is_boolean() ? 'b' : n.is_table() ? 't' : n.is_array() ? 'e' : 'x'; }
     void impara(const toml::node& n) {
         tipi.insert(tipo(n));
+        if (n.is_number()) massimo = std::max(massimo, std::abs(n.value_or(0.0)));
         if (const auto* t = n.as_table()) for (const auto& [k, v] : *t) voci[std::string(k.str())].impara(v);
         if (const auto* a = n.as_array()) {
             if (!dentro) dentro = std::make_shared<Forma>();
             for (const auto& v : *a) dentro->impara(v);
         }
     }
-    void controlla(const toml::node& n, const std::string& dove, std::vector<std::string>* sconosciute) const {
+    // `misure`: i numeri sono metri o pixel, e uno smisurato terrebbe fermo chi disegna: si arriva a venti volte il più grande che c'è nel gioco, e comunque fin lì.
+    // Zero dove non ci sono misure (soldi, premi, chilometri): si lascia fare
+    void controlla(const toml::node& n, const std::string& dove, std::vector<std::string>* sconosciute, double misure) const {
         if (!tipi.empty() && !tipi.contains(tipo(n))) {
             static const std::map<char, const char*> NOMI{{'n', "un numero"}, {'s', "un testo fra virgolette"}, {'b', "true o false"}, {'t', "una tabella"}, {'e', "un elenco"}};
             const auto q = NOMI.find(*tipi.begin());
             no(dove + ": qui ci vuole " + (q == NOMI.end() ? "altro" : q->second));
         }
+        if (n.is_number()) {
+            const double v = n.value_or(0.0), tetto = std::max(misure, 20 * massimo);
+            if (!std::isfinite(v)) no(dove + ": non è un numero");
+            if (misure > 0 && std::abs(v) > tetto) no(dove + ": è troppo grande, qui si arriva al massimo a " + std::to_string(static_cast<long long>(tetto)));
+        }
         if (const auto* t = n.as_table())
             for (const auto& [k, v] : *t) {
                 const std::string nome(k.str()), qui = dove.empty() ? nome : dove + "." + nome;
                 const auto q = voci.find(nome);
-                if (q != voci.end()) q->second.controlla(v, qui, sconosciute);
+                if (q != voci.end()) q->second.controlla(v, qui, sconosciute, misure);
                 else if (sconosciute && !voci.empty()) sconosciute->push_back(qui);
             }
         if (const auto* a = n.as_array(); a && dentro) {
             std::size_t i = 0;
-            for (const auto& v : *a) { const std::string chi = v.is_table() ? chi_e(*v.as_table()) : ""; dentro->controlla(v, dove + "[" + (chi.empty() ? std::to_string(++i) : chi) + "]", sconosciute); }
+            for (const auto& v : *a) { const std::string chi = v.is_table() ? chi_e(*v.as_table()) : ""; dentro->controlla(v, dove + "[" + (chi.empty() ? std::to_string(++i) : chi) + "]", sconosciute, misure); }
         }
     }
 };
@@ -246,8 +261,17 @@ void prova_auto(const std::string& id) {
         for (std::size_t k = 1; k < c.pezzi[i].scelte.size(); ++k) {
             Montaggio m = e.montati;
             m[i] = static_cast<int>(k);
-            const Scheda s = e.scheda(m);
-            if (!std::isfinite(s.motore.potenza) || s.motore.potenza <= 0 || !(s.telaio.massa > 100)) no("officina/" + id + ".toml: con «" + c.pezzi[i].scelte[k].nome + "» i numeri non tornano");
+            std::string fuori;
+            (void)monta(e.tipo->scheda, c, m, {}, &fuori);
+            if (!fuori.empty()) no("officina/" + id + ".toml: con «" + c.pezzi[i].scelte[k].nome + "» i numeri non tornano: " + fuori);
+        }
+    for (std::size_t i = 0; i < c.tarature.size(); ++i)      // e ogni taratura da un capo all'altro
+        for (const int x : {0, c.tarature[i].scatti() - 1}) {
+            Montaggio m = e.montati;
+            m.tarature[i] = x;
+            std::string fuori;
+            (void)monta(e.tipo->scheda, c, m, {}, &fuori);
+            if (!fuori.empty()) no("officina/" + id + ".toml: la taratura «" + c.tarature[i].id + "» arriva dove i numeri non tornano: " + fuori);
         }
     const Carattere piccolo = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt"), medio = Carattere::carica(DATI + "/caratteri/stampino16.fnt");
     (void)Abitacolo::carica(DATI + "/abitacoli/" + id + ".toml", piccolo, medio, {});
@@ -287,7 +311,7 @@ void prova(const fs::path& base, const std::set<std::string>& toccati, std::vect
                 testi = true;
                 std::vector<std::string> mai;
                 const bool fissa = primo == "auto" || primo == "luoghi" || r == "regole.toml";
-                forma(base, r).controlla(tavola(dato(DATI + "/" + r), r), "", fissa ? &mai : nullptr);
+                forma(base, r).controlla(tavola(dato(DATI + "/" + r), r), "", fissa ? &mai : nullptr, primo == "luoghi" || primo == "abitacoli" ? 1000 : primo == "modelli" ? 50 : 0);
                 for (const auto& m : mai) if (m.rfind("fonti.", 0) != 0) note.push_back(r + ": il gioco non conosce la voce " + m);
             }
             if (primo == "auto" || primo == "officina" || primo == "modelli" || primo == "abitacoli" || (primo == "usato" && nome != "comuni")) auto_.insert(nome);
@@ -297,7 +321,11 @@ void prova(const fs::path& base, const std::set<std::string>& toccati, std::vect
             else if (primo == "palette") (void)Palette::carica(DATI + "/" + r);
             else if (r.rfind("sprite/auto/", 0) == 0) { const std::string id = r.substr(12, r.find('/', 12) - 12); disegni_auto.insert(id); if (tipo == ".png") prova_immagine(base, r); }
             else if (tipo == ".png") prova_immagine(base, r);
-            else if (tipo == ".fgl") prova_foglio(base, r);
+            else if (tipo == ".fgl") {
+                prova_foglio(base, r);
+                const std::string luogo = nome.substr(0, nome.find('+'));   // «passo» o «passo+gente»: con quei disegni ci si deve poter correre
+                if (primo == "sprite" && fs::exists(base / "luoghi" / (luogo + ".toml"))) luoghi.insert(luogo);
+            }
         } catch (const std::exception& e) { const std::string s = e.what(); no(s.find(nome) == std::string::npos ? r + ": " + s : s); }
     }
     for (const auto& a : auto_) prova_auto(a);
@@ -319,8 +347,6 @@ void copia_cartella(const fs::path& da, const fs::path& a) {   // solo file veri
     for (const std::string& f : file_in(da)) fs::create_directories((a / f).parent_path()), fs::copy_file(da / f, a / f, fs::copy_options::overwrite_existing);
 }
 
-std::string fra_virgolette(const std::string& s) { std::ostringstream o; o << toml::value<std::string>(s); return o.str(); }
-
 }  // namespace
 
 // ---------------------------------------------------------------- le cartelle
@@ -330,19 +356,34 @@ GestoreMod::Cartelle GestoreMod::normali() {
     return {base, base.parent_path() / "mod", cartella_personale() / "mod"};
 }
 
-GestoreMod::GestoreMod(Cartelle c) : c_(std::move(c)) {
+GestoreMod::GestoreMod(Cartelle c, bool leggi_subito) : c_(std::move(c)), senza_(!leggi_subito) {
+    if (senza_) return;                                  // --senza-mod: le cartelle non si aprono nemmeno, e il segnale resta per la prossima volta
     rileggi();
     std::error_code e;
     if (fs::exists(c_.mie / "in_corso", e)) {            // l'ultima volta il gioco non è arrivato in fondo
-        if (std::any_of(mod_.begin(), mod_.end(), [](const Mod& m) { return m.accesa; })) {
-            spegni_tutte();
+        std::string prova;                               // l'id di quella che si stava provando; vuoto se erano già tutte dentro
+        std::getline(std::ifstream(c_.mie / "in_corso"), prova);
+        const auto colpevole = std::find_if(mod_.begin(), mod_.end(), [&](const Mod& m) { return m.accesa && m.id == prova; });
+        const auto ricorda = [&] { try { salva_ordine(); } catch (const std::exception&) {} };   // se il disco non vuole, per questa volta sono spente lo stesso
+        if (colpevole != mod_.end()) {                   // si sa chi è stata: le altre restano
+            colpevole->accesa = false, ricorda();
+            avviso_ = "LA MOD «" + colpevole->id + "» HA FERMATO IL GIOCO MENTRE LA PROVAVO: L'HO SPENTA";
+        } else if (std::any_of(mod_.begin(), mod_.end(), [](const Mod& m) { return m.accesa; })) {
+            for (Mod& m : mod_) m.accesa = false;
+            ricorda();
             avviso_ = "L'ULTIMA VOLTA IL GIOCO SI È CHIUSO MALE CON LE MOD ACCESE: LE HO SPENTE";
         }
         fs::remove(c_.mie / "in_corso", e);
     }
 }
 
-void GestoreMod::chiudi() { std::error_code e; fs::remove(c_.mie / "in_corso", e); }
+// Il segnale che il gioco va con le mod. Se il disco non vuole si gioca lo stesso
+void GestoreMod::segnale(const std::string& id) const {
+    try { scrivi_tutto(c_.mie / "in_corso", id + "\nC'è mentre il gioco va con le mod accese. Se resta, l'ultima volta qualcosa è andato storto: la prima riga dice quale mod si stava provando\n"); }
+    catch (const std::exception&) {}
+}
+
+void GestoreMod::chiudi() { std::error_code e; if (applicata_ && !senza_) fs::remove(c_.mie / "in_corso", e); }
 
 const Mod* GestoreMod::trova(const std::string& id) const {
     const auto q = std::find_if(mod_.begin(), mod_.end(), [&](const Mod& m) { return m.id == id; });
@@ -353,8 +394,8 @@ Mod GestoreMod::leggi(const fs::path& dove, bool compresa) const {
     Mod m;
     m.id = m.nome = dove.filename().string(), m.dove = dove, m.compresa = compresa;
     try {
-        if (!id_buono(m.id)) no("il nome della cartella deve avere solo lettere minuscole, cifre, _ e -");
-        const toml::table t = tavola(dove / "cartellino.toml", "cartellino.toml");
+        if (!id_buono(m.id)) no("il nome della cartella deve avere solo lettere minuscole, cifre, _ e -, e non essere uno di quelli riservati (in_corso, con, nul, com1 …)");
+        const toml::table t = tavola(dove / "cartellino.toml", "cartellino.toml", CARTELLINO);
         m.nome = t["nome"].value_or(m.id), m.autore = t["autore"].value_or(std::string{}), m.versione = t["versione"].value_or(std::string{"1"}), m.descrizione = t["descrizione"].value_or(std::string{});
         for (const auto& [k, dentro] : {std::pair{"richiede", &m.richiede}, {"esclude", &m.esclude}})
             if (const auto* a = t[k].as_array()) for (const auto& x : *a) dentro->push_back(x.value_or(std::string{}));
@@ -395,7 +436,7 @@ void GestoreMod::rileggi() {
     for (const bool compresa : {true, false})            // una mia con lo stesso id copre quella compresa
         for (const auto& d : fs::directory_iterator(compresa ? c_.comprese : c_.mie, e)) {
             const std::string n = d.path().filename().string();
-            if (!d.is_directory() || d.is_symlink() || n[0] == '.' || n == "unione" || n == "cestino" || n == "pacchetti") continue;
+            if (std::error_code male; !d.is_directory(male) || d.is_symlink(male) || n[0] == '.' || nostra(n)) continue;
             Mod m = leggi(d.path(), compresa);
             std::erase_if(mod_, [&](const Mod& x) { return x.id == m.id; });
             if (const auto q = std::find_if(prima.begin(), prima.end(), [&](const Mod& x) { return x.id == m.id; }); q != prima.end()) {
@@ -423,7 +464,7 @@ void GestoreMod::leggi_ordine() {
                 if (const auto* q = x.as_table()) {
                     const std::string id = (*q)["id"].value_or(std::string{});
                     ordine.push_back(id);
-                    for (Mod& m : mod_) if (m.id == id) m.accesa = (*q)["accesa"].value_or(false);
+                    for (Mod& m : mod_) if (m.id == id) m.accesa = !senza_ && (*q)["accesa"].value_or(false);
                 }
         const auto posto = [&](const Mod& m) { return std::find(ordine.begin(), ordine.end(), m.id) - ordine.begin(); };
         std::stable_sort(mod_.begin(), mod_.end(), [&](const Mod& a, const Mod& b) { return posto(a) < posto(b); });
@@ -433,8 +474,7 @@ void GestoreMod::leggi_ordine() {
 void GestoreMod::salva_ordine() const {
     std::string s = "# Le mod di OCTANE, nell'ordine in cui si mettono una sull'altra: l'ultima vince. Si scrive da solo\n";
     for (const Mod& m : mod_) s += "\n[[mod]]\nid = " + fra_virgolette(m.id) + "\naccesa = " + (m.accesa ? "true" : "false") + "\n";
-    scrivi_tutto(c_.mie / "ordine.toml.nuovo", s);
-    fs::rename(c_.mie / "ordine.toml.nuovo", c_.mie / "ordine.toml");
+    scrivi_al_sicuro(c_.mie / "ordine.toml", s);
 }
 
 // ---------------------------------------------------------------- accendere e ordinare
@@ -469,7 +509,9 @@ std::vector<std::pair<std::string, std::string>> GestoreMod::scelte() const {
     for (const Mod& m : mod_) {
         if (!m.accesa) continue;
         std::string f;
-        for (const std::string& n : file_in(m.dove)) {
+        std::vector<std::string> file;
+        try { file = file_in(m.dove); } catch (const std::exception&) {}   // troppi file: lo dice già leggi(), e la mod resta ferma
+        for (const std::string& n : file) {
             std::error_code e;
             f += n + " " + std::to_string(fs::file_size(m.dove / n, e)) + " " + std::to_string(static_cast<long long>(fs::last_write_time(m.dove / n, e).time_since_epoch().count())) + "\n";
         }
@@ -495,10 +537,10 @@ void GestoreMod::applica(const std::function<void(const std::string&)>& dice) {
     fs::remove_all(c_.mie / "unione", e);
     strati_dati(base, {}), frasi_dati({});
     int numero = 0;
-    if (!usate_.empty()) scrivi_tutto(c_.mie / "in_corso", "C'è mentre il gioco va con le mod accese. Se resta, l'ultima volta qualcosa è andato storto\n");
     for (Mod& m : mod_) {
         m.in_uso = false;
         if (!m.accesa) continue;
+        segnale(m.id);
         if (dice) dice(m.nome);
         Mod fresca = leggi(m.dove, m.compresa);          // com'è adesso sul disco
         fresca.accesa = true, m = std::move(fresca);
@@ -552,7 +594,9 @@ void GestoreMod::applica(const std::function<void(const std::string&)>& dice) {
         }
     }
     frasi_dati(std::move(frasi));
-    if (std::none_of(mod_.begin(), mod_.end(), [](const Mod& m) { return m.in_uso; })) strati_dati("", {}), fs::remove(c_.mie / "in_corso", e);
+    if (std::any_of(mod_.begin(), mod_.end(), [](const Mod& m) { return m.in_uso; })) return segnale("");
+    strati_dati("", {});
+    if (!senza_) fs::remove(c_.mie / "in_corso", e);
 }
 
 // ---------------------------------------------------------------- farne di nuove
@@ -568,7 +612,7 @@ std::string GestoreMod::id_libero(const std::string& nome) const {
     if (id.size() < 2) id = "mod-" + id;
     id = id.substr(0, 40);
     std::string q = id;
-    for (int n = 2; trova(q) || fs::exists(c_.mie / q); ++n) q = id + "-" + std::to_string(n);
+    for (int n = 2; !id_buono(q) || trova(q) || fs::exists(c_.mie / q); ++n) q = id + "-" + std::to_string(n);
     return q;
 }
 
@@ -707,7 +751,9 @@ std::string GestoreMod::importa(const fs::path& pacchetto) {
         fs::create_directories(via.parent_path()), fs::rename(gia->dove, via);
     }
     fs::rename(nuova, c_.mie / id);
-    rileggi(), salva_ordine();
+    rileggi();
+    for (Mod& m : mod_) if (m.id == id) m.accesa = false;   // anche se sostituisce una mod accesa: quello che arriva da fuori lo accende chi gioca
+    salva_ordine();
     return id;
 }
 

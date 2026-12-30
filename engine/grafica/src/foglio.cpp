@@ -2,10 +2,13 @@
 #include "grafica/dati.hpp"
 
 #include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <optional>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 
@@ -107,9 +110,21 @@ std::vector<std::vector<std::string>> elenco(const std::string& percorso) {
 
 Vignetta vignetta(const std::vector<std::string>& r, std::size_t da, const Immagine& f, const std::string& percorso) {
     if (r.size() < da + 6) throw std::runtime_error(percorso + ": riga incompleta (" + r[0] + ")");
-    const auto n = [&](std::size_t i) { return std::stoi(r[da + i]); };
+    const auto n = [&](std::size_t i) {
+        int q = 0;
+        const char *a = r[da + i].data(), *b = a + r[da + i].size();
+        if (const auto [fin, e] = std::from_chars(a, b, q); e != std::errc{} || fin != b) throw std::runtime_error(percorso + ": «" + r[0] + " " + r[1] + "»: " + r[da + i] + " non è un numero intero");
+        return q;
+    };
     const Vignetta v{n(0), n(1), n(2), n(3), n(4), n(5)};
-    if (v.x < 0 || v.y < 0 || v.w < 1 || v.h < 1 || v.x + v.w > f.w || v.y + v.h > f.h) throw std::runtime_error(percorso + ": «" + r[0] + " " + r[1] + "» esce dal foglio");
+    if (!sta_nel_foglio(v, f)) throw std::runtime_error(percorso + ": «" + r[0] + " " + r[1] + "» esce dal foglio");
+    return v;
+}
+
+float misura(const std::vector<std::string>& r, const std::string& percorso) {   // pixel per metro
+    float v = 0;
+    try { v = std::stof(r[1]); } catch (const std::exception&) {}
+    if (!(v >= 0.01f && v <= 10000.0f)) throw std::runtime_error(percorso + ": «" + r[0] + "»: la misura " + r[1] + " non va bene");
     return v;
 }
 
@@ -226,13 +241,39 @@ FoglioAuto::Scelta FoglioAuto::scegli(bool alta, float gradi, float misura) cons
     return {&p.disteso.im, &p.viste[meglio], scala_sprite::misura(g)};
 }
 
+// I fotogrammi di una cosa che si muove (folla_1_0, folla_1_1 …) uno dopo l'altro, come li conta chi li disegna: un foglio rifatto o aggiunto può averli sparsi.
+// Il primo resta dov'è e gli altri lo seguono; tutto il resto non si sposta
+void FoglioCose::accosta() {
+    std::map<std::string, std::size_t> dove;
+    for (std::size_t i = 0; i < cose_.size(); ++i) dove.emplace(cose_[i].nome, i);   // con due voci uguali vale la prima, come in trova()
+    const auto numero = [&](const std::string& base, int k) { const auto q = dove.find(base + std::to_string(k)); return q == dove.end() ? cose_.size() : q->second; };
+    std::vector<std::size_t> ordine;
+    std::vector<bool> messa(cose_.size(), false);
+    for (std::size_t i = 0; i < cose_.size(); ++i) {
+        const std::string& n = cose_[i].nome;
+        if (n.size() > 2 && n.compare(n.size() - 2, 2, "_0") == 0)
+            for (int k = 0; numero(n.substr(0, n.size() - 1), k) < cose_.size(); ++k) messa[numero(n.substr(0, n.size() - 1), k)] = true;
+    }
+    for (std::size_t i = 0; i < cose_.size(); ++i) {
+        const std::string& n = cose_[i].nome;
+        if (dove.at(n) != i) continue;
+        if (!messa[i]) { ordine.push_back(i); continue; }
+        if (n.compare(n.size() - 2, 2, "_0") == 0)
+            for (int k = 0; numero(n.substr(0, n.size() - 1), k) < cose_.size(); ++k) ordine.push_back(numero(n.substr(0, n.size() - 1), k));
+    }
+    std::vector<Cosa> v;
+    v.reserve(ordine.size());
+    for (const std::size_t i : ordine) v.push_back(std::move(cose_[i]));
+    cose_ = std::move(v);
+}
+
 FoglioCose FoglioCose::carica(const std::string& base) {
     FoglioCose u;
     u.foglio_ = Immagine::png(base + ".png");
     for (const auto& r : elenco(base + ".fgl")) {
         if (r.size() < 8) throw std::runtime_error(base + ".fgl: riga incompleta");
         if (u.cose_.empty() || u.cose_.back().nome != r[0]) u.cose_.push_back({r[0], {}});
-        u.cose_.back().misure.emplace_back(std::stof(r[1]), vignetta(r, 2, u.foglio_, base + ".fgl"));
+        u.cose_.back().misure.emplace_back(misura(r, base + ".fgl"), vignetta(r, 2, u.foglio_, base + ".fgl"));
     }
     // Una mod può aggiungere disegni senza rifare il foglio: «piloti+gino.png» e «piloti+gino.fgl» si attaccano sotto. Con lo stesso nome vincono loro
     const std::string cartella = base.substr(0, base.rfind('/')), nome = base.substr(cartella.size() + 1) + "+";
@@ -247,15 +288,18 @@ FoglioCose FoglioCose::carica(const std::string& base) {
             std::copy_n(da.riga(y < sotto ? y : y - sotto), da.w, tutto.px.begin() + static_cast<std::ptrdiff_t>(y) * larga);
         }
         u.foglio_ = std::move(tutto);
-        std::string ultimo;
+        std::set<std::string> rifatte;
         for (const auto& r : elenco(f)) {
             if (r.size() < 8) throw std::runtime_error(f + ": riga incompleta");
             Vignetta v = vignetta(r, 2, im, f);
             v.y += sotto;
-            if (r[0] != ultimo) std::erase_if(u.cose_, [&](const Cosa& c) { return c.nome == r[0]; }), u.cose_.push_back({r[0], {}}), ultimo = r[0];
-            u.cose_.back().misure.emplace_back(std::stof(r[1]), v);
+            auto c = std::find_if(u.cose_.begin(), u.cose_.end(), [&](const Cosa& x) { return x.nome == r[0]; });
+            if (c == u.cose_.end()) c = u.cose_.insert(c, {r[0], {}});
+            if (rifatte.insert(r[0]).second) c->misure.clear();   // al posto di quella che c'era: chi viene dopo non si sposta
+            c->misure.emplace_back(misura(r, f), v);
         }
     }
+    u.accosta();
     for (Cosa& c : u.cose_) std::sort(c.misure.begin(), c.misure.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
     return u;
 }

@@ -72,7 +72,7 @@ Acquedotto::Strada Acquedotto::leggi(const std::string& nome, const std::string&
     for (std::size_t i = 0; i < n; ++i)
         if (i == prima || i == (prima + n / 2) % n || sorte(seme, 12 + U(static_cast<int>(i))) < 0.3f) g.pozze.push_back({q.sottopassi[i] - 2 + 4 * sorte(seme, 20 + U(static_cast<int>(i))), 7.0f + 6.0f * sorte(seme, 30 + U(static_cast<int>(i)))});
     // i barili: mai in partenza, sotto un'arcata, a un varco o all'arrivo
-    const int quanti = t["barili"].value_or(0);
+    const int quanti = std::min(60, t["barili"].value_or(0));
     for (std::uint32_t k = 0; static_cast<int>(g.barili.size()) < quanti && k < 400; ++k) {
         const float s = g.partenza + 130 + (g.arrivo - g.partenza - 200) * sorte(seme, 100 + 2 * k), d = (sorte(seme, 101 + 2 * k) < 0.5f ? -1.0f : 1.0f) * (0.9f + 1.7f * sorte(seme, 600 + k));
         const auto vicino = [&](float dove, float quanto) { return std::abs(dove - s) < quanto; };

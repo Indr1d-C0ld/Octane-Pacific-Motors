@@ -106,7 +106,7 @@ void Garage::risultato(const Gara& g) {
     const Rivale* r = sfidante();
     if (g.fase() == Gara::Fase::in_linea) return avvisa("RITIRATO PRIMA DEL VIA: NESSUNO HA CORSO", false);
     Scontrino s;
-    s.io = g.mio(), s.lui = g.suo(), s.contro = r != nullptr, s.chi = r ? r->nome : "", s.ritirato = !g.finita();
+    s.io = g.mio(), s.lui = g.suo(), s.contro = r != nullptr, s.chi = r ? r->nome : "", s.ritirato = !g.decisa();
     s.vinta = !s.ritirato && g.vinta();
     const double tempo = s.io.valida() ? s.io.tempo() : 0;
     s.mia = auto_();

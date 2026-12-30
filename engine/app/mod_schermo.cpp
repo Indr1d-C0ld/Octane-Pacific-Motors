@@ -7,6 +7,7 @@
 
 #include "grafica/dati.hpp"
 #include "scritte.hpp"
+#include "file_sicuro.hpp"
 #include "toml.hpp"
 
 namespace octane {
@@ -47,7 +48,10 @@ const std::string& SchermataMod::dove_lavorare() {
     return lavoro_;
 }
 
+std::string SchermataMod::nome(const std::string& id) const { const Mod* m = g_.trova(id); return m ? m->nome : id; }
+
 void SchermataMod::rifai() {
+    guardato_ = -1;
     voci_.clear();
     for (const Mod& m : g_.tutte()) voci_.push_back({m.nome, m.id, {}});
     for (const auto& p : g_.pacchetti())
@@ -55,7 +59,7 @@ void SchermataMod::rifai() {
             const std::string id = g_.importa(p);
             std::error_code e;
             std::filesystem::create_directories(g_.cartelle().mie / "pacchetti", e), std::filesystem::rename(p, g_.cartelle().mie / "pacchetti" / p.filename(), e);
-            rifai(), scegli(id), avvisa("IMPORTATA: " + g_.trova(id)->nome + ". È SPENTA, SI ACCENDE CON CONFERMA", false);
+            rifai(), scegli(id), avvisa("IMPORTATA: " + nome(id) + ". È SPENTA, SI ACCENDE CON CONFERMA", false);
         }});
     voci_.push_back({"CREA UNA MOD NUOVA", "", [this] { lavoro_ = g_.crea("La mia mod"), rifai(), scegli(lavoro_), avvisa("CREATA. NOME, AUTORE E DESCRIZIONE SI SCRIVONO IN CARTELLINO.TOML", false); }});
     voci_.push_back({"SPEGNI TUTTE LE MOD", "", [this] { g_.spegni_tutte(), avvisa("TUTTE SPENTE: IL GIOCO TORNA COM'ERA QUANDO SI TORNA AL GARAGE", false); }});
@@ -70,7 +74,7 @@ bool SchermataMod::scegli(const std::string& id) {
 
 void SchermataMod::importa(const std::string& file) {
     vai(Pagina::mie);
-    tenta([&] { const std::string id = g_.importa(file); rifai(), scegli(id), avvisa("IMPORTATA: " + g_.trova(id)->nome + ". È SPENTA, SI ACCENDE CON CONFERMA", false); });
+    tenta([&] { const std::string id = g_.importa(file); rifai(), scegli(id), avvisa("IMPORTATA: " + nome(id) + ". È SPENTA, SI ACCENDE CON CONFERMA", false); });
 }
 
 std::vector<SchermataMod::Voce> SchermataMod::azioni(const Mod& m) {
@@ -196,7 +200,7 @@ void SchermataMod::leggi_file() {
         chiudi();
         // Quello che la mod di lavoro ha già cambiato si vede subito, anche prima di tornare al garage
         if (const Mod* m = g_.trova(lavoro_); m && tipo == ".toml" && std::filesystem::exists(m->dove / "ritocchi" / f)) {
-            const toml::table t = toml::parse_file((m->dove / "ritocchi" / f).string());
+            const toml::table t = toml::parse(leggi_ragionevole(m->dove / "ritocchi" / f));
             for (Riga& q : testo_) {
                 if (q.voce.empty()) continue;
                 const toml::node* n = &t;
@@ -235,7 +239,7 @@ void SchermataMod::ritocca(int di) {                     // un numero dal gioco:
     tenta([&] {
         const std::string& id = dove_lavorare();
         g_.ritocca(id, letto_, q.voce, nuovo), leggi_file();
-        avvisa("SCRITTO IN " + g_.trova(id)->nome + ". ENTRA NEL GIOCO TORNANDO AL GARAGE", false);
+        avvisa("SCRITTO IN " + nome(id) + ". ENTRA NEL GIOCO TORNANDO AL GARAGE", false);
     });
 }
 
@@ -273,7 +277,7 @@ void SchermataMod::conferma() {
         tenta([&] {
             const std::string id = dove_lavorare();
             g_.copia_dato(id, f);
-            avvisa("COPIATO INTERO IN " + g_.trova(id)->nome + ": DATI/" + f, false);
+            avvisa("COPIATO INTERO IN " + nome(id) + ": DATI/" + f, false);
         });
     }
 }
@@ -314,7 +318,8 @@ void SchermataMod::disegna(Tela& t) {
         zona({x, 6, w, 24}, [this, p] { vai(static_cast<Pagina>(p)); });
         x += w + 6;
     }
-    if (g_.da_applicare()) piccolo_.disegna(t, W - 14, 15, "SI APPLICA AL GARAGE", tinta::VERDE, Allinea::destra);
+    if (guardato_ < 0 || tempo_ > guardato_ + 1) attesa_ = g_.da_applicare(), guardato_ = tempo_;   // guarda i file uno per uno: una volta al secondo basta
+    if (attesa_) piccolo_.disegna(t, W - 14, 15, "SI APPLICA AL GARAGE", tinta::VERDE, Allinea::destra);
     pagina_ == Pagina::mie ? disegna_mie(t) : pagina_ == Pagina::dati ? disegna_dati(t) : disegna_guida(t);
     t.rettangolo_pieno(0, 517, W, 23, tinta::INCHIOSTRO), t.linea_orizzontale(0, W - 1, 517, tinta::FUMO);
     if (tempo_ < fino_) doppio_.misura(avviso_) < W - 20 ? doppio_.disegna(t, W / 2, 522, avviso_, male_ ? tinta::ARANCIO : tinta::VERDE, Allinea::centro)

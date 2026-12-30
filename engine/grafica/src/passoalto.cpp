@@ -91,6 +91,7 @@ Montagna::Giornata PassoAlto::giornata_di(const std::string& nome, const std::st
     g.usura = limiti[static_cast<std::size_t>(uno_di(static_cast<int>(limiti.size())))];
     // il ghiaccio: dove l'acqua dei nevai attraversa la strada, mai nel pieno di una curva e mai su tutta la larghezza
     const int minimo = std::max(0, (*lastre)[0].value_or(2)), quante = minimo + uno_di(std::max(0, (*lastre)[1].value_or(4) - minimo) + 1), barili = std::max(0, t["barili"].value_or(4));
+    if (quante > 40 || barili > 60) throw std::runtime_error(file + ": al massimo 40 lastre di ghiaccio e 60 barili");
     const auto storta = [&](float s) { float k = 0; for (float q = -24; q <= 24; q += 6) k = std::max(k, std::abs(g.strada.in(s + q).curva)); return k; };
     const auto cerca = [&](float s0, float s1, auto&& va) {   // il punto migliore di una fetta di strada: il più dritto fra quelli che vanno bene
         float dove = -1, meglio = 1e9f;

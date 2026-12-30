@@ -22,6 +22,10 @@ namespace octane {
 Tinte tinte_uguali();
 
 struct Vignetta { int x = 0, y = 0, w = 0, h = 0, ax = 0, ay = 0; };
+// Le misure vengono da un file che può scrivere chiunque: si sottrae invece di sommare, così un numero enorme non fa il giro
+inline bool sta_nel_foglio(const Vignetta& v, const Immagine& f) {
+    return v.x >= 0 && v.y >= 0 && v.w >= 1 && v.h >= 1 && v.w <= f.w && v.h <= f.h && v.x <= f.w - v.w && v.y <= f.h - v.h && v.ax >= -16384 && v.ax <= 16384 && v.ay >= -16384 && v.ay <= 16384;
+}
 
 struct Posa_sprite {
     float x = 0, y = 0;            // dove cade l'ancora, pixel dello schermo
@@ -79,6 +83,7 @@ public:
     void incolla(Tela& t, int i, float misura, Posa_sprite p, const Tinte& tinte, const Tinte& ombra) const;
 
 private:
+    void accosta();
     Immagine foglio_;
     std::vector<Cosa> cose_;
 };

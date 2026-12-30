@@ -39,7 +39,7 @@ public:
     void conferma();
     void indietro();
     void importa(const std::string& file);               // un pacchetto lasciato sulla finestra
-    void avvisa(const std::string& s, bool male) { avviso_ = s, male_ = male, fino_ = tempo_ + 5; }
+    void avvisa(const std::string& s, bool male) { avviso_ = s, male_ = male, fino_ = tempo_ + 5, guardato_ = -1; }
 
     // Per le prove e per le foto
     bool scegli(const std::string& id);                  // si mette su quella mod
@@ -52,6 +52,7 @@ private:
     struct Voce { std::string scritta, id; std::function<void()> fa; };   // id vuoto: non è una mod
     struct Riga { std::string testo; int genere = 0; std::vector<std::string> voce; std::string valore; bool cambiata = false; };   // genere: 0 testo, 1 titolo, 2 numero, 3 sì o no, 4 commento
     void rifai();
+    std::string nome(const std::string& id) const;       // quello scritto nel cartellino, o l'id se la mod non c'è
     void rifai_dati();
     void leggi_file();
     void ritocca(int di);
@@ -81,6 +82,8 @@ private:
     std::vector<std::pair<std::uint8_t, std::string>> guida_;   // 0 testo, 1 titolo, 2 titolo piccolo, 3 codice
     int guida_da_ = 0;
     double tempo_ = 0, fino_ = 0;
+    mutable double guardato_ = -1;                       // quando si è controllato se c'è qualcosa da applicare
+    mutable bool attesa_ = false;
     std::optional<std::string> cartella_;
     std::vector<std::pair<Rettangolo, std::function<void()>>> zone_;
 };

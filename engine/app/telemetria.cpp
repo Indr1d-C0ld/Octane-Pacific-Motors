@@ -8,6 +8,7 @@
 #include <sstream>
 #include <stdexcept>
 
+#include "file_sicuro.hpp"
 #include "partita.hpp"
 
 namespace octane {
@@ -22,7 +23,9 @@ constexpr const char* TESTA = "t_s;metri;kmh;giri;gas;freno;sterzo_gradi;ax_g;ay
 
 void Traccia::scrivi(const std::string& percorso) const {
     std::ofstream f(percorso, std::ios::binary);
-    f << "# OCTANE;" << titolo << ';' << modello << ';' << giorno << ';' << (gara ? "gara" : "strada") << ';' << tempo << '\n' << TESTA << '\n';
+    std::string t = titolo;                              // il nome di un rivale può venire da una mod: il punto e virgola qui separa le caselle
+    for (char& c : t) if (c == ';' || static_cast<unsigned char>(c) < 32) c = ',';
+    f << "# OCTANE;" << t << ';' << modello << ';' << giorno << ';' << (gara ? "gara" : "strada") << ';' << tempo << '\n' << TESTA << '\n';
     for (const Campione& c : punti)
         f << c.t << ';' << c.metri << ';' << c.kmh << ';' << c.giri << ';' << c.gas << ';' << c.freno << ';' << c.sterzo << ';' << c.ax << ';' << c.ay << ';' << c.slitta << ';' << c.acqua << ';' << c.olio << ';' << c.freni << ';' << c.marcia << '\n';
     if (!f.flush()) throw std::runtime_error("non riesco a scrivere " + percorso);
@@ -57,10 +60,11 @@ Traccia Traccia::leggi(const std::string& percorso) {
 
 void Archivio::apri(const std::string& cartella) {
     cartella_ = cartella, tracce_.clear(), file_.clear();
-    if (cartella.empty() || !std::filesystem::is_directory(cartella)) return;
+    std::error_code male;                                // una cartella che non si apre è come una cartella vuota
+    if (cartella.empty() || !std::filesystem::is_directory(cartella, male)) return;
     std::vector<std::string> nomi;
-    for (const auto& e : std::filesystem::directory_iterator(cartella))
-        if (const std::string n = e.path().filename().string(); n.size() == 14 && n.compare(0, 6, "corsa_") == 0 && n.compare(10, 4, ".csv") == 0 && std::all_of(n.begin() + 6, n.begin() + 10, [](unsigned char c) { return std::isdigit(c); })) nomi.push_back(n);
+    for (std::filesystem::directory_iterator d(cartella, male), fine; !male && d != fine; d.increment(male))
+        if (const std::string n = d->path().filename().string(); n.size() == 14 && n.compare(0, 6, "corsa_") == 0 && n.compare(10, 4, ".csv") == 0 && std::all_of(n.begin() + 6, n.begin() + 10, [](unsigned char c) { return std::isdigit(c); })) nomi.push_back(n);
     std::sort(nomi.rbegin(), nomi.rend());
     for (const std::string& n : nomi) {
         prossima_ = std::max(prossima_, std::stoi(n.substr(6, 4)) + 1);
@@ -72,7 +76,11 @@ void Archivio::metti(Traccia t) {
     if (t.punti.size() < 2) return;
     char nome[40];
     std::snprintf(nome, sizeof nome, "corsa_%04d.csv", prossima_ % 10000), ++prossima_;
-    if (!cartella_.empty()) std::filesystem::create_directories(cartella_), t.scrivi(cartella_ + "/" + nome);
+    if (!cartella_.empty()) {
+        try { std::filesystem::create_directories(cartella_), t.scrivi(cartella_ + "/" + nome), guaio_.clear(); }   // la telemetria è un di più: se il disco non vuole, la gara vale lo stesso
+        catch (const std::filesystem::filesystem_error& e) { guaio_ = motivo_disco(e.code()); }
+        catch (const std::exception& e) { guaio_ = e.what(); }
+    }
     tracce_.insert(tracce_.begin(), std::move(t)), file_.insert(file_.begin(), nome);
     const auto migliore = [&](std::size_t i) {
         const Traccia& x = tracce_[i];
@@ -80,7 +88,7 @@ void Archivio::metti(Traccia t) {
     };
     for (std::size_t i = tracce_.size(); tracce_.size() > QUANTE && i-- > 1;) {
         if (migliore(i)) continue;
-        if (!cartella_.empty()) std::filesystem::remove(cartella_ + "/" + file_[i]);
+        if (std::error_code e; !cartella_.empty()) std::filesystem::remove(cartella_ + "/" + file_[i], e);
         tracce_.erase(tracce_.begin() + static_cast<std::ptrdiff_t>(i)), file_.erase(file_.begin() + static_cast<std::ptrdiff_t>(i));
     }
 }

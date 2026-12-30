@@ -148,9 +148,12 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
             const auto& g = *e.as_table();
             if (!adesso(g, "tubo")) continue;
             std::vector<V3> asse;
-            for (const auto& q : *g["asse"].as_array()) {
-                const auto& c = *q.as_array();
-                asse.push_back({static_cast<float>(-c[0].value_or(0.0)), static_cast<float>(c[1].value_or(0.0)), static_cast<float>(c[2].value_or(0.0))});
+            const auto* punti = g["asse"].as_array();
+            if (!punti || punti->size() < 2) errore(percorso, "tubo: asse vuole almeno due punti");
+            for (const auto& q : *punti) {
+                const auto* c = q.as_array();
+                if (!c || c->size() < 3) errore(percorso, "tubo: ogni punto dell'asse vuole tre numeri");
+                asse.push_back({static_cast<float>(-(*c)[0].value_or(0.0)), static_cast<float>((*c)[1].value_or(0.0)), static_cast<float>((*c)[2].value_or(0.0))});
             }
             const std::string mat = g["materia"].value_or(std::string{"cromo"});
             if (!NOMI_MATERIA.contains(mat)) errore(percorso, "tubo: materia sconosciuta «" + mat + "»");

@@ -163,9 +163,11 @@ std::string Legenda::testo(const std::string& s) const {
 }
 
 void Legenda::annuncio(Tela& t, const std::string& s, double vita) const {   // scende, resta, risale
-    const int w = doppio_.misura(s) + 40, x = (LARGHEZZA_TELA - w) / 2, y = 44 - static_cast<int>(46 * std::clamp(1 - vita * 5, 0.0, 1.0));
+    const bool lunga = doppio_.misura(s) > LARGHEZZA_TELA - 60;       // una frase che non ci sta si scrive in piccolo
+    const Carattere& c = lunga ? piccolo_ : doppio_;
+    const int w = c.misura(s) + 40, x = (LARGHEZZA_TELA - w) / 2, y = 44 - static_cast<int>(46 * std::clamp(1 - vita * 5, 0.0, 1.0));
     t.rettangolo_pieno(x, y, w, 26, tinta::INCHIOSTRO), t.cornice(x, y, w, 26, tinta::TURCHESE), t.cornice(x - 1, y - 1, w + 2, 28, tinta::NERO);
-    doppio_.disegna(t, LARGHEZZA_TELA / 2, y + 6, s, tinta::AVORIO, Allinea::centro);
+    c.disegna(t, LARGHEZZA_TELA / 2, y + (lunga ? 10 : 6), s, tinta::AVORIO, Allinea::centro);
 }
 
 }  // namespace octane

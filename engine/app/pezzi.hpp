@@ -126,7 +126,8 @@ struct Catalogo {
 };
 
 // La scheda dell'auto montata così. Prima i valori assoluti, poi fattori e aggiunte, poi tarature e usura: l'ordine dei pezzi non conta
-Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, const std::vector<const std::vector<Modifica>*>& guasti = {});   // i guasti pesano per ultimi
+Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, const std::vector<const std::vector<Modifica>*>& guasti = {},   // i guasti pesano per ultimi
+             std::string* fuori = nullptr);     // un numero impossibile si riporta comunque nei limiti; qui dentro c'è scritto quale
 Modifica leggi_guasto(const std::string& riga);   // «motore.potenza_hp * 0.93»: solo * + -; lancia std::runtime_error se il campo non c'è
 std::array<double, 2> ribasso(const Catalogo& c, const Montaggio& m);
 Voce voce(const Catalogo& c, const Montaggio& m, const Scheda& s);   // come suona

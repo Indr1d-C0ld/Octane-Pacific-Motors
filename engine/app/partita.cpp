@@ -6,12 +6,14 @@
 #include <filesystem>
 #include <fstream>
 #include <numeric>
+#include <optional>
 #include <sstream>
 #include <random>
 #include <stdexcept>
 
 #include "toml.hpp"
 #include "cartelle.hpp"
+#include "file_sicuro.hpp"
 #include "scritte.hpp"
 #include "usato.hpp"
 #include "grafica/dati.hpp"
@@ -21,65 +23,62 @@ namespace octane {
 namespace {
 
 const std::string DATI = OCTANE_DATI;
+constexpr int VERSIONE = 4;                              // del salvataggio
+constexpr int COPIE = 3;
+struct VersioneNuova : std::runtime_error { using std::runtime_error::runtime_error; };
 
 // Un numero del salvataggio: nei limiti, e zero se non è un numero. Veicolo::liquidi non controlla niente, e i prezzi si calcolano da qui
 double sano(double v, double minimo, double massimo) { return std::isfinite(v) ? std::clamp(v, minimo, massimo) : 0.0; }
 
-std::string virgolette(const std::string& s) {   // una stringa TOML
-    std::string r = "\"";
-    for (const char c : s) { if (c == '"' || c == '\\') r += '\\'; r += static_cast<unsigned char>(c) < 32 ? ' ' : c; }
-    return r + '"';
-}
-
 // Un'auto nel salvataggio: gli stessi campi in rimessa e in mano ai rivali
 void scrivi(std::ostream& o, const Esemplare& e) {
     const auto fila = [&](const auto& v) { for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << std::fixed << v[i]; o << std::defaultfloat; };
-    o << "colore = \"" << e.colore << "\"\nbenzina_l = " << std::fixed << e.benzina << "\nmiscela_l = " << e.miscela << "\nkm = " << e.km << "\nrecord_s = " << e.record << "\nrecord_kmh = " << e.record_kmh << std::defaultfloat;
+    o << "colore = " << fra_virgolette(e.colore) << "\nbenzina_l = " << std::fixed << e.benzina << "\nmiscela_l = " << e.miscela << "\nkm = " << e.km << "\nrecord_s = " << e.record << "\nrecord_kmh = " << e.record_kmh << std::defaultfloat;
     o << "\nammaccatura_m = [", fila(e.ammaccatura), o << "]\nruote_storte_rad = [", fila(e.storta), o << "]\nmontati = { ";
-    for (std::size_t k = 0; k < e.montati.size(); ++k) o << (k ? ", " : "") << e.tipo->catalogo.pezzi[k].id << " = \"" << e.tipo->catalogo.pezzi[k].scelte[static_cast<std::size_t>(e.montati[k])].nome << '"';
+    for (std::size_t k = 0; k < e.montati.size(); ++k) o << (k ? ", " : "") << chiave_toml(e.tipo->catalogo.pezzi[k].id) << " = " << fra_virgolette(e.tipo->catalogo.pezzi[k].scelte[static_cast<std::size_t>(e.montati[k])].nome);
     o << " }\nscorte = { ";
     for (std::size_t k = 0; k < e.scorte.size(); ++k) {
-        o << (k ? ", " : "") << e.tipo->catalogo.pezzi[k].id << " = [";
+        o << (k ? ", " : "") << chiave_toml(e.tipo->catalogo.pezzi[k].id) << " = [";
         const char* virgola = "";
         for (std::size_t j = 1; j < e.scorte[k].size(); ++j)
-            if (e.scorte[k][j]) o << virgola << '"' << e.tipo->catalogo.pezzi[k].scelte[j].nome << '"', virgola = ", ";
+            if (e.scorte[k][j]) o << virgola << fra_virgolette(e.tipo->catalogo.pezzi[k].scelte[j].nome), virgola = ", ";
         o << ']';
     }
     const Catalogo& c = e.tipo->catalogo;
     o << " }\ntarature = { ";
-    for (std::size_t k = 0; k < c.tarature.size(); ++k) o << (k ? ", " : "") << c.tarature[k].id << " = " << std::fixed << c.tarature[k].valore(e.montati.tarature[k]) << std::defaultfloat;
+    for (std::size_t k = 0; k < c.tarature.size(); ++k) o << (k ? ", " : "") << chiave_toml(c.tarature[k].id) << " = " << std::fixed << c.tarature[k].valore(e.montati.tarature[k]) << std::defaultfloat;
     o << " }\nusura = { ";
-    for (std::size_t k = 0; k < c.ricambi.size(); ++k) o << (k ? ", " : "") << c.ricambi[k].id << " = " << std::fixed << e.montati.usura[k] << std::defaultfloat;
+    for (std::size_t k = 0; k < c.ricambi.size(); ++k) o << (k ? ", " : "") << chiave_toml(c.ricambi[k].id) << " = " << std::fixed << e.montati.usura[k] << std::defaultfloat;
     o << " }\nstile = { ";
-    for (std::size_t k = 0; k < c.stili.size(); ++k) o << (k ? ", " : "") << c.stili[k].id << " = \"" << c.stili[k].scelte[static_cast<std::size_t>(e.stile[k])].nome << '"';
+    for (std::size_t k = 0; k < c.stili.size(); ++k) o << (k ? ", " : "") << chiave_toml(c.stili[k].id) << " = " << fra_virgolette(c.stili[k].scelte[static_cast<std::size_t>(e.stile[k])].nome);
     o << " }\nstili_pagati = { ";
     for (std::size_t k = 0; k < c.stili.size(); ++k) {
-        o << (k ? ", " : "") << c.stili[k].id << " = [";
+        o << (k ? ", " : "") << chiave_toml(c.stili[k].id) << " = [";
         const char* virgola = "";
-        for (std::size_t j = 1; j < e.pagati[k].size(); ++j) if (e.pagati[k][j]) o << virgola << '"' << c.stili[k].scelte[j].nome << '"', virgola = ", ";
+        for (std::size_t j = 1; j < e.pagati[k].size(); ++j) if (e.pagati[k][j]) o << virgola << fra_virgolette(c.stili[k].scelte[j].nome), virgola = ", ";
         o << ']';
     }
     o << " }\n";
     if (!e.guasti.empty()) {
         o << "guasti = [";
-        for (std::size_t k = 0; k < e.guasti.size(); ++k) o << (k ? ", " : "") << "{ id = \"" << e.guasti[k].id << "\", noto = " << (e.guasti[k].noto ? "true" : "false") << ", si_scopre_km = " << std::fixed << e.guasti[k].si_scopre << std::defaultfloat << " }";
+        for (std::size_t k = 0; k < e.guasti.size(); ++k) o << (k ? ", " : "") << "{ id = " << fra_virgolette(e.guasti[k].id) << ", noto = " << (e.guasti[k].noto ? "true" : "false") << ", si_scopre_km = " << std::fixed << e.guasti[k].si_scopre << std::defaultfloat << " }";
         o << "]\n";
     }
     if (!e.storia.empty()) {
         o << "storia = [";
-        for (std::size_t k = 0; k < e.storia.size(); ++k) o << (k ? ", " : "") << '[' << e.storia[k].giorno << ", " << virgolette(e.storia[k].testo) << ']';
+        for (std::size_t k = 0; k < e.storia.size(); ++k) o << (k ? ", " : "") << '[' << e.storia[k].giorno << ", " << fra_virgolette(e.storia[k].testo) << ']';
         o << "]\n";
     }
     if (!e.sospesi.empty()) {
         o << "sospesi = [";
-        for (std::size_t k = 0; k < e.sospesi.size(); ++k) o << (k ? ", " : "") << '[' << virgolette(e.sospesi[k][0]) << ", " << virgolette(e.sospesi[k][1]) << ", " << virgolette(e.sospesi[k][2]) << ']';
+        for (std::size_t k = 0; k < e.sospesi.size(); ++k) o << (k ? ", " : "") << '[' << fra_virgolette(e.sospesi[k][0]) << ", " << fra_virgolette(e.sospesi[k][1]) << ", " << fra_virgolette(e.sospesi[k][2]) << ']';
         o << "]\n";
     }
-    for (const auto& [k, p] : e.a_parte) o << "record_" << k << " = [" << std::fixed << p.s << ", " << p.kmh << std::defaultfloat << "]\n";
+    for (const auto& [k, p] : e.a_parte) o << chiave_toml("record_" + k) << " = [" << std::fixed << p.s << ", " << p.kmh << std::defaultfloat << "]\n";
     if (e.scalati > 0) o << "scalati_km = " << std::fixed << e.scalati << std::defaultfloat << '\n';
     if (e.pagata > 0) o << "pagata = " << e.pagata << '\n';
     if (e.vendita.chiede > 0)
-        o << "vendita = { chiede = " << e.vendita.chiede << ", dichiara = " << (e.vendita.dichiara ? "true" : "false") << ", chi = " << virgolette(e.vendita.chi) << ", offerta = " << e.vendita.offerta << ", fino = " << e.vendita.fino << " }\n";
+        o << "vendita = { chiede = " << e.vendita.chiede << ", dichiara = " << (e.vendita.dichiara ? "true" : "false") << ", chi = " << fra_virgolette(e.vendita.chi) << ", offerta = " << e.vendita.offerta << ", fino = " << e.vendita.fino << " }\n";
 }
 
 std::string scritta(const toml::table& t) { std::ostringstream o; o << t; return o.str(); }
@@ -267,7 +266,8 @@ Partita Partita::carica(const std::string& percorso) {
     }
     try {
         const toml::table t = toml::parse_file(percorso);
-        if (const int v = t["versione"].value_or(0); v < 1 || v > 4) throw std::runtime_error("versione sconosciuta");   // la 1 non aveva i libretti, la 2 tarature, usura, stile e diario, la 3 l'usato
+        if (const int v = t["versione"].value_or(0); v > VERSIONE) throw VersioneNuova("la partita " + percorso + " è di una versione più nuova di OCTANE: aggiorna il gioco, il file non è stato toccato");
+        else if (v < 1) throw std::runtime_error("versione sconosciuta");   // la 1 non aveva i libretti, la 2 tarature, usura, stile e diario, la 3 l'usato
         p.giorno = std::max(1, t["giorno"].value_or(1)), p.cassa = std::max(0, t["cassa"].value_or(0));
         p.vinte = std::max(0, t["vinte"].value_or(0)), p.perse = std::max(0, t["perse"].value_or(0)), p.serie = std::max(0, t["serie"].value_or(0));
         if (const auto* b = t["battuti"].as_array())
@@ -312,43 +312,82 @@ Partita Partita::carica(const std::string& percorso) {
             for (const auto& [k, v] : *c) p.diario.sbloccati[std::string(k.str())] = v.value_or(1);
         if (const auto* c = t["diario"]["note"].as_array())
             for (const auto& v : *c) if (const auto* n = v.as_array()) p.diario.annota((*n)[0].value_or(0), (*n)[1].value_or(std::string{}), (*n)[2].value_or(std::string{}));
+    } catch (const VersioneNuova&) { throw;
     } catch (const std::exception& e) {   // non si riparte da zero in silenzio: il file resta dov'è
         throw std::runtime_error("il salvataggio " + percorso + " non si legge: " + e.what());
     }
     return p;
 }
 
+// Le copie: partita.copia1.toml è la più nuova. Si fanno all'avvio, da una partita che si è appena letta bene
+std::string Partita::copia(const std::string& percorso, int k) {
+    const std::filesystem::path p = percorso;
+    return (p.parent_path() / (p.stem().string() + ".copia" + std::to_string(k) + p.extension().string())).string();
+}
+
+Partita Partita::riprendi(const std::string& percorso) {
+    namespace fs = std::filesystem;
+    const auto testo = [](const std::string& f) { std::ifstream q(f, std::ios::binary); return q ? std::optional<std::string>(std::string{std::istreambuf_iterator<char>(q), std::istreambuf_iterator<char>()}) : std::nullopt; };
+    std::error_code e;
+    if (!fs::exists(percorso, e)) return carica(percorso);
+    const auto ora = testo(percorso);
+    try {
+        Partita p = carica(percorso);
+        try {                                            // tre avvii indietro. Se il disco non vuole, si gioca lo stesso
+            if (ora && testo(copia(percorso, 1)) != ora) {
+                for (int k = COPIE; k > 1; --k) if (fs::exists(copia(percorso, k - 1), e)) fs::rename(copia(percorso, k - 1), copia(percorso, k), e);
+                scrivi_al_sicuro(copia(percorso, 1), *ora);
+            }
+        } catch (const std::exception&) {}
+        return p;
+    } catch (const VersioneNuova&) { throw;              // è buona, è il gioco che è vecchio: non si tocca
+    } catch (const std::exception&) {
+        if (!ora) throw;                                 // non si apre nemmeno: non è detto che sia rovinata
+        for (int k = 1; k <= COPIE; ++k) {
+            if (!fs::exists(copia(percorso, k), e)) continue;
+            std::optional<Partita> p;
+            try { p = carica(copia(percorso, k)); } catch (const std::exception&) { continue; }
+            const fs::path f = percorso;
+            fs::path via;
+            for (int n = 1; via.empty() || fs::exists(via, e); ++n) via = f.parent_path() / (f.stem().string() + ".rovinata" + std::to_string(n) + f.extension().string());
+            if (fs::rename(f, via, e); e) throw;         // se non si può mettere da parte, non la si copre
+            p->percorso_ = percorso;
+            p->avviso_ = "LA PARTITA NON SI LEGGEVA: RIPRENDO LA COPIA DEL GIORNO " + std::to_string(p->giorno) + ". L'ALTRA È IN " + via.filename().string();
+            p->salva();
+            return std::move(*p);
+        }
+        throw;
+    }
+}
+
 void Partita::salva() const {
     if (percorso_.empty()) return;
     std::ostringstream o;
     o.precision(10);
-    const auto nomi = [&](const std::vector<std::string>& v) { o << '['; for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << '"' << v[i] << '"'; o << "]\n"; };
-    o << "# OCTANE, la partita. Si scrive da sola dal garage\nversione = 4\ngiorno = " << giorno << "\ncassa = " << cassa << "\nvinte = " << vinte << "\nperse = " << perse << "\nserie = " << serie << "\nbattuti = ";
+    const auto nomi = [&](const std::vector<std::string>& v) { o << '['; for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << fra_virgolette(v[i]); o << "]\n"; };
+    o << "# OCTANE, la partita. Si scrive da sola dal garage\nversione = " << VERSIONE << "\ngiorno = " << giorno << "\ncassa = " << cassa << "\nvinte = " << vinte << "\nperse = " << perse << "\nserie = " << serie << "\nbattuti = ";
     nomi(battuti);
     std::vector<std::string> ceduti;
     for (const auto& [chi, l] : libretti) if (l.ceduto) ceduti.push_back(chi);
     o << "libretti_ceduti = ", nomi(ceduti);
-    for (std::size_t i = 0; i < rimessa.size(); ++i) o << "\n[[auto]]\nid = \"" << rimessa[i].tipo->id << "\"\nattiva = " << (i == scelta ? "true" : "false") << '\n', scrivi(o, rimessa[i]);
+    for (std::size_t i = 0; i < rimessa.size(); ++i) o << "\n[[auto]]\nid = " << fra_virgolette(rimessa[i].tipo->id) << "\nattiva = " << (i == scelta ? "true" : "false") << '\n', scrivi(o, rimessa[i]);
     for (const auto& [chi, l] : libretti)
-        for (const Esemplare& e : l.presi) o << "\n[[persa]]\npilota = \"" << chi << "\"\nid = \"" << e.tipo->id << "\"\n", scrivi(o, e);
-    for (const Deposito& x : deposito) o << "\n[[deposito]]\ndi = " << virgolette(x.di) << "\npilota = " << virgolette(x.pilota) << "\nid = " << virgolette(x.id) << "\ntesto = " << toml::value<std::string>(x.testo) << '\n';
+        for (const Esemplare& e : l.presi) o << "\n[[persa]]\npilota = " << fra_virgolette(chi) << "\nid = " << fra_virgolette(e.tipo->id) << "\n", scrivi(o, e);
+    for (const Deposito& x : deposito) o << "\n[[deposito]]\ndi = " << fra_virgolette(x.di) << "\npilota = " << fra_virgolette(x.pilota) << "\nid = " << fra_virgolette(x.id) << "\ntesto = " << fra_virgolette(x.testo) << '\n';
     o << "\n[usato]\nseme = " << seme << "\nfama = " << fama << "\nattrezzi = ", nomi(attrezzi);
     for (const auto& [k, x] : trattative) {
         const auto fila = [&](const std::vector<int>& v) { o << '['; for (std::size_t i = 0; i < v.size(); ++i) o << (i ? ", " : "") << v[i]; o << "]\n"; };
-        o << "\n[[trattativa]]\nannuncio = \"" << k << "\"\nchiede = " << x.chiede << "\nminimo = " << x.minimo << "\npazienza = " << x.pazienza << "\nviste = " << x.viste << "\namico = " << x.amico << "\nstato = " << static_cast<int>(x.stato) << "\nsegnati = ";
+        o << "\n[[trattativa]]\nannuncio = " << fra_virgolette(k) << "\nchiede = " << x.chiede << "\nminimo = " << x.minimo << "\npazienza = " << x.pazienza << "\nviste = " << x.viste << "\namico = " << x.amico << "\nstato = " << static_cast<int>(x.stato) << "\nsegnati = ";
         fila(x.segnati), o << "sul_tavolo = ", fila(x.sul_tavolo);
     }
-    for (const Ritorno& x : ritorni) o << "\n[[ritorno]]\ngiorno = " << x.giorno << "\nquanto = " << x.quanto << "\ntesto = " << virgolette(x.testo) << '\n';
+    for (const Ritorno& x : ritorni) o << "\n[[ritorno]]\ngiorno = " << x.giorno << "\nquanto = " << x.quanto << "\ntesto = " << fra_virgolette(x.testo) << '\n';
     diario.scrivi(o);
-    // prima di fianco e poi al suo posto: se manca la corrente resta il salvataggio di prima
-    std::filesystem::create_directories(std::filesystem::path(percorso_).parent_path());
-    const std::string nuovo = percorso_ + ".nuovo";
-    {
-        std::ofstream f(nuovo, std::ios::binary);
-        f << o.str();
-        if (!f.flush()) throw std::runtime_error("non riesco a scrivere " + nuovo);
-    }
-    std::filesystem::rename(nuovo, percorso_);
+    try {
+        try { (void)toml::parse(o.str()); }              // quello che si è scritto si deve rileggere: se no resta il salvataggio di prima, che è buono
+        catch (const toml::parse_error& e) { throw std::runtime_error("la partita scritta non si rilegge, riga " + std::to_string(e.source().begin.line) + ": " + std::string(e.description())); }
+        scrivi_al_sicuro(percorso_, o.str());
+        guaio_.clear();
+    } catch (const std::exception& e) { guaio_ = e.what(); }
 }
 
 bool Partita::paga(int quanto) {

@@ -117,7 +117,7 @@ Un'auto con il suo file in usato compare da sola fra gli annunci del giornale. P
 - PNG a 8 bit con tavolozza. Conta il numero del colore, non il colore: si parte da palette/tramonto.pal e si usano i suoi 256.
 - Il colore zero è trasparente negli sprite.
 - Accanto a molti PNG c'è un file .fgl: una riga per ogni disegno, con nome, misura, x, y, larghezza, altezza e punto d'appoggio.
-- Per aggiungere disegni a un foglio senza rifarlo: stesso nome, un più e un nome tuo. sprite/piloti+june.png e sprite/piloti+june.fgl aggiungono June ai ritratti. A parità di nome vincono i tuoi.
+- Per aggiungere disegni a un foglio senza rifarlo: stesso nome, un più e un nome tuo. sprite/piloti+june.png e sprite/piloti+june.fgl aggiungono June ai ritratti. A parità di nome vincono i tuoi, e si può rifare anche un solo fotogramma di un'animazione.
 - Un ritratto è largo 168 e alto 164. Servono sei disegni: nome_serio, nome_ride, nome_storto, nome_chiusi, nome_parla e nome_fondo, alto 166. Senza, al suo posto c'è l'iniziale.
 - Un fondale deve avere la stessa misura di quello che sostituisce.
 
@@ -141,9 +141,22 @@ Le mod si mettono una sull'altra nell'ordine dell'elenco. Se due cambiano la ste
 
 Tornando al garage ogni mod accesa viene provata: si leggono i file, si montano i pezzi, si guida l'auto, si percorre la strada. Se una prova va male, quella mod resta ferma e la sua scheda dice quale file, quale voce e che cosa ci voleva. Le altre funzionano lo stesso.
 
-- Se il gioco si chiude male mentre ci sono mod accese, la volta dopo riparte con tutte spente e lo dice.
-- Dal terminale, --senza-mod parte senza, e --mod nome1,nome2 parte solo con quelle. Le scelte fatte nel gioco non cambiano.
+- Se il gioco si chiude male mentre prova una mod, la volta dopo riparte con quella spenta e dice quale. Se si chiude male più tardi, con le mod già accese, le spegne tutte.
+- Dal terminale, --senza-mod parte senza aprire nemmeno la cartella delle mod, e --mod nome1,nome2 parte solo con quelle. Le scelte fatte nel gioco non cambiano.
 - La prima volta che si accende una mod la partita viene copiata in partita.prima_delle_mod.toml.
+
+## I limiti
+
+Servono a non lasciare che un numero sbagliato fermi il gioco. Sono larghi: nessun file del gioco ci arriva vicino.
+
+- Un cartellino pesa al massimo 64 KB, un altro file TOML 2 MB, un PNG 64 milioni di pixel. Le parentesi una dentro l'altra sono al massimo trentadue.
+- Nelle strade, negli abitacoli e nelle carrozzerie un numero non può superare venti volte il più grande che c'è nel gioco per la stessa voce.
+- I pezzi di un'auto, montati e tarati in ogni modo, devono lasciare un'auto possibile: massa, potenza, rapporti, molle e freni hanno un minimo e un massimo. Se uno esce, la scheda della mod dice quale pezzo, quale numero e fin dove si può andare.
+- trasmissione.autobloccante vuole si o no, trasmissione.tipo vuole manuale o automatico, trasmissione.rapporti vuole da uno a otto numeri.
+- Il ritaglio di un disegno deve stare dentro il suo foglio.
+- Una strada è lunga al massimo trenta chilometri e pende al massimo del 40 per cento.
+- Un obiettivo vuole una soglia maggiore di zero. Per contare i modelli si scrive conta = "modelli:km:100": quante auto hanno fatto almeno cento chilometri.
+- La cartella di una mod non può chiamarsi unione, cestino, pacchetti o in_corso, e nemmeno con uno dei nomi che Windows tiene per sé (con, nul, com1).
 
 ## Mod e partita
 

@@ -17,7 +17,7 @@ public:
     Sgonfia(const std::vector<std::uint8_t>& d, std::size_t da) : d_(d), i_(da) {}
     std::vector<std::uint8_t> tutto(std::size_t attesi) {
         std::vector<std::uint8_t> u;
-        u.reserve(attesi);
+        u.reserve(attesi), attesi_ = attesi;
         for (bool ultimo = false; !ultimo;) {
             ultimo = bit(1) != 0;
             switch (bit(2)) {
@@ -75,6 +75,7 @@ private:
         const std::size_t n = d_[i_] | static_cast<std::size_t>(d_[i_ + 1]) << 8;
         i_ += 4;
         if (i_ + n > d_.size()) throw std::runtime_error("dati troncati");
+        ci_sta(u, n);
         u.insert(u.end(), d_.begin() + static_cast<std::ptrdiff_t>(i_), d_.begin() + static_cast<std::ptrdiff_t>(i_ + n));
         i_ += n;
     }
@@ -104,24 +105,30 @@ private:
         while (true) {
             const int s = simbolo(lettere);
             if (s == 256) return;
-            if (s < 256) { u.push_back(static_cast<std::uint8_t>(s)); continue; }
+            if (s < 256) { ci_sta(u, 1), u.push_back(static_cast<std::uint8_t>(s)); continue; }
             if (s > 285) throw std::runtime_error("lunghezza impossibile");
             const std::size_t n = LB[s - 257] + bit(LE[s - 257]);
             const int q = simbolo(distanze);
             if (q > 29) throw std::runtime_error("distanza impossibile");
             const std::size_t lontano = DB[q] + bit(DE[q]);
             if (lontano > u.size()) throw std::runtime_error("distanza impossibile");
+            ci_sta(u, n);
             for (std::size_t k = 0, da = u.size() - lontano; k < n; ++k) u.push_back(u[da + k]);
         }
     }
 
+    // Un file di pochi KB può gonfiarsi a gigabyte: ci si ferma al primo byte di troppo, non alla fine
+    void ci_sta(const std::vector<std::uint8_t>& u, std::size_t n) const { if (n > attesi_ - u.size()) throw std::runtime_error("più dati di quanti ne servono alle sue misure"); }
+
     const std::vector<std::uint8_t>& d_;
-    std::size_t i_;
+    std::size_t i_, attesi_ = 0;
     std::uint32_t serbatoio_ = 0;
     int n_ = 0;
 };
 
 }  // namespace
+
+constexpr std::size_t PIXEL_MASSIMI = 64u << 20;   // il foglio più grande del gioco ne ha 32
 
 Immagine Immagine::png(const std::string& percorso) try {
     std::ifstream f(dato(percorso), std::ios::binary);
@@ -135,6 +142,7 @@ Immagine Immagine::png(const std::string& percorso) try {
     im.w = static_cast<int>(numero(16)), im.h = static_cast<int>(numero(20));
     if (b[24] != 8 || b[25] != 3 || b[28] != 0) throw std::runtime_error("serve un PNG a 8 bit con tavolozza, senza interlacciamento");
     if (im.w <= 0 || im.h <= 0 || im.w > 16384 || im.h > 65536) throw std::runtime_error("misure impossibili");
+    if (static_cast<std::size_t>(im.w) * static_cast<std::size_t>(im.h) > PIXEL_MASSIMI) throw std::runtime_error("troppo grande: più di 64 milioni di pixel");
     std::vector<std::uint8_t> z;
     for (std::size_t i = 8; i + 12 <= b.size();) {
         const std::size_t n = numero(i);

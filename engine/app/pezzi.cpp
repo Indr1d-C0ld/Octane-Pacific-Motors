@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <locale>
 #include <sstream>
 #include <stdexcept>
 
@@ -53,11 +54,23 @@ const Campo& campo(const std::string& nome) {
     return *c;
 }
 
-std::vector<double> numeri(const std::string& t) {
+std::vector<double> numeri(const std::string& t) {   // separati da spazi, e nient'altro: «4.10 circa» non è un numero
     std::stringstream ss(t);
     std::vector<double> v;
-    for (double x; ss >> x;) v.push_back(x);
+    for (std::string p; ss >> p;) {
+        std::istringstream uno(p);
+        uno.imbue(std::locale::classic());
+        double x = 0;
+        if (!(uno >> x) || uno.peek() != std::char_traits<char>::eof() || !std::isfinite(x)) throw std::runtime_error("«" + p + "» non è un numero");
+        v.push_back(x);
+    }
     return v;
+}
+
+// Le voci che si scrivono a parole, e si possono solo sostituire
+bool a_parole(const std::string& c) {
+    for (const char* k : {"motore.sigla", "gomme.misura", "motore.soffio", "trasmissione.rapporti", "trasmissione.tipo", "trasmissione.autobloccante", "freni.ant", "freni.post"}) if (c == k) return true;
+    return false;
 }
 
 Soffio soffio(const std::string& t) {   // il turbo vuole anche i suoi tempi: soffio_giri e ritardo_soffio_s
@@ -117,12 +130,78 @@ Modifica leggi(const std::string& riga) {   // "motore.potenza_hp * 1.08"
     std::string segno;
     if (!(ss >> m.campo >> segno) || segno.size() != 1 || std::string("=*+-").find(segno) == std::string::npos) throw std::runtime_error("modifica illeggibile «" + riga + "»");
     std::getline(ss >> std::ws, m.testo);
+    m.segno = segno[0];
+    if (a_parole(m.campo)) {
+        if (m.segno != '=') throw std::runtime_error("questa voce si può solo sostituire: «" + riga + "»");
+        if (m.testo.empty()) throw std::runtime_error("manca il valore in «" + riga + "»");
+        if (m.campo == "trasmissione.rapporti") {
+            const auto r = numeri(m.testo);
+            if (r.empty() || r.size() > 8 || std::any_of(r.begin(), r.end(), [](double x) { return x < 0.2 || x > 12; })) throw std::runtime_error("i rapporti sono da uno a otto, fra 0.2 e 12: «" + riga + "»");
+        }
+        if (m.campo == "trasmissione.tipo" && m.testo != "manuale" && m.testo != "automatico") throw std::runtime_error("il cambio è manuale o automatico: «" + riga + "»");
+        if (m.campo == "trasmissione.autobloccante" && m.testo != "si" && m.testo != "no") throw std::runtime_error("autobloccante vuole si o no: «" + riga + "»");
+        return m;
+    }
     const auto n = numeri(m.testo);
-    m.segno = segno[0], m.valore = n.empty() ? 0 : n[0];
-    if (m.segno != '=' && n.size() != 1) throw std::runtime_error("manca il numero in «" + riga + "»");
+    if (n.size() != 1) throw std::runtime_error("ci vuole un numero solo in «" + riga + "»");
+    m.valore = n[0];
     if (m.segno == '*' && m.valore <= 0) throw std::runtime_error("un fattore dev'essere positivo in «" + riga + "»");
     if (m.segno == '-') m.segno = '+', m.valore = -m.valore;
     return m;
+}
+
+// Oltre questi numeri non è più un'auto, e chi fa i conti dopo si fida: una divisione per zero ferma il gioco. Sono molto più larghi di quello che il gioco usa:
+// nessun pezzo di serie ci arriva (lo dice una prova), servono per chi scrive una mod e per le somme di più pezzi
+struct Limite { const char* nome; double& (*dove)(Scheda&); double minimo, massimo; };
+#define LIMITE(espressione, minimo, massimo) {#espressione, [](Scheda& s) -> double& { return s.espressione; }, minimo, massimo}
+const Limite LIMITI[] = {
+    LIMITE(motore.potenza, 1e3, 3e6), LIMITE(motore.omega_potenza, 80, 1800), LIMITE(motore.coppia, 10, 8000), LIMITE(motore.omega_coppia, 30, 1800), LIMITE(motore.compressione, 2, 25), LIMITE(motore.resa, 0.2, 1.5),
+    LIMITE(motore.cilindrata, 1e-4, 0.03), LIMITE(motore.inerzia, 0.01, 4), LIMITE(motore.omega_minimo, 20, 300), LIMITE(motore.omega_massimo, 150, 2000), LIMITE(motore.ritardo_gas, 0, 3), LIMITE(motore.sovrapressione, 0, 5),
+    LIMITE(motore.omega_soffio, 0, 1000), LIMITE(motore.omega_soffio_pieno, 0, 2000), LIMITE(motore.ritardo_soffio, 0, 8),
+    LIMITE(trasmissione.ridotte, 1, 8), LIMITE(trasmissione.retromarcia, 0.5, 15), LIMITE(trasmissione.ponte, 0.8, 15), LIMITE(trasmissione.rendimento, 0.3, 1), LIMITE(trasmissione.tempo_cambiata, 0.005, 5),
+    LIMITE(trasmissione.coppia_frizione, 0, 20000), LIMITE(trasmissione.omega_stallo, 0, 1500), LIMITE(trasmissione.moltiplicazione, 1, 8), LIMITE(trasmissione.precarico, 0, 5000), LIMITE(trasmissione.rampa, 0, 2),
+    LIMITE(telaio.massa, 150, 8000), LIMITE(telaio.ripartizione, 0.1, 0.9), LIMITE(telaio.baricentro, 0.1, 2), LIMITE(telaio.carreggiata_ant, 0.6, 3), LIMITE(telaio.carreggiata_post, 0.6, 3),
+    LIMITE(ant.molla, 1000, 2e6), LIMITE(ant.barra, -1e6, 2e6), LIMITE(ant.smorz_compressione, 0, 1e5), LIMITE(ant.smorz_estensione, 0, 1e5), LIMITE(ant.corsa, 0.01, 0.6), LIMITE(ant.antiaffondamento, -2, 3),
+    LIMITE(ant.centro_rollio, -0.6, 1.2), LIMITE(ant.cedevolezza, -2e-4, 2e-4), LIMITE(ant.sterzata_rollio, -2, 2), LIMITE(post.campanatura, -0.6, 0.6),
+    LIMITE(post.molla, 1000, 2e6), LIMITE(post.barra, -1e6, 2e6), LIMITE(post.smorz_compressione, 0, 1e5), LIMITE(post.smorz_estensione, 0, 1e5), LIMITE(post.corsa, 0.01, 0.6), LIMITE(post.antiaffondamento, -2, 3),
+    LIMITE(post.centro_rollio, -0.6, 1.2), LIMITE(post.cedevolezza, -2e-4, 2e-4), LIMITE(post.sterzata_rollio, -2, 2),
+    LIMITE(gomme.raggio, 0.15, 0.8), LIMITE(gomme.carico_nominale, 500, 40000), LIMITE(gomme.aderenza, 0.1, 4), LIMITE(gomme.laterale, 0.3, 2), LIMITE(gomme.coda, 0.2, 1.3), LIMITE(gomme.deriva_picco, 0.02, 1.5),
+    LIMITE(gomme.scorrimento_picco, 0.02, 1), LIMITE(gomme.sensibilita_carico, 0, 0.8), LIMITE(gomme.rotolamento, 0.001, 0.2), LIMITE(gomme.rigidezza, 2e4, 3e6), LIMITE(gomme.massa_ruota, 1, 200),
+    LIMITE(freni.decelerazione, 0.05, 5), LIMITE(freni.ripartizione, 0.05, 0.95), LIMITE(freni.massa_ant, 0.5, 100), LIMITE(freni.massa_post, 0.5, 100),
+    LIMITE(aero.cx, 0.05, 3), LIMITE(aero.area, 0.3, 12), LIMITE(aero.cz_ant, -4, 2), LIMITE(aero.cz_post, -4, 2), LIMITE(sterzo.rapporto, 3, 100),
+    LIMITE(liquidi.serbatoio, 1, 600), LIMITE(liquidi.acqua, 0, 100), LIMITE(liquidi.termostato, 0, 150), LIMITE(liquidi.ebollizione, 50, 250), LIMITE(liquidi.calore_acqua, 0.01, 1), LIMITE(liquidi.radiatore, 0.02, 20),
+    LIMITE(liquidi.miscela, 0, 200), LIMITE(liquidi.olio_minimo, 0, 15), LIMITE(liquidi.olio_valvola, 0.1, 30),
+};
+#undef LIMITE
+
+// Un numero fuori dai limiti ci torna; il primo che ne usciva finisce in `fuori`
+void stringi(double& v, double minimo, double massimo, const char* nome, std::string* fuori) {
+    if (v >= minimo && v <= massimo) return;                  // così ci casca anche quello che non è un numero
+    if (fuori && fuori->empty()) {
+        std::ostringstream o;
+        o << nome << " vale " << v << ", fuori da " << minimo << " … " << massimo;
+        *fuori = o.str();
+    }
+    v = v > massimo ? massimo : minimo;
+}
+
+void nei_limiti(Scheda& s, std::string* fuori) {
+    for (const Limite& l : LIMITI) stringi(l.dove(s), l.minimo, l.massimo, l.nome, fuori);
+    if (s.trasmissione.rapporti.empty()) s.trasmissione.rapporti = {1.0};
+    for (double& r : s.trasmissione.rapporti) stringi(r, 0.1, 12, "trasmissione.rapporti", fuori);
+    for (double& w : s.trasmissione.cambiate) stringi(w, 30, 2000, "trasmissione.cambiate", fuori);
+}
+
+// Quelli che valgono uno rispetto all'altro: si guardano alla fine, quando i regimi sono quelli definitivi
+void a_vicenda(Scheda& s, std::string* fuori) {
+    DatiMotore& m = s.motore;
+    DatiTrasmissione& t = s.trasmissione;
+    stringi(s.ant.barra, -0.4 * s.ant.molla, 2e6, "ant.barra", fuori);     // l'asse resiste al rollio finché molla / 2 + barra resta sopra lo zero. Sotto zero ci va davvero
+    stringi(s.post.barra, -0.4 * s.post.molla, 2e6, "post.barra", fuori);  // la balestra compensatrice di Porsche e Maggiolino: porta carico e non tiene il rollio
+    stringi(m.omega_minimo, 20, 0.8 * m.omega_massimo, "motore.omega_minimo", fuori);
+    if (m.soffio == Soffio::turbo) stringi(m.omega_soffio, 0, 0.95 * m.omega_coppia, "motore.omega_soffio", fuori), stringi(m.ritardo_soffio, 0.02, 8, "motore.ritardo_soffio", fuori);
+    if (t.tipo == TipoCambio::automatico) stringi(t.omega_stallo, 60, 0.95 * m.omega_massimo, "trasmissione.omega_stallo", fuori);
+    else stringi(t.coppia_frizione, 20, 20000, "trasmissione.coppia_frizione", fuori);
 }
 
 using Tavola = toml::table;
@@ -282,6 +361,7 @@ Catalogo Catalogo::carica(const std::string& percorso) {
                     }
                 if (z.id.empty() || z.nome.empty() || z.testo.empty() || c.trova_taratura(z.id) >= 0) throw std::runtime_error("taratura senza id, nome o testo, o ripetuta");
                 if (!(z.a > z.da) || z.passo <= 0 || z.serie < z.da || z.serie > z.a || std::abs(z.valore(z.di_serie()) - z.serie) > 1e-9) throw std::runtime_error("il valore di serie deve stare su uno scatto fra «da» e «a»");
+                if ((z.a - z.da) / z.passo > 1000 || z.decimali < 0 || z.decimali > 6) throw std::runtime_error("una taratura ha al massimo mille scatti e sei decimali");
                 if (!z.posizioni.empty() && static_cast<int>(z.posizioni.size()) != z.scatti()) throw std::runtime_error("le posizioni devono essere tante quanti gli scatti");
                 if (z.curve.empty() && z.cambia.empty()) throw std::runtime_error("una taratura che non cambia niente");
                 c.tarature.push_back(std::move(z));
@@ -415,7 +495,7 @@ Modifica leggi_guasto(const std::string& riga) {
     return modifiche(t["cambia"], true).at(0);
 }
 
-Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, const std::vector<const std::vector<Modifica>*>& guasti) {
+Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, const std::vector<const std::vector<Modifica>*>& guasti, std::string* fuori) {
     Scheda s = di_serie;
     for (const Tornata giro : {Tornata::assoluti, Tornata::relativi})
         for (std::size_t i = 0; i < c.pezzi.size(); ++i)
@@ -433,6 +513,7 @@ Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, cons
     for (std::size_t i = 0; i < c.ricambi.size(); ++i)   // si comincia ad accorgersene a metà strada
         if (const double u = std::clamp(m.usura.at(i), 0.0, 1.0); u > 0) for (const Modifica& q : c.ricambi[i].cambia) applica(s, q, Tornata::relativi, u * u);
     for (const auto* g : guasti) for (const Modifica& q : *g) applica(s, q, Tornata::relativi);
+    nei_limiti(s, fuori);
     s.motore.resa = std::min(s.motore.resa, 0.98);
     // Testate e camme che respirano più in alto di quanto l'albero motore possa girare: il picco è quello che si raggiunge, con la coppia che c'è lì
     if (const double tetto = 0.97 * s.motore.omega_massimo; s.motore.omega_potenza > tetto) s.motore.potenza *= tetto / s.motore.omega_potenza, s.motore.omega_potenza = tetto;
@@ -441,6 +522,7 @@ Scheda monta(const Scheda& di_serie, const Catalogo& c, const Montaggio& m, cons
     q.omega_coppia = std::min(q.omega_coppia, q.omega_potenza / 1.18);
     q.coppia = std::max(q.coppia, q.potenza / q.omega_potenza * (1 + (1 - q.omega_coppia / q.omega_potenza) / 3));
     for (double& w : s.trasmissione.cambiate) w = std::min(w, 0.98 * s.motore.omega_massimo);   // un automatico che non arriva al suo regime di cambio resterebbe in prima
+    a_vicenda(s, fuori);
     return s;
 }
 

@@ -2,6 +2,7 @@
 #include "grafica/dati.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <numbers>
 #include <stdexcept>
 
@@ -50,6 +51,11 @@ Percorso Percorso::da_tratti(std::string nome, const std::vector<Tratto>& tratti
     Percorso p;
     p.nome = std::move(nome), p.corsia = f.corsia, p.banchina = f.banchina;
     std::vector<float> curva, pend;
+    double lunga = 0;                                    // chi disegna e chi guida contano su una strada che si può percorrere
+    for (const Tratto& q : tratti) {
+        if (!(q.lungo >= 0) || !std::isfinite(q.raggio) || !std::isfinite(q.pendenza) || std::abs(q.pendenza) > 40 || (q.raggio != 0 && std::abs(q.raggio) < 4)) throw std::runtime_error("un tratto con numeri impossibili: lunghezza, raggio di almeno 4 metri, pendenza fino al 40 %");
+        if ((lunga += static_cast<double>(q.lungo)) > 30000) throw std::runtime_error("strada troppo lunga: al massimo 30 km");
+    }
     for (const Tratto& q : tratti)
         for (int i = 0; i < static_cast<int>(q.lungo / PASSO_ASSE); ++i) curva.push_back(q.raggio != 0 ? 1.0f / q.raggio : 0.0f), pend.push_back(q.pendenza * 0.01f);
     if (curva.size() < 50) throw std::runtime_error("percorso troppo corto");

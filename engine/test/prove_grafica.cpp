@@ -12,6 +12,7 @@
 
 #include "comandi_schermo.hpp"
 #include "doctest/doctest.h"
+#include "file_sicuro.hpp"
 #include "gara.hpp"
 #include "gara_passo.hpp"
 #include "garage.hpp"
@@ -25,6 +26,7 @@
 #include "scritte.hpp"
 #include "suono.hpp"
 #include "telemetria.hpp"
+#include "tomlplusplus/toml.hpp"
 #include "usato.hpp"
 
 using namespace octane;
@@ -626,6 +628,12 @@ TEST_CASE("pezzi: ogni variante cambia davvero la scheda, e nessuna combinazione
             for (double& u : m.usura) u = std::rand() % 11 / 10.0;
             const Scheda x = e.scheda(m);
             sana(x, false);
+            std::string fuori;                            // i limiti servono alle mod: niente di quello che c'è nel gioco li deve toccare
+            (void)monta(e.tipo->scheda, c, m, {}, &fuori);
+            const auto& difetti = Usato::di(e.tipo->id).difetti;   // e nemmeno con due difetti da usata addosso
+            const std::vector<Modifica>&uno = difetti[static_cast<std::size_t>(q) % difetti.size()].cambia, &due = difetti[static_cast<std::size_t>(q * 7 + 3) % difetti.size()].cambia;
+            (void)monta(e.tipo->scheda, c, m, {&uno, &due}, &fuori);
+            CHECK(fuori == "");
             if (q % 40) continue;
             Veicolo v(x);   // e l'auto parte
             Pilota pilota(Aiuti::turismo());
@@ -786,6 +794,88 @@ TEST_CASE("partita: si salva e si rilegge uguale; un file rotto non si butta") {
     CHECK(g.attiva().storta[1] == doctest::Approx(-0.0524).epsilon(0.01));
     CHECK(g.prezzo_riparazione() < 1000);
     std::filesystem::remove(f), std::filesystem::remove(dir);
+}
+
+namespace {
+struct Casa {                                             // una cartella per prova, e alla fine non resta niente
+    std::filesystem::path dove = std::filesystem::temp_directory_path() / ("octane_casa_" + solo_mio());
+    Casa() { std::filesystem::create_directories(dove); }
+    ~Casa() { std::error_code e; std::filesystem::remove_all(dove, e); }
+    std::string file(const std::string& n) const { return (dove / n).string(); }
+};
+std::string letto_da(const std::string& f) { std::ifstream q(f, std::ios::binary); return {std::istreambuf_iterator<char>(q), std::istreambuf_iterator<char>()}; }
+void scritto_in(const std::string& f, const std::string& s) { std::ofstream(f, std::ios::binary) << s; }
+}  // namespace
+
+TEST_CASE("partita: qualunque testo torna uguale da un file TOML, o almeno si rilegge") {
+    for (const std::string s : {"CERCHI DA 15\"", "C:\\MOTORI\\", "due\nrighe\te un tab", "Ì È ’ …", "'''\"\"\"", "", "]]\n[altro]\nx = 1", "\x01\x7f", "#"}) {
+        CAPTURE(s);
+        const toml::table t = toml::parse(chiave_toml(s) + " = " + fra_virgolette(s));
+        REQUIRE(t.size() == 1);
+        CHECK(std::string(t.begin()->first.str()) == s);
+        CHECK(t.begin()->second.value_or(std::string("no")) == s);
+    }
+    for (const std::string s : {"\xff\xfe", "mezzo \xc3", "\xed\xa0\x80", "\xc0\xaf", "\xf5\x80\x80\x80"}) CHECK_NOTHROW((void)toml::parse("x = " + fra_virgolette(s)));   // non è UTF-8: il nome di un pad può esserlo
+    CHECK(chiave_toml("ammortizzatori_1") == "ammortizzatori_1");
+}
+
+TEST_CASE("partita: se il disco non vuole si gioca lo stesso, lo si sa, e poi si salva") {
+    const Casa c;
+    scritto_in(c.file("ostacolo"), "un file dove dovrebbe esserci la cartella");
+    const std::string f = c.file("ostacolo/partita.toml");
+    Partita p = Partita::carica(f);
+    p.cassa = 777;
+    CHECK_NOTHROW(p.salva());
+    CHECK_FALSE(p.guaio().empty());
+    std::filesystem::remove(c.file("ostacolo"));
+    p.salva();
+    CHECK(p.guaio().empty());
+    CHECK(Partita::carica(f).cassa == 777);
+    CHECK_FALSE(std::filesystem::exists(f + ".nuovo"));
+    // un salvataggio che non riesce non tocca quello di prima
+    std::filesystem::create_directories(f + ".nuovo");    // al posto del file di passaggio c'è una cartella: non si apre
+    const std::string prima = letto_da(f);
+    p.cassa = 1, p.salva();
+    CHECK_FALSE(p.guaio().empty());
+    CHECK(letto_da(f) == prima);
+}
+
+TEST_CASE("partita: se non si legge si riprende dalla copia, e quella rovinata resta da parte") {
+    const Casa c;
+    const std::string f = c.file("partita.toml");
+    for (int k = 1; k <= 5; ++k) {                        // cinque avvii: restano le ultime tre
+        Partita p = Partita::riprendi(f);
+        CHECK(p.avviso().empty());
+        p.giorno = 10 * k, p.salva();
+    }
+    CHECK(Partita::carica(c.file("partita.copia1.toml")).giorno == 40);
+    CHECK(Partita::carica(c.file("partita.copia3.toml")).giorno == 20);
+    CHECK_FALSE(std::filesystem::exists(c.file("partita.copia4.toml")));
+    (void)Partita::riprendi(f), (void)Partita::riprendi(f);   // due avvii senza giocare non mandano via le copie vecchie
+    CHECK(Partita::carica(c.file("partita.copia1.toml")).giorno == 50);
+    CHECK(Partita::carica(c.file("partita.copia2.toml")).giorno == 40);
+
+    const std::string rotta = letto_da(f).substr(0, 900) + "\n= \"";
+    scritto_in(f, rotta), scritto_in(c.file("partita.copia1.toml"), "[[[");
+    {
+        const Partita p = Partita::riprendi(f);
+        CHECK(p.giorno == 40);
+        CHECK(p.avviso().find("partita.rovinata1.toml") != std::string::npos);
+        CHECK(letto_da(c.file("partita.rovinata1.toml")) == rotta);
+        CHECK(Partita::carica(f).giorno == 40);
+    }
+    CHECK(Partita::riprendi(f).avviso().empty());         // e dal prossimo avvio è tutto a posto
+
+    // di una versione che deve ancora venire: è buona, non si tocca e non si copre con una copia
+    const std::string domani = "versione = 99\ngiorno = 3\n";
+    scritto_in(f, domani);
+    CHECK_THROWS_WITH_AS(Partita::riprendi(f), doctest::Contains("più nuova"), std::runtime_error);
+    CHECK(letto_da(f) == domani);
+    // senza copie non si riparte da zero in silenzio
+    const Casa d;
+    scritto_in(d.file("partita.toml"), "[[[");
+    CHECK_THROWS_WITH_AS(Partita::riprendi(d.file("partita.toml")), doctest::Contains("non si legge"), std::runtime_error);
+    CHECK(letto_da(d.file("partita.toml")) == "[[[");
 }
 
 TEST_CASE("partita: quello che si monta arriva in strada, e quello che si rompe torna in officina") {
@@ -1048,6 +1138,40 @@ TEST_CASE("gara: prima del verde è rossa, e vince chi arriva prima") {
         CHECK(g.mio().tempo() == h.mio().tempo());
         CHECK(g.suo().reazione != k.suo().reazione);
     }
+}
+
+TEST_CASE("gara: chi ha tagliato il traguardo tiene il risultato, anche se se ne va in frenata") {
+    Partita p = Partita::nuova();
+    Garage g(p);
+    g.sfida("dora"), g.assesta();
+    const Rivale& r = *g.sfidante();
+    const auto corsa = [&](auto basta) {                  // con il gas a fondo, finché non succede quello che si aspetta
+        auto x = std::make_unique<Gara>(p.attiva().allestimento(), r.auto_.allestimento(), r.mano, 7);
+        ComandiGiocatore c;
+        c.gas = 1;
+        x->guida().aiuti(0);
+        for (int i = 0; i < 60 * 70 && !basta(*x); ++i) x->avanza(1.0 / 60, c, false);
+        return x;
+    };
+    {   // prima del traguardo ci si ritira, e si perde
+        const auto x = corsa([](const Gara& q) { return q.mio().parziali[2] > 0; });
+        CHECK_FALSE(x->decisa());
+        g.risultato(*x);
+        CHECK(p.vinte == 0);
+        CHECK(p.perse == 1);
+    }
+    const auto intera = corsa([](const Gara& q) { return q.finita(); });
+    REQUIRE(intera->vinta());
+    g.sfida("dora"), g.assesta();
+    const auto x = corsa([](const Gara& q) { return q.mio().tempo() > 0; });   // il rivale magari deve ancora arrivare
+    REQUIRE_FALSE(x->finita());
+    CHECK(x->decisa());
+    CHECK(x->vinta());
+    g.risultato(*x);
+    CHECK(p.vinte == 1);
+    CHECK(p.perse == 1);
+    CHECK(p.battuto("dora"));
+    CHECK(p.attiva().record == doctest::Approx(intera->mio().tempo()));
 }
 
 TEST_CASE("gara: la leva del cambio è di chi guida, negli altri livelli d'aiuto") {
@@ -2261,6 +2385,15 @@ TEST_CASE("usato: ogni difetto peggiora l'auto, e ripararlo la rimette com'era")
             e.guasti.clear();
             CHECK(impronta_scheda(e.scheda(e.montati)) == impronta_scheda(b));
         }
+        const toml::table comuni = toml::parse_file(DATI + "/usato/comuni.toml");   // quelli che possono capitare a tutte: nemmeno loro toccano i limiti messi per le mod
+        REQUIRE(comuni["difetto"].as_array());
+        for (const auto& x : *comuni["difetto"].as_array()) {
+            const Difetto* d = u.trova((*x.as_table())["id"].value_or(std::string{}));
+            REQUIRE(d);
+            std::string fuori;
+            (void)monta(sana.tipo->scheda, sana.tipo->catalogo, sana.montati, {&d->cambia}, &fuori);
+            CHECK_MESSAGE(fuori == "", id << ": " << d->id);
+        }
     }
 }
 
@@ -2617,6 +2750,22 @@ TEST_CASE("telemetria: quello che si scrive è quello che si è guidato") {
     CHECK(p.tracce.tracce().size() <= Archivio::QUANTE + 1);
     CHECK(std::any_of(p.tracce.tracce().begin(), p.tracce.tracce().end(), [](const Traccia& x) { return x.titolo == "N3"; }));   // la gara migliore non si butta
     std::filesystem::remove_all(dir);
+}
+
+TEST_CASE("telemetria: se la cartella non si scrive la traccia resta in memoria e il gioco va avanti") {
+    const Casa c;
+    scritto_in(c.file("telemetria"), "un file al posto della cartella");
+    Partita p = Partita::carica(c.file("partita.toml"));
+    Traccia t;
+    t.titolo = "400 M CONTRO CHI;SA", t.modello = p.attiva().tipo->id, t.punti.resize(3);
+    CHECK_NOTHROW(p.tracce.metti(t));
+    CHECK(p.tracce.tracce().size() == 1);
+    CHECK_FALSE(p.tracce.guaio().empty());
+    std::filesystem::remove(c.file("telemetria"));
+    p.tracce.metti(t);
+    CHECK(p.tracce.guaio().empty());
+    CHECK(p.tracce.tracce().size() == 2);
+    CHECK(Partita::carica(c.file("partita.toml")).tracce.tracce().size() == 1);   // e quella scritta si rilegge, anche con un punto e virgola nel nome
 }
 
 TEST_CASE("telemetria: il taccuino si sfoglia tutto, vuoto e pieno") {

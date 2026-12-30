@@ -60,7 +60,7 @@ struct Suono {
     Altoparlante uscita{Sintesi::CAMPIONI, [this](float* s, int n) { sintesi.suona(s, n); }};
 };
 
-GestoreMod& gestore() { static GestoreMod g; return g; }
+GestoreMod& gestore(bool leggi = true) { static GestoreMod g(GestoreMod::normali(), leggi); return g; }   // conta solo la prima chiamata
 
 // Come vuole vedere chi gioca
 Aspetto aspetto() {
@@ -478,24 +478,59 @@ Fine corri(Finestra& f, Postazione& m, Suono& suono, GaraPasso& gara, const std:
     return spegni(Fine::esce);
 }
 
+// Se il disco non vuole la partita va avanti lo stesso: chi gioca lo sa, e ogni tanto si riprova da soli
+class Custode {
+public:
+    Custode(const Partita& p, Postazione& m) : p_(p), m_(m) {}
+    void guarda() {
+        const double ora = Finestra::secondi();
+        if (!p_.guaio().empty() && detto_ && ora > riprova_) p_.salva();
+        if (p_.guaio().empty()) { if (detto_) m_.annuncia("ADESSO LA PARTITA È SALVATA", 4), detto_ = false; }
+        else if (!detto_ || ora > riprova_) SDL_Log("%s", p_.guaio().c_str()), m_.annuncia("LA PARTITA NON SI SALVA: " + motivo() + ". RIPROVO DA SOLO", 8), detto_ = true, riprova_ = ora + 30;
+        if (!tracce_ && !p_.tracce.guaio().empty()) SDL_Log("telemetria: %s", p_.tracce.guaio().c_str()), tracce_ = true;
+    }
+    // Si sta uscendo: se non si salva si chiede, che fuori dal gioco c'è ancora modo di fare posto
+    void saluta() const {
+        for (p_.salva(); !p_.guaio().empty();) {
+            SDL_Log("%s", p_.guaio().c_str());
+            const std::string testo = "La partita non è stata salvata: " + p_.guaio() + ".\n\nIl salvataggio di prima è intatto. Si può fare posto sul disco, o controllare i permessi della cartella, e riprovare.";
+            const SDL_MessageBoxButtonData bottoni[] = {{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Riprova"}, {SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 0, "Esci senza salvare"}};
+            const SDL_MessageBoxData d{SDL_MESSAGEBOX_WARNING, nullptr, "OCTANE", testo.c_str(), 2, bottoni, nullptr};
+            if (int quale = 0; !SDL_ShowMessageBox(&d, &quale) || quale != 1) return;
+            p_.salva();
+        }
+    }
+
+private:
+    std::string motivo() const { const std::string& g = p_.guaio(); const auto k = g.rfind(": "); return grande_scritto(k == std::string::npos ? g : g.substr(k + 2)); }
+    const Partita& p_;
+    Postazione& m_;
+    double riprova_ = 0;
+    bool detto_ = false, tracce_ = false;
+};
+
 // La partita, dal garage. Finisce quando si chiude, o quando le mod scelte non sono più quelle che ci sono dentro: allora si ricomincia da qui con le nuove
 Fine partita(Finestra& f, Postazione& m, Suono& suono, const std::string& salvataggio) {
     using Tasto = Garage::Tasto;
     static constexpr std::pair<Azione, Tasto> TASTI_GARAGE[] = {{Azione::su, Tasto::su}, {Azione::giu, Tasto::giu}, {Azione::sinistra, Tasto::sinistra}, {Azione::destra, Tasto::destra},
                                                                 {Azione::conferma, Tasto::conferma}, {Azione::indietro, Tasto::indietro}, {Azione::gira_sinistra, Tasto::gira_a_sinistra}, {Azione::gira_destra, Tasto::gira_a_destra}};
-    Partita partita = Partita::carica(salvataggio);
+    Partita partita = Partita::riprendi(salvataggio);
+    if (!partita.avviso().empty()) SDL_Log("%s", partita.avviso().c_str()), m.annuncia(partita.avviso(), 14);
+    Custode custode(partita, m);
+    const auto chiudi = [&] { return custode.saluta(), Fine::chiude; };
     Garage g(partita);
     Notifiche cartelli;
     Tela t;
     const Lettore& l = m.lettore;
     g.legenda(m.legenda);
     while (true) {
-        if (m.mod_toccate && gestore().da_applicare()) return partita.salva(), Fine::esce;
-        m.mod_toccate = false;
+        if (m.mod_toccate && gestore().da_applicare())
+            if (partita.salva(); partita.guaio().empty()) return Fine::esce;   // si ricomincia dal file: se non si è scritto, le mod aspettano
+        m.mod_toccate = false, custode.guarda();
         m.lettore.contesto(MENU), cartelli.per_strada(false);
-        if (!m.quadro(f, suono, [&](int x, int y) { g.clicca(x, y); })) return partita.salva(), Fine::chiude;
+        if (!m.quadro(f, suono, [&](int x, int y) { g.clicca(x, y); })) return chiudi();
         if (!m.lasciati.empty()) {                       // un pacchetto lasciato sulla finestra
-            if (schermo_mod(f, m, suono) == Fine::chiude) return partita.salva(), Fine::chiude;
+            if (schermo_mod(f, m, suono) == Fine::chiude) return chiudi();
             continue;
         }
         const bool piazzale = g.stanza() == Garage::Stanza::piazzale;
@@ -507,16 +542,16 @@ Fine partita(Finestra& f, Postazione& m, Suono& suono, const std::string& salvat
         q.rintocchi = cartelli.rintocchi();
         suono.sintesi.ricevi(q);
         const auto u = g.uscita();
-        if (u == Garage::Uscita::chiudi) return partita.salva(), Fine::chiude;
+        if (u == Garage::Uscita::chiudi) return chiudi();
         g.disegna(t), cartelli.disegna(t), m.disegna(t);
         f.presenta(t, g.palette());
         m.siamo(g.stanza() == Garage::Stanza::piazzale ? "PIAZZALE" : "GARAGE " + std::to_string(static_cast<int>(g.stanza())));
         if (u == Garage::Uscita::comandi || (u == Garage::Uscita::resta && l.scatta(Azione::comandi))) {
-            if (comandi(f, m, suono) == Fine::chiude) return partita.salva(), Fine::chiude;
+            if (comandi(f, m, suono) == Fine::chiude) return chiudi();
             continue;
         }
         if (u == Garage::Uscita::opzioni || (u == Garage::Uscita::resta && l.scatta(Azione::impostazioni))) {
-            if (opzioni(f, m, suono) == Fine::chiude) return partita.salva(), Fine::chiude;
+            if (opzioni(f, m, suono) == Fine::chiude) return chiudi();
             continue;
         }
         if (u == Garage::Uscita::resta) continue;
@@ -526,14 +561,14 @@ Fine partita(Finestra& f, Postazione& m, Suono& suono, const std::string& salvat
             Gara gara(partita.attiva().allestimento(), r ? std::optional<Allestimento>{auto_di(*r, partita).allestimento()} : std::nullopt, r ? r->mano : Mano{}, static_cast<std::uint32_t>(partita.giorno * 97 + partita.vinte * 13 + partita.perse * 7));
             const Fine fine = corri(f, m, suono, gara, r ? r->nome : "", partita, cartelli);
             g.risultato(gara), partita.salva();
-            if (fine == Fine::chiude) return fine;
+            if (fine == Fine::chiude) return chiudi();
             continue;
         }
         if (u == Garage::Uscita::lassu) {
             const auto gara = g.corsa_lassu();
             const Fine fine = corri(f, m, suono, *gara, g.sfidante() ? g.sfidante()->nome : "", partita, cartelli);
             g.risultato(*gara), partita.salva();
-            if (fine == Fine::chiude) return fine;
+            if (fine == Fine::chiude) return chiudi();
             continue;
         }
         Guida strada(partita.attiva().allestimento(), "litoranea", u == Garage::Uscita::con_rivale ? std::optional<Allestimento>{g.compagno()} : std::nullopt, 12.0f, 0.0, 15.0f);
@@ -541,7 +576,7 @@ Fine partita(Finestra& f, Postazione& m, Suono& suono, const std::string& salvat
         const Fine fine = guida(f, m, suono, strada, &partita, &cartelli, &occhio);
         occhio.chiudi();
         partita.torna(strada), partita.salva(), g.rientra();
-        if (fine == Fine::chiude) return fine;
+        if (fine == Fine::chiude) return chiudi();
     }
 }
 
@@ -717,7 +752,7 @@ int main(int argc, char** argv) try {
             for (const auto& r : raccolte) o << r << '\n';
         }
     } const raccolta(frasi);
-    if (senza_mod) gestore().solo({});
+    if (senza_mod && mod_scelte.empty()) gestore(false);
     if (!mod_scelte.empty()) {
         std::vector<std::string> v;
         std::stringstream ss(mod_scelte);
@@ -973,8 +1008,6 @@ int main(int argc, char** argv) try {
     return 0;
 } catch (const std::exception& e) {
     std::cerr << "errore: " << e.what() << '\n';
-#ifdef _WIN32
-    if (argc == 1) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "OCTANE", e.what(), nullptr);   // lì chi apre il gioco con un clic non ha un terminale da leggere
-#endif
+    if (argc == 1) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "OCTANE", e.what(), nullptr);   // chi apre il gioco con un clic non ha un terminale da leggere
     return 1;
 }

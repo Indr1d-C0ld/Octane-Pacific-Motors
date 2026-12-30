@@ -119,8 +119,8 @@ scelte = [
 id = "differenziale"
 scelte = [
   { nome = "APERTO", testo = "Spinge sempre la ruota che ha meno da dire. Sulla ghiaia del cantiere lascia una riga sola." },
-  { nome = "EQUA-LOCK", prezzo = 58, testo = "Quarantadue dollari sul listino del '66. Le righe diventano due, purché nessuno esageri.", logora = { gomme = 1.05 }, cambia = ["trasmissione.autobloccante = true", "trasmissione.precarico_nm = 90", "trasmissione.rampa = 0.28"] },
-  { nome = "NOSPIN DA CAMION", prezzo = 196, testo = "Il Detroit dei ribaltabili da mezza tonnellata. Chiude con uno schiocco che fa girare i passanti due isolati prima.", logora = { gomme = 1.22 }, cambia = ["trasmissione.autobloccante = true", "trasmissione.precarico_nm = 270", "trasmissione.rampa = 0.72"] },
+  { nome = "EQUA-LOCK", prezzo = 58, testo = "Quarantadue dollari sul listino del '66. Le righe diventano due, purché nessuno esageri.", logora = { gomme = 1.05 }, cambia = ["trasmissione.autobloccante = si", "trasmissione.precarico_nm = 90", "trasmissione.rampa = 0.28"] },
+  { nome = "NOSPIN DA CAMION", prezzo = 196, testo = "Il Detroit dei ribaltabili da mezza tonnellata. Chiude con uno schiocco che fa girare i passanti due isolati prima.", logora = { gomme = 1.22 }, cambia = ["trasmissione.autobloccante = si", "trasmissione.precarico_nm = 270", "trasmissione.rampa = 0.72"] },
 ]
 
 # ================================================================= telaio

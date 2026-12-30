@@ -10,6 +10,7 @@
 #include <stdexcept>
 
 #include "cartelle.hpp"
+#include "file_sicuro.hpp"
 #include "scritte.hpp"
 
 namespace octane {
@@ -171,14 +172,7 @@ void Impostazioni::salva() const {
         for (std::size_t i = 0; i < r.scelte.size(); ++i) o << (i ? ", " : "") << r.scelte[i];
         o << '\n';
     }
-    std::filesystem::create_directories(std::filesystem::path(file_).parent_path());
-    const std::string nuovo = file_ + ".nuovo";
-    {
-        std::ofstream f(nuovo, std::ios::binary);
-        f << o.str();
-        if (!f.flush()) throw std::runtime_error("non riesco a scrivere " + nuovo);
-    }
-    std::filesystem::rename(nuovo, file_);
+    scrivi_al_sicuro(file_, o.str());
 }
 
 Impostazioni& impostazioni() {

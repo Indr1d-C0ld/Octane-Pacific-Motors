@@ -47,6 +47,8 @@ public:
     const Guida& guida() const { return guida_; }
     Fase fase() const { return fase_; }
     bool finita() const { return fase_ == Fase::finita; }
+    // Per chi gioca non cambia più niente: ha tagliato il traguardo, ha invaso, o si sta già frenando. Chi se ne va adesso tiene il risultato; prima, si ritira
+    bool decisa() const { return fase_ >= Fase::frenata || biglietti_[0].tempo() > 0 || biglietti_[0].invasa; }
     const Biglietto& mio() const { return biglietti_[0]; }
     const Biglietto& suo() const { return biglietti_[1]; }
     bool vinta() const;                         // contro il cronometro: arrivato e senza rossa
