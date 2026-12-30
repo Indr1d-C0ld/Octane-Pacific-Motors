@@ -1,0 +1,140 @@
+[auto]
+nome = "Tipo 2 Deluxe"
+marca = "Volkswagen"
+allestimento = "Deluxe a ventitré finestrini con il tetto in tela, costruito fra marzo e luglio del 1963: boxer 1500 da 51 hp SAE (42 CV DIN), quattro marce, riduttori ai mozzi, nove posti"
+anno = 1963
+indice = 115
+
+[motore]
+sigla = "Boxer 1500 ad aria"
+cilindrata_cc = 1493
+cilindri = 4
+compressione = 7.8
+potenza_hp = 51
+potenza_giri = 4000
+coppia_lbft = 74
+coppia_giri = 2600
+resa = 0.81
+inerzia_kgm2 = 0.11
+minimo_giri = 600
+massimo_giri = 4900
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.80, 2.06, 1.26, 0.82]
+retromarcia = 3.88
+ponte = 5.73
+rendimento = 0.91
+tempo_cambiata_s = 0.65
+frizione_nm = 190
+
+[telaio]
+massa_kg = 1140
+ripartizione_ant = 0.44
+passo_mm = 2400
+carreggiata_ant_mm = 1370
+carreggiata_post_mm = 1360
+baricentro_mm = 720
+lunghezza_mm = 4290
+larghezza_mm = 1750
+altezza_mm = 1940
+sbalzo_ant_mm = 945
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 24
+compressione_ns_m = 950
+estensione_ns_m = 1900
+corsa_mm = 85
+centro_rollio_mm = 20
+cedevolezza_gradi_kn = 0.25
+barra_n_mm = 6
+
+[sospensioni_post]
+schema = "oscillante"
+semiasse_mm = 590
+campanatura_gradi = 2
+molla_n_mm = 34
+compressione_ns_m = 1200
+estensione_ns_m = 2500
+corsa_mm = 100
+
+[gomme]
+misura = "6.40-15"
+tipo = "tele incrociate a sei tele"
+raggio_mm = 333
+carico_nominale_n = 4900
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 11
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 230
+massa_ruota_kg = 19
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.80
+ripartizione_ant = 0.55
+massa_ant_kg = 7
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.53
+area_m2 = 2.75
+portanza_ant = 0.08
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 16.5
+angolo_massimo_gradi = 30
+
+[liquidi]
+serbatoio_l = 40
+acqua_l = 0
+olio_minimo_bar = 0.6
+olio_valvola_bar = 3.0
+
+[prove]
+massima_mph = 65
+
+[fonti]
+motore = "B 1.493 cc (83 x 69 mm), compressione 7,8 e 51 hp, di serie negli Stati Uniti dal model year 1963: en.wikipedia.org, Volkswagen Type 2; mecatechnic.com, m-combi-split, scrive circa 51 hp SAE. Prima di gennaio 1963 si vendeva ancora il 1200 da 40 hp SAE a 3.900 giri (A, opuscolo VW 1961)"
+"motore.potenza_hp" = "B 51 hp SAE lordi; la stessa macchina in norma DIN dava 42 CV metrici, 41,4 hp, a 3.800 giri (dewiki.de, VW T1)"
+"motore.potenza_giri" = "C stima: 3.800 giri in norma DIN (B, dewiki.de), due centinaia di più in norma SAE, come sugli altri boxer"
+"motore.coppia_lbft" = "C ricavata: i 78 lbft SAE del 1500 del 1967 per il rapporto fra le coppie DIN, 9,7 e 10,4 mkg (dewiki.de), danno 73; preso 74"
+"motore.coppia_giri" = "C a memoria, dal 1500 SAE; la DIN era a 2.200 (B, dewiki.de)"
+"motore.resa" = "B non tarata: 41,4 hp DIN su 51 SAE dello stesso motore"
+"motore.inerzia_kgm2" = "C stima, come il 1500 montato nell'officina del Maggiolino"
+"motore.minimo_giri" = "C a memoria, 550-600 giri"
+"motore.massimo_giri" = "C stima: un carburatore solo e condotti in comune, sopra i 4.800 le valvole non seguono più; il 1500 del 1967 arrivava a 5.000"
+trasmissione = "C 3,80 / 2,06 / 1,26 / 0,82 e retromarcia 3,88: a memoria e dal progetto del parco; B le stesse quattro marce sui bus dal 1968, ratwell.com, Transaxle"
+"trasmissione.ponte" = "C 5,73 = coppia conica 4,125 (33/8, B, thesamba.com) per riduttori ai mozzi 1,39 a memoria. Torna con i circa 47 miglia/h a 3.000 giri in quarta di chi li ha misurati con i mozzi piccoli e la conica 4,375 (thesamba.com, p=1858896); i riduttori 1,26 arrivano dopo"
+"trasmissione.rendimento" = "C stima: 0,93 dei cambi a mano, meno due punti per gli ingranaggi in più nei mozzi"
+"trasmissione.tempo_cambiata_s" = "C stima: leva lunga e un'asta che attraversa quasi tutta l'auto"
+"trasmissione.frizione_nm" = "C stima, disco da 200 mm"
+telaio = "A passo 94,5 pollici, lunghezza 168,9, larghezza 68,9, altezza 76,4: opuscolo Volkswagen per i concessionari americani, 1961, pagina 42 (thesamba.com, 1961VWTruckComparison), stessa scocca. Carreggiate 1.370 e 1.360 mm: B, dewiki.de, VW T1"
+"telaio.massa_kg" = "B 1.140 kg a vuoto, il massimo della gamma: dewiki.de e autoscout24.de; altre fonti danno 1.080 e 1.105 (carsales.com.au, classicargarage.com). Controprova: il furgone nudo del 1961 pesa 2.282 libbre, 1.035 kg, per differenza fra peso totale e portata (A, opuscolo 1961)"
+"telaio.ripartizione_ant" = "C stima a vuoto; la casa dichiarava il carico in mezzo e più peso sulle ruote che spingono (A, opuscolo 1961, senza numeri)"
+"telaio.baricentro_mm" = "C stima: motore e serbatoio bassi, ma cassa alta e vetri fino al tetto"
+"telaio.sbalzo_ant_mm" = "C misurato sulla fotografia di fianco dell'opuscolo 1961, compresi i paraurti americani"
+sospensioni_ant = "C stime; lamelle di torsione in due tubi e bracci tirati (A, opuscolo 1961), molle da veicolo che porta 830 kg"
+sospensioni_post = "C smorzatori e corse stimati; barre di torsione e semiassi oscillanti con il riduttore a ogni mozzo (A lo schema, opuscolo 1961)"
+"sospensioni_post.semiasse_mm" = "C stima dalla carreggiata e dalla larghezza del differenziale"
+"sospensioni_post.campanatura_gradi" = "C stima: a vuoto sta alto dietro e le ruote si aprono in alto"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "A 6.40 x 15, opuscolo 1961; B ancora sul 1963, conceptcarz.com. Le 7.00-14 arrivano con il model year 1964"
+"gomme.raggio_mm" = "C ricavato dai 47 miglia/h a 3.000 giri in quarta (thesamba.com): 333 mm, fra la 5.60 (310) e la 6.70 (341) delle altre schede"
+"gomme.carico_nominale_n" = "C stima, carcassa da furgone"
+freni = "C stime; quattro tamburi idraulici senza servofreno, da 230 mm a memoria, più larghi di quelli del Maggiolino"
+aerodinamica = "C area 0,81 per larghezza per altezza"
+"aerodinamica.cx" = "C tarato sulla velocità massima misurata, non sul numero pubblicato: con lo 0,44 di galleria (en.wikipedia.org) un bus da 40 hp passerebbe le 65 miglia/h, e Car Life 9/1961 ne misurò 59. Con 0,53 il bus da 40 hp fa 60,7 e il 1500 65,6 contro le 65 dichiarate"
+"aerodinamica.portanza_ant" = "C stima"
+"aerodinamica.portanza_post" = "C stima"
+sterzo = "C a memoria per il rapporto; l'angolo esce dai 39 piedi di diametro di volta (A, opuscolo 1961)"
+liquidi = "C stime; niente acqua, l'olio sono due litri e mezzo"
+"liquidi.serbatoio_l" = "A 10,6 galloni, opuscolo 1961"
+prove = "B massima 105 km/h, 65 miglia/h, dichiarata per il 1500 da 42 CV: dewiki.de. Nessuna prova d'epoca trovata per il 1500. La parente più vicina è il bus da 40 hp di Car Life 9/1961: quarto di miglio in circa 25 s a 49 miglia/h, massima 59, le 60 mai raggiunte (curbsideclassic.com, letto nel riassunto di una ricerca)"

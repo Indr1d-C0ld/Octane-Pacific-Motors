@@ -268,10 +268,10 @@ void ModelloAuto::arreda(bool guida) {
     for (std::size_t i = 0; i < colmo.punti.size(); ++i)
         if (colmo.angolo[i]) base_parabrezza_ = parabrezza, parabrezza = colmo.punti[i].x;   // gli ultimi due spigoli del colmo sono base e testa del parabrezza
     const float pavimento = linee_.front().in(passo * 0.5f).z;
-    const float seduta = std::min(picco - 0.93f, pavimento + 0.32f), xs = parabrezza + 0.55f, yb = cintura.in(xs).y;
+    const float piano = seduta.value_or(std::min(picco - 0.93f, pavimento + 0.32f)), xs = parabrezza + 0.55f, yb = cintura.in(xs).y;
     occhio_ = {-(parabrezza + 0.40f), std::min(0.37f, yb - 0.33f), picco - 0.21f};
     float fondo_sedili = xs + 0.98f;                          // il divano posteriore sta dove il tetto è ancora alto
-    while (fondo_sedili > xs + 0.4f && colmo.in(fondo_sedili + 0.12f).z < seduta + 0.50f) fondo_sedili -= 0.05f;
+    while (fondo_sedili > xs + 0.4f && colmo.in(fondo_sedili + 0.12f).z < piano + 0.50f) fondo_sedili -= 0.05f;
     const auto B = [&](float x, float y, float z, float mx, float my, float mz, float s, Materia mat) { scatola(interni_, {-x, y, z}, {mx, my, mz}, s, mat); };
     // telaio, vano motore e coda: chiudono la luce sotto. Restano dentro la sagoma, larga o stretta che sia
     const Linea& fianco = linee_[1];
@@ -288,10 +288,14 @@ void ModelloAuto::arreda(bool guida) {
     cuneo(davanti, -0.45f, terra + 0.5f), cuneo(-0.45f, 0.45f, terra + 0.5f), cuneo(0.45f, parabrezza - 0.35f, terra + 0.5f), cuneo(parabrezza - 0.35f, passo - 0.45f, terra + 0.2f), cuneo(passo - 0.45f, dietro, cassone ? cassone->fondo - 0.05f : terra + 0.4f);
     B(parabrezza - 0.22f, 0, cintura.in(parabrezza - 0.22f).z - 0.09f, 0.12f, cintura.in(parabrezza - 0.34f).y - 0.05f, 0.07f, 0.04f, Materia::pelle);   // plancia
     for (const float y : {0.36f, -0.36f}) {
-        B(xs - 0.12f, y, seduta - 0.02f, 0.26f, 0.25f, 0.09f, 0.06f, Materia::pelle);
-        B(xs + 0.17f, y, seduta + 0.27f, 0.07f, 0.24f, 0.28f, 0.06f, Materia::pelle);
+        B(xs - 0.12f, y, piano - 0.02f, 0.26f, 0.25f, 0.09f, 0.06f, Materia::pelle);
+        B(xs + 0.17f, y, piano + 0.27f, 0.07f, 0.24f, 0.28f, 0.06f, Materia::pelle);
     }
-    if (!cassone) B(fondo_sedili, 0, seduta + 0.16f, 0.08f, std::min(yb, cintura.in(fondo_sedili).y) - 0.12f, 0.24f, 0.06f, Materia::pelle);
+    if (panche) for (const float x : *panche) {
+        const float largo = std::min(yb, cintura.in(x).y) - 0.12f;
+        B(x - 0.24f, 0, piano - 0.02f, 0.24f, largo, 0.09f, 0.06f, Materia::pelle), B(x, 0, piano + 0.22f, 0.07f, largo, 0.28f, 0.06f, Materia::pelle);
+    }
+    else if (!cassone) B(fondo_sedili, 0, piano + 0.16f, 0.08f, std::min(yb, cintura.in(fondo_sedili).y) - 0.12f, 0.24f, 0.06f, Materia::pelle);
     if (cassone) {   // il pianale di assi con le stecche di ferro in mezzo, e le quattro sponde viste da dentro
         const auto& k = *cassone;
         const float centro = (k.da + k.a) * 0.5f, mezzo = (k.a - k.da) * 0.5f, orlo = cintura.in(centro).z - 0.02f, su = (orlo + k.fondo) * 0.5f, alto = (orlo - k.fondo) * 0.5f;
@@ -304,13 +308,13 @@ void ModelloAuto::arreda(bool guida) {
     }
     // chi guida: busto, spalle, testa, braccia al volante
     if (guida) {
-        B(xs + 0.02f, 0.36f, seduta + 0.30f, 0.11f, 0.19f, 0.24f, 0.09f, Materia::stoffa);
-        B(xs + 0.00f, 0.36f, seduta + 0.60f, 0.035f, 0.05f, 0.05f, 0.03f, Materia::incarnato);
-        B(xs - 0.02f, 0.36f, seduta + 0.71f, 0.10f, 0.078f, 0.115f, 0.075f, Materia::incarnato);
-        B(xs + 0.015f, 0.36f, seduta + 0.755f, 0.105f, 0.086f, 0.085f, 0.08f, Materia::legno);
+        B(xs + 0.02f, 0.36f, piano + 0.30f, 0.11f, 0.19f, 0.24f, 0.09f, Materia::stoffa);
+        B(xs + 0.00f, 0.36f, piano + 0.60f, 0.035f, 0.05f, 0.05f, 0.03f, Materia::incarnato);
+        B(xs - 0.02f, 0.36f, piano + 0.71f, 0.10f, 0.078f, 0.115f, 0.075f, Materia::incarnato);
+        B(xs + 0.015f, 0.36f, piano + 0.755f, 0.105f, 0.086f, 0.085f, 0.08f, Materia::legno);
     }
-    const float xv = xs - 0.52f, zv = seduta + 0.33f;
-    for (const float s : {1.0f, -1.0f}) if (guida) tubo(interni_, {{-xs, 0.36f + s * 0.2f, seduta + 0.44f}, {-(xs - 0.22f), 0.36f + s * 0.25f, seduta + 0.22f}, {-xv, 0.36f + s * 0.15f, zv + 0.06f}}, 0.04f, 0.04f, Materia::stoffa, false);
+    const float xv = xs - 0.52f, zv = piano + 0.33f;
+    for (const float s : {1.0f, -1.0f}) if (guida) tubo(interni_, {{-xs, 0.36f + s * 0.2f, piano + 0.44f}, {-(xs - 0.22f), 0.36f + s * 0.25f, piano + 0.22f}, {-xv, 0.36f + s * 0.15f, zv + 0.06f}}, 0.04f, 0.04f, Materia::stoffa, false);
     std::vector<V3> corona;
     for (int i = 0; i <= 12; ++i) {
         const float a = 2 * PIG * static_cast<float>(i) / 12;
@@ -319,16 +323,16 @@ void ModelloAuto::arreda(bool guida) {
     tubo(interni_, corona, 0.011f, 0.011f, Materia::nero, true);
 }
 
-void ModelloAuto::maglia_ruota() {
+namespace {
+void tornisci(Maglia& m, const Stile_ruota& s) {
     // Profilo tornito: raggio e y verso l'esterno dell'auto
-    const auto& s = ruota;
     const float R = s.raggio, L = s.larghezza * 0.5f, C = s.cerchio;
     const std::vector<Punto2> prof{{0.0f, -L * 0.2f}, {C, -L * 0.9f}, {mescola(C, R, 0.55f), -L * 1.04f}, {R * 0.972f, -L * 0.86f}, {R, -L * 0.62f}, {R, L * 0.62f}, {R * 0.972f, L * 0.86f},
                                    {mescola(C, R, 0.55f), L * 1.04f}, {C * 1.04f, L * 0.90f}, {C, L * 0.80f}, {C * 0.93f, L * 0.72f}, {C * 0.70f, L * 0.66f}, {C * 0.45f, L * 0.80f},
                                    {s.coppa, L * 0.86f}, {s.coppa * 0.8f, L * 1.02f}, {0.0f, L * 1.10f}};
     constexpr int N = 40;
     for (std::size_t i = 0; i + 1 < prof.size(); ++i) {
-        const auto base = static_cast<std::uint32_t>(ruota_.vertici.size());
+        const auto base = static_cast<std::uint32_t>(m.vertici.size());
         const Punto2 a = prof[i], b = prof[i + 1];
         const V3 np = unita({b.y - a.y, -(b.x - a.x), 0});   // normale nel piano raggio-y: radiale e laterale
         const auto normale = [&](std::size_t k, V3 qui) {    // spigoli vivi solo dove il profilo gira molto
@@ -339,26 +343,29 @@ void ModelloAuto::maglia_ruota() {
         const V3 n0 = normale(i, np), n1 = normale(i + 1, np);
         for (int k = 0; k <= N; ++k) {
             const float t = 2 * PIG * static_cast<float>(k) / N, ct = std::cos(t), st = std::sin(t);
-            ruota_.vertici.push_back({{a.x * ct, a.y, a.x * st}, {n0.x * ct, n0.y, n0.x * st}, 0, 0});
-            ruota_.vertici.push_back({{b.x * ct, b.y, b.x * st}, {n1.x * ct, n1.y, n1.x * st}, 0, 0});
+            m.vertici.push_back({{a.x * ct, a.y, a.x * st}, {n0.x * ct, n0.y, n0.x * st}, 0, 0});
+            m.vertici.push_back({{b.x * ct, b.y, b.x * st}, {n1.x * ct, n1.y, n1.x * st}, 0, 0});
         }
         for (std::uint32_t k = 0; k < N; ++k) {
             const std::uint32_t q = base + 2 * k;
-            ruota_.facce.push_back({q, q + 1, q + 3, 0}), ruota_.facce.push_back({q, q + 3, q + 2, 0});
+            m.facce.push_back({q, q + 1, q + 3, 0}), m.facce.push_back({q, q + 3, q + 2, 0});
         }
     }
 }
+}  // namespace
+
+void ModelloAuto::maglia_ruote() { tornisci(ruote_[0], ruota), tornisci(ruote_[1], ruota.posteriore()); }
 
 ModelloAuto ModelloAuto::con_ruota(std::size_t disegno) const {
     ModelloAuto m = *this;
     if (disegno == 0) return m;
-    m.ruota = altre_ruote.at(disegno - 1), m.ruota_ = {};
-    m.maglia_ruota();
+    m.ruota = altre_ruote.at(disegno - 1), m.ruote_ = {};
+    m.maglia_ruote();
     return m;
 }
 
 ModelloAuto::Ingombro ModelloAuto::ingombro() const {
-    float x0 = 1e9f, x1 = -1e9f, y = 0.5f * std::max(carreggiata[0], carreggiata[1]) + 0.5f * ruota.larghezza;
+    float x0 = 1e9f, x1 = -1e9f, y = 0.5f * std::max(carreggiata[0] + ruota.larghezza, carreggiata[1] + ruota.posteriore().larghezza);
     for (const Vertice& v : scocca_.vertici) x0 = std::min(x0, v.p.x), x1 = std::max(x1, v.p.x), y = std::max(y, -v.p.y);
     return {x1 - x0, 2 * y, 0.5f * (x0 + x1)};
 }
@@ -368,7 +375,7 @@ AspettoAuto ModelloAuto::fermo(const Posa& terra) const {
     a.cassa = terra;
     for (int i = 0; i < 4; ++i) {
         const float lato = i % 2 == 0 ? 1.0f : -1.0f, x = i < 2 ? 0.0f : -passo, c = carreggiata[static_cast<std::size_t>(i / 2)] * 0.5f;
-        a.ruote[static_cast<std::size_t>(i)] = terra * Posa{lato > 0 ? Giro{} : giro_z(PIG), {x, lato * c, ruota.raggio}};
+        a.ruote[static_cast<std::size_t>(i)] = terra * Posa{lato > 0 ? Giro{} : giro_z(PIG), {x, lato * c, i < 2 ? ruota.raggio : ruota.posteriore().raggio}};
     }
     return a;
 }
@@ -376,7 +383,7 @@ AspettoAuto ModelloAuto::fermo(const Posa& terra) const {
 void ModelloAuto::prepara(Vista& v, const AspettoAuto& a, const Camera& c, const Luce& l) const {
     v.aspetto = a;
     v.scocca.prepara(scocca_, a.cassa, c), v.interni.prepara(interni_, a.cassa, c);
-    for (std::size_t i = 0; i < 4; ++i) v.ruote[i].prepara(ruota_, a.ruote[i], c);
+    for (std::size_t i = 0; i < 4; ++i) v.ruote[i].prepara(ruote_[i / 2], a.ruote[i], c);
     v.occhio = a.cassa.r.inverso(c.pos - a.cassa.t), v.sole = a.cassa.r.inverso(l.sole), v.su = a.cassa.r.inverso({0, 0, 1});
     // L'ombra: ogni faccia proiettata a terra lungo il sole, in una maschera attorno all'auto
     v.ombra.assign(static_cast<std::size_t>(LATO_OMBRA) * LATO_OMBRA, 0);
@@ -404,7 +411,7 @@ void ModelloAuto::prepara(Vista& v, const AspettoAuto& a, const Camera& c, const
         }
     };
     stendi(scocca_, a.cassa, 1);
-    for (const Posa& p : a.ruote) stendi(ruota_, p, 1);
+    for (std::size_t i = 0; i < 4; ++i) stendi(ruote_[i / 2], a.ruote[i], 1);
 }
 
 float ModelloAuto::ombra_al_suolo(const Vista& v, V3 p) {
@@ -465,7 +472,7 @@ Esito ModelloAuto::materiale(Materia m, V3 n, V3 vista, const Vista& v, const Lu
         case Materia::rosso: return {LUCI, v.aspetto.freno ? 5.0f : v.aspetto.luci ? 4.0f : lampo > 0.5f ? 4.0f : 2.4f + 0.7f * luce};
         case Materia::ambra: return {LUCI, luce > 0.7f ? 8.0f : 7.0f};
         case Materia::retromarcia: return {NEUTRO, 9.0f + 5.0f * luce};
-        case Materia::targa: return {VETRO, 1.0f};
+        case Materia::targa: return {SISTEMA, 3.0f};   // il giallo su cui il programma delle fotografie scrive le lettere
         case Materia::tela: return {NEUTRO, 5.0f + 8.0f * luce};
         case Materia::pelle: return {zona::SEDILI, 2.0f + 5.0f * luce};
         case Materia::legno: return {TERRA, 2.0f + 6.0f * luce};
@@ -486,13 +493,14 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
     const float x = -f.p.x, y = std::abs(f.p.y), z = f.p.z;
     const float largo = std::abs(n.y);
     // passaruota: la lamiera non c'è
-    if (f.materiale == FIANCO && z < ruota.raggio + 0.32f)
+    const float mozzi[2] = {ruota.raggio, ruota.raggio_dietro > 0 ? ruota.raggio_dietro : ruota.raggio};
+    if (f.materiale == FIANCO && z < std::max(mozzi[0], mozzi[1]) + 0.32f)
         for (int i = 0; i < 2; ++i) {
-            const float d = std::hypot(x - (i == 0 ? 0.0f : passo), z - ruota.raggio - arco[static_cast<std::size_t>(i)].y), r = arco[static_cast<std::size_t>(i)].x;
+            const float d = std::hypot(x - (i == 0 ? 0.0f : passo), z - mozzi[i] - arco[static_cast<std::size_t>(i)].y), r = arco[static_cast<std::size_t>(i)].x;
             if (d < r) return {0, 0, Esito::vuoto};
             if (r > 0 && !f.retro && d < r + std::max(0.014f, f.px * v.grana)) {   // labbro del parafango
                 Esito e = materiale(Materia::vernice, n, vista, v, l, v.aspetto.ombra_propria);
-                return z > ruota.raggio + 0.1f ? Esito{e.rampa, 11.0f} : Esito{e.rampa, 2.0f};
+                return z > mozzi[i] + 0.1f ? Esito{e.rampa, 11.0f} : Esito{e.rampa, 2.0f};
             }
         }
     const Segno::Vista sv = f.materiale == FRONTE ? Segno::fronte : f.materiale == RETRO ? Segno::retro : f.materiale == DORSO ? Segno::sopra : Segno::lato;
@@ -572,7 +580,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
     }
     if (f.retro) {   // dentro l'abitacolo si vede il rivestimento; sotto la cintura, il buio
         if (mat == Materia::vetro) return {0, 0, Esito::vuoto};
-        if (z < 0.55f || x < 0.45f) return {VETRO, 0.3f};
+        if (z < 0.55f || x < std::min(0.45f, base_parabrezza_)) return {VETRO, 0.3f};
         if (scoperta && z > linee_[linee_.size() - 3].in(x).z + 0.01f && mat != Materia::tela) return materiale(mat == Materia::cromo ? mat : Materia::vernice, n, vista, v, l, 0.5f);   // la cornice del parabrezza
         return materiale(Materia::pelle, n, vista, v, l, 0.2f);
     }
@@ -587,7 +595,7 @@ Esito ModelloAuto::lamiera(const Frammento& f, const Vista& v, const Luce& l) co
 }
 
 Esito ModelloAuto::gomma(const Frammento& f, const Vista& v, const Luce& l, int i, V3 occhio, V3 sole, V3 su) const {
-    const auto& s = ruota;
+    const Stile_ruota s = i < 2 ? ruota : ruota.posteriore();
     const V3 n = unita(f.n), vista = unita(occhio - f.p);
     const float r = std::hypot(f.p.x, f.p.z), nl = std::max(0.0f, punto(n, sole)) * l.forza * v.aspetto.ombra_propria, cielo = 0.5f + 0.5f * punto(n, su);
     const float luce = 0.16f + 0.36f * cielo + 0.62f * nl;
@@ -622,7 +630,7 @@ Esito ModelloAuto::gomma(const Frammento& f, const Vista& v, const Luce& l, int 
         const float q = alfa / (2 * PIG) * static_cast<float>(s.dadi) + 0.25f, da_dado = (q - static_cast<float>(basso(q)) - 0.5f) * 2 * PIG / static_cast<float>(s.dadi) * s.dadi_r;
         if (std::hypot(da_dado, r - s.dadi_r) < std::max(0.008f, f.px * 0.7f)) e.tono = e.tono > 7.0f ? 2.0f : 13.0f;
     }
-    e.rampa = r <= s.coppa ? zona::BORCHIE : zona::CERCHI;
+    e.rampa = r <= s.coppa ? zona::BORCHIE : r > bordo && s.anello ? CROMO : zona::CERCHI;
     return e;
 }
 

@@ -1340,6 +1340,8 @@ compressione = 9.0
 hp = 289
 hp_giri = 4800
 alimentazione = "un quadricorpo Carter soffiato da un Paxton SN60"
+lbft = 327
+lbft_giri = 3700
 
 [auto.trasmissione]
 tipo = "manuale"
@@ -1348,7 +1350,7 @@ ponte = 3.73
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3145
+massa_lb = 3500
 passo_in = 109.0
 lunghezza_in = 192.4
 larghezza_in = 70.4
@@ -1360,10 +1362,10 @@ freni = "dischi Dunlop-Bendix davanti, tamburi dietro"
 sospensioni = "ruote indipendenti davanti, assale rigido a balestre dietro, barre antirollio, telaio a X"
 
 [auto.prove]
-da_0_a_60_s = 7.3
-quarto_miglio_s = 16.2
-quarto_miglio_mph = 88
-prova_di = "Road & Track, ottobre 1962"
+da_0_a_60_s = 7.9
+quarto_miglio_s = 16.0
+quarto_miglio_mph = 90
+prova_di = "Hot Rod, giugno 1963, con il ponte 3,73; lo 0-60 da Sports Car Graphic, febbraio 1963"
 
 [auto.mercato]
 prezzo_nuovo_usd = 4445
@@ -1412,7 +1414,7 @@ testo = "Tocca 130 miglia orarie sul lago asciutto senza che il motore batta in 
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2025/08/20/1963-studebaker-avanti-fact-sheet/", "https://simanaitissays.com/2023/08/24/more-than-a-lark-in-a-loewy-cage", "https://uniquecarsandparts.com.au/car_info_studebaker_super_hawk"]
-note = "La prova montava il ponte opzionale 4.09. $4445 listino base, compressore R2 $210. Produzione di tutte le Avanti 1963. Coppia ufficiale non pubblicata in modo concorde: omessa. Massa 3095-3145 secondo la fonte."
+note = "In gioco con 1588 kg, le 3500 libbre pesate con il pieno da Car and Driver (gennaio 1963); 3145 è il peso di spedizione. Coppia ricavata dal modulo AMA dell'R3. Road & Track, ottobre 1962, con il ponte 4,09: 7,3 s, 16,2 a 88. $4445 listino base, compressore R2 $210. Produzione di tutte le Avanti 1963. Coppia ufficiale non pubblicata in modo concorde: omessa. Massa 3095-3145 secondo la fonte."
 
 [[auto]]
 id = "ford_galaxie_500_427_1963"
@@ -1691,9 +1693,9 @@ schema = "boxer 4 ad aria con aste e bilancieri"
 cc = 1493
 cilindri = 4
 compressione = 7.8
-hp = 53
-hp_giri = 4200
-lbft = 78
+hp = 51
+hp_giri = 4000
+lbft = 74
 lbft_giri = 2600
 alimentazione = "un carburatore Solex"
 
@@ -1704,14 +1706,18 @@ ponte = 5.73
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 2380
+massa_lb = 2513
 passo_in = 94.5
-lunghezza_in = 168.5
-larghezza_in = 69.0
+lunghezza_in = 168.9
+larghezza_in = 68.9
 altezza_in = 76.4
-gomme = "7.00-14"
+gomme = "6.40-15"
 freni = "tamburi"
 sospensioni = "barre di torsione sulle quattro ruote, riduttori alle ruote posteriori"
+
+[auto.prove]
+massima_mph = 65
+prova_di = "dichiarata dalla casa, 105 km/h"
 
 [auto.mercato]
 prezzo_nuovo_usd = 2655
@@ -1728,7 +1734,7 @@ tarature = ["gioco valvole", "anticipo", "boccola e tiranti della leva lunga", "
 [auto.stile]
 colori = ["ROSSO SIGILLO E BEIGE", "BIANCO E TURCHESE", "VERDE VELLUTO E SABBIA", "BLU MARE E BIANCO", "GRIGIO TORTORA", "BIANCO PERLA", "AVORIO E ROSSO"]
 personalizzazioni = ["pitture psichedeliche a mano", "tendine a fiori", "tetto a soffietto da campeggio", "simbolo della pace sul muso", "portapacchi lungo", "materasso e mensole", "assetto basso sui riduttori girati", "parabrezza apribili Safari"]
-interni = "Volante grande quasi orizzontale, un solo strumento, divanetti su tre file e tetto in tela apribile con lucernari."
+interni = "Volante grande quasi orizzontale, tachimetro e livello della benzina, divanetti su tre file e tetto in tela apribile con lucernari."
 
 [[auto.difetti]]
 cosa = "Ruggine alle canaline dei vetri e sotto il divano anteriore"
@@ -1757,9 +1763,9 @@ testo = "Porta otto passeggeri oltre il passo senza far accendere la spia dell'o
 
 [auto.fonti]
 tecnica = "C"
-prove = "C"
+prove = "B"
 link = ["https://www.audrainautomuseum.org/sweet-rides-and-summer-fun/1964-volkswagen-21-window-samba-bus", "https://www.carsales.com.au/research/volkswagen/kombi-transporter/1963/no-badge", "https://classiccars.com/listings/view/1047609"]
-note = "Nel 1963 il Deluxe panoramico era a 23 finestrini o a 15; il 21 arriva col model year 1964. Potenza e coppia dal 1964 (una fonte). Rapporti, ponte complessivo (con riduttori), misure, compressione e listino di memoria (C)."
+note = "In gioco con 1140 kg e 51 cavalli SAE, 42 CV DIN: i 53 e le 7.00-14 sono dell'anno dopo. Nessuna prova d'epoca trovata per il 1500. Nel 1963 il Deluxe panoramico era a 23 finestrini o a 15; il 21 arriva col model year 1964. Rapporti, ponte complessivo (con riduttori), misure, compressione e listino di memoria (C)."
 
 [[auto]]
 id = "jaguar_e_type_1963"

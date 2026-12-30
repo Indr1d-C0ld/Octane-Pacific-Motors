@@ -17,7 +17,11 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 | `capote` | facoltativo, [rosso, verde, blu]: l'auto è una **scoperta**, e questa è la tela di fabbrica. Vedi sotto |
 | `cassone` | facoltativo, `[da, a, mezza_larghezza, fondo]` in metri: l'auto è un **pick-up**. Vedi sotto |
 | `sedili` | facoltativo, [rosso, verde, blu]: la selleria di fabbrica, se non è scura |
-| `[ruota]` | `raggio`, `larghezza`, `cerchio`, `fascia` (`bianca`, `nera`, `rossa`), `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `dadi`, `dadi_raggio`, `verniciata` |
+| `livrea`, `fianchi` | facoltativi, [rosso, verde, blu]: le decorazioni con cui l'auto esce di fabbrica, vedi le zone da ritingere |
+| `cerchi` | facoltativo, [rosso, verde, blu]: la vernice delle ruote di serie quando non è quella della carrozzeria; serve `verniciata = true` in `[ruota]` |
+| `panche` | facoltativo, `[x, …]`, al massimo tre: i divani dietro ai sedili davanti. `[]` se dietro non c'è posto. Senza, uno solo, dove il tetto è ancora alto |
+| `seduta` | facoltativo: altezza da terra del piano dei sedili, quando la sagoma non basta a dirla (un furgone, una scoperta bassissima) |
+| `[ruota]` | `raggio`, `larghezza`, `raggio_dietro` e `larghezza_dietro` (solo se dietro la gomma è un'altra), `cerchio`, `fascia` (`bianca`, `nera`, `rossa`), `fascia_bianca = [r0, r1]`, `fessure`, `fessure_raggi`, `fessure_larghezza`, `borchia`, `dadi`, `dadi_raggio`, `verniciata`, `anello` (l'anello lucido attorno resta cromato, di qualunque tinta sia il cerchio) |
 | `[[altra_ruota]]` | un altro disegno di cerchio, con i soli campi che cambiano rispetto a `[ruota]`. Al massimo tre. I pezzi del gruppo `ruote` dell'officina li richiamano per numero: 1 è il primo |
 | `[colori]` | nome = [rosso, verde, blu]. I nomi sono quelli dei listini dell'epoca, i valori sono stime a occhio: grado C |
 
@@ -45,7 +49,7 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 
 L'officina cambia tinta a queste parti senza rifare gli sprite. Finché nessuno le tinge sono come uscite di fabbrica.
 
-- `livrea` e `fianchi`: segni con quella materia. Di fabbrica hanno il colore della carrozzeria e **non si vedono**. Ogni auto ci mette le sue: strisce Le Mans, fiamme, fascia fra le lame, pinne. Una scritta va in positivo, perché ritagliata non si può.
+- `livrea` e `fianchi`: segni con quella materia. Di fabbrica hanno il colore della carrozzeria e **non si vedono**, a meno che la testata non ne dica il colore (`livrea = [190, 30, 30]`). Ogni auto ci mette le sue: strisce Le Mans, fiamme, fascia fra le lame, pinne. Una scritta va in positivo, perché ritagliata non si può.
 - **Tetto, vetri, cerchi, borchie, fascia delle gomme, sedili**: li riconosce da solo il programma che fotografa la maquette.
 
 Per vederle: `--prova` accetta in coda una veste, per esempio `"livrea=20,20,24;tetto=240,230,200"`, e il numero del cerchio.
@@ -77,6 +81,13 @@ I fogli di una scoperta hanno due strati in più: `guida`, chi sta al volante, e
 - `specchio = true` ne fa uno per lato; `chiudi_a_specchio = true` prosegue sull'altro lato: paraurti, alettoni.
 - `uovo = true` arrotonda le estremità: fari.
 - Un tubo largo e sottile è un parafango.
+
+## Blocchi
+
+`[[blocco]]`: una scatola in rilievo, per prese d'aria, batterie di strumenti, portapacchi, motori a vista.
+
+- `centro = [x, y, z]`, `mezzi = [x, y, z]`: il mezzo e le mezze misure, in metri. `smusso` arrotonda gli spigoli (0,01 di norma) e non può superare la mezza misura più piccola.
+- `materia`: le stesse dei segni, `nero` se manca. `specchio = true` ne fa uno per lato. Vale anche `quando`.
 
 ## Controllo
 

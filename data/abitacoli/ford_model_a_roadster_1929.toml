@@ -1,0 +1,67 @@
+# Posto di guida della Ford Model A Roadster 1929. Misure in pixel della tela, 960 × 540.
+# La plancia è la parete del serbatoio: lamiera del colore dell'auto con un pannellino nichelato in mezzo e nient'altro (B, forum e club, 1928-29).
+# Nel pannellino: il tachimetro a tamburo sotto, l'indicatore della benzina in alto, che è un galleggiante a vista, e l'amperometro. Acqua e olio non hanno strumento: si guarda il tappo, o si annusa.
+# Volante grande e sottile a quattro razze, con le due levette di anticipo e gas sotto alla corona; leva lunga a pavimento; pomello nero.
+# Il pannello vero è un ovale appuntito: qui è un rettangolo smussato, perché il programma lo disegna così. Proporzioni a memoria: grado C.
+sguardo = [440, 176, 600]
+occhio = [-0.06, 0.0, -0.05]
+specchio = [604, 58, 92, 28]
+scoperta = true
+manovella = false
+plancia = "vernice"
+sopra = 350
+sotto = 478
+gruppo = [584, 366, 166, 92]
+gruppo_materia = "alluminio"
+leva = [628, 466]
+statuina_x = 830
+
+[volante]
+x = 338
+y = 508
+r = 214
+spessore = 8
+corona = "nero"
+razze = 4
+razze_giro_gradi = 45
+razze_materia = "nero"
+clacson = false
+stemma = "A"
+
+[[vetro]]   # a sinistra non c'è vetro: c'è l'aria, fino al bordo della porta. La cornice esce dallo schermo e si vede solo quel bordo
+punti = [[-20, -20], [172, -20], [166, 346], [-20, 392]]
+cornice = "vernice"
+spessore = 5
+
+[[vetro]]   # e a destra lo stesso
+punti = [[884, -20], [990, -20], [990, 372], [890, 346]]
+cornice = "vernice"
+spessore = 5
+
+[[vetro]]   # una lastra sola, dritta, nella sua cornice: sta davanti alle altre due
+punti = [[176, 50, 8], [880, 50, 8], [888, 338, 8], [168, 338, 8]]
+cornice = "cromo"
+spessore = 7
+
+[[strumento]]   # benzina a vista: il serbatoio è lì dietro
+tipo = "benzina"
+x = 708
+y = 392
+r = 17
+fondo = "chiaro"
+
+[[strumento]]
+tipo = "ampere"
+x = 626
+y = 392
+r = 17
+fondo = "chiaro"
+
+[[strumento]]   # il tamburo coi numeri che gira dietro alla finestrella
+tipo = "velocita"
+x = 667
+y = 432
+r = 15
+largo = 40
+tamburo = true
+massimo = 80

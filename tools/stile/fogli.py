@@ -225,8 +225,11 @@ def tavolozza(scheda=None, veste=""):
         nuove = {ZONE[k]: v.copy() for k, v in di_fabbrica.items()} | {ZONE["fascia"]: np.tile(fascia, (16, 1))}
         if scoperta(scheda):
             nuove[ZONE["tetto"]] = palette.vernice(tuple(scheda["capote"]))
-        if "sedili" in scheda:
-            nuove[ZONE["sedili"]] = palette.vernice(tuple(scheda["sedili"]))
+        for z in ("livrea", "fianchi", "sedili"):
+            if z in scheda:
+                nuove[ZONE[z]] = palette.vernice(tuple(scheda[z]))
+        if "cerchi" in scheda and ruota.get("verniciata"):
+            nuove[ZONE["cerchi"]] = palette.vernice(tuple(scheda["cerchi"]))
         for voce in filter(None, veste.split(";")):      # «tetto=240,230,200;livrea=20,20,24»
             k, c = voce.split("=")
             nuove[ZONE[k]] = palette.vernice(tuple(map(int, c.split(","))))

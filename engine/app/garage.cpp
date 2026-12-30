@@ -44,15 +44,22 @@ Garage::Garage(Partita& p)
       piazzale_(Immagine::png(DATI + "/sprite/officina/piazzale.png")), acqua_(Immagine::png(DATI + "/sprite/officina/piazzale_acqua.png")), interno_(Immagine::png(DATI + "/sprite/officina/interno.png")),
       cose_(FoglioCose::carica(DATI + "/sprite/officina/cose")), piloti_(carica_piloti(DATI + "/piloti.toml")) {
     ombra_ = palette_.ombra(0.62), buio_ = palette_.ombra(0.66);
+    prendi_auto();
+}
+
+void Garage::carta(bool rosa) {   // la terza rampa di vernice: rosa finché c'è in tavola un libretto, altrimenti dell'auto che si guarda
+    if (rosa_ == rosa) return;
+    rosa_ = rosa;
+    if (!rosa) return rivernicia();
     static constexpr std::array<std::pair<int, Rgb>, 5> CARTA{{{0, {58, 20, 48}}, {5, {158, 66, 100}}, {9, {222, 134, 154}}, {14, {250, 208, 208}}, {15, {255, 230, 226}}}};   // il rosa dei libretti
-    for (std::size_t i = 1; i < CARTA.size(); ++i)   // nella rampa della seconda tinta, che il garage non usa: i fogli la ritingono con i colori fissi
+    for (std::size_t i = 1; i < CARTA.size(); ++i)
         for (int k = CARTA[i - 1].first; k <= CARTA[i].first; ++k) {
             const double f = static_cast<double>(k - CARTA[i - 1].first) / (CARTA[i].first - CARTA[i - 1].first);
             Rgb c{};
             for (std::size_t j = 0; j < 3; ++j) c[j] = static_cast<std::uint8_t>(std::lround(CARTA[i - 1].second[j] * (1 - f) + CARTA[i].second[j] * f));
             palette_.imposta(VERNICE_C * 16 + k, c);
         }
-    prendi_auto();
+    rivernicia();
 }
 
 void Garage::prendi_auto() {
@@ -73,7 +80,7 @@ void Garage::rivernicia() {
     const auto& m = auto_().tipo->modello;
     std::string c = auto_().colore;
     if (stanza_ == Stanza::officina && guarda(Genere::vernice)) c = m.colori[static_cast<std::size_t>(variante_)].first;
-    tinte_ = tinte_auto(palette_, m, c, VERNICE_A, auto_().veste(stile_visto()), cerchi(auto_().tipo->catalogo, visto(), stile_visto()));
+    tinte_ = tinte_auto(palette_, m, c, VERNICE_A, auto_().veste(stile_visto()), cerchi(auto_().tipo->catalogo, visto(), stile_visto()), vere());
     const Tinte spento = palette_.ombra(0.30);
     for (std::size_t i = 0; i < 256; ++i) riflesso_[i] = spento[i];
 }
@@ -551,6 +558,7 @@ void Garage::disegna_banco(Tela& t) {
 void Garage::disegna(Tela& t) {
     zone_.clear();
     t.togli_ritaglio();
+    carta((stanza_ == Stanza::usato && !visita_ && foglio_ == MIE_AUTO) || (stanza_ == Stanza::pista && firma_));
     if (stanza_ == Stanza::piazzale) disegna_piazzale(t);
     else if (stanza_ == Stanza::officina) disegna_officina(t);
     else if (stanza_ == Stanza::pista) disegna_pista(t);

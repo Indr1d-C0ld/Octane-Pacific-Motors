@@ -1,0 +1,169 @@
+# Volkswagen Tipo 2 Deluxe del 1963. Fascia, ruggine, surriscaldamento e riduttori dal progetto del parco (C, stima). Perni di fuso, tubo del cambio, tetto apribile e longheroni: punti deboli noti del modello, C.
+# Nuovo costava 2.620 dollari nel 1961 (A, opuscolo Volkswagen, thesamba.com). Nessun prezzo dagli annunci DOS: in Street Rod non c'era.
+versione = 1
+fascia = [600, 1500]
+rarita = 2
+km = [70000, 220000]
+
+[[difetto]]
+id = "canaline"
+nome = "CANALINE MARCE"
+zona = "fuori"
+segno = "Le guarnizioni dei finestrini hanno un'ombra color tè tutt'intorno, e premendo la lamiera scricchiola."
+testo = "Ventitré vetri, ventitré grondaie. L'acqua entra di lì e scende nei fianchi: si taglia, si salda, si passa al prossimo."
+costo = 90
+attrezzo = "calamita"
+cambia = ["telaio.massa_kg * 1.012", "sospensioni_post.cedevolezza_gradi_kn + 0.04"]
+
+[[difetto]]
+id = "salite_lunghe"
+nome = "MOTORE COTTO"
+zona = "cofano"
+segno = "Le lamiere attorno ai cilindri sono azzurre come un coltello rimesso sul fuoco, e la vernice del vano è a bolle."
+testo = "Troppe salite in terza a gas pieno. Fasce molli e teste storte: si rifà la parte alta, e si impara a scalare prima."
+costo = 80
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90", "liquidi.radiatore * 0.92"]
+
+[[difetto]]
+id = "riduttori"
+nome = "MOZZI CHE ULULANO"
+zona = "prova"
+segno = "Sopra le trenta miglia da dietro sale un lamento a due voci, e sollevando il piede cambia nota."
+testo = "Gli ingranaggi nei mozzi hanno girato senza olio. Un quarto di litro per parte, e nessuno sapeva che ci fosse un tappo."
+costo = 70
+cambia = ["trasmissione.rendimento * 0.95"]
+
+[[difetto]]
+id = "longheroni"
+nome = "TRAVERSE MANGIATE"
+zona = "sotto"
+segno = "I rinforzi sotto il pavimento suonano pieni davanti e di cartone dietro, e il punto per il cric non c'è più."
+testo = "Il telaio e la cassa sono una cosa sola: qui sono ormai due cose e un'intenzione. Canale nuovo da saldare per tutta la lunghezza."
+costo = 110
+cambia = ["gomme.aderenza * 0.96", "sospensioni_post.cedevolezza_gradi_kn + 0.05"]
+
+[[difetto]]
+id = "perno_centrale"
+nome = "PERNO DELLO STERZO"
+zona = "sotto"
+segno = "Girando il volante di un palmo le ruote restano ferme, e nel mezzo dell'assale c'è una coppa piena di polvere rossa."
+testo = "Il rinvio centrale voleva grasso e ha avuto sabbia. Perno e boccola nuovi, poi si torna a guidare invece di proporre."
+costo = 48
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.18", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "rinvio_cambio"
+nome = "ASTA DEL CAMBIO LENTA"
+zona = "prova"
+segno = "La leva fa il giro completo come un mestolo, e la seconda si trova soltanto dopo due tentativi e un sospiro."
+testo = "La boccola di gomma in fondo all'asta si è sbriciolata. Costa meno di un panino, ma sta dietro tutto il resto."
+costo = 26
+cambia = ["trasmissione.tempo_cambiata_s * 1.28"]
+
+[[difetto]]
+id = "telaio_golde"
+nome = "TETTO CHE PIANGE"
+zona = "dentro"
+segno = "Il divano di mezzo ha una mappa di aloni, e la maniglia lassù gira a vuoto con un rumore di sabbia."
+testo = "Gli scoli del tetto apribile sono tappati e i cavi strappati: tutta quell'acqua è finita nel pavimento, che adesso si piega."
+costo = 65
+cambia = ["telaio.massa_kg * 1.015", "sospensioni_post.cedevolezza_gradi_kn + 0.03"]
+
+[[difetto]]
+id = "tubi_benzina"
+nome = "BENZINA NEL VANO"
+zona = "cofano"
+segno = "Attorno alla pompa c'è un alone lucido, e chi fuma viene pregato con molto garbo di farlo altrove."
+testo = "Il tubetto di tela è cotto e trasuda sopra la dinamo. Pressione poca, rischio molto: due spanne di tubo nuovo e due fascette."
+costo = 9
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.96"]
+
+[[normale]]
+zona = "fuori"
+segno = "I due vetri davanti sono piatti, con una striscia di lamiera in mezzo, proprio davanti al naso di chi sta al centro."
+testo = "È così fino al '67. Costano come vetri da finestra, e un vetraio qualsiasi li taglia mentre si beve il caffè."
+
+[[normale]]
+zona = "fuori"
+segno = "Le feritoie sui fianchi, dietro, hanno le lamelle girate verso l'interno, al contrario di quelle in fotografia."
+testo = "Da marzo del '63 le hanno voltate, perché entrava polvere. Non l'ha fatto un carrozziere distratto: l'ha fatto Hannover."
+
+[[normale]]
+zona = "cofano"
+segno = "Nel vano dietro il filtro dell'aria non sta sul carburatore: sta da una parte, attaccato con un tubo."
+testo = "Sopra non c'era posto. È lontano ma lavora, a patto di cambiargli l'olio quando lo si cambia al motore."
+
+[[normale]]
+zona = "sotto"
+segno = "Le ruote dietro sembrano avvitate a due scatole grosse come meloni, e i semiassi arrivano più in alto del centro."
+testo = "Sono i riduttori: moltiplicano la coppia e tengono alta la pancia. L'idea viene da un'auto dell'esercito che nuotava."
+
+[[normale]]
+zona = "dentro"
+segno = "I pedali spuntano dal pavimento e il volante sta sdraiato come un tavolino. Ai piedi una lamiera, poi la strada."
+testo = "Chi guida è seduto sopra l'asse davanti. Si sterza dopo: si aspetta di essere entrati nell'incrocio, e poi si gira."
+
+[[normale]]
+zona = "dentro"
+segno = "Il riscaldamento soffia tiepido sulle caviglie davanti, e della terza fila non ha mai sentito parlare."
+testo = "L'aria calda fa quattro metri di tubo prima di arrivare. In coda viaggiano le coperte, e chi si vuole bene."
+
+[[normale]]
+zona = "prova"
+segno = "Sul viadotto, con una raffica, l'intero mezzo si sposta di mezza corsia e poi torna, senza che nessuno si scusi."
+testo = "Due metri di fianco, e il peso tutto dietro. Si corregge prima, guardando le bandiere dei distributori."
+
+[[normale]]
+zona = "prova"
+segno = "In piano arriva a sessantacinque e lì si ferma, con il pedale sul pavimento e nessuna aria di volere altro."
+testo = "Sul cruscotto c'era una targhetta con le velocità per marcia. La massima è anche quella di crociera: è fatto per starci."
+
+[[annuncio]]
+chi = "studente"
+testo = "Bus VW '63 col tetto che si apre, dormito dentro in undici Stati. Serve per la retta. $750, chitarra esclusa."
+stato = [0.42, 0.70]
+storia = "Sul montante ci sono le tacche, una per Stato. L'undicesima è a metà: lì è finita la benzina, o l'amore."
+colore = "azzurro_colomba"
+stile = { giardino = "BIANCO CALCE", tendine = "INDIANE", interni = "TAPPETI E CUSCINI" }
+
+[[annuncio]]
+chi = "padre"
+testo = "Volkswagen Deluxe nove posti, comprato nuovo. I figli sono cresciuti e hanno preso l'autobus, quello vero. $1100."
+stato = [0.70, 0.93]
+storia = "Sei estati a Yosemite, sempre la stessa piazzola. Sotto il terzo divano c'erano ancora due soldatini e un sandalo."
+colore = "grigio_topo"
+stile = { fascia = "BIANCHI DA DELUXE" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Furgone VW del '63 con sei cilindri Corvair, fatto bene. Partenza: normale. Arrivo: prima. Vedere in officina, dopo le sei."
+stato = [0.62, 0.86]
+storia = "Doveva andare a prendere i ricambi e basta. Poi ha cominciato a tornare con troppo anticipo."
+colore = "grigio_primer"
+pezzi = { monoblocco = "CORVAIR DA 110 HP", frizione = "SPINGIDISCO DA 215", ponte = "MOZZI DEL '64: 5,20", freni = "TAMBURI DEL '64", aria = "SERPENTINA PER L'OLIO" }
+stile = { porte = "MINIO", cromature = "OPACHI NERI" }
+prezzo = 1450
+
+[[annuncio]]
+chi = "maestra"
+testo = "Bus Volkswagen turchese, usato per le gite della scuola. Puliti i vetri ogni lunedì. Sono ventitré, vi assicuro."
+stato = [0.64, 0.88]
+storia = "Quattro classi di terza elementare. Sul vetro in fondo a destra c'è ancora l'impronta di un naso, molto in basso."
+colore = "turchese"
+stile = { specchietto = "ALBERELLO" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "Pulmino VW. Portava i lavoranti nei campi e le fragole in città. Si è fermato, è ripartito. $620, o una pompa buona."
+stato = [0.20, 0.48]
+storia = "Watsonville, terra nera. Nelle guide delle porte c'è abbastanza semenza da farci un orto."
+stile = { porte = "TURCHESE" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Il pulmino di mio marito, con dentro tutto il campeggio Westfalia. La pompa del lavandino funziona. Io preferisco gli alberghi."
+stato = [0.58, 0.84]
+storia = "Nell'armadietto c'erano due tazze, un binocolo e un elenco di uccelli. L'ultimo è un airone, a matita."
+colore = "grigio_chiaro"
+pezzi = { campeggio = "WESTFALIA COMPLETO" }
+stile = { tendine = "A QUADRI ROSSI" }

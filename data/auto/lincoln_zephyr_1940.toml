@@ -1,0 +1,140 @@
+[auto]
+nome = "Lincoln-Zephyr V-12 Coupe"
+marca = "Lincoln"
+allestimento = "coupé a tre finestrini 06H-72, V12 292 da 120 CV, tre marce al piantone, ponte 4,44"
+anno = 1940
+indice = 114
+
+[motore]
+sigla = "V12 292 valvole laterali"
+cilindrata_cc = 4785
+cilindri = 12
+compressione = 7.2
+potenza_hp = 120
+potenza_giri = 3500
+coppia_lbft = 220
+coppia_giri = 2000
+resa = 0.90
+inerzia_kgm2 = 0.34
+minimo_giri = 450
+massimo_giri = 4800
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.33, 1.58, 1.00]
+retromarcia = 2.99
+ponte = 4.44
+rendimento = 0.90
+tempo_cambiata_s = 0.75
+frizione_nm = 410
+
+[telaio]
+massa_kg = 1613
+ripartizione_ant = 0.52
+passo_mm = 3175
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1481
+baricentro_mm = 590
+lunghezza_mm = 5321
+larghezza_mm = 1854
+altezza_mm = 1765
+sbalzo_ant_mm = 885
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 25
+barra_n_mm = 7
+compressione_ns_m = 1150
+estensione_ns_m = 2350
+corsa_mm = 80
+centro_rollio_mm = 490
+cedevolezza_gradi_kn = 0.27
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 23
+barra_n_mm = 3
+compressione_ns_m = 1000
+estensione_ns_m = 2200
+corsa_mm = 92
+centro_rollio_mm = 510
+antiaffondamento = 0.20
+
+[gomme]
+misura = "7.00-16"
+tipo = "tele incrociate a quattro tele"
+raggio_mm = 360
+carico_nominale_n = 6300
+aderenza = 0.75
+quota_laterale = 0.88
+coda = 0.81
+deriva_picco_gradi = 13
+scorrimento_picco = 0.15
+sensibilita_carico = 0.14
+rotolamento = 0.0135
+rigidezza_n_mm = 180
+massa_ruota_kg = 24
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.78
+ripartizione_ant = 0.55
+massa_ant_kg = 9.5
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.47
+area_m2 = 2.29
+portanza_ant = 0.09
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 18.4
+angolo_massimo_gradi = 31
+
+[liquidi]
+serbatoio_l = 74
+acqua_l = 28.4
+termostato_c = 71
+ebollizione_c = 102
+calore_acqua = 0.33
+radiatore = 0.72
+olio_minimo_bar = 0.5
+olio_valvola_bar = 2.1
+
+[fonti]
+motore = "A V12 a 75 gradi, 2,875 x 3,75 pollici, 292 pollici cubi, 120 CV, quattro supporti, teste d'alluminio, punterie idrauliche: tavola delle specifiche del dépliant Lincoln-Zephyr 1940, letta su https://oldcarbrochures.org/United%20States/Lincoln/1940_Lincoln/1940-Lincoln-Zephyr-Prestige-Brochure/slides/1940_Lincoln_Zephyr_Prestige-27.html"
+"motore.compressione" = "B 7,2: https://www.carnut.com/specs/gen/linc40.html e https://www.hagerty.com/apps/valuationtools/1940-lincoln-zephyr"
+"motore.potenza_giri" = "B 120 CV a 3.500 giri: https://www.carnut.com/specs/gen/linc40.html"
+"motore.coppia_lbft" = "B 220 libbre-piede: https://ateupwithmotor.com/model-histories/lincoln-zephyr-continental/view-all"
+"motore.coppia_giri" = "C 2.000 giri, dal progetto del parco: nessuna fonte trovata"
+"motore.resa" = "C valore comune degli anni Trenta (0,90), non tarato: non c'è una prova d'epoca del 1940 su cui tararlo"
+"motore.inerzia_kgm2" = "C stima: volano e disco da dieci pollici, dodici manovelle leggere"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C ricavato: con il 4,44 e la 7.00-16 le 90 miglia/h pubblicate (B, Ate Up With Motor, Motor Sport 10/1988) chiedono 4.750 giri, quindi ci arrivava; il 267 del 1936 dava i suoi 110 CV a 3.900"
+trasmissione = "C tre marce con leva al piantone (A, dépliant 1940); tempo di cambiata, frizione e rendimento stimati"
+"trasmissione.rapporti" = "B calcolati dai denti: ausiliario Zephyr 26-22-18-14, seconda da 24, prima da 29 (https://cwmoss.com/products/transmission-gear-lincoln-zephyr-1932-50-ford-passenger-pickup e https://www.ecklers.com/1936-1948-zephyr-transmissoin-2nd-gear-lincoln-ratios-for-ford-mercury-32-877965-1.html). Il primario da 18 denti è dedotto. Gli stessi del gruppo Zephyr nel catalogo della Ford 1940"
+"trasmissione.retromarcia" = "C calcolata dagli stessi denti"
+"trasmissione.ponte" = "B 4,44: https://ateupwithmotor.com/model-histories/lincoln-zephyr-continental/2/ ; il progetto del parco dice lo stesso. Per il 4,33 nessuna fonte trovata"
+telaio = "C ripartizione e baricentro stimati: motore di ghisa davanti, ponte rigido e un baule vuoto dietro, pavimento basso senza pedane"
+"telaio.massa_kg" = "C ricavata: 3.375 libbre, la più leggera della gamma 1940 (B, https://www.carnut.com/specs/gen/linc40.html), più circa 120 di benzina e 60 d'acqua. Conceptcarz scrive 3.470 per la coupé; Ate Up With Motor da 3.500 a 3.550 in ordine di marcia per la berlina del 1936"
+"telaio.passo_mm" = "A 125 pollici, dépliant 1940"
+"telaio.carreggiata_ant_mm" = "B 56,0 pollici: https://www.conceptcarz.com/s1935/lincoln-zephyr.aspx"
+"telaio.carreggiata_post_mm" = "B 58,3 pollici: conceptcarz.com, stessa pagina; il progetto del parco diceva 60,5, che non ho ritrovato"
+"telaio.lunghezza_mm" = "B 209,5 pollici: conceptcarz.com, stessa pagina; torna con Ate Up With Motor (202,5 nel 1936, più 7,5 nel 1938)"
+"telaio.larghezza_mm" = "B 73,0 pollici: conceptcarz.com, stessa pagina"
+"telaio.altezza_mm" = "B 69,5 pollici: conceptcarz.com, stessa pagina; il progetto del parco diceva 69"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio su una fotografia di fianco, con il paraurti"
+sospensioni_ant = "C assale rigido, balestra trasversale da 42,5 pollici e ammortizzatori a doppio effetto (A, dépliant 1940); barre stabilizzatrici aggiunte nel 1940 (B, https://www.motorsportmagazine.com/archive/article/october-1988/70/lincoln-zephyr); rigidezze stimate"
+sospensioni_post = "C balestra trasversale da 46,5 pollici e tubo di spinta (A, dépliant 1940); rigidezze stimate"
+gomme = "C coefficienti della Ford 1940, a metà fra anni Trenta e fine anni Quaranta"
+"gomme.misura" = "A 7.00 x 16, dépliant 1940"
+"gomme.raggio_mm" = "C stima, 15 millimetri più della 6.00-16 della Ford 1940"
+freni = "C idraulici, a due ceppi servo (A, dépliant 1940); tamburi da 12 pollici sulla 1936-38 (B, Motor Sport 10/1988); forza, ripartizione e masse stimate. Guarnizioni scarse per il peso, dice Ate Up With Motor: per questo un filo sotto la Pontiac del 1950"
+aerodinamica = "C area 0,70 per larghezza per altezza, come la Ford 1940; Cx stimato, sotto lo 0,55 della Ford perché la forma nasce per l'aria. Non tarato"
+sterzo = "A vite e rullo, 18,4 a 1, raggio di volta 22 piedi: dépliant 1940. L'angolo è ricavato dalla volta (C)"
+liquidi = "C serbatoio, termostato, olio e calore stimati; tappo senza pressione, a memoria"
+"liquidi.acqua_l" = "B 30 quarti, portati da 27 entro il 1940: Motor Sport 10/1988"
+"liquidi.radiatore" = "C stima sotto 1 perché il difetto è documentato: passaggi d'acqua stretti nel blocco e raffreddamento al limite (B, https://en.wikipedia.org/wiki/Lincoln-Zephyr_V12_engine e Ate Up With Motor)"
+prove = "C nessuna prova d'epoca di una Zephyr del 1940 trovata, quindi nessuna sezione [prove]. Parente più vicina: una berlina inglese del 1936, 267 pollici e 110 CV, 0-60 in 15 s e 90,9 miglia/h a Brooklands (Motor Sport 10/1988, riassunto). Ate Up With Motor: 16 s o meno, da 90 a 95 miglia/h"

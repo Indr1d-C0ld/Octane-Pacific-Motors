@@ -9,6 +9,7 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `specchio = [x, y, w, h]` | il vetro dello specchietto interno |
 | `specchio_in_piedi` | facoltativo, `true`: non pende dal tetto, sta su un gambo che poggia sulla plancia (Corvette 1956) |
 | `manovella` | facoltativo, `false`: sulla porta non c'è la manovella, perché i vetri scorrono |
+| `porta` | facoltativo, `false`: non ci sono portiere (le dune buggy). Al posto del pannello si vede il bordo del guscio, nella materia della plancia, e di là la strada |
 | `scoperta` | facoltativo, `true`: sopra il parabrezza e ai lati si vede il cielo; con la capote alzata si vede la tela con le sue centine. Lo specchietto pende dal bordo del parabrezza |
 | `esterno = [x, y, raggio]` | specchietto tondo sulla porta; se manca non c'è |
 | `plancia` | `nero` (vinile a buccia) o `vernice` (lamiera del colore dell'auto) |
@@ -16,10 +17,11 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `gruppo`, `gruppo_materia` | il pannello degli strumenti: `nero`, `alluminio`, `legno`, `vernice` |
 | `cassetto`, `scritta`, `radio` | facoltativi. Una radio più alta che larga è l'autoradio in piedi della Corvette |
 | `leva = [x, y]` | il pomello in folle |
+| `pomello` | facoltativo: quello di fabbrica, se non è la solita pallina. I nomi sono quelli dell'arredo: `traversa` (la T delle Hurst), `pistola`, `legno`, `avorio`, `cromo`… |
 | `dadi` | `true` per i dadi rossi appesi allo specchietto |
 | `statuina_x` | dove sta la statuina sulla plancia, se se ne compra una; predefinita 640 |
 
-`[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`, `schiaccia` (da 0 a 0,4: quanto è più basso che largo, come sull'Imperial).
+`[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`, `schiaccia` (da 0 a 0,6: quanto è più basso che largo, come sull'Imperial; oltre 0,4 è il volante quasi orizzontale di un furgone).
 
 **Arredo.** Lo stile dell'officina può cambiare queste voci senza toccare il file: `corona`, `razze` (2–5), `razze_materia`, `fori` (0–3), `schiaccia` (0 o 1), `clacson`, `plancia`, `gruppo`, `pomello`, `dadi`, `statuina`, `capote` (solo `su`, per le scoperte).
 

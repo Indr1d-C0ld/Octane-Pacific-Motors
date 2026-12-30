@@ -52,13 +52,9 @@ Potenza e coppia pubblicate comprendono già turbo o compressore: la scheda dice
 
 Sono stime (grado C): forma del ritardo del turbo, miscela consumata (un litro ogni dieci di benzina, quando spinge), effetto della campanatura sulle gomme, scambi di calore ad aria.
 
-Le prove usano un'auto campione in `engine/test/campioni/`, l'Avanti con il compressore centrifugo, e per il resto le auto del gioco. **Non è una scheda del gioco**: ha i dati tecnici del piano del parco e il resto stimato, e serve a controllare la fisica prima che arrivi l'auto vera. Quando arriva la scheda vera il campione si toglie, e le prove passano da sole a quella: è già successo a Maggiolino, 356, Mini, Toronado, Jetfire, Bronco e Corvair.
+Le prove usano le auto del gioco. Quando serve controllare una meccanica nuova prima che arrivi l'auto vera, se ne mette una campione in `engine/test/campioni/`, con i dati del piano e il resto stimato: non è una scheda del gioco. Quando arriva quella vera il campione si toglie e le prove passano da sole a lei. È successo a tutte e otto: Maggiolino, 356, Mini, Toronado, Jetfire, Bronco, Corvair e, ultima, l'Avanti. Oggi la cartella non c'è.
 
-| Campione | Che cosa prova | 0–60 (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
-|---|---|---|---|---|---|---|---|
-| Studebaker Avanti R2 1963 | compressore centrifugo | 8,6 | 7,3–7,9 | 93 | 88–93 | 116 | – |
-
-L'Avanti ora torna sul quarto (16,0 s contro 16,1–16,2) e sull'uscita. La scheda si fermava a 5.400 giri, ma la linea rossa era a 6.000: le serviva un cambio marcia in più prima delle 60 miglia/h. Resta indietro del 9% sullo 0–60, tutto nei primi metri: da 70 a 90 miglia/h lo scarto è entro quattro decimi. Il quarto di miglio della Corvair, con la scheda vera e i rapporti del 1965, resta più svelto del 3%: il campione ne sbagliava fra il 4 e il 6.
+Il quarto di miglio della Corvair, con la scheda vera e i rapporti del 1965, resta più svelto del 3%: il campione ne sbagliava fra il 4 e il 6.
 
 **Toronado.** I numeri che si leggono dappertutto, 7,5 s, 16,4 s e 93 miglia/h, non stanno insieme: ci vorrebbero almeno 405 metri di pista, e un quarto di miglio ne misura 402. *Car and Driver* 11/1965, *Car Life* 2/1966 e *Motor Trend* 12/1965, lette in originale, danno da 8,6 a 9,5 s e da 82 a 88 miglia/h all'uscita. Con i pesi e le molle veri, una sola `resa` di 0,64 centra l'uscita di *Car and Driver* e quella di *Car Life*. Il 17,8 s di *Car Life* sul quarto non va d'accordo con i suoi stessi tempi parziali, che danno circa 16,5.
 
@@ -129,7 +125,7 @@ Il primo comando compila e lancia le prove; il secondo rifà le prove su strada 
 
 ## Che cosa torna e che cosa no
 
-Aggiornato al 30/12/2026, cinquantotto schede.
+Aggiornato al 30/12/2026, sessantaquattro schede.
 
 | Auto | 0–60 (s) | epoca | quarto di miglio (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|---|
@@ -191,6 +187,12 @@ Aggiornato al 30/12/2026, cinquantotto schede.
 | Cadillac Eldorado Biarritz 1959 | 9,4 | – | 16,8 | – | 82 | – | 126 | – |
 | Jaguar E-Type 3.8 Coupé 1963 | 7,4 | 6,4–7,4 | 15,3 | 14,6–15,2 | 95 | 94–95 | 135 | 149–150 |
 | Chevrolet Corvair Corsa 1965 | 10,5 | 10,9 | 17,5 | 18,1 | 79 | 79 | 109 | 114 |
+| Ford Model A Roadster 1929 | non ci arriva | non ci arriva | 26,3 | 27,6–27,9 | 50 | 50–53 | 60 | 58–65 |
+| Lincoln-Zephyr V-12 Coupe 1940 | 15,2 | – | 19,7 | – | 70 | – | 90 | – |
+| Volkswagen Tipo 2 Deluxe 1963 | 42,9 | – | 24,6 | – | 52 | – | 66 | 65 |
+| Studebaker Avanti R2 1963 | 8,0 | 6,3–7,9 | 16,0 | 16,0–16,2 | 90 | 88–93 | 126 | 118–135 |
+| Meyers Manx 1966 | 22,4 | – | 21,7 | – | 60 | – | 71 | – |
+| AMC Hurst SC/Rambler 1969 | 7,0 | 6,3 | 14,7 | 14,2–14,7 | 99 | 96–101 | 112 | 108 |
 
 Tempi parziali, in secondi da fermo:
 
@@ -216,6 +218,10 @@ Tempi parziali, in secondi da fermo:
 | Porsche 356B Super, simulazione | 4,0 | 6,1 | 8,6 | 12,7 | 16,9 | 24,3 | 34,5 | – |
 | Toronado, *Car Life* 2/1966 | 3,2 | 4,9 | 6,8 | 8,9 | 11,5 | 14,5 | 19,0 | 26,0 |
 | Toronado, simulazione | 3,9 | 5,3 | 6,8 | 9,3 | 11,9 | 15,0 | 19,4 | 25,4 |
+| SC/Rambler, *Car Life* 5/1969 | 2,4 | 3,2 | 4,6 | 6,3 | 7,8 | 9,6 | 11,4 | 14,1 |
+| SC/Rambler, simulazione | 2,9 | 3,9 | 5,4 | 7,0 | 8,5 | 10,8 | 12,9 | 15,6 |
+| Avanti R2, 0–60 e parziali pubblicati | – | – | – | 7,9 | 10,3 | 12,8 | 15,4 | 18,9 |
+| Avanti R2, simulazione | – | – | – | 8,0 | 10,4 | 12,7 | 16,3 | 19,6 |
 
 Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (Mustang da 210 e 271 CV, Charger R/T), perché non ho trovato una prova completa dell'auto esatta. Quelli della E-Type sono di riviste americane del 1961, lette in una raccolta; la massima non torna, perché le auto prestate alla stampa avevano gomme da corsa e condotti rifiniti. Della Corvair c'è *Motor Trend* 1/1965, da fonti secondarie, e la sua `resa`, 0,64, è tarata su quella velocità d'uscita. Per il pick-up, la giardiniera, la Willys e l'Eldorado non si è trovata una prova. Quelli della Shelby sono di due sorelle con lo stesso 428: la Mach 1 automatica, più leggera e con il ponte corto, e la GT500 KR 1968 a quattro marce. Quelli della Falcon vengono da due 170 diverse. Quelli della Firebird sono di due sorelle automatiche del 1968 che non vanno d'accordo. Per la Styleline non c'è nessuna prova d'epoca, solo stime in rete, scritte nella scheda; peso, motore, cambio e sterzo vengono invece dai fogli di fabbrica. Non hanno una prova d'epoca neanche la Pontiac del 1950, la Fairlane del 1955, la Mercury del 1960, la Mercury Custom del 1956, la Fury e la Fairlane del 1964: le schede citano le parenti più vicine. Della Master De Luxe del 1938, della Ford Victoria del 1951 e delle due Chevrolet del 1940 non si è trovata neanche una parente provata da una rivista; le due del 1940 hanno però il fascicolo di fabbrica, da cui vengono potenza netta, pesi, molle, freni e quote. Anche la Super 88 del 1952 è senza prova: i 12,2 e 19,9 s che si trovano in rete sono gli stessi attribuiti alla 1951 da 135 cavalli. Della V-100 con il 225 non c'è una prova completa: l'intervallo dello 0–60 va da un tempo di Tom McCahill sulla 1962, citato da altri, a quello ricavato da *Motor Trend* 3/1964 per differenza dalla V8.
 
@@ -229,6 +235,11 @@ Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (
 - **Ford 1932, 0–60.** *The Motor* dà 16,8 s, letto in un riassunto; la simulazione ne impiega molti di più. Con 65 CV e circa 1.275 kg in prova quel tempo non sembra possibile, e una roadster provata da *V-8 Times*, più leggera, impiegava 23 s da 10 a 60 miglia/h. Serve la prova originale.
 - **Plymouth Savoy 1962 con il 413, 0–60.** *Motor Trend* 8/1962 dà 5,8 s; la simulazione ne impiega 6,6. Tutto il resto della stessa prova torna: il quarto di miglio di serie (14,4 s a 101 miglia/h), quello con le Bucron e gli scarichi aperti (13,44 s a 109,76) entro l'1,2%, e la frenata da 60 entro il 4%. I tempi della rivista sono coerenti fra loro, ma chiedono alle gomme di serie, su strada pubblica, una presa di circa 1,05, più di quella della Shelby del 1969, e con quella il quarto scende del 3% in tutte e due le corse. Si usa 0,95 (grado C), con `quota_laterale` 0,78 perché la tenuta in curva resti quella di prima. Poco meno di metà dello scarto è del pilota: con il gas regolato alla perfezione la stessa auto arriva a 60 in 6,3 s. Nelle prove ha un limite suo, `scarto_0_60()`, il 16% invece del 5%.
 - **Oldsmobile 4-4-2, tempi parziali.** Sulla stessa auto, L69 a quattro marce con il ponte 3,55, *Motor Trend* 6/1966 dà 7,2 s da 0 a 60 e *Car Life* 8/1966 ne dà 6,3. La simulazione, con 7,3, sta con la prima; i parziali sono della seconda, e fra 30 e 90 miglia/h la simulazione resta indietro da 0,8 a 1,6 s. Nelle prove la distanza fra le due riviste, 0,9 s, si aggiunge alla tolleranza (`fra_riviste()`).
+- **SC/Rambler, 0–60 e tempi parziali.** La simulazione impiega 7,0 s contro i 6,3 delle due riviste di maggio 1969: il ritardo nasce tutto entro le 40 miglia/h, e per toglierlo servirebbe un'aderenza di 1,2, falsa per le Polyglas. I parziali sono di *Car Life*, che esce dal quarto a 100,8 miglia/h in 14,2 s; *Car and Driver* a 96,3 in 14,7, su pista umida. La simulazione sta in mezzo: 98,8. Nelle prove la distanza fra le due si aggiunge alla tolleranza (`fra_riviste()`), come per la 4-4-2. La `resa`, 0,83, è tarata sulla media delle uscite.
+- **Avanti, frenata.** 173 piedi da 60 miglia/h contro i 124,5 di *Motor Trend* 8/1963: con l'aderenza comune del 1963, 0,85, non ci si arriva nemmeno a ruote bloccate. Il quarto a 97 miglia/h di *Car and Driver* 1/1963 è escluso: non va d'accordo con il grafico della stessa prova.
+- **Model A.** Esce dal quarto alla velocità giusta, ma ci mette un secondo e mezzo di meno; a 45 miglia/h arriva invece un secondo dopo. Nessuna `resa` accorda le due cose: 0,85 sta in mezzo. Le prove sono di due roadster del 1930 e del 1931. L'olio, che nel motore vero va per sbattimento, sullo strumento è una pressione bassissima, 0,3–1,0 bar.
+- **Tipo 2, il 1200.** Nessuna prova d'epoca del 1500. Simulato a parte con il motore da 40 cavalli, massima e uscita tornano con *Car Life* 9/1961, il quarto è più lento del 6%. Il Cx, 0,53, è tarato sulla velocità dichiarata dalla casa.
+- **Manx.** Nessuna prova con il 1200. Con un motore Porsche e le gomme da corsa, come l'auto di *Car and Driver* 4/1967, impiega 9,8 s contro 9,1 e fa il quarto in quattro decimi di più.
 - **Corvette 1961, da 60 a 80 miglia/h.** Lo scarto è della rivista. *Road & Track* 1/1961 dà 6,6 s a 60 e 7,5 a 70 (cifre ricontrollate sulla scansione): 0,9 s per dieci miglia/h, cioè 0,51 g. Sulla stessa pagina la Tapley, in seconda, non passa mai 580 libbre per tonnellata, 0,29 g, e a quel ritmo di secondi ce ne vogliono almeno 1,57. In cavalli, l'intervallo ne chiederebbe il 99% dei lordi solo per la massa e l'aria; nelle altre schede non si passa il 68%. Le tre letture della Tapley confermano invece la `resa` comune, 0,80: la simulazione tira il 12% in più in seconda, l'1% in più in terza, l'8% in meno in quarta. Nelle prove i 0,67 s mancanti si aggiungono ai tempi della rivista da 70 in su (`secondi_persi()`), poi vale la tolleranza di tutti. Resta un ritardo vero a 100 miglia/h, 16,8 s contro 14,5, di cui quei 0,67 s spiegano solo una parte.
 - **Firebird, primi metri.** Contro la 400 HO automatica di *Car and Driver* 3/1968 la simulazione impiega 7,0 s invece di 5,5 da 0 a 60. Il ritardo nasce tutto entro le 40 miglia/h (4,2 s contro 2,7, che alle gomme di serie chiede una presa di circa 1,25); da 40 a 100 le due auto vanno uguali, 11,2 s contro 11,4. Lo 0–60 sta nell'intervallo solo perché *Motor Trend* 1/1968 ne misurò 7,6.
 - **Torino, quarto di miglio.** Esce più forte della prova di *Car and Driver* (102 miglia/h contro 98,9) ma ci mette sei decimi di più: anche qui il tempo si perde nei primi metri.

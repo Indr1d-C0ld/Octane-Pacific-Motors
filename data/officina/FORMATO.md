@@ -206,8 +206,14 @@ Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 30/12/2026
 | Eldorado Biarritz 1959 | 227 → 562 | 2362 → 2034 | 10,1 → 5,2 | 16,78 → 12,77 | 132 → 184 | 203 → 273 | 51,3 → 43,3 | 0,68 → 0,88 |
 | Jaguar E-Type 3.8 1963 | 220 → 274 | 1232 → 1055 | 7,6 → 5,0 | 15,26 → 12,74 | 154 → 178 | 217 → 241 | 44,0 → 41,1 | 0,76 → 0,96 |
 | Corvair Corsa 1965 | 117 → 283 | 1162 → 1029 | 11,1 → 5,0 | 17,51 → 12,91 | 126 → 177 | 175 → 255 | 46,3 → 38,7 | 0,70 → 0,88 |
+| Model A Roadster 1929 | 35 → 123 | 1041 → 943 | – → 9,1 | 26,31 → 16,40 | 81 → 128 | 96 → 159 | 69,0 → 63,7 | 0,55 → 0,65 |
+| Lincoln-Zephyr 1940 | 110 → 399 | 1613 → 1511 | 16,2 → 5,9 | 19,67 → 13,58 | 112 → 168 | 145 → 225 | 56,6 → 47,5 | 0,63 → 0,87 |
+| Volkswagen Tipo 2 1963 | 42 → 152 | 1140 → 1077 | 51,1 → 8,0 | 24,59 → 15,52 | 83 → 135 | 106 → 168 | 52,4 → 47,0 | 0,65 → 0,77 |
+| Avanti 1963 | 234 → 445 | 1588 → 1488 | 9,0 → 6,1 | 16,06 → 13,34 | 146 → 186 | 202 → 235 | 52,6 → 47,7 | 0,68 → 0,79 |
+| Meyers Manx 1966 | 34 → 196 | 582 → 629 | 27,6 → 4,7 | 21,67 → 12,86 | 96 → 170 | 114 → 211 | 44,9 → 43,3 | 0,70 → 0,84 |
+| SC/Rambler 1969 | 265 → 517 | 1429 → 1311 | 7,3 → 4,3 | 14,75 → 11,74 | 159 → 203 | 181 → 279 | 45,3 → 39,6 | 0,76 → 0,95 |
 
-I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
+I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. La Model A ce l'ha: con il V8 Chevrolet 327 e tutto il resto a punto arriva a 468 cavalli e a 12,20 s, ma ci si arriva solo cambiando più pezzi insieme. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 
 Con i ricambi tutti consumati le prime sei auto perdono da 0,8 a 1,4 secondi sui 402 metri.
 

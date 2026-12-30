@@ -410,7 +410,7 @@ void Garage::disegna_lassu(Tela& t) {
     const Esemplare& e = cronaca_ ? cronaca_->mia : auto_();
     const Rivale* r = sfidante();
     const Esemplare* lei = !r ? nullptr : cronaca_ ? &cronaca_->sua : &sua();
-    if (cronaca_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote());
+    if (cronaca_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote(), vere());
     fascia(t, alto_qui ? "IL PASSO ALTO " + tre_cifre(giorno.codice) : canale_qui ? "L'ACQUEDOTTO " + tre_cifre(giorno.codice) : colle_qui ? std::string("LA COLLINA") : "PASSO " + tre_cifre(giorno.codice));
     // la piazzola della partenza, o dell'arrivo se si è già corso, guardata dal lato del monte: dietro le auto c'è la valle
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };

@@ -1,0 +1,445 @@
+# AMC Hurst SC/Rambler, 1969. Quote in metri: x indietro dall'asse anteriore, y dal centro, z da terra.
+# Passo 106,0 pollici, lunghezza 181,0, larghezza 70,84, altezza 53,36, carreggiate 56,85 e 55,27, sbalzo anteriore 31,70, fari a 27,6 da terra
+# (A, scheda di fabbrica per l'AMA, 1/10/1968). Profilo, frontale e coda misurati sulle tre vedute di Car and Driver, maggio 1969; muso e presa su Car Life,
+# maggio 1969, e sul foglio pubblicitario di fabbrica. Il resto a occhio: grado C.
+# Una scatola da scarpe con tre volumi: calandra nera da faro a faro, fianco piatto, tetto dritto. Poi qualcuno ci ha rovesciato sopra la bandiera.
+nome = "AMC Hurst SC/Rambler 1969"
+colore = "bianco_frost"
+seconda_tinta = [198, 26, 34]   # la striscia bassa del rosso: da sola, è quel che resta nello schema sobrio
+livrea = [30, 78, 168]          # il blu di fabbrica: freccia, tetto, baule
+fianchi = [198, 26, 34]         # il rosso di fabbrica: tutto il fianco
+cerchi = [34, 82, 172]          # i Magnum 500 nascono blu
+targa = "MAE 390"
+passo = 2.692
+carreggiata = [1.444, 1.404]
+arco = [[0.352, 0.034], [0.338, -0.030]]
+bombatura_muso = 0.030
+bombatura_coda = 0.022
+tetto = [[0.560, 0.982], [0.960, 1.420], [2.420, 1.420], [2.930, 0.985], [2.700, 0.978]]
+
+[ruota]           # Magnum 500: cinque razze d'acciaio stampato, blu, con l'anello lucido e il centro cromato
+raggio = 0.320
+larghezza = 0.180
+cerchio = 0.196
+verniciata = true
+anello = true
+fascia = "rossa"
+fascia_bianca = [0.256, 0.268]
+fessure = 5
+fessure_raggi = [0.078, 0.166]
+fessure_larghezza = 0.56
+borchia = 0.036
+dadi = 5
+dadi_raggio = 0.058
+
+[[altra_ruota]]   # il coprimozzo della Rambler qualunque: acciaio nudo, coppetta e quattro feritoie, per chi vuole passare inosservato
+cerchio = 0.192
+fessure = 12
+fessure_raggi = [0.142, 0.162]
+fessure_larghezza = 0.40
+borchia = 0.082
+
+[[altra_ruota]]   # American Racing a cinque razze affusolate, di magnesio
+cerchio = 0.198
+fessure = 5
+fessure_raggi = [0.054, 0.176]
+fessure_larghezza = 0.76
+borchia = 0.030
+dadi = 5
+dadi_raggio = 0.044
+
+[[altra_ruota]]   # Halibrand da pista, a finestrelle piccole
+cerchio = 0.200
+fessure = 7
+fessure_raggi = [0.092, 0.150]
+fessure_larghezza = 0.44
+borchia = 0.050
+dadi = 5
+dadi_raggio = 0.070
+
+[colori]          # listino Rambler 1969, nomi veri e tinte a occhio (di serie la SC/Rambler usciva solo bianca); le ultime quattro da officina
+bianco_frost = [236, 236, 230]
+rosso_matador = [176, 28, 30]
+grigio_ascot = [128, 132, 134]
+grigio_castilian = [96, 98, 104]
+blu_beal_street = [34, 58, 112]
+blu_regatta = [70, 116, 164]
+acqua_alamosa = [96, 160, 160]
+verde_surf = [120, 150, 116]
+verde_hunter = [26, 56, 44]
+verde_willow = [104, 118, 72]
+giallo_pompeii = [222, 190, 92]
+beige_butternut = [202, 184, 148]
+marrone_cordoba = [88, 58, 42]
+nero_mink = [24, 24, 28]
+grigio_primer = [112, 114, 112]
+rosso_candy_kenosha = [150, 12, 34]
+metalflake_blu = [36, 72, 186]
+arancio_segnale = [226, 98, 30]
+
+[[linea]]
+nome = "fondo"
+punti = [[-0.560, 0.52, 0.300], [0.000, 0.62, 0.240], [0.450, 0.70, 0.236], [2.250, 0.70, 0.236], [2.850, 0.64, 0.250], [3.660, 0.56, 0.360]]
+[[linea]]
+nome = "soglia"
+spigolo = false
+punti = [[-0.640, 0.700, 0.370], [0.000, 0.796, 0.310], [0.450, 0.812, 0.272], [2.250, 0.812, 0.272], [2.692, 0.806, 0.310], [3.250, 0.790, 0.380], [3.690, 0.740, 0.420]]
+[[linea]]   # la piega bassa delle porte
+nome = "spigolo"
+punti = [[-0.672, 0.776, 0.480], [-0.300, 0.826, 0.480], [0.400, 0.846, 0.366], [1.200, 0.852, 0.358], [2.050, 0.850, 0.360], [2.692, 0.838, 0.470], [3.250, 0.822, 0.490], [3.716, 0.780, 0.500]]
+[[linea]]   # il punto più largo: il fianco è quasi un muro
+nome = "cresta"
+spigolo = false
+punti = [[-0.706, 0.812, 0.660], [-0.300, 0.848, 0.670], [0.400, 0.862, 0.660], [1.200, 0.866, 0.655], [2.050, 0.864, 0.650], [2.692, 0.856, 0.650], [3.250, 0.838, 0.640], [3.742, 0.800, 0.635]]
+[[linea]]   # il filo alto del parafango: qui il rosso finisce
+nome = "spalla"
+punti = [[-0.726, 0.802, 0.872], [-0.560, 0.814, 0.900], [-0.300, 0.822, 0.914], [0.400, 0.836, 0.920], [1.200, 0.840, 0.918], [2.050, 0.836, 0.906], [2.692, 0.824, 0.878], [3.250, 0.806, 0.848], [3.752, 0.772, 0.820]]
+[[linea]]
+nome = "cintura"
+punti = [[-0.730, 0.740, 0.880], [-0.560, 0.762, 0.914], [-0.300, 0.774, 0.932], [0.400, 0.784, 0.962], [0.700, 0.784, 0.974], [1.200, 0.782, 0.978], [2.050, 0.778, 0.976], [2.700, 0.766, 0.968], [3.050, 0.752, 0.946], [3.400, 0.736, 0.908], [3.640, 0.724, 0.872], [3.758, 0.716, 0.834]]
+[[linea]]
+nome = "gronda"
+punti = [[-0.732, 0.590, 0.884], [-0.560, 0.602, 0.918], [-0.300, 0.612, 0.940], [0.300, 0.650, 0.968], [0.600, 0.706, 0.986, 1], [0.975, 0.578, 1.272, 1], [1.400, 0.594, 1.306], [2.000, 0.594, 1.302], [2.360, 0.596, 1.262, 1], [2.840, 0.660, 0.992, 1], [3.050, 0.640, 0.966], [3.400, 0.620, 0.926], [3.640, 0.606, 0.886], [3.760, 0.596, 0.842]]
+[[linea]]
+nome = "colmo"
+punti = [[-0.736, 0.0, 0.888], [-0.560, 0.0, 0.926], [-0.300, 0.0, 0.946], [0.250, 0.0, 0.972], [0.500, 0.0, 0.988, 1], [0.900, 0.0, 1.312, 1], [1.200, 0.0, 1.344], [1.600, 0.0, 1.355], [2.050, 0.0, 1.348], [2.340, 0.0, 1.322], [2.440, 0.0, 1.292], [2.860, 0.0, 1.004], [2.900, 0.0, 0.990], [3.100, 0.0, 0.974], [3.400, 0.0, 0.940], [3.640, 0.0, 0.898], [3.764, 0.0, 0.850]]
+
+# ---- la bandiera
+[[segno]]   # il rosso: da faro a fanale, dal filo del parafango a metà porta
+materia = "fianchi"
+poligono = [[-0.690, 0.720], [-0.685, 0.850], [-0.650, 0.884], [-0.300, 0.908], [0.400, 0.915], [1.200, 0.913], [2.050, 0.901], [2.692, 0.873], [3.250, 0.843], [3.735, 0.814], [3.735, 0.612], [3.300, 0.578], [2.900, 0.566], [2.050, 0.566], [0.350, 0.570], [0.100, 0.690], [-0.650, 0.690]]
+[[segno]]   # la striscia bassa, della stessa mano di vernice
+materia = "vernice2"
+poligono = [[-0.690, 0.700], [-0.650, 0.640], [-0.600, 0.618], [-0.200, 0.618], [0.100, 0.630], [0.350, 0.492], [2.050, 0.486], [2.900, 0.498], [3.300, 0.506], [3.690, 0.524], [3.735, 0.560], [3.735, 0.612], [3.300, 0.578], [2.900, 0.566], [2.050, 0.566], [0.350, 0.570], [0.100, 0.692], [-0.650, 0.692]]
+[[segno]]   # cofano: il rettangolo blu con gli angoli tondi e la V per lo stemma
+vista = "sopra"
+materia = "livrea"
+poligono = [[-0.470, 0.0], [-0.580, 0.030], [-0.700, 0.050], [-0.700, 0.140], [-0.680, 0.166], [-0.650, 0.176], [-0.270, 0.186], [-0.270, 0.0]]
+[[segno]]   # la punta della freccia
+vista = "sopra"
+materia = "livrea"
+poligono = [[-0.196, 0.0], [-0.196, 0.330], [-0.172, 0.330], [-0.056, 0.050], [-0.056, 0.0]]
+[[segno]]   # 390 CU.IN: tre tacche rosse per parte, da lontano si legge così
+vista = "sopra"
+materia = "fianchi"
+poligono = [[-0.255, 0.030], [-0.255, 0.070], [-0.205, 0.070], [-0.205, 0.030]]
+[[segno]]
+vista = "sopra"
+materia = "fianchi"
+poligono = [[-0.255, 0.084], [-0.255, 0.124], [-0.205, 0.124], [-0.205, 0.084]]
+[[segno]]
+vista = "sopra"
+materia = "fianchi"
+poligono = [[-0.255, 0.138], [-0.255, 0.178], [-0.205, 0.178], [-0.205, 0.138]]
+[[segno]]   # la striscia sul tetto
+vista = "sopra"
+materia = "livrea"
+poligono = [[0.915, -0.30], [0.915, 0.176], [2.440, 0.176], [2.440, -0.30]]
+[[segno]]   # e sul baule, tonda in fondo
+vista = "sopra"
+materia = "livrea"
+poligono = [[2.890, -0.30], [2.890, 0.176], [3.690, 0.170], [3.735, 0.140], [3.745, 0.0], [3.745, -0.30]]
+
+# ---- fiancata
+[[segno]]   # il filo di luce sul parafango
+materia = "piega"
+linea = [[-0.700, 0.876], [-0.300, 0.914], [0.400, 0.920], [1.200, 0.918], [2.050, 0.906], [2.692, 0.878], [3.250, 0.848], [3.745, 0.820]]
+spessore = 0.014
+tono = 3.0
+[[segno]]   # ombra appena sotto
+materia = "piega"
+linea = [[-0.690, 0.846], [-0.300, 0.884], [0.400, 0.890], [1.200, 0.888], [2.050, 0.876], [2.692, 0.848], [3.250, 0.818], [3.740, 0.790]]
+spessore = 0.040
+tono = -1.6
+[[segno]]   # la piega bassa
+materia = "piega"
+linea = [[0.360, 0.360], [2.120, 0.356]]
+spessore = 0.014
+tono = -1.2
+[[segno]]   # labbro del parafango davanti, rialzato
+materia = "piega"
+linea = [[-0.374, 0.520], [-0.310, 0.624], [-0.180, 0.708], [0.000, 0.736], [0.180, 0.708], [0.310, 0.624], [0.374, 0.520]]
+spessore = 0.020
+tono = 2.6
+[[segno]]   # e dietro
+materia = "piega"
+linea = [[2.334, 0.470], [2.400, 0.560], [2.530, 0.632], [2.692, 0.656], [2.856, 0.632], [2.984, 0.560], [3.050, 0.470]]
+spessore = 0.020
+tono = 2.6
+[[segno]]   # la guancia del tetto guarda il cielo: un tono sotto
+materia = "piega"
+poligono = [[0.680, 0.985], [1.000, 1.276], [1.400, 1.310], [2.000, 1.306], [2.350, 1.264], [2.850, 0.980]]
+tono = -2.2
+[[segno]]   # deflettore
+materia = "vetro"
+poligono = [[0.724, 0.994], [0.984, 1.236], [1.000, 0.994]]
+bordo = 0.012
+[[segno]]   # vetro della porta
+materia = "vetro"
+poligono = [[1.012, 0.994], [1.012, 1.256], [1.400, 1.284], [1.786, 1.284], [1.800, 0.994]]
+bordo = 0.012
+[[segno]]   # vetro dietro, che scende a punta
+materia = "vetro"
+poligono = [[1.822, 0.994], [1.812, 1.284], [2.010, 1.278], [2.140, 1.248], [2.240, 1.176], [2.420, 0.994]]
+bordo = 0.012
+[[segno]]   # gocciolatoio
+materia = "retromarcia"
+linea = [[0.690, 0.990], [0.990, 1.262], [1.400, 1.296], [2.000, 1.292], [2.200, 1.268]]
+spessore = 0.012
+[[segno]]   # porta
+linea = [[0.620, 0.972], [0.612, 0.700], [0.616, 0.285], [1.800, 0.280], [1.822, 0.420], [1.820, 0.984]]
+spessore = 0.014
+[[segno]]   # maniglia
+materia = "retromarcia"
+linea = [[1.640, 0.842], [1.790, 0.842]]
+spessore = 0.022
+[[segno]]   # catarifrangente cromato
+materia = "retromarcia"
+poligono = [[-0.590, 0.752], [-0.490, 0.752], [-0.490, 0.792], [-0.590, 0.792]]
+[[segno]]
+materia = "ambra"
+poligono = [[-0.576, 0.762], [-0.504, 0.762], [-0.504, 0.782], [-0.576, 0.782]]
+[[segno]]   # la V del 390
+materia = "retromarcia"
+linea = [[-0.446, 0.780], [-0.420, 0.758], [-0.394, 0.780]]
+spessore = 0.014
+[[segno]]
+materia = "nero"
+linea = [[-0.440, 0.794], [-0.400, 0.794]]
+spessore = 0.014
+[[segno]]   # l'emblema SC/Rambler dietro la ruota, con la H rossa e nera sotto
+materia = "retromarcia"
+linea = [[0.420, 0.694], [0.560, 0.700]]
+spessore = 0.014
+[[segno]]
+materia = "nero"
+poligono = [[0.452, 0.640], [0.496, 0.640], [0.496, 0.682], [0.452, 0.682]]
+[[segno]]
+materia = "retromarcia"
+linea = [[0.464, 0.661], [0.486, 0.661]]
+spessore = 0.012
+[[segno]]   # lo stesso sul parafango dietro
+materia = "retromarcia"
+linea = [[3.500, 0.720], [3.660, 0.718]]
+spessore = 0.013
+[[segno]]   # luce laterale dietro
+materia = "retromarcia"
+poligono = [[3.590, 0.640], [3.690, 0.640], [3.690, 0.676], [3.590, 0.676]]
+[[segno]]
+materia = "rosso"
+poligono = [[3.604, 0.649], [3.676, 0.649], [3.676, 0.667], [3.604, 0.667]]
+
+# ---- cofano, tetto, baule
+[[segno]]
+vista = "sopra"
+materia = "vetro"
+poligono = [[0.508, -0.30], [0.545, 0.420], [0.640, 0.650], [0.950, 0.545], [0.888, -0.30]]
+bordo = 0.016
+[[segno]]   # lunotto
+vista = "sopra"
+materia = "vetro"
+poligono = [[2.462, -0.30], [2.440, 0.540], [2.770, 0.600], [2.826, 0.520], [2.848, -0.30]]
+bordo = 0.016
+[[segno]]   # cofano
+vista = "sopra"
+linea = [[-0.725, 0.590], [0.380, 0.664], [0.440, 0.620]]
+spessore = 0.020
+[[segno]]   # le feritoie sotto il parabrezza
+vista = "sopra"
+materia = "griglia"
+poligono = [[0.446, -0.30], [0.446, 0.330], [0.486, 0.330], [0.486, -0.30]]
+passo = 0.024
+verticale = false
+[[segno]]   # l'ombra al piede della presa
+vista = "sopra"
+materia = "piega"
+linea = [[-0.060, 0.226], [0.176, 0.230], [0.420, 0.214]]
+spessore = 0.024
+tono = -5.0
+[[segno]]   # stemma ad A
+vista = "sopra"
+materia = "retromarcia"
+linea = [[-0.500, 0.0], [-0.700, 0.034]]
+spessore = 0.014
+[[segno]]   # gli spilli: piattello cromato e cavetto
+vista = "sopra"
+materia = "retromarcia"
+cerchio = [-0.560, 0.440, 0.036]
+[[segno]]
+vista = "sopra"
+materia = "nero"
+cerchio = [-0.560, 0.440, 0.014]
+[[segno]]
+vista = "sopra"
+materia = "nero"
+linea = [[-0.545, 0.455], [-0.600, 0.500], [-0.690, 0.505]]
+spessore = 0.010
+[[segno]]   # baule
+vista = "sopra"
+linea = [[2.905, 0.0], [2.915, 0.600], [2.960, 0.624], [3.752, 0.594]]
+spessore = 0.020
+
+# ---- frontale
+[[segno]]   # calandra nera, da faro a faro, con la cornice sottile
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.30, 0.860], [0.790, 0.846], [0.796, 0.620], [-0.30, 0.612]]
+bordo = 0.012
+[[segno]]   # le tre fessure sopra il paraurti
+vista = "fronte"
+materia = "nero"
+poligono = [[-0.200, 0.572], [0.200, 0.572], [0.200, 0.540], [-0.200, 0.540]]
+[[segno]]
+vista = "fronte"
+materia = "nero"
+poligono = [[0.225, 0.572], [0.500, 0.572], [0.486, 0.540], [0.225, 0.540]]
+
+[[segno]]
+vista = "fronte"
+materia = "targa"
+poligono = [[-0.155, 0.388], [0.155, 0.388], [0.155, 0.488], [-0.155, 0.488]]
+
+# ---- coda
+[[segno]]   # il pannello nero opaco fra i fanali, con la cornice
+vista = "retro"
+materia = "nero"
+poligono = [[-0.30, 0.724], [0.786, 0.716], [0.786, 0.566], [-0.30, 0.566]]
+bordo = 0.012
+[[segno]]   # il pulsante del baule
+vista = "retro"
+materia = "retromarcia"
+linea = [[0.0, 0.672], [0.050, 0.672]]
+spessore = 0.014
+[[segno]]   # fanali, dentro il nero
+vista = "retro"
+materia = "rosso"
+poligono = [[0.560, 0.698], [0.768, 0.694], [0.768, 0.586], [0.560, 0.586]]
+[[segno]]   # la retromarcia in mezzo a ogni fanale
+vista = "retro"
+materia = "retromarcia"
+poligono = [[0.600, 0.654], [0.700, 0.654], [0.700, 0.626], [0.600, 0.626]]
+
+[[segno]]
+vista = "retro"
+materia = "targa"
+poligono = [[-0.155, 0.388], [0.155, 0.388], [0.155, 0.488], [-0.155, 0.488]]
+
+# ---- pezzi in rilievo
+[[blocco]]   # l'emblema SC/Rambler sul pannello di coda, solo a destra, con la H sotto
+centro = [3.776, -0.360, 0.664]
+mezzi = [0.005, 0.130, 0.008]
+smusso = 0.004
+materia = "retromarcia"
+[[blocco]]
+centro = [3.776, -0.280, 0.628]
+mezzi = [0.005, 0.020, 0.016]
+smusso = 0.004
+materia = "rosso"
+[[blocco]]   # la A cromata sull'orlo del cofano
+centro = [-0.640, 0.0, 0.926]
+mezzi = [0.060, 0.012, 0.012]
+smusso = 0.008
+materia = "cromo"
+[[tubo]]   # gli spilli del cofano
+asse = [[-0.555, 0.440, 0.926], [-0.555, 0.440, 0.962]]
+specchio = true
+alto = 0.018
+largo = 0.018
+materia = "cromo"
+[[tubo]]   # fari tondi, uno per parte: ghiera e vetro
+asse = [[-0.690, 0.693, 0.738], [-0.752, 0.693, 0.738]]
+specchio = true
+alto = 0.100
+largo = 0.100
+[[tubo]]
+asse = [[-0.770, 0.693, 0.738], [-0.725, 0.693, 0.738]]
+specchio = true
+uovo = true
+alto = 0.088
+largo = 0.088
+materia = "faro"
+[[tubo]]   # paraurti anteriore: una lama alta, con gli angoli che risalgono di lato; in mezzo sta la targa
+asse = [[-0.500, 0.876, 0.440], [-0.640, 0.868, 0.438], [-0.742, 0.800, 0.436], [-0.782, 0.420, 0.434], [-0.790, 0.166, 0.434]]
+specchio = true
+alto = 0.074
+largo = 0.022
+[[tubo]]
+asse = [[-0.782, 0.200, 0.372], [-0.784, 0.0, 0.372]]
+chiudi_a_specchio = true
+alto = 0.012
+largo = 0.020
+[[tubo]]   # il labbro di sopra
+asse = [[-0.480, 0.888, 0.508], [-0.650, 0.882, 0.508], [-0.758, 0.806, 0.506], [-0.796, 0.420, 0.506], [-0.804, 0.0, 0.506]]
+chiudi_a_specchio = true
+alto = 0.016
+largo = 0.020
+[[tubo]]   # luci di posizione dentro il paraurti
+asse = [[-0.782, 0.640, 0.440], [-0.764, 0.760, 0.440]]
+specchio = true
+alto = 0.026
+largo = 0.014
+materia = "ambra"
+[[tubo]]   # paraurti posteriore, con la nicchia della targa
+asse = [[3.440, 0.872, 0.440], [3.640, 0.864, 0.436], [3.730, 0.796, 0.434], [3.764, 0.420, 0.432], [3.768, 0.166, 0.432]]
+specchio = true
+alto = 0.070
+largo = 0.022
+[[tubo]]
+asse = [[3.760, 0.200, 0.372], [3.762, 0.0, 0.372]]
+chiudi_a_specchio = true
+alto = 0.012
+largo = 0.020
+[[tubo]]
+asse = [[3.420, 0.882, 0.506], [3.650, 0.874, 0.506], [3.746, 0.800, 0.504], [3.776, 0.420, 0.502], [3.782, 0.0, 0.502]]
+chiudi_a_specchio = true
+alto = 0.014
+largo = 0.018
+[[blocco]]   # la presa a scatola: la bocca alta davanti
+centro = [0.060, 0.0, 1.006]
+mezzi = [0.115, 0.215, 0.068]
+smusso = 0.020
+materia = "vernice"
+[[blocco]]   # e la coda che scende verso il parabrezza
+centro = [0.280, 0.0, 1.000]
+mezzi = [0.140, 0.200, 0.046]
+smusso = 0.018
+materia = "vernice"
+[[blocco]]   # la bocca, un rettangolo nero
+centro = [-0.056, 0.0, 1.022]
+mezzi = [0.006, 0.182, 0.034]
+smusso = 0.005
+materia = "nero"
+[[blocco]]   # il riquadro nero sul dorso
+centro = [0.280, 0.0, 1.046]
+mezzi = [0.080, 0.052, 0.005]
+smusso = 0.004
+materia = "nero"
+[[blocco]]   # AIR, a destra e a sinistra
+centro = [0.280, 0.118, 1.046]
+mezzi = [0.080, 0.036, 0.005]
+smusso = 0.004
+materia = "fianchi"
+specchio = true
+[[tubo]]   # specchietti a goccia
+asse = [[0.900, 0.782, 0.992], [0.880, 0.838, 1.026]]
+specchio = true
+alto = 0.013
+largo = 0.013
+[[tubo]]
+asse = [[0.800, 0.862, 1.040], [0.905, 0.868, 1.040]]
+specchio = true
+uovo = true
+alto = 0.046
+largo = 0.052
+materia = "vernice"
+[[tubo]]   # tergicristalli
+asse = [[0.500, 0.100, 1.000], [0.552, 0.440, 1.022]]
+specchio = true
+alto = 0.008
+largo = 0.008
+materia = "nero"
+[[tubo]]   # scarichi: due per parte no, uno per parte, con il terminale cromato
+asse = [[3.200, 0.520, 0.300], [3.560, 0.520, 0.310], [3.730, 0.520, 0.306]]
+specchio = true
+alto = 0.028
+largo = 0.028

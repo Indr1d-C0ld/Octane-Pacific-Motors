@@ -1,0 +1,171 @@
+# Meyers Manx 1966. Pianale accorciato male, sabbia nel motore, gelcoat stellato e aste che perdono dal progetto del parco (C); accorciatura di 14 pollici e un quarto subito dietro il freno a mano,
+# con le pezze di rinforzo sul tunnel e le diagonali da controllare: articolo tecnico del club, https://id34109.securedata.net/manxclub/Resources-Tech4.htm (B). Il resto: punti deboli noti del modello, C.
+# Fascia dal progetto del parco: C.
+versione = 1
+fascia = [600, 1400]
+rarita = 3
+km = [4000, 60000]
+
+[[difetto]]
+id = "taglio_storto"
+nome = "PIANALE FUORI SQUADRA"
+zona = "sotto"
+segno = "Dietro il freno a mano il cordone va a zig zag, e fra una ruota e l'altra, a sinistra, c'è un dito in meno."
+testo = "Chi l'ha accorciato non ha misurato le diagonali. Si ritaglia, si tira con la catena e si risalda: due giorni di dima."
+costo = 120
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12", "gomme.aderenza * 0.94", "gomme.rotolamento * 1.08"]
+
+[[difetto]]
+id = "sabbia_cilindri"
+nome = "CANNE RIGATE"
+zona = "cofano"
+segno = "La spugna sul carburatore è chiara fuori e chiara anche dentro, e sotto la flangia c'è una polverina fine."
+testo = "Ha respirato spiaggia per due estati, e le canne sono carta vetrata. Quattro cilindri nuovi, e stavolta un filtro vero."
+costo = 90
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90", "liquidi.olio_minimo_bar * 0.7"]
+
+[[difetto]]
+id = "gelcoat"
+nome = "RESINA STELLATA"
+zona = "fuori"
+segno = "Intorno ai bulloni del roll bar il colore è pieno di righe sottili, come una ragnatela dopo la pioggia."
+testo = "Sotto il gelcoat il tessuto si è rotto, e l'arco tira solo sulla resina. Si raspa, si stende tessuto nuovo e si rinforza."
+costo = 45
+cambia = ["sospensioni_post.cedevolezza_gradi_kn + 0.05", "telaio.massa_kg + 4"]
+
+[[difetto]]
+id = "tubi_aste"
+nome = "TUBI DELLE ASTE APERTI"
+zona = "cofano"
+segno = "Sotto i cilindri di destra ci sono quattro goccioline in fila, e l'odore a caldo è di frittura leggera."
+testo = "I tubetti che coprono le aste si schiacciano una volta sola. Olio sulle alette, e la testa cuoce: si rifanno le tenute."
+costo = 20
+cambia = ["liquidi.radiatore * 0.86", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "asta_cambio"
+nome = "ASTA DEL CAMBIO STORTA"
+zona = "prova"
+segno = "La seconda entra se si spinge verso il ginocchio di chi sta accanto, e in rilascio la leva torna in folle da sola."
+testo = "L'asta è stata accorciata a occhio e saldata di sbieco. Si taglia di nuovo, stavolta dentro un tubo che la tiene dritta."
+costo = 28
+cambia = ["trasmissione.tempo_cambiata_s * 1.25"]
+
+[[difetto]]
+id = "cuffie_tagliate"
+nome = "SOFFIETTI TAGLIATI"
+zona = "sotto"
+segno = "L'interno delle ruote dietro è lucido e scuro, e la sabbia ci sta attaccata come zucchero su una ciambella."
+testo = "L'olio del cambio esce dalle cuffie e finisce sui ceppi. Cuffie nuove, ceppi nuovi, e una lavata a tutto il resto."
+costo = 34
+cambia = ["freni.decelerazione_g * 0.90", "trasmissione.rendimento * 0.98"]
+
+[[difetto]]
+id = "ruota_libera"
+nome = "MOZZO DIETRO CONSUMATO"
+zona = "prova"
+segno = "Partendo di scatto si sente un clac da dietro a sinistra, e un altro uguale appena si molla il gas."
+testo = "Con i cerchi larghi il dado da trentasei andava stretto a dovere. Non lo era, e le scanalature del tamburo sono andate."
+costo = 38
+cambia = ["trasmissione.rendimento * 0.965", "trasmissione.tempo_cambiata_s * 1.06"]
+
+[[difetto]]
+id = "serbatoio_sporco"
+nome = "RUGGINE NEL SERBATOIO"
+zona = "dentro"
+segno = "La lancetta della benzina scatta fra metà e niente, e infilando un bastoncino nel tappo la punta torna arancione."
+testo = "Il serbatoio sotto il cofanetto ha preso acqua di mare. Le scaglie vanno al carburatore a ondate: si lava con l'acido."
+costo = 24
+cambia = ["motore.potenza_hp * 0.95", "motore.massimo_giri * 0.93"]
+
+[[normale]]
+zona = "fuori"
+segno = "Viste da dietro le due ruote grosse stanno aperte in alto, come le gambe di chi è appena sceso da cavallo."
+testo = "Le barre reggevano un Maggiolino intero: con così poco peso la coda sta alta e i semiassi puntano in giù. Si registra."
+
+[[normale]]
+zona = "fuori"
+segno = "Le gomme davanti sono strette come quelle di una bicicletta seria, quelle dietro larghe il doppio."
+testo = "È così che si fa: davanti si sterza, dietro si galleggia. Quattro uguali vorrebbe dire che qualcuno ha risparmiato."
+
+[[normale]]
+zona = "cofano"
+segno = "Il motore è tutto fuori: niente coperchio, niente griglia, e la cinghia gira a un palmo dai polpacci."
+testo = "Il guscio finisce lì, l'ha disegnato così chi l'ha fatto. Si raffredda meglio, e si ripara senza alzare niente."
+
+[[normale]]
+zona = "sotto"
+segno = "Sul tunnel ci sono due strisce di lamiera saldate per il lungo, che su una Volkswagen non si sono mai viste."
+testo = "Sono le pezze di rinforzo del taglio, ricavate dal pezzo avanzato. Preoccupa il pianale che non le ha."
+
+[[normale]]
+zona = "dentro"
+segno = "Sul pavimento ci sono due buchi rotondi grandi come una moneta, uno per parte, senza tappo."
+testo = "Servono a far uscire l'acqua. Dentro si lava con la canna, e chi li ha tappati ha avuto due acquari."
+
+[[normale]]
+zona = "dentro"
+segno = "Sul libretto c'è scritto Volkswagen, berlina, 1962, colore verde. Quella davanti a voi non è nessuna di queste cose."
+testo = "Il numero di telaio è quello del pianale, e la legge guarda quello. Il resto è arrivato in una cassa da Fountain Valley."
+
+[[normale]]
+zona = "prova"
+segno = "Al minimo trema tutto, dal parabrezza alle ginocchia, e sopra le cinquanta miglia non si sente chi parla."
+testo = "Un boxer, un guscio di resina e niente in mezzo. Se fosse silenziosa, vorrebbe dire che si è spenta."
+
+[[normale]]
+zona = "prova"
+segno = "Partendo in salita lo sterzo diventa leggero leggero, e per un attimo le ruote davanti sembrano di qualcun altro."
+testo = "Davanti pesa un terzo scarso, e in salita anche meno. Si gira un momento dopo, o si mette un sacco sotto il cofano."
+
+[[annuncio]]
+chi = "studente"
+testo = "MANX arancione, bagnino che cambia città. Va benissimo, frena abbastanza, sabbia compresa. $900. Chiedere alla torretta 4."
+stato = [0.50, 0.78]
+storia = "Tre estati di spiaggia. Il fischietto nel portaoggetti è di Frank, che adesso sorveglia una piscina nel Nebraska."
+colore = "arancio_scaglie"
+stile = { compagnia = "TIKI DI COCCO", sedute = "SPUGNA TURCHESE" }
+
+[[annuncio]]
+chi = "smanettone"
+prezzo = 1950
+testo = "Manx con Porsche 1600 S, serie stretta, dischi 356 C. Batte le Corvette nei parcheggi, e chi le guida se la prende. $1950."
+stato = [0.72, 0.92]
+storia = "Quattro coppe di slalom a Riverside, tutte di plastica. Il motore ha visto Le Mans, dice, ma da fuori."
+colore = "argento_scaglie"
+pezzi = { monoblocco = "PORSCHE DA 88 HP", cambio = "SERIE STRETTA", ponte = "4,125 DEL 1500", freni = "DISCHI DELLA 356 C", gomme = "WIDE OVAL F70", semiassi = "BALESTRA DI TRAVERSO", frizione = "MOLLE DEL TIPO 3", ruote = "MAGNESIO A CINQUE" }
+stile = { tubi = "NERO SATINATO" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Meyers Manx, pianale tagliato da me nel '66, diagonali giuste. Motore 1500 con ventola saldata. Non è verniciata: è stampata."
+stato = [0.68, 0.90]
+storia = "La costruì in tre fine settimana, la usò per tre anni. Vende perché il quarto fine settimana ha preso una barca."
+colore = "giallo_sole"
+pezzi = { monoblocco = "1500 TAMPONATO", ventola = "SALDATA E BILANCIATA", gabbia = "PIASTRA SOTTO", scarico = "SIDEWINDER MEYERS" }
+
+[[annuncio]]
+chi = "padre"
+testo = "Dune buggy di mio figlio, ora in Marina. Non ha porte, non ha tetto, non ha senso. La tengo in garage. Portatela via."
+stato = [0.55, 0.85]
+storia = "Il figlio scrive ogni settimana e chiede dell'auto. Il padre risponde che sta bene, e cambia discorso."
+colore = "blu_notturno"
+stile = { falde = "PANNA", pomello = "PALLA DA BILIARDO" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Manx turchese, tettuccio a strisce, sedili bianchi. Usata per andare dal molo al circolo. Mai sulla sabbia, purtroppo."
+stato = [0.75, 0.95]
+storia = "Comprata per far ridere la moglie, che ha riso. L'ha guidata lei per due anni, con i guanti."
+colore = "turchese_scaglie"
+stile = { tettuccio = "TURCHESE E PANNA", sedute = "VINILE BIANCO", ruote_tinte = "BIANCHI" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Buggy, o quello che è. Trovato in un canalone, dritto. Il motore gira a mano. Il guscio è intero in due pezzi."
+stato = [0.08, 0.35]
+storia = "La corsa era in salita, dicono, e lui era in testa. Poi la salita è finita."
+colore = "verde_scaglie"
+pezzi = { gomme = "PALE DA DUNA", camme = "DA SALITA NORRIS" }
+stile = { onda = "NERO ANTISASSO" }

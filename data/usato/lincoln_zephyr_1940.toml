@@ -1,0 +1,170 @@
+# Lincoln-Zephyr V-12 Coupe 1940. Fascia dal progetto del parco (C). Morchia, sfiato, punterie idrauliche, calore, bolle di vapore, asta dell'olio assente, positivo a massa:
+# difetti e abitudini veri del modello (B, ateupwithmotor.com, storia della Lincoln-Zephyr; A il dépliant 1940 per vetri, orologio, posti e ponte Columbia).
+# Costi, segni e quote: grado C.
+versione = 1
+fascia = [500, 2600]
+rarita = 4
+km = [60000, 190000]
+
+[[difetto]]
+id = "morchia"
+nome = "MORCHIA NEL BASAMENTO"
+zona = "cofano"
+segno = "Sotto il tappo dell'olio c'è una crema nera che regge un cacciavite in piedi."
+testo = "Anni di giri brevi con uno sfiato che non sfiata: i ritorni dell'olio sono tappati. Si apre, si raschia, si ricomincia."
+costo = 220
+cambia = ["motore.resa * 0.91", "liquidi.olio_minimo_bar * 0.55", "liquidi.radiatore * 0.88"]
+
+[[difetto]]
+id = "punterie_incollate"
+nome = "PUNTERIE INCOLLATE"
+zona = "prova"
+segno = "Un ticchettio svelto, solo a sinistra, che a motore caldo rallenta e non se ne va."
+testo = "Quattro bicchierini idraulici fermi nella morchia: quelle valvole si aprono a metà. Vanno sfilati, lavati, sperati."
+costo = 80
+cambia = ["motore.potenza_hp * 0.92", "motore.massimo_giri * 0.90"]
+
+[[difetto]]
+id = "camicie_tappate"
+nome = "CAMICIE PIENE DI SABBIA"
+zona = "prova"
+segno = "In piano la lancetta dell'acqua sta a metà. Dopo due isolati in salita è già dall'altra parte del quadrante."
+testo = "Sabbia di fonderia e ruggine nei passaggi in fondo al blocco, dove l'acqua già arrivava per favore."
+costo = 60
+cambia = ["liquidi.radiatore * 0.76", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "vapore"
+nome = "BENZINA CHE BOLLE"
+zona = "cofano"
+segno = "Su un tubicino di rame, accanto al collettore, qualcuno ha messo tre mollette da bucato di legno."
+testo = "La benzina diventa vapore prima della pompa e il motore resta a bocca asciutta. Si sposta il tubo, si isola, addio mollette."
+costo = 25
+cambia = ["motore.potenza_hp * 0.95", "motore.massimo_giri * 0.94"]
+
+[[difetto]]
+id = "cilindri_spenti"
+nome = "DUE CILINDRI ASSENTI"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Dieci misure su dodici danno cento libbre; la cinque e la sei, vicine di casa, quarantacinque."
+testo = "Guarnizione bruciata fra le due canne, sotto una testa d'alluminio che non si vuole staccare dal 1940."
+costo = 130
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.90"]
+
+[[difetto]]
+id = "traliccio"
+nome = "TRALICCIO ARRUGGINITO"
+zona = "sotto"
+segno = "Battendo il pugno sotto la porta, dai fori di scolo piovono scaglie grandi come cornflakes."
+testo = "Qui la cassa è il telaio: se marcisce il sottoporta l'auto si piega. Si aprono i lati e si rifanno i tubi quadri."
+costo = 190
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.4", "gomme.aderenza * 0.96", "telaio.massa_kg + 12"]
+
+[[difetto]]
+id = "biscotti"
+nome = "BISCOTTI SECCHI"
+zona = "sotto"
+segno = "Agli attacchi della balestra dietro ci sono due segni lucidi, e gli anellini cigolano a spingerci col piede."
+testo = "Le bussole dei biscotti sono finite: a ogni curva il ponte si sposta di lato prima di seguire l'auto."
+costo = 35
+cambia = ["gomme.coda * 0.94", "sospensioni_post.estensione_ns_m * 0.82"]
+
+[[difetto]]
+id = "fondi_fari"
+nome = "PARAFANGHI DI STUCCO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sotto il faro destro la calamita scivola giù come su un piatto."
+testo = "Il fango si ferma dietro i fari annegati e mangia da dentro. Fuori c'è una bella curva, tutta di stucco."
+costo = 120
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote dietro si vedono solo per metà, e sul bordo della lamiera c'è una testa di vite tonda."
+testo = "Sono le gonne di serie. La vite è la serratura: serve la sua chiave, che dovrebbe stare con il cric."
+
+[[normale]]
+zona = "fuori"
+segno = "Sotto le porte non c'è nessuna pedana: il fianco si allarga in basso e finisce lì."
+testo = "Tolta nel 1940. La lamiera la imita, la scarpa ci prova sempre e scivola."
+
+[[normale]]
+zona = "cofano"
+segno = "Si cerca l'asta dell'olio per cinque minuti, da tutti e due i lati."
+testo = "Non c'è. Il livello si leggeva altrove: chi ne ha una, l'ha aggiunta dopo."
+
+[[normale]]
+zona = "cofano"
+segno = "Al minimo il motore non si sente, e la mano sul parafango nemmeno."
+testo = "Dodici scoppi ogni due giri, uno in fila all'altro. Non è spento: prima di girare la chiave si guarda la ventola."
+
+[[normale]]
+zona = "cofano"
+segno = "Il cavo grosso che va a massa parte dal morsetto con il segno più."
+testo = "Sei volt con il positivo a massa. Raddrizzarlo sembra un favore, e costa un regolatore."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra il cambio e il ponte non si vede nessun albero che gira."
+testo = "Gira dentro un tubo, che spinge tutta l'auto. È lo schema di casa Ford, coperto e senza crociere in vista."
+
+[[normale]]
+zona = "dentro"
+segno = "Ai due lati della griglia della radio ci sono due orologi uguali, ma quello di destra è fermo e pieno di cenere."
+testo = "È il posacenere, fatto apposta come il suo gemello. Controllare l'ora a destra è un errore che si fa una volta."
+
+[[normale]]
+zona = "prova"
+segno = "La prima è lunga: da fermi bisogna aspettare un attimo, poi la seconda porta fin oltre cinquanta miglia."
+testo = "Rapporti alti, voluti così. Per lo stesso motivo gli altri comprano questi ingranaggi e li montano sulle Ford."
+
+[[annuncio]]
+chi = "maestra"
+testo = "LINCOLN del 1940, bordeaux. Silenziosa, educata, dodici cilindri. Si scalda se la si fa correre. Anch'io."
+stato = [0.62, 0.92]
+colore = "rosso_burgundy"
+storia = "Comprata nel '46 da un'insegnante di musica di Ojai. Un trasloco, due batterie, nessun graffio."
+stile = { fascia = "AVORIO ANTICO" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Da villa all'asta: LINCOLN COUPÉ '40, un solo autista. Usciva di domenica fino al 1955. Poi non è uscita più."
+stato = [0.45, 0.85]
+colore = "nero"
+storia = "Quattordici anni sotto un telo in un garage di Montecito, con le gomme a terra e l'orologio fermo alle tre."
+pezzi = { columbia = "COLUMBIA DEL LISTINO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "ZEPHYR lead sled, CADILLAC 365, coda a un dito da terra. Non faccio scendere nessuno in rampa. Solo contanti."
+stato = [0.82, 0.97]
+colore = "prugna_candy"
+storia = "Due inverni in un'officina di Lynwood. Il dodici originale fa da tavolino, con un vetro sopra."
+pezzi = { monoblocco = "365 CADILLAC DEL '56", scarico = "SMITHY'S DA 26 POLLICI", radiatore = "MASSA A QUATTRO FILE", frizione = "UNDICI POLLICI E RAME", ponte = "3,78 DA V8", gomme = "8.20-15 DA LINCOLN '56", freni = "SERVOFRENO HYDROVAC", assetto = "OCCHI ROVESCIATI", ammortizzatori = "TELESCOPICI SU STAFFE" }
+stile = { coppe = "SOMBRERO", interni = "ROTOLI PERLA", cromi = "TUTTO IN TINTA" }
+prezzo = 2550
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Lincoln V12 '40, motore aperto e richiuso da me. Sfiato, pompa, filtro: tutto quello che doveva avere nel '40."
+stato = [0.55, 0.84]
+colore = "blu_zephyr"
+storia = "Pagamento in natura di un cliente di San Pedro. Il cliente è tornato in autobus, contento."
+pezzi = { monoblocco = "292 DEL DOPOGUERRA", sfiato = "COPPA RIPULITA A MANO", olio = "POMPA, FILTRO E ASTINA", radiatore = "VENTOLA A SEI PALE" }
+
+[[annuncio]]
+chi = "studente"
+testo = "LINCOLN 1940 con motore FORD, così va. Verde, comoda, ci si dorme in uno e mezzo. Vendo per finire l'anno."
+stato = [0.28, 0.62]
+colore = "verde_arden"
+storia = "Il dodici è rimasto a un demolitore di Fresno, in cambio del V8 e di quaranta dollari."
+pezzi = { monoblocco = "255 MERCURY DEL '49", assetto = "DUE FOGLIE IN MENO" }
+stile = { fascia = "NERI" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "ZEPHYR '40. Il cambio lo vogliono tutti, quindi o la prendete intera entro venerdì o la vendo a denti."
+stato = [0.05, 0.30]
+colore = "primer_rosso"
+storia = "Trovata dietro un motel chiuso di Barstow, con un nido nel filtro e un guanto spaiato nel cassetto."

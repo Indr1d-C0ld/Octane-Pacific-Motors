@@ -427,7 +427,7 @@ void Garage::disegna_pista(Tela& t) {
     const Esemplare& e = scontrino_ ? scontrino_->mia : auto_();   // finché c'è lo scontrino, in scena restano le auto che hanno corso
     const Rivale* r = sfidante();
     const Esemplare* lei = !r ? nullptr : scontrino_ ? &scontrino_->sua : &sua();
-    if (scontrino_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote());
+    if (scontrino_) tinte_ = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote(), vere());
     fascia(t, "PACIFIC DRAGSTRIP");
     // il rettilineo vero, visto dal bordo: le due auto stanno muso contro muso nella corsia di qua
     const auto lunga = [](const Esemplare& x) { return static_cast<float>(x.tipo->scheda.telaio.lunghezza); };

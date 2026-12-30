@@ -1,0 +1,138 @@
+[auto]
+nome = "Manx"
+marca = "Meyers"
+allestimento = "guscio Kit B in vetroresina di B. F. Meyers & Co., montato a mano sul pianale accorciato di un Maggiolino del 1962: boxer 1200 da 40 hp SAE senza riscaldamento, quattro marce sincronizzate, cerchi di dietro allargati a otto pollici"
+anno = 1966
+indice = 117
+
+[motore]
+sigla = "VW 1200 DA 40 HP, NUDO"
+cilindrata_cc = 1192
+cilindri = 4
+compressione = 7.0
+potenza_hp = 40
+potenza_giri = 3900
+coppia_lbft = 64
+coppia_giri = 2400
+resa = 0.84
+inerzia_kgm2 = 0.10
+minimo_giri = 650
+massimo_giri = 4600
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.80, 2.06, 1.32, 0.89]
+retromarcia = 3.88
+ponte = 4.375
+rendimento = 0.93
+tempo_cambiata_s = 0.46
+frizione_nm = 150
+
+[telaio]
+massa_kg = 582
+ripartizione_ant = 0.35
+passo_mm = 2038
+carreggiata_ant_mm = 1306
+carreggiata_post_mm = 1370
+baricentro_mm = 470
+lunghezza_mm = 3251
+larghezza_mm = 1600
+altezza_mm = 1346
+sbalzo_ant_mm = 560
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 9
+compressione_ns_m = 340
+estensione_ns_m = 740
+corsa_mm = 85
+centro_rollio_mm = 20
+cedevolezza_gradi_kn = 0.25
+barra_n_mm = 2.5
+
+[sospensioni_post]
+schema = "oscillante"
+semiasse_mm = 580
+campanatura_gradi = 3
+molla_n_mm = 19
+compressione_ns_m = 700
+estensione_ns_m = 1480
+corsa_mm = 105
+
+[gomme]
+misura = "7.10-15"
+tipo = "tele incrociate"
+raggio_mm = 347
+carico_nominale_n = 4700
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0135
+rigidezza_n_mm = 170
+massa_ruota_kg = 17
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.85
+ripartizione_ant = 0.55
+massa_ant_kg = 4.5
+massa_post_kg = 4
+
+[aerodinamica]
+cx = 0.60
+area_m2 = 1.60
+portanza_ant = 0.10
+portanza_post = 0.12
+
+[sterzo]
+rapporto = 14.3
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 40
+acqua_l = 0
+olio_minimo_bar = 0.6
+olio_valvola_bar = 3.0
+
+[fonti]
+motore = "B 40 hp lordi SAE a 3.900 giri e 64 libbre-piede a 2.400, lo stesso 1200 della scheda del Maggiolino: conceptcarz.com, volkswagen beetle. Che i Manx montassero 1200, 1300, 1500 e 1600: https://en.wikipedia.org/wiki/Meyers_Manx"
+"motore.cilindrata_cc" = "B alesaggio 77 e corsa 64 mm, 1.192 cc: volkswagen-newsroom.com"
+"motore.compressione" = "C 7,0 a uno, a memoria e dal progetto del parco"
+"motore.resa" = "B non tarata: la stessa del Maggiolino in gioco, 34 CV DIN (33,5 hp) sui 40 hp lordi SAE, da theautopian.com. Qui mancano riscaldamento e scambiatori, ma lo scarico di serie ha dentro il suo silenziatore"
+"motore.inerzia_kgm2" = "C stima: volano d'acciaio da circa otto chili più la ventola, come sul Maggiolino"
+"motore.minimo_giri" = "C stima, un filo sopra i 550-600 del Maggiolino"
+"motore.massimo_giri" = "C stima: molle tenere e condotti stretti, oltre i 4.500 non tira più"
+trasmissione = "C 3,80 / 2,06 / 1,32 / 0,89 e retromarcia 3,88, dal progetto del parco e a memoria: il cambio è quello del donatore, non si tocca. B le quattro marce sincronizzate dal 1961: coolairvw.co.uk"
+"trasmissione.ponte" = "B 4,375: carbaze.com scrive 4,37 per la volkswagen 1200 beetle 1964"
+"trasmissione.rendimento" = "C valore comune dei cambi a mano"
+"trasmissione.tempo_cambiata_s" = "C stima: stessa leva del Maggiolino, con l'asta più corta di 14 pollici e un quarto"
+"trasmissione.frizione_nm" = "C stima, disco da 180 mm"
+telaio = "B lunghezza 128 pollici e altezza 53: scheda dell'esemplare 1970 del museo Henry Ford, https://www.thehenryford.org/collections/explore/artifact/191401"
+"telaio.massa_kg" = "B 1.200 libbre, cioè 544 kg, dalla scheda del museo Henry Ford (la stessa cifra su thedrive.com); C più circa 38 kg di benzina, olio e attrezzi, perché non è scritto se è in ordine di marcia. Grokipedia scrive 1.500 libbre senza fonte: non usato. Il progetto del parco diceva 590"
+"telaio.ripartizione_ant" = "C 0,35 è il minimo accettato dal gioco. Dal Maggiolino (41 per cento davanti su 740 kg), tolta la scocca e il divano, il valore vero esce fra 0,32 e 0,34. Pesate per asse di un Manx: nessuna trovata"
+"telaio.passo_mm" = "B 2.400 meno 14 pollici e un quarto, 362 mm: articolo tecnico del club, https://id34109.securedata.net/manxclub/Resources-Tech4.htm. Fa 80,2 pollici; il museo Henry Ford scrive 80,5"
+"telaio.carreggiata_ant_mm" = "B 51,4 pollici, l'asse davanti del donatore: conceptcarz.com, volkswagen beetle 1200"
+"telaio.carreggiata_post_mm" = "C i 1.288 mm del Maggiolino più 41 per parte, lo sporto dei cerchi 15 x 8 del catalogo Meyers"
+"telaio.larghezza_mm" = "C stima, fuori tutto alle gomme dietro: 1.370 di carreggiata più la gomma. Il museo Henry Ford scrive 54 pollici (1.372), meno di quanto misurano le ruote davanti da sole: misurerà il guscio"
+"telaio.baricentro_mm" = "C stima: niente tetto né porte, e il motore è il pezzo più alto che pesa"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio sulle fotografie di fianco"
+sospensioni_ant = "C stime; assale a barre di torsione e barra antirollio del donatore del 1962 (B, coolairvw.co.uk). Ammortizzatori scelti per il peso che resta: circa il 32 per cento del critico"
+sospensioni_post = "C smorzatori e corse stimati, circa il 32 per cento del critico; semiassi oscillanti e barre di torsione del donatore (B, conceptcarz.com)"
+"sospensioni_post.molla_n_mm" = "C calcolata, la stessa del Maggiolino: barra da 22 mm lunga 552, braccio di circa 420 mm"
+"sospensioni_post.campanatura_gradi" = "C stima: con un quinto di peso in meno le barre del Maggiolino tengono la coda alta, e le ruote dietro restano aperte in alto"
+"sospensioni_post.semiasse_mm" = "C stima: il semiasse del Maggiolino più mezzo sporto del cerchio largo"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta; rotolamento un poco più alto per la scolpitura da neve"
+"gomme.misura" = "C è la misura di dietro, le ruote motrici, su cerchi 15 x 8; davanti restano le 5.60-15 del donatore. I cerchi larghi li vendeva Meyers (B, listino del 1966 circa ricopiato su https://www.thesamba.com/vw/forum/viewtopic.php?p=6472032); le gomme se le trovava chi montava il kit"
+"gomme.raggio_mm" = "C 347 mm sotto carico, dalla tabella comune delle misure da 15 pollici"
+freni = "C stime; quattro tamburi idraulici del Maggiolino senza servofreno, a memoria 230 mm. Con così poco peso bastano per il doppio"
+aerodinamica = "C Cx stimato per un'auto aperta con quattro ruote fuori, scelto fra due riscontri che non vanno d'accordo: il quarto di miglio di Car and Driver 4/1967 con 88 hp (vedi prove) ne vorrebbe 0,50-0,55, le 65 miglia/h a cui un Manx da 40 hp arrivava a fatica in Baja quasi 0,70: https://www.aol.com/meyers-manx-led-baja-1000-130000869.html (B)"
+"aerodinamica.area_m2" = "C stima a pezzi: guscio, parabrezza, chi sta seduto, gomme"
+"aerodinamica.portanza_ant" = "C stima: il muso alto e corto prende aria sotto"
+"aerodinamica.portanza_post" = "C stima"
+sterzo = "C 14,3 a uno, a memoria; vite e rullo dal 1962 (B, coolairvw.co.uk). Con 36 cm di passo in meno la stessa scatola sembra un'altra"
+liquidi = "C stime; niente acqua, due litri e mezzo d'olio. Il serbatoio è quello del donatore, sotto il cofanetto"
+prove = "B nessuna prova del Manx con il 1200, quindi nessuna sezione [prove]. Car and Driver 4/1967 ne provò uno con il 1600 Porsche da 88 hp, cambio Volkswagen e gomme da corsa Honda di Formula 1: 9,1 s da 0 a 60, quarto in 16,6 s a 78 miglia/h (letto negli estratti di https://autos.yahoo.com/steve-mcqueens-meyers-manx-auction-130000077.html, non sulla rivista). Con lo stesso motore e le gomme da corsa dall'officina la simulazione fa 9,8 s, 17,0 s e 75 miglia/h"

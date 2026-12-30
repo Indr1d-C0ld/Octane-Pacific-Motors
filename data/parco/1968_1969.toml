@@ -1783,7 +1783,7 @@ carattere = "Una berlinetta da nonno con un 390 dentro e i colori della bandiera
 [auto.motore]
 sigla = "V8 390 AMX"
 schema = "V8 a valvole in testa"
-cc = 6392
+cc = 6384
 cilindri = 8
 compressione = 10.2
 hp = 315
@@ -1799,13 +1799,13 @@ ponte = 3.54
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3160
+massa_lb = 3150
 passo_in = 106.0
 lunghezza_in = 181.0
 larghezza_in = 70.8
-altezza_in = 53.3
-carreggiata_ant_in = 57.0
-carreggiata_post_in = 56.0
+altezza_in = 53.4
+carreggiata_ant_in = 56.9
+carreggiata_post_in = 55.3
 gomme = "E70-14"
 freni = "dischi davanti, tamburi dietro"
 sospensioni = "molle elicoidali davanti, balestre e barre di reazione dietro"
@@ -1860,10 +1860,10 @@ titolo = "LA FRECCIA"
 testo = "Fare il quarto di miglio sotto i 14 secondi senza togliere la livrea."
 
 [auto.fonti]
-tecnica = "C"
-prove = "B"
+tecnica = "A"
+prove = "A"
 link = ["https://www.oldcarsweekly.com/features/car-of-the-week-1969-amc-sc-rambler", "https://musclecars.howstuffworks.com/classic-muscle-cars/1969-amc-hurst-sc-rambler.htm", "https://www.sportscarmarket.com/?p=768241", "https://www.curbsideclassic.com/vintage-reviews/1969-car-life-supercar-performance-figures-how-fast-were-these-vintage-muscle-cars"]
-note = "Peso fra 3000 e 3300 lb secondo le fonti, scelto 3160. Coppia, compressione, rapporti e misure a memoria."
+note = "In gioco con 1429 kg, dalla prova di Car Life. Misure e rapporti dalla scheda AMA (A); Car and Driver, maggio 1969, ebbe 14,7 a 96,3 su pista umida. Peso fra 3000 e 3300 lb secondo le fonti."
 
 [[auto]]
 id = "ford_mustang_boss_429_1969"

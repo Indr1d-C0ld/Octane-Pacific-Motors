@@ -221,7 +221,7 @@ int main(int argc, char** argv) try {
                                     const float lato = i % 2 == 0 ? 1.0f : -1.0f, piano = lato * (m.carreggiata[i / 2] * 0.5f - 0.03f);
                                     if (m.arco[i / 2].x <= 0 || raggio.y * lato >= -1e-4f) continue;
                                     const V3 p = c.pos + raggio * ((piano - c.pos.y) / raggio.y);
-                                    if (p.z > 0.14f && std::hypot(p.x + (i < 2 ? 0.0f : m.passo), p.z - m.ruota.raggio - m.arco[i / 2].y) < m.arco[i / 2].x + 0.03f) r = r2 = {VETRO, 2, 0.0f};
+                                    if (p.z > 0.14f && std::hypot(p.x + (i < 2 ? 0.0f : m.passo), p.z - (i < 2 ? m.ruota : m.ruota.posteriore()).raggio - m.arco[i / 2].y) < m.arco[i / 2].x + 0.03f) r = r2 = {VETRO, 2, 0.0f};
                                 }
                             if (r.oggetto == 0) {   // l'ombra per terra
                                 if (raggio.z < -1e-4f) {

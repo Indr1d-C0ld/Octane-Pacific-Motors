@@ -60,13 +60,25 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     if (const auto* o = T["esterno"].as_array(); o && o->size() == 3) a.esterno_ = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* l = T["riduttore"].as_array(); l && l->size() == 2) a.riduttore_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
     if (const auto* l = T["leva"].as_array(); l && l->size() == 2) a.leva_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
+    if (const auto p = T["pomello"].value<std::string>()) {
+        if (!arredo_noto("pomello", *p)) errore(percorso, "pomello sconosciuto «" + *p + "»");
+        a.pomello_ = *p;
+    }
+    a.porta_ = T["porta"].value_or(true);
     const auto v = T["volante"];
     a.volante_x_ = v["x"].value_or(a.volante_x_), a.volante_y_ = v["y"].value_or(a.volante_y_), a.volante_r_ = v["r"].value_or(a.volante_r_), a.volante_s_ = v["spessore"].value_or(a.volante_s_);
     a.razze_ = v["razze"].value_or(a.razze_), a.fori_ = v["fori"].value_or(0), a.razze_giro_ = v["razze_giro_gradi"].value_or(0.0f) * 3.14159265f / 180, a.corona_ = v["corona"].value_or(a.corona_);
     a.razze_materia_ = v["razze_materia"].value_or(a.razze_materia_), a.stemma_ = v["stemma"].value_or(a.stemma_), a.clacson_ = v["clacson"].value_or(false);
     if (!(a.volante_r_ >= 20 && a.volante_r_ <= 400 && vicino(a.volante_x_) && vicino(a.volante_y_) && a.volante_s_ >= 0 && a.volante_s_ <= 100)) errore(percorso, "volante: r sta fra 20 e 400 pixel, spessore fino a 100, e il centro vicino allo schermo");
     if (a.razze_ < 0 || a.razze_ > 12 || a.fori_ < 0 || a.fori_ > 24) errore(percorso, "volante: al massimo 12 razze e 24 fori");
-    a.volante_schiaccia_ = std::clamp(v["schiaccia"].value_or(0.0f), 0.0f, 0.4f);
+    a.volante_schiaccia_ = std::clamp(v["schiaccia"].value_or(0.0f), 0.0f, 0.6f);
+    const auto cerca = [&](const auto& io, const toml::node& n) -> bool {
+        if (const auto* s = n.as_string()) return s->get() == "vernice";
+        if (const auto* e = n.as_array()) return std::any_of(e->begin(), e->end(), [&](const toml::node& x) { return io(io, x); });
+        if (const auto* e = n.as_table()) return std::any_of(e->begin(), e->end(), [&](const auto& x) { return io(io, x.second); });
+        return false;
+    };
+    a.vernice_ = cerca(cerca, T) || std::any_of(arredo.begin(), arredo.end(), [](const auto& x) { return x.second == "vernice"; });
     for (const auto& [voce, come] : arredo) {   // chi guida ci ha messo le mani
         if (!arredo_noto(voce, come)) errore(percorso, "arredo sconosciuto «" + voce + " = " + come + "»");
         if (voce == "corona") a.corona_ = come;

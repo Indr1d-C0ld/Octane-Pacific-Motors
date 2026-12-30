@@ -265,7 +265,9 @@ std::shared_ptr<const FoglioAuto> fogli_di(const std::string& id);
 std::size_t fogli_in_memoria();                                // quante auto ci sono adesso fra quelle guardate, chiunque le tenga
 std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id);
 // Dal colore di listino alle tinte degli sprite: riempie il banco di vernice e ridipinge le seconde tinte. Lancia std::runtime_error se il colore non c'è
-Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste, int cerchi);   // cerchi: il disegno montato
+// `cerchi` è il disegno montato. `vere`: la rampa che può prendere il colore più lontano da quelli fissi (-1 nessuna), e se una carrozzeria neutra può cedere la sua
+struct Vere { int libera = -1; bool cede = true; };
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& colore, Rampa banco, const std::vector<Veste>& veste, int cerchi, Vere vere = {});
 
 // Le due fasce delle viste esterne, come in gioco/: sopra il percorso e il rivale, sotto velocità, giri, livelli e messaggi
 inline constexpr int FASCIA_ALTA = 36, FASCIA_BASSA = 436;

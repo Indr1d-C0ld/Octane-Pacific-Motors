@@ -1,0 +1,169 @@
+[auto]
+nome = "SC/Rambler"
+marca = "AMC-Hurst"
+allestimento = "Rogue hardtop con il 390 dell'AMX da 315 hp, Borg-Warner T-10 a 4 marce con leva Hurst, ponte 3,54 Twin-Grip, dischi davanti, presa d'aria sul cofano"
+anno = 1969
+indice = 118
+
+[motore]
+sigla = "V8 390 AMX"
+cilindrata_cc = 6384
+cilindri = 8
+compressione = 10.2
+potenza_hp = 315
+potenza_giri = 4600
+coppia_lbft = 425
+coppia_giri = 3200
+resa = 0.83
+inerzia_kgm2 = 0.26
+minimo_giri = 700
+massimo_giri = 5200
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.23, 1.77, 1.35, 1.00]
+retromarcia = 2.16
+ponte = 3.54
+rendimento = 0.93
+tempo_cambiata_s = 0.34
+frizione_nm = 820
+autobloccante = true
+
+[telaio]
+massa_kg = 1429
+carico_prova_kg = 127
+ripartizione_ant = 0.561
+passo_mm = 2692
+carreggiata_ant_mm = 1444
+carreggiata_post_mm = 1404
+baricentro_mm = 555
+lunghezza_mm = 4597
+larghezza_mm = 1799
+altezza_mm = 1355
+sbalzo_ant_mm = 805
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 23.8
+barra_n_mm = 8.0
+compressione_ns_m = 1180
+estensione_ns_m = 2600
+corsa_mm = 85
+centro_rollio_mm = 35
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 25.4
+barra_n_mm = 1.2
+compressione_ns_m = 1000
+estensione_ns_m = 2200
+corsa_mm = 90
+centro_rollio_mm = 285
+antiaffondamento = 0.62
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "E70-14"
+tipo = "Goodyear Polyglas cinturate in fibra di vetro, serie 70, riga rossa"
+raggio_mm = 320
+carico_nominale_n = 5290
+aderenza = 0.95
+quota_laterale = 0.87
+coda = 0.82
+deriva_picco_gradi = 11
+scorrimento_picco = 0.135
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 20
+
+[freni]
+ant = "disco"
+post = "tamburo"
+decelerazione_g = 0.94
+ripartizione_ant = 0.65
+massa_ant_kg = 9.0
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.942
+portanza_ant = 0.25
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 20
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 12.3
+termostato_c = 91
+ebollizione_c = 121
+olio_minimo_bar = 0.9
+olio_valvola_bar = 5.2
+
+[prove]
+da_0_a_60_s = 6.3
+quarto_miglio_s = [14.2, 14.7]
+quarto_miglio_mph = [96.3, 100.8]
+massima_mph = 108
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.4, 3.2, 4.6, 6.3, 7.8, 9.6, 11.4, 14.1]
+
+[fonti]
+motore = "A V8 AMC 390 con un Carter AFB a quattro corpi e punterie idrauliche: 315 hp SAE lordi a 4.600 giri, 425 libbre-piede a 3.200, 10,2:1. Car Life, maggio 1969: https://over-drive-magazine.com/wp-content/uploads/2026/04/1969-05-CL-1969-AMC-ScRambler-Test-1-5.pdf ; stessi numeri nella scheda di fabbrica per l'AMA, 1/10/1968: https://over-drive-magazine.com/wp-content/uploads/2026/04/1969-AMC-AMA-1-31.pdf"
+"motore.cilindrata_cc" = "A alesaggio 4,165 e corsa 3,574 pollici, 390 pollici cubi: scheda AMA"
+"motore.resa" = "C tarata sulla media delle velocità d'uscita di serie, 98,7 miglia/h: 100,8 Car Life, 96,3 Car and Driver, 98,86, 97,56, 98,00 e 98,70 Super Stock (tutte del maggio 1969, A), 100,44 Road Test (B, https://en.wikipedia.org/wiki/Rambler_American ). Con la regola comune, 0,80, usciva a 97,7: la presa sul cofano e le marmitte Thrush aperte rendono più del solito"
+"motore.inerzia_kgm2" = "C stima: albero e bielle forgiati (A, scheda AMA), corsa corta"
+"motore.minimo_giri" = "C stima, camma idraulica da 266 gradi"
+"motore.massimo_giri" = "A rosso a 5.000 nel pieghevole di fabbrica, https://over-drive-magazine.com/wp-content/uploads/2026/04/1969-AMC-Hurst-Scambler-FO-Brochure-1-6.pdf , e in Car and Driver, maggio 1969; Car Life arrivò a 5.100 alla velocità massima e cambiava a 4.800, perché più su le valvole sfarfallavano. Nel gioco si arriva a 5.200"
+trasmissione = "A Borg-Warner T-10 2,23 / 1,77 / 1,35 / 1, retromarcia 2,16, leva Hurst: scheda AMA e Car Life. Il pieghevole stampa 2,33 per la retromarcia"
+"trasmissione.ponte" = "A 3,54 (39 denti contro 11) con il Twin-Grip, l'unico di fabbrica: Car Life e pieghevole"
+"trasmissione.autobloccante" = "A Twin-Grip di serie: pieghevole di fabbrica e Car Life"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima: la Hurst di serie è più secca delle leve di allora"
+"trasmissione.frizione_nm" = "C stima dal disco da 10,5 pollici (A, scheda AMA)"
+telaio = "A passo 106,0, lunghezza 181,0, larghezza 70,84, altezza 53,36, carreggiate 56,85 e 55,27, sbalzo anteriore 31,70 pollici per la hardtop con il V8: scheda AMA"
+"telaio.massa_kg" = "A 3.150 libbre in ordine di marcia: Car Life, maggio 1969. Car and Driver ne pesò 3.095, la fabbrica ne dichiarava 3.160. In prova con Car Life erano 3.430"
+"telaio.ripartizione_ant" = "A 56,1% davanti, pesata da Car and Driver, maggio 1969: https://over-drive-magazine.com/wp-content/uploads/2026/04/1969-05-CD-1969-AMC-Hurst-SC-Rambler-Test-1-5.pdf . Il testo della stessa prova arrotonda a 57; la somma delle voci della scheda AMA dà circa 57,8; Car Life, con chi guida a bordo, trovò 61,5"
+"telaio.carico_prova_kg" = "A 3.430 libbre in prova contro 3.150: Car Life"
+"telaio.baricentro_mm" = "C stima: tetto alto e assetto da utilitaria"
+sospensioni_ant = "A 136 libbre/pollice alla ruota: scheda AMA"
+"sospensioni_ant.barra_n_mm" = "C calcolo dalla barra da 0,94 pollici di Car Life (A); la scheda AMA ne dà una da 0,88 per le Rambler V8"
+"sospensioni_ant.compressione_ns_m" = "C stima: ammortizzatori rinforzati (A, pieghevole)"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima: sterzo lento e molto sottosterzo per tutte e due le riviste"
+sospensioni_post = "A 145 libbre/pollice alla ruota: scheda AMA"
+"sospensioni_post.barra_n_mm" = "C nessuna barra dietro (A, scheda AMA): è la torsione delle foglie, stimata"
+"sospensioni_post.compressione_ns_m" = "C stima: ammortizzatori rinforzati e sfalsati (A, Car Life)"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima dall'altezza delle balestre"
+"sospensioni_post.antiaffondamento" = "C stima: due bracci di reazione sopra le balestre, come sull'AMX (A, Car Life)"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle cinturate serie 70 (0,95 / 0,87)"
+"gomme.tipo" = "A Goodyear Polyglas a riga rossa: pieghevole di fabbrica e Car Life"
+"gomme.misura" = "A E70-14 su cerchi 14 x 6: scheda AMA e Car Life"
+"gomme.raggio_mm" = "A 21,2 miglia/h ogni mille giri con il 3,54: Car Life. Dai 796 giri al miglio della scheda AMA verrebbero 322"
+"gomme.carico_nominale_n" = "C circa 1.190 libbre a 24 psi, portata comune della misura E: a memoria"
+"gomme.coda" = "C stima: per Car Life i bracci di reazione tolgono quasi tutto il saltello"
+freni = "A decelerazione di 32 piedi/s² da 80 miglia/h per Car Life; 246 piedi da 80, cioè 0,87 g, per Car and Driver: si sta in mezzo. Le masse sono stime"
+"freni.ant" = "A dischi da 11,2 pollici con servofreno: Car Life e scheda AMA"
+"freni.post" = "A tamburi da 10 x 1,75 pollici: scheda AMA"
+"freni.ripartizione_ant" = "A 65% davanti: scheda AMA"
+aerodinamica = "C Cx e portanze stimati: muso piatto, gocciolatoi e una scatola sul cofano"
+"aerodinamica.area_m2" = "A 20,9 piedi quadrati: Car Life"
+sterzo = "A manuale, 20:1 e quattro giri di volante: Car Life. Car and Driver ne contò 4,8"
+"sterzo.angolo_massimo_gradi" = "C ricavato da quattro giri e 20:1"
+liquidi = "C stime comuni agli anni Sessanta"
+"liquidi.serbatoio_l" = "A 16 galloni: Car Life e scheda AMA"
+"liquidi.acqua_l" = "A 13 quarti: scheda AMA"
+"liquidi.termostato_c" = "A apre fra 192 e 198 gradi Fahrenheit: scheda AMA"
+"liquidi.ebollizione_c" = "C ricavato dal tappo da 14-15 libbre della scheda AMA"
+"liquidi.olio_minimo_bar" = "A almeno 13 libbre a 600 giri: scheda AMA"
+"liquidi.olio_valvola_bar" = "A al massimo 75 libbre: scheda AMA"
+prove = "A 0-60 in 6,3 s per Car Life e per Car and Driver, maggio 1969. Quarto di miglio: 14,20 s a 100,8 miglia/h Car Life; 14,7 a 96,3 Car and Driver, su una pista umida e quasi gelata; in mezzo le quattro prove di serie di Super Stock, maggio 1969 (da 14,31 a 14,48, a 97,6-98,9): https://over-drive-magazine.com/wp-content/uploads/2026/05/1969-05-SS-1969-SC-Rambler-Drag-Test-1-4.pdf . Massima 108 a 5.100 giri di Car Life; Car and Driver ne stima 114. I parziali sono quelli di Car Life"

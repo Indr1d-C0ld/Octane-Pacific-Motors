@@ -121,6 +121,81 @@ TEST_CASE("modelli: dentro il cassone di un pick-up si vedono le assi") {
     std::filesystem::remove(f);
 }
 
+TEST_CASE("modelli: gomme più grandi dietro, blocchi, divani e livrea di fabbrica") {
+    std::ifstream da(DATI + "/modelli/ford_mustang_fastback_1965.toml");
+    const std::string testo{std::istreambuf_iterator<char>(da), {}};
+    const std::size_t r = testo.find("\n[ruota]");
+    REQUIRE(r != std::string::npos);
+    const std::size_t dopo = testo.find('\n', r + 1) + 1;
+    const std::string f = (std::filesystem::temp_directory_path() / ("octane_novita_" + solo_mio() + ".toml")).string();
+    const auto con = [&](const std::string& testata, const std::string& ruota, const std::string& coda) {
+        std::ofstream(f) << testata << testo.substr(0, dopo) << ruota << testo.substr(dopo) << coda;
+        return ModelloAuto::carica(f);
+    };
+    const ModelloAuto base = con("", "", ""), larga = con("", "raggio_dietro = 0.40\nlarghezza_dietro = 0.30\n", "");
+    // ogni mozzo sta alto quanto la sua gomma, davanti come prima, e l'auto s'allarga
+    CHECK(base.ruota.posteriore().raggio == base.ruota.raggio);
+    const auto ferma = base.fermo({}), alta = larga.fermo({});
+    CHECK(alta.ruote[0].t.z == doctest::Approx(ferma.ruote[0].t.z));
+    CHECK(alta.ruote[2].t.z == doctest::Approx(0.40));
+    CHECK(alta.ruote[3].t.z == doctest::Approx(0.40));
+    CHECK(larga.facce() == base.facce());
+    // il blocco è lamiera in più; con lo specchio sono due; sbagliato, si dice dove
+    const std::string blocco = "\n[[blocco]]\ncentro = [0.4, 0.3, 1.0]\nmezzi = [0.2, 0.1, 0.05]\nmateria = \"rosso\"\n";
+    const std::size_t uno = con("", "", blocco).facce() - base.facce(), due = con("", "", blocco + "specchio = true\n").facce() - base.facce();
+    CHECK(uno > 0);
+    CHECK(due == 2 * uno);
+    CHECK_THROWS_WITH_AS(con("", "", "\n[[blocco]]\ncentro = [0.4, 0.3]\nmezzi = [0.2, 0.1, 0.05]\n"), doctest::Contains("blocco"), std::runtime_error);
+    CHECK_THROWS_WITH_AS(con("", "", "\n[[blocco]]\ncentro = [0.4, 0.3, 1.0]\nmezzi = [0.2, 0.0, 0.05]\n"), doctest::Contains("blocco"), std::runtime_error);
+    // i divani: nessuno, o quanti ne dice il file
+    const std::size_t senza = con("panche = []\n", "", "").facce();
+    CHECK(senza < base.facce());
+    CHECK(con("panche = [1.9, 2.4]\n", "", "").facce() > base.facce());
+    CHECK_THROWS_WITH_AS(con("panche = [1, 2, 3, 4]\n", "", ""), doctest::Contains("panche"), std::runtime_error);
+    // la livrea di fabbrica si vede senza che nessuno la compri, e una veste può toglierla
+    Palette p = Palette::carica(DATI + "/palette/tramonto.pal");
+    const ModelloAuto rossa = con("livrea = [190, 30, 30]\n", "", ""), ruote = con("cerchi = [30, 60, 160]\n", "verniciata = true\n", "");
+    CHECK(tinte_auto(p, ruote, ruote.colori.front().first, VERNICE_A, {}, 0, {-1, false})[static_cast<std::size_t>(zona::CERCHI) * 16 + 9] / 16 != VERNICE_A);
+    CHECK(tinte_auto(p, ruote, ruote.colori.front().first, VERNICE_A, {}, 1)[static_cast<std::size_t>(zona::CERCHI) * 16 + 9] / 16 == VERNICE_A);   // montate altre ruote, il colore di fabbrica resta su quelle di serie
+    const auto tinta = [&](const ModelloAuto& m, const std::vector<Veste>& v, Rampa z) { const Tinte t = tinte_auto(p, m, m.colori.front().first, VERNICE_A, v, 0); return p.rgb(t[static_cast<std::size_t>(z) * 16 + 9]); };
+    CHECK(tinta(base, {}, zona::LIVREA) == tinta(base, {}, VERNICE_A));
+    CHECK(tinta(rossa, {}, zona::LIVREA) != tinta(rossa, {}, VERNICE_A));
+    CHECK(tinta(rossa, {}, zona::FIANCHI) == tinta(rossa, {}, VERNICE_A));
+    const std::vector<Veste> via{{"livrea", {-1, -1, -1}}};
+    CHECK(tinta(rossa, via, zona::LIVREA) == tinta(rossa, via, VERNICE_A));
+    std::filesystem::remove(f);
+}
+
+TEST_CASE("modelli: un rosso o un blu pieno restano tali anche fuori dalla carrozzeria") {
+    Palette p = Palette::carica(DATI + "/palette/tramonto.pal");
+    ModelloAuto m = ModelloAuto::carica(DATI + "/modelli/ford_mustang_fastback_1965.toml");
+    const auto rampe = [](const Tinte& t, Rampa z) { return t[static_cast<std::size_t>(z) * 16 + 7] / 16; };
+    const Veste rosse{"livrea", {198, 26, 34}}, blu{"fianchi", {30, 78, 168}}, crema{"tetto", {238, 230, 206}};
+    m.colori = {{"bianca", {238, 236, 226}}, {"ciclamino", {196, 40, 130}}};
+    // una tinta sola: la rampa libera è sua, la carrozzeria tiene il banco, e la crema si accontenta dei colori fissi
+    Tinte t = tinte_auto(p, m, "bianca", VERNICE_A, {rosse, crema}, 0, {VERNICE_C, true});
+    CHECK(rampe(t, zona::LIVREA) == VERNICE_C);
+    CHECK(rampe(t, VERNICE_A) == VERNICE_A);
+    CHECK(rampe(t, zona::TETTO) < VERNICE_A);
+    CHECK(p.rgb(VERNICE_C * 16 + 7)[0] > 2 * p.rgb(VERNICE_C * 16 + 7)[1]);
+    // due tinte: la carrozzeria bianca cede il banco, quella ciclamino no, e nemmeno la bianca se glielo si vieta
+    t = tinte_auto(p, m, "bianca", VERNICE_A, {rosse, blu}, 0, {VERNICE_C, true});
+    CHECK(rampe(t, VERNICE_A) < VERNICE_A);
+    CHECK(rampe(t, zona::LIVREA) + rampe(t, zona::FIANCHI) == VERNICE_A + VERNICE_C);
+    t = tinte_auto(p, m, "ciclamino", VERNICE_A, {rosse, blu}, 0, {VERNICE_C, true});
+    CHECK(rampe(t, VERNICE_A) == VERNICE_A);
+    t = tinte_auto(p, m, "bianca", VERNICE_A, {rosse, blu}, 0, {VERNICE_C, false});
+    CHECK(rampe(t, VERNICE_A) == VERNICE_A);
+    // cerchi verniciati senza un colore loro: seguono la carrozzeria, finché in officina non se ne sceglie uno
+    m.ruota.verniciata = true, m.cerchi.reset();
+    CHECK(rampe(tinte_auto(p, m, "ciclamino", VERNICE_A, {}, 0, {VERNICE_C, true}), zona::CERCHI) == VERNICE_A);
+    CHECK(rampe(tinte_auto(p, m, "ciclamino", VERNICE_A, {{"cerchi", {198, 26, 34}}}, 0, {VERNICE_C, true}), zona::CERCHI) == VERNICE_C);
+    CHECK(rampe(tinte_auto(p, m, "ciclamino", VERNICE_A, {{"cerchi", {238, 230, 206}}}, 0, {VERNICE_C, true}), zona::CERCHI) < VERNICE_A);
+    // il rivale non tocca la rampa di chi guida
+    t = tinte_auto(p, m, "bianca", VERNICE_B, {rosse, blu}, 0);
+    for (std::size_t i = 0; i < 256; ++i) if (i / 16 != VERNICE_A && i / 16 != LUCI) CHECK(t[i] / 16 != VERNICE_C);
+}
+
 TEST_CASE("percorso: da distanza e scarto al mondo, e ritorno") {
     const Percorso p = Percorso::carica(DATI + "/luoghi/litoranea.toml");
     CHECK(p.lunghezza() > 4500);
@@ -362,7 +437,7 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         CAPTURE(id);
         const Abitacolo a = Abitacolo::carica(DATI + "/abitacoli/" + id + ".toml", p, m);
         const auto coperti = static_cast<double>(std::count(a.maschera(), a.maschera() + PIXEL, std::uint8_t{1})) / PIXEL;
-        CHECK(coperti > 0.40);
+        CHECK(coperti > (a.ha_porta() ? 0.40 : 0.35));   // senza porta di fianco c'è la strada
         CHECK(coperti < 0.70);
         Tela t;
         const Tela s(a.specchio.w, a.specchio.h);
@@ -381,7 +456,7 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         l.mph = 0, l.giri = 3000;
         if (a.contagiri()) CHECK(diversi() > 20);
         else CHECK(diversi() == 0);
-        static const std::set<std::string> A_ORECCHIO{"plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
+        static const std::set<std::string> A_ORECCHIO{"ford_model_a_roadster_1929", "lincoln_zephyr_1940", "volkswagen_bus_1963", "meyers_manx_1966", "plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
                                                        "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963", "mercury_monterey_1954", "ford_fairlane_500_1957",
                                                        "dodge_polara_1962", "ford_deluxe_1940", "plymouth_savoy_1962", "ford_thunderbird_1961", "dodge_custom_royal_lancer_1955",
                                                        "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960",
@@ -602,9 +677,15 @@ TEST_CASE("rivale: si tocca e non si attraversa") {
 namespace {
 bool uguali(const Tela& a, const Tela& b) { return std::memcmp(a.dati(), b.dati(), static_cast<std::size_t>(a.larghezza()) * static_cast<std::size_t>(a.altezza())) == 0; }
 
+// Due vernici diverse possono stare negli stessi numeri, con un'altra tavolozza: qui si guardano i colori che arrivano a schermo
+bool uguali_a_vista(const Tela& a, const Palette& pa, const Tela& b, const Palette& pb) {
+    const std::size_t n = static_cast<std::size_t>(a.larghezza()) * static_cast<std::size_t>(a.altezza());
+    return std::equal(a.dati(), a.dati() + n, b.dati(), [&](std::uint8_t x, std::uint8_t y) { return pa.rgb(x) == pb.rgb(y); });
+}
+
 void sana(const Scheda& s, bool registrata = true) {   // una scheda con cui il nucleo può lavorare, e un motore che fa quello che dichiara
     CHECK(s.telaio.massa > 500);
-    CHECK(s.telaio.ripartizione > 0.35);
+    CHECK(s.telaio.ripartizione > 0.29);   // la dune buggy ha quasi tutto dietro
     CHECK(s.telaio.ripartizione < 0.65);
     CHECK(s.telaio.baricentro > 0.35);
     CHECK(s.motore.resa <= 0.98);
@@ -2312,7 +2393,7 @@ TEST_CASE("stile: si vede in tutte le viste e non cambia un numero") {
                         q.rimessa[0].stile[i] = static_cast<int>(k);
                         Garage h(q);
                         h.vai(Garage::Stanza::officina), h.assesta(), h.disegna(t2);
-                        cambia = !uguali(t1, t2);
+                        cambia = !uguali_a_vista(t1, g.palette(), t2, h.palette());
                     }
                     CHECK(cambia);
                 }

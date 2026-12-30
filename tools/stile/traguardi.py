@@ -3541,6 +3541,7 @@ NOTTI = {(n, g): q for n, v in {"corvette_sebring": ("marche", "marche", "notte"
 MODULI = ("traguardi_usato", "traguardi_ondata2", "traguardi_ondata3", "traguardi_montagna", "traguardi_ondata4", "traguardi_collina", "traguardi_acquedotto", "traguardi_ondata5", "traguardi_passoalto", "traguardi_ondata6", "traguardi_ondata7")
 MODULI += ("traguardi_ondata8",)          # i rivali e le auto dell'ottava ondata
 MODULI += ("traguardi_ondata9",)          # i rivali e le auto della nona ondata
+MODULI += ("traguardi_ondata10",)         # i rivali e le auto della decima ondata
 sys.modules.setdefault("traguardi", sys.modules[__name__])
 for modulo in map(__import__, MODULI):
     for nome in ("FORMA", "SMALTO", "FONDO", "PROPRI", "NOTTI"):

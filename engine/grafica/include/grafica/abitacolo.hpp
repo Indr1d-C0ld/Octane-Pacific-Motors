@@ -36,6 +36,8 @@ public:
     const std::uint8_t* maschera() const { return maschera_.data(); }
     // buio: le tinte della notte, per tutto quello che non è acceso; restano come sono i quadranti, che hanno la loro lampadina, e la riga in basso
     void disegna(Tela& t, const Lettura& l, const Tela& specchio, const Tinte* buio = nullptr) const;
+    bool ha_porta() const { return porta_; }
+    bool verniciato() const { return vernice_; }   // c'è lamiera a vista anche dentro, e vuole il colore della carrozzeria
     bool contagiri() const { return std::any_of(strumenti_.begin(), strumenti_.end(), [](const Strumento& s) { return s.tipo == Tipo::giri; }); }
 
     float cx = 430, cy = 205, focale = 620;     // dove cade lo sguardo e quanto si vede
@@ -73,8 +75,9 @@ private:
     float volante_schiaccia_ = 0;               // 0 tondo; 0,15 squadrato, più basso che largo del 15%
     Punto2 leva_{0, 0}, riduttore_{0, 0};       // la seconda è quella dei fuoristrada
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
+    bool vernice_ = false;
     std::string dadi_, pomello_ = "bianco", statuina_;   // appesi, in cima alla leva, sulla plancia; vuoto: niente
-    bool clacson_ = false, specchio_in_piedi_ = false, scoperta_ = false, capote_su_ = false, manovella_ = true;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
+    bool clacson_ = false, specchio_in_piedi_ = false, scoperta_ = false, capote_su_ = false, manovella_ = true, porta_ = true;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;
     mutable std::unique_ptr<std::array<Tela, 2>> scure_;   // di notte si dipinge prima qui: tutto, e tutto meno quello che sta davanti ai quadranti

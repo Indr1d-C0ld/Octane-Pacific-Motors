@@ -28,7 +28,8 @@ public:
     void imposta(int i, Rgb c) { dati_[3 * i] = c[0], dati_[3 * i + 1] = c[1], dati_[3 * i + 2] = c[2]; }
     void vernicia(Rampa banco, Rgb colore);               // riempie una rampa con i toni di una vernice lucida
     // Dagli indici della rampa `da` ai colori fissi più vicini a quelli della vernice data: le seconde tinte non hanno un banco loro
-    void ritingi(Tinte& t, Rampa da, Rgb colore) const;
+    // Torna quanto il risultato resta lontano dal colore voluto, in OKLab: sotto 0,04 non ci si fa caso, un rosso pieno sta a 0,08
+    double ritingi(Tinte& t, Rampa da, Rgb colore) const;
     Tinte ombra(double quanto) const;                     // ogni colore visto all'ombra: `quanto` 0 lo lascia com'è, 1 lo porta al buio
     Rgb rgb(int i) const { return {dati_[3 * i], dati_[3 * i + 1], dati_[3 * i + 2]}; }
     std::uint32_t argb(int i) const {

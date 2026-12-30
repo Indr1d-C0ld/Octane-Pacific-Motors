@@ -244,7 +244,7 @@ void Garage::pagina_auto(Tela& t) {
     const auto foglio = fogli_di(e.tipo->id);
     const float misura = std::min(scala_sprite::misura(1), 372.0f / static_cast<float>(s.telaio.lunghezza));
     const auto v = foglio->scegli(false, 90, misura);
-    const Tinte tinte = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote());
+    const Tinte tinte = tinte_auto(palette_, e.tipo->modello, e.colore, VERNICE_A, e.veste(e.stile), e.ruote(), vere());
     Posa_sprite p;
     p.scala = misura / v.misura, p.y = CIMA + 176;
     p.x = SINISTRA + 227 + (static_cast<float>(v.vista->scocca.ax) - static_cast<float>(v.vista->scocca.w) / 2) * p.scala;

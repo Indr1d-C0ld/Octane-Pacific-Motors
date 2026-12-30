@@ -1,0 +1,151 @@
+[auto]
+nome = "Model A Roadster"
+marca = "Ford"
+allestimento = "Standard Roadster 40-B con sedile del rumble, quattro 201 a valvole laterali, tre marce a denti dritti, ponte 3,78"
+anno = 1929
+indice = 113
+
+[motore]
+sigla = "Quattro Model A 201"
+cilindrata_cc = 3286
+cilindri = 4
+compressione = 4.22
+potenza_hp = 40
+potenza_giri = 2200
+coppia_lbft = 128
+coppia_giri = 1000
+resa = 0.85
+inerzia_kgm2 = 0.42
+minimo_giri = 450
+massimo_giri = 2900
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.12, 1.85, 1.00]
+retromarcia = 3.75
+ponte = 3.78
+rendimento = 0.90
+tempo_cambiata_s = 1.10
+frizione_nm = 250
+
+[telaio]
+massa_kg = 1041
+ripartizione_ant = 0.455
+passo_mm = 2629
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 600
+lunghezza_mm = 3950
+larghezza_mm = 1727
+altezza_mm = 1753
+sbalzo_ant_mm = 580
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 18
+compressione_ns_m = 700
+estensione_ns_m = 1450
+corsa_mm = 72
+centro_rollio_mm = 500
+cedevolezza_gradi_kn = 0.28
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 20
+compressione_ns_m = 750
+estensione_ns_m = 1650
+corsa_mm = 84
+centro_rollio_mm = 510
+antiaffondamento = 0.20
+
+[gomme]
+misura = "4.50-21"
+tipo = "tele incrociate a bassa pressione, strette e alte"
+raggio_mm = 360
+carico_nominale_n = 4100
+aderenza = 0.70
+quota_laterale = 0.88
+coda = 0.82
+deriva_picco_gradi = 13.5
+scorrimento_picco = 0.16
+sensibilita_carico = 0.14
+rotolamento = 0.014
+rigidezza_n_mm = 160
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.57
+ripartizione_ant = 0.40
+massa_ant_kg = 8
+massa_post_kg = 8
+
+[aerodinamica]
+cx = 0.66
+area_m2 = 2.12
+portanza_ant = 0.05
+portanza_post = 0.05
+
+[sterzo]
+rapporto = 11.25
+angolo_massimo_gradi = 32
+
+[liquidi]
+serbatoio_l = 37.9
+acqua_l = 11.4
+termostato_c = 0
+ebollizione_c = 100
+calore_acqua = 0.32
+radiatore = 0.80
+olio_minimo_bar = 0.3
+olio_valvola_bar = 1.0
+
+[prove]
+quarto_miglio_s = [27.6, 27.9]
+quarto_miglio_mph = [50, 53]
+massima_mph = [58, 65]
+tempi_mph = [30, 45]
+tempi_s = [8.4, 19.5]
+
+[fonti]
+motore = "B quattro in linea a valvole laterali, 200,5 pollici cubi, compressione 4,22, 40 hp a 2.200 giri, 128 libbre-piede a 1.000: https://en.wikipedia.org/wiki/Ford_Model_A_engine"
+"motore.cilindrata_cc" = "B alesaggio 3 7/8 e corsa 4 1/4 pollici danno 200,5 pollici cubi, 3.286 cc"
+"motore.potenza_hp" = "A 40 hp: scheda di una Model A Roadster del 1929 nel museo Henry Ford, https://www.thehenryford.org/collections/explore/artifact/174601"
+"motore.coppia_lbft" = "B 128 libbre-piede a 1.000 giri; Road & Track del 1957, citata da https://simanaitissays.com/2023/03/31/the-ford-model-a-following-a-tough-act-part-2/, scrive 114 a 1.200 e compressione 4,4. A 114 la curva non arriverebbe ai 40 hp con il fiato che ha: si tiene il dato di fabbrica"
+"motore.resa" = "C taratura, l'unica: 0,85 invece dello 0,90 degli anni Trenta. Ventola a due pale sempre in presa, dinamo, pompa e scarico strozzato su soli 40 hp pesano di più in proporzione"
+"motore.inerzia_kgm2" = "C stima, partendo dal volano da 63 libbre (B, https://en.wikipedia.org/wiki/Ford_Model_A_engine)"
+"motore.minimo_giri" = "C a memoria, con l'anticipo tutto ritardato gira anche più piano"
+"motore.massimo_giri" = "C stima: bielle fuse in metallo bianco e olio a sbattimento, oltre i 2.900 giri non ci si va due volte"
+trasmissione = "B tre marce a denti dritti, senza sincronizzatori, seconda al 54% e prima al 32% della presa diretta: Motor Sport, aprile 1962, https://www.motorsportmagazine.com/archive/article/april-1962/35/the-model-a-ford-2/ . Tempo di cambiata con la doppietta e rendimento stimati, C"
+"trasmissione.retromarcia" = "B 26,7% della presa diretta, cioè 3,75, stessa famiglia di dati dell'articolo; a memoria il rapporto esatto, C"
+"trasmissione.ponte" = "B 3,78, il ponte di serie dopo i primi mesi del 1928; esistevano anche 3,70, 3,54 e 4,11: https://www.motormayhem.net/?p=735 . Motor Sport arrotonda a 3,7 per il 1928-29"
+"trasmissione.frizione_nm" = "C stima: disco singolo a secco da nove pollici, a memoria; tiene la coppia di serie e poco più"
+telaio = "C ripartizione e baricentro stimati: motore dietro all'asse e serbatoio sopra le ginocchia, abitacolo e scorta in coda"
+"telaio.massa_kg" = "B 2.155 libbre a serbatoio e radiatore vuoti e 55 per il sedile di dietro (https://mafca.com/?p=2636), più 25 d'acqua e 61 di benzina: 2.296 libbre. Il museo Henry Ford ne dà 2.050 (A), senza sedile né liquidi"
+"telaio.passo_mm" = "A 103,5 pollici, museo Henry Ford"
+"telaio.carreggiata_ant_mm" = "C 56 pollici, a memoria: la carreggiata delle strade di campagna americane"
+"telaio.carreggiata_post_mm" = "C 56 pollici, a memoria"
+"telaio.lunghezza_mm" = "A 155,5 pollici, museo Henry Ford"
+"telaio.larghezza_mm" = "A 68 pollici, museo Henry Ford"
+"telaio.altezza_mm" = "A 69 pollici a capote alzata, museo Henry Ford"
+"telaio.sbalzo_ant_mm" = "C dalle fotografie, paraurti compreso"
+sospensioni_ant = "C assale rigido, una balestra trasversale e ammortizzatori idraulici a leva, a memoria; rigidezze, smorzamento, corsa e centro di rollio stimati"
+sospensioni_post = "C assale rigido con tubo di spinta e balestra trasversale ad arco alto, a memoria; numeri stimati"
+gomme = "C coefficienti della Ford del 1932 di questo parco, ridotti per la sezione più stretta e la mescola più vecchia"
+"gomme.misura" = "B 4.50-21 sul 1928-29, poi 4.75-19: Motor Sport, aprile 1962"
+"gomme.raggio_mm" = "B 711 giri per miglio, quindi 360 mm sotto carico; 30,42 pollici di diametro: https://www.cokertire.com/tires/goodyear-all-weather-balloon-450-21.html"
+"gomme.massa_ruota_kg" = "C stima, ruota a raggi saldati con gomma e camera"
+freni = "B quattro tamburi a tiranti rigidi, sforzo 40% davanti e 60% dietro: Motor Sport, aprile 1962. Masse stimate, C"
+"freni.decelerazione_g" = "B dai 206 piedi da 58 miglia/h di Motor Trend si ricava 0,545; 0,57 è il valore dei tamburi freddi. I 33 piedi da 30 della stessa prova vorrebbero 0,91 g: errore di stampa, non usati"
+aerodinamica = "C area 0,70 per larghezza per altezza; Cx da auto aperta con parabrezza dritto, fari e parafanghi in piena aria"
+sterzo = "C scatola a vite e settore da sette denti, 11,25 a 1, a memoria; angolo stimato. Che nel 1929 ci fosse quella lo dice (B) https://1929modelaford.blogspot.com/2013/01/model-ford-steering-by-neal-anderson.html"
+liquidi = "C serbatoio da 10 galloni e 3 galloni d'acqua: da un estratto delle pagine del club model-a-ford.org, non lette per intero. Che il serbatoio stia nella paratia è di grado B: https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)"
+"liquidi.calore_acqua" = "C stima: compressione bassa e tanta ghisa, il motore scalda l'acqua più di quanto spinga"
+"liquidi.radiatore" = "C stima: la massa radiante è grande per 40 hp ma l'acqua gira quasi da sola, in salita bolle"
+"liquidi.termostato_c" = "C nessun termostato di serie, a memoria"
+"liquidi.ebollizione_c" = "C tappo senza pressione"
+"liquidi.olio_minimo_bar" = "C convenzione di gioco: qui non c'è circuito in pressione, la pompa porta l'olio in alto e poi va per caduta e sbattimento (B, Wikipedia). La pressione vera è quasi zero, e non c'è manometro"
+"liquidi.olio_valvola_bar" = "C come sopra: 1,0 è il minimo che il modello dell'olio accetta senza fingere un circuito che non esisteva"
+prove = "B Motor Trend, roadster Model A del 1931 (gemella con gomme da 19 e ponte forse 4,11), riportata da curbsideclassic.com e letta solo nel riassunto di ricerca: 0-30 in 8,4, 0-45 in 19,5, quarto in 27,9 a 52-53 miglia/h, massima 58. Il quarto in 27,6 a 50 è di Science and Mechanics, febbraio 1957, su una roadster del 1930, citato in un forum. Lo 0-60 non esiste: la prova non ci arrivò"
+"prove.massima_mph" = "B 58 Motor Trend, circa 65 la stampa di allora: https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)"

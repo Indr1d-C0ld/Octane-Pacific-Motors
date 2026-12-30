@@ -1,0 +1,74 @@
+# Posto di guida del Tipo 2 Deluxe del 1963. Misure in pixel della tela, 960 × 540.
+# Chi guida sta seduto sull'asse anteriore, più in alto di tutti, con la strada che comincia subito sotto il vetro: niente cofano.
+# Volante enorme e quasi sdraiato, piantato nel pavimento (A, «almost horizontal steering wheel», opuscolo Volkswagen 1961): qui è schiacciato a metà.
+# Plancia di lamiera larga come la cabina, in tinta con la fascia bassa; una palpebra sola con il tachimetro, e accanto l'indicatore della benzina, arrivato
+# con il model year 1962 (B, coolairvw.co.uk). L'orologio era di serie sul Deluxe (A, opuscolo 1961). Niente contagiri, niente acqua, niente olio: solo spie.
+# Sotto la plancia corre il ripiano portaoggetti, aperto: per questo non c'è cassetto. La maniglia di chi sta a destra, di serie, il formato non la sa disegnare.
+# Parabrezza in due vetri piatti con il montante in lamiera; deflettore e cristallo scorrevole, quindi niente manovella. Leva lunga dal pavimento.
+# Corona color avorio: a memoria. Forme e posti a occhio dalle fotografie dell'opuscolo: grado C.
+sguardo = [452, 196, 600]
+occhio = [0.0, 0.0, -0.10]
+esterno = [26, 226, 27]
+specchio = [574, 34, 124, 32]
+manovella = false
+plancia = "vernice"
+sopra = 374
+sotto = 460
+gruppo = [326, 364, 190, 84]
+gruppo_materia = "vernice"
+leva = [656, 446]
+statuina_x = 800
+
+[volante]
+x = 416
+y = 494
+r = 258
+spessore = 9
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 6
+razze_materia = "avorio"
+clacson = false
+stemma = "VW"
+schiaccia = 0.48
+
+[[vetro]]   # il vetro di chi guida: piatto, più alto che lungo
+punti = [[172, 24, 40], [606, 20, 26], [610, 354, 30], [142, 362, 46]]
+cornice = "nero"
+spessore = 8
+
+[[vetro]]   # e quello di chi sta a destra, dopo il montante
+punti = [[644, 20, 26], [1010, 24], [1010, 358], [640, 354, 30]]
+cornice = "nero"
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[86, 44, 14], [128, 52, 18], [98, 392, 18], [58, 406, 10]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]   # il cristallo che scorre
+punti = [[-20, 30], [70, 40, 10], [42, 412, 10], [-20, 432]]
+cornice = "cromo"
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 384
+y = 407
+r = 37
+massimo = 80
+fondo = "nero"
+
+[[strumento]]
+tipo = "benzina"
+x = 466
+y = 405
+r = 24
+
+[[strumento]]
+tipo = "orologio"
+x = 742
+y = 416
+r = 25
+incassato = true

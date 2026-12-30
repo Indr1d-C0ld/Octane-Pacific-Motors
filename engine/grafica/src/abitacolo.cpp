@@ -243,13 +243,22 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     });
     // aletta parasole, con le cuciture
     if (!cielo) mano.campitura({{212, -6}, {664, -6}, {650, 27}, {640, 32}, {238, 32}, {226, 27}}, [&](Punto2 p) { return Tinta{CROMO, p.y > 27 ? 4.0f : std::fmod(p.y, 7.0f) < 1.0f ? 6.0f : 9.0f + 2.0f * (p.y < 6)}; });
-    // porta: strisce in diagonale, bracciolo, manovella
-    mano.campitura({{-4, 316}, {96, 330}, {206, sopra + 8}, {262, H + 4}, {-4, H + 4}}, [&](Punto2 p) {
-        const float k = (p.x * 0.80f - (p.y - 330) * 0.60f + 140) / 260;
-        return Tinta{CROMO, std::clamp(1.0f + 7.5f * k + (std::fmod(p.x * 0.80f + 400 - p.y * 0.60f, 22.0f) < 2.5f ? -2.4f : 0.0f), 0.0f, 9.0f)};
-    });
-    mano.tondino({{-6, 452}, {70, 470}, {128, 548}}, 9, false, plancia_ == "vernice" ? "vernice" : "nero");
-    if (manovella_) mano.tondino({{40, 508}, {74, 486}}, 3.5f, false, "cromo"), mano.sfera(76, 484, 7, "nero"), mano.sfera(38, 509, 6, "cromo");
+    if (porta_) {   // la porta: strisce in diagonale, bracciolo, manovella
+        mano.campitura({{-4, 316}, {96, 330}, {206, sopra + 8}, {262, H + 4}, {-4, H + 4}}, [&](Punto2 p) {
+            const float k = (p.x * 0.80f - (p.y - 330) * 0.60f + 140) / 260;
+            return Tinta{CROMO, std::clamp(1.0f + 7.5f * k + (std::fmod(p.x * 0.80f + 400 - p.y * 0.60f, 22.0f) < 2.5f ? -2.4f : 0.0f), 0.0f, 9.0f)};
+        });
+        mano.tondino({{-6, 452}, {70, 470}, {128, 548}}, 9, false, plancia_ == "vernice" ? "vernice" : "nero");
+    } else {        // niente porta: la fiancata del guscio, che scende a metà coscia, e di là la strada. Anche sotto il tettuccio
+        const std::vector<Punto2> bordo{{-8, 474}, {52, 476}, {112, 462}, {158, 430}, {208, sopra + 6}};
+        if (!cielo) mano.area(0, 0, 160, H, [&](int x, int y, Punto2 p) { if (dentro({{-8, 84}, {128, 62}, {158, 362}, {158, 480}, {-8, 480}}, p)) maschera_[static_cast<std::size_t>(y) * LARGHEZZA_TELA + static_cast<std::size_t>(x)] = 0; });
+        const std::uint8_t lamiera = plancia_ == "vernice" ? std::uint8_t{VERNICE_A} : std::uint8_t{VETRO};
+        std::vector<Punto2> guscio = bordo;
+        guscio.insert(guscio.end(), {{262, H + 4}, {-8, H + 4}});
+        mano.campitura(guscio, [&](Punto2 p) { return Tinta{lamiera, std::clamp(5.4f - 0.045f * (p.y - 440) + 0.008f * p.x, 0.0f, 7.0f)}; });
+        mano.tondino(bordo, 6, false, plancia_ == "vernice" ? "vernice" : "nero");
+    }
+    if (porta_ && manovella_) mano.tondino({{40, 508}, {74, 486}}, 3.5f, false, "cromo"), mano.sfera(76, 484, 7, "nero"), mano.sfera(38, 509, 6, "cromo");
     // plancia: imbottitura, filo di luce, fascia, parte bassa
     mano.campitura({{168, sopra}, {W + 6, sopra - 4}, {W + 6, H + 6}, {214, H + 6}}, [&](Punto2 p) {
         const float y = p.y - sopra;

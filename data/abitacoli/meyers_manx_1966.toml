@@ -1,0 +1,49 @@
+# Posto di guida del Meyers Manx 1966. Misure in pixel della tela, 960 × 540.
+# Il guscio Kit B ha una plancia stampata nello stesso pezzo, bassa e nella tinta del gelcoat: chi lo montava ci tagliava i buchi che voleva. Qui, come su quasi tutti, c'è il tachimetro
+# Volkswagen da 90 miglia/h del donatore e, accanto, la sua lancetta della benzina, arrivata con il modello 1962 (B, jbugs.com). Niente acqua (non c'è), niente olio, niente contagiri, niente radio,
+# niente cassetto, niente orologio: non ne aveva nessuno. Volante piccolo di pelle a tre razze forate, a listino da Meyers per 34,95 dollari (B, listino ricopiato su thesamba.com).
+# Leva lunga del Maggiolino dal tunnel; accanto la leva doppia dei freni di dietro si compra. Intorno, niente: né porte, né manovelle, né vetri. Forme e posti a occhio e a memoria: grado C.
+sguardo = [440, 200, 600]
+occhio = [0.02, 0.0, 0.02]
+specchio = [640, 62, 120, 32]
+scoperta = true
+manovella = false
+porta = false
+plancia = "vernice"
+sopra = 368
+sotto = 452
+gruppo = [330, 380, 150, 66]
+gruppo_materia = "vernice"
+scritta = "MANX"
+leva = [668, 484]
+statuina_x = 780
+
+[volante]
+x = 404
+y = 500
+r = 158
+spessore = 10
+corona = "pelle"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+clacson = false
+stemma = "M"
+
+[[vetro]]   # parabrezza: una lastra piatta, sola, in una cornice di tubo quadro
+punti = [[158, 58, 22], [1000, 58], [1000, 360], [150, 362, 12]]
+cornice = "cromo"
+spessore = 9
+
+[[strumento]]
+tipo = "velocita"
+x = 380
+y = 412
+r = 30
+massimo = 90
+[[strumento]]
+tipo = "benzina"
+x = 446
+y = 414
+r = 18

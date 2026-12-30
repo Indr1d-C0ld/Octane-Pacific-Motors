@@ -1,0 +1,172 @@
+# L'Avanti R2 di seconda mano, nel 1969: la fabbrica ha smesso da più di cinque anni, i ricambi ci sono ancora tutti in un magazzino di South Bend, e quasi nessuno lo sa.
+# Fascia dal progetto del parco (C). Longheroni scatolati marci, traversa di coda, cerniere e porte cascanti, crepe nella resina, cinghia e cuscinetti del compressore, surriscaldamento in coda,
+# pompa della benzina e tenute del cofanetto: guide e forum dei proprietari del modello (B). Bocchettone sul montante, bilancieri sul tetto, sterzo da cinque giri, ponte che saltella: Car and Driver, gennaio 1963 (A).
+versione = 1
+fascia = [1100, 2500]
+rarita = 4
+km = [42000, 126000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "trogoli"
+nome = "LONGHERONI MARCI"
+zona = "sotto"
+segno = "La soglia di plastica è lucida come nuova. Appena dietro, la calamita non trova niente a cui attaccarsi."
+testo = "Il corpo non arrugginisce, le due scatole d'acciaio che lo reggono sì. Si rifanno zincate, con le porte chiuse e puntellate."
+costo = 210
+attrezzo = "calamita"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.30", "sospensioni_post.sterzata_rollio + 0.02", "gomme.quota_laterale * 0.975"]
+
+[[difetto]]
+id = "cerniera"
+nome = "PORTA CHE CASCA"
+zona = "fuori"
+segno = "Dal lato di chi guida, tirata la maniglia, il bordo scende di due dita. Per richiudere bisogna accompagnarlo in su."
+testo = "La scatola della cerniera si è scollata dalla resina. Si smonta il parafango da dentro e si incolla con le piastre."
+costo = 92
+
+[[difetto]]
+id = "resina"
+nome = "MUSO RAPPEZZATO"
+zona = "fuori"
+segno = "Guardando di taglio sotto un faro si vede una ragnatela, e lì intorno la vernice ha un'altra buccia."
+testo = "Una botta vecchia stuccata alla svelta. Si apre a V, si mette tessuto nuovo e si torna a carteggiare per tre sere."
+costo = 118
+cambia = ["aerodinamica.portanza_ant + 0.02"]
+
+[[difetto]]
+id = "cuscinetti"
+nome = "PAXTON CHE GRATTA"
+zona = "cofano"
+segno = "Al minimo, dal compressore viene un rumore di ghiaia nel secchio. Accelerando diventa ghiaia che corre."
+testo = "Le sfere pattinano nel fluido sbagliato e si sono segnate. Si revisiona a banco, con il corredo della Paxton."
+costo = 165
+cambia = ["motore.sovrapressione_bar * 0.65", "motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.94"]
+
+[[difetto]]
+id = "tenuta"
+nome = "COFANETTO CHE SOFFIA"
+zona = "cofano"
+segno = "Tirando il gas a mano si sente un fischio accanto al carburatore, e il dito bagnato lì vicino si asciuga."
+testo = "La tenuta dell'alberino è andata: metà della spinta finisce sotto il cofano. Feltri, guarnizione e dieci dadi."
+costo = 44
+cambia = ["motore.sovrapressione_bar * 0.80", "motore.resa * 0.955"]
+
+[[difetto]]
+id = "acqua"
+nome = "SCALDA IN CODA"
+zona = "prova"
+segno = "Dopo tre semafori l'ago dell'acqua è già oltre la metà. In marcia scende, ma con molta calma."
+testo = "Giunto viscoso esausto e radiatore mezzo chiuso, dietro un muso che di aria ne prende già poca."
+costo = 68
+cambia = ["liquidi.radiatore * 0.74", "motore.resa * 0.985"]
+
+[[difetto]]
+id = "pinze"
+nome = "PINZA BLOCCATA"
+zona = "prova"
+segno = "Frenando il volante va a destra da solo. Fermandosi, da una ruota sola sale un filo di fumo."
+testo = "Lo stantuffo della pinza davanti è arrugginito nella sua sede. Due pinze revisionate, disco tornito, tubi nuovi."
+costo = 84
+cambia = ["freni.decelerazione_g * 0.86", "gomme.rotolamento * 1.10"]
+
+[[difetto]]
+id = "cilindro"
+nome = "DUE CILINDRI STANCHI"
+zona = "cofano"
+segno = "La lancetta sale a centoquaranta sei volte su otto. Sulle due candele di mezzo, a destra, si ferma a novanta."
+testo = "Le valvole di scarico vicine si scaldano a vicenda e una si è bruciata. Testata giù, sedi rifatte, guarnizioni."
+costo = 128
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.91"]
+
+# ================================================================= stranezze normali
+[[normale]]
+zona = "fuori"
+segno = "Sul cofano c'è una gobba lunga, ma soltanto a sinistra. Dall'altra parte la resina è piatta."
+testo = "È nata così: serve a chi guida per prendere la mira. Nessuno ha raddrizzato niente, e nessuno deve cominciare."
+
+[[normale]]
+zona = "fuori"
+segno = "Davanti non c'è la calandra, e nemmeno i buchi delle viti di una calandra che ci fosse stata."
+testo = "Respira da sotto il paraurti. I fari tondi dicono che è del '63: quelli in cornice quadrata arrivarono dopo."
+
+[[normale]]
+zona = "cofano"
+segno = "Il carburatore non si vede: al suo posto c'è una scatola d'alluminio chiusa da una fila di dadi."
+testo = "È lì dentro, sotto pressione. Chi vende un'R2 con il carburatore in vista vende qualcos'altro."
+
+[[normale]]
+zona = "sotto"
+segno = "Sotto un'auto da ventunesimo secolo c'è un telaio di ferro con le balestre, da berlina di tua zia."
+testo = "È quello della Lark, con una traversa a X in più. I soldi erano finiti prima di arrivare fin lì."
+
+[[normale]]
+zona = "dentro"
+segno = "I pulsanti dei fari non si trovano da nessuna parte, finché non si alza la testa."
+testo = "Stanno sul tetto, sopra il parabrezza, insieme alla ventola. Dopo una settimana si cercano lì anche a casa."
+
+[[normale]]
+zona = "dentro"
+segno = "L'ultimo strumento a destra ha lo zero in mezzo, e a motore acceso l'ago dorme tutto a sinistra."
+testo = "Segna il vuoto da una parte e la spinta dall'altra. Se al minimo dormisse a destra ci sarebbe da scappare."
+
+[[normale]]
+zona = "prova"
+segno = "Partendo con molto gas il retrotreno batte i piedi per terra tre o quattro volte, poi si calma."
+testo = "Il ponte rigido saltella: lo scrissero già le riviste. Con i puntoni buoni smette, con il piede leggero anche."
+
+[[normale]]
+zona = "prova"
+segno = "Per girare intorno all'isolato servono quasi cinque giri di volante, e un certo fiato."
+testo = "Lo sterzo senza servo è demoltiplicato così. Quello rapido era a listino, e lo ordinarono in pochi."
+
+# ================================================================= annunci
+[[annuncio]]
+chi = "dottore"
+testo = "AVANTI R2 1963, oro, unico proprietario. Sempre in garage. La cedo perché i pazienti mi chiedono di che pianeta è."
+stato = [0.66, 0.90]
+storia = "Un dentista di Pasadena. Ha tenuto anche la busta di plastica in cui era avvolto il libretto."
+colore = "avanti_gold"
+pezzi = { differenziale = "TWIN TRACTION", sterzo = "SERVOSTERZO" }
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Studebaker sportiva, vetroresina, NON ARRUGGINISCE MAI. Compressore di fabbrica. Prezzo da realizzo, chiamare subito."
+stato = [0.30, 0.62]
+storia = "La ruggine c'è, ma sta dove il venditore non ha guardato: lo ammette lui stesso, se si insiste."
+colore = "avanti_red"
+
+[[annuncio]]
+chi = "aviere"
+testo = "Avanti '63 quattro marce. Interruttori sul tetto come quella che guido per lavoro. Trasferito, vendo entro il mese."
+stato = [0.55, 0.82]
+storia = "Capitano della base di Edwards. Annotava benzina e giri a ogni pieno, in stampatello e senza un errore."
+colore = "silver_mist"
+pezzi = { accensione = "TRANSIGNITER 201", cambio = "LEVERAGGIO HURST" }
+stile = { ricordi = "BUSSOLA A LIQUIDO" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Automobile di mio marito, azzurro verde, mai capita. Fischia. Lui diceva che è normale. Prego telefonare dopo cena."
+stato = [0.48, 0.78]
+storia = "Lui la lavava il sabato e la guidava la domenica, da solo. Lei teneva il pollo in caldo fino alle due."
+colore = "avanti_turquoise"
+
+[[annuncio]]
+chi = "smanettone"
+testo = "R3 vera nel vano, numero sul blocco. Collettori, ponte 4,09, molle dure. Chi non sa cos'è un'R3 non telefoni."
+stato = [0.50, 0.76]
+storia = "Il motore arrivò in una cassa da Santa Monica nel '64. La cassa oggi è un letto per il cane, molto invidiato."
+colore = "velvet_black"
+pezzi = { monoblocco = "R3 DI SANTA MONICA", scarico = "COLLETTORI R3", ponte = "4,09 DA PROVA", assetto = "MOLLE R3", differenziale = "TWIN TRACTION" }
+stile = { cerchi = "MAGNESIO HALIBRAND", fascia = "NERI" }
+prezzo = 3450
+
+[[annuncio]]
+chi = "demolitore"
+testo = "AVANTI senza compressore e con mezzo muso. Porte buone. Il resto si trova ancora in Indiana, se uno scrive bene."
+stato = [0.10, 0.34]
+storia = "Entrata in un chiosco di arance sulla 99. Il chiosco ha riaperto in tre giorni, lei è ancora qui."
+colore = "primer_grigio"
+pezzi = { monoblocco = "R1 ASPIRATO" }

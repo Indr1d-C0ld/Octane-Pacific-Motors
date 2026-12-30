@@ -109,6 +109,8 @@ private:
     void pagina_telemetria(Tela& t);
     void pagina_obiettivi(Tela& t);
     void rivernicia();
+    void carta(bool rosa);
+    Vere vere() const { return {rosa_ ? -1 : static_cast<int>(VERNICE_C), true}; }
     void compra();
     void avvisa(const std::string& s, bool male);
     float quota_ponte() const;
@@ -200,6 +202,7 @@ private:
     Partita& partita_;
     const Legenda* legenda_ = &Legenda::di_serie();
     Palette palette_;
+    bool rosa_ = false;
     Tinte tinte_{}, ombra_{}, buio_{}, riflesso_{};
     Carattere piccolo_, doppio_, grande_, medio_;
     Immagine piazzale_, acqua_, interno_;

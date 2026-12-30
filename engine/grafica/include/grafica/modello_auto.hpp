@@ -46,6 +46,9 @@ struct Stile_ruota {
     int dadi = 0;                           // colonnette in vista, sul raggio dadi_r
     float dadi_r = 0.0f;
     bool verniciata = false;                // cerchio color carrozzeria fuori dalla borchia
+    bool anello = false;                    // l'anello lucido attorno al cerchio resta cromato, di qualunque tinta sia il resto
+    float raggio_dietro = 0.0f, larghezza_dietro = 0.0f;   // se dietro la gomma è un'altra: 0 vuol dire uguale a quella davanti
+    Stile_ruota posteriore() const { Stile_ruota s = *this; if (raggio_dietro > 0) s.raggio = raggio_dietro; if (larghezza_dietro > 0) s.larghezza = larghezza_dietro; return s; }
 };
 
 struct AspettoAuto {                        // quello che cambia da un quadro all'altro
@@ -80,8 +83,13 @@ public:
     bool scoperta = false;                  // ha una capote: i fogli hanno due strati in più, chi guida e la capote alzata
     Rgb capote{200, 184, 150};              // la tela di fabbrica
     std::optional<Rgb> sedili;              // la selleria di fabbrica, se non è scura
+    std::optional<Rgb> livrea, fianchi;     // le decorazioni che l'auto porta di fabbrica; senza, le due zone hanno il colore della carrozzeria
+    std::optional<Rgb> cerchi;              // la vernice delle ruote di serie, se non è quella della carrozzeria: vale con `verniciata`
     struct Cassone { float da, a, largo, fondo; };   // x di testa e di coda, mezza larghezza, altezza del pianale: m
     std::optional<Cassone> cassone;         // un pick-up: dietro la cabina la lamiera è aperta, e si vede il pianale di assi
+
+    std::optional<std::vector<float>> panche;   // x dei divani dietro ai sedili davanti; se manca, uno solo dove il tetto è ancora alto
+    std::optional<float> seduta;            // altezza da terra del piano dei sedili, se non la dice la sagoma
 
     // Pose predefinite: ferma, dritta, all'assetto di progetto
     AspettoAuto fermo(const Posa& a_terra) const;
@@ -114,12 +122,12 @@ public:
 
     V3 occhio_guida() const { return occhio_; }     // gli occhi di chi guida, nel riferimento della cassa
 
-    std::size_t facce() const { return scocca_.facce.size() + interni_.facce.size() + 4 * ruota_.facce.size(); }
+    std::size_t facce() const { return scocca_.facce.size() + interni_.facce.size() + 2 * (ruote_[0].facce.size() + ruote_[1].facce.size()); }
 
 private:
     struct Linea { std::string nome; bool spigolo = true; std::vector<V3> punti; std::vector<bool> angolo; V3 in(float x) const; };
     void tessi();
-    void maglia_ruota();
+    void maglia_ruote();
     void arreda(bool guida);
     void tubo(Maglia& m, const std::vector<V3>& asse, float alto, float largo, Materia mat, bool chiuso, bool uovo = false) const;
     void scatola(Maglia& m, V3 centro, V3 mezzi, float smusso, Materia mat) const;
@@ -131,7 +139,8 @@ private:
     std::vector<Segno> segni_;
     Segno tetto_;                           // di fianco: dove la lamiera è tetto, e si può ritingere da sola
     float muso_ = 0.04f, coda_ = 0.03f;     // bombatura in pianta di frontale e coda
-    Maglia scocca_, interni_, ruota_;
+    Maglia scocca_, interni_;
+    std::array<Maglia, 2> ruote_;           // davanti e dietro
     float base_parabrezza_ = 0.8f;          // m dietro l'asse anteriore
     V3 occhio_{-1.7f, 0.36f, 1.1f};
     int segni_vista_[5]{};                  // i segni sono ordinati per vista

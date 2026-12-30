@@ -1,0 +1,156 @@
+# Ford Model A Roadster 1929. Fascia, difetti e stranezze: grado C, dal progetto del parco e dalla conoscenza generale del modello.
+# Olio a sbattimento, termosifone, freni a tiranti e serbatoio nella paratia sono i fatti (B, Wikipedia e Motor Sport 1962) da cui vengono i segni.
+versione = 1
+fascia = [500, 2200]
+rarita = 2
+km = [70000, 240000]
+
+[[difetto]]
+id = "bielle"
+nome = "METALLO BIANCO SCESO"
+zona = "prova"
+segno = "Tenendo il motore a metà gas, senza carico, arriva un picchiettio doppio da sotto i piedi."
+testo = "Le bielle si lubrificano a schizzi: tirata in autostrada, una ha perso il suo metallo. Si ricola a mano, e si paga."
+costo = 75
+cambia = ["motore.potenza_hp * 0.92", "motore.massimo_giri * 0.86"]
+
+[[difetto]]
+id = "aste_allungate"
+nome = "TIRANTI DISUGUALI"
+zona = "sotto"
+segno = "Tirando a mano le quattro aste dei freni, due arrivano subito a fine corsa e due ballano."
+testo = "Forcelle ovalizzate e perni mangiati. Frenano due ruote su quattro, e mai le stesse due."
+costo = 35
+cambia = ["freni.decelerazione_g * 0.80", "freni.ripartizione_ant - 0.03"]
+
+[[difetto]]
+id = "serbatoio_bucato"
+nome = "PARATIA PASSATA"
+zona = "dentro"
+segno = "Sotto il pannellino la vernice fa le bolle, e l'odore di benzina resta anche a capote giù."
+testo = "Il serbatoio è la parete davanti alle ginocchia, e trasuda. Va tolto, bollito e saldato da uno molto calmo."
+costo = 50
+cambia = ["motore.potenza_hp * 0.96"]
+
+[[difetto]]
+id = "settore_consumato"
+nome = "SETTORE DELLO STERZO"
+zona = "prova"
+segno = "A quaranta miglia le mani fanno un quarto di giro prima che il muso si interessi alla cosa."
+testo = "La scatola a sette denti è finita al centro, dove si usa sempre. Si gira il settore o se ne monta uno nuovo."
+costo = 30
+cambia = ["sterzo.rapporto * 1.10", "sospensioni_ant.cedevolezza_gradi_kn * 1.35"]
+
+[[difetto]]
+id = "fango_nei_canali"
+nome = "CAMICIE PIENE DI RUGGINE"
+zona = "cofano"
+segno = "Dopo dieci minuti il tappo del radiatore frigge, e l'acqua che ne esce ha il colore del tè."
+testo = "Quarant'anni di acqua di pozzo. I passaggi dietro al quarto cilindro sono chiusi: si apre, si gratta, si lava."
+costo = 42
+cambia = ["liquidi.radiatore * 0.72", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "legno_marcio"
+nome = "TELAIO DI LEGNO MARCIO"
+zona = "fuori"
+attrezzo = "torcia"
+segno = "Dentro il montante della porta la luce trova una polvere marrone, e la vite della cerniera gira a vuoto."
+testo = "Sotto la lamiera della cassa ci sono traverse di legno. Qui sono diventate tabacco, e le porte si reggono per amicizia."
+costo = 95
+
+[[difetto]]
+id = "valvole_inchiodate"
+nome = "GUIDE DELLE VALVOLE"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "La lancetta sale bene su tre cilindri. Sul terzo in fila arriva a metà e poi torna giù piano."
+testo = "Guida spaccata, valvola che non chiude. Le guide sono in due metà: si sfilano da sotto, con molta fede."
+costo = 38
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.93"]
+
+[[normale]]
+zona = "fuori"
+segno = "Dietro c'è una luce sola, a sinistra. Dall'altra parte non ci sono nemmeno i fori."
+testo = "Il secondo fanale si pagava a parte. Per la legge del '29 bastava che ti vedesse chi stava attento."
+
+[[normale]]
+zona = "cofano"
+segno = "Sotto il carburatore c'è una macchia umida, e se si chiude il rubinetto dopo un po' sparisce."
+testo = "La benzina scende dalla paratia per gravità, senza pompa. Il rubinetto si chiude ogni volta che si parcheggia."
+
+[[normale]]
+zona = "cofano"
+segno = "La pompa dell'acqua perde una goccia ogni tanto, e nessuno ha l'aria di preoccuparsene."
+testo = "La tenuta è una corda grafitata, e deve restare bagnata. La pompa che non gocciola è quella da stringere di meno."
+
+[[normale]]
+zona = "sotto"
+segno = "Sulla flangia dietro la coppa pende una lacrima d'olio, e il motore è asciutto dappertutto."
+testo = "Dietro l'albero non c'è un vero paraolio, solo uno scarico. Quando la lacrima manca, si controlla l'astina."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla plancia non c'è traccia di manometro dell'olio, né il buco dove sarebbe potuto stare."
+testo = "Non c'è pressione da misurare: l'olio va in alto con la pompa e scende da solo. Il manometro è l'astina."
+
+[[normale]]
+zona = "dentro"
+segno = "L'indicatore della benzina è un tappo di vetro con dentro qualcosa che galleggia e trema."
+testo = "È un sughero nel serbatoio, visto da vicino. Mai avuto un filo elettrico, e quindi mai avuto un guasto elettrico."
+
+[[normale]]
+zona = "prova"
+segno = "Con la levetta di sinistra tutta in alto il motore zoppica e scalda; abbassandola, si rianima."
+testo = "È l'anticipo, e lo dà chi guida. In alto serve solo per mettere in moto senza farsi tornare indietro la manovella."
+
+[[normale]]
+zona = "prova"
+segno = "Scalando dalla terza gli ingranaggi gridano, a meno di dare un colpo di gas in folle."
+testo = "Denti dritti e nessun sincronizzatore. Doppio pedale e un filo di gas: nel '29 era l'esame di guida."
+
+[[annuncio]]
+chi = "contadino"
+testo = "FORD A scoperta del '29. Ha tirato il rastrello fino al '53, poi le galline. Le galline le tengo io."
+stato = [0.10, 0.42]
+storia = "Trent'anni nel fienile di un agricoltore della valle. Sotto il sedile sono state trovate undici uova, una recente."
+colore = "verde_balsam"
+
+[[annuncio]]
+chi = "maestra"
+testo = "Model A Roadster, 1929. L'ho usata per andare a scuola dal primo all'ultimo giorno di servizio. Non accetta la fretta."
+stato = [0.58, 0.86]
+storia = "Trentotto anni scolastici, sempre lo stesso posteggio. Sotto la capote due generazioni hanno imparato la doppietta."
+stile = { cerchi = "PAGLIA" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Ford Roadster 1929 restaurata, vernice di listino, fascia bianca. Vincitrice di una coppa. La coppa resta a me."
+stato = [0.80, 0.98]
+storia = "Restaurata in quattro anni da un dentista di Ventura, con gli stessi attrezzi del lavoro."
+colore = "beige_rosa"
+stile = { cintura = "BRUNO FOCA", cerchi = "ARANCIO DI FABBRICA", fascia = "BIANCO D'EPOCA" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "ROADSTER A con otto Ford del '46, due 97 e scatola con i denti buoni. Telaio chiuso, freni a olio. Ferma e parte."
+stato = [0.52, 0.82]
+storia = "Costruita a Burbank nel 1950. Sul longherone c'è punzonato un tempo del lago che nessuno riesce a leggere uguale."
+colore = "nero"
+pezzi = { telaio = "CHIUSI CON TRAVERSA A K", freni = "IDRAULICI DEL '40", monoblocco = "V8 239 DEL '46", aspirazione = "DUE 97 SU EDELBROCK", cambio = "'39 CON DENTI LINCOLN", gomme = "5.50 E 7.50 SU ACCIAIO", assetto = "ASSALE STIRATO" }
+stile = { parafanghi = "COME LA CASSA", cerchi = "ROSSO CARRETTO", cintura = "TUTTA UNA TINTA" }
+prezzo = 1950
+
+[[annuncio]]
+chi = "studente"
+testo = "FORD 1929 con testa rossa e due carburatori. Fa le salite. Le discese dipende. Vendo causa esame di fisica."
+stato = [0.28, 0.60]
+storia = "Passata per quattro studenti dello stesso dormitorio. Ognuno ha montato un pezzo e perso una vite."
+pezzi = { aspirazione = "DUE STROMBERG 81", testate = "GHISA WINFIELD ROSSA", scarico = "BAFFO DI PORCELLANA" }
+stile = { parafanghi = "MINIO DA CANCELLO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "'29 FORD roadster, gira a manovella. Il guscio del radiatore da solo vale metà. L'altra metà la regalo."
+stato = [0.05, 0.30]
+storia = "Ritirata da un greto dopo la piena del '69. Il fango dentro i fari fa ancora da livella."

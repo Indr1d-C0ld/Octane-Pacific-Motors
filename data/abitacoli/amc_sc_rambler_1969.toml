@@ -1,0 +1,77 @@
+# Posto di guida della AMC Hurst SC/Rambler 1969. Misure in pixel della tela, 960 × 540.
+# È quello della Rambler da pendolare: un pannello chiaro con i tondi in fila, orlati di cromo, il tachimetro in mezzo e più grande, la benzina e l'acqua ai lati;
+# olio e generatore sono due spie. Niente orologio (A, scheda di fabbrica per l'AMA). La Hurst ci ha aggiunto il Sun da 8.000 giri, legato al piantone con una
+# fascetta, il volante sportivo finto legno con le razze metalliche forate e la leva lunga con l'impugnatura a T (A, pieghevole di fabbrica e Car Life, maggio 1969).
+# L'ordine dei tondi piccoli viene da una foto scura del pieghevole: grado C. I poggiatesta tricolori stanno dietro la testa di chi guida: da qui non si vedono.
+sguardo = [438, 206, 616]
+occhio = [0.08, 0.0, 0.07]
+esterno = [62, 300, 19]
+specchio = [684, 54, 190, 46]
+plancia = "nero"
+sopra = 350
+sotto = 472
+gruppo = [226, 362, 356, 86]
+gruppo_materia = "alluminio"
+cassetto = [748, 380, 200, 76]
+scritta = "RAMBLER"
+radio = [612, 398, 112, 46]
+leva = [700, 478]
+pomello = "traversa"
+statuina_x = 676
+
+[volante]           # il volante sportivo della Javelin: corona finto legno, tre razze di lamiera con i fori
+x = 404
+y = 512
+r = 196
+spessore = 9
+corona = "legno"
+razze = 3
+razze_giro_gradi = 0
+razze_materia = "cromo"
+fori = 3
+stemma = "AMC"
+
+[[vetro]]   # parabrezza: dritto, alto, i montanti sottili dell'utilitaria
+punti = [[168, 46, 44], [1010, 40], [1010, 344], [214, 352, 24]]
+spessore = 7
+
+[[vetro]]   # deflettore
+punti = [[86, 78, 10], [118, 94, 18], [150, 330, 24], [86, 374, 8]]
+spessore = 5
+
+[[vetro]]   # cristallo della porta
+punti = [[10, 44, 12], [74, 72, 8], [74, 384, 8], [10, 424, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 406
+r = 39
+massimo = 120
+
+[[strumento]]
+tipo = "benzina"
+x = 274
+y = 406
+r = 26
+
+[[strumento]]
+tipo = "acqua"
+x = 534
+y = 406
+r = 26
+
+[[strumento]]   # il Sun con la fascetta
+tipo = "giri"
+x = 292
+y = 306
+r = 33
+massimo = 8000
+
+[[tastiera]]   # al posto di amperometro e manometro, due spie
+posto = [314, 396, 36, 20]
+tasti = ["GEN"]
+[[tastiera]]
+posto = [458, 396, 36, 20]
+tasti = ["OIL"]

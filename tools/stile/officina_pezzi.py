@@ -8,7 +8,7 @@ Un motore è un disegno fermo (blocco, teste, coppa) più 48 disegni delle parti
 lunghezza della biella e altezza del blocco sono quelli veri, tutti alla stessa scala: il 440 è davvero più grande del 289.
 """
 import sys
-from math import asin, atan2, cos, pi, radians, sin, sqrt, tan
+from math import asin, atan2, cos, degrees, pi, radians, sin, sqrt, tan
 from pathlib import Path
 
 import numpy as np
@@ -1192,6 +1192,14 @@ MOTORI = {
     "jaguar_xk": dict(B=87.0, S=106.0, L=196.9, D=291, laterali=False, blocco=(ASFALTO, 7), coperchio=(CROMO, 12), gradi=0, flangia=(-116, -214), bialbero=True, sale=64),
     # il sei contrapposto della Corvair: la ventola gira coricata sopra il motore, e la cinghia fa due angoli per raggiungerla
     "corvair_164": dict(B=87.3, S=74.6, L=119.6, D=194, laterali=False, blocco=(CROMO, 8), coperchio=(CROMO, 11), boxer=(ASFALTO, 5), su=58, alta=92, due=True, coricata=True),
+    # il quattro della Model A: due litri e mezzo di ghisa in più della Willys, corsa lunga, testata piatta con la candela in mezzo e verde Ford
+    "ford_a_201": dict(B=98.4, S=108.0, L=190.5, D=291, laterali=True, blocco=(VERDE, 5), coperchio=(VERDE, 7), gradi=0, flangia=(126, -196)),
+    # il dodici della Lincoln-Zephyr: la V è stretta, 75 gradi, e i cilindri sono poco più di tazzine
+    "lincoln_292": dict(B=73.0, S=95.25, L=177.8, D=262, laterali=True, blocco=(ASFALTO, 7), coperchio=(CROMO, 11), bancata=37.5),
+    # il V8 Studebaker: basamento da autocarro, punterie meccaniche, e sull'Avanti nero con i coperchi cromati
+    "studebaker_289": dict(B=90.5, S=92.1, L=168.3, D=256, laterali=False, blocco=(ASFALTO, 5), coperchio=(CROMO, 13), dadi=True),
+    # il 390 dell'AMC: alesaggio largo, bielle fucinate corte, blu metallizzato e coperchi di lamiera dello stesso colore
+    "amc_390": dict(B=105.8, S=90.7, L=148.8, D=234, laterali=False, blocco=(MARE, 8), coperchio=(MARE, 10)),
 }
 
 
@@ -1210,7 +1218,7 @@ def sulla_testa(m, n, e):
 
 
 def sezione(m):
-    return Sezione(QL, QA, pi / 2 if m.get("boxer") else radians(m.get("gradi", 45)))
+    return Sezione(QL, QA, pi / 2 if m.get("boxer") else radians(m.get("gradi", m.get("bancata", 45))))
 
 
 class Sezione(Tavola):
@@ -1726,7 +1734,7 @@ def flangia_aria(m):
 
 def presa(m):
     """La quota della flangia del carburatore, nei motori a V."""
-    return round(CY - (1.42 * m["D"] + (70 if not m["laterali"] else 20)) * sqrt(0.5) * K - 10)
+    return round(CY - (1.42 * m["D"] + (70 if not m["laterali"] else 20)) * cos(radians(m.get("bancata", 45))) * K - 10)
 
 
 def moto(m, i, camma):
@@ -1754,7 +1762,7 @@ def moto(m, i, camma):
         t.p(c(CROMO, 7), *[(x + K * 21 * sin(teta + e), y - K * 21 * cos(teta + e)) for x, y, e in ((CX, CY, -pi / 2), (px, py, -pi / 2), (px, py, 0), (px, py, pi / 2), (CX, CY, pi / 2))])
         t.o(CX, CY, 33 * K, c(CROMO, 4)), t.o(CX, CY, 30 * K, c(CROMO, 10)), t.o(CX, CY, 9 * K, c(ASFALTO, 2))
     for s in reversed(bancate(m)):
-        fi = (fi0 - (90 if s > 0 else 0)) % 720          # la bancata di sinistra di chi guarda precede l'altra di 90 gradi, come nell'ordine di accensione
+        fi = (fi0 - (degrees(2 * corica) if s > 0 else 0)) % 720          # la bancata di sinistra di chi guarda precede l'altra di 90 gradi, come nell'ordine di accensione
         if m.get("boxer"):          # la manovella di sinistra sta dalla parte opposta, e il suo cilindro scoppia un giro dopo
             fi = (fi0 + (360 if s < 0 else 0)) % 720
             px, py = CX + s * K * r * sin(teta), CY - s * K * r * cos(teta)
@@ -2510,6 +2518,78 @@ def presa_di_marca(t, x, y, quale, corpo):
         for d in (-9, 3, 15):
             t.o(X + d, Y + 13, 3.5, NERO), t.o(X + d, Y + 13, 2.5, c(PAGLIA, 10)), t.r(X + d - 2, Y + 13, 4, 1, c(PAGLIA, 4))
         t.r(X + 2, Y + 21, 14, 8, NERO), t.r(X + 3, Y + 21, 12, 7, c(PAGLIA, 9)), t.r(X + 3, Y + 21, 3, 7, c(PAGLIA, 13)), condotto(t, [(X + 9, Y + 28), (X + 14, Y + 38), (X + 34, Y + 36)], 3, TERRA, (12, 9, 6))          # il tubo della benzina
+    elif quale == 60:          # la Model A: lo Zenith appeso sotto il collettore, senza filtro, con la benzina che scende da sola dal serbatoio dentro la plancia
+        t.p(NERO, (x - 34, y - 6), (x + 34, y - 6), (x + 34, y + 3), (x - 34, y + 3)), t.p(c(ASFALTO, 7), (x - 33, y - 5), (x + 33, y - 5), (x + 33, y + 2), (x - 33, y + 2)), t.r(x - 33, y - 5, 66, 1, c(ASFALTO, 13))
+        for X in (x - 24, x + 24):
+            t.o(X, y - 1, 3.5, NERO), t.o(X, y - 1, 2.5, c(PAGLIA, 10))
+        condotto(t, [(x - 2, y - 3), (x - 2, y - 17), (x + 8, y - 27), (x + 28, y - 27)], 17, ASFALTO, (13, 10, 8, 6, 4))          # il gomito di ghisa: qui si gira verso chi guarda
+        X, Y = x + 44, y - 27
+        t.r(X - 18, Y - 14, 6, 29, NERO), t.r(X - 17, Y - 13, 4, 27, c(CROMO, 8)), t.r(X - 17, Y - 13, 1, 27, c(CROMO, 14)), t.r(X - 13, Y - 13, 34, 26, NERO), t.tubo(X - 12, Y - 12, 32, 24, ASFALTO, (14, 12, 10, 8, 7, 6, 5, 4), True)
+        t.p(NERO, (X - 11, Y + 11), (X + 20, Y + 11), (X + 18, Y + 34), (X + 12, Y + 39), (X - 3, Y + 39), (X - 9, Y + 34)), t.p(c(ASFALTO, 8), (X - 10, Y + 12), (X + 19, Y + 12), (X + 17, Y + 33), (X + 11, Y + 38), (X - 2, Y + 38), (X - 8, Y + 33)), t.p(c(ASFALTO, 13), (X - 7, Y + 13), (X - 2, Y + 13), (X - 1, Y + 35), (X - 5, Y + 32)), t.r(X - 11, Y + 15, 31, 2, c(ASFALTO, 3)), t.r(X + 1, Y + 38, 7, 5, NERO), t.r(X + 2, Y + 38, 5, 4, c(PAGLIA, 11))
+        t.p(NERO, (X + 19, Y - 11), (X + 30, Y - 16), (X + 30, Y + 15), (X + 19, Y + 10)), t.p(c(CROMO, 9), (X + 20, Y - 10), (X + 28, Y - 14), (X + 28, Y + 13), (X + 20, Y + 9)), t.r(X + 27, Y - 14, 2, 27, c(CROMO, 14)), t.o(X + 4, Y, 5, c(PAGLIA, 9)), t.o(X + 4, Y, 3, c(PAGLIA, 13)), t.l(X + 1, Y, X + 7, Y, c(PAGLIA, 4), 1)
+        t.l(X + 2, Y - 13, X + 2, Y - 34, c(CROMO, 9), 2), t.l(X + 1, Y - 13, X + 1, Y - 34, c(CROMO, 14), 1), t.r(X - 4, Y - 39, 13, 6, NERO), t.r(X - 3, Y - 38, 11, 4, c(PAGLIA, 10)), t.r(X - 3, Y - 38, 11, 1, c(PAGLIA, 14))          # l'asta che arriva fino al cruscotto: arricchisce e chiude l'aria
+        condotto(t, [(X + 8, Y + 30), (X + 28, Y + 34), (X + 40, Y + 14), (X + 40, Y - 34)], 3, TERRA, (13, 10, 7)), t.r(X + 35, Y - 14, 11, 17, NERO), t.r(X + 36, Y - 13, 9, 15, c(CIELO, 10)), t.r(X + 37, Y - 12, 2, 13, c(CIELO, 14)), t.r(X + 35, Y - 17, 11, 4, c(CROMO, 8)), t.r(X + 36, Y - 3, 9, 4, c(TERRA, 7))          # il bicchierino di vetro
+    elif quale == 61:          # la Lincoln: un Holley a due bocche piccolissimo per dodici cilindri, e sopra il filtro a bagno d'olio lungo quanto la V
+        t.p(NERO, (x - 50, y + 1), (x + 50, y + 1), (x + 40, y - 9), (x - 40, y - 9)), t.p(c(CROMO, 7), (x - 48, y), (x + 48, y), (x + 39, y - 8), (x - 39, y - 8)), t.l(x - 39, y - 8, x + 39, y - 8, c(CROMO, 13), 2)
+        for k in range(6):          # i condotti che partono a pettine
+            t.r(x - 42 + k * 16, y - 7, 5, 8, c(CROMO, 10)), t.r(x - 42 + k * 16, y - 7, 1, 8, c(CROMO, 14))
+        stromberg(t, x, y - 8, "2V"), t.r(x - 12, y - 41, 24, 8, NERO), t.r(x - 11, y - 40, 22, 6, c(ASFALTO, 8)), t.r(x - 11, y - 40, 5, 6, c(ASFALTO, 13))
+        t.p(NERO, (x - 68, y - 56), (x + 68, y - 56), (x + 68, y - 46), (x + 58, y - 39), (x - 58, y - 39), (x - 68, y - 46)), t.tubo(x - 67, y - 55, 134, 9, ASFALTO, (3, 4, 6, 8, 11, 14, 12, 10, 8, 7, 6, 5, 4)), t.p(c(ASFALTO, 4), (x - 66, y - 46), (x + 66, y - 46), (x + 57, y - 40), (x - 57, y - 40)), t.r(x - 40, y - 46, 26, 5, c(ASFALTO, 7))
+        t.r(x - 72, y - 60, 144, 5, NERO), t.r(x - 71, y - 59, 142, 3, c(CROMO, 9)), t.r(x - 71, y - 59, 142, 1, c(CROMO, 14)), t.p(NERO, (x - 64, y - 59), (x - 52, y - 70), (x + 52, y - 70), (x + 64, y - 59)), t.p(c(ASFALTO, 7), (x - 62, y - 60), (x - 51, y - 69), (x + 51, y - 69), (x + 62, y - 60)), t.p(c(ASFALTO, 12), (x - 56, y - 62), (x - 49, y - 68), (x - 8, y - 68), (x - 14, y - 62)), t.p(c(ASFALTO, 15), (x - 47, y - 65), (x - 44, y - 67), (x - 24, y - 67), (x - 28, y - 65))
+        for v in (-1, 1):
+            t.r(x + v * 38 - 5, y - 76, 11, 7, NERO), t.r(x + v * 38 - 4, y - 75, 9, 2, c(CROMO, 15)), t.r(x + v * 38 - 1, y - 74, 4, 5, c(CROMO, 9))
+        t.r(x - 17, y - 67, 35, 7, NERO), t.r(x - 16, y - 66, 33, 5, c(CROMO, 11)), t.r(x - 16, y - 66, 33, 1, c(CROMO, 15))
+        for k in range(12):          # dodici tacche, una per cilindro
+            t.r(x - 13 + k * 2.4, y - 64, 1, 2, c(LUCI, 3))
+    elif quale == 62:          # l'Avanti R2: a sinistra il Paxton SN-60 con la puleggia, il tubo che scavalca, e il Carter chiuso in un cofanetto stagno d'alluminio
+        t.p(NERO, (x - 42, y + 1), (x + 42, y + 1), (x + 34, y - 8), (x - 34, y - 8)), t.p(c(ASFALTO, 6), (x - 40, y), (x + 40, y), (x + 33, y - 7), (x - 33, y - 7)), t.l(x - 33, y - 7, x + 33, y - 7, c(ASFALTO, 13), 2)
+        t.r(x - 31, y - 48, 72, 42, NERO), t.tubo(x - 30, y - 47, 70, 40, CROMO, (7, 9, 12, 14, 12, 11, 10, 9, 8, 7, 6)), t.r(x - 30, y - 47, 70, 2, c(CROMO, 15)), t.r(x - 34, y - 15, 78, 6, NERO), t.r(x - 33, y - 14, 76, 4, c(CROMO, 9)), t.r(x - 33, y - 14, 76, 1, c(CROMO, 14)), t.r(x - 34, y - 53, 78, 7, NERO), t.r(x - 33, y - 52, 76, 5, c(CROMO, 10)), t.r(x - 33, y - 52, 76, 1, c(CROMO, 15))
+        for k in range(7):          # le viti del coperchio: se una sfiata, la pressione se ne va di lì
+            t.r(x - 30 + k * 11.5, y - 56, 5, 4, NERO), t.r(x - 29 + k * 11.5, y - 55, 3, 3, c(CROMO, 13))
+        t.r(x - 20, y - 39, 50, 17, NERO), t.r(x - 19, y - 38, 48, 15, c(LUCI, 3)), t.testo("AVANTI", x + 5.5, y - 34, c(NEUTRO, 15), 0, True)
+        condotto(t, [(x - 86, y - 50), (x - 84, y - 66), (x - 66, y - 72), (x - 24, y - 72), (x - 2, y - 64), (x + 2, y - 52)], 15, ASFALTO, (14, 11, 8, 6, 4)), t.r(x - 9, y - 60, 24, 5, c(CROMO, 9)), t.r(x - 9, y - 60, 24, 1, c(CROMO, 15)), t.r(x - 96, y - 55, 21, 5, c(CROMO, 9)), t.r(x - 96, y - 55, 21, 1, c(CROMO, 15))
+        X, Y = x - 86, y - 24
+        t.o(X, Y, 30, NERO), t.o(X, Y, 29, c(CROMO, 6)), t.o(X - 1, Y - 2, 25, c(CROMO, 9)), t.o(X - 3, Y - 4, 20, c(CROMO, 12)), t.o(X, Y, 19, NERO), t.o(X, Y, 18, c(ASFALTO, 5))
+        for k in range(8):          # le razze della puleggia, e la cinghia che le gira attorno
+            a = k * pi / 4 + 0.2
+            t.l(X + 5 * cos(a), Y + 5 * sin(a), X + 15 * cos(a), Y + 15 * sin(a), c(CROMO, 12 if k in (4, 5, 6) else 8), 3)
+        t.anello(X, Y, 17, c(CROMO, 13)), t.o(X, Y, 6, c(CROMO, 7)), t.o(X, Y, 4, c(CROMO, 14)), t.o(X, Y, 1.6, NERO)
+        for d, tono in ((-18, 9), (17, 6)):
+            t.l(X + d, Y + 2, X + d + 26, Y + 52, c(ASFALTO, tono), 4), t.l(X + d - 1, Y + 2, X + d + 25, Y + 52, c(ASFALTO, tono + 4), 1)
+        t.r(X - 22, Y - 27, 26, 9, NERO), t.r(X - 21, Y - 26, 24, 7, c(PAGLIA, 12)), t.r(X - 19, Y - 24, 19, 1, c(SISTEMA, 6)), t.r(X - 19, Y - 22, 13, 1, c(LUCI, 3))
+    elif quale == 63:          # il 1500 del Tipo 2: il Solex piccolo, e il filtro a bagno d'olio lontano, appeso alla parete e collegato da un tubo grosso di gomma
+        solex(t, x, y)
+        condotto(t, [(x, y - 27), (x + 2, y - 40), (x + 14, y - 46), (x + 40, y - 45), (x + 58, y - 40)], 13, ASFALTO, (11, 9, 7, 5, 3))
+        for q in range(6):          # le pieghe del tubo
+            t.l(x + 16 + q * 6, y - 52, x + 16 + q * 6, y - 39, c(ASFALTO, 3), 1)
+        t.r(x - 9, y - 31, 18, 4, c(CROMO, 10)), t.r(x - 9, y - 31, 18, 1, c(CROMO, 15)), t.r(x + 52, y - 48, 4, 17, c(CROMO, 10)), t.r(x + 52, y - 48, 1, 17, c(CROMO, 15))
+        X = x + 82
+        t.p(NERO, (X - 27, y - 58), (X + 27, y - 58), (X + 27, y - 24), (X + 19, y - 15), (X - 19, y - 15), (X - 27, y - 24)), t.tubo(X - 26, y - 57, 52, 33, ASFALTO, (4, 6, 9, 14, 11, 9, 8, 7, 6, 5, 4)), t.p(c(ASFALTO, 4), (X - 26, y - 24), (X + 26, y - 24), (X + 18, y - 16), (X - 18, y - 16)), t.r(X - 31, y - 39, 62, 5, NERO), t.r(X - 30, y - 38, 60, 3, c(ASFALTO, 9)), t.r(X - 30, y - 38, 60, 1, c(ASFALTO, 14))
+        t.p(NERO, (X - 27, y - 57), (X - 18, y - 66), (X + 18, y - 66), (X + 27, y - 57)), t.p(c(ASFALTO, 8), (X - 25, y - 58), (X - 17, y - 65), (X + 17, y - 65), (X + 25, y - 58)), t.p(c(ASFALTO, 14), (X - 20, y - 60), (X - 15, y - 64), (X - 3, y - 64), (X - 7, y - 60))
+        for v in (-25, 24):          # le mollette
+            t.r(X + v - 2, y - 47, 5, 16, NERO), t.r(X + v - 1, y - 46, 3, 14, c(CROMO, 11)), t.r(X + v - 1, y - 46, 1, 14, c(CROMO, 15))
+        t.r(X - 13, y - 54, 27, 13, NERO), t.r(X - 12, y - 53, 25, 11, c(PAGLIA, 13)), t.r(X - 10, y - 51, 21, 1, c(LUCI, 3)), t.r(X - 10, y - 49, 15, 1, c(SISTEMA, 6)), t.r(X - 10, y - 47, 19, 1, c(SISTEMA, 6)), t.r(X - 10, y - 45, 11, 1, c(SISTEMA, 6))
+    elif quale == 64:          # la Manx: lo stesso Solex, all'aperto, con un filtro di spugna da motocicletta stretto da una fascetta. La sabbia entra lo stesso
+        solex(t, x, y)
+        t.r(x - 10, y - 32, 20, 5, NERO), t.r(x - 9, y - 31, 18, 3, c(CROMO, 10)), t.r(x - 9, y - 31, 18, 1, c(CROMO, 15)), t.r(x + 8, y - 33, 6, 6, c(CROMO, 7)), t.r(x + 8, y - 33, 6, 1, c(CROMO, 14))
+        t.p(NERO, (x - 19, y - 32), (x + 19, y - 32), (x + 25, y - 42), (x + 23, y - 62), (x + 14, y - 69), (x - 14, y - 69), (x - 23, y - 62), (x - 25, y - 42)), t.p(c(LUCI, 4), (x - 18, y - 33), (x + 18, y - 33), (x + 23, y - 42), (x + 21, y - 61), (x + 13, y - 67), (x - 13, y - 67), (x - 21, y - 61), (x - 23, y - 42))
+        t.p(c(LUCI, 5), (x - 14, y - 36), (x - 3, y - 36), (x - 3, y - 64), (x - 12, y - 64), (x - 18, y - 59), (x - 19, y - 43)), t.p(c(LUCI, 2), (x + 11, y - 34), (x + 18, y - 34), (x + 22, y - 42), (x + 20, y - 60), (x + 13, y - 66))
+        for k in range(46):          # i pori della spugna
+            a, b = (k * 37) % 39 - 19, (k * 23) % 31
+            t.r(x + a, y - 65 + b, 1, 1, c(LUCI, 1 if k % 3 else 7))
+        t.r(x - 21, y - 40, 43, 3, NERO), t.r(x - 20, y - 39, 41, 1, c(CROMO, 13)), t.o(x + 31, y - 5, 2, c(PAGLIA, 12)), t.o(x + 37, y - 3, 1.5, c(PAGLIA, 10))
+    elif quale == 65:          # la SC/Rambler: il Carter, la padella blu aperta sopra e la guarnizione che si chiude contro la scatola sul cofano, con la farfalla a depressione
+        t.r(x - 40, y - 5, 80, 5, c(MARE, 6)), t.r(x - 40, y - 5, 80, 1, c(MARE, 13)), quadricorpo_basso(t, x, y - 5)
+        t.p(NERO, (x - 70, y - 40), (x + 70, y - 40), (x + 60, y - 26), (x - 60, y - 26)), t.p(c(MARE, 7), (x - 68, y - 39), (x + 68, y - 39), (x + 59, y - 27), (x - 59, y - 27)), t.p(c(MARE, 12), (x - 52, y - 38), (x - 30, y - 38), (x - 33, y - 28), (x - 48, y - 28)), t.r(x - 58, y - 28, 116, 1, c(MARE, 4))
+        t.r(x - 62, y - 53, 124, 14, NERO), t.r(x - 60, y - 51, 120, 11, c(PAGLIA, 13))
+        for k in range(30):          # le pieghe della carta
+            t.r(x - 59 + k * 4, y - 51, 1, 11, c(PAGLIA, 8))
+        t.r(x - 60, y - 51, 120, 1, c(TERRA, 6)), t.r(x - 74, y - 43, 148, 5, NERO), t.r(x - 73, y - 42, 146, 3, c(MARE, 9)), t.r(x - 73, y - 42, 146, 1, c(MARE, 14))
+        t.p(NERO, (x - 72, y - 66), (x + 72, y - 66), (x + 66, y - 53), (x - 66, y - 53)), t.p(c(ASFALTO, 5), (x - 70, y - 65), (x + 70, y - 65), (x + 65, y - 54), (x - 65, y - 54))
+        for k in range(23):          # la gomma spugnosa
+            t.r(x - 64 + k * 5.7, y - 63 + (k % 3) * 2, 3, 2, c(ASFALTO, 9 if k % 2 else 2))
+        t.r(x - 70, y - 65, 140, 1, c(ASFALTO, 12)), t.r(x - 30, y - 71, 60, 6, NERO), t.r(x - 29, y - 70, 58, 4, c(MARE, 8)), t.r(x - 29, y - 70, 58, 1, c(MARE, 14)), t.r(x - 5, y - 77, 11, 7, NERO), t.r(x - 4, y - 76, 9, 2, c(CROMO, 15)), t.r(x - 2, y - 75, 5, 5, c(CROMO, 9))
+        t.o(x + 58, y - 74, 9, NERO), t.o(x + 58, y - 74, 8, c(CROMO, 9)), t.o(x + 57, y - 76, 5, c(CROMO, 13)), t.r(x + 57, y - 67, 3, 5, c(CROMO, 10)), t.r(x - 22, y - 36, 45, 8, NERO), t.r(x - 21, y - 35, 43, 6, c(NEUTRO, 15)), t.r(x - 21, y - 35, 14, 6, c(LUCI, 3)), t.r(x + 8, y - 35, 14, 6, c(MARE, 5)), t.r(x - 4, y - 33, 9, 2, c(ASFALTO, 2))          # la decalcomania coi tre colori
     else:          # l'S.Co.T.: due rotori in una carcassa piccola tutta alette, due cinghie, due Stromberg sopra
         t.r(x - 44, y - 6, 88, 6, c(CROMO, 6)), t.r(x - 44, y - 6, 88, 1, c(CROMO, 13))
         t.p(NERO, (x - 48, y - 12), (x - 48, y - 38), (x - 40, y - 47), (x + 40, y - 47), (x + 48, y - 38), (x + 48, y - 12), (x + 40, y - 5), (x - 40, y - 5))
@@ -2526,6 +2606,12 @@ def presa_di_marca(t, x, y, quale, corpo):
         for X in (x - 24, x + 24):
             stromberg(t, X, y - 45), t.o(X, y - 73, 14, NERO, 4), t.o(X, y - 73, 13, c(PAGLIA, 12), 3), t.o(X, y - 73, 11, c(PAGLIA, 5), 2), t.o(X - 5, y - 73, 4, NERO, 1.4), t.o(X + 5, y - 73, 4, NERO, 1.4)
         t.r(x - 9, y - 56, 19, 2, c(CROMO, 13)), t.r(x - 3, y - 64, 7, 6, NERO), t.r(x - 2, y - 63, 5, 4, c(PAGLIA, 11)), t.l(x - 9, y - 61, x - 3, y - 61, c(TERRA, 11), 2), t.l(x + 4, y - 61, x + 10, y - 61, c(TERRA, 11), 2)
+
+
+def solex(t, x, y):
+    """Il Solex da 28 dei quattro contrapposti: una bocca, la vaschetta di zama e la leva del gas."""
+    t.r(x - 14, y - 5, 28, 5, NERO), t.r(x - 13, y - 4, 26, 4, c(CROMO, 6)), t.r(x - 13, y - 4, 26, 1, c(CROMO, 13)), t.r(x - 10, y - 28, 20, 24, NERO), t.tubo(x - 9, y - 27, 18, 22, CROMO, (13, 12, 10, 9, 8, 7, 6, 5)), t.r(x - 9, y - 17, 18, 1, c(CROMO, 4))
+    t.r(x - 25, y - 25, 16, 18, NERO), t.r(x - 24, y - 24, 14, 16, c(CROMO, 9)), t.r(x - 24, y - 24, 14, 2, c(CROMO, 14)), t.r(x - 24, y - 13, 14, 1, c(CROMO, 5)), t.o(x - 17, y - 16, 2.5, c(PAGLIA, 11)), t.r(x + 9, y - 13, 9, 3, c(PAGLIA, 10)), t.r(x + 15, y - 13, 3, 12, c(PAGLIA, 8)), t.r(x - 30, y - 22, 6, 3, c(TERRA, 10))
 
 
 def carter_w1(t, x, y):
@@ -2547,7 +2633,7 @@ def quadricorpo_basso(t, x, y):
     t.r(x - 20, y - 21, 40, 21, NERO), t.r(x - 19, y - 20, 38, 20, c(PAGLIA, 7)), t.r(x - 19, y - 20, 38, 2, c(PAGLIA, 12)), t.r(x + 16, y - 20, 3, 20, c(PAGLIA, 10)), t.r(x - 15, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x + 1, y - 15, 12, 11, c(PAGLIA, 9)), t.r(x - 15, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x + 1, y - 15, 12, 1, c(PAGLIA, 13)), t.r(x - 19, y - 3, 38, 3, c(CROMO, 7)), t.r(x - 24, y - 10, 6, 3, c(CROMO, 11))
 
 
-PRESE = 60          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
+PRESE = 66          # quante sono: le prime quattro vanno bene a tutti, le altre stanno in `presa_di_marca`
 
 
 def presa_aria(quale):
@@ -2628,7 +2714,7 @@ def scarichi(quale, s):
 
 def flangia(m, s):
     """Dove si attacca lo scarico sulla testa: fuori dalla bancata s, in pixel della tavola."""
-    t = Sezione(8, 8, radians(m.get("gradi", 45)))
+    t = Sezione(8, 8, radians(m.get("gradi", m.get("bancata", 45))))
     if m.get("boxer"):
         x, y = sezione(m).b(s, m["D"] + 46, -m["B"] / 2 - 26)
         return x, y - m["su"]

@@ -83,15 +83,16 @@ std::uint8_t vicino(const Palette& p, Lab c) {
 
 // I colori fissi sono pochi: se ogni tono cercasse per conto suo il più vicino, una fascia crema diventerebbe pesca, pistacchio e grigio.
 // Qui si sceglie la scala intera: vicina alla tinta voluta, che sale sempre in luce, e che cambia rampa e colore il meno possibile
-void Palette::ritingi(Tinte& t, Rampa da, Rgb colore) const {
+double Palette::ritingi(Tinte& t, Rampa da, Rgb colore) const {
     constexpr int DA = ASFALTO * 16, QUANTI = VERNICE_A * 16 - DA;
     std::uint64_t chiave = 1469598103934665603ull;
     const auto impasta = [&](Rgb c) { for (const std::uint8_t b : c) chiave = (chiave ^ b) * 1099511628211ull; };
     impasta(colore);
     for (int j = 0; j < QUANTI; ++j) impasta(rgb(DA + j));
-    static thread_local std::map<std::uint64_t, std::array<std::uint8_t, 16>> gia;
+    struct Fatta { std::array<std::uint8_t, 16> scala; double lontana; };
+    static thread_local std::map<std::uint64_t, Fatta> gia;
     const auto nota = gia.find(chiave);
-    if (nota != gia.end()) { std::copy(nota->second.begin(), nota->second.end(), t.begin() + da * 16); return; }
+    if (nota != gia.end()) { std::copy(nota->second.scala.begin(), nota->second.scala.end(), t.begin() + da * 16); return nota->second.lontana; }
 
     Palette p = *this;
     p.vernicia(da, colore);
@@ -124,9 +125,15 @@ void Palette::ritingi(Tinte& t, Rampa da, Rgb colore) const {
         scala[i] = static_cast<std::uint8_t>(DA + j);
         if (i) j = prima[i][static_cast<std::size_t>(j)];
     }
+    double lontana = 0;
+    for (std::size_t i = 4; i <= 10; ++i) {   // i toni che coprono la lamiera
+        const Lab x = v[i], y = c[static_cast<std::size_t>(scala[i] - DA)];
+        lontana += std::sqrt(quadro(x.l - y.l) + quadro(x.a - y.a) + quadro(x.b - y.b)) / 7;
+    }
     if (gia.size() > 512) gia.clear();
-    gia.emplace(chiave, scala);
+    gia.emplace(chiave, Fatta{scala, lontana});
     std::copy(scala.begin(), scala.end(), t.begin() + da * 16);
+    return lontana;
 }
 
 Tinte Palette::ombra(double quanto) const {

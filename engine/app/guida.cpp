@@ -102,30 +102,60 @@ std::shared_ptr<const FoglioAuto> fogli_interi(const std::string& id) {
     return ultimi.back().second;
 }
 
-Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste, int cerchi) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C
+Tinte tinte_auto(Palette& p, const ModelloAuto& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste, int cerchi, Vere vere) {   // i fogli sono dipinti con VERNICE_A e VERNICE_C
     const auto c = std::find_if(m.colori.begin(), m.colori.end(), [&](const auto& x) { return x.first == nome; });
     if (c == m.colori.end()) throw std::runtime_error(m.nome + ": colore sconosciuto «" + nome + "»");
     p.vernicia(banco, c->second);
     Tinte t = tinte_uguali();
-    p.ritingi(t, VERNICE_C, m.seconda);
-    // Le zone ritingibili tornano al materiale di fabbrica; poi passa chi le ha volute diverse
     const auto copia = [&](Rampa segno, int rampa) { for (std::size_t i = 0; i < 16; ++i) t[static_cast<std::size_t>(segno) * 16 + i] = static_cast<std::uint8_t>(rampa * 16 + static_cast<int>(i)); };
-    const auto piena = [&](Rampa segno, std::uint8_t indice) { std::fill_n(t.begin() + segno * 16, 16, indice); };
-    copia(VERNICE_A, banco);
-    for (const Rampa z : {zona::TETTO, zona::LIVREA, zona::FIANCHI}) copia(z, banco);
-    if (m.scoperta) p.ritingi(t, zona::TETTO, m.capote);
-    copia(zona::VETRI, VETRO), copia(zona::SEDILI, VETRO), copia(zona::BORCHIE, CROMO), copia(zona::CERCHI, m.ruota.verniciata && (cerchi <= 0 || m.altre_ruote.at(static_cast<std::size_t>(cerchi) - 1).verniciata) ? banco : CROMO);   // sull'auto dai cerchi verniciati, quelli cromati montati dopo restano cromati
-    if (m.sedili) p.ritingi(t, zona::SEDILI, *m.sedili);
-    if (m.fascia == "rossa") p.ritingi(t, zona::FASCIA, {190, 30, 30});
-    else piena(zona::FASCIA, static_cast<std::uint8_t>(m.fascia == "nera" ? VETRO * 16 + 2 : NEUTRO * 16 + 14));
+    // Che cosa vuole ogni zona: come esce di fabbrica, poi come l'ha voluta chi guida. Chi non è qui segue la carrozzeria
+    std::map<Rampa, Rgb> vuole{{VERNICE_C, m.seconda}};
+    std::vector<Rampa> come_lei{VERNICE_A};
+    if (m.scoperta) vuole[zona::TETTO] = m.capote;
+    if (m.livrea) vuole[zona::LIVREA] = *m.livrea;
+    if (m.fianchi) vuole[zona::FIANCHI] = *m.fianchi;
+    if (m.sedili) vuole[zona::SEDILI] = *m.sedili;
+    if (m.fascia == "rossa") vuole[zona::FASCIA] = {190, 30, 30};
+    else std::fill_n(t.begin() + zona::FASCIA * 16, 16, static_cast<std::uint8_t>(m.fascia == "nera" ? VETRO * 16 + 2 : NEUTRO * 16 + 14));
+    copia(zona::VETRI, VETRO), copia(zona::SEDILI, VETRO), copia(zona::BORCHIE, CROMO), copia(zona::CERCHI, CROMO);
+    if (m.ruota.verniciata && (cerchi <= 0 || m.altre_ruote.at(static_cast<std::size_t>(cerchi) - 1).verniciata)) {   // sull'auto dai cerchi verniciati, quelli cromati montati dopo restano cromati
+        if (m.cerchi && cerchi <= 0) vuole[zona::CERCHI] = *m.cerchi;
+        else come_lei.push_back(zona::CERCHI);
+    }
     static const std::map<std::string, Rampa> ZONE{{"tetto", zona::TETTO}, {"livrea", zona::LIVREA}, {"fianchi", zona::FIANCHI}, {"vetri", zona::VETRI}, {"sedili", zona::SEDILI},
                                                    {"borchie", zona::BORCHIE}, {"cerchi", zona::CERCHI}, {"fascia", zona::FASCIA}, {"seconda", VERNICE_C}, {"cromature", CROMO}};
     for (const Veste& v : veste) {
         const auto z = ZONE.find(v.zona);
         if (z == ZONE.end()) continue;            // quello che si vede solo dal posto di guida
         const auto u = [&](std::size_t i) { return static_cast<std::uint8_t>(v.tinta[i]); };
-        if (v.tinta[0] < 0) copia(z->second, banco);
-        else p.ritingi(t, z->second, {u(0), u(1), u(2)});
+        if (v.tinta[0] < 0) vuole.erase(z->second), come_lei.push_back(z->second);
+        else vuole[z->second] = {u(0), u(1), u(2)}, std::erase(come_lei, z->second);   // scelta in officina: non segue più la carrozzeria
+    }
+    for (const Rampa z : {zona::TETTO, zona::LIVREA, zona::FIANCHI}) if (!vuole.contains(z)) come_lei.push_back(z);
+    // I colori fissi non hanno né un rosso né un blu pieno. Il colore che ci perderebbe di più, contando quanto si vede, prende la rampa libera; se la carrozzeria
+    // è bianca, grigia o nera, che nei colori fissi sta benissimo, gli cede la sua, e la rampa libera va al secondo
+    struct Tinta { Rgb colore; double perde; std::vector<Rampa> zone; };
+    std::vector<Tinta> tinte;
+    for (const auto& [z, colore] : vuole) {
+        const double pesa = z == zona::TETTO || z == zona::LIVREA || z == zona::FIANCHI || z == VERNICE_C ? 1.0 : z == zona::CERCHI ? 0.6 : 0.25, lontana = p.ritingi(t, z, colore);
+        if (lontana < 0.055) continue;
+        const auto uguale = std::find_if(tinte.begin(), tinte.end(), [&](const Tinta& x) { return std::abs(x.colore[0] - colore[0]) + std::abs(x.colore[1] - colore[1]) + std::abs(x.colore[2] - colore[2]) < 36; });
+        if (uguale == tinte.end()) tinte.push_back({colore, pesa * lontana, {z}});
+        else {
+            if (pesa * lontana > uguale->perde) uguale->colore = colore;
+            uguale->perde += pesa * lontana, uguale->zone.push_back(z);
+        }
+    }
+    std::stable_sort(tinte.begin(), tinte.end(), [](const Tinta& a, const Tinta& b) { return a.perde > b.perde; });
+    const auto da_sola = [&](const Tinta& x, Rampa dove) { p.vernicia(dove, x.colore); for (const Rampa z : x.zone) copia(z, dove); };
+    std::size_t prossima = 0;
+    Tinte lei = t;
+    const bool cede = vere.cede && tinte.size() > (vere.libera >= 0 ? 1u : 0u) && p.ritingi(lei, VERNICE_A, c->second) < 0.04;
+    if (cede) da_sola(tinte[prossima++], banco);
+    if (vere.libera >= 0 && prossima < tinte.size()) da_sola(tinte[prossima++], static_cast<Rampa>(vere.libera));
+    for (const Rampa z : come_lei) {
+        if (cede) std::copy_n(lei.begin() + VERNICE_A * 16, 16, t.begin() + z * 16);
+        else copia(z, banco);
     }
     return t;
 }
@@ -344,7 +374,8 @@ Guida::Guida(const Allestimento& mia, const std::string& luogo, const std::optio
     ombra_ = palette_.ombra(0.62);
     danni_restano_ = mia.danni_restano;
     const auto prepara = [&](Mezzo& m, const std::string& nome, Rampa banco, const std::vector<Veste>& veste) {
-        m.tinte = tinte_auto(palette_, m.modello, nome, banco, veste, m.cerchi);
+        // in strada la terza rampa di vernice è libera, e va a chi guida. Se dentro c'è lamiera a vista, il banco resta alla carrozzeria
+        m.tinte = tinte_auto(palette_, m.modello, nome, banco, veste, m.cerchi, banco == VERNICE_A ? Vere{VERNICE_C, !abitacolo_.verniciato()} : Vere{-1, true});
         m.tinte_freno = m.tinte;
         for (std::size_t i = 0; i < 4; ++i) m.tinte_freno[LUCI * 16 + i] = static_cast<std::uint8_t>(LUCI * 16 + 4 + (i > 1));
     };

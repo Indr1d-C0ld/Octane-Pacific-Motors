@@ -1,5 +1,5 @@
 // Trazione davanti e integrale, semiassi oscillanti, turbo e compressore, giunto idraulico, raffreddamento ad aria.
-// Le auto campione stanno in test/campioni: servono alle prove e non fanno parte del catalogo del gioco.
+// Le auto campione, quando servono, stanno in test/campioni e non fanno parte del catalogo del gioco.
 #include "doctest/doctest.h"
 
 #include <algorithm>
@@ -22,8 +22,9 @@ namespace fs = std::filesystem;
 
 namespace {
 
+// Oggi nessuna: le auto campione sono arrivate tutte nel gioco, e senza file Git non tiene la cartella
 const std::vector<Scheda>& campioni() {
-    static const std::vector<Scheda> c = carica_catalogo(OCTANE_CAMPIONI);
+    static const std::vector<Scheda> c = fs::is_directory(OCTANE_CAMPIONI) ? carica_catalogo(OCTANE_CAMPIONI) : std::vector<Scheda>{};
     return c;
 }
 const std::vector<Scheda>& catalogo() {
@@ -301,7 +302,8 @@ TEST_CASE("turbo: la spinta arriva dopo, e prima ai giri alti che ai bassi") {
 }
 
 TEST_CASE("centrifugo: con il regolatore la pressione sale con il quadrato dei giri e poi si ferma, e i valori pubblicati restano") {
-    const Scheda& s = auto_(AVANTI);
+    Scheda s = auto_(AVANTI);
+    s.motore.omega_soffio_pieno = 3500 * PI / 30;   // il compressore vero dell'Avanti non ha regolatore: qui gliene si mette uno che si ferma ben prima del regime di potenza
     DatiMotore libero = s.motore;
     libero.omega_soffio_pieno = 0.0;   // senza il campo cresce fino al regime di potenza
     const Motore con(s.motore), senza(libero);

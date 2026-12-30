@@ -52,7 +52,8 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
         s.raggio = num(r, "raggio", s.raggio), s.larghezza = num(r, "larghezza", s.larghezza), s.cerchio = num(r, "cerchio", s.cerchio);
         due("fascia_bianca", s.bianco0, s.bianco1), due("fessure_raggi", s.fessura0, s.fessura1);
         s.fessure = r["fessure"].value_or(s.fessure), s.fessura_larga = num(r, "fessure_larghezza", s.fessura_larga), s.coppa = num(r, "borchia", s.coppa);
-        s.dadi = r["dadi"].value_or(s.dadi), s.dadi_r = num(r, "dadi_raggio", s.dadi_r), s.verniciata = r["verniciata"].value_or(s.verniciata);
+        s.dadi = r["dadi"].value_or(s.dadi), s.dadi_r = num(r, "dadi_raggio", s.dadi_r), s.verniciata = r["verniciata"].value_or(s.verniciata), s.anello = r["anello"].value_or(s.anello);
+        s.raggio_dietro = num(r, "raggio_dietro", s.raggio_dietro), s.larghezza_dietro = num(r, "larghezza_dietro", s.larghezza_dietro);
         return s;
     };
     if (const auto* r = t["ruota"].as_table()) {
@@ -82,6 +83,9 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
     };
     if (t.contains("capote")) m.scoperta = true, m.capote = tinta("capote");
     if (t.contains("sedili")) m.sedili = tinta("sedili");
+    if (t.contains("livrea")) m.livrea = tinta("livrea");
+    if (t.contains("fianchi")) m.fianchi = tinta("fianchi");
+    if (t.contains("cerchi")) m.cerchi = tinta("cerchi");
     if (t.contains("cassone")) {
         const auto* c = t["cassone"].as_array();
         if (!c || c->size() != 4) errore(percorso, "cassone: servono testa, coda, mezza larghezza e altezza del pianale");
@@ -89,6 +93,13 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
         m.cassone = Cassone{n(0), n(1), n(2), n(3)};
         if (m.cassone->a - m.cassone->da < 0.5f || m.cassone->largo < 0.3f || m.cassone->fondo < 0.2f) errore(percorso, "cassone: misure impossibili");
         if (m.scoperta) errore(percorso, "cassone: un'auto con la capote non ha il cassone");
+    }
+    if (t.contains("seduta")) m.seduta = num(t, "seduta", 0.6);
+    if (t.contains("panche")) {
+        const auto* a = t["panche"].as_array();
+        if (!a || a->size() > 3) errore(percorso, "panche: al massimo tre x, dal davanti alla coda; vuoto se dietro non c'è niente");
+        m.panche.emplace();
+        for (const auto& e : *a) m.panche->push_back(static_cast<float>(e.value_or(0.0)));
     }
     // «quando»: segni e tubi che ci sono solo a capote su, o solo a capote giù
     const auto adesso = [&](const toml::table& g, const char* cosa) {
@@ -175,7 +186,24 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
                 m.tubo(m.scocca_, asse, num(g, "alto", 0.05), num(g, "largo", 0.03), NOMI_MATERIA.at(mat), false, g["uovo"].value_or(false));
             }
         }
-    m.maglia_ruota();
+    if (const auto* a = t["blocco"].as_array())
+        for (const auto& e : *a) {
+            const auto& g = *e.as_table();
+            if (!adesso(g, "blocco")) continue;
+            const auto tre = [&](const char* k) {
+                const auto* c = g[k].as_array();
+                if (!c || c->size() != 3) errore(percorso, std::string("blocco: ") + k + " vuole tre numeri");
+                return V3{static_cast<float>((*c)[0].value_or(0.0)), static_cast<float>((*c)[1].value_or(0.0)), static_cast<float>((*c)[2].value_or(0.0))};
+            };
+            const V3 c = tre("centro"), k = tre("mezzi");
+            const float stretto = std::min({k.x, k.y, k.z}), smusso = num(g, "smusso", 0.01);
+            if (stretto < 0.004f || smusso <= 0 || smusso > stretto) errore(percorso, "blocco: misure impossibili");
+            const std::string mat = g["materia"].value_or(std::string{"nero"});
+            if (!NOMI_MATERIA.contains(mat)) errore(percorso, "blocco: materia sconosciuta «" + mat + "»");
+            m.scatola(m.scocca_, {-c.x, c.y, c.z}, k, smusso, NOMI_MATERIA.at(mat));
+            if (g["specchio"].value_or(false)) m.scatola(m.scocca_, {-c.x, -c.y, c.z}, k, smusso, NOMI_MATERIA.at(mat));
+        }
+    m.maglia_ruote();
     m.arreda(come.guida);
     return m;
 }

@@ -1,0 +1,156 @@
+[auto]
+nome = "Avanti R2"
+marca = "Studebaker"
+allestimento = "289 Jet Thrust R2 con compressore Paxton SN-60, 4 marce Warner T-10, ponte 3,73"
+anno = 1963
+indice = 116
+
+[motore]
+sigla = "V8 289 JET THRUST R2"
+cilindrata_cc = 4737
+cilindri = 8
+compressione = 9.0
+potenza_hp = 289
+potenza_giri = 4800
+coppia_lbft = 327
+coppia_giri = 3700
+resa = 0.80
+inerzia_kgm2 = 0.23
+minimo_giri = 700
+massimo_giri = 6000
+soffio = "centrifugo"
+sovrapressione_bar = 0.34
+soffio_pieno_giri = 5000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.54, 1.89, 1.51, 1.00]
+retromarcia = 2.61
+ponte = 3.73
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 620
+
+[telaio]
+massa_kg = 1588
+ripartizione_ant = 0.585
+passo_mm = 2769
+carreggiata_ant_mm = 1457
+carreggiata_post_mm = 1437
+baricentro_mm = 530
+lunghezza_mm = 4888
+larghezza_mm = 1788
+altezza_mm = 1368
+sbalzo_ant_mm = 975
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.3
+barra_n_mm = 7
+compressione_ns_m = 1000
+estensione_ns_m = 2400
+corsa_mm = 85
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.25
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 23.8
+barra_n_mm = 2
+compressione_ns_m = 950
+estensione_ns_m = 2100
+corsa_mm = 95
+centro_rollio_mm = 260
+antiaffondamento = 0.35
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "6.70-15"
+tipo = "tele incrociate"
+raggio_mm = 332
+carico_nominale_n = 5400
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 20
+
+[freni]
+ant = "disco"
+post = "tamburo"
+decelerazione_g = 0.97
+ripartizione_ant = 0.62
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.40
+area_m2 = 1.98
+portanza_ant = 0.15
+portanza_post = 0.05
+
+[sterzo]
+rapporto = 24.5
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 79.5
+acqua_l = 17.0
+termostato_c = 77
+ebollizione_c = 119
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.0
+
+[prove]
+da_0_a_60_s = [6.3, 7.9]
+quarto_miglio_s = [16.0, 16.2]
+quarto_miglio_mph = [88, 93]
+massima_mph = [118, 135]
+frenata_60_piedi = 124.5
+tempi_mph = [60, 70, 80, 90, 100]
+tempi_s = [7.9, 10.3, 12.8, 15.4, 18.9]
+
+[fonti]
+motore = "B 289 pollici, 3,5625 x 3,625, 289 cavalli lordi a 4.800 giri (hp SAE), un quadricorpo Carter AFB 3507S: https://over-drive-magazine.com/2025/08/20/1963-studebaker-avanti-fact-sheet/ . La casa non dichiarò mai la potenza; Hot Rod, giugno 1963, ne stimava 285 (https://theavanti.com/63_stepforward.html). Compressione 9 a 1: A, Car and Driver, gennaio 1963, scansione letta: https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-01-CD-Studebaker-Avanti-Test-1-6.pdf ; il 10,25 della scheda riassuntiva è quello dell'R1"
+"motore.coppia_lbft" = "C ricavata: la casa non la pubblicò (Car and Driver lo scrive). I 289 cavalli a 4.800 giri chiedono già 316 libbre-piede; il modulo AMA dell'R3, stesso compressore, dà una coppia massima del 3,9% sopra quella del regime di potenza: https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-Studebaker-R3-AMA-1-21.pdf (A). Applicando la stessa quota vengono 327-328. I 333 a 3.200 della Golden Hawk 1957 erano del McCulloch a puleggia variabile, un'altra curva"
+"motore.coppia_giri" = "C ricavata dal modulo AMA dell'R3: 4.000 su 5.200, cioè 0,77 del regime di potenza"
+"motore.resa" = "C regola comune degli anni Sessanta, 0,80. Non è tarata: la prova di Hot Rod torna così"
+"motore.inerzia_kgm2" = "C stima: albero d'acciaio, corsa di 92 mm e volano normale"
+"motore.minimo_giri" = "C stima, camma da 260 gradi con punterie meccaniche"
+"motore.massimo_giri" = "A linea rossa a 6.000 giri, Car and Driver, gennaio 1963, scansione letta: https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-01-CD-Studebaker-Avanti-Test-1-6.pdf"
+"motore.sovrapressione_bar" = "B cinque libbre: https://over-drive-magazine.com/2025/08/20/1963-studebaker-avanti-fact-sheet/ ; Car and Driver, gennaio 1963, ne scrive quattro e mezza"
+"motore.soffio_pieno_giri" = "B rapporto fisso, senza regolatore: cinque libbre a 5.000 giri per Motor Trend, luglio 1962 (https://theavanti.com/62_motortrend.html ), a 5.200 per Hot Rod, giugno 1963. Un proprietario ricorda cinque libbre già a 3.500, su aoai.org: non seguito"
+trasmissione = "A Warner T-10D 2,54 / 1,89 / 1,51 / 1, retromarcia 2,61: modulo AMA, pagina 15, https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-Studebaker-R3-AMA-1-21.pdf . Ponte 3,73, quello normale dell'R2 a quattro marce: https://over-drive-magazine.com/2025/08/20/1963-studebaker-avanti-fact-sheet/ , e quello dell'auto di Car and Driver e di Hot Rod. Twin Traction a richiesta, 39 dollari: qui no, e si sente"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima; il grafico di Car and Driver mostra pause fra tre e cinque decimi"
+"trasmissione.frizione_nm" = "C calcolata: disco da 10 pollici e mezzo con 2.217 libbre (A, modulo AMA dell'R3, pagina 15), attrito 0,30, un quinto in meno per le molle dell'R2"
+telaio = "A passo 109 pollici, carreggiate 57,375 e 56,56, lunghezza 192,44: Motor Trend, agosto 1963, https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-08-MT-Two-Avanti-Test-1-6.pdf . Larghezza 70,4 e altezza 53,875: B, https://over-drive-magazine.com/2025/08/20/1963-studebaker-avanti-fact-sheet/"
+"telaio.massa_kg" = "A 3.500 libbre con il pieno, pesata da Car and Driver, gennaio 1963, scansione letta: https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-01-CD-Studebaker-Avanti-Test-1-6.pdf . Hot Rod ne trovò 3.590 con l'automatico, Motor Trend 3.480. Le 3.095-3.148 che si leggono in giro sono di spedizione"
+"telaio.ripartizione_ant" = "A 41,5% dietro, Car and Driver, gennaio 1963, scansione letta: https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-01-CD-Studebaker-Avanti-Test-1-6.pdf . 59 per Road & Track, 60 per Motor Trend, 56 per Hot Rod con l'automatico"
+"telaio.baricentro_mm" = "C stima: tetto e cofano di vetroresina, ma motore di ghisa alto e telaio della Lark"
+"telaio.sbalzo_ant_mm" = "C misurato sul disegno di fianco di Car and Driver, gennaio 1963, pagina 47"
+sospensioni_ant = "C ammortizzatori, corsa, centro di rollio e cedevolezza stimati; Gabriel registrabili a tre posizioni (A, Motor Trend, agosto 1963), qui in quella di mezzo"
+"sospensioni_ant.molla_n_mm" = "B 110 libbre per pollice alla ruota, molle della Lark della polizia: https://theavanti.com/chassis.html . Il pacchetto pesante dell'R3 ne ha 130 (A, modulo AMA, pagina 20)"
+"sospensioni_ant.barra_n_mm" = "C stima dalla barra da tre quarti di pollice del modulo AMA dell'R3; Car and Driver la chiama pesante"
+sospensioni_post = "C ammortizzatori, corsa, centro di rollio e geometria stimati; puntoni di reazione e barra di serie (A, Car and Driver, gennaio 1963)"
+"sospensioni_post.molla_n_mm" = "B 136 libbre per pollice alla ruota, balestre a cinque foglie della familiare: https://theavanti.com/chassis.html"
+gomme = "C coefficienti comuni alle tele incrociate, 0,85 / 0,87"
+"gomme.misura" = "A 6.70 x 15, Firestone 500 nella prova: Car and Driver, gennaio 1963, scansione letta: https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-01-CD-Studebaker-Avanti-Test-1-6.pdf"
+"gomme.raggio_mm" = "B 23,5 miglia/h ogni mille giri con il ponte 3,31, osservate da Motor Trend, agosto 1963: vengono 332 mm. Le 19,6 di Car and Driver con il 3,73 ne darebbero 313, troppo poco per una 6.70-15"
+freni = "A dischi Bendix-Dunlop da 11 pollici e mezzo, tamburi alettati da 11 per 2 dietro: Motor Trend, agosto 1963, https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-08-MT-Two-Avanti-Test-1-6.pdf . Ripartizione 62% davanti: Hot Rod, giugno 1963, https://theavanti.com/63_stepforward.html . Masse stimate (C)"
+"freni.decelerazione_g" = "A 124,5 piedi da 60 miglia/h, cioè 0,97 g: Motor Trend, agosto 1963. Con le gomme comuni a 0,85 la simulazione non ci arriva, vedi prove"
+aerodinamica = "C area 0,81 per larghezza per altezza; portanza stimata"
+"aerodinamica.cx" = "C stima: la sagoma non passò dalla galleria. Le 158 miglia/h di una R2 a Bonneville (Hot Rod, giugno 1963) chiedono un valore fra 0,37 e 0,42, secondo i cavalli che si credono"
+sterzo = "A 24,5 a 1, cinque giri da un estremo all'altro: Hot Rod, giugno 1963, https://theavanti.com/63_stepforward.html . Angolo dai cinque giri. L'auto di Car and Driver aveva lo sterzo rapido, tre giri e mezzo"
+liquidi = "A 21 galloni e 18 quarti con il riscaldamento, termostato da 170 gradi Fahrenheit: modulo AMA dell'R3, pagine 8 e 9, https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-Studebaker-R3-AMA-1-21.pdf"
+"liquidi.ebollizione_c" = "C calcolata dal tappo fra 12 e 15 libbre, modulo AMA, pagina 9"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "C stima, dalle 30 libbre a 2.000 giri del modulo AMA, pagina 7"
+prove = "B tutte R2 a quattro marce. Hot Rod, giugno 1963, ponte 3,73: 16,0 s a 90 (https://theavanti.com/63_stepforward.html ). Sports Car Graphic, febbraio 1963: 7,9 s, 16,1 a 93 (citata sul forum dello Studebaker Drivers Club). Road & Track, ottobre 1962, ponte 4,09: 7,3 s, 16,2 a 88 (https://simanaitissays.com/2023/08/24/more-than-a-lark-in-a-loewy-cage ). Car and Driver, gennaio 1963, ponte 3,73: da 6,3 a 6,8 s (A); il suo quarto di miglio, 16,4 s a 97, non si usa, perché sotto la curva del suo stesso grafico ci sono circa 440 metri"
+"prove.massima_mph" = "B 118 osservate da Car and Driver, 135 di media sui due sensi nella tabella di https://theavanti.com/performance.html"
+"prove.frenata_60_piedi" = "A Motor Trend, agosto 1963, https://over-drive-magazine.com/wp-content/uploads/2025/08/1963-08-MT-Two-Avanti-Test-1-6.pdf . La simulazione ne impiega 173: chiedono alle gomme 0,97 g, più dello 0,85 comune, e il pilota non blocca le ruote dietro. Lo scarto è dichiarato, non corretto"
+"prove.tempi_s" = "B tabella di https://theavanti.com/performance.html , gli stessi numeri di Sports Car Graphic. Mancano i primi tre: 2,9 a 30, 3,5 a 40, 5,1 a 50. Da 30 a 40 in sei decimi vorrebbe il 94% dei cavalli lordi, e da 50 a 60, senza cambiare, ce ne metterebbe poi 2,8: sembrano 4,5 e 6,1 stampati male. A 30 la simulazione arriva in 3,5"

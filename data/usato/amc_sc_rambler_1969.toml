@@ -1,0 +1,164 @@
+# AMC Hurst SC/Rambler 1969. Nuova costava 2.998 dollari (A, Car Life, maggio 1969) e nel 1969 ha pochi mesi: la fascia è il listino meno la strada fatta (grado B).
+# Galleggiante, carburazione magra, sterzo lento, assetto alto e marmitte di serie vengono dalle prove dell'epoca (A); gli altri difetti sono conoscenza generale del modello: grado C.
+versione = 1
+fascia = [2150, 2950]
+rarita = 4
+km = [1500, 24000]
+
+[[difetto]]
+id = "semiassi"
+nome = "PARAOLIO DEL PONTE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "All'interno della ruota posteriore destra c'è un velo lucido, con la polvere impastata a raggiera."
+testo = "Troppe partenze: il semiasse ha preso gioco e l'olio esce sul tamburo. Finché dura, dietro si frena con il burro."
+costo = 110
+cambia = ["freni.decelerazione_g * 0.93", "trasmissione.rendimento * 0.985"]
+
+[[difetto]]
+id = "scocca"
+nome = "SCOCCA CHE HA CEDUTO"
+zona = "fuori"
+segno = "La porta sinistra chiude solo se la si solleva, e dietro il cristallo il tetto ha un'onda leggera."
+testo = "Una carrozzeria da utilitaria con quattrocentoventicinque libbre di coppia: si è girata di poco, e lì è rimasta."
+costo = 145
+cambia = ["sospensioni_post.sterzata_rollio * 1.12", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "parafanghi"
+nome = "RUGGINE SOPRA I FARI"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sul rosso del parafango, un palmo dietro il vetro tondo, la vernice ha tre bollicine in fila."
+testo = "Il fango resta nella piega sopra il passaruota e lavora da dentro. Sulle Rambler comincia sempre da lì."
+costo = 70
+
+[[difetto]]
+id = "galleggiante_carter"
+nome = "VASCHETTA CHE SI SVUOTA"
+zona = "prova"
+segno = "Partendo a fondo tira un secondo, tossisce, e riprende quando la macchina ha smesso di spingere."
+testo = "Il galleggiante del Carter è fuori quota: in accelerazione la benzina scappa indietro e i getti pescano aria."
+costo = 26
+cambia = ["motore.coppia_lbft * 0.93", "motore.ritardo_gas_s * 1.20"]
+
+[[difetto]]
+id = "molle_valvola"
+nome = "MOLLE SENZA CARICO"
+zona = "cofano"
+segno = "Dando gas da fermi, poco sopra i quattromila si sente un tremolio di latta e poi il motore non sale più."
+testo = "Le valvole galleggiano, e una ha già baciato il pistone. Si cambiano tutte e sedici, a testate montate."
+costo = 88
+cambia = ["motore.massimo_giri * 0.95", "motore.potenza_hp * 0.94", "motore.potenza_giri * 0.95"]
+
+[[difetto]]
+id = "forchetta"
+nome = "FORCHETTA PIEGATA"
+zona = "prova"
+segno = "In terza, rilasciando di colpo dopo una tirata, la leva torna in mezzo da sola."
+testo = "La Hurst non perdona chi tira senza fermi: la forchetta è storta, e il dente non entra fino in fondo."
+costo = 98
+cambia = ["trasmissione.tempo_cambiata_s * 1.14"]
+
+[[difetto]]
+id = "bracci_strappati"
+nome = "ATTACCHI STRAPPATI"
+zona = "sotto"
+segno = "Sopra la balestra sinistra una staffa ha la vernice nuova, e la lamiera attorno è tirata come una coperta."
+testo = "Il braccio di reazione si è portato via il suo sostegno, risaldato alla buona. Il ponte ha ripreso a saltellare."
+costo = 76
+cambia = ["sospensioni_post.antiaffondamento * 0.66", "gomme.coda * 0.93"]
+
+[[difetto]]
+id = "fascetta"
+nome = "PIANTONE ALLENTATO"
+zona = "dentro"
+segno = "Tirando il volante verso di sé si sente un piccolo tac, e il contagiri cambia angolo."
+testo = "Chi ha rimontato la fascetta del Sun ha mollato anche i dadi sbagliati. Lo sterzo ha un dito di gioco in più."
+costo = 22
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.12"]
+
+[[normale]]
+zona = "fuori"
+segno = "La macchina sta alta sulle ruote, come se nel vano mancasse qualcosa di pesante."
+testo = "Nasce con le molle dure e l'assetto da sterrato. L'hanno scritto anche le riviste: il motore c'è tutto."
+
+[[normale]]
+zona = "fuori"
+segno = "Sulla targhetta, al posto del codice della vernice, c'è solo una parola abbreviata: SPEC."
+testo = "Vuol dire speciale. Erano verniciate fuori catalogo, e la targhetta non dice con quale dei due schemi."
+
+[[normale]]
+zona = "cofano"
+segno = "Con il motore al minimo lo sportello dentro la scatola resta chiuso, e a spingerlo oppone resistenza."
+testo = "Lo tiene la depressione: si apre solo a gas spalancato. Se restasse aperto, ci pioverebbe dentro."
+
+[[normale]]
+zona = "cofano"
+segno = "Per aprirlo bisogna sfilare due spilli legati a un cavetto, e intorno la vernice è graffiata a mezzaluna."
+testo = "Sono di fabbrica, come i graffi: il cavetto è lungo giusto quel tanto che serve a rovinare il bianco."
+
+[[normale]]
+zona = "sotto"
+segno = "I due ammortizzatori di dietro non sono simmetrici: uno pende in avanti, l'altro all'indietro."
+testo = "Montati così apposta, per calmare il ponte in partenza. Chi li raddrizza si ritrova l'auto che saltella."
+
+[[normale]]
+zona = "sotto"
+segno = "Le marmitte sono due barilotti senza marca Rambler, e a freddo rimbombano come una bottega di fabbro."
+testo = "Sono Thrush a lana di vetro, montate in fabbrica: un rumore da multa venduto con la garanzia."
+
+[[normale]]
+zona = "dentro"
+segno = "Al posto del manometro dell'olio e dell'amperometro ci sono due finestrelle spente."
+testo = "Solo spie: gli strumenti veri AMC non li ha messi. Il contagiri invece l'ha portato Hurst, con la fascetta."
+
+[[normale]]
+zona = "prova"
+segno = "Per svoltare a un incrocio il volante si gira, si gira ancora, e il muso arriva con comodo."
+testo = "Quattro giri da un fondo all'altro e un V8 seduto davanti: allarga anche da nuova. Non c'è niente da registrare."
+
+[[annuncio]]
+chi = "padre"
+testo = "RAMBLER 1969, due porte. Mio figlio l'ha scelta per i colori. Io la vendo per lo stesso motivo."
+stato = [0.70, 0.92]
+storia = "Il padre aveva firmato per una Rambler. Al ritiro il concessionario gli ha tenuto la porta senza guardarlo."
+
+[[annuncio]]
+chi = "aviere"
+testo = "SC/RAMBLER con quattromila miglia, sempre coperta. Parto a fine mese, destinazione non chiedetela. Contanti."
+stato = [0.75, 0.96]
+storia = "Comprata alla base con la paga di un anno. Il telo era quello di un motore d'aereo: sa ancora di cherosene."
+stile = { fascia = "BIANCA" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Hurst SC/R, R4B, collettori Doug, camma Group 19. Tredici e qualcosa con gomme buone. Le gomme buone le tengo io."
+stato = [0.55, 0.80]
+storia = "Passaporto con sei timbri di Fremont. Accanto al sesto qualcuno ha scritto a matita: finalmente."
+pezzi = { aspirazione = "R4B E HOLLEY 735", camme = "GROUP 19, 302 GRADI", scarico = "COLLETTORI DOUG", accensione = "MALLORY, DUE RUTTORI", leva = "FERMI E BOCCOLE D'OTTONE", ponte = "3,73" }
+stile = { cerchi = "GRIGIO ANTRACITE", pomello = "CROMATO", fascia = "NESSUNA" }
+prezzo = 3150
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Ultimo esemplare in salone, prezzo rivisto tre volte. Chiedere della tricolore. Si prega di non suonare il clacson."
+stato = [0.88, 1.0]
+storia = "Undici settimane in vetrina a fare da insegna. Ha venduto ventidue giardinette e mai se stessa."
+stile = { fiancate = "SCHEMA B, FASCIA BASSA", freccia = "CANCELLATA" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Rambler grigia, motore originale, guida tranquilla. Chi l'aveva prima aveva gusti da circo: ho provveduto."
+stato = [0.72, 0.94]
+storia = "Riverniciata per discrezione e venduta per sincerità: i pazienti la sentivano arrivare lo stesso."
+colore = "grigio_ascot"
+pezzi = { ruote = "ACCIAIO E COPPETTA" }
+stile = { fiancate = "GRIGIA DA IMBROGLIO", freccia = "CANCELLATA", fascia = "NESSUNA", interni = "GRIGIO PERLA" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Rambler incidentata davanti, il 390 gira. La freccia sul cofano adesso indica il parabrezza."
+stato = [0.16, 0.42]
+storia = "Trovata contro un distributore di giornali. Il titolo in prima pagina parlava di sicurezza stradale."
+colore = "grigio_primer"

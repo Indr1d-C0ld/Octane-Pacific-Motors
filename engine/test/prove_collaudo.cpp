@@ -48,9 +48,10 @@ constexpr const char* CORVETTE_56 = "chevrolet_corvette_1956";
 constexpr const char* CORVETTE_61 = "chevrolet_corvette_1961";
 constexpr const char* SAVOY = "plymouth_savoy_1962";
 constexpr const char* OLDS_442 = "oldsmobile_442_1966";
+constexpr const char* SC_RAMBLER = "amc_sc_rambler_1969";
 
-// La Savoy arriva a 60 miglia/h più tardi che su Motor Trend, mentre quarto e uscita tornano: vedi FORMATO.md
-double scarto_0_60(const std::string& id) { return id == SAVOY ? 0.16 : 0.05; }
+// La Savoy e la SC/Rambler arrivano a 60 miglia/h più tardi che sulle riviste, mentre quarto e uscita tornano: vedi FORMATO.md
+double scarto_0_60(const std::string& id) { return id == SAVOY ? 0.16 : id == SC_RAMBLER ? 0.12 : 0.05; }
 
 }  // namespace
 
@@ -77,8 +78,9 @@ double partenza_lenta(const std::string& id) {
     return n == note.end() ? 0.35 : n->second;
 }
 
-// Sulla stessa 4-4-2 le riviste danno 6,3 e 7,2 s da 0 a 60, e i parziali sono della più svelta: la loro distanza si aggiunge alla tolleranza
-double fra_riviste(const std::string& id) { return id == OLDS_442 ? 0.90 : 0.0; }
+// Sulla stessa 4-4-2 le riviste danno 6,3 e 7,2 s da 0 a 60, e i parziali sono della più svelta: la loro distanza si aggiunge alla tolleranza.
+// Così la SC/Rambler: i parziali sono di Car Life, che esce dal quarto a 100,8 miglia/h dopo 14,2 s; Car and Driver a 96,3 dopo 14,7
+double fra_riviste(const std::string& id) { return id == OLDS_442 ? 0.90 : id == SC_RAMBLER ? 0.70 : 0.0; }
 
 // Road & Track dà alla Corvette del 1961 0,9 s da 60 a 70 miglia/h, cioè 0,51 g. Sulla stessa pagina la Tapley, in seconda, non passa mai 0,29 g:
 // ce ne vogliono almeno 1,57. I 0,67 s che mancano si rimettono da lì in avanti, poi vale la tolleranza di tutti
@@ -412,7 +414,9 @@ TEST_CASE("aiuti: con il cambio manuale in staccata si scala e basta, senza anda
                 INFO(s.id << " da " << da << " m/s con il freno a " << pedale << ": in " << prima << "ª a " << a.v.velocita() * 3.6 << " km/h");
                 CHECK(salite == 0);
                 CHECK(giri < s.motore.omega_massimo);
-                CHECK(prima <= 2);
+                // In seconda, a meno che sia già troppo: con i rapporti corti del Tipo 2, o i 2.900 giri della Model A, la terza qui è quella giusta
+                const bool troppo = prima == 3 && a.v.velocita() / s.gomme.raggio * a.v.rapporto(2) > 0.5 * s.motore.omega_massimo;
+                CHECK((prima <= 2 || troppo));
             }
     }
 }

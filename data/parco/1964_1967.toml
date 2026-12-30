@@ -1791,7 +1791,7 @@ compressione = 7.0
 hp = 40
 hp_giri = 3900
 lbft = 64
-lbft_giri = 2000
+lbft_giri = 2400
 alimentazione = "un Solex monocorpo"
 
 [auto.trasmissione]
@@ -1801,13 +1801,13 @@ ponte = 4.375
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 1300
+massa_lb = 1283
 passo_in = 80.25
 lunghezza_in = 128.0
-larghezza_in = 64.0
+larghezza_in = 63.0
 altezza_in = 53.0
 carreggiata_ant_in = 51.4
-carreggiata_post_in = 50.7
+carreggiata_post_in = 53.9
 gomme = "5.60-15 davanti, larghe da sabbia dietro"
 freni = "tamburi sulle quattro ruote"
 sospensioni = "barre di torsione davanti e dietro, semiassi oscillanti"
@@ -1860,7 +1860,7 @@ testo = "Attraversa il campo di dune fino al molo senza insabbiarti neanche una 
 tecnica = "C"
 prove = "C"
 link = ["https://en.wikipedia.org/wiki/Meyers_Manx", "https://www.thehenryford.org/collections-and-research/digital-collections/artifact/191401"]
-note = "Passo: 14,25 in in meno del Maggiolino. Lunghezza e altezza dalla scheda di un esemplare 1970. Motore, rapporti, massa, carreggiate e prezzo (kit più Volkswagen usata) stimati (C)."
+note = "In gioco con 582 kg: le 1200 libbre del museo Henry Ford più liquidi e attrezzi. Nessuna prova con il 1200; Car and Driver, aprile 1967, ne provò una con un motore Porsche: 16,6 s a 78 miglia orarie. Passo: 14,25 in in meno del Maggiolino. Lunghezza e altezza dalla scheda di un esemplare 1970. Motore, rapporti, massa, carreggiate e prezzo (kit più Volkswagen usata) stimati (C)."
 
 [[auto]]
 id = "mercury_cougar_1967"
