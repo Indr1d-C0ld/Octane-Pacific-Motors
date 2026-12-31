@@ -16,7 +16,7 @@ cc = 3923
 cilindri = 8
 compressione = 6.8
 hp = 100
-hp_giri = 3600
+hp_giri = 3800
 lbft = 180
 lbft_giri = 2000
 alimentazione = "un doppio corpo Holley 94 (di partenza)"
@@ -30,11 +30,11 @@ trazione = "posteriore"
 [auto.misure]
 massa_lb = 1900
 passo_in = 98.0
-lunghezza_in = 135.0
-larghezza_in = 64.0
-altezza_in = 56.0
+lunghezza_in = 127.2
+larghezza_in = 66.6
+altezza_in = 65.6
 carreggiata_ant_in = 56.0
-carreggiata_post_in = 57.0
+carreggiata_post_in = 58.3
 gomme = "5.60-15 davanti, 8.20-15 dietro"
 freni = "tamburi idraulici Ford solo quanto basta"
 sospensioni = "assale rigido e balestra trasversale davanti, ponte rigido e balestra trasversale dietro"
@@ -85,7 +85,7 @@ testo = "Vinci sul quarto di miglio con il T-bucket senza che la temperatura toc
 [auto.fonti]
 tecnica = "C"
 link = ["https://en.wikipedia.org/wiki/Ford_flathead_V8_engine", "https://www.conceptcarz.com/z20111/ford-model-t.aspx"]
-note = "È un'auto trasformata: massa, misure, cambio e ponte sono stime (C). La coppia di 180 lb-ft a 2000 è il dato comunemente pubblicato per il 239 del dopoguerra, ricordato e non riverificato. Colori: scelta kustom, non listino Ford (nel 1923 la T era in pratica solo nera). Non c'è prezzo di listino né produzione per l'auto composta."
+note = "In gioco con 862 kg in ordine di marcia, dalle pesate dei proprietari. Le misure sono dell'auto disegnata, parabrezza e ruote compresi. Nessuna prova d'epoca di una T con il 239 di serie. È un'auto trasformata: massa, misure, cambio e ponte sono stime (C). La coppia di 180 lb-ft a 2000 è il dato comunemente pubblicato per il 239 del dopoguerra, ricordato e non riverificato. Colori: scelta kustom, non listino Ford (nel 1923 la T era in pratica solo nera). Non c'è prezzo di listino né produzione per l'auto composta."
 
 [[auto]]
 id = "ford_model_a_roadster_1929"

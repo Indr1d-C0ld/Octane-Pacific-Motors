@@ -1,0 +1,68 @@
+# Posto di guida della Ford T-Bucket. Misure in pixel della tela, 960 × 540.
+# Auto da garage: nessun disegno di fabbrica da seguire, solo l'uso di allora. La vasca della T non aveva plancia: una traversa di lamiera, e gli strumenti dove capitava.
+# Qui c'è un'asse di quercia avvitata alla traversa con cinque strumenti tondi: tachimetro in mezzo e, due per parte, amperometro e benzina, acqua e olio. Niente contagiri, orologio, radio e cassetto.
+# Volante a quattro razze più piccolo di quello di fabbrica, piantone quasi in piedi; leva lunga a pavimento. Non ci sono porte: di fianco si vede l'orlo della vasca e poi la strada.
+# Il parabrezza sono due lastre piatte una sull'altra, in una cornice dritta: davanti si vedono il motore e la schiena del radiatore. Forme e posti a occhio e a memoria: grado C.
+sguardo = [440, 126, 520]   # si guarda un poco in giù: è così che sopra la traversa si vedono carburatore, fili e radiatore
+occhio = [0.05, 0.0, 0.05]
+specchio = [600, 38, 96, 28]
+scoperta = true
+manovella = false
+porta = false
+plancia = "vernice"
+sopra = 408
+sotto = 482
+gruppo = [304, 415, 330, 60]
+gruppo_materia = "legno"
+leva = [650, 486]
+statuina_x = 800
+
+[volante]
+x = 392
+y = 528
+r = 156
+spessore = 9
+corona = "nero"
+razze = 4
+razze_giro_gradi = 45
+razze_materia = "cromo"
+fori = 0
+clacson = false
+stemma = "T"
+
+[[vetro]]   # la lastra di sopra, quella che si apre in avanti
+punti = [[156, 30, 6], [890, 30, 6], [892, 104, 6], [153, 104, 6]]
+cornice = "cromo"
+spessore = 8
+
+[[vetro]]   # e quella di sotto
+punti = [[153, 112, 6], [892, 112, 6], [905, 398, 6], [140, 398, 6]]
+cornice = "cromo"
+spessore = 8
+
+[[strumento]]
+tipo = "ampere"
+x = 336
+y = 445
+r = 20
+[[strumento]]
+tipo = "benzina"
+x = 379
+y = 445
+r = 20
+[[strumento]]
+tipo = "velocita"
+x = 430
+y = 445
+r = 28
+massimo = 100
+[[strumento]]
+tipo = "acqua"
+x = 558
+y = 445
+r = 20
+[[strumento]]
+tipo = "olio"
+x = 604
+y = 445
+r = 20

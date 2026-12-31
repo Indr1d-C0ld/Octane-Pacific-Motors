@@ -1,0 +1,163 @@
+[auto]
+nome = "GTO The Judge"
+marca = "Pontiac"
+allestimento = "400 Ram Air III (L74) da 366 CV, Muncie M20 a 4 marce con leva Hurst a T, ponte 3,55, dischi davanti, servosterzo, contagiri sul cofano, alettone"
+anno = 1969
+indice = 130
+
+[motore]
+sigla = "V8 400 Ram Air da 366"
+cilindrata_cc = 6554
+cilindri = 8
+compressione = 10.75
+potenza_hp = 366
+potenza_giri = 5100
+coppia_lbft = 445
+coppia_giri = 3600
+resa = 0.83
+inerzia_kgm2 = 0.26
+minimo_giri = 800
+massimo_giri = 6000
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.52, 1.88, 1.46, 1.00]
+retromarcia = 2.59
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.40
+frizione_nm = 810
+
+[telaio]
+massa_kg = 1678
+ripartizione_ant = 0.58
+passo_mm = 2845
+carreggiata_ant_mm = 1549
+carreggiata_post_mm = 1524
+baricentro_mm = 530
+lunghezza_mm = 5118
+larghezza_mm = 1925
+altezza_mm = 1328
+sbalzo_ant_mm = 1010
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 15.9
+barra_n_mm = 9.6
+compressione_ns_m = 1100
+estensione_ns_m = 2400
+corsa_mm = 88
+centro_rollio_mm = 45
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.3
+barra_n_mm = 1.0
+compressione_ns_m = 980
+estensione_ns_m = 2100
+corsa_mm = 95
+centro_rollio_mm = 325
+antiaffondamento = 0.52
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "G70-14"
+tipo = "Goodyear Polyglas, tele incrociate con cintura di vetro, serie 70, fianco nero"
+raggio_mm = 326
+carico_nominale_n = 6140
+aderenza = 0.95
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 10.5
+scorrimento_picco = 0.135
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 22
+
+[freni]
+ant = "disco"
+post = "tamburo_servo"
+decelerazione_g = 0.92
+ripartizione_ant = 0.60
+massa_ant_kg = 9.5
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.02
+portanza_ant = 0.25
+portanza_post = -0.04
+
+[sterzo]
+rapporto = 22
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 81.4
+acqua_l = 16.8
+termostato_c = 88
+ebollizione_c = 121
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.8
+
+[prove]
+da_0_a_60_s = [6.2, 7.2]
+quarto_miglio_s = [14.41, 14.9]
+quarto_miglio_mph = [97.8, 99.55]
+massima_mph = 124
+frenata_60_piedi = [144, 159]
+
+[fonti]
+motore = "A 366 CV lordi a 5.100 giri, 445 libbre-piede a 3.600, 10,75:1, un Quadrajet, camma da 288 e 302 gradi, valvole da 2,11 e 1,77 pollici: Hot Rod, dicembre 1968, prova della Judge, https://over-drive-magazine.com/wp-content/uploads/2023/03/1968-12-HR-69-GTO-Judge-1-2.pdf ; gli stessi cavalli in Motor Trend, gennaio 1969 (A)"
+"motore.cilindrata_cc" = "A alesaggio 4,12 e corsa 3,75 pollici: Car Life, marzo 1969, https://over-drive-magazine.com/wp-content/uploads/2023/03/1969-03-CL-1969-GTO-Judge-Test-1-5.pdf"
+"motore.resa" = "C scelta sulla Firebird, che ha lo stesso motore: là 335 cavalli dichiarati per 0,90 fanno 302 cavalli netti, qui 366 per 0,83 ne fanno 304. La casa scriveva meno sulla Firebird, più leggera, per restare nel limite di dieci libbre per cavallo della General Motors (il limite è a memoria). Provata a parte su tre auto delle riviste, senza ritocchi: Judge di Car Life (Ram Air IV, M21, 4.030 libbre in prova) 97,9 miglia/h contro 97,8; Judge di Hot Rod (M21, ponte 3,90) 98,2 contro 99,55; GTO da 350 cavalli di Motor Trend 96,5 contro 98,3. Con la regola comune, 0,80, uscivano tutte più lente, fra 96 e 97"
+"motore.inerzia_kgm2" = "C stima, come la GTO 1966 e la Firebird: stesso basamento e stesso albero"
+"motore.minimo_giri" = "C stima, con la camma 068 da 288 e 302 gradi (A, Hot Rod, dicembre 1968)"
+"motore.massimo_giri" = "A Hot Rod, dicembre 1968, cambia a 6.000 e scrive che oltre si perde solo tempo; anche Car Life, marzo 1969, si ferma a 6.000, con la Ram Air IV. Il contagiri di fabbrica ha la riga rossa a 5.000 (A, Car Life)"
+trasmissione = "B Muncie M20 a rapporti larghi 2,52 / 1,88 / 1,46 / 1 e retromarcia 2,59: Over-Drive, scheda 1969, https://over-drive-magazine.com/2023/03/09/1969-pontiac-mid-size-cars-fact-sheet/ . Di serie la Judge aveva un tre marce al pavimento, il quattro costava 195 dollari (A, Hot Rod e Car Life)"
+"trasmissione.ponte" = "A 3,55 di serie sulla GTO: Motor Trend, gennaio 1969. Le sue velocità nelle marce (42, 58, 75 e 108 miglia/h a 5.000 giri) sono proprio quelle dell'M20 con il 3,55. Le due Judge delle riviste avevano invece l'M21 stretto: Car Life con il 3,55, Hot Rod con il 3,90"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima, un soffio meno della GTO 1966: leva Hurst con l'impugnatura a T, di serie, che per Car Life lavora bene; per Motor Trend sta un po' troppo avanti"
+"trasmissione.frizione_nm" = "C stima; disco unico a diaframma da 10,4 pollici: A, Car Life, marzo 1969"
+telaio = "B passo 112,0, lunghezza 201,5, larghezza 75,8, altezza 52,3, carreggiate 61 e 60 pollici: Over-Drive, scheda 1969, e Motor Trend, gennaio 1969 (A, ma con altezza 52,1). Hot Rod e Car Life scrivono 60 pollici anche davanti"
+"telaio.massa_kg" = "C 3.700 libbre, fra due pesate dell'epoca (A): 3.672 la GTO da 350 cavalli di Motor Trend, gennaio 1969, con servosterzo, dischi e consolle, e 3.735 la Judge Ram Air IV di Car Life, marzo 1969, con servosterzo, dischi e radio. Quella di spedizione è 3.513 (A, Hot Rod)"
+"telaio.ripartizione_ant" = "A 58 e 42% con chi guida: Car Life, marzo 1969"
+"telaio.baricentro_mm" = "C stima: un dito sotto la GTO del 1966, che è più alta di cinque centimetri"
+"telaio.sbalzo_ant_mm" = "C dalla fotografia di profilo di Car Life, marzo 1969, e dalla carrozzeria in data/modelli"
+sospensioni_ant = "A 91 libbre/pollice alla ruota e barra da un pollice: Car Life, marzo 1969"
+"sospensioni_ant.barra_n_mm" = "C calcolo dal diametro della barra, da un pollice, in proporzione a quella della GTO 1966"
+"sospensioni_ant.compressione_ns_m" = "C stima: con l'estensione fa circa un terzo dello smorzamento critico"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+sospensioni_post = "A 110 libbre/pollice alla ruota, quattro bracci e molle elicoidali: Car Life, marzo 1969"
+"sospensioni_post.barra_n_mm" = "C nessuna barra dietro, e Car Life la chiede: è la torsione dei quattro bracci sui loro gommini, stimata come sulla GTO 1966"
+"sospensioni_post.compressione_ns_m" = "C stima: con l'estensione fa circa un terzo dello smorzamento critico"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima dai bracci superiori obliqui"
+"sospensioni_post.antiaffondamento" = "C stima dai quattro bracci"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle cinturate serie 70 (0,95 / 0,87)"
+"gomme.misura" = "A Goodyear Polyglas G70 x 14 su cerchi da 6 pollici: Car Life, marzo 1969. Fianco nero di serie (B, https://www.oldcarsweekly.com/here-come-the-judge-the-first-year-1969-gto-judge )"
+"gomme.raggio_mm" = "A 2.790 giri del motore per miglio in quarta con il 3,55, cioè 786 giri di ruota: Car Life, marzo 1969"
+"gomme.carico_nominale_n" = "C 1.380 libbre a 24 psi, a memoria, un gradino sopra la F70-14"
+"gomme.massa_ruota_kg" = "C stima: Rally II d'acciaio e gomma di una misura in più"
+freni = "C decelerazione poco sopra i 27 piedi al secondo quadrato, 0,84 g, misurati da 80 miglia/h da Car Life, marzo 1969 (A). Masse stimate"
+"freni.ant" = "A dischi ventilati da 11,12 pollici a richiesta, 64 dollari, su tutte e tre le GTO provate nel 1969 (Hot Rod, Car Life, Motor Trend); di serie c'erano i tamburi"
+"freni.post" = "A tamburi da 9,5 x 2 pollici: Car Life, marzo 1969"
+"freni.ripartizione_ant" = "C stima, scarsa davanti per un'auto a dischi: Car Life, marzo 1969, trova che le ruote dietro si bloccano prima che i dischi abbiano fatto il loro lavoro; Hot Rod, con la preserie, non le bloccò quasi mai"
+aerodinamica = "C Cx e portanza davanti stimati"
+"aerodinamica.area_m2" = "A 21,7 piedi quadrati: Car Life, marzo 1969"
+"aerodinamica.portanza_post" = "C calcolo: i progettisti dichiaravano 70 libbre di carico a 100 miglia/h dall'alettone (A, Car Life, marzo 1969), cioè circa 0,13 tolti a una coda che ne solleverebbe 0,09"
+sterzo = "A servosterzo, 22:1 in tutto e quattro giri da un capo all'altro: Car Life, marzo 1969, e Motor Trend, gennaio 1969. Il 17,5:1 di Hot Rod è la sola scatola"
+"sterzo.angolo_massimo_gradi" = "C stima dal diametro di volta di 41 piedi (A, Car Life)"
+liquidi = "C stime comuni agli anni Sessanta; olio a 55 psi e tappo del radiatore da 14 a 17 psi: A, Car Life, marzo 1969"
+"liquidi.serbatoio_l" = "A 21,5 galloni: Hot Rod, dicembre 1968, e Motor Trend, gennaio 1969"
+"liquidi.acqua_l" = "A 17,8 quarti: Hot Rod, dicembre 1968"
+prove = "A tre GTO del 1969, e l'intervallo le comprende; una Judge Ram Air III con l'M20 e il 3,55 provata da una rivista non l'ho trovata. Hot Rod, dicembre 1968, Judge Ram Air III di preserie, M21 e ponte 3,90, dischi e servosterzo: 14,41 s a 99,55 miglia/h, 14,83 a 97,50 in due; niente 0-60. Car Life, marzo 1969, Judge Ram Air IV, M21 e 3,55, Polyglas: 6,2 s; 14,45 s a 97,8; parziali 2,7 s a 30, 3,5 a 40, 5,6 a 50, 7,7 a 70, 9,8 a 80, 12,2 a 90, 15,3 a 100. Motor Trend, gennaio 1969, GTO normale da 350 cavalli, M20 e 3,55, F70-14, due a bordo: 7,2 s; 14,9 s a 98,3: https://over-drive-magazine.com/wp-content/uploads/2023/03/1969-01-MT-Analyzing-Supercars-1-12.pdf . Non usati: 6,6 s e 14,53 a 99,7 attribuiti a Car Life per una GTO Ram Air a quattro marce, di cui non ho trovato la pagina; 14,60 a 99,55 e 13,88 a 102,6 (Speed and Supercars, aprile 1969), letti solo nel riassunto di una ricerca"
+"prove.massima_mph" = "A 124 miglia/h a 5.800 giri: Car Life, marzo 1969, Judge Ram Air IV con lo stesso ponte. Con 21,5 miglia/h ogni mille giri torna al decimo: sembra calcolata, non misurata"
+"prove.frenata_60_piedi" = "A 159 piedi la Judge di Hot Rod, dicembre 1968, e 144 la GTO di Motor Trend, gennaio 1969, tutte e due con dischi davanti e servofreno"

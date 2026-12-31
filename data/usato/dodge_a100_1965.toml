@@ -1,0 +1,168 @@
+# Dodge A100 Pickup del 1965. Fascia, rarità, coperchio che perde, pavimento marcio, perni consumati e corona del ponte dal progetto del parco (C, stima);
+# gli altri difetti e le stranezze da come è fatta (motore in cabina, peso davanti, selettore in plancia): C, a memoria e per ragionamento.
+# Il pick-up nuovo partiva da circa 2.000 dollari (B, 2.047 a sei cilindri nel 1968, oldride.com letto nel riassunto di una ricerca). Nessun annuncio DOS: in Street Rod non c'era.
+versione = 1
+fascia = [500, 1200]
+rarita = 3
+km = [50000, 160000]
+
+[[difetto]]
+id = "coperchio"
+nome = "COPERCHIO CHE NON CHIUDE"
+zona = "dentro"
+segno = "Dopo dieci minuti fermi col motore acceso bruciano gli occhi, e la moquette fra i sedili è unta e calda."
+testo = "La gomma sotto la scatola del V8 è cotta e un gancio manca. I fumi restano dentro, il filtro respira aria già usata."
+costo = 20
+cambia = ["motore.resa * 0.965", "liquidi.radiatore * 0.94"]
+
+[[difetto]]
+id = "pavimento"
+nome = "PEDANE MARCE"
+zona = "dentro"
+segno = "Sotto il tappetino di chi guida c'è una lamiera avvitata, e intorno alle viti cade una sabbia color mattone."
+testo = "L'acqua dei passaruota sale nei gradini e scende nella cabina. Si taglia fino al sano, che comincia più in là del previsto."
+costo = 100
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.15", "telaio.massa_kg * 1.010"]
+
+[[difetto]]
+id = "fusi"
+nome = "PERNI DEI FUSI"
+zona = "sotto"
+segno = "Con l'assale sul cric la ruota davanti si muove di un dito in alto e in basso, e fa toc da tutte e due le parti."
+testo = "Quasi tutto il peso sta su quell'asse, e il grasso non l'ha visto nessuno. Boccole nuove da alesare a mano, due per lato."
+costo = 70
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.30", "gomme.aderenza * 0.965"]
+
+[[difetto]]
+id = "corona"
+nome = "CORONA DEL PONTE"
+zona = "prova"
+segno = "Fra le quaranta e le cinquanta miglia da dietro arriva un ululato, che tace appena si toglie il gas."
+testo = "Anni di mezze tonnellate dichiarate come un quintale. Denti segnati: coppia conica e cuscinetti, mezza giornata di spessori."
+costo = 110
+cambia = ["trasmissione.rendimento * 0.945"]
+
+[[difetto]]
+id = "seconda_pigra"
+nome = "NASTRO DEL CAMBIO"
+zona = "prova"
+segno = "Fra la prima e la seconda il motore sale da solo per un istante, come se avesse perso il filo del discorso."
+testo = "Un registro mai toccato e olio color caffè. Si stringe la vite, si cambia il filtro, e si spera che basti il primo giro."
+costo = 58
+cambia = ["trasmissione.tempo_cambiata_s * 1.55", "trasmissione.rendimento * 0.975"]
+
+[[difetto]]
+id = "acqua_ferma"
+nome = "RADIATORE INTASATO"
+zona = "cofano"
+segno = "Il tappo è incrostato di verde, e toccando la massa a motore caldo metà brucia e metà è fredda come una pietra."
+testo = "Sta davanti ai piedi, nessuno lo guarda mai. File chiuse dal calcare: si smonta la calandra e lo si porta a bollire."
+costo = 45
+cambia = ["liquidi.radiatore * 0.68", "motore.resa * 0.985"]
+
+[[difetto]]
+id = "longheroni"
+nome = "TRAVI SOTTO IL CASSONE"
+zona = "sotto"
+segno = "Dietro la cabina, dove si attacca la balestra, il cacciavite entra nella lamiera senza bisogno di spingere."
+testo = "Non c'è un telaio separato: la scocca regge tutto, e lì è di biscotto. Due canali nuovi da saldare, a cassone vuoto."
+costo = 95
+attrezzo = "calamita"
+cambia = ["sospensioni_post.cedevolezza_gradi_kn + 0.07", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "muso_rifatto"
+nome = "MUSO TAMPONATO"
+zona = "fuori"
+segno = "Un faro guarda la strada e l'altro i passeri, e fra calandra e lamiera passa un dito da una parte sola."
+testo = "Davanti non c'è un cofano che assorba: ha preso tutto la traversa dello sterzo, che adesso tira a destra. Si raddrizza al banco."
+costo = 85
+cambia = ["gomme.quota_laterale * 0.96", "sterzo.rapporto * 1.06"]
+
+[[normale]]
+zona = "fuori"
+segno = "Ferma e vuota sta con la coda alta, come se dietro fosse salita su un marciapiede."
+testo = "Le balestre dietro sono fatte per il carico. Con cinque quintali nel cassone si mette in piano, senza pesa come sempre."
+
+[[normale]]
+zona = "fuori"
+segno = "Sotto il parabrezza, fra i fari, ci sono quattro tagli neri nella lamiera, e soffiandoci dentro non esce niente."
+testo = "È la presa d'aria della cabina, stampata così. Lo sportellino si apre da dentro, con il pomello in basso."
+
+[[normale]]
+zona = "cofano"
+segno = "Davanti non c'è niente da aprire: né maniglia né cerniere, solo lamiera e una griglia avvitata."
+testo = "Il V8 sta in cabina, sotto la scatola fra i sedili. Due ganci e si solleva; per olio e acqua si passa di lì."
+
+[[normale]]
+zona = "cofano"
+segno = "Le punterie si sentono una per una, un ticchettio da macchina da cucire che non smette nemmeno a caldo."
+testo = "Il 273 le ha solide, da registrare. Se tacciono sono strette, ed è allora che ci si preoccupa."
+
+[[normale]]
+zona = "sotto"
+segno = "L'albero di trasmissione è lungo meno di un braccio, e scende verso il ponte con un angolo che sembra sbagliato."
+testo = "Novanta pollici di passo, e il motore ne occupa metà. Le due crociere sono fatte per lavorare piegate."
+
+[[normale]]
+zona = "dentro"
+segno = "Il volante è quasi orizzontale, e per vedere le proprie ginocchia bisogna guardarci attraverso."
+testo = "È la posizione giusta: si sta seduti sopra le ruote davanti, diritti, come alla guida di un autobus corto."
+
+[[normale]]
+zona = "dentro"
+segno = "La batteria non si trova da nessuna parte, finché non si ribalta uno schienale."
+testo = "Sta dietro i sedili, all'asciutto. Un'altra delle cose che altrove abitano sotto un cofano."
+
+[[normale]]
+zona = "prova"
+segno = "Frenando forte a vuoto la coda si alleggerisce e una gomma dietro stride, anche sull'asciutto."
+testo = "Quasi due terzi del peso sono davanti, e in frenata diventano di più. Con un po' di carico nel cassone passa."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "DODGE A100 '65, V8, AUTOMATICA! Flotta idraulici, manutenzione regolare! Tubi e sifoni non inclusi! Il muso piatto entra dappertutto!"
+stato = [0.40, 0.68]
+storia = "Quattro anni con una ditta di idraulici di Oakland. Sulle portiere si legge ancora il numero, in controluce."
+colore = "bianco_dodge"
+stile = { fascia_fianco = "IN TINTA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Dodge A100 Pickup 1965, cabina Custom a cinque vetri, 273 V8, LoadFlite. Permuta di un cliente, revisionata, sessanta giorni di garanzia."
+stato = [0.70, 0.90]
+storia = "Un fiorista di San Mateo. Ha portato rose per quattro anni, e nel cassone si sente ancora quando piove."
+colore = "turchese_bermuda"
+
+[[annuncio]]
+chi = "contadino"
+testo = "Pick-up Dodge col motore in cabina. Buono d'inverno. Mia moglie d'estate non ci sale. Va bene, frena davanti."
+stato = [0.32, 0.58]
+storia = "Balle di fieno, due vitelli e una vasca da bagno. Il proprietario tiene i sacchi di mangime in fondo, per farla stare giù."
+colore = "verde_pino"
+pezzi = { zavorra = "GHISA IN FONDO" }
+
+[[annuncio]]
+chi = "studente"
+testo = "DODGE A100, ci dormo dietro da un anno. Telone suo, cuscini miei. Mi laureo e mi serve qualcosa con un cofano. Trattabile."
+stato = [0.45, 0.70]
+storia = "Berkeley, due proprietari. Il secondo ci ha scritto la tesi, appoggiato al coperchio del motore, d'inverno."
+colore = "giallo_tramonto"
+pezzi = { telo = "TELA E BOTTONI" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "A100 con il 318 del furgone nuovo e due marmitte. Muso pesante, piede pure. Chi la prova frena prima. Niente perditempo."
+stato = [0.62, 0.84]
+storia = "Trapianto fatto in un garage di Hayward in tre fine settimana, seduti comodi. Il 273 è finito in una barca."
+colore = "arancio_omaha"
+pezzi = { monoblocco = "318 DEL FURGONE '68", scarico = "DOPPIO, DUE MARMITTE", beccheggio = "PUNTONI SUL PONTE" }
+stile = { fascia_fianco = "NERA", ruote = "CROMATE ROVESCIATE" }
+
+[[annuncio]]
+chi = "maestra"
+testo = "Dodge A100 celeste, 1965, usata per il teatro della scuola. Pulita, puntuale. Il volante va tenuto con due mani, grazie."
+stato = [0.66, 0.88]
+storia = "Scenografie, un cavallo di cartapesta e ventidue recite. Il cassone è stato spazzato dopo ognuna."
+colore = "azzurro_artico"
+stile = { tetto = "BIANCO LATTE" }

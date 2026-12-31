@@ -1,0 +1,141 @@
+# Austin-Healey 3000 Mark II BT7 per la California, uscita da Abingdon nella primavera del 1962: è una delle ultime con i tre SU HS4 (la BT7 finì a giugno 1962)
+# e ha già il cambio con la leva al centro, arrivato dalla vettura 15881, verso novembre 1961. La BJ7, con due SU HS6 e i vetri che scendono, viene ad agosto 1962: è un'altra auto.
+# L'overdrive Laycock lavora su terza e quarta, con un interruttore a parte. Terza lunga (1,076) e quarta (1,000) quasi si pestano i piedi: qui le marce sono cinque,
+# le quattro del cambio e la quarta lunga. La terza lunga si riprende in officina.
+[auto]
+nome = "3000 Mark II"
+marca = "Austin-Healey"
+allestimento = "BT7 2+2 per gli Stati Uniti, tre SU HS4, 4 marce con leva al centro e overdrive Laycock, ponte 3,91"
+anno = 1962
+indice = 128
+
+[motore]
+sigla = "L6 2912 SERIE C 29E"
+cilindrata_cc = 2912
+cilindri = 6
+compressione = 9.0
+potenza_hp = 132
+potenza_giri = 4750
+coppia_lbft = 167
+coppia_giri = 3000
+resa = 0.80
+inerzia_kgm2 = 0.23
+minimo_giri = 600
+massimo_giri = 5600
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.930, 2.053, 1.309, 1.000, 0.822]
+retromarcia = 3.78
+ponte = 3.909
+rendimento = 0.93
+tempo_cambiata_s = 0.48
+frizione_nm = 350
+
+[telaio]
+massa_kg = 1158
+ripartizione_ant = 0.498
+passo_mm = 2337
+carreggiata_ant_mm = 1238
+carreggiata_post_mm = 1270
+baricentro_mm = 465
+lunghezza_mm = 4000
+larghezza_mm = 1537
+altezza_mm = 1245
+sbalzo_ant_mm = 700
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 20.5
+barra_n_mm = 5.0
+compressione_ns_m = 950
+estensione_ns_m = 1750
+corsa_mm = 72
+centro_rollio_mm = 45
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 23.0
+compressione_ns_m = 900
+estensione_ns_m = 1700
+corsa_mm = 60
+centro_rollio_mm = 245
+antiaffondamento = 0.30
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "5.90-15"
+tipo = "tele incrociate sportive, Dunlop Road Speed RS5"
+raggio_mm = 317
+carico_nominale_n = 3900
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 11
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 185
+massa_ruota_kg = 17
+
+[freni]
+ant = "disco"
+post = "tamburo"
+decelerazione_g = 0.84
+ripartizione_ant = 0.62
+massa_ant_kg = 5.5
+massa_post_kg = 6.5
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.55
+portanza_ant = 0.18
+portanza_post = 0.12
+
+[sterzo]
+rapporto = 18
+angolo_massimo_gradi = 30
+
+[liquidi]
+serbatoio_l = 54.5
+acqua_l = 11.4
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.4
+
+[prove]
+da_0_a_60_s = [10.9, 11.5]
+massima_mph = [112, 113]
+
+[fonti]
+motore = "B 2.912 cc, 83,36 x 88,9 mm, compressione 9 a 1, tre SU HS4 da un pollice e mezzo, 132 hp a 4.750 giri e 167 libbre-piede a 3.000: https://www.supercars.net/blog/1961%E2%86%921962-austin-healey-3000-mkii-bt7/ e https://ateupwithmotor.com/model-histories/austin-healey-100-100-6-3000/4/"
+"motore.potenza_hp" = "B hp inglesi, non CV metrici. https://www.motor-car.net/british-makes/austin-healey/item/11978-austin-healey-3000-1959-67 li chiama SAE nel testo e nell'elenco delle prestazioni ne dà 136 SAE: due fonti, due norme. Le prove danno ragione a chi li legge come lordi: al volano, in strada, ne restano poco più di cento. Lo scioglierebbe il manuale di fabbrica AKD1179"
+"motore.resa" = "C valore comune degli anni Sessanta, non tarato. Con 0,80 vengono 11,1 s da 0 a 60 e 112,5 miglia/h, dentro le prove, e il quarto in 17,7 s contro i 17,8 di Autocar sulla sorella BJ7; con 0,88 lo 0-60 scende a 10,2 e la massima sale a 115"
+"motore.inerzia_kgm2" = "C stima: volano pesante e quattro supporti, poco sotto il sei della Jaguar"
+"motore.minimo_giri" = "B 500 giri al minimo per https://mossmotors.com/ah-3000-bn7-bt7 ; con tre SU che non vanno mai d'accordo se ne usano 600 (C)"
+"motore.massimo_giri" = "C stima: 850 giri oltre la potenza, dove il serie C smette di respirare"
+trasmissione = "B quattro marce 2,93 / 2,053 / 1,309 / 1, retromarcia 3,78, sincronizzate tutte tranne la prima: https://www.motor-car.net/british-makes/austin-healey/item/11978-austin-healey-3000-1959-67"
+"trasmissione.rapporti" = "B l'ultima, 0,822, è la quarta con l'overdrive Laycock. Che sulle 3000 allunghi del 22% e lavori solo in terza e in quarta: discussioni di https://www.ahexp.com/forum/the-3000-forum.3/gearbox.291915/ e Motor Trader Service Data 427 del 29/7/1964, letti nei riassunti di una ricerca; la terza cifra, 0,822, è a memoria (C). Leva al centro dalla vettura 15881: https://www.scparts.co.uk/en/austin-healey/austin-healey-bn1-to-bj8-1953-1968/gearbox-and-overdrive/4-speed-middle-shift-gearbox-internal-parts/"
+"trasmissione.ponte" = "B 3,909 con l'overdrive, 3,545 senza: https://www.ahexp.com/forum/the-3000-forum.3/overdrive-vs-nonoverdrive.275389/ (letto nel riassunto di una ricerca). https://www.ultimatespecs.com/car-specs/Austin-Healey/17633/Austin-Healey-3000-Mk-II.html dà 3,91"
+"trasmissione.rendimento" = "C regola comune ai cambi manuali con ponte ipoide"
+"trasmissione.tempo_cambiata_s" = "C stima: Motor Sport, settembre 1983, trova il cambio vago e casuale, https://www.motorsportmagazine.com/archive/article/september-1983/64/austin-healey-3000-3/ (era però un'auto da rally con la leva di prima)"
+"trasmissione.frizione_nm" = "C stima: monodisco a secco, una volta e tre quarti la coppia netta"
+telaio = "B passo 7 piedi e 8 pollici, carreggiate 4 piedi e 3/4 di pollice e 4 piedi e 2, lunghezza 13 piedi e 1 e mezzo, larghezza 5 piedi e mezzo pollice, altezza 4 piedi e 1: https://mossmotors.com/ah-3000-bn7-bt7 . Altri danno 1.524 di larghezza"
+"telaio.massa_kg" = "B 2.550 libbre in ordine di marcia per la serie, https://en.wikipedia.org/wiki/Austin-Healey_3000 , e 2.553 per la Mark II, https://www.ultimatespecs.com/car-specs/Austin-Healey/17633/Austin-Healey-3000-Mk-II.html . I 1.078 e 1.116 kg di altre raccolte sono a secco"
+"telaio.ripartizione_ant" = "B 49,8 davanti e 50,2 dietro: https://www.motor-car.net/british-makes/austin-healey/item/11978-austin-healey-3000-1959-67"
+"telaio.baricentro_mm" = "C stima: telaio che passa sotto il ponte e motore di ghisa alto"
+"telaio.sbalzo_ant_mm" = "C dalle fotografie di fianco"
+sospensioni_ant = "C molla, barra, ammortizzatori a leva, corsa e cinematica stimati: circa un hertz e mezzo, poco meno di un terzo dello smorzamento critico. Che siano quadrilateri con molle elicoidali, barra antirollio e ammortizzatori a leva: B, https://www.motor-car.net/british-makes/austin-healey/item/11978-austin-healey-3000-1959-67"
+sospensioni_post = "C numeri stimati. Assale rigido, balestre semiellittiche, barra Panhard e ammortizzatori a leva: B, stessa pagina. La corsa è corta perché il telaio passa sotto l'assale; che le balestre di serie fossero dure lo dice https://ateupwithmotor.com/model-histories/austin-healey-100-100-6-3000/4/"
+gomme = "C coefficienti comuni alle tele incrociate sportive"
+"gomme.misura" = "B 5.90-15 con le Dunlop RS5 di serie dal giugno 1960: https://www.motor-car.net/british-makes/austin-healey/item/11978-austin-healey-3000-1959-67 e https://mossmotors.com/ah-3000-bn7-bt7"
+"gomme.raggio_mm" = "C ricavato da circa 23 miglia/h per mille giri in quarta lunga, a memoria. Sta dove deve: la 5.60-15 della 356 misura 307, la 6.40-15 della Jaguar 332"
+"gomme.massa_ruota_kg" = "C stima: cerchio a raggi da 15 x 4 con il gallettone"
+freni = "B dischi Girling da undici pollici davanti, tamburi da 11 x 2 1/4 dietro: https://www.supercars.net/blog/1961%E2%86%921962-austin-healey-3000-mkii-bt7/ e https://ateupwithmotor.com/model-histories/austin-healey-100-100-6-3000/4/. Masse e ripartizione: C, stima"
+"freni.decelerazione_g" = "C stima. Il servofreno arrivò a richiesta nell'agosto 1961 (B, https://en.wikipedia.org/wiki/Austin-Healey_3000 ): questa non ce l'ha, e la gamba non sempre basta"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza); Cx di una scoperta e portanze stimati"
+sterzo = "B vite e dito, tre giri da un fermo all'altro, https://www.motor-car.net/british-makes/austin-healey/item/11978-austin-healey-3000-1959-67 ; diametro di volta 35 piedi e 7, https://mossmotors.com/ah-3000-bn7-bt7 . Rapporto e angolo sono ricavati (C); un'altra raccolta dà tre giri e un quarto"
+liquidi = "C acqua e pressioni dell'olio a memoria: venti pinte inglesi con il riscaldamento, cinquanta libbre in viaggio"
+"liquidi.serbatoio_l" = "B 14,4 galloni americani: https://mossmotors.com/ah-3000-bn7-bt7"
+prove = "B The Motor, 26/7/1961, BT7 Mark II a tre carburatori con overdrive e tetto rigido, targata 699 DON: 0-60 in 10,9 s, 112,9 miglia/h di massima, https://en.wikipedia.org/wiki/Austin-Healey_3000 . L'altro estremo, 11,5 s e 112 miglia/h, è di https://www.ultimatespecs.com/car-specs/Austin-Healey/17633/Austin-Healey-3000-Mk-II.html , che non dice chi li misurò"
+"prove.da_0_a_60_s" = "B Motor Sport, maggio 2009, conferma che nel 1961 sia The Motor sia The Autocar trovarono la Mark II più lenta della prima 3000: https://www.motorsportmagazine.com/archive/article/may-2009/118/austin-healey-3000/ . Quarto di miglio e uscita di questa versione non li ho trovati con una fonte: i 17,0 s di molte raccolte non hanno rivista né data. L'unico tempo con la firma è 17,8 s, Autocar 1962-63, sulla sorella BJ7 a due carburatori (Motor Sport 5/1963, https://www.motorsportmagazine.com/archive/article/may-1963/26/book-reviews-may-1963-may-1963/ )"

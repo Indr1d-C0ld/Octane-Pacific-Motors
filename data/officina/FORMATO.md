@@ -105,7 +105,7 @@ scelte = [
 ```
 
 - `veste`: una tinta per zona. Le zone sono `tetto`, `livrea`, `fianchi`, `seconda`, `cerchi`, `borchie`, `fascia`, `vetri`, `cromature`, `sedili`; quali ci siano lo decide la carrozzeria.
-- `arredo = { capote = "su" }`: alza la capote di una scoperta, in tutte le viste e dal posto di guida. La tela si ritinge con la zona `tetto`.
+- `arredo = { capote = "su" }`: alza la capote di una scoperta, in tutte le viste e dal posto di guida. La tela si ritinge con la zona `tetto`; `tela = "nera"` dice di che colore si vede da sotto (i nomi sono in `data/abitacoli/FORMATO.md`; senza, è color sabbia).
 - `arredo = { tetto = "tagliato" }`: la seconda forma della carrozzeria, per chi ha `tagliata = true` nel [modello](../modelli/FORMATO.md). Dal posto di guida il parabrezza si abbassa.
 - `arredo`: voci del [posto di guida](../abitacoli/FORMATO.md): volante, pomello, plancia, dadi, statuina.
 - `gradi`: da che parte si guarda l'auto mentre si sceglie. 90 di fianco (predefinito), 35 di tre quarti dietro, 145 davanti.
@@ -149,7 +149,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 31/12/2026. Settanta auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 31/12/2026. Settantasei auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -223,6 +223,12 @@ Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 31/12/2026
 | Lincoln Continental 1961 | 182 → 588 | 2328 → 1994 | 13,2 → 5,4 | 18,59 → 12,76 | 122 → 188 | 185 → 265 | 62,3 → 56,7 | 0,68 → 0,87 |
 | Shelby Cobra 427 1966 | 333 → 648 | 1147 → 1080 | 5,9 → 3,8 | 13,33 → 10,82 | 175 → 224 | 236 → 303 | 43,4 → 40,7 | 0,79 → 0,92 |
 | Plymouth Road Runner 1969 | 272 → 684 | 1648 → 1494 | 8,0 → 4,8 | 15,25 → 11,88 | 153 → 206 | 195 → 288 | 52,5 → 49,6 | 0,77 → 0,96 |
+| Ford T-Bucket 1923 | 91 → 524 | 862 → 863 | 12,8 → 4,3 | 18,10 → 11,83 | 119 → 198 | 149 → 272 | 50,6 → 48,4 | 0,68 → 0,87 |
+| Packard Four Hundred 1955 | 171 → 510 | 2008 → 1792 | 13,8 → 5,5 | 19,07 → 13,03 | 117 → 181 | 175 → 261 | 50,3 → 41,6 | 0,68 → 0,84 |
+| Bel Air 1957 a iniezione | 230 → 559 | 1552 → 1460 | 8,7 → 4,7 | 15,99 → 12,11 | 145 → 194 | 207 → 270 | 53,3 → 45,3 | 0,67 → 0,83 |
+| Austin-Healey 3000 1962 | 107 → 203 | 1158 → 992 | 11,8 → 5,5 | 17,75 → 13,59 | 123 → 163 | 181 → 220 | 45,1 → 43,8 | 0,75 → 0,92 |
+| Dodge A100 Pickup 1965 | 118 → 609 | 1430 → 1639 | 13,1 → 4,7 | 18,47 → 12,00 | 117 → 196 | 148 → 264 | 64,2 → 49,1 | 0,66 → 0,78 |
+| GTO The Judge 1969 | 308 → 580 | 1678 → 1570 | 7,3 → 5,0 | 14,97 → 12,36 | 157 → 198 | 208 → 283 | 49,1 → 43,2 | 0,77 → 0,85 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. La Model A ce l'ha: con il V8 Chevrolet 327 e tutto il resto a punto arriva a 468 cavalli e a 12,20 s, ma ci si arriva solo cambiando più pezzi insieme. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

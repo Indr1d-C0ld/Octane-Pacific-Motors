@@ -1,0 +1,84 @@
+# Posto di guida della Packard Four Hundred 1955. Misure in pixel della tela, 960 × 540.
+# Un pannello solo, largo quasi quanto l'auto, di metallo dorato lavorato a trama e chiuso in una cornice cromata: a sinistra il tachimetro grande con due
+# quadranti piccoli per parte, uno sopra l'altro; in mezzo la radio; poi l'orologio, lo stemma e il nome in corsivo sul cassetto. Il dorso è in tinta.
+# Strumenti dal foglio AMA (A): amperometro, acqua, olio e benzina, tutti con la lancetta, niente spie e niente contagiri. Quale dei quattro stia in quale posto è
+# un'ipotesi (C): la tavola del dépliant di lusso del 1955 (A per la disposizione) non lascia leggere le scritte.
+# Il cambio si comanda al piantone, a destra: P N D L R, con due triangoli accanto alla D. I pulsanti elettrici sono del 1956. I vetri sono elettrici: niente manovella.
+sguardo = [440, 196, 625]
+occhio = [0.05, 0.0, 0.05]
+esterno = [40, 306, 20]
+specchio = [660, 56, 196, 46]
+manovella = false
+plancia = "vernice"
+sopra = 346
+sotto = 488
+gruppo = [180, 366, 580, 102]      # quello vero corre fino in fondo, ma il programma lo disegna sopra il cassetto: finisce dopo l'orologio
+gruppo_materia = "alluminio"
+cassetto = [772, 370, 172, 94]
+scritta = "Packard"
+radio = [566, 388, 118, 38]
+leva = [634, 456]                   # al piantone, a destra del volante
+pomello = "avorio"
+statuina_x = 760
+
+[volante]          # 18 pollici, due razze e il mezzo anello del clacson
+x = 414
+y = 512
+r = 204
+spessore = 9
+corona = "vernice"
+razze = 2
+razze_giro_gradi = 8
+razze_materia = "cromo"
+clacson = true
+stemma = "PACKARD"
+
+[[vetro]]   # panoramico: gira l'angolo con il montante quasi dritto
+punti = [[158, 40, 50], [540, 24, 60], [1010, 30], [1010, 342], [176, 348, 40]]
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[70, 68, 8], [122, 80, 14], [140, 334, 16], [70, 372, 8]]
+spessore = 5
+
+[[vetro]]   # cristallo della porta, senza montante dietro
+punti = [[8, 42, 10], [58, 62, 8], [58, 384, 8], [8, 428, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "velocita"
+x = 330
+y = 412
+r = 42
+massimo = 120
+
+[[strumento]]
+tipo = "ampere"
+x = 258
+y = 392
+r = 21
+
+[[strumento]]
+tipo = "benzina"
+x = 258
+y = 440
+r = 21
+
+[[strumento]]
+tipo = "olio"
+x = 402
+y = 392
+r = 21
+
+[[strumento]]
+tipo = "acqua"
+x = 402
+y = 440
+r = 21
+
+[[strumento]]
+tipo = "orologio"
+x = 722
+y = 398
+r = 21
+incassato = true

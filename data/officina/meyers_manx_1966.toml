@@ -429,10 +429,10 @@ nome = "TETTUCCIO A STRISCE"
 icona = "tetto"
 scelte = [
   { nome = "CIELO", testo = "Quello della California meridionale, compreso nel prezzo trecento giorni l'anno. Gli altri sessantacinque si corre." },
-  { nome = "ARANCIO E PANNA", prezzo = 96, testo = "Come le sdraio dell'albergo. Due bottoni al parabrezza, due al roll bar, e una cameriera che cerca un lenzuolo.", veste = { tetto = [222, 96, 36] }, arredo = { capote = "su" } },
-  { nome = "TURCHESE E PANNA", prezzo = 96, testo = "Tela da ombrelloni, cucita da chi gli ombrelloni li fa. Sopra le quaranta miglia sbatte a tempo di samba.", veste = { tetto = [34, 146, 152] }, arredo = { capote = "su" } },
-  { nome = "GIALLO E PANNA", prezzo = 96, testo = "All'ombra di questo tettuccio hanno tutti l'itterizia, ma le spalle ringraziano. Ai lati resta aperto, com'è giusto.", veste = { tetto = [236, 188, 44] }, arredo = { capote = "su" } },
-  { nome = "TELA NERA INTERA", prezzo = 137, testo = "Quello di listino: nero, serio, impermeabile sulla carta. Piove dai lati, e la carta non ne parlava.", veste = { tetto = [34, 34, 38], seconda = [40, 40, 44] }, arredo = { capote = "su" } },
+  { nome = "ARANCIO E PANNA", prezzo = 96, testo = "Come le sdraio dell'albergo. Due bottoni al parabrezza, due al roll bar, e una cameriera che cerca un lenzuolo.", veste = { tetto = [222, 96, 36] }, arredo = { capote = "su", tela = "arancio" } },
+  { nome = "TURCHESE E PANNA", prezzo = 96, testo = "Tela da ombrelloni, cucita da chi gli ombrelloni li fa. Sopra le quaranta miglia sbatte a tempo di samba.", veste = { tetto = [34, 146, 152] }, arredo = { capote = "su", tela = "turchese" } },
+  { nome = "GIALLO E PANNA", prezzo = 96, testo = "All'ombra di questo tettuccio hanno tutti l'itterizia, ma le spalle ringraziano. Ai lati resta aperto, com'è giusto.", veste = { tetto = [236, 188, 44] }, arredo = { capote = "su", tela = "gialla" } },
+  { nome = "TELA NERA INTERA", prezzo = 137, testo = "Quello di listino: nero, serio, impermeabile sulla carta. Piove dai lati, e la carta non ne parlava.", veste = { tetto = [34, 34, 38], seconda = [40, 40, 44] }, arredo = { capote = "su", tela = "nera" } },
 ]
 
 [[stile]]

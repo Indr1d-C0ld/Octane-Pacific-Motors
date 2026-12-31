@@ -60,6 +60,10 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
     if (const auto* o = T["esterno"].as_array(); o && o->size() == 3) a.esterno_ = {o->get(0)->value_or(0.0f), o->get(1)->value_or(0.0f), o->get(2)->value_or(0.0f)};
     if (const auto* l = T["riduttore"].as_array(); l && l->size() == 2) a.riduttore_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
     if (const auto* l = T["leva"].as_array(); l && l->size() == 2) a.leva_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
+    if (const auto* l = T["leva_da"].as_array(); l && l->size() == 2) {
+        a.leva_da_ = {l->get(0)->value_or(0.0f), l->get(1)->value_or(0.0f)};
+        if (a.leva_.x <= 0) errore(percorso, "«leva_da» senza «leva»");
+    }
     if (const auto p = T["pomello"].value<std::string>()) {
         if (!arredo_noto("pomello", *p)) errore(percorso, "pomello sconosciuto «" + *p + "»");
         a.pomello_ = *p;
@@ -93,6 +97,7 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
         if (voce == "dadi") a.dadi_ = come;
         if (voce == "statuina") a.statuina_ = come;
         if (voce == "capote") a.capote_su_ = come == "su";
+        if (voce == "tela") a.tela_ = come;
     }
     if (const auto* e = T["cupola"].as_array())
         for (const auto& n : *e) {

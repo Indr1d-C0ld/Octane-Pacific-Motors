@@ -647,13 +647,13 @@ carattere = "Galleggia piatta sulle buche grazie alle barre di torsione lunghe q
 [auto.motore]
 sigla = "V8 352 Packard"
 schema = "V8 a valvole in testa"
-cc = 5768
+cc = 5766
 cilindri = 8
 compressione = 8.5
 hp = 260
 hp_giri = 4600
 lbft = 355
-lbft_giri = 2400
+lbft_giri = 2600
 alimentazione = "un quadricorpo Rochester 4GC"
 
 [auto.trasmissione]
@@ -669,7 +669,7 @@ lunghezza_in = 218.5
 larghezza_in = 78.0
 altezza_in = 61.7
 carreggiata_ant_in = 60.0
-carreggiata_post_in = 61.0
+carreggiata_post_in = 60.9
 gomme = "8.00-15"
 freni = "tamburi idraulici, servofreno a richiesta"
 sospensioni = "barre di torsione che collegano le ruote anteriori e posteriori, con livellamento elettrico"
@@ -690,7 +690,7 @@ tarature = ["altezza da terra e sensibilità del compensatore Torsion-Level", "f
 [auto.stile]
 colori = ["NERO ONYX", "BIANCO GIADA", "VERDE SMERALDO", "BLU ZAFFIRO", "TOPAZIO", "TURCHESE", "QUARZO ROSA", "GRIGIO PERLA"]
 personalizzazioni = ["due tinte nei colori delle pietre dure", "cerchi a raggi", "ruota di scorta Continental", "fanali a cattedrale lucidati", "assetto abbassato regolando il livellamento", "frecce cromate rasate", "interni in pelle e broccato", "antenne gemelle"]
-interni = "Plancia piatta con strumenti in linea, pulsanti e cromature, divani alti in pelle e tessuto operato."
+interni = "Plancia piatta con strumenti in linea e cromature, leva del cambio al piantone, divani alti in pelle e tessuto operato."
 
 [[auto.difetti]]
 cosa = "Pompa dell'olio che aspira aria"
@@ -725,7 +725,7 @@ testo = "Percorri il tratto sconnesso dell'entroterra sopra le 70 mph di media s
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2022/12/16/1955-packard-cars-fact-sheet/", "https://automuseumonline.com/?p=8199", "https://www.conceptcarz.com/vehicleListing/vehicle/z2077/packard-series-400.aspx"]
-note = "Massa da Automuseum, prezzo da conceptcarz. Nessuna prova d'epoca leggibile."
+note = "In gioco con 2008 kg in ordine di marcia. Il 374 e la pulsantiera del cambio sono del 1956: nel 1955 c'è la leva al piantone. Dati dal questionario AMA della casa. Massa da Automuseum, prezzo da conceptcarz. Nessuna prova d'epoca leggibile."
 
 [[auto]]
 id = "chevrolet_corvette_1956"
@@ -1253,7 +1253,7 @@ note = "In gioco: ponte 3,56 dal questionario AMA (A), 3307 lb in ordine di marc
 id = "chevrolet_bel_air_1957"
 nome = "CHEVROLET BEL AIR SPORT COUPE 1957 FUELIE"
 anno = 1957
-allestimento = "283 a iniezione da 283 hp, 3 marce ravvicinate"
+allestimento = "283 a iniezione da 283 hp, 3 marce ravvicinate con leva al piantone, ponte 3,55"
 classe = "tri-five"
 carattere = "Iniezione che risponde all'istante e tira fino a oltre seimila, ma fiacca in basso rispetto ai grossi V8. Una prima lunga che chiede frizione e coraggio."
 
@@ -1272,7 +1272,7 @@ alimentazione = "iniezione meccanica Rochester Ramjet"
 [auto.trasmissione]
 tipo = "manuale"
 rapporti = [2.2, 1.3, 1.0]
-ponte = 4.11
+ponte = 3.55
 trazione = "posteriore"
 
 [auto.misure]
@@ -1280,7 +1280,7 @@ massa_lb = 3273
 passo_in = 115.0
 lunghezza_in = 200.0
 larghezza_in = 73.9
-altezza_in = 59.9
+altezza_in = 59.1
 carreggiata_ant_in = 58.0
 carreggiata_post_in = 58.8
 gomme = "7.50-14"
@@ -1333,7 +1333,7 @@ testo = "Registra l'iniezione e porta il motore a 6200 giri in terza sulla stata
 [auto.fonti]
 tecnica = "B"
 link = ["https://over-drive-magazine.com/2023/04/20/1957-chevrolet-full-size-cars-fact-sheet", "https://www.wikipedia.org/wiki/57_Chevy"]
-note = "Prezzo base V8 da memoria (C), iniezione a parte circa $500-675. Produzione di tutte le Sport Coupe, le Fuelie sono una minima parte. Massa generica."
+note = "In gioco con 1552 kg in ordine di marcia. Ponte 3,55 dal questionario AMA: il 4,11 andava con la sovramarcia, che con l'iniezione non si dava. L'altezza di 59,9 pollici è della quattro porte. Nessuna prova d'epoca trovata per questa versione. Prezzo base V8 da memoria (C), iniezione a parte circa $500-675. Produzione di tutte le Sport Coupe, le Fuelie sono una minima parte. Massa generica."
 
 [[auto]]
 id = "desoto_adventurer_1957"

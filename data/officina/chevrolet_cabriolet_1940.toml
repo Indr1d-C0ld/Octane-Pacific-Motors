@@ -392,9 +392,9 @@ scelte = [
   { nome = "GIÙ, TELA NERA", prezzo = 42, testo = "Ripiegata sembra un gatto che dorme sul davanzale. Alle due di pomeriggio, a toccarla, graffia uguale.", veste = { tetto = [34, 34, 38] } },
   { nome = "GIÙ, TELA BIANCA", prezzo = 46, testo = "Bianca come le scarpe di chi non ha mai cambiato una ruota. Dura fino al primo gabbiano.", veste = { tetto = [234, 230, 216] } },
   { nome = "SU, TELA SABBIA", prezzo = 4, testo = "Due ganci nuovi sul parabrezza e il mondo diventa più piccolo e più caldo. Dal lunotto si vede metà di quello che ti insegue.", arredo = { capote = "su" } },
-  { nome = "SU, TELA NERA", prezzo = 42, testo = "La seconda tinta del pieghevole di fabbrica. Con la carrozzeria nera, da lontano, è un'auto chiusa che ha un segreto.", veste = { tetto = [34, 34, 38] }, arredo = { capote = "su" } },
-  { nome = "CARSON IMBOTTITA", prezzo = 185, testo = "Glenn Houser, Carson Top Shop: telaio fisso, ovatta e stoffa bianca, senza una grinza. Per toglierla servono due amici.", veste = { tetto = [240, 236, 224] }, arredo = { capote = "su" } },
-  { nome = "SU, TELA BORDEAUX", prezzo = 58, testo = "Tela da tende di teatro, comprata a metri. Quando la si apre qualcuno, per abitudine, applaude.", veste = { tetto = [104, 24, 38] }, arredo = { capote = "su" } },
+  { nome = "SU, TELA NERA", prezzo = 42, testo = "La seconda tinta del pieghevole di fabbrica. Con la carrozzeria nera, da lontano, è un'auto chiusa che ha un segreto.", veste = { tetto = [34, 34, 38] }, arredo = { capote = "su", tela = "nera" } },
+  { nome = "CARSON IMBOTTITA", prezzo = 185, testo = "Glenn Houser, Carson Top Shop: telaio fisso, ovatta e stoffa bianca, senza una grinza. Per toglierla servono due amici.", veste = { tetto = [240, 236, 224] }, arredo = { capote = "su", tela = "crema" } },
+  { nome = "SU, TELA BORDEAUX", prezzo = 58, testo = "Tela da tende di teatro, comprata a metri. Quando la si apre qualcuno, per abitudine, applaude.", veste = { tetto = [104, 24, 38] }, arredo = { capote = "su", tela = "vino" } },
 ]
 
 [[stile]]

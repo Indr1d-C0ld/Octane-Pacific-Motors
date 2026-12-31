@@ -17,13 +17,14 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 | `gruppo`, `gruppo_materia` | il pannello degli strumenti: `nero`, `alluminio`, `legno`, `vernice` |
 | `cassetto`, `scritta`, `radio` | facoltativi. Una radio più alta che larga è l'autoradio in piedi della Corvette |
 | `leva = [x, y]` | il pomello in folle |
+| `leva_da = [x, y]` | facoltativo, con `leva`: il punto della plancia da cui esce una leva corta, invece del pavimento. Il pomello è piccolo e senza lettera: la marcia la dice una `[[tastiera]]` con `cambio = true` |
 | `pomello` | facoltativo: quello di fabbrica, se non è la solita pallina. I nomi sono quelli dell'arredo: `traversa` (la T delle Hurst), `pistola`, `legno`, `avorio`, `cromo`… |
 | `dadi` | `true` per i dadi rossi appesi allo specchietto |
 | `statuina_x` | dove sta la statuina sulla plancia, se se ne compra una; predefinita 640 |
 
 `[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`, `schiaccia` (da 0 a 0,6: quanto è più basso che largo, come sull'Imperial; oltre 0,4 è il volante quasi orizzontale di un furgone).
 
-**Arredo.** Lo stile dell'officina può cambiare queste voci senza toccare il file: `corona`, `razze` (2–5), `razze_materia`, `fori` (0–3), `schiaccia` (0 o 1), `clacson`, `plancia`, `gruppo`, `pomello`, `dadi`, `statuina`, `capote` (solo `su`, per le scoperte), `tetto` (solo `tagliato`, per chi ha la seconda forma: il bordo alto dei vetri scende di 30 pixel).
+**Arredo.** Lo stile dell'officina può cambiare queste voci senza toccare il file: `corona`, `razze` (2–5), `razze_materia`, `fori` (0–3), `schiaccia` (0 o 1), `clacson`, `plancia`, `gruppo`, `pomello`, `dadi`, `statuina`, `capote` (solo `su`, per le scoperte), `tela` (di che colore è la capote vista da sotto: `sabbia`, `nera`, `bianca`, `crema`, `azzurra`, `blu`, `vino`, `rossa`, `tabacco`, `turchese`, `verde`, `arancio`, `gialla`, `oro`), `tetto` (solo `tagliato`, per chi ha la seconda forma: il bordo alto dei vetri scende di 30 pixel).
 
 - Materie di corona e razze: `cromo`, `nero`, `legno`, `teak`, `vernice`, `bianco`, `avorio`, `rosso`, `azzurro`, `verde`, `pelle`.
 - Plancia: `nero`, `vernice`, `legno`, `alluminio`, `pelle`, `bianco`, `trapuntato`, `trapuntato_bianco`, `trapuntato_rosso`.

@@ -1,0 +1,163 @@
+# Chevrolet Bel Air Sport Coupe 1957, 283 a iniezione. Fascia dal progetto del parco (B); difetti e stranezze: grado C, tranne dove il testo viene dal questionario
+# AMA di fabbrica (spie, freni, punterie, ponte) o dalle prove di Motor Trend 1/1957 e Sports Cars Illustrated 6/1957 (partenza a caldo, fumo dalle prese, candele).
+versione = 1
+fascia = [700, 1600]
+rarita = 4
+km = [75000, 185000]
+
+[[difetto]]
+id = "iniezione_starata"
+nome = "MISURATORE STARATO"
+zona = "prova"
+segno = "Al minimo la lancetta della temperatura sta ferma, ma i giri salgono e scendono come un'altalena."
+testo = "Qualcuno ha girato le due viti del misuratore senza sapere quale fosse quale. Si rifà al banco, con un manometro."
+costo = 120
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.95", "motore.ritardo_gas_s * 1.6"]
+
+[[difetto]]
+id = "cavetto_sfilacciato"
+nome = "TRAINO DELLA POMPA ROTTO"
+zona = "cofano"
+segno = "Dal fianco dello spinterogeno esce un filo sottile, unto, con due capelli di metallo che spuntano."
+testo = "Muove la pompa della benzina ad alta pressione. Ancora gira, ma slitta quando i giri salgono."
+costo = 38
+cambia = ["motore.potenza_hp * 0.95", "motore.massimo_giri * 0.90"]
+
+[[difetto]]
+id = "candele_imbrattate"
+nome = "ACCENSIONE IMBRATTATA"
+zona = "prova"
+segno = "Dopo tre semafori scoppietta; dopo un chilometro tirato torna liscia e fa finta di niente."
+testo = "Usata piano in città, l'iniezione ingrassa e gli elettrodi si coprono di nero. Otto nuove, e una sera in autostrada."
+costo = 20
+cambia = ["motore.potenza_hp * 0.95", "motore.coppia_lbft * 0.96"]
+
+[[difetto]]
+id = "ruggine_prese"
+nome = "PARAFANGHI MARCI DENTRO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Attorno ai cappucci dei fari la calamita tiene a destra, e a sinistra cade in terra."
+testo = "Dalle prese sopra i fari entra acqua e fango, e nessuno li toglie mai. Sotto lo stucco c'è un pizzo."
+costo = 110
+
+[[difetto]]
+id = "sottoporta"
+nome = "BRANCARDI CORROSI"
+zona = "sotto"
+segno = "Aprendo la porta, il battente si abbassa di mezzo dito e il listello lucido in basso si gonfia."
+testo = "Senza montante centrale, la hardtop conta sui sottoporta. Questi hanno cominciato a contare su di lei."
+costo = 95
+cambia = ["telaio.massa_kg * 1.004", "sospensioni_ant.cedevolezza_gradi_kn * 1.25"]
+
+[[difetto]]
+id = "seconda_gratta"
+nome = "SINCRONIZZATORE LISCIO"
+zona = "prova"
+segno = "Passando in fretta dalla prima alla seconda si sente un breve raschio, e la leva torna un po' indietro."
+testo = "Con la prima da sessanta miglia si cambia sempre a giri altissimi. Il bronzo del sincronizzatore è finito."
+costo = 46
+cambia = ["trasmissione.tempo_cambiata_s * 1.30"]
+
+[[difetto]]
+id = "foglia_rotta"
+nome = "BALESTRA SPEZZATA"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Con la luce radente, una delle lame dietro a destra ha una riga scura di traverso, vicino al morsetto."
+testo = "Quattro foglie devono reggere peso e coppia insieme. Dopo cento partenze ne sono rimaste tre."
+costo = 52
+cambia = ["sospensioni_post.molla_n_mm * 0.88", "gomme.coda * 0.95", "sospensioni_post.sterzata_rollio + 0.02"]
+
+[[difetto]]
+id = "olio_ceppi"
+nome = "PARAOLIO DEL PONTE"
+zona = "sotto"
+segno = "Sulla faccia interna della ruota posteriore sinistra c'è un ventaglio scuro, lucido, che sa di zolfo."
+testo = "L'olio del ponte passa il paraolio e finisce sui ceppi. Da quella parte la ruota frena quando se la sente."
+costo = 34
+cambia = ["freni.decelerazione_g * 0.91"]
+
+[[normale]]
+zona = "prova"
+segno = "A motore caldo non riparte finché non si tiene il pedale del gas giù fino al tappeto."
+testo = "Lo scrisse anche la rivista nel '57: con l'iniezione calda si fa così. Chi non lo sa scarica la batteria."
+
+[[normale]]
+zona = "cofano"
+segno = "Le punterie ticchettano tutte insieme, fitte, anche dopo un quarto d'ora."
+testo = "Sono meccaniche, con dodici e diciotto millesimi di gioco. Se tacessero, una valvola starebbe bruciando."
+
+[[normale]]
+zona = "cofano"
+segno = "Fra la calandra e il radiatore c'è posto per una cassetta di arance."
+testo = "Sulle V8 il radiatore è montato dietro la traversa; davanti lo mettevano solo alle sei cilindri."
+
+[[normale]]
+zona = "fuori"
+segno = "Sul parafango sinistro dietro, il bordo cromato si muove se lo si spinge col pollice."
+testo = "È una porticina: dietro la cromatura della pinna c'è il tappo della benzina. Dodici anni e c'è chi gira ancora attorno all'auto."
+
+[[normale]]
+zona = "fuori"
+segno = "Le retine scure sopra i fanali davanti sono piene di moscerini."
+testo = "Sono le bocche dell'aria: porta fresco ai piedi di chi guida. I moscerini fanno la stessa strada, meno contenti."
+
+[[normale]]
+zona = "dentro"
+segno = "Sul cruscotto mancano la lancetta dell'olio e quella della dinamo: ci sono solo due vetrini spenti."
+testo = "Dal '55 Chevrolet mette le spie. Se si accendono è già tardi, ma il cruscotto resta pulito."
+
+[[normale]]
+zona = "sotto"
+segno = "Guardando fra le ruote davanti non si vede nessuna barra che le unisca."
+testo = "Non c'è mai stata: alla voce «barra antirollio» il questionario di fabbrica risponde «nessuna». Per questo si corica tanto."
+
+[[normale]]
+zona = "prova"
+segno = "In prima si arriva a sessanta miglia, e per partire bisogna far slittare la frizione a lungo."
+testo = "È il cambio ravvicinato: 2,20 di prima e ponte 3,55. Lo davano solo con i motori da Corvette, e su ordine."
+
+[[annuncio]]
+chi = "aviere"
+testo = "CHEVROLET '57 a iniezione, vera. Parto il 9 per dodici mesi. Va capita. Chi la capisce mi telefoni entro venerdì."
+stato = [0.60, 0.88]
+storia = "Ordinata a Riverside da un sottotenente. Il libretto dell'iniezione è sottolineato a matita, in due calligrafie."
+
+[[annuncio]]
+chi = "meccanico"
+testo = "BEL AIR '57 283 iniezione. Il minimo pendola e io non ho tempo di imparare. Il resto è a posto. Prezzo da resa."
+stato = [0.35, 0.65]
+storia = "Lasciata in officina a Pomona per una registrazione, nel 1966. Il cliente non è più passato, e lo si capisce."
+
+[[annuncio]]
+chi = "dottore"
+testo = "Bel Air Sport Coupe 1957. Due Carter montati nel '61 al posto dell'iniezione, che consegno in una scatola. Tagliandi completi."
+stato = [0.70, 0.94]
+storia = "Dentista di Pasadena, unico proprietario. La scatola è etichettata «iniezione» e pesa quanto un cane di taglia media."
+pezzi = { aspirazione = "DUE AFB SU OFFENHAUSER", scarico = "COLLETTORI DA 2,5" }
+prezzo = 1550
+
+[[annuncio]]
+chi = "smanettone"
+testo = "'57 FUELIE, T-10 a pavimento, 3,90, Positraction. Ho fatto un figlio e mi serve un forno. Niente curiosi, solo contanti."
+stato = [0.50, 0.82]
+storia = "Tre stagioni di sabati a San Fernando. Dentro il cofano, scritte a pennarello, le registrazioni buone."
+colore = "nero_onyx"
+pezzi = { cambio = "T-10 A 4 MARCE", leva = "HURST CON I FERMI", ponte = "3,90 DALLA GUIDA", differenziale = "POSITRACTION", puntoni = "TRACTION MASTER" }
+stile = { cerchi = "NERI", fascia = "NERI" }
+prezzo = 1750
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FUEL INJECTION sul parafango e sotto il cofano! Forse montata dopo, forse no: noi vendiamo auto, non certificati."
+stato = [0.45, 0.80]
+storia = "Le bandierine sono originali. Il numero sul blocco dice che nacque con due carburatori: succede più spesso del contrario."
+
+[[annuncio]]
+chi = "padre"
+testo = "Chevrolet 1957 di mio figlio. Ogni notte alle due la sentono fino in chiesa. Il parroco ha chiesto, io vendo."
+stato = [0.30, 0.68]
+storia = "Bakersfield. Il figlio l'ha pagata raccogliendo carote; il padre l'ha venduta raccogliendo multe."
+pezzi = { scarico = "SMITHY'S DRITTE", assetto = "SPIRE TAGLIATE" }
+prezzo = 1100

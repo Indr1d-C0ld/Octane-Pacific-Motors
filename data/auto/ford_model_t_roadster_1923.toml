@@ -1,0 +1,136 @@
+[auto]
+nome = "T-Bucket"
+marca = "Ford"
+allestimento = "Vasca da roadster T del 1923 su telaio del Model A accorciato, V8 239 di una Ford del '48, cambio del '39, freni idraulici"
+anno = 1923
+indice = 125
+
+[motore]
+sigla = "V8 239 59A del '48"
+cilindrata_cc = 3923
+cilindri = 8
+compressione = 6.75
+potenza_hp = 100
+potenza_giri = 3800
+coppia_lbft = 180
+coppia_giri = 2000
+resa = 0.90
+inerzia_kgm2 = 0.27
+minimo_giri = 500
+massimo_giri = 4700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [3.11, 1.77, 1.00]
+retromarcia = 4.00
+ponte = 3.78
+rendimento = 0.91
+tempo_cambiata_s = 0.72
+frizione_nm = 320
+
+[telaio]
+massa_kg = 862
+ripartizione_ant = 0.47
+passo_mm = 2489
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1480
+baricentro_mm = 540
+lunghezza_mm = 3230
+larghezza_mm = 1692
+altezza_mm = 1665
+sbalzo_ant_mm = 340
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 17
+compressione_ns_m = 700
+estensione_ns_m = 1450
+corsa_mm = 58
+centro_rollio_mm = 430
+cedevolezza_gradi_kn = 0.28
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19
+compressione_ns_m = 700
+estensione_ns_m = 1550
+corsa_mm = 66
+centro_rollio_mm = 500
+antiaffondamento = 0.18
+
+[gomme]
+misura = "5.60-15 / 8.20-15"
+tipo = "tele incrociate, strette davanti e da berlina grossa dietro"
+raggio_mm = 365
+carico_nominale_n = 5400
+aderenza = 0.80
+quota_laterale = 0.86
+coda = 0.82
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.014
+rigidezza_n_mm = 165
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.76
+ripartizione_ant = 0.55
+massa_ant_kg = 9.5
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.75
+area_m2 = 1.60
+portanza_ant = 0.06
+portanza_post = 0.04
+
+[sterzo]
+rapporto = 15
+angolo_massimo_gradi = 29
+
+[liquidi]
+serbatoio_l = 38.0
+acqua_l = 17.0
+termostato_c = 71
+ebollizione_c = 102
+calore_acqua = 0.33
+radiatore = 0.62
+olio_minimo_bar = 0.8
+olio_valvola_bar = 3.4
+
+[fonti]
+auto = "C auto costruita in garage: non esiste un listino, un esemplare di riferimento né una prova di fabbrica. L'allestimento è quello tipico di chi la faceva con pezzi Ford usati negli anni Cinquanta e Sessanta. Telaio del Model A accorciato a 100 pollici sotto una T (C, riassunto di ricerca su articoli di streetmachine.com.au e jalopyjournal.com, pagine non aperte)"
+motore = "B 239 pollici cubi, compressione 6,75-6,8: https://carnut.com/specs/gen/ford40.html e https://musclecarclub.com/ford-flathead-engine-guide/ . È lo stesso motore, con gli stessi numeri, della giardiniera Ford del 1948 nel gioco"
+"motore.sigla" = "C 59A è il nome corrente dei blocchi Ford del dopoguerra con la campana fusa insieme: a memoria, come sulla giardiniera"
+"motore.potenza_hp" = "B 100 hp SAE lordi (non CV metrici): musclecarclub.com; i 3.800 giri per il 1948 da conceptcarz.com, letti in un riassunto di ricerca"
+"motore.coppia_lbft" = "C 180 libbre-piede: progetto del parco e a memoria, come sulla giardiniera del 1948. Nessuna fonte trovata"
+"motore.coppia_giri" = "C 2.000 giri, come sopra"
+"motore.resa" = "C valore già usato per il 59A nelle altre schede, 0,90"
+"motore.inerzia_kgm2" = "C stima: volano Ford tornito"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima, come nelle altre schede con il 59A"
+trasmissione = "C tempo di cambiata, frizione e rendimento stimati; leva a pavimento"
+"trasmissione.rapporti" = "B dai denti del gruppo 1939-48: https://cwmoss.com/products/cluster-gear-1939-48 , come sulle Ford del 1940 e del 1948"
+"trasmissione.retromarcia" = "C la stessa stima delle altre Ford con quel gruppo"
+"trasmissione.ponte" = "C 3,78, il rapporto più comune dei ponti Ford di quegli anni, a memoria"
+telaio = "C baricentro, ingombri e sbalzo dalla carrozzeria disegnata in data/modelli"
+"telaio.massa_kg" = "C 1.900 libbre in ordine di marcia, scelte dentro le pesate dei proprietari: 1.908 con un Ford 302 e 8 galloni, 1.937 con 10 galloni (B, https://tbucketeer.com/threads/weight-front-and-rear.12521 e https://tbucketeer.com/threads/t-bucket-weight-with-a-small-block.9777/page-2 ); 1.740 con un 283 Chevrolet e circa 2.000 una T del 1927 con il V8 a valvole laterali (C, jalopyjournal.com, solo da un riassunto di ricerca)"
+"telaio.ripartizione_ant" = "C 0,47: sulle bilance una T con passo 108 dà 935 libbre davanti e 1.002 dietro, cioè 0,48 (B, tbucketeer.com, stessa pagina). Qui il passo è più corto"
+"telaio.passo_mm" = "C 98 pollici, scelto fra i 93-95 delle più corte e i 105-108 delle più lunghe pesate su tbucketeer.com. La T di fabbrica ne aveva 100 (B, https://en.wikipedia.org/wiki/Ford_Model_T )"
+"telaio.carreggiata_ant_mm" = "B 56 pollici, quella della Ford T: conceptcarz.com"
+"telaio.carreggiata_post_mm" = "C ponte Ford del '40, circa 58 pollici e un quarto a memoria, come sulla Deuce highboy"
+"telaio.altezza_mm" = "C 65 pollici e mezzo con la tela alzata, stima; a tela giù il punto più alto è il parabrezza, circa 1.560 mm"
+sospensioni_ant = "C assale di tubo ribassato e balestra trasversale del Model A con qualche foglia in meno: rigidezze e smorzatori stimati"
+sospensioni_post = "C balestra trasversale e puntoni; rigidezze e smorzatori stimati"
+gomme = "C coefficienti fra la colonna degli anni Quaranta e quella dei Sessanta di FORMATO.md; quota laterale un poco più bassa della comune, perché davanti la gomma è molto più stretta che dietro"
+"gomme.misura" = "C misure tipiche: 5.60-15 davanti, 8.20-15 dietro. La 5.60-15 ha un diametro di 25,8 pollici (B, https://www.cokertire.com/ ), cioè 328 mm di raggio"
+"gomme.raggio_mm" = "C raggio sotto carico della 8.20-15, la ruota che spinge: 365 mm, il valore comune di FORMATO.md"
+freni = "C tamburi idraulici Ford del 1939-48 da dodici pollici, a memoria; forza stimata, su un'auto che pesa la metà di quella per cui erano nati. Il limite sono le gomme"
+aerodinamica = "C area stimata a tela giù; Cx stimato, più alto della Model A: ruote, assale, motore e parabrezza piatto stanno tutti nel vento"
+sterzo = "C scatola Ford montata di traverso con la leva fuori dal fianco: rapporto e angolo stimati"
+liquidi = "C serbatoio da 10 galloni, come una delle auto pesate; acqua, termostato, tappo, calore e olio come sugli altri 59A del gioco"
+"liquidi.radiatore" = "C stima: la massa della T è piccola per un V8, ma è tutta all'aria"
+prove = "C nessuna prova d'epoca trovata di una T con il 239 di serie, quindi nessuna sezione [prove]"

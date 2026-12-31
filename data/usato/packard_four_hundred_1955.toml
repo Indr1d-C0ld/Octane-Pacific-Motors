@@ -1,0 +1,153 @@
+# Packard Four Hundred 1955, 352 da 260 CV e Twin Ultramatic. La fascia è una stima (C): il progetto del parco non ha un prezzo DOS per lei, e nel 1969 una Packard di quattordici anni
+# valeva poco proprio perché la casa non c'era più. Pompa dell'olio con la pompa del vuoto attaccata, punterie che battono e frizione della diretta che si brucia vengono dai pareri dei
+# proprietari e dai bollettini di servizio citati nelle fonti dell'officina (B); positivo a massa, barre, posizioni del cambio e strumenti dal foglio AMA (A). I sette secondi di ritardo del livellatore sono a memoria (C), come il resto.
+versione = 1
+fascia = [200, 750]
+rarita = 4
+km = [70000, 180000]
+
+[[difetto]]
+id = "pompa_aria"
+nome = "POMPA OLIO CHE TRAFILA"
+zona = "prova"
+segno = "Con le spazzole in funzione, dopo un minuto, sotto il cofano comincia una macchina da scrivere."
+testo = "Il fondello fa anche da pompa del vuoto: quando è rigato manda bolle nell'olio, e le punterie si svuotano."
+costo = 90
+cambia = ["motore.massimo_giri * 0.90", "motore.potenza_hp * 0.95", "liquidi.olio_minimo_bar * 0.60"]
+
+[[difetto]]
+id = "diretta_bruciata"
+nome = "FRIZIONE DELLA DIRETTA"
+zona = "prova"
+segno = "Verso le venticinque miglia i giri salgono di colpo e l'auto resta dov'era, come se ci pensasse."
+testo = "Il pacco che blocca il convertitore è cotto. Nel 1955 capitava anche a quelle nuove: si rifà con i dischi del '56."
+costo = 135
+cambia = ["trasmissione.rendimento * 0.94", "trasmissione.tempo_cambiata_s * 1.60"]
+
+[[difetto]]
+id = "livello_morto"
+nome = "LIVELLATORE FERMO"
+zona = "sotto"
+segno = "Seduti in due sul paraurti dietro, si aspetta mezzo minuto: la coda resta giù e non si sente ronzare niente."
+testo = "Il motorino è bloccato e da fermo beve settanta ampere finché salta il fusibile. Si smonta, si asciuga, si riavvolge."
+costo = 74
+cambia = ["sospensioni_post.corsa_mm * 0.72", "sospensioni_post.antiaffondamento * 0.55"]
+
+[[difetto]]
+id = "leva_barra"
+nome = "SEDI DELLE BARRE LISCE"
+zona = "sotto"
+segno = "Il brancardo destro è più basso di due dita, e sulla scanalatura in fondo c'è polvere color ruggine."
+testo = "Le scanalature dove si infila la barra lunga si sono mangiate. L'auto pende, e in curva pende di più."
+costo = 110
+cambia = ["sospensioni_ant.molla_n_mm * 0.88", "sospensioni_ant.barra_n_mm * 0.75", "gomme.quota_laterale * 0.96"]
+
+[[difetto]]
+id = "gonna_marcia"
+nome = "RUGGINE DIETRO LA GONNA"
+zona = "fuori"
+segno = "Bussando dietro la ruota coperta il suono cambia: prima campana, poi budino."
+testo = "Il fango si ferma sopra il passaruota basso e non esce più. Sotto lo stucco c'è un buco grande come un cappello."
+costo = 85
+attrezzo = "calamita"
+
+[[difetto]]
+id = "teste_spente"
+nome = "DUE CILINDRI FIACCHI"
+zona = "cofano"
+segno = "Staccando i cavi uno per volta, su due di fila il minimo non se ne accorge."
+testo = "Guarnizione bruciata fra due camere vicine. L'ultima volta qualcuno ha riusato quella vecchia, con l'argento."
+costo = 78
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.91"]
+
+[[difetto]]
+id = "vetri_elettrici"
+nome = "MOTORINI DEI VETRI"
+zona = "dentro"
+segno = "Il cristallo del passeggero scende da solo di un dito a ogni buca, e per risalire vuole una mano."
+testo = "Gli ingranaggi di fibra sono consumati, e i ricambi stanno in un magazzino di South Bend che risponde il giovedì."
+costo = 66
+
+[[normale]]
+zona = "sotto"
+segno = "Salendo in tre dietro la coda si abbassa; dopo qualche secondo un ronzio, e torna su da sola."
+testo = "È il livellatore. Aspetta sette secondi apposta, se no inseguirebbe ogni buca della strada."
+
+[[normale]]
+zona = "sotto"
+segno = "Non si trova una molla: solo due ferri tondi lunghi quasi quanto l'auto, da una ruota all'altra."
+testo = "Sono le barre di torsione, tre metri scarsi. Legano ogni ruota davanti con quella dietro: è la sua invenzione."
+
+[[normale]]
+zona = "cofano"
+segno = "La batteria sembra montata al contrario: il cavo grosso che va al telaio parte dal polo più."
+testo = "Dodici volt con il positivo a massa. L'elettrauto che lo corregge brucia la radio e poi si scusa."
+
+[[normale]]
+zona = "cofano"
+segno = "Blocco color crema e coperchi neri: sembra ridipinto da qualcuno che aveva finito il rosso."
+testo = "È la tinta di fabbrica delle Packard grandi del 1955. Il rosso era della Clipper, il bronzo arrivò dopo."
+
+[[normale]]
+zona = "dentro"
+segno = "Accanto alla D ci sono due triangolini, e l'auto parte in modo diverso secondo quale si sceglie."
+testo = "A destra usa la ridotta, a sinistra parte in diretta sul convertitore, più dolce. Nessuna delle due è rotta."
+
+[[normale]]
+zona = "prova"
+segno = "In salita, con il gas a fondo, le spazzole rallentano fino a fermarsi a metà vetro."
+testo = "Vanno a depressione, e a gas aperto depressione non ce n'è. Si alza il piede un momento e ripartono."
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote dietro si vedono solo per metà, e per sfilarne una sembra di dover smontare il parafango."
+testo = "Il passaruota è basso di disegno. La scocca si alza con il cric e la ruota scende da sola, con garbo."
+
+[[normale]]
+zona = "fuori"
+segno = "Gli scarichi non si trovano: sotto il baule non sporge niente, e i paraurti hanno due buchi agli angoli."
+testo = "I tubi finiscono dentro le punte del paraurti. Se il cromo è fuligginoso, il motore è solo stato acceso."
+
+[[annuncio]]
+chi = "vedova"
+testo = "PACKARD 1955 di mio marito, funzionario di banca. Lui le dava del lei. Vorrei che continuasse qualcuno."
+stato = [0.62, 0.90]
+storia = "Un proprietario, quattordici anni, un solo garage. Nel cassetto c'è ancora la lettera del concessionario."
+colore = "nero_onice"
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "PACKARD Four Hundred. Permutata da un signore che non trovava più i ricambi. Noi neppure. Prezzo di conseguenza."
+stato = [0.45, 0.78]
+storia = "È rimasta in fondo al piazzale per due inverni. I venditori ci pranzavano dentro, sul divano dietro."
+colore = "topazio"
+stile = { due_tinte = "SARDONICE", interni = "NOCE E PAGLIA" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "PACKARD '55 con il 374 e la pompa di una Oldsmobile. Silenziosa come doveva essere. Fatture e pezzi vecchi in una cassa."
+stato = [0.60, 0.86]
+storia = "Ci ha lavorato chi faceva i tagliandi Packard a Burbank, e che adesso ripara tosaerba."
+pezzi = { monoblocco = "374 DEL '56", olio = "POMPA OLDSMOBILE", differenziale = "TWIN TRACTION" }
+
+[[annuncio]]
+chi = "studente"
+testo = "Packard del 1955, lunghissima. Dormiamo in tre, cuciniamo sul cofano. Laurea a giugno, quindi la vendo a giugno."
+stato = [0.18, 0.48]
+storia = "Comprata per quaranta dollari e una chitarra. Il livellatore è stato scollegato perché russava."
+stile = { basso = "PRIMER ROSSO", ninnoli = "PALMA E DADI VERDI" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "PACKARD Four Hundred '55. La usavo per le visite a domicilio: nessun paziente ha mai sentito arrivare il conto."
+stato = [0.70, 0.94]
+storia = "Olio ogni mille miglia, annotato su ricettario. Mai uscita con la pioggia, su consiglio del meccanico."
+colore = "blu_zaffiro"
+pezzi = { sterzo = "SERVO BENDIX", freni = "SERVOFRENO BENDIX" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "PACKARD. Tutta intera perché non entrava nella pressa. Le barre di sotto le vuole un fabbro, si sbrighi."
+stato = [0.08, 0.35]
+storia = "Arrivata con il carro attrezzi, seduta sulla coda. Il motorino ronzava ancora, senza alzare niente."

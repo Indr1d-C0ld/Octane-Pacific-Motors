@@ -2,7 +2,7 @@
 
 # OCTANE · Pacific Motors
 
-**Settanta auto dal 1929 al 1969, sessantacinque americane e cinque europee, un'officina per ognuna, cinque strade e settantuno rivali che vogliono i tuoi soldi e il tuo libretto.**
+**Settantasei auto dal 1923 al 1969, settanta americane e sei europee, un'officina per ognuna, cinque strade e settantasette rivali che vogliono i tuoi soldi e il tuo libretto.**
 
 [![Licenza GPL-3.0](https://img.shields.io/badge/licenza-GPL--3.0-c0392b)](LICENSE)
 [![Ultima versione](https://img.shields.io/github/v/release/Indr1d-C0ld/Octane-Pacific-Motors?include_prereleases&label=versione&color=e67e22)](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases)
@@ -17,15 +17,15 @@ Funziona senza rete e **non ha bisogno dei file dei giochi originali**. I testi 
 
 [Scaricare](#scaricare) · [Primo giro](#primo-giro) · [Il gioco](#il-gioco) · [Impostazioni](#le-impostazioni) · [Mod](#le-mod) · [Il parco auto](#il-parco-auto) · [Compilare](#compilare) · [La versione in Python](#la-prima-versione-in-python) · [Licenza](#licenza-e-crediti)
 
-> **In English** · OCTANE is a simulator of classic cars on the American coast, 1929–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 70 cars, including every car in *Street Rod* I and II, each with its own parts catalogue, interior and used-car quirks, plus 71 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian; an example mod turns menus, settings and instruments into English. Settings, game speed and a full mod system are built in. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
+> **In English** · OCTANE is a simulator of classic cars on the American coast, 1923–1969, drawn in 256-colour VGA-style pixel art and written in C++20 with SDL3. It has 76 cars, including every car in *Street Rod* I and II, each with its own parts catalogue, interior and used-car quirks, plus 77 rivals and five places to race. It is an independent tribute to *Street Rod* and needs no original game files. The game text is in Italian; an example mod turns menus, settings and instruments into English. Settings, game speed and a full mod system are built in. Windows and Debian builds are on the [releases page](https://github.com/Indr1d-C0ld/Octane-Pacific-Motors/releases).
 
 | | |
 |---|---|
-| Auto | 70, ognuna con scheda tecnica, abitacolo, difetti da usata e stile suoi; altre 50 in progetto. Tutte quelle di Street Rod I e II ci sono |
-| Officina | 1.499 gruppi di pezzi, 5.517 varianti, 3.858 scelte di stile |
+| Auto | 76, ognuna con scheda tecnica, abitacolo, difetti da usata e stile suoi; altre 44 in progetto. Tutte quelle di Street Rod I e II ci sono |
+| Officina | 1.630 gruppi di pezzi, 5.997 varianti, 4.193 scelte di stile |
 | Dove si corre | Pacific Dragstrip, il Passo, la Collina, l'Acquedotto, il Passo Alto di notte; guida libera sulla Litoranea |
-| Rivali | 71, con ritratto, carattere, auto e classifica diversa per ogni strada |
-| Obiettivi | 1.575, ognuno con la sua icona |
+| Rivali | 77, con ritratto, carattere, auto e classifica diversa per ogni strada |
+| Obiettivi | 1.665, ognuno con la sua icona |
 | Registri | statistiche, diario, scheda di ogni auto, telemetria a confronto |
 | Comandi | tastiera e pad, tutti da cambiare, con 14 profili pronti |
 | Impostazioni | video, audio, comandi, gioco, interfaccia: ogni voce spiegata, vale subito; velocità dal 30 al 200 % |
@@ -61,7 +61,7 @@ La partita si salva da sola: in `%APPDATA%\octane` su Windows, in `~/.local/shar
 
 ## Il gioco
 
-Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, sul [**Passo Alto**](#il-passo-alto) fra la neve e il ghiaccio, oppure in **guida libera** sulla Litoranea. I settantuno rivali corrono in tutti e cinque i posti. Le auto sono settanta, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
+Si gioca dal **garage**. Da lì si va in [**pista**](#la-pista) sul quarto di miglio, sul [**Passo**](#il-passo) con i suoi tornanti, sulla [**Collina**](#la-collina) con il suo dosso, all'[**Acquedotto**](#lacquedotto) con i suoi varchi, sul [**Passo Alto**](#il-passo-alto) fra la neve e il ghiaccio, oppure in **guida libera** sulla Litoranea. I settantasette rivali corrono in tutti e cinque i posti. Le auto sono settantasei, tutte da guidare e da vincere, e ogni cosa si fa con la tastiera o con il [**pad**](#i-comandi).
 
 ![La Mustang Fastback 1965 sulla Litoranea al tramonto, con la Charger Daytona nella corsia di fianco](docs/img/simulatore.png)
 
@@ -75,15 +75,17 @@ Si parte con una Mustang del 1965, una Ford Tudor del 1932 e 950 dollari. Le alt
 
 ![La Mercury Eight del 1949 come è uscita di fabbrica e con il tetto tagliato: in piazzale e dal posto di guida, dove il parabrezza diventa una feritoia](docs/img/tetto_tagliato.png)
 
-- **Settanta officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford, l'overdrive della Bel Air, le sospensioni ad aria della Impala, la pulsantiera della Belvedere, il kit Royal Bobcat della GTO, la testa Wayne a dodici luci della Styleline, il compressore Italmeccanica della Oldsmobile, le orecchie di elefante della Corvette del '56, i mozzi a cinque dadi che servono alla Falcon per avere un V8, le gobbe da aprire della Chevelle, le barre sulle torri della Shelby, gli Stromberg in fila della Monterey, il cofano a rovescio della Fairlane, il compressore di fabbrica della Thunderbird, la pulsantiera e la Ram Induction della Polara, le balestre a una foglia da domare della Camaro, i fari a depressione della Cougar, le balestre da carico della De Luxe del 1940, il PowerFlite da indurire della Lancer, i carburatori codice M della Thunderbird del '61, i collettori corti incrociati della Savoy, le prese d'aria nel paraurti della 4-4-2, gli scarichi laterali della Corvette del '68, i V8 che Wally monta agli altri e che entrano anche nella Silver Streak, il quattro marce da mettere al posto del Fordomatic della Victoria, il Super Marauder della Monterey del '60, il distributore Rochester della Corvette del '61, i 427 da superovale della Torino, le teste Ram Air della Firebird, il GMC 270 da camion e le ginocchia Dubonnet da rifare della Chevrolet del '38, il compressore GMC sul muso della Victoria del '51, il kit M-260 della Mercury del '56, i due quadricorpi incrociati della Fury, le torri da tagliare per far entrare il 427 nella Fairlane del '64, le trombe Hilborn della Galaxie, i perni fuso da rifare della Master 85, i secondari del quadricorpo da regolare e i cuscini d'aria nelle molle della Super 88, la traversa a K da rinforzare della Valiant V-100, il telaio da chiudere a X della Cabriolet, il compressore da trebbiatrice del pick-up, il legno da tenere verniciato e avvitato della giardiniera, l'arretramento del motore e il muso in un pezzo solo della Willys, le molle ad aria da rifare o da buttare della Biarritz, i tre Weber della E-Type, gli stadi della Corvair, la testa Riley a quattro luci della Model A, i due corpi su Edmunds per il V12 della Zephyr, i semiassi dell'auto al posto dei riduttori nel Tipo 2, i pezzi della R3 per l'Avanti, il sei cilindri Corvair dietro ai sedili della Manx, il cross-ram a due Holley della SC/Rambler, il kit Twin H e il blocco 7-X della Hornet, il tetto da tagliare della Mercury del '49, i due SU della Magnette per la Metropolitan, i tre doppi corpi della Continental, gli scarichi laterali della Cobra, i tre Holley della Road Runner. In tutto 1.499 gruppi e 5.517 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
+![Le quattro capote della T-Bucket viste dal posto di guida: olona naturale, nera, bianca e rossa](docs/img/capote_colorate.png)
+
+- **Settantasei officine diverse, non un catalogo solo.** Ogni auto ha i suoi 19–22 gruppi di pezzi, con nomi, prezzi e difetti suoi: la Hyper Pak della Valiant, i condotti incrociati dell'Imperial, l'iniezione della Corvette, il Paxton della Mustang, l'Hemi della Daytona, le teste Ardun della Ford, l'overdrive della Bel Air, le sospensioni ad aria della Impala, la pulsantiera della Belvedere, il kit Royal Bobcat della GTO, la testa Wayne a dodici luci della Styleline, il compressore Italmeccanica della Oldsmobile, le orecchie di elefante della Corvette del '56, i mozzi a cinque dadi che servono alla Falcon per avere un V8, le gobbe da aprire della Chevelle, le barre sulle torri della Shelby, gli Stromberg in fila della Monterey, il cofano a rovescio della Fairlane, il compressore di fabbrica della Thunderbird, la pulsantiera e la Ram Induction della Polara, le balestre a una foglia da domare della Camaro, i fari a depressione della Cougar, le balestre da carico della De Luxe del 1940, il PowerFlite da indurire della Lancer, i carburatori codice M della Thunderbird del '61, i collettori corti incrociati della Savoy, le prese d'aria nel paraurti della 4-4-2, gli scarichi laterali della Corvette del '68, i V8 che Wally monta agli altri e che entrano anche nella Silver Streak, il quattro marce da mettere al posto del Fordomatic della Victoria, il Super Marauder della Monterey del '60, il distributore Rochester della Corvette del '61, i 427 da superovale della Torino, le teste Ram Air della Firebird, il GMC 270 da camion e le ginocchia Dubonnet da rifare della Chevrolet del '38, il compressore GMC sul muso della Victoria del '51, il kit M-260 della Mercury del '56, i due quadricorpi incrociati della Fury, le torri da tagliare per far entrare il 427 nella Fairlane del '64, le trombe Hilborn della Galaxie, i perni fuso da rifare della Master 85, i secondari del quadricorpo da regolare e i cuscini d'aria nelle molle della Super 88, la traversa a K da rinforzare della Valiant V-100, il telaio da chiudere a X della Cabriolet, il compressore da trebbiatrice del pick-up, il legno da tenere verniciato e avvitato della giardiniera, l'arretramento del motore e il muso in un pezzo solo della Willys, le molle ad aria da rifare o da buttare della Biarritz, i tre Weber della E-Type, gli stadi della Corvair, la testa Riley a quattro luci della Model A, i due corpi su Edmunds per il V12 della Zephyr, i semiassi dell'auto al posto dei riduttori nel Tipo 2, i pezzi della R3 per l'Avanti, il sei cilindri Corvair dietro ai sedili della Manx, il cross-ram a due Holley della SC/Rambler, il kit Twin H e il blocco 7-X della Hornet, il tetto da tagliare della Mercury del '49, i due SU della Magnette per la Metropolitan, i tre doppi corpi della Continental, gli scarichi laterali della Cobra, i tre Holley della Road Runner, il barile da quattro galloni della T-Bucket, il livellatore elettrico della Packard, la pompa e gli ugelli della Bel Air a iniezione, l'overdrive e la piastra sotto la coppa della Healey, la zavorra dell'A100 (anche un pianoforte), l'alettone regolabile della Judge. In tutto 1.630 gruppi e 5.997 varianti: [formato, fonti e misure](data/officina/FORMATO.md).
 - **Ogni pezzo cambia la scheda tecnica**, e il nucleo simula l'auto che ne esce.
 - **Si regola con le mani.** Anticipo, getti, candele, valvole, convergenza, pressioni e altro ancora: gratis, quante volte si vuole. Il punto giusto si sposta con i pezzi montati, e al banco si legge quanta potenza si lascia per strada. Chi non ha tempo paga uno specialista.
 - **Si consuma.** Olio, candele, filtro, frizione, gomme, freni e boccole hanno una durata; un pezzo stanco toglie qualcosa ma non lascia mai a piedi.
 - **La lavagna misura prima di comprare.** Il nucleo rifà in sottofondo scatto, quarto di miglio, velocità massima, frenate e curva, con e senza il pezzo. Le combinazioni contano: su una Mustang di serie il ponte corto peggiora i tempi, con camme spinte e gomme morbide li migliora.
 - **Le scorte restano.** Un pezzo pagato si smonta e si rimonta gratis.
 - **Benzina, chilometri e danni passano dalla strada al garage** e viceversa. L'assetto ribassato si vede anche mentre si guida.
-- **Si veste.** Vernici d'epoca, strisce, fiamme, tetto in vinile, capote, cerchi, fianchi delle gomme, vetri, interni, volante, pomello, dadi e statuina: 3.858 scelte, che si vedono in garage, in pista, su strada e dal posto di guida. Alla Mercury del 1949 il carrozziere taglia il tetto: nove centimetri in meno, gonne, fari alla francese e i denti di una DeSoto, cioè un'altra auto, disegnata per intero. Non cambiano di un centesimo il cronometro.
-- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413, il 440 e il 426 Hemi sono motori diversi. Ci sono anche il 265 della Bel Air, il 348 con le camere nel blocco della Impala, il 350 della Belvedere, il 389 della GTO, il sei in linea 216 della Styleline, il Rocket 303 della Oldsmobile, il sei 170 della Falcon, il 396 della Chevelle, il 428 della Shelby, i due Ford a Y di Monterey e Thunderbird, 256 e 312, con le luci d'aspirazione una sopra l'altra, il piccolo Hemi 270 della Dodge, il 400 della 4-4-2 con i tre carburatori, l'otto in linea 268 della Pontiac, il 383 della Mercury con le camere nel blocco, il 318 a camere polisferiche della Fury, il sei GMC 270 che entra nella Chevrolet del '38 e il sei inclinato da 225 della Valiant V-100. Ci sono poi il quattro cilindri 201 della Model A, il V12 della Lincoln, il 289 Studebaker e il 390 AMC; gli ultimi arrivati sono il sei 308 a valvole laterali della Hudson e il piccolo Austin 1500. Qualcuna può cambiare razza: sotto il cofano della Deuce entrano un Oldsmobile, un Cadillac e tre Chevrolet, la Styleline prende un V8 e la Falcon il 289. Cambiano il disegno, il peso e anche la voce. Aspirazione e scarico sono quelli montati.
+- **Si veste.** Vernici d'epoca, strisce, fiamme, tetto in vinile, capote, cerchi, fianchi delle gomme, vetri, interni, volante, pomello, dadi e statuina: 4.193 scelte, che si vedono in garage, in pista, su strada e dal posto di guida. Con la capote alzata si guida sotto la tela scelta, nera, bianca, blu o rossa che sia. Alla Mercury del 1949 il carrozziere taglia il tetto: nove centimetri in meno, gonne, fari alla francese e i denti di una DeSoto, cioè un'altra auto, disegnata per intero. Non cambiano di un centesimo il cronometro.
+- **Il banco prova** mostra il motore in sezione, disegnato sulle misure vere di alesaggio, corsa e biella: il sei cilindri inclinato della Valiant, il 221 a valvole laterali, il 289, il 327 a iniezione, il 413, il 440 e il 426 Hemi sono motori diversi. Ci sono anche il 265 della Bel Air, il 348 con le camere nel blocco della Impala, il 350 della Belvedere, il 389 della GTO, il sei in linea 216 della Styleline, il Rocket 303 della Oldsmobile, il sei 170 della Falcon, il 396 della Chevelle, il 428 della Shelby, i due Ford a Y di Monterey e Thunderbird, 256 e 312, con le luci d'aspirazione una sopra l'altra, il piccolo Hemi 270 della Dodge, il 400 della 4-4-2 con i tre carburatori, l'otto in linea 268 della Pontiac, il 383 della Mercury con le camere nel blocco, il 318 a camere polisferiche della Fury, il sei GMC 270 che entra nella Chevrolet del '38 e il sei inclinato da 225 della Valiant V-100. Ci sono poi il quattro cilindri 201 della Model A, il V12 della Lincoln, il 289 Studebaker e il 390 AMC; il sei 308 a valvole laterali della Hudson e il piccolo Austin 1500. Gli ultimi arrivati sono il 352 della Packard, il sei 2912 della Healey e il 273 della Dodge. Qualcuna può cambiare razza: sotto il cofano della Deuce entrano un Oldsmobile, un Cadillac e tre Chevrolet, la Styleline prende un V8 e la Falcon il 289. Cambiano il disegno, il peso e anche la voce. Aspirazione e scarico sono quelli montati.
 
 ![Il banco prova: la Daytona con il 426 Hemi, le curve di coppia e potenza e i registri da girare](docs/img/garage_banco.png)
 
@@ -122,7 +124,7 @@ Tutto quello che si fa resta scritto, dal primo metro:
 - **La scheda dell'auto**: pezzi montati, tarature, consumo, che cosa ha fatto e quanto è costata.
 - **Il registro**: giorno per giorno, gare, lavori e spese.
 - **La telemetria** delle ultime uscite: velocità, giri, pedali, accelerazioni, temperature. La gara si confronta con la migliore della stessa auto; una corsa sul Passo, sulla Collina, all'Acquedotto o sul Passo Alto con la migliore sulla stessa strada e nello stesso verso, metro per metro. Le tracce sono file `.csv` nella cartella della partita.
-- **1.575 obiettivi**: trecentoventinove serie in bronzo, argento, oro e platino, più duecentocinquantanove imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
+- **1.665 obiettivi**: trecentoquarantasette serie in bronzo, argento, oro e platino, più duecentosettantasette imprese, alcune segrete. Ognuno ha la sua icona e un avviso quando lo si raggiunge. Si aggiungono in [`data/obiettivi.toml`](data/obiettivi.toml).
 
 ![Le icone dei traguardi](docs/img/obiettivi.png)
 
@@ -141,11 +143,11 @@ La partita si salva da sola in `partita.toml`, nella [cartella dei salvataggi](#
 
 ![La partenza alla Pacific Dragstrip: la Mustang e la Daytona sotto l'albero verde](docs/img/pista.png)
 
-Alla Pacific Dragstrip si sfidano settantuno rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
+Alla Pacific Dragstrip si sfidano settantasette rivali sul quarto di miglio, oppure si corre da soli contro il cronometro. Ogni gara prende un giorno.
 
-![La schermata della sfida: le due auto a confronto, il ritratto di Rico con la sua Mercury dal tetto tagliato, la posta; sotto i nomi, una tacca per ognuno dei settantuno rivali](docs/img/pista_sfida.png)
+![La schermata della sfida: le due auto a confronto, il ritratto di Rusty con la sua T-Bucket gialla, la posta; sotto i nomi, una tacca per ognuno dei settantasette rivali](docs/img/pista_sfida.png)
 
-![I settantuno rivali, dal più lento al più veloce](docs/img/piloti.png)
+![I settantasette rivali, dal più lento al più veloce](docs/img/piloti.png)
 
 - **I rivali hanno la stessa fisica di chi gioca.** Nel file [`data/piloti.toml`](data/piloti.toml) ci sono solo l'auto, i pezzi montati e la mano: quanto tardano a partire, a quanti giri, quanto sanno dosare il gas.
 - **Nessun aiuto nascosto.** Chi insegue non riceve potenza e chi è in testa non rallenta.
@@ -177,6 +179,7 @@ Alla Pacific Dragstrip si sfidano settantuno rivali sul quarto di miglio, oppure
 | Boone | Hudson Hornet 1951, con il Twin H e le gomme da terra | 18,0 s a 123 km/h | $58 |
 | Robert | Falcon Futura 1963, con il sei della Fairlane | 17,9 s a 121 km/h | $60 |
 | John | Oldsmobile 88 1949, ritoccata | 17,9 s a 121 km/h | $65 |
+| Preston | Packard Four Hundred 1955, con il 374 e i due quadricorpi della Caribbean | 17,8 s a 126 km/h | $66 |
 | Steve | Mercury Custom 1956, tenuta a libretto | 17,7 s a 126 km/h | $67 |
 | Otto | Porsche 356B Super 1960, con il motore del Super 90 | 17,6 s a 125 km/h | $68 |
 | Eddie | Fairlane 500 1957, con il cambio registrato | 17,5 s a 130 km/h | $70 |
@@ -184,16 +187,19 @@ Alla Pacific Dragstrip si sfidano settantuno rivali sul quarto di miglio, oppure
 | Betty | Monterey 1960, con il doppio scarico | 17,3 s a 133 km/h | $71 |
 | Otis | Oldsmobile Super 88 1952, con le quattro bocche registrate | 17,2 s a 129 km/h | $72 |
 | Jeb | De Luxe 1940, con il V8 Cadillac da ambulanza | 17,1 s a 133 km/h | $73 |
+| Tiny | Dodge A100 Pickup 1965, con il 318 e un pianoforte per zavorra | 17,1 s a 127 km/h | $74 |
 | Mitch | Fury 1962, con il doppio scarico e le gomme della Sport Fury | 17,0 s a 133 km/h | $74 |
 | Dottie | Mini Cooper S 1965, da rally | 16,9 s a 130 km/h | $75 |
 | Dora | Ford V8 Tudor 1932, preparata | 16,8 s a 134 km/h | $75 |
 | Sol | Cadillac Eldorado Biarritz 1959, con i soffietti nuovi | 16,7 s a 132 km/h | $78 |
 | Butch | Bel Air 1955, preparata | 16,6 s a 132 km/h | $80 |
+| Nora | Austin-Healey 3000 1962, da rally | 16,6 s a 132 km/h | $82 |
 | Spike | Valiant V-100 1963, con la Hyper Pak sul sei da 225 | 16,5 s a 136 km/h | $85 |
 | Eugene | Corvair Corsa 1965, con i pezzi di Fitch | 16,4 s a 136 km/h | $88 |
 | Biff | Impala 1958, con tre carburatori | 16,4 s a 141 km/h | $90 |
 | Fergus | Jetfire 1962, con la molla dura e due galloni di miscela | 16,2 s a 141 km/h | $95 |
 | Juan | Thunderbird 1961, con tre Holley | 16,1 s a 142 km/h | $95 |
+| Rusty | Ford T-Bucket 1923, con il 255 Mercury e tre Stromberg | 16,0 s a 144 km/h | $97 |
 | Erica | Fairlane Victoria 1955, con il quattro marce | 15,9 s a 139 km/h | $98 |
 | Luna | Mustang Fastback 1965, ponte corto e collettore Cobra | 15,8 s a 147 km/h | $100 |
 | Madge | Toronado 1966, con il 455 W-34 | 15,7 s a 145 km/h | $112 |
@@ -212,6 +218,7 @@ Alla Pacific Dragstrip si sfidano settantuno rivali sul quarto di miglio, oppure
 | Lawrence | Camaro SS 1967, tutta su misura | 14,5 s a 158 km/h | $158 |
 | Mae | AMC SC/Rambler 1969, con le Polyglas e tutta l'eredità | 14,4 s a 162 km/h | $159 |
 | Phyllis | Oldsmobile 4-4-2 1966, con il pacchetto W-30 | 14,3 s a 164 km/h | $159 |
+| Deke | Bel Air 1957 a iniezione, con il quattro marce | 14,2 s a 162 km/h | $159 |
 | Chip | Corvette 1961 a iniezione, con le Blue Streak | 14,1 s a 159 km/h | $159 |
 | Chris | Chevelle SS 396 1968, preparata | 14,0 s a 164 km/h | $160 |
 | Wendell | Firebird 400 1969, senza un graffio | 13,9 s a 172 km/h | $165 |
@@ -219,6 +226,7 @@ Alla Pacific Dragstrip si sfidano settantuno rivali sul quarto di miglio, oppure
 | Nina | Corvette Sting Ray 1963, con il motore del '64 | 13,8 s a 167 km/h | $170 |
 | Sam | Torino GT 1968, 428 Cobra Jet | 13,7 s a 174 km/h | $190 |
 | Rex | Charger Daytona 1969, preparata | 13,6 s a 182 km/h | $220 |
+| Clay | Pontiac GTO The Judge 1969, con il Ram Air IV | 13,6 s a 171 km/h | $225 |
 | Charlie | Polara 500 1962, con il 413 dei Ramchargers | 13,5 s a 183 km/h | $230 |
 | Patty | Corvette 427 1968, con gli scarichi laterali | 13,4 s a 176 km/h | $235 |
 | Jill | Shelby GT500 1969, preparata | 13,3 s a 177 km/h | $240 |
@@ -228,7 +236,7 @@ Alla Pacific Dragstrip si sfidano settantuno rivali sul quarto di miglio, oppure
 | Stubby | Willys Americar 1941, gasser con il Red Ram e il 4-71 | 13,1 s a 175 km/h | $310 |
 | Vega | Charger Daytona 1969, con l'Hemi | 13,0 s a 186 km/h | $320 |
 
-Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quattro, Sarge, Tex e Stubby cinque, Vega sei; chi ha già perso con te la rivincita non la nega. Con le auto di serie, guidate dal Turismo:
+Clay e Charlie accettano solo chi ne ha già battuti due, Patty e Jill tre, William quattro, Sarge, Tex e Stubby cinque, Vega sei; chi ha già perso con te la rivincita non la nega. Con le auto di serie, guidate dal Turismo:
 
 | Auto | In pista | Al banco prova |
 |---|---|---|
@@ -255,7 +263,9 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 | Hudson Hornet Club Coupe 1951 | 19,4 s | 19,6 s |
 | Custom Royal Lancer 1955, automatica a due marce | 19,1 s | 19,4 s |
 | Fairlane Victoria 1955, automatica | 19,1 s | 19,4 s |
+| Packard Four Hundred 1955, automatica a due marce | 18,8 s | 19,1 s |
 | Lincoln Continental Sedan 1961, automatica | 18,4 s | 18,6 s |
+| Dodge A100 Pickup 1965, automatico | 18,4 s | 18,6 s |
 | Monterey 1954, con la sovramarcia | 18,3 s | 18,5 s |
 | Oldsmobile 88 1949, automatica a quattro marce | 18,3 s | 18,5 s |
 | Porsche 356B Super 1960 | 18,3 s | 18,5 s |
@@ -264,7 +274,9 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 | Ford Bronco Wagon 1966 | 17,9 s | 18,1 s |
 | Oldsmobile Super 88 1952, automatica a quattro marce | 17,8 s | 17,9 s |
 | Mini Cooper S 1965 | 17,7 s | 18,1 s |
+| Ford T-Bucket 1923 | 17,7 s | 18,1 s |
 | Fairlane 500 1957, automatica | 17,6 s | 17,9 s |
+| Austin-Healey 3000 1962 | 17,4 s | 17,7 s |
 | Impala 1958, automatica a due marce | 17,4 s | 17,7 s |
 | Bel Air 1955 | 17,4 s | 17,6 s |
 | Mercury Custom 1956, automatica | 17,4 s | 17,6 s |
@@ -281,6 +293,7 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 | Galaxie 7-Litre 1966, automatica | 16,0 s | 15,9 s |
 | Mustang Fastback 1965 | 15,9 s | 16,0 s |
 | Studebaker Avanti R2 1963 | 15,9 s | 16,1 s |
+| Bel Air 1957 a iniezione | 15,7 s | 16,0 s |
 | Camaro SS 350 1967 | 15,7 s | 15,9 s |
 | Polara 500 1962 | 15,7 s | 15,6 s |
 | Cougar XR-7 GT 1967 | 15,7 s | 15,8 s |
@@ -292,6 +305,7 @@ Charlie accetta solo chi ne ha già battuti due, Patty e Jill tre, William quatt
 | GTO 1966 | 15,1 s | 15,2 s |
 | Charger Daytona 1969 | 15,0 s | 14,9 s |
 | Torino GT 1968, automatica | 15,0 s | 14,8 s |
+| GTO The Judge 1969 | 14,9 s | 15,0 s |
 | Firebird 400 1969 | 14,9 s | 14,9 s |
 | Corvette 1961 a iniezione | 14,8 s | 14,8 s |
 | Shelby GT500 1969 | 14,7 s | 14,7 s |
@@ -337,7 +351,7 @@ Milletrecentocinquanta metri di montagna con novanta metri di dislivello, da far
 
 ![La stanza del Passo: la carta della strada di oggi, i tempi di riferimento, chi si sfida](docs/img/passo_sfida.png)
 
-- **Contro il tempo o contro qualcuno.** Da soli si corre contro il tempo della Stradale, una Polara di serie che rifà la strada nello stesso giorno. Gli stessi settantuno rivali della pista qui sono un'altra classifica: ognuno ha il suo coraggio in curva, le sue frasi di montagna e una colletta al posto della borsa. Si può aggiungere una posta fino a 100 dollari.
+- **Contro il tempo o contro qualcuno.** Da soli si corre contro il tempo della Stradale, una Polara di serie che rifà la strada nello stesso giorno. Gli stessi settantasette rivali della pista qui sono un'altra classifica: ognuno ha il suo coraggio in curva, le sue frasi di montagna e una colletta al posto della borsa. Si può aggiungere una posta fino a 100 dollari.
 - **Il via lo danno le braccia.** Quando si abbassano si parte. Chi parte prima paga due secondi.
 - **I rivali guidano davvero**, con la stessa fisica: scelgono la linea, frenano prima dei tornanti, schivano i barili, si mettono in coda se la strada è occupata.
 - **I barili sono oggetti**, non trappole. Quelli rossi sono vuoti e rotolano via; quelli azzurri sono pieni d'acqua, 175 chili, e accartocciano il muso.
@@ -371,7 +385,7 @@ Mezzo miglio fra i pozzi di petrolio, un'ora dopo il tramonto. Si sale verso il 
 - **Il dosso è vero.** Non c'è una regola che punisce chi va forte: la strada scende più in fretta di quanto l'auto riesca a cadere. Sotto i 110 km/h le molle si allungano e basta. A 125 una Mustang vola per sedici metri, a 150 per trentotto, a mezzo metro da terra. Con il gas a tavoletta le più forti passano i settanta.
 - **La ricaduta si paga.** In volo sterzo e freni non servono a niente. Poi il peso torna tutto insieme, anche dieci volte tanto, e novantacinque metri dopo il dosso comincia una curva a destra in discesa. Una botta troppo forte storce le ruote davanti.
 - **Ogni auto vola a modo suo.** Contano molle, corsa, peso davanti e dietro: la Tudor del '32 a 125 all'ora è ancora per terra.
-- **Settantuno rivali, un'altra classifica.** Ognuno ha il suo coraggio sul dosso: c'è chi alza il piede e chi no. Anche le frasi sono altre.
+- **Settantasette rivali, un'altra classifica.** Ognuno ha il suo coraggio sul dosso: c'è chi alza il piede e chi no. Anche le frasi sono altre.
 - **Da soli** si corre contro il caposquadra dei pozzi, che torna a casa con la Belvedere del '58.
 - **Il tabellone** oltre la cima segna a quanto si è passati. Il foglio dei tempi mette a confronto velocità sul dosso, metri di volo e ricaduta.
 - **Pagina sua nel [taccuino](#il-taccuino)** e 64 obiettivi: volare per cinquantacinque metri, non staccarsi mai, far decollare l'Imperial.
@@ -396,7 +410,7 @@ Milleottocento metri nel letto asciutto di un canale, con il sole basso davanti.
 - **L'acqua sotto le arcate.** Qualcuna gocciola, e non sempre la stessa. Sul bagnato le gomme tengono un terzo di meno, proprio dove la strada gira.
 - **Il cemento non è asfalto.** Chi allarga oltre la riga bianca trova meno presa, poi i sassi, poi la sponda.
 - **Cinque barili**, in posti diversi ogni giorno.
-- **Settantuno rivali, un'altra classifica.** Con le loro auto ci mettono da 59 a 81 secondi. Ai varchi alzano tutti il piede: la differenza la fanno la staccata, l'acqua e quello che c'è in mezzo.
+- **Settantasette rivali, un'altra classifica.** Con le loro auto ci mettono da 59 a 81 secondi. Ai varchi alzano tutti il piede: la differenza la fanno la staccata, l'acqua e quello che c'è in mezzo.
 - **Da soli** si corre contro il guardiano, che fa il giro tutte le sere con l'Impala del '58 e i limiti li rispetta al chilometro, perché li scrive lui.
 - **Pagina sua nel [taccuino](#il-taccuino)** e 66 obiettivi: passare un varco a due decimi dal limite, vincere pagando la multa, traversare l'acqua a 115 all'ora.
 
@@ -421,7 +435,7 @@ Millecinquecentocinquanta metri in cresta, a 2.798 metri sul mare, **di notte** 
 - **Ogni urto costa due secondi**: ripari, roccia e barili. Contro l'altra auto no.
 - **Il ghiaccio è a lastre**, da due a quattro, e di fianco a ognuna resta un pezzo di strada asciutta. Chi le vede in tempo passa.
 - **L'aria è sottile.** Un motore aspirato perde quasi un quarto della potenza; un compressore ne recupera un po', un turbo quasi tutta.
-- **Settantuno rivali, un'altra classifica.** Con le loro auto ci mettono da 66 a 91 secondi, pagano le stesse penali e risparmiano le gomme quando il limite è vicino.
+- **Settantasette rivali, un'altra classifica.** Con le loro auto ci mettono da 66 a 91 secondi, pagano le stesse penali e risparmiano le gomme quando il limite è vicino.
 - **Da soli** si corre contro il corriere, che porta la posta oltre il valico tutte le notti con l'Oldsmobile 88 del '49.
 - **Pagina sua nel [taccuino](#il-taccuino)** e 68 obiettivi: arrivare in fondo con il 2,2 per cento di gomme, pattinare a 90 all'ora, vincere su Esperto senza un urto.
 
@@ -520,11 +534,11 @@ La guida completa si legge nel gioco e in [guida_mod.md](data/guida_mod.md).
 
 ### Il parco auto
 
-Il progetto prevede **120 modelli dal 1923 al 1969**: le settanta che si guidano già e altre 50. Le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, sono tutte in gioco, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
+Il progetto prevede **120 modelli dal 1923 al 1969**: le settantasei che si guidano già e altre 44. Le 48 schede di Street Rod I e II, con i loro piloti e i prezzi degli annunci, sono tutte in gioco, e poi hot rod, lead sled, gasser, familiari, furgoni, ammiraglie, europee, muscle e pony car.
 
 Per ognuna sono scritti motore e prove su strada, pezzi e trapianti che esistevano davvero, ricambi e tarature, colori e personalizzazioni, prezzo da usata nel 1969, difetti da scoprire prima di comprarla, un rivale con la sua sfida e un'impresa. In tutto oltre mille pezzi di officina e quattrocento difetti.
 
-Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). Le auto arrivano a ondate di sei, ognuna completa in tutto. Le prime undici sono in gioco. La prima: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966. La seconda: Chevrolet Styleline e Oldsmobile 88 del 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 396 1968 e Shelby GT500 1969. La terza, cruiser e pony car: Mercury Monterey 1954, Ford Fairlane 500 e Ford Thunderbird 1957, Dodge Polara 500 1962, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 1967. La quarta, dai due estremi del catalogo: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Ford Thunderbird 1961, Plymouth Savoy 413 Max Wedge 1962, Oldsmobile 4-4-2 1966 e Chevrolet Corvette 427 1968. La quinta: Pontiac Chieftain Silver Streak 1950, con l'otto in linea, Ford Fairlane Victoria 1955, Mercury Monterey 1960, Chevrolet Corvette a iniezione 1961, Ford Torino GT 428 Cobra Jet 1968 e Pontiac Firebird 400 Ram Air 1969. La sesta: Chevrolet Master De Luxe 1938 con le ruote anteriori indipendenti, Ford Custom De Luxe Victoria 1951, Mercury Custom 1956, Plymouth Fury 1962, Ford Fairlane 500 1964 con il 289 da 271 cavalli e Ford Galaxie 500 7-Litre 1966. La settima chiude i conti con i due giochi e ne porta quattro: Chevrolet Master 85 Business Coupe 1940, Oldsmobile Super 88 Club Coupe 1952, Plymouth Valiant V-100 1963 e Chevrolet Special De Luxe Cabriolet 1940, la prima scoperta. La capote si alza e si abbassa in officina, fra le voci di stile: a capote giù si vedono i sedili e chi guida, e dal volante il cielo sta anche sopra la testa. L'ottava esce dall'elenco dei due giochi e porta le meccaniche che mancavano: Volkswagen Maggiolino 1963 e Porsche 356B Super 1960, con il motore dietro raffreddato ad aria, Austin Mini Cooper S 1965 e Oldsmobile Toronado 1966, che tirano con le ruote davanti, Oldsmobile F-85 Jetfire 1962, turbo e con una miscela da tenere rabboccata, e Ford Bronco Wagon 1966, con quattro ruote motrici e ridotte. La nona va a cercare le carrozzerie che nel parco non c'erano: il pick-up Chevrolet 3100 del 1953 con il cassone di assi, la giardiniera di legno Ford Super De Luxe del 1948, la Willys Americar del 1941 da gasser, la Cadillac Eldorado Biarritz del 1959 con le pinne e le sospensioni ad aria, la Jaguar E-Type 3.8 del 1963 e la Chevrolet Corvair Corsa del 1965, sei cilindri contrapposti dietro e turbo. La decima mette insieme sei auto che non somigliano a nessuna: la Ford Model A Roadster del 1929, la Lincoln-Zephyr V-12 del 1940, il Volkswagen Tipo 2 a ventitré finestrini e la Studebaker Avanti R2 del 1963, la Meyers Manx del 1966 e la AMC Hurst SC/Rambler del 1969. L'undicesima va dagli ovali di terra ai cantieri navali: la Hudson Hornet del 1951, bassa sulle ruote, la Mercury Eight del 1949, che si può far tagliare dal carrozziere, la piccola Nash Metropolitan 1500 del 1956, la Lincoln Continental del 1961 con le porte che si aprono al contrario, la Shelby Cobra 427 stradale del 1966 e la Plymouth Road Runner del 1969.
+Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in [docs/schede](docs/schede), i dati in [data/parco](data/parco/LEGGIMI.md). Le auto arrivano a ondate di sei, ognuna completa in tutto. Le prime dodici sono in gioco. La prima: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966. La seconda: Chevrolet Styleline e Oldsmobile 88 del 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 396 1968 e Shelby GT500 1969. La terza, cruiser e pony car: Mercury Monterey 1954, Ford Fairlane 500 e Ford Thunderbird 1957, Dodge Polara 500 1962, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 1967. La quarta, dai due estremi del catalogo: Ford De Luxe 1940, Dodge Custom Royal Lancer 1955, Ford Thunderbird 1961, Plymouth Savoy 413 Max Wedge 1962, Oldsmobile 4-4-2 1966 e Chevrolet Corvette 427 1968. La quinta: Pontiac Chieftain Silver Streak 1950, con l'otto in linea, Ford Fairlane Victoria 1955, Mercury Monterey 1960, Chevrolet Corvette a iniezione 1961, Ford Torino GT 428 Cobra Jet 1968 e Pontiac Firebird 400 Ram Air 1969. La sesta: Chevrolet Master De Luxe 1938 con le ruote anteriori indipendenti, Ford Custom De Luxe Victoria 1951, Mercury Custom 1956, Plymouth Fury 1962, Ford Fairlane 500 1964 con il 289 da 271 cavalli e Ford Galaxie 500 7-Litre 1966. La settima chiude i conti con i due giochi e ne porta quattro: Chevrolet Master 85 Business Coupe 1940, Oldsmobile Super 88 Club Coupe 1952, Plymouth Valiant V-100 1963 e Chevrolet Special De Luxe Cabriolet 1940, la prima scoperta. La capote si alza e si abbassa in officina, fra le voci di stile: a capote giù si vedono i sedili e chi guida, e dal volante il cielo sta anche sopra la testa. L'ottava esce dall'elenco dei due giochi e porta le meccaniche che mancavano: Volkswagen Maggiolino 1963 e Porsche 356B Super 1960, con il motore dietro raffreddato ad aria, Austin Mini Cooper S 1965 e Oldsmobile Toronado 1966, che tirano con le ruote davanti, Oldsmobile F-85 Jetfire 1962, turbo e con una miscela da tenere rabboccata, e Ford Bronco Wagon 1966, con quattro ruote motrici e ridotte. La nona va a cercare le carrozzerie che nel parco non c'erano: il pick-up Chevrolet 3100 del 1953 con il cassone di assi, la giardiniera di legno Ford Super De Luxe del 1948, la Willys Americar del 1941 da gasser, la Cadillac Eldorado Biarritz del 1959 con le pinne e le sospensioni ad aria, la Jaguar E-Type 3.8 del 1963 e la Chevrolet Corvair Corsa del 1965, sei cilindri contrapposti dietro e turbo. La decima mette insieme sei auto che non somigliano a nessuna: la Ford Model A Roadster del 1929, la Lincoln-Zephyr V-12 del 1940, il Volkswagen Tipo 2 a ventitré finestrini e la Studebaker Avanti R2 del 1963, la Meyers Manx del 1966 e la AMC Hurst SC/Rambler del 1969. L'undicesima va dagli ovali di terra ai cantieri navali: la Hudson Hornet del 1951, bassa sulle ruote, la Mercury Eight del 1949, che si può far tagliare dal carrozziere, la piccola Nash Metropolitan 1500 del 1956, la Lincoln Continental del 1961 con le porte che si aprono al contrario, la Shelby Cobra 427 stradale del 1966 e la Plymouth Road Runner del 1969. La dodicesima comincia dalla più vecchia di tutte, la Ford T-Bucket: una vasca del 1923 su un telaio accorciato, con il motore scoperto. Con lei la Packard Four Hundred del 1955 a barre di torsione, la Chevrolet Bel Air a iniezione del 1957, la Austin-Healey 3000 del 1962, il Dodge A100 Pickup del 1965, che ha il motore fra i sedili, e la Pontiac GTO The Judge del 1969.
 
 ![Le sei auto della prima ondata sul piazzale al tramonto](docs/img/prima_ondata.png)
 
@@ -548,7 +562,9 @@ Il quadro è in [03_PARCO_AUTO.md](docs/03_PARCO_AUTO.md), le schede complete in
 
 ![Le sei auto dell'undicesima ondata: Hudson Hornet, Mercury Eight, Nash Metropolitan, Lincoln Continental, Shelby Cobra 427 e Plymouth Road Runner](docs/img/undicesima_ondata.png)
 
-**Le altre 50 sono un progetto e non si guidano ancora**: i loro numeri, di grado B e C, vanno riverificati una per una.
+![Le sei auto della dodicesima ondata: Ford T-Bucket, Packard Four Hundred, Chevrolet Bel Air a iniezione, Austin-Healey 3000, Dodge A100 e Pontiac GTO The Judge](docs/img/dodicesima_ondata.png)
+
+**Le altre 44 sono un progetto e non si guidano ancora**: i loro numeri, di grado B e C, vanno riverificati una per una.
 
 ### Il suono
 
@@ -577,7 +593,7 @@ engine/build/app/octane --wav gara.wav --pista --auto ford_mustang_fastback_1965
 - urti fra auto e contro guardrail, scarpate e muri: la lamiera si accartoccia, il guardrail si piega e può aprirsi, un colpo vicino alla ruota la storce e l'auto tira. I danni restano finché non la si ripara, e il nucleo sa rimetterli su un'auto ricaricata;
 - un collaudo che rifà le prove su strada delle riviste e scrive lo scarto.
 
-Le schede tecniche complete sono settanta: Ford Model A Roadster 1929, Ford V8 Tudor e Deuce Coupe 1932, Chevrolet Master De Luxe 1938, Chevrolet Master 85, Chevrolet Special De Luxe Cabriolet, Ford De Luxe e Lincoln-Zephyr V-12 1940, Willys Americar 1941, Ford Super De Luxe Station Wagon 1948, Chevrolet Styleline, Oldsmobile 88 e Mercury Eight 1949, Pontiac Silver Streak 1950, Ford Victoria e Hudson Hornet 1951, Oldsmobile Super 88 1952, Chevrolet 3100 Pickup 1953, Mercury Monterey 1954, Chevrolet Bel Air, Ford Fairlane Victoria e Dodge Custom Royal Lancer 1955, Chevrolet Corvette, Mercury Custom e Nash Metropolitan 1500 1956, Ford Fairlane 500 e Thunderbird 1957, Chevrolet Impala e Plymouth Belvedere 1958, Cadillac Eldorado Biarritz 1959, Mercury Monterey e Porsche 356B Super 1960, Plymouth Valiant V-200, Chrysler Imperial, Ford Thunderbird, Lincoln Continental e Chevrolet Corvette a iniezione 1961, Dodge Polara 500, Plymouth Fury, Plymouth Savoy 413 e Oldsmobile F-85 Jetfire 1962, Ford Falcon Futura, Plymouth Valiant V-100, Volkswagen Maggiolino e Tipo 2 Deluxe, Studebaker Avanti R2, Jaguar E-Type 3.8 Coupé e Chevrolet Corvette Sting Ray 1963, Ford Fairlane 500 Hi-Po 1964, Ford Mustang Fastback, Austin Mini Cooper S e Chevrolet Corvair Corsa 1965, Pontiac GTO, Oldsmobile 4-4-2, Oldsmobile Toronado, Ford Bronco Wagon, Ford Galaxie 500 7-Litre, Meyers Manx, Shelby Cobra 427 e Dodge Charger 426 Hemi 1966, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 GT 1967, Chevrolet Chevelle SS 396, Corvette 427 e Ford Torino GT 1968, Pontiac Firebird 400, Shelby GT500, AMC Hurst SC/Rambler, Plymouth Road Runner e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
+Le schede tecniche complete sono settantasei: Ford T-Bucket 1923, Ford Model A Roadster 1929, Ford V8 Tudor e Deuce Coupe 1932, Chevrolet Master De Luxe 1938, Chevrolet Master 85, Chevrolet Special De Luxe Cabriolet, Ford De Luxe e Lincoln-Zephyr V-12 1940, Willys Americar 1941, Ford Super De Luxe Station Wagon 1948, Chevrolet Styleline, Oldsmobile 88 e Mercury Eight 1949, Pontiac Silver Streak 1950, Ford Victoria e Hudson Hornet 1951, Oldsmobile Super 88 1952, Chevrolet 3100 Pickup 1953, Mercury Monterey 1954, Chevrolet Bel Air, Ford Fairlane Victoria, Dodge Custom Royal Lancer e Packard Four Hundred 1955, Chevrolet Corvette, Mercury Custom e Nash Metropolitan 1500 1956, Ford Fairlane 500, Thunderbird e Chevrolet Bel Air a iniezione 1957, Chevrolet Impala e Plymouth Belvedere 1958, Cadillac Eldorado Biarritz 1959, Mercury Monterey e Porsche 356B Super 1960, Plymouth Valiant V-200, Chrysler Imperial, Ford Thunderbird, Lincoln Continental e Chevrolet Corvette a iniezione 1961, Dodge Polara 500, Plymouth Fury, Plymouth Savoy 413, Oldsmobile F-85 Jetfire e Austin-Healey 3000 Mark II 1962, Ford Falcon Futura, Plymouth Valiant V-100, Volkswagen Maggiolino e Tipo 2 Deluxe, Studebaker Avanti R2, Jaguar E-Type 3.8 Coupé e Chevrolet Corvette Sting Ray 1963, Ford Fairlane 500 Hi-Po 1964, Ford Mustang Fastback, Austin Mini Cooper S, Chevrolet Corvair Corsa e Dodge A100 Pickup 1965, Pontiac GTO, Oldsmobile 4-4-2, Oldsmobile Toronado, Ford Bronco Wagon, Ford Galaxie 500 7-Litre, Meyers Manx, Shelby Cobra 427 e Dodge Charger 426 Hemi 1966, Chevrolet Camaro SS 350 e Mercury Cougar XR-7 GT 1967, Chevrolet Chevelle SS 396, Corvette 427 e Ford Torino GT 1968, Pontiac Firebird 400, Shelby GT500, AMC Hurst SC/Rambler, Plymouth Road Runner, Pontiac GTO The Judge e Dodge Charger Daytona 1969. Risultati, tarature e punti che non tornano sono in [FORMATO.md](data/auto/FORMATO.md).
 
 ### La grafica
 
@@ -589,15 +605,15 @@ La grafica è pixel art a sprite, VGA a 256 colori, ispirata a Street Rod II. L'
 - fogli in PNG a 256 colori, da ritoccare con Aseprite o GIMP; quelli delle auto stanno in un formato nostro che pesa meno di un terzo ed è identico al pixel: [formato](data/sprite/FORMATO.md);
 - tre viste: da dietro, dall'abitacolo e di fianco. Ogni auto ha il suo posto di guida in [`data/abitacoli/`](data/abitacoli/FORMATO.md), con lo specchietto che mostra davvero chi sta dietro;
 - un'auto rivale nella corsia di fianco, con la stessa fisica del giocatore. Sulla Litoranea accompagna e non sa scansarsi; in pista, sul Passo, sulla Collina, all'Acquedotto e sul Passo Alto corre per vincere;
-- settanta auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
+- settantasei auto pronte, le stesse che hanno una scheda tecnica. Gli sprite nascono da maquette in [`data/modelli/`](data/modelli/FORMATO.md), confrontate con la scheda tecnica da una prova automatica;
 - assetto, ruote, sterzo e strumenti leggono lo stato fisico. Il disegno non lo modifica mai;
 - dopo un urto un messaggio ne dice velocità, picco in g e centimetri di lamiera. Ammaccature e piega del guardrail non si vedono ancora.
 
-![Le settanta auto alla stessa scala, dalla Ford del 1929 alla Daytona del 1969](docs/img/simulatore_auto.png)
+![Le settantasei auto alla stessa scala, dalla Ford del 1923 alla Daytona del 1969](docs/img/simulatore_auto.png)
 
 ![La stessa auto vista da tante angolazioni](docs/img/simulatore_vedute.png)
 
-![I settanta posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
+![I settantasei posti di guida: dal pannello tornito della Ford al nastro e ai pulsanti dell'Imperial](docs/img/simulatore_abitacoli.png)
 
 ## Compilare
 

@@ -415,10 +415,10 @@ nome = "CAPOTE SMONTABILE"
 icona = "tetto"
 scelte = [
   { nome = "NEL BAULE", testo = "Paletti in un sacco, tela piegata. Montarla prende dieci minuti; la pioggia della California di solito ne dura otto." },
-  { nome = "SU, TELA NERA", prezzo = 6, testo = "Bottoni automatici, laterali di plastica e un lunotto grande come una rivista. Sopra i novanta suona la batteria.", veste = { tetto = [34, 34, 38] }, arredo = { capote = "su" } },
-  { nome = "SU, TELA BIANCA", prezzo = 48, testo = "Fatta cucire da un velaio di Long Beach, con gli occhielli da barca. Da sotto sembra di stare in una lampada.", veste = { tetto = [226, 224, 214] }, arredo = { capote = "su" } },
-  { nome = "SU, TELA TABACCO", prezzo = 46, testo = "Color sigaro, per chi vuole sembrare sulla via di casa. La casa, a sentire il motore, è a Le Mans.", veste = { tetto = [128, 90, 56] }, arredo = { capote = "su" } },
-  { nome = "SU, TELA BLU", prezzo = 46, testo = "Blu notte, bordata a mano. Chiusa somiglia a una borsa molto costosa con dentro qualcosa che ringhia.", veste = { tetto = [36, 52, 96] }, arredo = { capote = "su" } },
+  { nome = "SU, TELA NERA", prezzo = 6, testo = "Bottoni automatici, laterali di plastica e un lunotto grande come una rivista. Sopra i novanta suona la batteria.", veste = { tetto = [34, 34, 38] }, arredo = { capote = "su", tela = "nera" } },
+  { nome = "SU, TELA BIANCA", prezzo = 48, testo = "Fatta cucire da un velaio di Long Beach, con gli occhielli da barca. Da sotto sembra di stare in una lampada.", veste = { tetto = [226, 224, 214] }, arredo = { capote = "su", tela = "bianca" } },
+  { nome = "SU, TELA TABACCO", prezzo = 46, testo = "Color sigaro, per chi vuole sembrare sulla via di casa. La casa, a sentire il motore, è a Le Mans.", veste = { tetto = [128, 90, 56] }, arredo = { capote = "su", tela = "tabacco" } },
+  { nome = "SU, TELA BLU", prezzo = 46, testo = "Blu notte, bordata a mano. Chiusa somiglia a una borsa molto costosa con dentro qualcosa che ringhia.", veste = { tetto = [36, 52, 96] }, arredo = { capote = "su", tela = "blu" } },
 ]
 
 [[stile]]

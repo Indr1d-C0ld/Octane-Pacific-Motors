@@ -4,14 +4,14 @@ Progetto del 24/12/2026, chiesto dall'utente: un parco vasto e vario, con tutti 
 
 Siamo in California nel 1969. Le auto vanno dal 1923 al 1969: quelle che allora si trovavano sul giornale, nei campi, nei lotti dell'usato e, le ultime, in vetrina.
 
-**Stato: si guidano settanta auto su 120.** Alle prime sei si sono aggiunte fra il 24 e il 31/12/2026 undici ondate, le prime sette da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; poi De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968; poi Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino GT 1968 e Firebird 400 1969; poi Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 500 Hi-Po 1964 e Galaxie 7-Litre 1966; poi Master 85 e Special De Luxe Cabriolet 1940, Super 88 1952 e Valiant V-100 1963. **I due giochi originali ci sono tutti.** L'ottava porta le prime auto fuori da quell'elenco: Maggiolino 1963, Porsche 356B Super 1960, Mini Cooper S 1965, Toronado 1966, Jetfire 1962 e Bronco 1966. La nona le carrozzerie che mancavano: pick-up 3100 1953, giardiniera Ford 1948, Willys Americar 1941, Eldorado Biarritz 1959, Jaguar E-Type 1963 e Corvair Corsa 1965. La decima quelle che non somigliano a nessuna: Model A 1929, Lincoln-Zephyr 1940, Volkswagen Tipo 2 1963, Avanti 1963, Meyers Manx 1966 e SC/Rambler 1969. L'undicesima va dalle corse sulla terra al cantiere navale: Hudson Hornet 1951, Mercury Eight 1949, Nash Metropolitan 1956, Lincoln Continental 1961, Shelby Cobra 427 1966 e Plymouth Road Runner 1969. Questa pagina e le schede dicono che cosa saranno le altre 50.
+**Stato: si guidano settantasei auto su 120.** Alle prime sei si sono aggiunte fra il 24 e il 31/12/2026 dodici ondate, le prime sette da Street Rod I e II: Deuce Coupe 1932, Bel Air 1955, Impala 1958, Belvedere 1958, GTO 1966 e Charger 1966; poi Styleline 1949, Oldsmobile 88 1949, Corvette 1956, Falcon Futura 1963, Chevelle SS 1968 e Shelby GT500 1969; quindi Monterey 1954, Fairlane 500 1957, Thunderbird 1957, Polara 500 1962, Camaro SS 1967 e Cougar XR-7 1967; poi De Luxe 1940, Custom Royal Lancer 1955, Thunderbird 1961, Savoy Max Wedge 1962, 4-4-2 1966 e Corvette 427 1968; poi Silver Streak 1950, Fairlane Victoria 1955, Monterey 1960, Corvette 1961, Torino GT 1968 e Firebird 400 1969; poi Master De Luxe 1938, Victoria 1951, Mercury Custom 1956, Fury 1962, Fairlane 500 Hi-Po 1964 e Galaxie 7-Litre 1966; poi Master 85 e Special De Luxe Cabriolet 1940, Super 88 1952 e Valiant V-100 1963. **I due giochi originali ci sono tutti.** L'ottava porta le prime auto fuori da quell'elenco: Maggiolino 1963, Porsche 356B Super 1960, Mini Cooper S 1965, Toronado 1966, Jetfire 1962 e Bronco 1966. La nona le carrozzerie che mancavano: pick-up 3100 1953, giardiniera Ford 1948, Willys Americar 1941, Eldorado Biarritz 1959, Jaguar E-Type 1963 e Corvair Corsa 1965. La decima quelle che non somigliano a nessuna: Model A 1929, Lincoln-Zephyr 1940, Volkswagen Tipo 2 1963, Avanti 1963, Meyers Manx 1966 e SC/Rambler 1969. L'undicesima va dalle corse sulla terra al cantiere navale: Hudson Hornet 1951, Mercury Eight 1949, Nash Metropolitan 1956, Lincoln Continental 1961, Shelby Cobra 427 1966 e Plymouth Road Runner 1969. La dodicesima mette insieme sei modi di essere fuori misura: Ford T-Bucket 1923, Packard Four Hundred 1955, Bel Air a iniezione 1957, Austin-Healey 3000 1962, Dodge A100 Pickup 1965 e GTO The Judge 1969. Questa pagina e le schede dicono che cosa saranno le altre 44.
 
 <!-- numeri -->
 | | |
 |---|--:|
 | Auto previste in tutto | 120 |
-| Si guidano già | 70 |
-| Progettate qui, comprese 64 che si guidano | 114 |
+| Si guidano già | 76 |
+| Progettate qui, comprese 70 che si guidano | 114 |
 | Pezzi di officina (diversi fra loro) | 1100 (912) |
 | Motori e trapianti | 433 |
 | Ricambi | 571 |
@@ -95,7 +95,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 | Auto | Classe | Motore | hp | kg | Quarto | Usata nel 1969 | Rarità | Rivale |
 |---|---|---|--:|--:|--:|--:|:-:|---|
-| [Ford T-Bucket 1923](schede/1923_1953.md#ford-t-bucket-1923) | hot rod | V8 a valvole laterali, 3,9 l | 100 | 860 | – | $900-$2.400 | 3 | Rusty |
+| [**Ford T-Bucket 1923**](schede/1923_1953.md#ford-t-bucket-1923) | hot rod | V8 a valvole laterali, 3,9 l | 100 | 860 | – | $900-$2.400 | 3 | Rusty |
 | [**Ford Model A Roadster 1929**](schede/1923_1953.md#ford-model-a-roadster-1929) | hot rod | L4 a valvole laterali, 3,3 l | 40 | 1 040 | 27,9 s | $500-$2.200 | 2 | Clem |
 | [**Ford V8 Five-Window Coupe 1932**](schede/1923_1953.md#ford-v8-five-window-coupe-1932) ¹ | hot rod | V8 a valvole laterali, 4,2 l | 160 | 1 050 | – | $600-$1.900 | 3 | Mike |
 | [Ford V8 De Luxe Three-Window Coupe 1934](schede/1923_1953.md#ford-v8-de-luxe-three-window-coupe-1934) | hot rod | V8 a valvole laterali, 3,6 l | 85 | 1 150 | – | $500-$1.700 | 4 | Duke |
@@ -129,14 +129,14 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Ford Fairlane Victoria 1955**](schede/1954_1958.md#ford-fairlane-victoria-1955) ¹ | hot rod | V8 a valvole in testa, 4,5 l | 182 | 1 590 | – | $250-$700 | 2 | Erica |
 | [Buick Century Due Porte 1955](schede/1954_1958.md#buick-century-due-porte-1955) | ammiraglia | V8 a valvole in testa, 5,3 l | 236 | 1 725 | – | $150-$600 | 4 | Hollis |
 | [Chrysler C-300 1955](schede/1954_1958.md#chrysler-c-300-1955) | muscle | V8 HEMI, 5,4 l | 300 | 1 965 | 17,6 s | $400-$1.300 | 4 | Sinclair |
-| [Packard Four Hundred 1955](schede/1954_1958.md#packard-four-hundred-1955) | ammiraglia | V8 a valvole in testa, 5,8 l | 260 | 1 930 | – | $200-$750 | 4 | Preston |
+| [**Packard Four Hundred 1955**](schede/1954_1958.md#packard-four-hundred-1955) | ammiraglia | V8 a valvole in testa, 5,8 l | 260 | 1 930 | – | $200-$750 | 4 | Preston |
 | [**Chevrolet Corvette 1956**](schede/1954_1958.md#chevrolet-corvette-1956) ¹ | sportiva | V8 a valvole in testa, 4,3 l | 225 | 1 350 | 15,8 s | $900-$1.900 | 3 | Clyde |
 | [**Mercury Custom Due Porte 1956**](schede/1954_1958.md#mercury-custom-due-porte-1956) ¹ | lead sled | V8 a valvole in testa, 5,1 l | 215 | 1 710 | – | $150-$550 | 2 | Steve |
 | [Ford F-100 Pickup 1956](schede/1954_1958.md#ford-f-100-pickup-1956) | furgone | V8 a valvole in testa, 4,5 l | 167 | 1 525 | – | $200-$650 | 2 | Buck |
 | [**Nash Metropolitan 1500 1956**](schede/1954_1958.md#nash-metropolitan-1500-1956) | utilitaria | L4 a valvole in testa, 1,5 l | 52 | 840 | – | $75-$350 | 3 | Pippa |
 | [**Ford Fairlane 500 Club Victoria 1957**](schede/1954_1958.md#ford-fairlane-500-club-victoria-1957) ¹ | ammiraglia | V8 a valvole in testa, 5,1 l | 245 | 1 690 | – | $150-$600 | 1 | Eddie |
 | [**Ford Thunderbird 1957**](schede/1954_1958.md#ford-thunderbird-1957) ¹ | sportiva | V8 a valvole in testa, 5,1 l | 270 | 1 500 | – | $1.300-$2.800 | 4 | Bill |
-| [Chevrolet Bel Air Sport Coupe 1957 Fuelie](schede/1954_1958.md#chevrolet-bel-air-sport-coupe-1957-fuelie) | tri-five | V8 a valvole in testa, 4,6 l | 283 | 1 485 | – | $700-$1.600 | 4 | Deke |
+| [**Chevrolet Bel Air Sport Coupe 1957 Fuelie**](schede/1954_1958.md#chevrolet-bel-air-sport-coupe-1957-fuelie) | tri-five | V8 a valvole in testa, 4,6 l | 283 | 1 485 | – | $700-$1.600 | 4 | Deke |
 | [Desoto Adventurer Hardtop 1957](schede/1954_1958.md#desoto-adventurer-hardtop-1957) | muscle | V8 HEMI, 5,7 l | 345 | 1 835 | – | $400-$1.100 | 4 | Lola |
 | [Rambler Rebel 1957](schede/1954_1958.md#rambler-rebel-1957) | muscle | V8 a valvole in testa, 5,4 l | 255 | 1 520 | – | $200-$700 | 5 | Olsen |
 | [Studebaker Golden Hawk 1957](schede/1954_1958.md#studebaker-golden-hawk-1957) | sportiva | V8 a valvole in testa, 4,7 l | 275 | 1 545 | 17,3 s | $300-$900 | 3 | Theo |
@@ -169,7 +169,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [**Volkswagen Maggiolino 1963**](schede/1959_1963.md#volkswagen-maggiolino-1963) | utilitaria | boxer 4 ad aria con aste e bilancieri, 1,2 l | 40 | 740 | 22,9 s | $300-$900 | 1 | Greta |
 | [**Volkswagen Tipo 2 Deluxe 1963**](schede/1959_1963.md#volkswagen-tipo-2-deluxe-1963) | furgone | boxer 4 ad aria con aste e bilancieri, 1,5 l | 51 | 1 140 | – | $600-$1.500 | 2 | Marigold |
 | [**Jaguar E-Type Coupé 1963**](schede/1959_1963.md#jaguar-e-type-coupé-1963) | sportiva | L6 bialbero in testa, 3,8 l | 265 | 1 230 | 15,2 s | $1.800-$3.500 | 3 | Nigel |
-| [Austin-Healey 3000 Mark II 1962](schede/1959_1963.md#austin-healey-3000-mark-ii-1962) | sportiva | L6 a valvole in testa, 2,9 l | 132 | 1 155 | – | $700-$1.800 | 3 | Nora |
+| [**Austin-Healey 3000 Mark II 1962**](schede/1959_1963.md#austin-healey-3000-mark-ii-1962) | sportiva | L6 a valvole in testa, 2,9 l | 132 | 1 155 | – | $700-$1.800 | 3 | Nora |
 | [**Porsche 356B Super 1600 1960**](schede/1959_1963.md#porsche-356b-super-1600-1960) | sportiva | boxer 4 ad aria con aste e bilancieri, 1,6 l | 88 | 935 | 18,8 s | $1.300-$2.800 | 3 | Otto |
 | [**Austin Mini Cooper S 1965**](schede/1959_1963.md#austin-mini-cooper-s-1965) | utilitaria | L4 a valvole in testa, 1,3 l | 76 | 700 | 18,0 s | $700-$1.600 | 4 | Dottie |
 
@@ -186,7 +186,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [Buick Riviera Gran Sport 1965](schede/1964_1967.md#buick-riviera-gran-sport-1965) | coupé di lusso | V8 Nailhead a valvole in testa, 7,0 l | 360 | 1 905 | 15,4 s | $1.600-$3.000 | 3 | Clarence |
 | [**Chevrolet Corvair Corsa Turbo 1965**](schede/1964_1967.md#chevrolet-corvair-corsa-turbo-1965) | compatta sportiva | boxer 6 ad aria turbocompresso, 2,7 l | 180 | 1 160 | 18,1 s | $500-$1.200 | 3 | Eugene |
 | [Sunbeam Tiger Mk I 1965](schede/1964_1967.md#sunbeam-tiger-mk-i-1965) | sportiva | V8 a valvole in testa, 4,3 l | 164 | 1 205 | 16,3 s | $1.200-$2.400 | 4 | Alfie |
-| [Dodge A100 Pickup 1965](schede/1964_1967.md#dodge-a100-pickup-1965) | furgone | V8 a valvole in testa, 4,5 l | 174 | 1 360 | – | $500-$1.200 | 3 | Tiny |
+| [**Dodge A100 Pickup 1965**](schede/1964_1967.md#dodge-a100-pickup-1965) | furgone | V8 a valvole in testa, 4,5 l | 174 | 1 360 | – | $500-$1.200 | 3 | Tiny |
 | [**Ford Galaxie 500 7-Litre 1966**](schede/1964_1967.md#ford-galaxie-500-7-litre-1966) ² | ammiraglia | V8 FE a valvole in testa, 7,0 l | 345 | 1 870 | 16,4 s | $975-$2.100 | 2 | Phil |
 | [**Pontiac GTO Hardtop 1966**](schede/1964_1967.md#pontiac-gto-hardtop-1966) ² | muscle | V8 a valvole in testa, 6,4 l | 360 | 1 650 | 15,5 s | $1.500-$2.600 | 2 | Andy |
 | [**Oldsmobile 4-4-2 L69 1966**](schede/1964_1967.md#oldsmobile-4-4-2-l69-1966) ² | muscle | V8 a valvole in testa, 6,5 l | 360 | 1 680 | 15,16 s | $1.700-$3.100 | 4 | Phyllis |
@@ -218,7 +218,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 | [AMC AMX 390 1969](schede/1968_1969.md#amc-amx-390-1969) | sportiva | V8 a valvole in testa, 6,4 l | 315 | 1 450 | 14,7 s | $2.400-$3.100 | 3 | Porter |
 | [Ford Mustang Mach 1 1969](schede/1968_1969.md#ford-mustang-mach-1-1969) | pony car | V8 a valvole in testa, 7,0 l | 335 | 1 635 | 14,9 s | $2.900-$3.700 | 3 | Chet |
 | [**Plymouth Road Runner 1969**](schede/1968_1969.md#plymouth-road-runner-1969) | muscle | V8 a valvole in testa, 6,3 l | 335 | 1 650 | 15,0 s | $2.200-$2.900 | 1 | Earl |
-| [Pontiac GTO The Judge 1969](schede/1968_1969.md#pontiac-gto-the-judge-1969) | muscle | V8 a valvole in testa, 6,6 l | 366 | 1 680 | 14,53 s | $2.900-$3.600 | 3 | Clay |
+| [**Pontiac GTO The Judge 1969**](schede/1968_1969.md#pontiac-gto-the-judge-1969) | muscle | V8 a valvole in testa, 6,6 l | 366 | 1 680 | 14,9 s | $2.900-$3.600 | 3 | Clay |
 | [Dodge Super Bee 440 Six Pack 1969](schede/1968_1969.md#dodge-super-bee-440-six-pack-1969) | muscle | V8 a valvole in testa, 7,2 l | 390 | 1 725 | 13,8 s | $3.200-$4.100 | 4 | Skeeter |
 | [Chevrolet El Camino SS 396 1969](schede/1968_1969.md#chevrolet-el-camino-ss-396-1969) | furgone | V8 a valvole in testa, 6,5 l | 325 | 1 725 | 15,7 s | $2.500-$3.300 | 2 | Norm |
 | [Plymouth Barracuda Formula S 340 1969](schede/1968_1969.md#plymouth-barracuda-formula-s-340-1969) | pony car | V8 a valvole in testa, 5,6 l | 275 | 1 520 | 14,93 s | $2.300-$3.000 | 3 | Joan |
@@ -233,7 +233,7 @@ Ci sono tutte e 48, contando le due di The King. Il prezzo è quello dell'annunc
 
 ## 3. Che cosa deve avere un'auto per dirsi finita
 
-Le settanta di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
+Le settantasei di adesso sono il metro. Nessuna auto entra in gioco con un pezzo mancante.
 
 1. **Scheda tecnica** con fonti, e il collaudo che rifà le prove d'epoca e mostra lo scarto. Dove una prova non esiste, il risultato si confronta con un'auto simile e il grado resta C.
 2. **Carrozzeria** disegnata dalle sue linee, con 1.428 vedute, e i suoi colori di listino.
@@ -266,7 +266,7 @@ Comprare è un gioco nel gioco: due auto uguali non lo sono mai. *In gioco dal 2
 
 ## 5. Rivali e sfide
 
-Centoquattordici rivali, uno per auto: sessantaquattro corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
+Centoquattordici rivali, uno per auto: settanta corrono già alla Pacific Dragstrip insieme ai sette di prima. Hanno la stessa fisica di chi gioca e vestono l'auto con i pezzi del suo catalogo. I nomi dei piloti DOS restano sulle loro auto; al John della Cougar tocca Johnny, perché John guidava già la Oldsmobile.
 
 Non tutti vogliono il quarto di miglio, ed è questo che rende utile un'auto diversa.
 
@@ -318,7 +318,7 @@ A ondate di sei auto, ognuna completa in tutto prima di passare alla successiva.
 6. **Le carrozzerie che mancavano**: pick-up 3100, giardiniera Ford, Willys da gasser, Eldorado Biarritz, E-Type e Corvair. *Fatta il 30/12/2026, con il cassone aperto dei pick-up, il legno, e quattro motori nuovi in sezione: il quattro della Willys, il 390 Cadillac, il sei bialbero Jaguar e il sei contrapposto della Corvair.*
 7. **Le altre**, seguendo le classi rimaste corte.
 
-**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 125 MB le settanta, circa 215 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e restano pronte le ultime dieci auto guardate (`AUTO_PRONTE` in `engine/app/guida.hpp`), mentre per guidare restano caricate al più due auto. Così la memoria non cresce con il parco.
+**I fogli sono stati alleggeriti prima della seconda ondata** (24/12/2026). In PNG un'auto pesava da 5,5 a 7,4 MB: le dodici facevano 73 MB, 120 ne avrebbero fatti oltre 700. Con il foglio stretto pesa meno di 2 MB, senza cambiare un pixel: 136 MB le settantasei, circa 215 le 120. Specchiare le vedute simmetriche, l'idea di partenza, è stata scartata: il sole sta sempre dalla stessa parte e le scritte si leggerebbero al contrario. In memoria un'auto sono 125 MB, ma in garage si leggono solo le pagine che si guardano e restano pronte le ultime dieci auto guardate (`AUTO_PRONTE` in `engine/app/guida.hpp`), mentre per guidare restano caricate al più due auto. Così la memoria non cresce con il parco.
 
 L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con diciotto auto il giornale ha qualcosa da dire.
 
@@ -388,6 +388,16 @@ L'usato, la visita e la trattativa sono arrivati con la seconda ondata: con dici
 - La Fairlane Victoria 1955 e la Corvette 1956 hanno quattro marce come negli annunci DOS, ma quel cambio non era a listino. Potrebbero nascere a tre marce, con il quattro marce fra i pezzi.
 - La Silver Streak 1950 e la Victoria 1955 dei giochi DOS costano molto più dell'usato: erano già elaborate.
 - La Hudson Hornet ha 145 cavalli senza i due carburatori Twin H-Power: di serie o come pezzo, è da decidere.
+**Dove la dodicesima ondata non torna.**
+
+- la Judge non ha una prova della sua esatta combinazione, Ram Air III con quattro marce e ponte 3,55. Si è confrontata con tre GTO del 1969 vicine: 7,0 s da 0 a 60 e 15,0 sul quarto, dentro l'intervallo. Rifatte una per una, le due Judge delle riviste restano indietro di circa mezzo secondo, e la massima è più alta del 4%;
+- la Healey torna con The Motor, luglio 1961: 11,1 s contro 10,9–11,5, e 112,5 miglia orarie contro 112–113. La prova è letta su Wikipedia, non sull'originale;
+- della Bel Air a iniezione non si è trovata nessuna prova. Due sorelle, simulate a parte, tornano da 0 a 60 ma escono dal quarto più veloci del 4% e del 10%. Il ponte è il 3,55 del questionario della casa: il 4,11 dei progetti andava con la sovramarcia, che con l'iniezione non si dava;
+- della Packard, dell'A100 con il V8 e della T-Bucket con il 239 di serie non c'è nessuna prova con la fonte. La sorella della Packard, la Clipper Custom, torna entro il 5% con Motor Life, luglio 1955;
+- il gioco non passa la forza da una ruota all'altra, e quindi le barre di torsione lunghe della Packard sono rese con molle dolci. Il livellatore non agisce dopo qualche secondo come quello vero: è un pezzo da scegliere in officina;
+- la vasca della T-Bucket è larga 1,29 metri, circa 15 centimetri più del vero, perché i sedili non ci entravano;
+- la zavorra dell'A100, lo scarico basso e la piastra della Healey, lo spoiler sotto il muso della Judge cambiano la guida ma non si vedono sull'auto.
+
 **Dove l'undicesima ondata non torna.**
 
 - la Cobra dei 4,3 s e dei 12,2 sul quarto di miglio non è quella stradale. La nostra è una delle ultime stradali, con il 427 da 410 cavalli: 5,2 e 13,3 s, dentro le due prove trovate. Circa cento sorelle montavano il 428 pur portando la scritta 427: è il primo difetto dell'usato e il primo motore in officina;

@@ -847,14 +847,14 @@ note = "Coppia, rapporti, ponte e carreggiate stimati (C). Altre prove: 8,6 s su
 id = "dodge_a100_1965"
 nome = "DODGE A100 PICKUP 1965"
 anno = 1965
-allestimento = "273 V8, automatica TorqueFlite, passo corto"
+allestimento = "273 V8, automatico LoadFlite (il TorqueFlite degli autocarri), passo corto, cabina Custom"
 classe = "furgone"
 carattere = "Si siede sopra le ruote davanti, col motore fra i sedili. Vuoto è tutto muso: in frenata dondola, e con un po' di zavorra in coda impara a volare."
 
 [auto.motore]
 sigla = "V8 273 LA"
 schema = "V8 a valvole in testa, in cofano fra i sedili"
-cc = 4474
+cc = 4482
 cilindri = 8
 compressione = 8.8
 hp = 174
@@ -874,7 +874,7 @@ massa_lb = 3000
 passo_in = 90.0
 lunghezza_in = 171.0
 larghezza_in = 78.6
-altezza_in = 75.0
+altezza_in = 76.0
 carreggiata_ant_in = 62.0
 carreggiata_post_in = 62.0
 gomme = "7.00-14"
@@ -929,7 +929,7 @@ testo = "Stacca le ruote anteriori per almeno due secondi e atterra senza piegar
 tecnica = "C"
 prove = "C"
 link = ["https://en.wikipedia.org/wiki/Dodge_A100", "https://macsmotorcitygarage.com/short-truck-long-story-the-1964-70-dodge-a100-compact-pickup/"]
-note = "Dimensioni di base da Wikipedia. Potenza, coppia, compressione, rapporti, ponte, massa, altezza, carreggiate e prezzo stimati (C): per il 273 da autocarro non ho trovato la scheda. Un pickup vuoto pesava circa 2600 lb col sei cilindri."
+note = "In gioco con 1430 kg in ordine di marcia. Il V8 arriva con l'anno modello 1965. I 174 hp vengono da un volantino descritto da un venditore, i 246 lb-ft sono a memoria. Nessuna prova d'epoca con il V8. Dimensioni di base da Wikipedia. Potenza, coppia, compressione, rapporti, ponte, massa, altezza, carreggiate e prezzo stimati (C): per il 273 da autocarro non ho trovato la scheda. Un pickup vuoto pesava circa 2600 lb col sei cilindri."
 
 [[auto]]
 id = "ford_galaxie_1966"

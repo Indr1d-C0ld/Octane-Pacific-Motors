@@ -67,7 +67,7 @@ TEST_CASE("modelli: forma e scheda tecnica dicono le stesse misure") {
         CHECK(m.ingombro().lungo == doctest::Approx(s.telaio.lunghezza).epsilon(0.02));
         CHECK(m.ingombro().largo == doctest::Approx(s.telaio.larghezza).epsilon(0.03));
         CHECK(m.altezza == doctest::Approx(s.telaio.altezza).epsilon(0.01));
-        CHECK(m.ruota.raggio == doctest::Approx(s.gomme.raggio).epsilon(0.05));
+        CHECK(m.ruota.posteriore().raggio == doctest::Approx(s.gomme.raggio).epsilon(0.05));     // la scheda dice quello delle ruote dietro: una hot rod davanti le ha più piccole
     }
 }
 
@@ -265,7 +265,9 @@ TEST_CASE("sprite: ogni auto ha tutte le sue vedute") {
                     if (std::abs(a) == 90) {   // di fianco è lunga quanto dice la scheda, più la prospettiva: il lato vicino sta mezza larghezza più avanti del centro
                         const float vicino = 1 / (1 - 0.5f * misure.largo * s.misura / scala_sprite::FOCALE), vista = static_cast<float>(s.vista->scocca.w) / s.misura, pixel = 1 / s.misura;
                         CHECK(vista < lungo * vicino * 1.01f + 2 * pixel);
-                        CHECK(vista > lungo * 0.98f - 2 * pixel);
+                        int da = -s.vista->scocca.ax, fin = s.vista->scocca.w - s.vista->scocca.ax;   // chi non ha parafanghi ha le punte del telaio dietro le gomme: conta l'auto intera
+                        for (const Vignetta& v : s.vista->ruote()) da = std::min<int>(da, -v.ax), fin = std::max<int>(fin, v.w - v.ax);
+                        CHECK(static_cast<float>(fin - da) / s.misura > lungo * 0.98f - 2 * pixel);
                     }
                 }
     }
@@ -482,7 +484,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
                                                        "chevrolet_master_deluxe_1938", "ford_victoria_1951", "mercury_custom_1956", "plymouth_fury_1962", "ford_galaxie_1966",
                                                        "chevrolet_coupe_1940", "chevrolet_cabriolet_1940", "oldsmobile_88_1952", "plymouth_valiant_v100_1963",
                                                        "mini_cooper_s_1965", "volkswagen_beetle_1963", "ford_bronco_1966", "oldsmobile_toronado_1966", "oldsmobile_jetfire_1962",
-                                                       "chevrolet_3100_1953", "ford_super_deluxe_woodie_1948", "willys_americar_1941", "cadillac_eldorado_biarritz_1959"};
+                                                       "chevrolet_3100_1953", "ford_super_deluxe_woodie_1948", "willys_americar_1941", "cadillac_eldorado_biarritz_1959",
+                                                       "ford_model_t_roadster_1923", "packard_four_hundred_1955", "chevrolet_bel_air_1957", "dodge_a100_1965"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
         l.giri = 0;
         for (const auto& [che, spia] : {std::pair{"olio", &Abitacolo::Lettura::spia_olio}, std::pair{"dinamo", &Abitacolo::Lettura::spia_dinamo}}) {   // la gemma si accende solo dove c'è
@@ -510,6 +513,35 @@ TEST_CASE("abitacolo: a capote giù il cielo sta anche sopra la testa") {
         const auto giu = coperti({}), su = coperti({{"capote", "su"}});
         if (ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").scoperta) CHECK(su > giu + 5000);
         else CHECK(su == giu);   // un tetto di lamiera non si abbassa
+    }
+}
+
+TEST_CASE("abitacolo: la capote si vede da sotto del colore della sua tela") {
+    const Carattere p = Carattere::carica(DATI + "/caratteri/fosforo_5x7.fnt"), m = Carattere::carica(DATI + "/caratteri/stampino16.fnt");
+    const auto cielo = [&](const std::map<std::string, std::string>& arredo) {
+        const Abitacolo a = Abitacolo::carica(DATI + "/abitacoli/shelby_cobra_427_1966.toml", p, m, arredo);
+        Tela t(LARGHEZZA_TELA, ALTEZZA_TELA), vuoto(a.specchio.w, a.specchio.h);
+        a.disegna(t, {}, vuoto);
+        return std::vector<std::uint8_t>(t.riga(0), t.riga(0) + static_cast<std::ptrdiff_t>(LARGHEZZA_TELA) * 40);
+    };
+    const auto sabbia = cielo({{"capote", "su"}});
+    CHECK(cielo({{"capote", "su"}, {"tela", "sabbia"}}) == sabbia);
+    std::set<std::vector<std::uint8_t>> diverse{sabbia};
+    for (const char* t : {"nera", "bianca", "crema", "azzurra", "blu", "vino", "rossa", "tabacco", "turchese", "verde", "arancio", "gialla", "oro"}) {
+        CAPTURE(t);
+        CHECK(diverse.insert(cielo({{"capote", "su"}, {"tela", t}})).second);
+        CHECK(cielo({{"tela", t}}) == cielo({}));   // abbassata, il suo colore non conta
+    }
+    CHECK_FALSE(Abitacolo::arredo_noto("tela", "scozzese"));
+    for (const auto& id : modelli()) {              // chi ha più di una capote le vede diverse anche da sotto
+        const Catalogo c = Catalogo::carica(DATI + "/officina/" + id + ".toml");
+        CAPTURE(id);
+        std::set<std::string> tele;
+        std::size_t alzate = 0;
+        for (const Stile& s : c.stili)
+            for (const auto& x : s.scelte)
+                if (x.arredo.contains("capote")) ++alzate, tele.insert(x.arredo.contains("tela") ? x.arredo.at("tela") : "sabbia");
+        CHECK(tele.size() == alzate);
     }
 }
 

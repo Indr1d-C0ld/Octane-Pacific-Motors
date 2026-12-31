@@ -1,0 +1,91 @@
+# Posto di guida della Austin-Healey 3000 Mark II BT7 del 1962, guida a sinistra. Misure in pixel della tela, 960 × 540.
+# Una tavola di lamiera rivestita, piatta, con i quattro Smiths in fila davanti a chi guida: da sinistra il doppio olio e acqua, il tachimetro, poi di là dal piantone il contagiri e la benzina
+# (B, un proprietario di BT7 su https://www.britishcarforum.com/community/threads/instrumentation-conumdrum.45515 , letto nel riassunto di una ricerca). Il doppio strumento qui sono due quadranti piccoli uno sull'altro,
+# perché il programma ne fa uno per volta. Niente amperometro: c'è una spia. Niente orologio e niente cassetto. A destra del gruppo le levette, fra cui quella dell'overdrive.
+# Volante nero grande a quattro razze di filo, molto vicino al petto; leva corta al centro del tunnel, dalla vettura 15881; specchietto in piedi sulla plancia; laterali a scorrere, quindi niente manovella. Quote a occhio, C.
+sguardo = [440, 204, 630]
+occhio = [0.08, 0.0, 0.03]
+scoperta = true
+manovella = false
+esterno = [58, 322, 17]
+specchio = [646, 292, 112, 26]
+specchio_in_piedi = true
+plancia = "nero"
+sopra = 360
+sotto = 470
+leva = [716, 494]
+statuina_x = 876
+
+[volante]
+x = 404
+y = 508
+r = 178
+spessore = 8
+corona = "nero"
+razze = 4
+razze_giro_gradi = 45
+razze_materia = "cromo"
+fori = 0
+clacson = false
+stemma = "AH"
+
+[[vetro]]          # il parabrezza basso e fisso della BT7: la cornice cromata passa appena sopra gli occhi
+punti = [[176, 104, 22], [470, 92, 160], [1000, 96], [1000, 354], [150, 358, 12]]
+cornice = "cromo"
+spessore = 8
+
+[[strumento]]
+tipo = "acqua"
+x = 212
+y = 390
+r = 18
+incassato = true
+
+[[strumento]]
+tipo = "olio"
+x = 212
+y = 432
+r = 18
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 324
+y = 410
+r = 46
+massimo = 140
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "giri"
+x = 484
+y = 410
+r = 46
+massimo = 6000
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 600
+y = 410
+r = 24
+incassato = true
+
+[[spia]]
+x = 404
+y = 384
+che = "dinamo"
+
+[[tastiera]]       # l'interruttore dell'overdrive, su per la quarta lunga
+posto = [648, 398, 26, 22]
+tasti = ["OD"]
+
+[[tastiera]]
+posto = [690, 398, 12, 22]
+tasti = [" "]
+
+[[tastiera]]
+posto = [724, 398, 12, 22]
+tasti = [" "]

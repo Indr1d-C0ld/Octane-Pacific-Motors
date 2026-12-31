@@ -1,0 +1,86 @@
+# Posto di guida della Chevrolet Bel Air Sport Coupe 1957. Misure in pixel della tela, 960 × 540.
+# Disposizione presa dalla tavola a colori dell'opuscolo Chevrolet 1957 (grado B): tre pozzetti tondi sotto una visiera sola, il tachimetro in mezzo e più basso,
+# la temperatura a sinistra e la benzina a destra; sotto corre la fascia d'alluminio quadrettato con radio, scritta e orologio dalla parte del passeggero.
+# Dinamo e olio hanno la spia rossa (A, questionario AMA 1957, pagina 23): niente lancette. Il contagiri non c'era neanche con l'iniezione: si aggiunge in officina.
+# Volante a due razze basse, sotto il centro, con l'anello del clacson. Leva al piantone, a destra della corona.
+sguardo = [440, 198, 625]
+occhio = [0.08, 0.0, 0.05]
+esterno = [36, 306, 19]
+specchio = [676, 52, 172, 44]
+plancia = "vernice"
+sopra = 352
+sotto = 494
+gruppo = [236, 436, 752, 50]
+gruppo_materia = "alluminio"
+cassetto = [764, 376, 176, 52]   # nella realtà lo sportello sta più in basso e la scritta sulla fascia: qui la fascia coprirebbe tutto
+scritta = "BEL AIR"
+radio = [652, 440, 112, 40]
+leva = [628, 398]
+statuina_x = 720
+
+[volante]
+x = 404
+y = 512
+r = 200
+spessore = 8
+corona = "vernice"
+razze = 2
+razze_giro_gradi = 20
+razze_materia = "cromo"
+clacson = true
+stemma = "1957"
+
+[[vetro]]   # parabrezza panoramico: in basso arriva più indietro che in alto
+punti = [[176, 40, 44], [1010, 32], [1010, 348], [150, 354, 34]]
+spessore = 7.5
+
+[[vetro]]   # deflettore
+punti = [[78, 72, 8], [136, 94, 22], [110, 338, 20], [78, 374, 8]]
+spessore = 5
+
+[[vetro]]   # cristallo della porta, senza montante dietro
+punti = [[8, 40, 10], [66, 66, 8], [66, 386, 8], [8, 430, 8]]
+spessore = 5
+
+[[cupola]]   # la visiera sopra i tre pozzetti
+punti = [[250, 360], [262, 336], [300, 326], [404, 320], [508, 326], [546, 336], [560, 360]]
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 392
+r = 48
+massimo = 120
+fondo = "cono"
+incassato = true
+
+[[strumento]]
+tipo = "acqua"
+x = 304
+y = 378
+r = 30
+incassato = true
+
+[[strumento]]
+tipo = "benzina"
+x = 504
+y = 378
+r = 30
+incassato = true
+
+[[strumento]]
+tipo = "orologio"
+x = 912
+y = 461
+r = 21
+incassato = true
+
+[[spia]]
+x = 346
+y = 346
+che = "dinamo"
+
+[[spia]]
+x = 462
+y = 346
+che = "olio"

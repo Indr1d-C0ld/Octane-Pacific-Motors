@@ -1,0 +1,133 @@
+[auto]
+nome = "Bel Air Sport Coupe"
+marca = "Chevrolet"
+allestimento = "283 a iniezione da 283 hp, 3 marce ravvicinate al piantone, ponte 3,55"
+anno = 1957
+indice = 127
+
+[motore]
+sigla = "V8 283 RAMJET 283"
+cilindrata_cc = 4638
+cilindri = 8
+compressione = 10.5
+potenza_hp = 283
+potenza_giri = 6200
+coppia_lbft = 290
+coppia_giri = 4400
+resa = 0.80
+inerzia_kgm2 = 0.18
+minimo_giri = 950
+massimo_giri = 6500
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.20, 1.30, 1.00]
+retromarcia = 2.20
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.55
+frizione_nm = 540
+
+[telaio]
+massa_kg = 1552
+ripartizione_ant = 0.54
+passo_mm = 2921
+carreggiata_ant_mm = 1473
+carreggiata_post_mm = 1494
+baricentro_mm = 570
+lunghezza_mm = 5080
+larghezza_mm = 1877
+altezza_mm = 1501
+sbalzo_ant_mm = 826
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.1
+compressione_ns_m = 980
+estensione_ns_m = 2150
+corsa_mm = 95
+centro_rollio_mm = 40
+antiaffondamento = 0.25
+cedevolezza_gradi_kn = 0.3
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 19.6
+compressione_ns_m = 870
+estensione_ns_m = 1980
+corsa_mm = 100
+centro_rollio_mm = 275
+antiaffondamento = 0.32
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.50-14"
+tipo = "tele incrociate"
+raggio_mm = 327
+carico_nominale_n = 5600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 180
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.88
+ripartizione_ant = 0.56
+massa_ant_kg = 8.2
+massa_post_kg = 7.2
+
+[aerodinamica]
+cx = 0.51
+area_m2 = 2.28
+portanza_ant = 0.16
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 25.7
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 60.6
+acqua_l = 16.1
+termostato_c = 71
+ebollizione_c = 111
+olio_minimo_bar = 0.9
+olio_valvola_bar = 2.4
+
+[fonti]
+motore = "A questionario AMA di fabbrica, revisione 11/3/1957, pagine 1, 2A, 4 e 5: 283 pollici, 3,87 x 3,00, compressione 10,5 con iniezione e albero a richiesta, 283 hp lordi a 6.200 giri, 290 libbre-piede a 4.400, punterie meccaniche 0,012 e 0,018 pollici a caldo, https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-Chevrolet-AMA-V-8-1-26.pdf"
+"motore.resa" = "C regola comune agli anni Sessanta, non tarata: la stessa della Corvette del 1961, che ha lo stesso 283 a iniezione. Sports Cars Illustrated 6/1957 dichiara 240 hp netti a 5.600 giri per questo motore (0,85), senza la marmitta di una berlina: https://over-drive-magazine.com/wp-content/uploads/2022/09/1957-06-SCI-1957-Corvette-FI-and-2-4-Barrel-Test-1-6.pdf"
+"motore.inerzia_kgm2" = "C stima: come le altre schede con il 283, stesso albero da 3 pollici"
+"motore.minimo_giri" = "A 950 con la camma da corsa: è il valore che Sports Cars Illustrated 6/1957 trovò giusto per questo motore. Il 475 del questionario AMA vale per le camme idrauliche"
+"motore.massimo_giri" = "C stima: potenza a 6.200 giri e molle da alti regimi (A, opuscolo Chevrolet 1957, https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-Chevrolet-Prestige-Brochure-1-24C.pdf). Sports Cars Illustrated 6/1957 tirava la seconda della Corvette fino a 95 miglia/h, circa 5.800 giri"
+trasmissione = "A 2,20 / 1,30 / 1, retromarcia 2,20, ponte 3,55: questionario AMA, pagine 12 e 15, https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-Chevrolet-AMA-V-8-1-26.pdf . L'opuscolo di fabbrica dice che la versione da corsa, con iniezione, camma e punterie meccaniche, si dava soltanto con le tre marce ravvicinate e su ordine speciale; la sovramarcia con l'iniezione non c'era, e il 4,11 stava solo con il quadricorpo singolo: https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-Chevrolet-Prestige-Brochure-1-24C.pdf"
+"trasmissione.rendimento" = "C regola comune"
+"trasmissione.tempo_cambiata_s" = "C stima: leva al piantone. L'opuscolo disegna così le tre marce; una hardtop a iniezione restaurata e venduta all'asta le ha al piantone (B, barrett-jackson.com, letta nel riassunto della ricerca). La leva a pavimento era della Corvette"
+"trasmissione.frizione_nm" = "C calcolata: Borg & Beck semicentrifuga da 10 pollici, 6,5 dentro, 1.610 libbre di molle (A, questionario AMA, pagina 12): la stessa della Corvette del 1961, stesso valore"
+telaio = "A passo 115, carreggiate 58,0 e 58,8, lunghezza 200,0, larghezza 73,9 pollici: questionario AMA, pagine 1, 21 e 22. L'opuscolo scrive 202,8 di lunghezza, forse con i paraurti a richiesta"
+"telaio.massa_kg" = "B 3.274 libbre di spedizione, senza acqua e benzina, per la Sport Coupe V8 (https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-Chevrolet-Production.pdf), più 16 galloni di benzina e 17 quarti d'acqua (A, AMA) e una quindicina di libbre per il secondo scarico (C): 3.422"
+"telaio.altezza_mm" = "A 59,1 pollici a pieno carico per la Sport Coupe: opuscolo Chevrolet 1957, https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-Chevrolet-Prestige-Brochure-1-24C.pdf . I 59,9 del questionario AMA sono della berlina a quattro porte"
+"telaio.ripartizione_ant" = "C stima, come la 1955. Motor Trend 1/1957 scrive solo che è la meglio ripartita delle tre marche economiche, senza numeri"
+"telaio.baricentro_mm" = "C stima: 5 mm sotto la 1955, per le ruote da 14 pollici"
+"telaio.sbalzo_ant_mm" = "A 32,5 pollici con i rostri: questionario AMA, pagina 21"
+sospensioni_ant = "A molla da 109 libbre per pollice alla ruota e nessuna barra antirollio: questionario AMA, pagina 17. Ammortizzatori, corse, centro di rollio e cedevolezza: C, stime. L'antiaffondamento è vantato dall'opuscolo ma senza cifre: C"
+sospensioni_post = "A balestre di quattro foglie da 112 libbre per pollice, senza barra: questionario AMA, pagina 18. Alla ruota il valore non è dato e si usa lo stesso: C. Il resto stimato; Sports Cars Illustrated 6/1957 descrive il ponte della Corvette, con balestre simili, che saltella quando la frizione attacca di colpo"
+gomme = "C coefficienti comuni alle tele incrociate; carico nominale e rigidezza come la Thunderbird del 1957, stessa misura"
+"gomme.misura" = "A 7.50-14 a quattro tele, senza camera d'aria: questionario AMA, pagina 15"
+"gomme.raggio_mm" = "A 784 giri per miglio a 30 miglia/h, questionario AMA, pagina 15: danno 326,7 mm"
+freni = "A tamburi da 11 pollici autoavvolgenti, 157 pollici quadrati: questionario AMA, pagine 15 e 16. Masse stimate"
+"freni.decelerazione_g" = "C stima, poco sotto la 1955 perché l'auto pesa di più con gli stessi tamburi. Il collaudatore di Motor Trend 1/1957 li trovò insufficienti in montagna, ma la rivista non misurò le frenate"
+"freni.ripartizione_ant" = "A 44% dietro: questionario AMA, pagina 15"
+aerodinamica = "C area 0,81 per larghezza per altezza; Cx e portanza stimati a partire dalla 1955, con le pinne e la calandra più larga"
+sterzo = "A 25,7 a uno e 5,34 giri: questionario AMA, pagina 17. Angolo: C, regola comune, fra i 31 gradi medi che si ricavano dai 41,5 piedi di diametro di volta e i 37 dei giri del volante"
+liquidi = "A serbatoio da 16 galloni, acqua 17 quarti con il riscaldamento, termostato a 160 gradi Fahrenheit, tappo da 6,25-7,5 libbre: questionario AMA, pagine 6 e 7"
+"liquidi.olio_minimo_bar" = "C stima"
+"liquidi.olio_valvola_bar" = "C stima un po' sopra il dato di fabbrica, 30 libbre a 1.170-1.200 giri (A, questionario AMA, pagina 6)"
+prove = "A della Sport Coupe a iniezione non si è trovata una prova d'epoca, quindi manca la sezione [prove]; Motor Life 1/1957 scrive che di berline a iniezione vendute non c'era ancora traccia. La verifica è su due sorelle. Bel Air a quattro porte senza montante con il 283 da 270 hp e Powerglide, Motor Trend 1/1957, https://over-drive-magazine.com/wp-content/uploads/2023/04/1957-01-MT-1957-Chevrolet-Road-Test-1-4.pdf : 9,9 s da 0 a 60, quarto in 17,5 s a 77,5 miglia/h. Corvette 1957 con questo stesso motore, tre marce 2,20 / 1,32 / 1 e ponte 3,70, 2.840 libbre, Sports Cars Illustrated 6/1957, https://over-drive-magazine.com/wp-content/uploads/2022/09/1957-06-SCI-1957-Corvette-FI-and-2-4-Barrel-Test-1-6.pdf : 6,6 s, 14,2 s a 93, 125 di massima. Simulate a parte con la resa di questa scheda: la quattro porte 10,1 s, 17,3 s a 85,3 (tempi giusti, uscita più alta del 10%: con quei cavalli 77,5 miglia/h sono poche, e la rivista si lamenta delle cambiate lentissime del Powerglide); la Corvette 6,5 s, 14,9 s a 96,9, massima 135. Con resa 0,85 la Corvette esce a 99,1: 0,80 è più vicina"

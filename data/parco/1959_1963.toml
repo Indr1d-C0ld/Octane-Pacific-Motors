@@ -1899,17 +1899,17 @@ alimentazione = "tre carburatori SU HS4"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [2.93, 2.05, 1.31, 1.0]
+rapporti = [2.93, 2.053, 1.309, 1.0, 0.822]
 ponte = 3.91
 trazione = "posteriore"
 
 [auto.misure]
 massa_lb = 2550
 passo_in = 92.0
-lunghezza_in = 157.0
-larghezza_in = 60.0
-altezza_in = 49.5
-carreggiata_ant_in = 49.0
+lunghezza_in = 157.5
+larghezza_in = 60.5
+altezza_in = 49.0
+carreggiata_ant_in = 48.7
 carreggiata_post_in = 50.0
 gomme = "5.90-15"
 freni = "dischi davanti, tamburi dietro"
@@ -1966,7 +1966,7 @@ testo = "Completa tre tappe di rally con uno scarto totale sotto i trenta second
 tecnica = "B"
 prove = "B"
 link = ["https://en.wikipedia.org/wiki/Austin-Healey_3000", "https://www.supercars.net/blog/1961%E2%86%921962-austin-healey-3000-mkii-bt7/"]
-note = "Coppia, regimi, compressione, rapporti, ponte, carreggiata posteriore e gomme di memoria (C). Misure e massa date per la serie intera. Listino USA non trovato."
+note = "In gioco con 1158 kg. La quinta riga del cambio è l'overdrive Laycock in quarta. La prova di The Motor è letta su Wikipedia, non sull'originale. Coppia, regimi, compressione, rapporti, ponte, carreggiata posteriore e gomme di memoria (C). Listino USA non trovato."
 
 [[auto]]
 id = "porsche_356_1960"

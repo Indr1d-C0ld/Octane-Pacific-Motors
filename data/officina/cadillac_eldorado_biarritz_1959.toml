@@ -418,10 +418,10 @@ scelte = [
   { nome = "GIÙ, FODERA BIANCA", testo = "Scende da sola in mezzo minuto, ronzando, e si nasconde sotto una fodera tesa come un letto d'albergo." },
   { nome = "GIÙ, FODERA NERA", prezzo = 44, testo = "Una piega scura fra il cuoio e il baule. Alle tre del pomeriggio ci si può friggere un uovo.", veste = { tetto = [38, 38, 44] } },
   { nome = "GIÙ, FODERA ROSA", prezzo = 52, testo = "Ordinata con un campione di stoffa e una lettera di due pagine. Il campione era di una vestaglia.", veste = { tetto = [226, 164, 172] } },
-  { nome = "SU, TELA BIANCA", prezzo = 5, testo = "Un litro d'olio per la pompa e la nave diventa un salotto. Dentro si sente il proprio orologio.", arredo = { capote = "su" } },
-  { nome = "SU, TELA NERA", prezzo = 44, testo = "Chiusa e scura: perfetta per arrivare a un appuntamento, e ancora meglio per non esserci mai stati.", veste = { tetto = [38, 38, 44] }, arredo = { capote = "su" } },
-  { nome = "SU, TELA AZZURRA", prezzo = 54, testo = "Una delle tinte di fabbrica per la tela. Fa bel tempo anche a gennaio, almeno fino al bordo del vetro.", veste = { tetto = [122, 158, 188] }, arredo = { capote = "su" } },
-  { nome = "SU, TELA ORO", prezzo = 60, testo = "Tessuta con un filo lucido. Il lattaio la scambia per un tendone e chiede a che ora comincia.", veste = { tetto = [188, 158, 96] }, arredo = { capote = "su" } },
+  { nome = "SU, TELA BIANCA", prezzo = 5, testo = "Un litro d'olio per la pompa e la nave diventa un salotto. Dentro si sente il proprio orologio.", arredo = { capote = "su", tela = "bianca" } },
+  { nome = "SU, TELA NERA", prezzo = 44, testo = "Chiusa e scura: perfetta per arrivare a un appuntamento, e ancora meglio per non esserci mai stati.", veste = { tetto = [38, 38, 44] }, arredo = { capote = "su", tela = "nera" } },
+  { nome = "SU, TELA AZZURRA", prezzo = 54, testo = "Una delle tinte di fabbrica per la tela. Fa bel tempo anche a gennaio, almeno fino al bordo del vetro.", veste = { tetto = [122, 158, 188] }, arredo = { capote = "su", tela = "azzurra" } },
+  { nome = "SU, TELA ORO", prezzo = 60, testo = "Tessuta con un filo lucido. Il lattaio la scambia per un tendone e chiede a che ora comincia.", veste = { tetto = [188, 158, 96] }, arredo = { capote = "su", tela = "oro" } },
 ]
 
 [[stile]]

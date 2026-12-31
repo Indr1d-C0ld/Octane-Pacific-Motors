@@ -1,0 +1,94 @@
+# Posto di guida della Dodge A100 Pickup del 1965. Misure in pixel della tela, 960 × 540.
+# Si sta seduti sopra la ruota davanti, dritti come su una sedia di cucina: il parabrezza comincia alle ginocchia e davanti non c'è cofano. Il cofano è a destra, accanto al
+# gomito: un coperchio di lamiera foderato di nero, fra i due sedili, con sotto il V8. Qui è la gobba nera in basso, dopo il volante.
+# Plancia di lamiera in tinta. Davanti a chi guida un pannello nero, lungo e basso: benzina e amperometro, il tachimetro a nastro da 0 a 100, acqua e olio.
+# Subito a destra la piastra dell'automatico con le lettere in colonna: sulla A100 il selettore usciva dalla plancia, niente pulsanti (B, un ricambio originale 1964-69 in vendita; fotografie di plance).
+# Il bastoncino della leva esce accanto alla piastra, e la lettera della marcia si accende. Poi il cassetto. Niente contagiri, niente radio, niente orologio.
+# Tutto a occhio dalle fotografie: grado C per misure e posti.
+sguardo = [446, 200, 604]
+occhio = [0.0, 0.0, -0.08]
+esterno = [30, 236, 25]
+specchio = [592, 30, 130, 32]
+plancia = "vernice"
+sopra = 366
+sotto = 464
+gruppo = [268, 386, 352, 62]
+gruppo_materia = "nero"
+cassetto = [796, 388, 156, 62]
+scritta = "Dodge"
+statuina_x = 850
+leva_da = [744, 442]     # la leva corta del LoadFlite esce dalla plancia, accanto alla piastra
+leva = [764, 412]
+
+[volante]
+x = 430
+y = 506
+r = 252
+spessore = 8
+corona = "nero"
+razze = 2
+razze_giro_gradi = 10
+razze_materia = "nero"
+clacson = false
+stemma = "D"
+schiaccia = 0.47
+
+[[vetro]]   # la lastra di chi guida
+punti = [[196, 26, 34], [624, 20, 14], [628, 346, 14], [150, 352, 36]]
+cornice = "nero"
+spessore = 9
+
+[[vetro]]   # l'altra, dopo il montante sottile
+punti = [[648, 20, 14], [1010, 24], [1010, 346], [652, 346, 14]]
+cornice = "nero"
+spessore = 9
+
+[[vetro]]   # deflettore, un triangolo quasi intero
+punti = [[122, 40, 12], [142, 46, 12], [104, 372, 14], [50, 384, 10]]
+cornice = "cromo"
+spessore = 5
+
+[[vetro]]   # cristallo della porta, con la manovella
+punti = [[-20, 26], [104, 36, 8], [34, 388, 8], [-20, 402]]
+cornice = "nero"
+spessore = 5
+
+[[strumento]]
+tipo = "benzina"
+x = 298
+y = 417
+r = 21
+
+[[strumento]]
+tipo = "ampere"
+x = 346
+y = 417
+r = 21
+
+[[strumento]]
+tipo = "velocita"
+x = 446
+y = 417
+r = 21
+largo = 72
+massimo = 100
+
+[[strumento]]
+tipo = "acqua"
+x = 546
+y = 417
+r = 21
+
+[[strumento]]
+tipo = "olio"
+x = 594
+y = 417
+r = 21
+
+[[tastiera]]   # la piastra del selettore, in verticale come quella vera
+posto = [702, 380, 30, 78]
+tasti = ["P", "R", "N", "D", "2", "1"]
+cambio = true
+
+[[cupola]]   # il coperchio del motore, fra i sedili
+punti = [[640, 548], [666, 474, 20], [910, 470, 20], [944, 548]]

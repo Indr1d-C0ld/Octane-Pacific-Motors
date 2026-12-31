@@ -1,0 +1,175 @@
+# La 3000 Mark II di seconda mano, nel 1969: sette anni, prezzo da utilitaria stanca, e un fondo che ha visto più marciapiedi che garage.
+# Fascia, longheroni, overdrive e pompa della benzina dal progetto del parco (C). Longheroni e soglie che si aprono, ponte che batte sul telaio, mozzi a denti consumati, giunzioni fra alluminio e acciaio che ribollono: guide all'acquisto del modello (B, lette nei riassunti).
+# Calore nell'abitacolo, luce a terra, perdite d'olio, tre SU difficili da accordare: impressioni d'epoca e di proprietari (B). Il resto è conoscenza generale del modello (C).
+versione = 1
+fascia = [700, 1800]
+rarita = 3
+km = [46000, 134000]
+
+# ================================================================= difetti
+[[difetto]]
+id = "longheroni"
+nome = "LONGHERONI SFOGLIATI"
+zona = "sotto"
+segno = "Alzata sul cric da un lato, la portiera di quel lato si chiude solo con una spallata."
+testo = "Il telaio si piega dove l'acqua è rimasta sette inverni. Si aprono le soglie, si taglia, si salda, e si riprovano le porte."
+costo = 170
+attrezzo = "calamita"
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.28", "gomme.quota_laterale * 0.965", "sospensioni_post.corsa_mm - 5"]
+
+[[difetto]]
+id = "laycock"
+nome = "OVERDRIVE MUTO"
+zona = "prova"
+segno = "A sessanta miglia si tocca la levetta sulla plancia: sotto si sente un clic, e la lancetta dei giri resta dov'è."
+testo = "Il solenoide scatta ma la pressione non arriva: valvola a sfera sporca o pompa stanca. Mezza giornata sdraiati."
+costo = 45
+cambia = ["trasmissione.rendimento * 0.965", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[difetto]]
+id = "pompa_su"
+nome = "CONTATTI BRUCIATI"
+zona = "dentro"
+segno = "Girando la chiave, dietro i sedili non ticchetta niente. Il venditore scende, dà un pugno al pannello e ticchetta."
+testo = "La pompa elettrica della benzina ha le puntine finite. Il pugno funziona ancora qualche settimana, poi bisogna mirare."
+costo = 22
+cambia = ["motore.potenza_hp * 0.95", "motore.potenza_giri * 0.96"]
+
+[[difetto]]
+id = "alberini"
+nome = "FARFALLE CON GIOCO"
+zona = "cofano"
+segno = "Al minimo il motore sale e scende da solo, come se respirasse. Muovendo con un dito l'asta del gas, cambia idea."
+testo = "Gli alberini dei tre SU ballano e tirano aria falsa. Boccole nuove, e poi un pomeriggio per rimetterli d'accordo."
+costo = 58
+cambia = ["motore.resa * 0.955", "motore.ritardo_gas_s * 1.25"]
+
+[[difetto]]
+id = "mozzi"
+nome = "DENTI DEI MOZZI LIMATI"
+zona = "prova"
+segno = "Passando dal gas al freno si sente un colpo secco dietro, come una noce. Uno per ogni ripensamento."
+testo = "Le scanalature che tengono le ruote a raggi sono a punta di matita. Mozzi e cerchi, sempre in coppia."
+costo = 96
+cambia = ["trasmissione.rendimento * 0.96", "gomme.rotolamento * 1.08"]
+
+[[difetto]]
+id = "leve"
+nome = "ARMSTRONG SENZA OLIO"
+zona = "fuori"
+segno = "Si preme forte sul parafango e si lascia: il muso fa su e giù tre volte prima di accettare la situazione."
+testo = "Gli ammortizzatori a leva si sono svuotati dalle guarnizioni. Si cambiano a scatola intera, quattro bulloni l'uno."
+costo = 64
+cambia = ["sospensioni_ant.estensione_ns_m * 0.60", "sospensioni_ant.compressione_ns_m * 0.70", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "testa"
+nome = "GUARNIZIONE SFIATATA"
+zona = "cofano"
+segno = "Fra il terzo e il quarto cilindro c'è una riga di fuliggine umida, e togliendo il tappo l'acqua sa di uovo."
+testo = "La testa è lunga e i dadi vanno ripresi in ordine. Nessuno li ha ripresi: si spiana e si richiude con calma."
+costo = 82
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.93", "liquidi.radiatore * 0.82"]
+
+[[difetto]]
+id = "staffe"
+nome = "TUBI SCHIACCIATI"
+zona = "sotto"
+segno = "Guardando da dietro con la guancia a terra, i due terminali non sono più tondi: sono sorrisi."
+testo = "Ogni dosso ha lasciato la firma sullo scarico. Fuori tutto, marmitte nuove e staffe un dito più corte."
+costo = 38
+cambia = ["motore.resa * 0.95"]
+
+# ================================================================= normali
+[[normale]]
+zona = "dentro"
+segno = "Dopo venti minuti il fianco del tunnel scotta, e la suola destra lascia l'impronta sulla moquette."
+testo = "Lo scarico passa lì accanto e l'aria calda del radiatore non sa dove andare. Uscivano così, tutte."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra la marmitta e l'asfalto ci sta un pacchetto di sigarette, di taglio."
+testo = "Undici centimetri scarsi, di progetto. La casa la rialzò soltanto due anni dopo, quando ormai tutti avevano imparato."
+
+[[normale]]
+zona = "cofano"
+segno = "Sotto il motore c'è un cartone con tre macchie tonde, una nera e due marroni."
+testo = "Il sei cilindri trasuda dai coperchi delle aste e dal paraolio dietro. Finché le macchie restano tre, è in salute."
+
+[[normale]]
+zona = "fuori"
+segno = "Le due mezze porte hanno solo una feritoia di plastica che scorre, e nessuna manovella."
+testo = "Questa è la quattro posti con i laterali mobili. I vetri che scendono arrivarono con il modello dell'agosto '62."
+
+[[normale]]
+zona = "prova"
+segno = "Entrando in curva tira dritta; togliendo il gas si gira tutta insieme, come se avesse sentito il suo nome."
+testo = "Motore pesante davanti e ponte rigido con poca corsa dietro. Si guida con il pedale destro, e ci si prende gusto."
+
+[[normale]]
+zona = "prova"
+segno = "In prima, partendo, fischia come un bollitore, e per rimetterla in marcia protesta."
+testo = "La prima non è sincronizzata e ha i denti quasi dritti. Si inserisce da fermi, oppure con molta diplomazia."
+
+[[normale]]
+zona = "fuori"
+segno = "Lungo la giunta fra parafango e scocca la vernice ha una fila di bollicine, fitte come punti a macchina."
+testo = "Cofani d'alluminio contro lamiera d'acciaio: dove si toccano, si mangiano. Va carteggiato ogni due primavere."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla plancia manca la lancetta della corrente: c'è solo una lucina rossa accanto al contagiri."
+testo = "Gli Smiths sono quattro, e nessuno parla di ampere. Se la lucina resta accesa, parla lei."
+
+# ================================================================= annunci
+[[annuncio]]
+chi = "maestra"
+testo = "HEALEY 3000 celeste e avorio, tre carburatori, overdrive. Usata per andare a scuola. Vendo causa ginocchia."
+stato = [0.62, 0.88]
+storia = "Quarta elementare a Carpinteria. I bambini sanno tutti l'ordine di accensione, in rima."
+colore = "healey_blue"
+pezzi = { radiatore = "VENTOLA A SEI PALE" }
+
+[[annuncio]]
+chi = "aviere"
+testo = "AUSTIN-HEALEY '62, imbarcata a Southampton, mai pentito. Cambio base il 15. Prezzo da discutere, data no."
+stato = [0.45, 0.74]
+storia = "Comprata al cambio favorevole vicino a una pista inglese. Ha più timbri doganali che tagliandi."
+colore = "british_racing_green"
+pezzi = { accensione = "BOBINA SPORTIVA" }
+stile = { capote = "SU, TELA NERA" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "3000 preparata rally: Weber, piastra sotto, molle alte, quattro dischi. Fari da togliere il sonno. Solo contanti."
+stato = [0.52, 0.80]
+storia = "Due inverni sulla Sierra con il numero 77. Il navigatore ha chiesto il trasferimento."
+colore = "colorado_red"
+pezzi = { aspirazione = "TRE WEBER 45 DCOE", scarico = "LATERALE DA RALLY", assetto = "MOLLE DA RALLY", sotto = "PIASTRA SOTTO LA COPPA", freni = "QUATTRO DISCHI" }
+stile = { cinghie = "ROSSE DA RALLY", muso = "BIANCO" }
+prezzo = 2150
+
+[[annuncio]]
+chi = "meccanico"
+testo = "HEALEY con otto cilindri Ford. Fatto bene, saldato meglio. La differenza la spiego solo guidando."
+stato = [0.48, 0.76]
+storia = "Il motore di prima regge un angolo della tettoia, in officina. Dice che finalmente serve a qualcosa."
+colore = "black"
+pezzi = { monoblocco = "289 FORD, 225 CAVALLI", cambio = "TOP LOADER FORD", radiatore = "SFOGHI E AMIANTO" }
+stile = { sotto_piega = "TINTA UNICA" }
+prezzo = 1950
+
+[[annuncio]]
+chi = "vedova"
+testo = "Vendo l'inglese di mio marito. Lui diceva che era quasi pronta. Lo ha detto per quattro anni. Garage da liberare."
+stato = [0.24, 0.52]
+storia = "Ferma dal '65 sotto un lenzuolo a fiori. Nel cassetto ci sono ottantuno scontrini, e un anello di tenuta."
+colore = "florida_green"
+
+[[annuncio]]
+chi = "demolitore"
+testo = "AUSTIN HEALEY 6 cil. Ha preso un cordolo, il cordolo ha preso lei. Porte da tenere con lo spago. Come vista."
+stato = [0.08, 0.30]
+storia = "È arrivata sul carro con la coppa in una borsa a parte. La borsa è compresa."
+colore = "primer_ossido"

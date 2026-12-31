@@ -1,0 +1,153 @@
+# Pontiac GTO The Judge 1969. Fascia: grado B e C (3.493 dollari di base e 4.439 come provata: A, Car Life, marzo 1969; progetto del parco). Ha pochi mesi: usata, nel 1969, vuol dire quasi sempre rate non pagate.
+# Difetti e stranezze: grado C, salvo la lancetta al rovescio, le punte dell'alettone, le secondarie in ritardo, le ruote dietro che si bloccano (A, Car Life, marzo 1969), la panca e le ruote
+# senza anello (A, Hot Rod, dicembre 1968), il blocchetto sul piantone (A, Motor Trend, gennaio 1969). I denti di nylon della distribuzione e i longheroni posteriori vengono dal progetto del parco (B, C).
+versione = 1
+fascia = [2900, 3600]
+rarita = 3
+km = [2000, 17000]
+
+[[difetto]]
+id = "denti_nylon"
+nome = "INGRANAGGIO SDENTATO"
+zona = "cofano"
+segno = "Girando l'albero avanti e indietro con la chiave, lo spinterogeno resta fermo per una dozzina di gradi."
+testo = "La corona della camma ha i denti di nylon sull'alluminio, per il silenzio. Quando si sbriciolano, la fase va per conto suo."
+costo = 75
+cambia = ["motore.potenza_hp * 0.93", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "longheroni"
+nome = "LONGHERONI ARRUGGINITI"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Dietro le ruote, sopra il ponte, il cacciavite appoggiato di punta affonda e ne esce una polvere rossa e umida."
+testo = "Il telaio a scatola raccoglie sabbia e salmastro e non ha un buco per lasciarli uscire. I bracci si attaccano proprio lì."
+costo = 130
+cambia = ["sospensioni_post.antiaffondamento * 0.80", "sospensioni_post.sterzata_rollio * 1.40", "gomme.coda * 0.96"]
+
+[[difetto]]
+id = "gomma_muso"
+nome = "ENDURA CREPATA"
+zona = "fuori"
+segno = "Sul naso la vernice fa una ragnatela sottile, e l'arancio davanti è mezzo tono più chiaro di quello delle porte."
+testo = "Lo hanno riverniciato senza l'additivo elastico: la gomma si piega, la vernice no. Si toglie tutto e si rifà."
+costo = 85
+
+[[difetto]]
+id = "baule_storto"
+nome = "CERNIERE DEL BAULE"
+zona = "fuori"
+segno = "Aperto e lasciato andare, il cofano dietro scende da solo e la lama rimane un dito più bassa a sinistra."
+testo = "L'ala pesa, e qualcuno ha rimesso le barre di torsione delle GTO senz'ala. In velocità sbanda l'aria e bagna le valigie."
+costo = 38
+cambia = ["aerodinamica.portanza_post + 0.09", "aerodinamica.cx * 1.04"]
+
+[[difetto]]
+id = "vaschetta_vuota"
+nome = "TAPPI CHE TRASUDANO"
+zona = "prova"
+segno = "Dopo una notte ferma vuole venti secondi di motorino, e a fondo in terza dà due strattoni e riprende."
+testo = "Sotto il Quadrajet due tappini di piombo perdono goccia a goccia: la vaschetta si vuota da ferma e non si riempie in corsa."
+costo = 28
+cambia = ["motore.potenza_hp * 0.94", "motore.ritardo_gas_s * 1.40"]
+
+[[difetto]]
+id = "snodo_leva"
+nome = "BOCCOLE DELLA HURST"
+zona = "dentro"
+segno = "In folle la T d'alluminio disegna un cerchio grande come un piattino, e tornando dalla terza cerca la prima."
+testo = "I rinvii hanno mangiato le boccole di nylon. Si perde tempo a ogni cambiata, e una volta su venti anche la marcia."
+costo = 22
+cambia = ["trasmissione.tempo_cambiata_s * 1.25"]
+
+[[difetto]]
+id = "disco_finito"
+nome = "FRIZIONE BRUCIATA"
+zona = "prova"
+segno = "In quarta, a tavoletta in salita, il motore prende trecento giri e la strada non se ne accorge. Odore di castagne."
+testo = "Tre marce, quattro marce, sempre a ruote ferme: il disco è vetro. Va cambiato, e il volano ripassato."
+costo = 64
+cambia = ["trasmissione.frizione_nm * 0.55", "trasmissione.tempo_cambiata_s * 1.08"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote non hanno il bordo lucido che si vede sulle altre GTO parcheggiate accanto: finiscono in vernice grigia."
+testo = "Sulla Judge l'anello non c'è mai stato, di proposito. Non gliel'hanno rubato al supermercato."
+
+[[normale]]
+zona = "fuori"
+segno = "Il muso, preso a pugni, cede sotto le nocche e poi torna fuori piano, senza nemmeno un segno."
+testo = "È uretano verniciato sopra una struttura d'acciaio. Fa così da nuovo, e chi vende di solito ci si diverte."
+
+[[normale]]
+zona = "fuori"
+segno = "Il coperchio posteriore è pesantissimo da alzare, e in cima resta su con uno scatto da tagliola."
+testo = "Con l'alettone avvitato sopra, la fabbrica monta barre di torsione più robuste. Tagliola sì, guasto no."
+
+[[normale]]
+zona = "cofano"
+segno = "Un anello di spugna nera, unto, gira attorno al filtro e resta appiccicato alla lamiera quando si chiude."
+testo = "Sigilla la vasca contro le due prese: così il motore respira aria di fuori. Unto è unto, ma se è intero lavora."
+
+[[normale]]
+zona = "sotto"
+segno = "Fra il cambio e il pavimento c'è una linguetta di gomma bagnata, e dopo la pioggia ne scende un filo d'acqua."
+testo = "Le prese sul cofano sono aperte e la vasca ha i suoi scolatoi: quella che gocciola è pioggia, non liquido di raffreddamento."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta della temperatura, da fredda, sta tutta in alto; scaldandosi, scende."
+testo = "Le lancette di acqua e olio lavorano al contrario, dalla fabbrica. Car Life ci ha messo una giornata ad abituarsi."
+
+[[normale]]
+zona = "dentro"
+segno = "Sulla plancia, dove c'era sempre stata la chiave, adesso c'è un tappo liscio. Il volante, da spenta, non gira."
+testo = "Dal '69 il blocchetto sta sul piantone e chiude anche lo sterzo. Vale per tutte le General Motors, o quasi."
+
+[[normale]]
+zona = "prova"
+segno = "A gas spalancato non succede quasi niente per un secondo, poi il sedile spinge all'improvviso."
+testo = "Le due bocche grandi del Quadrajet aspettano che l'aria le chiami. Si può svegliarle, ma non sono malate."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "GTO THE JUDGE, arancio, quattro marce, Ram Air. Restituita dopo due rate. Il primo che viene con un anticipo la porta via."
+stato = [0.86, 0.98]
+storia = "Milleottocento miglia e un proprietario di diciannove anni. L'assicurazione costava più della rata."
+colore = "rosso_carousel"
+
+[[annuncio]]
+chi = "padre"
+testo = "PONTIAC con alettone, di mio figlio, che parte militare. Il rumore è normale. Le strisce le ha volute lui."
+stato = [0.70, 0.90]
+storia = "Un'estate sola, tutte le sere lo stesso viale. Il padre ha contato le chiamate dei vicini: undici."
+colore = "rosso_carousel"
+pezzi = { scarico = "MARMITTE DA CONCERTO", differenziale = "SAFE-T-TRACK 1969" }
+stile = { fascia = "RIGA ROSSA", specchietto = "DADI ROSSI" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "JUDGE preparata: luci tonde, 041, ponte 3,90. Mai persa una finale, persa la patente. Scambio con furgone."
+stato = [0.55, 0.80]
+storia = "Diciassette passate a Irwindale annotate sul parasole, con la temperatura dell'aria e il nome di chi teneva il cronometro."
+colore = "nero_starlight"
+pezzi = { testate = "LUCI TONDE DELLA IV", camme = "041 DELLA IV", ponte = "3,90", differenziale = "MOLLE RADDOPPIATE", gomme = "M&H DA NOVE POLLICI" }
+stile = { strisce = "TRE GRIGI", cerchi = "CARBONE" }
+
+[[annuncio]]
+chi = "dottore"
+testo = "Pontiac GTO verde, automatica, vetri azzurrati, tetto in vinile. Vendo: i pazienti in sala d'attesa la sentono arrivare."
+stato = [0.82, 0.96]
+storia = "Ordinata per catalogo, spuntando le caselle con la stilografica. La casella dell'alettone l'ha spuntata la figlia."
+colore = "verde_verdoro"
+pezzi = { cambio = "TURBO 400", ponte = "3,23", assetto = "RIDE AND HANDLING", ruote = "ANELLI LUCIDI" }
+stile = { strisce = "OLIVA, BIANCO, GIALLO", tetto = "CORDOVA NERO", vetri = "SOFT-RAY" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "JUDGE '69 con botta dietro. Davanti nemmeno un graffio, è di gomma. Quattro ruote, tre strisce, un motore. Contanti."
+stato = [0.18, 0.42]
+storia = "Tamponata al semaforo da un camion del latte. L'ala è finita nel cassone, intera, e ci è rimasta fino a Fresno."
+colore = "grigio_primer"
+pezzi = { cambio = "TRE MARCE HURST" }
+stile = { strisce = "SCOLLATE" }

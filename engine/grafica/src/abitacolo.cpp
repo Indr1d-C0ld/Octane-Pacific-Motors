@@ -230,12 +230,16 @@ void Abitacolo::dipingi(const Carattere& piccolo, const Carattere& medio) {
     // il cielo dell'abitacolo: finta pelle a forellini, cucita a teli, più buia negli angoli
     const bool cielo = scoperta_ && !capote_su_;   // a capote giù sopra il parabrezza non c'è niente: si vede fuori
     if (cielo) std::fill(maschera_.begin(), maschera_.end(), std::uint8_t{0});
-    else if (scoperta_)                            // la tela vista da sotto, con le centine di legno
+    else if (scoperta_) {                          // la tela vista da sotto, con le centine di legno: del colore di cui è fatta
+        static const std::map<std::string, Tinta> TELE{{"sabbia", {PAGLIA, 2.2f}}, {"nera", {ASFALTO, 1.4f}}, {"bianca", {NEUTRO, 7.6f}}, {"crema", {LUCI, 11.4f}}, {"azzurra", {VETRO, 6.8f}}, {"blu", {MARE, 0.8f}}, {"vino", {TERRA, 0.8f}}, {"rossa", {LUCI, 1.4f}},
+                                                       {"tabacco", {TERRA, 3.8f}}, {"turchese", {CIPRESSO, 4.8f}}, {"verde", {VERDE, 3.6f}}, {"arancio", {TERRA, 6.4f}}, {"gialla", {PAGLIA, 6.6f}}, {"oro", {PAGLIA, 4.8f}}};
+        const Tinta tela = TELE.at(tela_);
         mano.area(0, 0, W, H, [&](int x, int y, Punto2 p) {
             const float arco = p.y + 0.00006f * (p.x - 480) * (p.x - 480), legno = std::fmod(arco + 8, 34.0f), luce = std::max(0.0f, 1.0f - std::hypot((p.x - 520) / 620, p.y / 420));
             if (legno < 7) return mano.punto(x, y, {TERRA, legno < 1.2f ? 9.0f : legno > 5.8f ? 2.0f : 5.5f});
-            mano.punto(x, y, {PAGLIA, std::clamp(2.2f + 3.6f * luce + ((x + y) % 4 == 0 ? 0.8f : 0.0f) - (legno < 11 ? 1.4f : 0.0f), 0.0f, 15.0f)});
+            mano.punto(x, y, {tela.rampa, std::clamp(tela.tono + 3.6f * luce + ((x + y) % 4 == 0 ? 0.8f : 0.0f) - (legno < 11 ? 1.4f : 0.0f), 0.0f, tela.rampa == LUCI ? 14.0f : 15.0f)});
         });
+    }
     else mano.area(0, 0, W, H, [&](int x, int y, Punto2 p) {
         const float luce = std::max(0.0f, 1.0f - std::hypot((p.x - 520) / 560, p.y / 420)), telo = std::fmod(p.x + 60 + (p.x - 480) * p.y * 0.0006f, 120.0f);
         const bool foro = y % 6 == 2 && (x + (y / 6 % 2) * 3) % 6 == 1;
@@ -419,7 +423,7 @@ bool Abitacolo::arredo_noto(const std::string& voce, const std::string& valore) 
         {"corona", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}}, {"razze_materia", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}},
         {"razze", {"2", "3", "4", "5"}}, {"fori", {"0", "1", "2", "3"}}, {"schiaccia", {"0", "1"}}, {"clacson", {"si", "no"}}, {"plancia", {"nero", "vernice", "legno", "alluminio", "trapuntato", "trapuntato_bianco", "trapuntato_rosso", "pelle", "bianco"}},
         {"gruppo", {"nero", "vernice", "legno", "alluminio", "bianco", "pelle"}}, {"pomello", {"bianco", "otto", "teschio", "traversa", "pistola", "cromo", "legno", "teak", "rosso", "avorio"}},
-        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}, {"capote", {"su"}}, {"tetto", {"tagliato"}}};
+        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}, {"capote", {"su"}}, {"tela", {"sabbia", "nera", "bianca", "crema", "azzurra", "blu", "vino", "rossa", "tabacco", "turchese", "verde", "arancio", "gialla", "oro"}}, {"tetto", {"tagliato"}}};
     const auto q = NOTI.find(voce);
     return q != NOTI.end() && std::find(q->second.begin(), q->second.end(), valore) != q->second.end();
 }
@@ -576,7 +580,9 @@ void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, T
         const int m = l.marcia;
         const float col = l.automatico ? 0.0f : m <= 0 ? (m == 0 ? 0.0f : -1.0f) : static_cast<float>((m - 1) / 2) - 0.5f, rig = l.automatico ? static_cast<float>(m) * 0.5f - 1.0f : m == 0 ? 0.0f : m < 0 || m % 2 == 1 ? -1.0f : 1.0f;
         const float kx = leva_.x + 15 * col, ky = leva_.y + 10 * rig;
-        mano.tondino({{leva_.x + 12, 548}, {mescola(leva_.x + 12, kx, 0.55f), mescola(540.0f, ky, 0.5f)}, {kx, ky}}, 4, false, "cromo");
+        const bool corta = leva_da_.x > 0;   // il bastoncino che esce dalla plancia
+        if (corta) mano.tondino({leva_da_, {kx, ky}}, 2.6f, false, "cromo");
+        else mano.tondino({{leva_.x + 12, 548}, {mescola(leva_.x + 12, kx, 0.55f), mescola(540.0f, ky, 0.5f)}, {kx, ky}}, 4, false, "cromo");
         const std::string segno = l.automatico ? "D" : m < 0 ? "R" : m == 0 ? "N" : std::to_string(m);
         const auto tondo_pieno = [&](float x0, float y0, float g, Tinta c) { mano.area(x0 - g - 1, y0 - g - 1, x0 + g + 1, y0 + g + 1, [&](int x, int y, Punto2 p) { if (std::hypot(p.x - x0, p.y - y0) < g) mano.punto(x, y, c); }); };
         if (pomello_ == "otto") {                 // la palla da biliardo
@@ -593,6 +599,8 @@ void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, T
         } else if (pomello_ == "pistola") {       // l'impugnatura di legno delle Mopar
             mano.tondino({{kx + 3, ky + 16}, {kx + 1, ky + 4}, {kx - 3, ky - 14}}, 9, false, "legno"), mano.tondino({{kx - 9, ky - 21}, {kx + 7, ky - 19}}, 5, false, "cromo");
             for (const float d : {-6.0f, 1.0f, 8.0f}) tondo_pieno(kx + 1, ky + d, 1.7f, {CROMO, 14.0f});
+        } else if (corta) {                       // troppo piccolo per la lettera: la dice la piastra
+            mano.sfera(kx, ky, 8, pomello_ == "bianco" ? "nero" : pomello_);
         } else {
             mano.sfera(kx, ky, 13, pomello_ == "bianco" ? "nero" : pomello_);
             if (pomello_ != "cromo") tondo_pieno(kx, ky, 6.2f, {NEUTRO, 15.0f});

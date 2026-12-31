@@ -1038,7 +1038,7 @@ note = "In gioco con 1648 kg, il peso della prova. I 14,35 s a 101,58 attribuiti
 id = "pontiac_gto_judge_1969"
 nome = "PONTIAC GTO THE JUDGE 1969"
 anno = 1969
-allestimento = "400 Ram Air III da 366 hp, 4 marce, ponte 3,55"
+allestimento = "400 Ram Air III da 366 hp, Muncie M20 a 4 marce, ponte 3,55, dischi davanti, contagiri sul cofano"
 classe = "muscle"
 carattere = "La GTO in costume da circo: media pesante e ben educata, coppia piena a tutti i regimi, un po' molle sulle curve strette."
 
@@ -1063,20 +1063,21 @@ trazione = "posteriore"
 [auto.misure]
 massa_lb = 3700
 passo_in = 112.0
-lunghezza_in = 201.2
+lunghezza_in = 201.5
 larghezza_in = 75.8
 altezza_in = 52.3
 carreggiata_ant_in = 61.0
 carreggiata_post_in = 60.0
 gomme = "G70-14"
-freni = "tamburi 9,5 in; dischi anteriori a richiesta"
+freni = "dischi davanti (a richiesta), tamburi dietro"
 sospensioni = "molle elicoidali sulle quattro, assale rigido con quattro bracci"
 
 [auto.prove]
-da_0_a_60_s = 6.6
-quarto_miglio_s = 14.53
-quarto_miglio_mph = 99.7
-prova_di = "Car Life, GTO 400 Ram Air 4 marce, 1969"
+da_0_a_60_s = 7.2
+quarto_miglio_s = 14.9
+quarto_miglio_mph = 98.3
+prova_di = "Motor Trend, gennaio 1969, GTO 350 hp M20 3,55; massima da Car Life, marzo 1969, Judge Ram Air IV"
+massima_mph = 124
 
 [auto.mercato]
 prezzo_nuovo_usd = 3161
@@ -1125,7 +1126,7 @@ testo = "Vincere davanti al drive-in cinque sfide di fila senza perdere un libre
 tecnica = "C"
 prove = "B"
 link = ["https://auto.howstuffworks.com/1969-pontiac-gto-judge.htm", "https://www.motorious.com/articles/news/1969-pontiac-gto-judge-still-rules-the-streets-in-san-diego", "https://musclecarsillustrated.com/pontiac-gto-judge-1969-1970-1971/"]
-note = "La prova è su una GTO Ram Air non Judge; per la Judge le fonti vanno da 13,88 a 14,77 s. Peso, misure, rapporti e listino (GTO più pacchetto) a memoria."
+note = "In gioco con 1678 kg. Nessuna prova letta riguarda proprio Ram Air III, M20 e 3,55: il confronto usa tre GTO del 1969 vicine. Judge Ram Air IV, Car Life marzo 1969: 6,2 s e 14,45 a 97,8. Judge Ram Air III con il 3,90, Hot Rod dicembre 1968: 14,41 a 99,55. I 14,53 s a 99,7 mph dati prima non si ritrovano e non sono usati. Fari fissi: quelli a scomparsa erano a richiesta. Per la Judge le fonti in rete vanno da 13,88 a 14,77 s. Rapporti e listino a memoria."
 
 [[auto]]
 id = "dodge_super_bee_1969"

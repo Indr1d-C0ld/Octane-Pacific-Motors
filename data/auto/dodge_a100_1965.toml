@@ -1,0 +1,140 @@
+[auto]
+nome = "A100 Pickup"
+marca = "Dodge"
+allestimento = "pick-up compatto a passo corto, cabina Custom a cinque finestrini: V8 273 da 174 hp lordi, LoadFlite a tre marce (il TorqueFlite degli autocarri), ponte 3,55"
+anno = 1965
+indice = 129
+
+[motore]
+sigla = "V8 273 LA"
+cilindrata_cc = 4482
+cilindri = 8
+compressione = 8.8
+potenza_hp = 174
+potenza_giri = 4000
+coppia_lbft = 246
+coppia_giri = 2000
+resa = 0.67
+inerzia_kgm2 = 0.22
+minimo_giri = 550
+massimo_giri = 4900
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.45, 1.45, 1.00]
+retromarcia = 2.20
+ponte = 3.55
+rendimento = 0.90
+tempo_cambiata_s = 0.50
+stallo_giri = 1750
+moltiplicazione = 2.2
+cambiate_giri = [4200, 4200]
+
+[telaio]
+massa_kg = 1430
+ripartizione_ant = 0.63
+passo_mm = 2286
+carreggiata_ant_mm = 1575
+carreggiata_post_mm = 1575
+baricentro_mm = 680
+lunghezza_mm = 4343
+larghezza_mm = 1996
+altezza_mm = 1930
+sbalzo_ant_mm = 1020
+
+[sospensioni_ant]
+schema = "rigido"
+molla_n_mm = 42
+compressione_ns_m = 1500
+estensione_ns_m = 3200
+corsa_mm = 85
+centro_rollio_mm = 330
+cedevolezza_gradi_kn = 0.20
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 31
+compressione_ns_m = 900
+estensione_ns_m = 1900
+corsa_mm = 110
+centro_rollio_mm = 400
+antiaffondamento = 0.40
+sterzata_rollio = 0.03
+
+[gomme]
+misura = "7.00-14"
+tipo = "tele incrociate da furgone"
+raggio_mm = 325
+carico_nominale_n = 5000
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 215
+massa_ruota_kg = 20
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.84
+ripartizione_ant = 0.66
+massa_ant_kg = 8
+massa_post_kg = 7
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.97
+portanza_ant = 0.08
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 24
+angolo_massimo_gradi = 33
+
+[liquidi]
+serbatoio_l = 79.5
+acqua_l = 17.0
+olio_minimo_bar = 1.2
+olio_valvola_bar = 4.0
+
+[fonti]
+motore = "B il 273 arriva sulla A100 con il model year 1965, l'anno dopo il lancio: https://macsmotorcitygarage.com/short-truck-long-story-the-1964-70-dodge-a100-compact-pickup/ e https://en.wikipedia.org/wiki/Dodge_A100 . V8 e automatico insieme: una A100 del 1965 con il 273 e l'automatico passata da Mecum (classic.com, letta nel riassunto di una ricerca) e una del 1966 su https://classiccars.com/listings/view/1566789/1966-dodge-a100-for-sale-in-cadillac-michigan-49601"
+"motore.cilindrata_cc" = "C lo stesso valore del 273 nell'officina della Valiant del 1963; alesaggio 3,625 e corsa 3,31 pollici danno 4.479"
+"motore.compressione" = "B 8,8 a uno, il 273 a due bocche del 1964: https://macsmotorcitygarage.com/the-start-of-something-big-the-chrysler-273-v8/"
+"motore.potenza_hp" = "B 174 hp lordi SAE sui Dodge compatti da lavoro: volantino Dodge del 1965 sul V8, descritto dal venditore su autopaper.com (letto nel riassunto di una ricerca, non il volantino). Le enciclopedie ripetono i 180 delle automobili; il ramo autocarri dichiarava meno anche per il 318, 210 invece di 230 (B, motales.com)"
+"motore.potenza_giri" = "C a memoria, da 3.900 a 4.000; sulle automobili 180 a 4.200"
+"motore.coppia_lbft" = "C a memoria e dal progetto del parco, 246 a 2.000; nessuna fonte ritrovata. Sulle automobili 260 a 1.600"
+"motore.coppia_giri" = "C come la coppia"
+"motore.resa" = "C non tarata qui: è la stessa del 273 a due bocche nell'officina della Valiant del 1963, tarata sulle prove di Motor Trend e Car and Driver, marzo 1964"
+"motore.inerzia_kgm2" = "C stima, come il 273 della Valiant"
+"motore.minimo_giri" = "C stima, con il cambio in folle"
+"motore.massimo_giri" = "C stima: due bocche, camma tranquilla e un'aria che arriva da sotto un coperchio; sulla Valiant 5.200"
+trasmissione = "B automatico a tre marce a richiesta, chiamato LoadFlite negli autocarri: https://carsforsale.com/car-reviews/retro-review-dodge-a100-van . 2,45 / 1,45 / 1 e retromarcia 2,20 del TorqueFlite (A sulle altre schede Chrysler)"
+"trasmissione.ponte" = "C 3,55 dal progetto del parco, uno dei rapporti del ponte da 8 pollici e 3/4 (B i rapporti e il ponte, dodgecoronet.com e i cataloghi di ricambi); quale montasse la fabbrica con V8 e automatico non l'ho trovato"
+"trasmissione.rendimento" = "C come la Fury del 1962, stesso cambio"
+"trasmissione.tempo_cambiata_s" = "C come la Fury"
+"trasmissione.stallo_giri" = "C stima, dai 1.800 della Fury 318 e dalla radice della coppia, con un convertitore più piccolo"
+"trasmissione.moltiplicazione" = "C come la Fury"
+"trasmissione.cambiate_giri" = "C stima: appena sopra il regime di potenza"
+telaio = "B passo 90, lunghezza 171 e larghezza 78,6 pollici: https://en.wikipedia.org/wiki/Dodge_A100 . Mac's Motor City Garage scrive 167 pollici, senza paraurti: la fotografia di fianco sta con 171"
+"telaio.massa_kg" = "C ricavata: 2.910 libbre di spedizione il pick-up a sei cilindri del 1968 (B, oldride.com, letta nel riassunto di una ricerca), più circa 60 per il V8, 40 per l'automatico e 140 di benzina, acqua e olio: 3.150 libbre. Controprova: una A100 con il 440 e il ponte Dana ne pesa circa 3.200 (B, https://www.streetmusclemag.com/?p=32051)"
+"telaio.ripartizione_ant" = "C conto dei pesi pezzo per pezzo, nessuna pesata trovata: vuota circa 62% davanti, 66 con due persone, che siedono sopra l'asse. Il collaudo mette le persone a metà passo: 0,63 tiene insieme le due cose e lascia posto ai motori più pesanti, perché il gioco non accetta più di 0,65"
+"telaio.carreggiata_ant_mm" = "C 62 pollici, dal progetto del parco; le fotografie di fronte sono d'accordo a occhio"
+"telaio.carreggiata_post_mm" = "C come quella davanti"
+"telaio.altezza_mm" = "C misurata sulla fotografia di fianco di un furgone A100 (Wikimedia Commons, 2015), scala presa dal passo: 76 pollici"
+"telaio.baricentro_mm" = "C stima, il 35% dell'altezza: motore e ponti in basso, cabina di sola lamiera e vetro"
+"telaio.sbalzo_ant_mm" = "C misurato sulla stessa fotografia, paraurti compreso"
+sospensioni_ant = "C numeri stimati: molle per 700 chili a ruote ferme davanti, smorzamento circa 0,3 del critico. B lo schema, assale a trave e balestre, come tutti i furgoni a guida avanzata dell'epoca"
+sospensioni_post = "C numeri stimati: balestre da carico, dure a cassone vuoto, smorzamento circa 0,3 del critico"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta"
+"gomme.misura" = "C dal progetto del parco: la misura da furgone di quegli anni; la targhetta della A100 non l'ho trovata"
+"gomme.raggio_mm" = "C stima sotto carico; sulla fotografia di fianco il raggio libero è di circa 338 mm"
+freni = "C stime. B quattro tamburi autoregistranti, dai cataloghi di ricambi del 1965; le guarnizioni da 10 pollici sono del progetto del parco"
+"freni.ripartizione_ant" = "C stima, più in avanti dei 60 comuni perché il carico sta davanti; vuoto, dietro bloccherebbe lo stesso per primo"
+aerodinamica = "C area 0,77 per larghezza per altezza, come la 3100, l'altro pick-up. Cx e portanze stimati: muso piatto, angoli tondi e un cassone aperto"
+sterzo = "C stime: scatola senza servo e volante da furgone; l'angolo viene dal passo corto"
+liquidi = "C a memoria e stime: 21 galloni; l'acqua del 273 più i tubi lunghi di un radiatore che sta davanti ai piedi. Olio come le altre Chrysler con la serie A"
+prove = "C nessuna prova d'epoca trovata di una A100 con il V8, quindi nessuna sezione [prove]. I tempi che un catalogo di ricambi dà in rete (0-60 fra 10 e 12 s, quarto fra 17 e 19) sono dichiarati stime dal catalogo stesso"

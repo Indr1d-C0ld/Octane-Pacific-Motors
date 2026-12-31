@@ -16,7 +16,7 @@ namespace octane {
 
 class Abitacolo {
 public:
-    // `arredo` è quello che chi guida ha cambiato: corona, razze_materia, razze, fori, schiaccia, clacson, plancia, gruppo, pomello, dadi, statuina, capote
+    // `arredo` è quello che chi guida ha cambiato: corona, razze_materia, razze, fori, schiaccia, clacson, plancia, gruppo, pomello, dadi, statuina, capote, tela
     static Abitacolo carica(const std::string& percorso, const Carattere& piccolo, const Carattere& medio, const std::map<std::string, std::string>& arredo = {});   // lancia std::runtime_error
     static bool arredo_noto(const std::string& voce, const std::string& valore);
 
@@ -76,9 +76,10 @@ private:
     float razze_giro_ = 0;                      // rad
     float volante_schiaccia_ = 0;               // 0 tondo; 0,15 squadrato, più basso che largo del 15%
     Punto2 leva_{0, 0}, riduttore_{0, 0};       // la seconda è quella dei fuoristrada
+    Punto2 leva_da_{0, 0};                      // da dove esce, se non viene dal pavimento
     std::array<float, 3> esterno_{0, 0, 0};     // specchietto sulla porta: x, y, raggio
     bool vernice_ = false;
-    std::string dadi_, pomello_ = "bianco", statuina_;   // appesi, in cima alla leva, sulla plancia; vuoto: niente
+    std::string dadi_, pomello_ = "bianco", statuina_, tela_ = "sabbia";   // appesi, in cima alla leva, sulla plancia; vuoto: niente
     bool clacson_ = false, specchio_in_piedi_ = false, scoperta_ = false, capote_su_ = false, manovella_ = true, porta_ = true;   // lo specchietto appeso al tetto, oppure in piedi sulla plancia
     const Carattere *piccolo_ = nullptr, *medio_ = nullptr;
     Tela strato_;

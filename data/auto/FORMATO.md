@@ -125,7 +125,7 @@ Il primo comando compila e lancia le prove; il secondo rifà le prove su strada 
 
 ## Che cosa torna e che cosa no
 
-Aggiornato al 31/12/2026, settanta schede.
+Aggiornato al 31/12/2026, settantasei schede.
 
 | Auto | 0–60 (s) | epoca | quarto di miglio (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|---|
@@ -199,6 +199,12 @@ Aggiornato al 31/12/2026, settanta schede.
 | Lincoln Continental Sedan 1961 | 12,4 | 12,4 | 18,6 | – | 76 | 75,5 | 115 | – |
 | Shelby Cobra 427 stradale 1966 | 5,2 | 4,5–5,3 | 13,3 | 12,8–13,8 | 109 | 106–109 | 147 | – |
 | Plymouth Road Runner 1969 | 7,2 | 7,1 | 15,2 | 15,0 | 95 | 96 | 121 | 114 |
+| Ford T-Bucket 1923, 239 del 1948 | 12,0 | – | 18,1 | – | 74 | – | 93 | – |
+| Packard Four Hundred 1955 | 12,7 | – | 19,1 | – | 73 | – | 109 | – |
+| Chevrolet Bel Air 1957 a iniezione | 7,6 | – | 16,0 | – | 90 | – | 129 | – |
+| Austin-Healey 3000 Mark II 1962 | 11,1 | 10,9–11,5 | 17,7 | – | 77 | – | 113 | 112–113 |
+| Dodge A100 Pickup 1965 | 12,4 | – | 18,6 | – | 72 | – | 92 | – |
+| Pontiac GTO The Judge 1969 | 7,0 | 6,2–7,2 | 15,0 | 14,4–14,9 | 98 | 98–100 | 129 | 124 |
 
 Tempi parziali, in secondi da fermo:
 
@@ -259,6 +265,10 @@ Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (
 - **Mustang con il 289 K.** Montato in officina, a 0,72 e con il ponte 3,89 torna entro il 9% sui tempi di *Car Life* (0–60 in 8,0 s contro 8,3, 0–100 in 20,6 contro 22,5), ma esce dal quarto a 91 miglia/h contro 85. L'auto della rivista aveva la frizione difettosa.
 - **Corvette 1968, tempi parziali.** Sono di una sorella scoperta con il ponte 3,55 invece di 3,70: a 50 miglia/h la nostra è mezzo secondo più svelta, a 30 è pari e a 90 due decimi più lenta.
 - **Charger 1966, velocità massima.** Esce più alta del 7% di quella pubblicata.
+- **Judge.** Nessuna prova letta ha insieme Ram Air III, cambio M20 e ponte 3,55: l'intervallo viene da tre GTO del 1969 (*Hot Rod* 12/1968, *Motor Trend* 1/1969, *Car Life* 3/1969). Rifatte a parte con la stessa `resa`, 0,83, la Ram Air IV impiega 6,8 s contro 6,2 da 0 a 60, quella con il ponte 3,90 14,9 s contro 14,41 sul quarto. I 124 di massima sembrano calcolati: con il 3,55 cadono sui 5.800 giri.
+- **Bel Air a iniezione.** Nessuna prova d'epoca. Con la stessa `resa` della Corvette 1961, 0,80, si sono simulate due sorelle: la quattro porte da 270 cavalli di *Motor Trend* 1/1957 (17,3 s contro 17,5, uscita più alta del 10%) e la Corvette da 283 di *Sports Cars Illustrated* 6/1957 (14,9 s contro 14,2, uscita più alta del 4%, massima dell'8%).
+- **Packard, A100 e T-Bucket.** Nessuna prova d'epoca con la fonte. La Clipper Custom da 245 cavalli di *Motor Life* 7/1955, simulata a parte, torna entro il 5% su 0–60, quarto e massima. Dell'A100 V8 i 174 cavalli vengono da un volantino descritto da un venditore; della T-Bucket il peso viene dalle pesate dei proprietari e la coppia del 239 non ha una fonte.
+- **Healey.** `resa` 0,80, comune e non tarata. *The Motor* 26/7/1961 è letto su Wikipedia. L'overdrive, 0,822, agisce solo in quarta; quella vera lo aveva anche in terza, e si rimette in officina.
 - **Road Runner, i primi metri e lo 0–60.** È la più lenta di tutte a 30 miglia/h: nove decimi dopo la rivista, che la provò nella versione del 1968. Le gomme F70 la fermano, poi recupera. Il recupero dipende però dal fuorigiri, stimato a 5.700: cambiando a 5.400, come la rivista, le 60 arrivano in 7,7 s. La massima pubblicata, 114, è quella vista sullo strumento durante la prova. I 14,35 s a 101,58 attribuiti a *Motor Trend* non si ritrovano e chiederebbero al volano tutti i cavalli lordi.
 - **Cobra 427.** La scheda è di una delle ultime stradali, 410 cavalli e un quadricorpo. I 4,3 s e i 12,2 a 118 miglia/h che si leggono dappertutto sono di una versione da corsa. Le due prove della stradale vengono da una raccolta senza numero di pagina (grado C), come il peso.
 - **Continental.** `resa` 0,60, il minimo ammesso, è tarata sulla velocità d'uscita della berlina del 1962 (*Motor Trend* 5/1962). Il quarto in 19,7 s della stessa prova è escluso: con i suoi parziali l'auto avrebbe percorso 417 metri. La frenata, 204 piedi da 60 miglia/h, è tarata sui 205 della rivista.

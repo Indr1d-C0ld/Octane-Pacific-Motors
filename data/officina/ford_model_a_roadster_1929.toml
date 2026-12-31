@@ -436,9 +436,9 @@ gradi = 40
 scelte = [
   { nome = "GIÙ, DA SERENO", testo = "Ripiegata dietro ai sedili come una coperta da picnic. Senza vetri ai lati, chiuderla serve soprattutto a farsi compagnia." },
   { nome = "SU, TELA DI CASA", prezzo = 5, testo = "Due galletti e le stecche che schioccano. Il sole resta fuori, la pioggia entra dai fianchi e chiede permesso.", arredo = { capote = "su" } },
-  { nome = "SU, TELA DA TENDA", prezzo = 24, testo = "Verde militare, dal surplus di Port Hueneme. Sull'orlo c'è ancora stampigliato il numero di un reggimento.", veste = { tetto = [86, 92, 62] }, arredo = { capote = "su" } },
-  { nome = "SU, GOMMATA NERA", prezzo = 32, testo = "Tela gommata, cucita stretta. Ad agosto la cassa diventa un forno a legna con il volante.", veste = { tetto = [36, 36, 40] }, arredo = { capote = "su" } },
-  { nome = "SU, IMBOTTITA CHIARA", prezzo = 165, testo = "Ovatta, stoffa bianca e non si piega più: o la lasci in garage o te la tieni. Abbassa la fronte dell'auto e alza la tua.", veste = { tetto = [234, 228, 214] }, arredo = { capote = "su" } },
+  { nome = "SU, TELA DA TENDA", prezzo = 24, testo = "Verde militare, dal surplus di Port Hueneme. Sull'orlo c'è ancora stampigliato il numero di un reggimento.", veste = { tetto = [86, 92, 62] }, arredo = { capote = "su", tela = "verde" } },
+  { nome = "SU, GOMMATA NERA", prezzo = 32, testo = "Tela gommata, cucita stretta. Ad agosto la cassa diventa un forno a legna con il volante.", veste = { tetto = [36, 36, 40] }, arredo = { capote = "su", tela = "nera" } },
+  { nome = "SU, IMBOTTITA CHIARA", prezzo = 165, testo = "Ovatta, stoffa bianca e non si piega più: o la lasci in garage o te la tieni. Abbassa la fronte dell'auto e alza la tua.", veste = { tetto = [234, 228, 214] }, arredo = { capote = "su", tela = "crema" } },
 ]
 
 [[stile]]

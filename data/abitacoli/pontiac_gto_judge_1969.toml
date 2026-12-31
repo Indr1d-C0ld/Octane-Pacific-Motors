@@ -1,0 +1,72 @@
+# Posto di guida della Pontiac GTO The Judge 1969. Misure in pixel della tela, 960 × 540.
+# Tre pozzi tondi uguali, affondati nella plancia imbottita davanti a chi guida; accanto la targhetta con la sigla, sotto l'aria e la radio. Leva Hurst a T, sulla panca, senza consolle.
+# Volante nero a tre razze, chiave sul piantone. Dalla fotografia dell'interno in Car Life, marzo 1969 (A). Il legno finto della fascia: Hot Rod, dicembre 1968 (A).
+# Il contagiri sul cofano si pagava 63 dollari ed era sull'auto di Car Life (A): scala fino a 8.000, rosso da 5.000. Si legge attraverso il parabrezza.
+# Nel gioco il pozzo di destra porta la lancetta dell'acqua e l'olio sta accanto alla radio: lì di serie c'erano le spie, le lancette si pagavano a parte. Misure a occhio: grado C.
+sguardo = [446, 210, 608]
+occhio = [0.10, 0.0, 0.08]
+esterno = [68, 302, 20]
+specchio = [684, 52, 192, 48]
+plancia = "nero"
+sopra = 354
+sotto = 476
+gruppo = [238, 370, 322, 98]
+gruppo_materia = "legno"
+cassetto = [762, 392, 178, 64]
+scritta = "GTO"
+radio = [604, 384, 128, 38]
+leva = [708, 488]
+pomello = "traversa"
+
+[volante]
+x = 400
+y = 528
+r = 174
+spessore = 12
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 0
+stemma = "PMD"
+
+[[vetro]]   # parabrezza
+punti = [[156, 42, 58], [1010, 34], [1010, 350], [204, 360, 28]]
+spessore = 7
+
+[[vetro]]   # finestrino intero: dal '69 la GTO non ha più il deflettore
+punti = [[10, 38, 10], [94, 94, 36], [134, 338, 26], [10, 426, 8]]
+spessore = 6
+
+[[strumento]]   # il contagiri sul cofano
+tipo = "giri"
+x = 470
+y = 314
+r = 27
+massimo = 8000
+
+[[strumento]]   # i tre pozzi
+tipo = "benzina"
+x = 314
+y = 418
+r = 37
+
+[[strumento]]
+tipo = "velocita"
+x = 399
+y = 418
+r = 37
+massimo = 140
+
+[[strumento]]
+tipo = "acqua"
+x = 484
+y = 418
+r = 37
+
+[[strumento]]   # sotto la radio
+tipo = "olio"
+x = 668
+y = 448
+r = 20
+incassato = true

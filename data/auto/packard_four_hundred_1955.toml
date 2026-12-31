@@ -1,0 +1,143 @@
+[auto]
+nome = "Four Hundred"
+marca = "Packard"
+allestimento = "hardtop due porte, V8 352 a quadricorpo, Twin Ultramatic con presa diretta bloccata, Torsion-Level con livellatore elettrico"
+anno = 1955
+indice = 126
+
+[motore]
+sigla = "V8 352 PACKARD"
+cilindrata_cc = 5766
+cilindri = 8
+compressione = 8.5
+potenza_hp = 260
+potenza_giri = 4600
+coppia_lbft = 355
+coppia_giri = 2600
+resa = 0.65
+inerzia_kgm2 = 0.31
+minimo_giri = 450
+massimo_giri = 5100
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [1.82, 1.00]
+retromarcia = 1.63
+ponte = 3.54
+rendimento = 0.91
+tempo_cambiata_s = 0.75
+stallo_giri = 1650
+moltiplicazione = 2.9
+cambiate_giri = [4300]
+
+[telaio]
+massa_kg = 2008
+ripartizione_ant = 0.535
+passo_mm = 3226
+carreggiata_ant_mm = 1524
+carreggiata_post_mm = 1547
+baricentro_mm = 600
+lunghezza_mm = 5550
+larghezza_mm = 1981
+altezza_mm = 1567
+sbalzo_ant_mm = 919
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 13.0
+barra_n_mm = 5.0
+compressione_ns_m = 950
+estensione_ns_m = 2300
+corsa_mm = 105
+centro_rollio_mm = 40
+antiaffondamento = 0.25
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 12.5
+barra_n_mm = 2.0
+compressione_ns_m = 850
+estensione_ns_m = 2050
+corsa_mm = 115
+centro_rollio_mm = 300
+antiaffondamento = 0.50
+sterzata_rollio = -0.02
+
+[gomme]
+misura = "8.00-15"
+tipo = "tele incrociate senza camera"
+raggio_mm = 357
+carico_nominale_n = 6600
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 195
+massa_ruota_kg = 25
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.82
+ripartizione_ant = 0.60
+massa_ant_kg = 12
+massa_post_kg = 12
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.51
+portanza_ant = 0.15
+portanza_post = 0.08
+
+[sterzo]
+rapporto = 30.9
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 25.6
+termostato_c = 77
+ebollizione_c = 118
+olio_minimo_bar = 0.7
+olio_valvola_bar = 3.4
+
+[fonti]
+motore = "A questionario AMA della Packard, 15/1/1955, modelli 5580 e 5587: 4,00 x 3,50 pollici, 352 pollici cubi, 8,5 a 1, 260 CV lordi a 4.600 giri e 355 libbre-piede fra 2.400 e 2.800, un Rochester 4GC, scarico doppio con risonatori di serie: https://over-drive-magazine.com/wp-content/uploads/2022/12/1955-Packard-AMA-1-24.pdf"
+"motore.cilindrata_cc" = "A da alesaggio e corsa: 351,9 pollici cubi"
+"motore.resa" = "C quella delle auto di lusso piene di accessori, tabella di FORMATO.md. Non tarata; provata su una sorella, vedi prove"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore"
+"motore.minimo_giri" = "A 425-475 giri, foglio AMA"
+"motore.massimo_giri" = "C stima: punterie idrauliche che pompano, non oltre i 5.100"
+trasmissione = "A Twin Ultramatic di serie: ridotta 1,82 e presa diretta, retromarcia 1,63, convertitore a quattro elementi da 2,9 a 1 con lo stallo a 1.650 giri, ponte 3,54: foglio AMA, pagine del cambio e del ponte. A richiesta 3,07, 3,23, 3,9 e 4,1. La scheda di Over-Drive scrive 2,542 per il convertitore (B), ma il questionario è firmato dalla casa"
+"trasmissione.rapporti" = "A foglio AMA. Il selettore aveva due posizioni D: col triangolo a sinistra (HIGH) si parte in presa diretta sul solo convertitore, col triangolo a destra (DRIVE) si parte in ridotta e il cambio sale da solo. Qui è DRIVE, quella delle partenze svelte"
+"trasmissione.rendimento" = "C stima, un punto sopra gli altri automatici: in presa diretta una frizione blocca il convertitore fra 15 e 55 miglia/h (A, foglio AMA) e lo slittamento sparisce. Il gioco non ha il blocco: resta il poco slittamento del convertitore"
+"trasmissione.tempo_cambiata_s" = "C stima: il passaggio dalla ridotta era famoso per essere lento"
+"trasmissione.cambiate_giri" = "C ricavata: la scalata forzata funziona sotto le 55 miglia/h (A, foglio AMA), che in ridotta sono circa 4.300 giri"
+telaio = "A passo 127 pollici, carreggiate 60,0 e 60,9, lunghezza 218,5, larghezza 78, altezza dell'hardtop 61,7, sbalzo davanti 36,2: foglio AMA, pagine delle dimensioni"
+"telaio.massa_kg" = "B 4.250 libbre di spedizione per la Four Hundred (https://automuseumonline.com/?p=8199; il foglio AMA ne dà 4.355 alla berlina, A) più la benzina e l'acqua dei litri dichiarati: 4.427 libbre"
+"telaio.ripartizione_ant" = "C stima: motore di ghisa davanti, coda lunga 55 pollici e due batterie di barre sotto il pavimento"
+"telaio.baricentro_mm" = "C stima: l'hardtop è alto 1,57 m, più della Dodge dello stesso anno"
+sospensioni_ant = "C rigidezze stimate su una frequenza di circa 0,85 hertz: la casa non le dichiara. Lo schema è del foglio AMA (A): bracci sovrapposti, barra antirollio e due barre di torsione lunghe 111 pollici che collegano ogni ruota davanti con la sua dietro"
+"sospensioni_ant.antiaffondamento" = "C stima. Le barre collegate annullano gran parte del beccheggio: il gioco non passa la forza da una ruota all'altra e lo rende con la geometria"
+sospensioni_post = "C rigidezze stimate; lo schema è del foglio AMA (A): ponte rigido su bracci di spinta, barra antirollio con due biellette, due barre corte da 51 pollici che un motorino elettrico torce per rimettere l'auto in piano"
+"sospensioni_post.antiaffondamento" = "C stima, come davanti"
+"sospensioni_post.sterzata_rollio" = "C stima: Motor Life, luglio 1955, sente l'auto serpeggiare sul dritto, e Motor Trend, dicembre 1955, p. 29, scrive che solo i bracci abbassati del 1956 la resero sottosterzante"
+gomme = "C coefficienti comuni alle tele incrociate"
+"gomme.misura" = "A 8.00 x 15 senza camera d'aria, cerchio da 6 pollici, 24 libbre: foglio AMA"
+"gomme.raggio_mm" = "A 717 giri per miglio a 30 miglia/h, foglio AMA"
+freni = "C decelerazione stimata sotto quella della sorella leggera provata da Motor Life; tamburi da 12 pollici davanti e dietro con ceppi autofrenanti, 208,25 pollici quadrati: foglio AMA (A)"
+"freni.ripartizione_ant" = "A 40 per cento della frenata dietro, foglio AMA"
+aerodinamica = "C stima; area dalla regola comune 0,81 x larghezza x altezza"
+sterzo = "A Gemmer senza servo, 30,9 in tutto, quattro giri e tre quarti: foglio AMA. Il servo Bendix, a richiesta, fa 22,5"
+"sterzo.angolo_massimo_gradi" = "C stima, dai 45 piedi di diametro di volta del foglio AMA"
+liquidi = "C pressione dell'olio al minimo stimata bassa: la pompa tirava aria dalla pompa del vuoto dei tergicristalli, che le stava attaccata"
+"liquidi.serbatoio_l" = "A 20 galloni, foglio AMA"
+"liquidi.acqua_l" = "A 27 quarti con il riscaldamento, foglio AMA"
+"liquidi.termostato_c" = "A si apre a 167-173 gradi Fahrenheit, foglio AMA"
+"liquidi.ebollizione_c" = "A tappo da 11-13 libbre per pollice quadrato, foglio AMA"
+"liquidi.olio_valvola_bar" = "A 45-50 libbre a 2.800 giri, foglio AMA"
+prove = "C nessuna prova d'epoca della Four Hundred o della Patrician da 260 CV letta con rivista e condizioni, quindi nessuna sezione [prove]. Confronto indiretto con la sorella leggera, la Clipper Custom con lo stesso 352 da 245 CV, Twin Ultramatic, ponte 3,23 e 3.915 libbre a secco (A, Motor Life, luglio 1955, pp. 28-29: https://over-drive-magazine.com/wp-content/uploads/2022/12/1955-07-ML-1955-Packard-Clipper-Test-1-2.pdf). Simulata a parte con la stessa resa: 0-60 in 12,6 s contro 12,0, quarto in 18,9 contro 19,5, massima 108 miglia/h contro 104-106, frenata da 60 in 165 piedi contro 156. La prova fu fatta a 2.800 piedi di quota con vento a raffiche. Una Patrician di preserie tenne 104,7 miglia/h di media per 25.000 miglia sull'anello di Utica (B, scheda 1955 di Over-Drive)"

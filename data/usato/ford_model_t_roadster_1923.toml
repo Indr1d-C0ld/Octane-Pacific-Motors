@@ -1,0 +1,143 @@
+# T-Bucket: un'auto costruita in garage, comprata nel 1969 da chi l'ha costruita o da chi non è riuscito a finirla. Fascia e difetti di partenza: progetto del parco, grado C. Il resto è C.
+# Qui il contachilometri racconta la vita del motore, non quella della vasca.
+versione = 1
+fascia = [900, 2400]
+rarita = 3
+km = [4000, 60000]
+
+[[difetto]]
+id = "saldature"
+nome = "TELAIO SALDATO MALE"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Dove il longherone sale verso la coda c'è un cordone a goccioloni, e accanto una riga di ruggine sottile."
+testo = "Hanno accorciato il Model A con la saldatrice del vicino. La giunzione lavora e si apre: va tagliata e rifatta."
+costo = 120
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.35", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "sfarfallio"
+nome = "PERNI DEI FUSI ANDATI"
+zona = "prova"
+segno = "Sulle quarantacinque miglia, dopo un tombino, il volante si mette a tremare e smette solo rallentando."
+testo = "È lo sfarfallio dell'assale: gioco nei fusi e nelle testine, e nessun peso sopra che lo calmi."
+costo = 45
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.40", "gomme.quota_laterale * 0.95", "sterzo.rapporto * 1.08"]
+
+[[difetto]]
+id = "blocco"
+nome = "GHISA CREPATA"
+zona = "cofano"
+segno = "La bacchetta dell'olio esce velata di una schiuma chiara, e il livello è più alto di una settimana fa."
+testo = "Fra sede della valvola e canna il 59A si apre, se è rimasto senz'acqua. Si cuce a tasselli, o si cambia motore."
+costo = 150
+cambia = ["motore.potenza_hp * 0.89", "liquidi.radiatore * 0.80"]
+
+[[difetto]]
+id = "radiatore_tappato"
+nome = "TUBICINI INTASATI"
+zona = "prova"
+segno = "Al terzo semaforo il termometro in cima al tappo è già tutto rosso, e in basso il guscio resta tiepido."
+testo = "Il radiatore è quello della T, con quarant'anni di calcare. Per cento cavalli deve passare tutta l'acqua."
+costo = 60
+cambia = ["liquidi.radiatore * 0.62"]
+
+[[difetto]]
+id = "stucco"
+nome = "VASCA DI MASTICE"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Sul quarto dietro la vernice è liscia come uno specchio, ma bussando fa un rumore di legno."
+testo = "Sotto la tinta ci sono due dita di pasta e una rete da pollaio. Si raschia e si rifà il lamierato."
+costo = 85
+
+[[difetto]]
+id = "tubo_freni"
+nome = "FLESSIBILE COTTO"
+zona = "sotto"
+segno = "Accanto al collettore di sinistra passa un tubo di gomma lucido, più gonfio in un punto."
+testo = "È la linea dei freni davanti, stesa troppo vicina allo scarico. Si gonfia lui invece dei cilindretti."
+costo = 25
+cambia = ["freni.decelerazione_g * 0.84"]
+
+[[difetto]]
+id = "linguette"
+nome = "CHIAVETTA DEL SEMIASSE"
+zona = "prova"
+segno = "Lasciando la frizione arriva prima un colpo secco da dietro, a destra, e poi l'auto si muove."
+testo = "Il mozzo Ford sta su un cono con una linguetta: qui ha preso gioco e la sta tranciando."
+costo = 35
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[normale]]
+zona = "fuori"
+segno = "Non c'è una portiera, né da una parte né dall'altra: solo la sua sagoma, disegnata nella lamiera."
+testo = "A sinistra era finta già sulle T americane di serie. Qui è saldata anche l'altra, per irrobustire la vasca."
+
+[[normale]]
+zona = "fuori"
+segno = "Le gomme davanti sono di due misure più piccole di quelle dietro, e l'auto pende in avanti."
+testo = "È la forma di queste auto: dietro serve impronta, davanti serve solo una direzione."
+
+[[normale]]
+zona = "cofano"
+segno = "Dal motore partono quattro manicotti: due in alto e due in basso, e ci sono due termostati."
+testo = "Ogni bancata del flathead ha la sua pompa e la sua acqua. Se fossero due, ne mancherebbero due."
+
+[[normale]]
+zona = "cofano"
+segno = "Lo spinterogeno non si trova: al suo posto, in basso dietro la ventola, c'è una scatola piatta con otto fili."
+testo = "È lui. Ford lo metteva lì, in testa all'albero a camme. Prende umido e insulti da sempre."
+
+[[normale]]
+zona = "sotto"
+segno = "Una balestra sola per asse, messa di traverso, e metà delle foglie mancano."
+testo = "Le hanno tolte apposta: l'auto pesa la metà di quella per cui erano fatte, e con tutte saltava."
+
+[[normale]]
+zona = "dentro"
+segno = "Il documento dice 1923, il numero sul cambio 1939 e quello sul motore 1948."
+testo = "In California un'auto fatta in casa prende l'anno della carrozzeria. Gli altri numeri sono la sua famiglia."
+
+[[normale]]
+zona = "prova"
+segno = "In prima e in retromarcia i denti urlano, in seconda e in terza no."
+testo = "La scatola del '39 ha la prima a denti dritti e senza sincronizzatore. Si aspetta di essere fermi, e basta."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "T-BUCKET con 283 e quattro marce, vetroresina, tutto cromo. Mai vista la pioggia. Cambio con furgone: nasce il terzo."
+stato = [0.70, 0.95]
+storia = "Costruita in due inverni a Lakewood. Nel libretto ci sono più scontrini che pagine."
+colore = "candy_melanzana"
+pezzi = { monoblocco = "283 QUADRICORPO", cambio = "QUATTRO MARCE CORTE", vasca = "VETRORESINA", ruote = "CANALE ROVESCIATO" }
+stile = { ottoni = "TUTTO CROMATO" }
+prezzo = 2650
+
+[[annuncio]]
+chi = "padre"
+testo = "Ford 1923 modificata. Mio figlio è a Fort Ord e io ho bisogno del garage. Le chiavi le tengo io, il prezzo pure."
+stato = [0.45, 0.75]
+storia = "Cominciata da un diciannovenne nel 1966. L'ultima riga del quaderno dice: registrare i freni."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "VASCA T, telaio A, motore del '48. Li ho avvicinati io. Vanno d'accordo. Si vende tutto insieme, a peso no."
+stato = [0.15, 0.45]
+storia = "Quattro auto diverse sul verbale di demolizione, una sola sul libretto."
+colore = "minio"
+
+[[annuncio]]
+chi = "dottore"
+testo = "Roadster Ford su misura, usata per tre parate. Mia moglie la trova rumorosa, bassa e senza portiere. Ha ragione."
+stato = [0.75, 1.00]
+storia = "Commissionata nel 1964 da un dentista di Whittier e guidata sempre con la cravatta."
+colore = "nero_1923"
+stile = { cerchi = "ROSSO CARRETTO", selleria = "ROSSO SIPARIO" }
+
+[[annuncio]]
+chi = "studente"
+testo = "MEZZA T-BUCKET. Va avanti, gira a sinistra. Per la destra sto aspettando un pezzo da marzo. Trattabile, molto."
+stato = [0.10, 0.40]
+storia = "Terzo proprietario in due anni. Ognuno ha aggiunto un pezzo e tolto un manuale."
+pezzi = { accensione = "DOPPIE PUNTINE" }
