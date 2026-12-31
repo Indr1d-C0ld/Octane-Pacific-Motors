@@ -23,7 +23,7 @@ Un file per auto, con lo **stesso nome della scheda** in `data/auto/`. Le misure
 
 `[volante]`: `x`, `y`, `r`, `spessore`, `corona` (`nero`, `legno`, `cromo`), `razze`, `razze_giro_gradi` (dove punta la prima razza con le ruote dritte), `razze_materia`, `fori`, `stemma`, `clacson`, `schiaccia` (da 0 a 0,6: quanto è più basso che largo, come sull'Imperial; oltre 0,4 è il volante quasi orizzontale di un furgone).
 
-**Arredo.** Lo stile dell'officina può cambiare queste voci senza toccare il file: `corona`, `razze` (2–5), `razze_materia`, `fori` (0–3), `schiaccia` (0 o 1), `clacson`, `plancia`, `gruppo`, `pomello`, `dadi`, `statuina`, `capote` (solo `su`, per le scoperte).
+**Arredo.** Lo stile dell'officina può cambiare queste voci senza toccare il file: `corona`, `razze` (2–5), `razze_materia`, `fori` (0–3), `schiaccia` (0 o 1), `clacson`, `plancia`, `gruppo`, `pomello`, `dadi`, `statuina`, `capote` (solo `su`, per le scoperte), `tetto` (solo `tagliato`, per chi ha la seconda forma: il bordo alto dei vetri scende di 30 pixel).
 
 - Materie di corona e razze: `cromo`, `nero`, `legno`, `teak`, `vernice`, `bianco`, `avorio`, `rosso`, `azzurro`, `verde`, `pelle`.
 - Plancia: `nero`, `vernice`, `legno`, `alluminio`, `pelle`, `bianco`, `trapuntato`, `trapuntato_bianco`, `trapuntato_rosso`.
@@ -37,7 +37,7 @@ Una voce o un valore sconosciuti fermano il caricamento del catalogo.
 `[[strumento]]`: `tipo` (`velocita`, `giri`, `benzina`, `acqua`, `olio`, `ampere`, `orologio`, `soffio`), `x`, `y`, `r`, `massimo` (miglia orarie o giri al minuto). Uno strumento fuori dal pannello prende un sostegno e un guscio propri, come un contagiri aggiunto; con `incassato = true` no: è l'orologio nel cassetto o nello scudo del passeggero. `fondo` è `nero`, `chiaro` o `cono` (nero con il centro d'argento). Con `largo` lo strumento non è tondo: è un nastro orizzontale, largo due volte tanto. Il contagiri si mette solo se quell'auto l'aveva.
 Con `tamburo = true` e `largo` il tachimetro è un cilindro coi numeri che gira dietro a una finestra, come sulla Toronado. `soffio` è il manometro del turbo: a metà c'è l'aria di fuori, a sinistra il vuoto, a destra la spinta. Su un motore ad aria `acqua` segna la temperatura delle teste.
 
-`[[spia]]`: una gemma rossa in `x`, `y`; `che = "miscela"` si accende quando nel serbatoio del turbo ne resta meno del 15%.
+`[[spia]]`: una gemma rossa in `x`, `y`; `che = "miscela"` si accende quando nel serbatoio del turbo ne resta meno del 15%, `che = "olio"` quando manca la pressione, `che = "dinamo"` quando non carica: al minimo e a motore spento. In officina, senza chiave, sono spente. Olio e dinamo si mettono solo se quell'auto aveva le spie al posto delle lancette.
 
 `riduttore = [x, y]`, accanto a `leva`: la leva corta dei fuoristrada, che segna 2H, 4H e 4L.
 

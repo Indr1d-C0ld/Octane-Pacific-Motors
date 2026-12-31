@@ -62,9 +62,11 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
     }
     if (const auto* a = t["altra_ruota"].as_array())
         for (const auto& e : *a) m.altre_ruote.push_back(cerchio(*e.as_table(), m.ruota));
-    if (t.contains("tetto")) {
+    m.tagliata = t["tagliata"].value_or(false);
+    const char* tetto = m.tagliata && come.capote && t.contains("tetto_tagliata") ? "tetto_tagliata" : "tetto";
+    if (t.contains(tetto)) {
         Segno& s = m.tetto_;
-        s.punti = punti2(std::as_const(t)["tetto"], "tetto"), s.x0 = s.y0 = 1e9f, s.x1 = s.y1 = -1e9f;
+        s.punti = punti2(std::as_const(t)[tetto], tetto), s.x0 = s.y0 = 1e9f, s.x1 = s.y1 = -1e9f;
         for (const auto& p : s.punti) s.x0 = std::min(s.x0, p.x), s.x1 = std::max(s.x1, p.x), s.y0 = std::min(s.y0, p.y), s.y1 = std::max(s.y1, p.y);
     }
     if (const auto* c = t["colori"].as_table())
@@ -82,6 +84,7 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
         return Rgb{static_cast<std::uint8_t>((*c)[0].value_or(0)), static_cast<std::uint8_t>((*c)[1].value_or(0)), static_cast<std::uint8_t>((*c)[2].value_or(0))};
     };
     if (t.contains("capote")) m.scoperta = true, m.capote = tinta("capote");
+    if (m.tagliata && m.scoperta) errore(percorso, "tagliata: un'auto con la capote non ha una seconda forma");
     if (t.contains("sedili")) m.sedili = tinta("sedili");
     if (t.contains("livrea")) m.livrea = tinta("livrea");
     if (t.contains("fianchi")) m.fianchi = tinta("fianchi");
@@ -101,13 +104,14 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
         m.panche.emplace();
         for (const auto& e : *a) m.panche->push_back(static_cast<float>(e.value_or(0.0)));
     }
-    // «quando»: segni e tubi che ci sono solo a capote su, o solo a capote giù
+    // «quando»: linee, segni e tubi che ci sono solo a capote su o giù, oppure solo nella forma intera o in quella tagliata
     const auto adesso = [&](const toml::table& g, const char* cosa) {
         if (!g.contains("quando")) return true;
         const std::string q = g["quando"].value_or(std::string{});
-        if (q != "su" && q != "giu") errore(percorso, std::string(cosa) + ": «quando» è su o giu");
-        if (!m.scoperta) errore(percorso, std::string(cosa) + ": «quando» vale solo per chi ha una capote");
-        return (q == "su") == come.capote;
+        if (!m.scoperta && !m.tagliata) errore(percorso, std::string(cosa) + ": «quando» vale solo per chi ha una capote o una seconda forma");
+        const std::string su = m.scoperta ? "su" : "tagliata", giu = m.scoperta ? "giu" : "intera";
+        if (q != su && q != giu) errore(percorso, std::string(cosa) + ": «quando» è " + su + " o " + giu);
+        return (q == su) == come.capote;
     };
     if (const auto* a = t["linea"].as_array())
         for (const auto& e : *a) {
@@ -124,6 +128,13 @@ ModelloAuto ModelloAuto::carica(const std::string& percorso, Come come) {
                     if (l.punti.size() > 1 && l.punti[l.punti.size() - 2].x >= l.punti.back().x) errore(percorso, "linea " + l.nome + ": le x devono crescere");
                 }
             if (l.punti.size() < 2) errore(percorso, "linea " + l.nome + ": servono almeno due punti");
+            if (g.contains("quando")) {   // una linea della seconda forma prende il posto di quella con lo stesso nome
+                if (!m.tagliata || g["quando"].value_or(std::string{}) != "tagliata") errore(percorso, "linea " + l.nome + ": «quando» è tagliata, e serve una seconda forma");
+                const auto k = std::find_if(m.linee_.begin(), m.linee_.end(), [&](const Linea& x) { return x.nome == l.nome; });
+                if (k == m.linee_.end()) errore(percorso, "linea " + l.nome + ": quella intera va scritta prima");
+                if (come.capote) *k = std::move(l);
+                continue;
+            }
             m.linee_.push_back(std::move(l));
         }
     if (m.linee_.size() < 5) errore(percorso, "servono almeno cinque linee");

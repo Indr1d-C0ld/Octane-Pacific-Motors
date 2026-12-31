@@ -1,0 +1,129 @@
+[auto]
+nome = "Metropolitan 1500 Hardtop"
+marca = "Nash"
+allestimento = "coupé dell'autunno 1955, due tinte divise dal listello a zeta, Austin 1500 a bassa compressione, tre marce al volante, 5.20-13 senza camera"
+anno = 1956
+indice = 121
+
+[motore]
+sigla = "AUSTIN B 1500"
+cilindrata_cc = 1489
+cilindri = 4
+compressione = 7.2
+potenza_hp = 52
+potenza_giri = 4500
+coppia_lbft = 77
+coppia_giri = 2100
+resa = 0.80
+inerzia_kgm2 = 0.13
+minimo_giri = 600
+massimo_giri = 5300
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.84, 1.49, 1.00]
+retromarcia = 3.38
+ponte = 4.22
+rendimento = 0.93
+tempo_cambiata_s = 0.65
+frizione_nm = 165
+
+[telaio]
+massa_kg = 851
+ripartizione_ant = 0.54
+passo_mm = 2159
+carreggiata_ant_mm = 1150
+carreggiata_post_mm = 1140
+baricentro_mm = 535
+lunghezza_mm = 3797
+larghezza_mm = 1562
+altezza_mm = 1384
+sbalzo_ant_mm = 700
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 13
+compressione_ns_m = 650
+estensione_ns_m = 1250
+corsa_mm = 85
+centro_rollio_mm = 40
+cedevolezza_gradi_kn = 0.30
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 14
+compressione_ns_m = 580
+estensione_ns_m = 1150
+corsa_mm = 90
+centro_rollio_mm = 260
+
+[gomme]
+misura = "5.20-13"
+tipo = "tele incrociate senza camera"
+raggio_mm = 278
+carico_nominale_n = 2900
+aderenza = 0.82
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 12
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 165
+massa_ruota_kg = 11
+
+[freni]
+ant = "tamburo"
+post = "tamburo"
+decelerazione_g = 0.80
+ripartizione_ant = 0.58
+massa_ant_kg = 4.4
+massa_post_kg = 3.8
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 1.75
+portanza_ant = 0.10
+portanza_post = 0.14
+
+[sterzo]
+rapporto = 14
+angolo_massimo_gradi = 22.5
+
+[liquidi]
+serbatoio_l = 40
+acqua_l = 6.6
+olio_minimo_bar = 1.0
+olio_valvola_bar = 3.6
+
+[prove]
+
+[fonti]
+motore = "B 52 hp lordi SAE a 4.500 giri, 77 libbre-piede a 2.100 e compressione 7,2 per la 1500 venduta dal 1956: supercars.net e conceptcarz.com, nash metropolitan. Una fonte mette la potenza a 4.250 giri; l'Austin A50 inglese con lo stesso blocco dichiarava 50 bhp e 74 libbre-piede"
+"motore.cilindrata_cc" = "B alesaggio 73 e corsa 89 mm, serie B Austin: en.wikipedia.org/wiki/BMC_B-series_engine"
+"motore.resa" = "C valore comune degli anni Cinquanta e Sessanta, non ritoccato. Controprova: con la stessa resa la sorella del 1959 da 55 hp fa 22,2 s e 22,0 s dove The Autocar ne misurò 22,4 e 21,9"
+"motore.inerzia_kgm2" = "C stima: volano pesante da vettura di famiglia"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima: un solo Zenith e molle dolci, oltre i 5.000 non tira più"
+trasmissione = "B 2,84 / 1,49 / 1,00 e retromarcia 3,38: rapporti totali 11,98 / 6,29 / 4,22 e 14,26 di uniquecarsandparts.com.au, letti nel riassunto di una ricerca perché la pagina non risponde. È il quattro marce della A50 con la prima bloccata (supercars.net)"
+"trasmissione.ponte" = "B 4,22 dal novembre 1955: mocna.us, tabella di produzione del club; 4,22 anche su carbaze.com. La 1200 aveva 4,625 e poi 4,55"
+"trasmissione.rendimento" = "C valore comune dei cambi a mano"
+"trasmissione.tempo_cambiata_s" = "C stima: leva al piantone con due rinvii, e dalla prima alla seconda un salto lungo"
+"trasmissione.frizione_nm" = "C stima, disco da otto pollici a comando idraulico"
+telaio = "B passo 2.159, lunghezza 3.797, larghezza 1.562 e altezza 1.384 mm: en.wikipedia.org/wiki/Nash_Metropolitan"
+"telaio.massa_kg" = "B 851 kg la chiusa e 832 la scoperta: uniquecarsandparts.com.au, letto nel riassunto di una ricerca; 1.850 libbre, 839 kg, su carbaze.com"
+"telaio.ripartizione_ant" = "C stima: motore di ghisa davanti all'abitacolo, dietro solo il serbatoio e la scorta"
+"telaio.carreggiata_ant_mm" = "B 1.150 mm: uniquecarsandparts.com.au, come sopra"
+"telaio.carreggiata_post_mm" = "B 1.140 mm: uniquecarsandparts.com.au, come sopra"
+"telaio.baricentro_mm" = "C stima: scocca alta e stretta"
+"telaio.sbalzo_ant_mm" = "C misurato a occhio sulle fotografie di fianco"
+sospensioni_ant = "C stime; molla elicoidale alta sopra il braccio di sopra, da vettura Nash (B, en.wikipedia.org)"
+sospensioni_post = "C stime; assale rigido e balestre semiellittiche (B, en.wikipedia.org)"
+gomme = "C coefficienti delle tele incrociate degli anni Cinquanta, larghe quattro dita"
+"gomme.misura" = "B 5.20-13 senza camera dal novembre 1955; le 5.60-13 arrivano solo nel dicembre 1958: mocna.us"
+"gomme.raggio_mm" = "C ricavato da circa 915 giri per miglio, a memoria"
+freni = "C stime; Girling idraulici, davanti due ganasce avvolgenti (B, uniquecarsandparts.com.au, come sopra)"
+aerodinamica = "C Cx stimato: forme tonde ma fari, paraurti e scorta al vento; area 0,81 per larghezza per altezza"
+sterzo = "C rapporto stimato e angolo ricavato da un diametro di volta di circa 37 piedi, a memoria: passo da utilitaria e ruote chiuse dai parafanghi. La casa cambiò lo sterzo per migliorarlo solo nel novembre 1958 (B, mocna.us)"
+liquidi = "C stime; serbatoio di 10,5 galloni americani a memoria"
+prove = "C nessuna prova d'epoca trovata per la 1500 da 52 hp, quindi niente numeri di riscontro. I 19,3 s sono di Mechanix Illustrated, aprile 1954, e i 22,4 s di Road & Track, agosto 1954: tutti e due la 1200. Gli altri 22,4 s, con il quarto in 21,9, sono di The Autocar, 5 maggio 1961: una 1500 del 1959 usata, da 55 hp e con le 5.60-13 (B, en.wikipedia.org/wiki/Nash_Metropolitan)"

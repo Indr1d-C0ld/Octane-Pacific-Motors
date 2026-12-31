@@ -116,6 +116,7 @@ int main(int argc, char** argv) try {
     const ModelloAuto m = occupata.scoperta ? ModelloAuto::carica(maquette, {false, false}) : occupata;
     std::vector<ModelloAuto> scoperte;
     if (occupata.scoperta) scoperte.push_back(occupata), scoperte.push_back(ModelloAuto::carica(maquette, {true, false}));
+    if (occupata.tagliata) scoperte.push_back(ModelloAuto::carica(maquette, {true, true}));   // la seconda forma: una scocca intera
     std::vector<float> angoli, gradini;
     std::string quote;
     bool solo_cofano = false;

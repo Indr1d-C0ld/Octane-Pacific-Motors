@@ -944,7 +944,7 @@ note = "La prova è sul Cobra Jet senza Drag Pack. Car and Driver misurò il 59,
 id = "plymouth_road_runner_1969"
 nome = "PLYMOUTH ROAD RUNNER 1969"
 anno = 1969
-allestimento = "383 da 335 hp, 4 marce A833, ponte 4,10"
+allestimento = "383 da 335 hp, 4 marce A833, ponte 3,55"
 classe = "muscle"
 carattere = "Muscle spartana da operaio: panchetta, moquette economica, molto motore per il prezzo e il clacson che fa bip bip."
 
@@ -963,11 +963,11 @@ alimentazione = "un quadricorpo Carter AVS"
 [auto.trasmissione]
 tipo = "manuale"
 rapporti = [2.66, 1.91, 1.39, 1.0]
-ponte = 4.10
+ponte = 3.55
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3540
+massa_lb = 3634
 passo_in = 116.0
 lunghezza_in = 202.7
 larghezza_in = 76.4
@@ -979,9 +979,11 @@ freni = "tamburi 11 in rinforzati; dischi anteriori a richiesta"
 sospensioni = "barre di torsione davanti, assale rigido a balestre dietro"
 
 [auto.prove]
-quarto_miglio_s = 14.35
-quarto_miglio_mph = 101.58
-prova_di = "Motor Trend, 1969"
+quarto_miglio_s = 15.0
+quarto_miglio_mph = 96
+prova_di = "Car and Driver, gennaio 1968, sulla 1968 con lo stesso motore e il ponte 3,55"
+da_0_a_60_s = 7.1
+massima_mph = 114
 
 [auto.mercato]
 prezzo_nuovo_usd = 2945
@@ -1028,9 +1030,9 @@ testo = "Vincere tre gare di semaforo spendendo in officina meno di 150 dollari.
 
 [auto.fonti]
 tecnica = "B"
-prove = "B"
+prove = "A"
 link = ["https://www.forabodiesonly.com/mopar/posts/1970188045/", "https://www.slashgear.com/1543039/all-about-1969-plymouth-road-runner-engines", "https://www.wikipedia.org/wiki/Plymouth_Roadrunner"]
-note = "prodotte = tutte le Road Runner 1969. Peso da un elenco di appassionati. Potenza a 5200 giri, rapporti e misure a memoria."
+note = "In gioco con 1648 kg, il peso della prova. I 14,35 s a 101,58 attribuiti a Motor Trend non si ritrovano sulla rivista e chiederebbero al volano tutti i cavalli lordi: non sono usati. prodotte = tutte le Road Runner 1969.  Potenza a 5200 giri, rapporti e misure a memoria."
 
 [[auto]]
 id = "pontiac_gto_judge_1969"

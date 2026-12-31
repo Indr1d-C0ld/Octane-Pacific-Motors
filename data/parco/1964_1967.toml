@@ -1595,7 +1595,7 @@ note = "In gioco con 4660 lb (Car Life 2/1966). I 7,5 s e i 16,4 s a 93 del prog
 id = "shelby_cobra_427_1966"
 nome = "SHELBY COBRA 427 1966"
 anno = 1966
-allestimento = "Versione da strada, 427 da 425 cavalli, 4 marce"
+allestimento = "Versione da strada, 427 side oiler con un quadricorpo, 4 marce"
 classe = "sportiva"
 carattere = "Una tinozza di alluminio con dentro un motore da stock car. Pesa quanto un'utilitaria: ogni dito di gas è una decisione."
 
@@ -1604,11 +1604,11 @@ sigla = "V8 427 FE COBRA"
 schema = "V8 a valvole in testa"
 cc = 6997
 cilindri = 8
-compressione = 10.5
-hp = 425
-hp_giri = 6000
-lbft = 480
-lbft_giri = 3700
+compressione = 10.9
+hp = 410
+hp_giri = 5600
+lbft = 476
+lbft_giri = 3400
 alimentazione = "un quadricorpo Holley"
 
 [auto.trasmissione]
@@ -1630,10 +1630,10 @@ freni = "dischi sulle quattro ruote"
 sospensioni = "quattro ruote indipendenti a molle elicoidali, telaio tubolare"
 
 [auto.prove]
-da_0_a_60_s = 4.3
-quarto_miglio_s = 12.2
-quarto_miglio_mph = 118
-prova_di = "Car and Driver, novembre 1965, riportata da fonte secondaria"
+da_0_a_60_s = 5.3
+quarto_miglio_s = 13.8
+quarto_miglio_mph = 106
+prova_di = "prova della stradale riportata da una raccolta senza pagina; l'altra dà 4,5 s e 12,8 a 109"
 
 [auto.mercato]
 prezzo_nuovo_usd = 6995
@@ -1681,9 +1681,9 @@ testo = "Da fermo raggiungi 100 miglia orarie e torna a zero in meno di 15 secon
 
 [auto.fonti]
 tecnica = "B"
-prove = "B"
+prove = "C"
 link = ["https://en.wikipedia.com/wiki/AC_Cobra", "https://fastestlaps.com/models/shelby-cobra-427-s-c", "https://www.hagerty.com/media/?p=179734"]
-note = "Compressione, rapporti, ponte, larghezza, altezza, carreggiate, gomme e prezzo stimati (C). La prova è forse di una S/C. Il numero di esemplari da strada non è certo."
+note = "In gioco con 1147 kg. I 425 cavalli sono del 427 a due quadricorpi. I 4,3 s e i 12,2 a 118 di Car and Driver, novembre 1965, non sono della stradale: il gioco la simula in 13,3 a 109. Circa cento delle 260 stradali montavano il 428, pur portando la scritta 427. Rapporti, ponte, larghezza, altezza, carreggiate, gomme e prezzo stimati (C). La prova è forse di una S/C. Il numero di esemplari da strada non è certo."
 
 [[auto]]
 id = "ford_bronco_1966"

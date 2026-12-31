@@ -15,6 +15,7 @@ Un file per auto: `data/modelli/<id>.toml`, con lo stesso `<id>` della scheda in
 | `targa` | testo scritto sulla targa negli sprite: lettere maiuscole, cifre e spazi, al massimo sette caratteri |
 | `seconda_tinta` | fasce, parafanghi, tetto: materia `vernice2` |
 | `capote` | facoltativo, [rosso, verde, blu]: l'auto è una **scoperta**, e questa è la tela di fabbrica. Vedi sotto |
+| `tagliata` | facoltativo, `true`: l'auto ha una **seconda forma**, con il tetto tagliato. Vedi sotto |
 | `cassone` | facoltativo, `[da, a, mezza_larghezza, fondo]` in metri: l'auto è un **pick-up**. Vedi sotto |
 | `sedili` | facoltativo, [rosso, verde, blu]: la selleria di fabbrica, se non è scura |
 | `livrea`, `fianchi` | facoltativi, [rosso, verde, blu]: le decorazioni con cui l'auto esce di fabbrica, vedi le zone da ritingere |
@@ -65,6 +66,17 @@ Una scoperta ha **una forma sola**, quella con la capote alzata: `gronda` e `col
 `aperto` toglie la lamiera, e si vedono i sedili e chi guida. Servono due buchi, uno di `lato` sopra la cintura e uno `sopra`, dalla testa del parabrezza alla capote ripiegata; vincono su ogni altro segno. Il parabrezza con la sua cornice resta fuori dai buchi. La `tela` di una scoperta prende la tinta di `capote`, e l'officina la ritinge con la zona `tetto`.
 
 I fogli di una scoperta hanno due strati in più: `guida`, chi sta al volante, e `capote`, la capote alzata. In garage l'auto è vuota, in strada c'è qualcuno. Si parte a capote giù; la alza una voce di stile con `arredo = { capote = "su" }`.
+
+## Il tetto tagliato
+
+Con `tagliata = true` la carrozzeria ha due forme: quella intera, com'è uscita di fabbrica, e quella passata dal carrozziere. L'officina la accende con una scelta di stile, `arredo = { tetto = "tagliato" }`. Una scoperta non può averla.
+
+- `[[linea]]` con `quando = "tagliata"`: prende il posto di quella intera con lo stesso `nome`, che va scritta prima. Di solito bastano `gronda` e `colmo`.
+- `[[segno]]`, `[[tubo]]` e `[[blocco]]` con `quando = "intera"` o `quando = "tagliata"`; senza `quando` ci sono sempre. Quello che sta appoggiato al tetto (visiera, antenna, faro) va scritto due volte, se no resta sospeso.
+- `tetto_tagliata`: come `tetto`, se la zona da ritingere cambia.
+- La scheda si confronta con la forma intera. Ruote, ombra e targa sono le stesse.
+
+I fogli hanno uno strato in più, `tagliata`: una scocca completa, non solo i pixel che cambiano. Si guarda con `--prova … tagliata` in fondo.
 
 ## I pick-up
 

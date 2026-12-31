@@ -3542,6 +3542,7 @@ MODULI = ("traguardi_usato", "traguardi_ondata2", "traguardi_ondata3", "traguard
 MODULI += ("traguardi_ondata8",)          # i rivali e le auto dell'ottava ondata
 MODULI += ("traguardi_ondata9",)          # i rivali e le auto della nona ondata
 MODULI += ("traguardi_ondata10",)         # i rivali e le auto della decima ondata
+MODULI += ("traguardi_ondata11",)         # i rivali e le auto dell'undicesima ondata
 sys.modules.setdefault("traguardi", sys.modules[__name__])
 for modulo in map(__import__, MODULI):
     for nome in ("FORMA", "SMALTO", "FONDO", "PROPRI", "NOTTI"):

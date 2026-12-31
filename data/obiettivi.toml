@@ -236,7 +236,7 @@ id = "facce"
 categoria = "pista"
 conta = "vinte:*"
 nomi = ["Uno in meno", "Quattro facce lunghe", "Otto al tappeto", "Re del Drag"]
-soglie = [1, 4, 8, 65]
+soglie = [1, 4, 8, 71]
 testo = "Batti {n} rivali diversi."
 uno = "Batti un rivale qualsiasi."
 
@@ -339,7 +339,7 @@ id = "passo_cordata"
 categoria = "montagna"
 conta = "passo_vinte:*"
 nomi = ["Tre in cordata", "Rifugio affollato", "Foto di gruppo in vetta", "Più su non c'è nessuno"]
-soglie = [3, 8, 18, 65]
+soglie = [3, 8, 18, 71]
 testo = "Batti {n} rivali diversi sul Passo."
 
 [[serie]]
@@ -347,7 +347,7 @@ id = "passo_arca"
 categoria = "montagna"
 conta = "modelli:passo_corse:1"
 nomi = ["A due a due", "Fauna d'alta quota", "Tutti a bordo", "L'arca in cima al monte"]
-soglie = [2, 6, 15, 64]
+soglie = [2, 6, 15, 70]
 testo = "Fai almeno una corsa sul Passo con {n} modelli diversi."
 
 [[serie]]
@@ -451,7 +451,7 @@ id = "collina_compagnia"
 categoria = "montagna"
 conta = "collina_vinte:*"
 nomi = ["Tre intorno al falò", "Mezza squadra", "Turno di notte al completo", "Tutti giù dalla collina"]
-soglie = [3, 8, 18, 65]
+soglie = [3, 8, 18, 71]
 testo = "Batti {n} rivali diversi sulla Collina."
 
 [[serie]]
@@ -459,7 +459,7 @@ id = "collina_modelli"
 categoria = "montagna"
 conta = "modelli:collina_corse:1"
 nomi = ["Due al parcheggio", "Mezza dozzina di cofani", "Concessionaria con vista", "Tutta la rimessa in cima"]
-soglie = [2, 6, 15, 64]
+soglie = [2, 6, 15, 70]
 testo = "Fai almeno una corsa sulla Collina con {n} modelli diversi."
 
 [[serie]]
@@ -1153,6 +1153,60 @@ soglie = [1, 5, 12, 25]
 testo = "Batti Mae {n} volte."
 uno = "Batti Mae, la cassiera che ha speso tutto in un'auto."
 
+[[serie]]
+id = "boone"
+categoria = "rivali"
+conta = "vinte:boone"
+nomi = ["Fuori dalla curva quattro", "Una ruota sul cordolo", "Il numero scucito", "Giro d'onore a tribune vuote"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Boone {n} volte."
+uno = "Batti Boone, il pilota rimasto senza squadra."
+
+[[serie]]
+id = "rico"
+categoria = "rivali"
+conta = "vinte:rico"
+nomi = ["Senza righello", "Filetto doppio", "Un pelo di martora", "La riga non si ripassa"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Rico {n} volte."
+uno = "Batti Rico, che dipinge filetti a mano libera."
+
+[[serie]]
+id = "pippa"
+categoria = "rivali"
+conta = "vinte:pippa"
+nomi = ["Freccia e specchietto", "Due punti in meno", "Birillo abbattuto", "Promossa con lode"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Pippa {n} volte."
+uno = "Batti Pippa, l'istruttrice di scuola guida."
+
+[[serie]]
+id = "sterling"
+categoria = "rivali"
+conta = "vinte:sterling"
+nomi = ["In anticipo di un minuto", "La portiera è aperta", "Nessun nome, prego", "Corsa di rappresentanza"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Sterling {n} volte."
+uno = "Batti Sterling, autista di rappresentanza in pensione."
+
+[[serie]]
+id = "tex"
+categoria = "rivali"
+conta = "vinte:tex"
+nomi = ["Pozzo asciutto", "Odore di greggio", "Il mazzo di chiavi", "Zampillo a mezzogiorno"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Tex {n} volte."
+uno = "Batti Tex, che cerca petrolio e ogni tanto lo trova."
+
+[[serie]]
+id = "earl"
+categoria = "rivali"
+conta = "vinte:earl"
+nomi = ["Venerdì sera", "Cordone di saldatura", "Busta paga", "Varo in banchina"]
+soglie = [1, 5, 12, 25]
+testo = "Batti Earl {n} volte."
+uno = "Batti Earl, il saldatore del cantiere navale."
+
 # ---------------------------------------------------------------- officina
 
 [[serie]]
@@ -1184,7 +1238,7 @@ id = "ponte"
 categoria = "officina"
 conta = "modelli:modifiche_max:8"
 nomi = ["Sul ponte", "Ponte prenotato", "Officina in doppia fila", "Nessuna resta di serie"]
-soglie = [1, 3, 10, 64]
+soglie = [1, 3, 10, 70]
 testo = "Monta almeno 8 pezzi speciali su {n} modelli diversi."
 uno = "Monta almeno 8 pezzi speciali sulla stessa auto."
 
@@ -1338,7 +1392,7 @@ id = "chiavi"
 categoria = "rimessa"
 conta = "modelli:km:20"
 nomi = ["Due mazzi di chiavi", "Cinque ganci occupati", "Bacheca quasi piena", "Una chiave per umore"]
-soglie = [2, 5, 12, 64]
+soglie = [2, 5, 12, 70]
 testo = "Percorri almeno 20 km con {n} modelli diversi."
 
 [[serie]]
@@ -3735,6 +3789,264 @@ conta = "amc_sc_rambler_1969|stile_max"
 soglia = 7
 testo = "Cambia 7 voci d'aspetto della SC/Rambler: senza strisce la scambiano per quella della maestra."
 
+# ---------------------------------------------------------------- Hudson Hornet del 1951
+
+[[serie]]
+id = "hornet_passo"
+categoria = "marche"
+conta = "hudson_hornet_1951|passo_vinte"
+nomi = ["Batteria del sabato", "Prima fila", "Finale di stagione", "Re dell'ovale di terra"]
+soglie = [1, 5, 12, 25]
+testo = "Vinci {n} corse sul Passo con la Hornet: sta bassa, e nelle curve si capisce perché."
+
+[[serie]]
+id = "hornet_quarto"
+categoria = "marche"
+conta = "hudson_hornet_1951|quarto_min"
+sotto = true
+nomi = ["Il dritto è noioso", "Sei in fila", "Due cilindri in meno", "Calabrone"]
+soglie = [18, 16.6, 15.2, 14]
+testo = "Copri i 400 metri in meno di {n} secondi con la Hornet."
+
+[[impresa]]
+id = "hornet_gradino"
+categoria = "marche"
+nome = "Attenti al gradino"
+conta = "hudson_hornet_1951|km_abitacolo"
+soglia = 100
+testo = "Guida la Hornet per 100 km dal posto di guida: si scende per entrare, e il pavimento sta fra i longheroni."
+
+[[impresa]]
+id = "hornet_doppio"
+categoria = "marche"
+nome = "Due carburatori, un solo pensiero"
+conta = "hudson_hornet_1951|banco_cv_max"
+soglia = 200
+testo = "Tira fuori 200 CV al banco dalla Hornet: bastano sei cilindri, se sono grandi così."
+
+[[impresa]]
+id = "hornet_terra"
+categoria = "marche"
+nome = "Polvere al sole basso"
+conta = "hudson_hornet_1951|sterrato_m"
+soglia = 3000
+testo = "Percorri 3.000 metri di sterrato con la Hornet: le corse, allora, si facevano lì."
+
+# ---------------------------------------------------------------- Mercury Eight del 1949
+
+[[serie]]
+id = "eight_stile"
+categoria = "marche"
+conta = "mercury_eight_1949|stile_max"
+nomi = ["Via le maniglie", "Via le cromature", "Stagno e lima", "Un'altra auto"]
+soglie = [3, 6, 9, 12]
+testo = "Porta la Mercury Eight ad avere {n} voci di stile cambiate insieme."
+
+[[serie]]
+id = "eight_strada"
+categoria = "marche"
+conta = "mercury_eight_1949|km"
+nomi = ["Passeggiata", "A passo d'uomo", "Senza guardare l'ora", "Lentissima, bellissima"]
+soglie = [50, 200, 500, 1200]
+testo = "Percorri {n} km con la Mercury Eight: chi ha fretta non la può vedere bene."
+
+[[impresa]]
+id = "eight_vernice"
+categoria = "marche"
+nome = "Trenta mani di trasparente"
+conta = "mercury_eight_1949|verniciature"
+soglia = 5
+testo = "Rivernicia 5 volte la Mercury Eight: fra una mano e l'altra si carteggia, e si pensa."
+
+[[impresa]]
+id = "eight_litoranea"
+categoria = "marche"
+nome = "Al ritmo delle onde"
+conta = "mercury_eight_1949|km_litoranea"
+soglia = 60
+testo = "Percorri 60 km di Litoranea con la Mercury Eight, un gomito fuori dal finestrino."
+
+[[impresa]]
+id = "eight_affare"
+categoria = "marche"
+nome = "Il lavoro si paga"
+conta = "mercury_eight_1949|guadagno_max"
+soglia = 400
+testo = "Guadagna 400 dollari rivendendo una Mercury Eight: metà è vernice, metà è pazienza."
+
+# ---------------------------------------------------------------- Nash Metropolitan del 1956
+
+[[serie]]
+id = "metropolitan_strada"
+categoria = "marche"
+conta = "nash_metropolitan_1956|km"
+nomi = ["Tre isolati e ritorno", "Spesa in centro", "Fuori città, per una volta", "Da una costa all'altra"]
+soglie = [50, 200, 500, 1200]
+testo = "Percorri {n} km con la Metropolitan: pochi litri, e nessun problema di parcheggio."
+
+[[serie]]
+id = "metropolitan_quarto"
+categoria = "marche"
+conta = "nash_metropolitan_1956|quarto_min"
+sotto = true
+nomi = ["Seconda lezione", "Esame di guida", "Patente presa", "Bolide in miniatura"]
+soglie = [20.5, 19, 17.5, 16]
+testo = "Copri i 400 metri in meno di {n} secondi con la Metropolitan."
+
+[[impresa]]
+id = "metropolitan_passo"
+categoria = "marche"
+nome = "Piccola ma puntuale"
+conta = "nash_metropolitan_1956|passo_vinte"
+soglia = 3
+testo = "Vinci 3 corse sul Passo con la Metropolitan: nei tornanti gli altri fanno manovra."
+
+[[impresa]]
+id = "metropolitan_cento"
+categoria = "marche"
+nome = "Fuori scala"
+conta = "nash_metropolitan_1956|kmh_max"
+soglia = 135
+testo = "Raggiungi i 135 km/h con la Metropolitan: il tachimetro lo prende come un complimento."
+
+[[impresa]]
+id = "metropolitan_cura"
+categoria = "marche"
+nome = "Manutenzione ordinaria"
+conta = "nash_metropolitan_1956|difetti_riparati"
+soglia = 4
+testo = "Ripara 4 difetti della Metropolitan: sono piccoli anche quelli."
+
+# ---------------------------------------------------------------- Lincoln Continental del 1961
+
+[[serie]]
+id = "continental_strada"
+categoria = "marche"
+conta = "lincoln_continental_1961|km"
+nomi = ["All'aeroporto", "All'ambasciata", "In un altro stato", "Ventiquattromila miglia di garanzia"]
+soglie = [50, 250, 700, 1500]
+testo = "Percorri {n} km con la Continental: chi siede dietro non deve accorgersene."
+
+[[serie]]
+id = "continental_velocita"
+categoria = "marche"
+conta = "lincoln_continental_1961|kmh_max"
+nomi = ["Il signore ha fretta", "Il signore ha molta fretta", "Il signore è in ritardo", "Il signore è già arrivato"]
+soglie = [185, 200, 215, 235]
+testo = "Raggiungi i {n} km/h con la Continental."
+
+[[impresa]]
+id = "continental_banco"
+categoria = "marche"
+nome = "Sette litri di silenzio"
+conta = "lincoln_continental_1961|banco_cv_max"
+soglia = 360
+testo = "Tira fuori 360 CV al banco dalla Continental, senza alzare la voce."
+
+[[impresa]]
+id = "continental_guida"
+categoria = "marche"
+nome = "Guanti bianchi"
+conta = "lincoln_continental_1961|km_abitacolo"
+soglia = 150
+testo = "Guida la Continental per 150 km dal posto di guida: è quello di chi lavora."
+
+[[impresa]]
+id = "continental_affare"
+categoria = "marche"
+nome = "Un solo proprietario, molto discreto"
+conta = "lincoln_continental_1961|guadagno_max"
+soglia = 500
+testo = "Guadagna 500 dollari rivendendo una Continental: le porte si aprono come un armadio, e il compratore è già dentro."
+
+# ---------------------------------------------------------------- Shelby Cobra 427 del 1966
+
+[[serie]]
+id = "cobra427_quarto"
+categoria = "marche"
+conta = "shelby_cobra_427_1966|quarto_min"
+sotto = true
+nomi = ["Morso", "Veleno", "Antidoto finito", "Niente da dichiarare"]
+soglie = [12.9, 12.3, 11.7, 11.1]
+testo = "Copri i 400 metri in meno di {n} secondi con la Cobra 427."
+
+[[serie]]
+id = "cobra427_velocita"
+categoria = "marche"
+conta = "shelby_cobra_427_1966|kmh_max"
+nomi = ["Il cappello è volato", "Gli occhiali anche", "Anche il buonsenso", "Resta il volante"]
+soglie = [230, 245, 260, 280]
+testo = "Raggiungi i {n} km/h con la Cobra 427: il parabrezza arriva al mento."
+
+[[impresa]]
+id = "cobra427_serie"
+categoria = "marche"
+nome = "Basta e avanza"
+conta = "shelby_cobra_427_1966|quarto_di_serie_min"
+sotto = true
+soglia = 13.5
+testo = "Copri i 400 metri in meno di 13,5 secondi con la Cobra 427 di serie: togliere piede conta più che aggiungere pezzi."
+
+[[impresa]]
+id = "cobra427_fumo"
+categoria = "marche"
+nome = "Anche in terza"
+conta = "shelby_cobra_427_1966|sgommata_m"
+soglia = 800
+testo = "Lascia 800 metri di gomma sull'asfalto con la Cobra 427: è lei che decide quando smettere."
+
+[[impresa]]
+id = "cobra427_alto"
+categoria = "marche"
+nome = "Alluminio sul ghiaccio"
+conta = "shelby_cobra_427_1966|alto_vinte"
+soglia = 3
+testo = "Vinci 3 corse sul Passo Alto con la Cobra 427: di notte, senza riscaldamento e con troppi cavalli."
+
+# ---------------------------------------------------------------- Plymouth Road Runner del 1969
+
+[[serie]]
+id = "roadrunner_quarto"
+categoria = "marche"
+conta = "plymouth_road_runner_1969|quarto_min"
+sotto = true
+nomi = ["Paga del venerdì", "Sabato pagato doppio", "Tredicesima", "Premio di produzione"]
+soglie = [14, 13.3, 12.7, 12.1]
+testo = "Copri i 400 metri in meno di {n} secondi con la Road Runner."
+
+[[serie]]
+id = "roadrunner_fumo"
+categoria = "marche"
+conta = "plymouth_road_runner_1969|sgommata_m"
+nomi = ["Clacson a due note", "Sveglia il cantiere", "Gomme a rate", "Due nuvole gemelle"]
+soglie = [100, 400, 1200, 3000]
+testo = "Lascia {n} metri di gomma sull'asfalto con la Road Runner."
+
+[[impresa]]
+id = "roadrunner_banco"
+categoria = "marche"
+nome = "Solo quello che serve"
+conta = "plymouth_road_runner_1969|banco_cv_max"
+soglia = 420
+testo = "Tira fuori 420 CV al banco dalla Road Runner: i tappetini costavano a parte, il motore no."
+
+[[impresa]]
+id = "roadrunner_serie"
+categoria = "marche"
+nome = "Panca unica e via"
+conta = "plymouth_road_runner_1969|quarto_di_serie_min"
+sotto = true
+soglia = 15.4
+testo = "Copri i 400 metri in meno di 15,4 secondi con la Road Runner di serie."
+
+[[impresa]]
+id = "roadrunner_strada"
+categoria = "marche"
+nome = "Casa, cantiere, casa"
+conta = "plymouth_road_runner_1969|km"
+soglia = 400
+testo = "Percorri 400 km con la Road Runner: lunedì alle sette deve partire."
+
 # ---------------------------------------------------------------- imprese
 
 [[impresa]]
@@ -4290,7 +4602,7 @@ id = "canale_battuti"
 categoria = "canale"
 conta = "acquedotto_vinte:*"
 nomi = ["Cinque nomi sul cemento", "Dodici graffiti", "Il muro è pieno", "Tutta la città qui sotto"]
-soglie = [5, 12, 22, 65]
+soglie = [5, 12, 22, 71]
 testo = "Batti {n} rivali diversi all'Acquedotto."
 
 [[serie]]
@@ -4316,7 +4628,7 @@ id = "canale_modelli"
 categoria = "canale"
 conta = "modelli:acquedotto_corse:1"
 nomi = ["Due nel letto asciutto", "Sei sotto l'arco", "Sfilata di piena", "Tutta la rimessa a mollo"]
-soglie = [2, 6, 15, 64]
+soglie = [2, 6, 15, 70]
 testo = "Fai almeno una corsa all'Acquedotto con {n} modelli diversi."
 
 [[impresa]]
@@ -4536,7 +4848,7 @@ id = "vetta_battuti"
 categoria = "vetta"
 conta = "alto_vinte:*"
 nomi = ["Cinque firme sul libro", "Dodici guidoni", "Il palo dei cartelli", "Scolpiti nella montagna"]
-soglie = [5, 12, 22, 65]
+soglie = [5, 12, 22, 71]
 testo = "Batti {n} rivali diversi sul Passo Alto."
 
 [[serie]]
@@ -4562,7 +4874,7 @@ id = "vetta_modelli"
 categoria = "vetta"
 conta = "modelli:alto_corse:1"
 nomi = ["Due in cordata", "Sei al rifugio", "Carovana d'inverno", "Tutta la rimessa sotto la neve"]
-soglie = [2, 6, 15, 64]
+soglie = [2, 6, 15, 70]
 testo = "Fai almeno una corsa sul Passo Alto con {n} modelli diversi."
 
 [[impresa]]

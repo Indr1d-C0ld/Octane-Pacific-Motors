@@ -1,0 +1,161 @@
+# Mercury Eight coupé 1949. Fascia, stucco crepato, radiatore, molle tagliate e lamiera dietro le ruote dal progetto del parco (C); il resto da conoscenza generale del modello: grado C.
+# Hanno una fonte (A, opuscoli Mercury del 1949, oldcarbrochures.org): balestre fasciate, pomello e scatto della sovramarcia, plancia, barrette della calandra.
+# Hanno una fonte (B): sei volt con il positivo a massa e serie 9CM (carnut.com), plancia di un anno solo (collectorcarmarket.com).
+versione = 1
+fascia = [300, 1800]
+rarita = 2
+km = [90000, 220000]
+
+[[difetto]]
+id = "piombo_crepato"
+nome = "PIOMBO CREPATO"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "Alla base del montante di dietro la vernice ha tre righe sottili come capelli. Lì il ferro non attira più."
+testo = "Un vecchio lavoro da carrozziere, saldato di fretta. Si raschia, si risalda e si ricomincia a limare."
+costo = 180
+
+[[difetto]]
+id = "lamiera_dietro"
+nome = "FONDO MARCIO DIETRO"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Dietro le ruote di coda la lamiera ha i bordi gonfi, e battendo con le nocche cade una polvere rossa."
+testo = "Lì si ferma tutto quello che le gomme raccolgono. Il pavimento del baule tiene per affetto."
+costo = 90
+cambia = ["sospensioni_post.sterzata_rollio * 1.8", "gomme.coda * 0.95", "telaio.massa_kg - 4"]
+
+[[difetto]]
+id = "massa_calcarea"
+nome = "RADIATORE MURATO"
+zona = "cofano"
+segno = "Dopo dieci minuti fermi la lancetta è a tre quarti, e in fondo al vaso l'acqua ha il colore del tè."
+testo = "Vent'anni di ruggine del blocco finiti nei canali. In marcia tiene, sul viale del sabato sera no."
+costo = 70
+cambia = ["liquidi.radiatore * 0.58", "motore.resa * 0.97"]
+
+[[difetto]]
+id = "spire_tagliate"
+nome = "MOLLE TAGLIATE MALE"
+zona = "sotto"
+segno = "Nei passaruota davanti c'è una striscia lucida, larga come una gomma. L'ultima spira ha il bordo bruciato."
+testo = "Due spire via con il cannello, e di corsa ne è rimasta poca. Si rimettono due molle giuste, tutte e due uguali."
+costo = 45
+cambia = ["sospensioni_ant.molla_n_mm * 1.28", "sospensioni_ant.estensione_ns_m * 0.72", "gomme.aderenza * 0.95"]
+
+[[difetto]]
+id = "valvola_bruciata"
+nome = "VALVOLA BRUCIATA"
+zona = "cofano"
+segno = "Con uno straccio davanti allo scarico si sente un soffio che manca, uno ogni due giri, puntuale come un creditore."
+testo = "Una valvola di scarico non chiude più. Per fortuna sta nel blocco: per sfortuna, sotto tutto il resto."
+costo = 85
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.91"]
+
+[[difetto]]
+id = "boccole_mangiate"
+nome = "BOCCOLE DELL'AVANTRENO"
+zona = "prova"
+segno = "Frenando a trenta miglia il volante si sposta di due dita a destra, poi torna indietro come se niente fosse."
+testo = "Sedici ingrassatori e nessuno che se ne sia ricordato. I bracci vanno dove vogliono, in frenata tutti insieme."
+costo = 55
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.45", "gomme.quota_laterale * 0.95", "freni.decelerazione_g * 0.96"]
+
+[[difetto]]
+id = "seconda_salta"
+nome = "SINCRONIZZATORE FINITO"
+zona = "prova"
+segno = "In discesa, lasciando il gas in seconda, la leva torna in folle da sola e il motore tira un sospiro."
+testo = "L'anello è liscio e il dente è tondo. Per un po' la si tiene con il ginocchio, poi si apre la scatola."
+costo = 60
+cambia = ["trasmissione.tempo_cambiata_s * 1.22", "trasmissione.rendimento * 0.985"]
+
+[[difetto]]
+id = "acqua_parabrezza"
+nome = "GUARNIZIONE DEL VETRO"
+zona = "dentro"
+segno = "Il tappeto dalla parte del passeggero è rigido come una crosta di pane, e sotto la radio c'è una riga bianca."
+testo = "La pioggia entra alla base della bacchetta di mezzo e scende dietro la plancia. Costa poco, se la radio è ancora viva."
+costo = 28
+
+[[normale]]
+zona = "fuori"
+segno = "Le porte sono spesse un palmo, e a chiuderle fanno un rumore basso, come il coperchio di un pianoforte."
+testo = "La cassa è così: fianchi pieni e ovatta dentro. Non è stucco, è il progetto del '49."
+
+[[normale]]
+zona = "fuori"
+segno = "Fra le barrette della calandra non ce ne sono due con lo stesso spazio, se si guarda bene da vicino."
+testo = "Sono pezzi infilati uno accanto all'altro e stretti a mano. Anche quelle uscite dalla fabbrica sorridevano un po' storto."
+
+[[normale]]
+zona = "cofano"
+segno = "Il cavo grosso che va alla carrozzeria parte dal polo con il segno più. Quello con il meno va al motorino."
+testo = "Sei volt con il positivo a massa, come sulle Ford. Chi la inverte scopre quanto costa una radio."
+
+[[normale]]
+zona = "cofano"
+segno = "Dalle teste escono due manicotti separati, e in fondo al motore ci sono due pompe che perdono una goccia per ciascuna."
+testo = "Ogni bancata ha la sua acqua. Una goccia al premistoppa è normale; due al secondo no."
+
+[[normale]]
+zona = "sotto"
+segno = "Le balestre dietro sono chiuse in una fodera di lamiera, come se qualcuno volesse nascondere quante foglie hanno."
+testo = "È la fodera di fabbrica, tiene dentro il grasso e fuori la sabbia. Si apre solo per rifare le balestre."
+
+[[normale]]
+zona = "dentro"
+segno = "Il tachimetro sta in una scatola sporgente e si allunga verso il volante: sembra aggiunto da un'altra auto."
+testo = "È la plancia del '49, fatta così per un anno solo. L'anno dopo l'avevano già cambiata."
+
+[[normale]]
+zona = "prova"
+segno = "Sopra le ventisei miglia, se si alza il piede, si sente uno scatto sotto il pavimento e i giri calano da soli."
+testo = "È la sovramarcia che entra, su quelle che l'hanno. Per tenerla fuori c'è il pomello sotto la plancia."
+
+[[normale]]
+zona = "prova"
+segno = "In curva la cassa si corica, aspetta, e si rialza quando la curva è finita da un pezzo."
+testo = "Molle da salotto e sedici quintali da portare a spasso. Era una qualità: il catalogo la chiamava riposo."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "MERCURY '49 con il tetto già abbassato. Il carrozziere ha cambiato mestiere, manca solo la vernice. E un po' di pavimento."
+stato = [0.30, 0.62]
+colore = "primer_grigio"
+storia = "Ritirata da una bottega di Maywood dopo lo sfratto. Il tetto lo aveva finito, il conto no."
+pezzi = { assetto = "OCCHI ROVESCIATI", banco = "FREGI VIA E STAGNO" }
+stile = { forma = "TAGLIATO IN PRIMER", ruote = "SOMBRERO" }
+prezzo = 690
+
+[[annuncio]]
+chi = "vedova"
+testo = "Mercury coupé 1949, blu, con la radio. La lavava lui ogni sabato. Adesso la guardo e basta, e mi sembra uno spreco."
+stato = [0.66, 0.92]
+colore = "blu_biscay"
+storia = "Un proprietario solo, a Glendale. Nel baule c'è ancora il secchio, con dentro la pelle di daino."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "LEAD SLED prugna, tre carburatori, teste Edmunds, moon. Non passa i dossi ma ferma il traffico. Solo chi capisce."
+stato = [0.80, 0.97]
+colore = "prugna_candy"
+storia = "Sei anni di sabati notte. Ha vinto due coppe da ferma e nessuna in movimento."
+pezzi = { monoblocco = "276 A CANNE LARGHE", aspirazione = "TRE 94 SU SHARP", testate = "EDMUNDS D'ALLUMINIO", camme = "WINFIELD SU-1A", scarico = "TUBI BELLFLOWER", radiatore = "QUATTRO FILE", assetto = "LONGHERONI AD ARCO", ammortizzatori = "CORTI E DURI", banco = "PARAFANGHI FUSI" }
+stile = { forma = "TETTO TAGLIATO", filetti = "CREMA", ruote = "DISCHI MOON", interni = "ROTOLI CREMA" }
+prezzo = 1750
+
+[[annuncio]]
+chi = "contadino"
+testo = "Mercury del 49. Va. Ha tirato un carretto e una volta una mucca. La mucca sta bene."
+stato = [0.15, 0.45]
+colore = "verde_calcutta"
+storia = "Vent'anni di terra battuta vicino a Oxnard. Sul divano dietro hanno dormito galline, con discrezione."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "MERCURY EIGHT con Touch-O-Matic, revisionata nella nostra officina. Garanzia trenta giorni oppure fino al cancello."
+stato = [0.50, 0.80]
+colore = "nero"
+storia = "Data in permuta per una station wagon. In famiglia erano diventati sei, compreso il cane."
+pezzi = { cambio = "TOUCH-O-MATIC", ponte = "4,27 DA SOVRAMARCIA" }

@@ -1137,7 +1137,7 @@ note = "In gioco con il questionario AMA della casa, settembre 1948 (A); 3690 lb
 id = "mercury_eight_1949"
 nome = "MERCURY EIGHT SPORT COUPE 1949"
 anno = 1949
-allestimento = "255 V8 a valvole laterali, coupé, tre marce con overdrive"
+allestimento = "255 V8 a valvole laterali, coupé a sei posti serie 9CM, tre marce senza sovramarcia"
 classe = "lead sled"
 carattere = "Un blocco di piombo elegante: lenta a muoversi, stabile e silenziosa in crociera, nata per essere abbassata e guardata."
 
@@ -1155,12 +1155,12 @@ alimentazione = "un doppio corpo Holley"
 
 [auto.trasmissione]
 tipo = "manuale"
-rapporti = [3.11, 1.77, 1.0]
-ponte = 4.27
+rapporti = [2.819, 1.604, 1.0]
+ponte = 3.9
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3385
+massa_lb = 3321
 passo_in = 118.0
 lunghezza_in = 206.8
 larghezza_in = 76.9
@@ -1216,7 +1216,7 @@ testo = "Abbassala al massimo, taglia il tetto e percorri il viale del sabato se
 [auto.fonti]
 tecnica = "C"
 link = ["https://www.conceptcarz.com/s9527/mercury-series-9cm.aspx", "https://www.automobile-catalog.com/car/1949/1783940/mercury_coupe.html", "https://www.classiccardatabase.com/specs.php?series=4746&year=1949&model=27186"]
-note = "Peso fonti 3375-3385 lb; prezzo 1945 o 1980 secondo la fonte. Numeri visti nel sommario di ricerca. Rapporti, ponte, compressione, larghezza e colori da memoria."
+note = "In gioco con 1586 kg in ordine di marcia. Il ponte 4,27 andava con la sovramarcia. Gli opuscoli la chiamano Six-Passenger Coupe; il nome resta quello di Street Rod. Rapporti del cambio dalla Ford dello stesso anno (C). Nessuna prova d'epoca trovata. Peso fonti 3375-3385 lb; prezzo 1945 o 1980 secondo la fonte. Numeri visti nel sommario di ricerca. Compressione, larghezza e colori da memoria."
 
 [[auto]]
 id = "cadillac_series_62_1949"
@@ -1481,21 +1481,21 @@ note = "In gioco con i rapporti della scheda di fabbrica Ford del 1949 (A); 3,11
 id = "hudson_hornet_1951"
 nome = "HUDSON HORNET CLUB COUPE 1951"
 anno = 1951
-allestimento = "sei in linea 308 con doppio carburatore Twin H-Power (kit di fine 1951)"
+allestimento = "sei in linea 308 con un solo Carter a due bocche; il Twin H-Power è un kit da banco dell'agosto 1951"
 classe = "muscle"
 carattere = "Si scende dentro l'auto: baricentro basso, curve da regina, un sei lunghissimo che spinge da basso. La più stabile della sua epoca."
 
 [auto.motore]
-sigla = "Hudson 308 Twin H-Power"
+sigla = "Hudson 308 H-145"
 schema = "L6 a valvole laterali"
-cc = 5047
+cc = 5050
 cilindri = 6
 compressione = 7.2
 hp = 145
 hp_giri = 3800
 lbft = 257
 lbft_giri = 1800
-alimentazione = "due doppio corpo Carter (Twin H)"
+alimentazione = "un doppio corpo Carter"
 
 [auto.trasmissione]
 tipo = "manuale"
@@ -1504,8 +1504,8 @@ ponte = 4.1
 trazione = "posteriore"
 
 [auto.misure]
-massa_lb = 3600
-passo_in = 124.9
+massa_lb = 3585
+passo_in = 123.9
 lunghezza_in = 208.1
 larghezza_in = 77.7
 altezza_in = 60.4
@@ -1567,7 +1567,7 @@ testo = "Vinci dieci giri sull'ovale di terra con la Hornet senza mai frenare ol
 tecnica = "B"
 prove = "B"
 link = ["https://over-drive-magazine.com/2022/07/29/1951-hudson-cars", "https://EN.wikipedia.com/wiki/Hudson_Hornet"]
-note = "145 hp e 257 lb-ft sono del sei di serie 1951; il guadagno del kit Twin H (venduto al banco, +20 hp secondo la scheda) non è sommato: in gioco si può contare come pezzo. Peso, prezzo e alcuni colori da memoria. Produzione del solo club coupé omessa (circa 12.000 stimate)."
+note = "In gioco con 1699 kg in ordine di marcia. Il Twin H esce dal banco ricambi nell'agosto 1951 e in fabbrica dal gennaio 1952: di serie c'è un carburatore solo, il kit è un pezzo d'officina. Passo dal questionario AMA della casa: i 124,875 pollici che girano per il 1951 sono un refuso. 145 hp e 257 lb-ft sono del sei di serie 1951; il guadagno del kit Twin H (venduto al banco, +20 hp secondo la scheda) non è sommato: in gioco si può contare come pezzo. Prezzo e alcuni colori da memoria. Produzione del solo club coupé omessa (circa 12.000 stimate)."
 
 [[auto]]
 id = "henry_j_1951"

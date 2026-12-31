@@ -1,0 +1,150 @@
+# Shelby Cobra 427 da strada, 1966. Listino da nuova $7.495, una venduta nuova a $6.145 (B: Sports Car Market); fascia dell'usato 1969: grado B del progetto del parco.
+# La storia del motore è vera (B: Wikipedia e Sports Car Market): duecentosessanta stradali, tutte con la scritta «427»; un centinaio aveva il 428 Police Interceptor, che alla Shelby costava circa 320 dollari contro 730.
+# Come si distinguono: il 427 ha i cappelli di banco stretti anche di traverso, con le teste dei bulloni in vista sui fianchi del basamento; il 428 no. Gli altri difetti e le stranezze: grado C.
+versione = 1
+fascia = [4000, 7000]
+rarita = 5
+km = [4000, 38000]
+
+[[difetto]]
+id = "e_un_428"
+nome = "NON È UN 427"
+zona = "cofano"
+segno = "Il fianco del basamento, sopra la coppa, è liscio: nessuna testa di bullone, nessun rilievo in lungo."
+testo = "Sotto la scritta c'è un 428 della polizia: uscì così, e nessuno lo disse. Per il motore vero servono soldi e pazienza."
+costo = 600
+attrezzo = "torcia"
+cambia = ["motore.potenza_hp * 0.88", "motore.coppia_lbft * 0.965", "motore.massimo_giri * 0.90"]
+
+[[difetto]]
+id = "calore_pedane"
+nome = "COIBENTAZIONE BRUCIATA"
+zona = "dentro"
+segno = "Accanto ai pedali la vernice ha fatto le bolle e il tappeto è rigido come cartone."
+testo = "Lo scarico passa a due dita e l'amianto se n'è andato. Cuociono i piedi, e anche i tubi di benzina e frizione."
+costo = 90
+cambia = ["trasmissione.tempo_cambiata_s * 1.10", "motore.potenza_hp * 0.97"]
+
+[[difetto]]
+id = "alluminio"
+nome = "PELLE CREPATA"
+zona = "fuori"
+segno = "Intorno ai rivetti dei parafanghi partono righe sottili, come i raggi in un disegno di bambino."
+testo = "L'alluminio si stanca dove il telaio torce. Si fora la punta di ogni riga, si salda e si ribatte: un mestiere che sanno in pochi."
+costo = 260
+
+[[difetto]]
+id = "bolle_in_coda"
+nome = "RADIATORE INTASATO"
+zona = "prova"
+segno = "Dopo due semafori la lancetta dell'acqua va a destra e sotto il muso si allarga una pozza verde."
+testo = "Metà dei canali è chiusa dal calcare. Si smonta, si bolle e si cambia il termostato, prima che ceda una guarnizione."
+costo = 110
+cambia = ["liquidi.radiatore * 0.72", "motore.resa * 0.985"]
+
+[[difetto]]
+id = "telaio_storto"
+nome = "TELAIO RADDRIZZATO"
+zona = "sotto"
+segno = "Uno dei due tubi grossi ha una saldatura lucida, e il passo a destra misura un dito meno che a sinistra."
+testo = "È uscita di strada, ed è tornata con il cannello. Va rimessa in dima e risaldata: il resto del conto è allineare tutto."
+costo = 500
+cambia = ["gomme.quota_laterale * 0.94", "sospensioni_ant.cedevolezza_gradi_kn * 1.40", "sospensioni_post.cedevolezza_gradi_kn * 1.40"]
+
+[[difetto]]
+id = "crociere"
+nome = "SNODI FINITI"
+zona = "prova"
+segno = "Mollando e riprendendo il gas in terza, da dietro arriva un doppio colpo, come di chi bussa e ribussa."
+testo = "Le crociere dei semiassi hanno preso gioco: quattro, con i cuscinetti. Si fanno tutte insieme o si ricomincia tra un mese."
+costo = 75
+cambia = ["trasmissione.rendimento * 0.975", "sospensioni_post.cedevolezza_gradi_kn * 1.30"]
+
+[[difetto]]
+id = "pompa_freni"
+nome = "PINZE GRIPPATE"
+zona = "sotto"
+segno = "Dopo il giro, un disco davanti è azzurro e troppo caldo per la mano; l'altro è appena tiepido."
+testo = "Un pistone non torna indietro e l'altro non spinge. Revisione completa, gomme dei cilindretti e liquido nuovo."
+costo = 85
+cambia = ["freni.decelerazione_g * 0.88", "gomme.rotolamento * 1.08"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le porte non hanno la maniglia fuori, e nemmeno i cristalli."
+testo = "Si infila la mano e si tira la levetta interna. I laterali sono di plastica e stanno nel baule con la capote."
+
+[[normale]]
+zona = "fuori"
+segno = "Le gomme di dietro sono di una misura più panciuta di quelle davanti, e il cerchio è più profondo."
+testo = "I cerchi escono così, più larghi dietro. Per quello i parafanghi posteriori sembrano di un'altra macchina."
+
+[[normale]]
+zona = "cofano"
+segno = "Sul parafango c'è scritto 427 e si vede un quadricorpo solo, non due."
+testo = "Le ultime stradali ne avevano uno e il 427 autentico. I carburatori non provano niente: si guarda il basamento, di fianco."
+
+[[normale]]
+zona = "cofano"
+segno = "Al minimo le punterie ticchettano tutte insieme, fitte, come una stanza di dattilografe."
+testo = "Sono meccaniche, con il loro gioco: se tacessero sarebbe peggio. Preoccupa un colpo solo, non il coro."
+
+[[normale]]
+zona = "sotto"
+segno = "Gli scarichi corrono sotto il fondo e finiscono dietro, non davanti alle ruote posteriori."
+testo = "Quelli laterali erano delle Competition e delle S/C. Su una stradale li ha aggiunti qualcuno, e va chiesto chi."
+
+[[normale]]
+zona = "sotto"
+segno = "Il differenziale è appeso al telaio e le ruote di dietro stanno un poco inclinate verso l'interno."
+testo = "Quattro ruote indipendenti: non c'è un ponte rigido. Mezzo grado in dentro è quello che ci vuole."
+
+[[normale]]
+zona = "dentro"
+segno = "La lancetta del tachimetro parte da destra e gira al contrario di tutte le altre."
+testo = "È uno strumento inglese fatto così. Il primo giorno si crede di rallentare: è l'unico pericolo che non fa rumore."
+
+[[normale]]
+zona = "prova"
+segno = "La leva del cambio è piegata in avanti e la frizione pesa quanto un cancello."
+testo = "Il cambio sta molto indietro e la leva torna verso la plancia. Il pedale è duro da nuovo: tiene quattrocentottanta libbre-piede."
+
+[[annuncio]]
+chi = "dottore"
+testo = "COBRA 427 del '66, blu. La uso la domenica, da solo: in due non è voluto tornare nessuno. Astenersi giovani."
+stato = [0.75, 0.96]
+storia = "Dentista di La Jolla. Nel vano porta c'è un taccuino con le uscite: undici, e l'ultima finisce a metà riga."
+colore = "blu_guardsman"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Cobra da strada, sul fianco c'è scritto 427. Sotto c'è il 428, ve lo dico io prima che ve lo dica un altro. Prezzo di conseguenza."
+stato = [0.55, 0.82]
+storia = "Il primo padrone l'ha scoperto al terzo tagliando. Ha scritto due lettere alla Shelby, e poi l'ha venduta."
+colore = "rosso_rangoon"
+pezzi = { monoblocco = "428 INTERCEPTOR" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "427 side oiler, laterali S/C, Halibrand, arco. Dodici e rotti con le gomme giuste. La prova la guido io, voi vi tenete."
+stato = [0.55, 0.85]
+storia = "Due anni fra Riverside e Willow Springs. I fori del numero sulla porta sono chiusi con lo stucco, uno no."
+colore = "alluminio_nudo"
+pezzi = { scarico = "LATERALI S/C", ruote = "HALIBRAND", tubi = "ARCO DIETRO LA TESTA", gomme = "SPORTS CAR SPECIAL", olio = "MASSA NEL MENTO", rollio = "DAVANTI E DIETRO" }
+stile = { fasce = "NERE OPACHE", tondo = "BIANCO", cerchi = "HALIBRAND GRIGIE" }
+prezzo = 6800
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "SHELBY COBRA 1966, rimasta in salone. Colore richiesto da un cliente che poi l'ha provata. Trattiamo volentieri."
+stato = [0.80, 0.98]
+storia = "Quattordici mesi accanto alle familiari, con un cartello sul cofano: non mettere in moto al chiuso."
+colore = "verde_vineyard"
+
+[[annuncio]]
+chi = "vedova"
+testo = "Macchina scoperta, di alluminio, molto rumorosa. Mio marito la usava per andare a prendere il pane. Tornava sempre tardi."
+stato = [0.45, 0.80]
+storia = "Una fiancata è più nuova dell'altra. La signora dice che fu un cipresso, e che il cipresso sta bene."
+colore = "bianco_wimbledon"
+stile = { fasce = "BIANCHE" }

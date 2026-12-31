@@ -1,0 +1,143 @@
+# Lincoln Continental berlina 1961, 430 a doppio corpo. La fascia è quella del progetto del parco (C). Serrature, vetri elettrici, valvole che si incollano e ruggine attorno
+# alle porte vengono da guide all'acquisto e pareri di proprietari (Hagerty, carsurvey.org: B); il resto è conoscenza generale del modello (C).
+versione = 1
+fascia = [700, 1900]
+rarita = 3
+km = [70000, 165000]
+
+[[difetto]]
+id = "porte_marce"
+nome = "RUGGINE ALLE PORTE"
+zona = "fuori"
+segno = "Aperte a novanta gradi, le due di dietro scendono di un dito e lasciano una polvere rossa sul brancardo."
+testo = "Le cerniere stanno nel montante posteriore, che trattiene l'acqua. Si taglia, si salda e poi si richiude tutto a filo."
+costo = 160
+
+[[difetto]]
+id = "sfiato_collettore"
+nome = "TUBI DEL VUOTO CREPATI"
+zona = "cofano"
+segno = "Un soffio sottile dietro il filtro dell'aria; il minimo sale e scende come se respirasse."
+testo = "La gomma cotta fa entrare aria nel collettore. Ne soffrono il motore, il servofreno e le quattro serrature."
+costo = 32
+cambia = ["motore.resa * 0.955", "freni.decelerazione_g * 0.93"]
+
+[[difetto]]
+id = "valvola_pigra"
+nome = "VALVOLE INCOLLATE"
+zona = "cofano"
+segno = "A freddo zoppica con regolarità per mezzo minuto, poi si rimette in riga da solo."
+testo = "Ferma a lungo, la testa si impasta di morchia e qualche stelo resta aperto. Si smonta, si lava, si rialesa."
+costo = 95
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.92", "motore.coppia_lbft * 0.95"]
+
+[[difetto]]
+id = "radiatore_pieno"
+nome = "RADIATORE INCROSTATO"
+zona = "prova"
+segno = "Dopo due isolati al passo la lancetta dell'acqua ha già superato la metà, e non torna indietro."
+testo = "Nove anni di acqua dura: un terzo dei canali è chiuso. Con sette litri di motore davanti, l'estate diventa lunga."
+costo = 80
+cambia = ["liquidi.radiatore * 0.70"]
+
+[[difetto]]
+id = "motorini"
+nome = "RELÈ E MOTORINI MORTI"
+zona = "dentro"
+segno = "Premendo il tasto del vetro dietro a destra si abbassano le luci del cruscotto, e nient'altro."
+testo = "Sotto i sedili corrono chilometri di filo e una fila di relè. Trovare quello giusto costa più che cambiarlo."
+costo = 130
+
+[[difetto]]
+id = "nastri_lisci"
+nome = "NASTRI CONSUMATI"
+zona = "prova"
+segno = "Fra la prima e la seconda passa un attimo vuoto, lungo abbastanza da dire il nome della via."
+testo = "Ogni partenza muove due tonnellate e un quarto, e i nastri del Turbo-Drive hanno finito la vernice."
+costo = 112
+cambia = ["trasmissione.rendimento * 0.95", "trasmissione.tempo_cambiata_s * 1.50"]
+
+[[difetto]]
+id = "boccole_andate"
+nome = "BOCCOLE DELLE BALESTRE"
+zona = "sotto"
+segno = "Dove le foglie si attaccano alla scocca la gomma esce a riccioli, e il ponte ha lasciato una riga lucida."
+testo = "Il '61 le aveva grandi e morbide per far tacere la strada. Sbriciolate, il ponte sterza per conto suo."
+costo = 48
+cambia = ["sospensioni_post.antiaffondamento * 0.70", "gomme.quota_laterale * 0.96", "gomme.coda * 0.95"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le porte dietro si aprono dalla parte sbagliata: la maniglia sta davanti e le cerniere in fondo."
+testo = "È il suo tratto più celebre. Le quattro maniglie si incontrano a metà fiancata, e per scendere ci si alza e basta."
+
+[[normale]]
+zona = "fuori"
+segno = "In coda c'è una griglia larga quanto quella del muso, ma dietro non c'è niente da raffreddare."
+testo = "Ornamento e basta. La casa voleva che chi resta indietro vedesse una faccia, e non un baule."
+
+[[normale]]
+zona = "cofano"
+segno = "I tergicristalli non hanno motorino: due tubi d'olio vanno dalla scatola dello sterzo alla paratia."
+testo = "Sono idraulici, mossi dalla pompa del servosterzo. Girando il volante da fermi rallentano un poco: va bene così."
+
+[[normale]]
+zona = "sotto"
+segno = "Per quanto si cerchi, non si trova un telaio: i longheroni finiscono dentro il pavimento."
+testo = "Scocca portante, come la Thunderbird nata nella stessa fabbrica. Pesa due tonnellate e un quarto lo stesso."
+
+[[normale]]
+zona = "dentro"
+segno = "Con una porta accostata si accende una gemma rossa sulla plancia, e resta lì finché non la si richiude."
+testo = "È la spia delle serrature: con le porte dietro incernierate in coda, la casa ha preferito esagerare."
+
+[[normale]]
+zona = "dentro"
+segno = "Non esiste un manometro dell'olio, e nemmeno un amperometro: solo due vetrini spenti."
+testo = "Hanno soltanto la spia. Al cliente bastava sapere quando chiamare qualcuno."
+
+[[normale]]
+zona = "prova"
+segno = "Con la leva sulla seconda D parte molle, e la prima non entra neppure insistendo."
+testo = "Una delle due gamme comincia dalla seconda marcia, per la neve e per i passeggeri. L'altra usa tutte e tre."
+
+[[annuncio]]
+chi = "dottore"
+testo = "CONTINENTAL 1961, quattro porte. Due posti nel garage dello studio, tre automobili. Parte quella che i pazienti notano di più."
+stato = [0.72, 0.95]
+storia = "Tagliandi ogni seimila miglia esatte, con la ricetta spillata alla fattura."
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "LINCOLN Continental '61. Aria condizionata, sedile elettrico, noce vera. Si accomodi dietro, poi ne parliamo."
+stato = [0.82, 0.98]
+storia = "Auto di cortesia di un albergo di Wilshire: sempre asciugata a mano, mai lasciata al sole."
+colore = "nero_di_gala"
+stile = { interni = "PELLE CASTAGNA", volante = "NOCE A RICHIESTA" }
+
+[[annuncio]]
+chi = "vedova"
+testo = "Lincoln azzurra del 1961. Lui guidava, io stavo dietro a leggere. Non ho mai imparato dove si mette la benzina."
+stato = [0.60, 0.88]
+storia = "Il divano davanti è consumato a sinistra, quello dietro a destra. Il resto è intatto."
+colore = "platino"
+
+[[annuncio]]
+chi = "meccanico"
+testo = "CONTINENTAL, motore del '66 e dischi davanti. Fatta per me, venduta perché mia moglie vuole vedere il pavimento del garage."
+stato = [0.55, 0.82]
+storia = "Il 462 arriva da una scoperta tamponata a Glendale. Il montaggio è pulito, il conto non è mai stato fatto."
+pezzi = { monoblocco = "462 DEL '66", freni = "DISCHI DEL '65", radiatore = "MASSA A QUATTRO FILE" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "LINCOLN '61. Le porte dietro sono bloccate chiuse. Le davanti no, quindi ci si entra. Il prezzo è al chilo."
+stato = [0.10, 0.42]
+storia = "Ha fatto da pollaio per un inverno, in Antelope Valley. Le galline avevano preferito il sedile dietro."
+
+[[annuncio]]
+chi = "piazzista"
+testo = "Continental 1961: i clienti firmano prima ancora che spenga il motore. Vendo per passare a qualcosa che beva meno."
+stato = [0.48, 0.76]
+storia = "Centomila miglia di aspirapolvere e campionari. Nel baule ce n'è ancora uno, in omaggio."

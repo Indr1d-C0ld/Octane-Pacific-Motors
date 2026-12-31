@@ -106,6 +106,7 @@ scelte = [
 
 - `veste`: una tinta per zona. Le zone sono `tetto`, `livrea`, `fianchi`, `seconda`, `cerchi`, `borchie`, `fascia`, `vetri`, `cromature`, `sedili`; quali ci siano lo decide la carrozzeria.
 - `arredo = { capote = "su" }`: alza la capote di una scoperta, in tutte le viste e dal posto di guida. La tela si ritinge con la zona `tetto`.
+- `arredo = { tetto = "tagliato" }`: la seconda forma della carrozzeria, per chi ha `tagliata = true` nel [modello](../modelli/FORMATO.md). Dal posto di guida il parabrezza si abbassa.
 - `arredo`: voci del [posto di guida](../abitacoli/FORMATO.md): volante, pomello, plancia, dadi, statuina.
 - `gradi`: da che parte si guarda l'auto mentre si sceglie. 90 di fianco (predefinito), 35 di tre quarti dietro, 145 davanti.
 - `ruote`: come per i pezzi. Se stile e pezzo dicono due cerchi diversi, decide lo stile.
@@ -148,7 +149,7 @@ Due convenzioni:
 
 ## Che effetto fanno
 
-Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 30/12/2026. Cinquantotto auto di serie e preparate per i 402 metri, a punto:
+Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 31/12/2026. Settanta auto di serie e preparate per i 402 metri, a punto:
 
 | Auto | CV | kg | 0–100 (s) | 402 m (s) | uscita (km/h) | massima (km/h) | 97–0 (m) | curva (g) |
 |---|---|---|---|---|---|---|---|---|
@@ -194,6 +195,10 @@ Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 30/12/2026
 | Plymouth Fury 1962 | 154 → 407 | 1545 → 1448 | 11,2 → 5,8 | 17,48 → 13,22 | 130 → 182 | 183 → 257 | 52,9 → 46,4 | 0,64 → 0,82 |
 | Fairlane 500 Hi-Po 1964 | 198 → 450 | 1440 → 1369 | 8,6 → 4,8 | 15,92 → 12,46 | 141 → 188 | 198 → 263 | 51,8 → 49,2 | 0,68 → 0,90 |
 | Galaxie 7-Litre 1966 | 280 → 625 | 1868 → 1639 | 8,6 → 4,9 | 15,93 → 12,41 | 144 → 194 | 188 → 266 | 51,5 → 41,4 | 0,67 → 0,81 |
+| Chevrolet Master 85 1940 | 77 → 508 | 1363 → 1266 | 21,5 → 4,9 | 21,38 → 12,62 | 101 → 193 | 131 → 260 | 61,1 → 49,0 | 0,61 → 0,84 |
+| Oldsmobile Super 88 1952 | 143 → 659 | 1748 → 1554 | 12,1 → 5,1 | 17,93 → 12,45 | 122 → 199 | 164 → 286 | 55,3 → 45,8 | 0,63 → 0,81 |
+| Valiant V-100 1963 | 106 → 410 | 1213 → 1160 | 13,7 → 4,9 | 18,44 → 12,47 | 117 → 189 | 158 → 260 | 51,3 → 44,1 | 0,68 → 0,90 |
+| Chevrolet Cabriolet 1940 | 77 → 371 | 1490 → 1369 | 23,1 → 5,0 | 21,93 → 13,27 | 99 → 175 | 122 → 233 | 59,0 → 49,6 | 0,61 → 0,84 |
 | Maggiolino 1963 | 34 → 124 | 740 → 675 | 30,4 → 7,0 | 22,75 → 14,73 | 91 → 146 | 118 → 188 | 47,2 → 43,5 | 0,65 → 0,77 |
 | Porsche 356B Super 1960 | 75 → 166 | 935 → 857 | 13,5 → 6,3 | 18,52 → 14,03 | 119 → 156 | 166 → 194 | 56,7 → 56,0 | 0,66 → 0,77 |
 | Mini Cooper S 1965 | 73 → 181 | 698 → 600 | 12,1 → 6,0 | 18,07 → 13,69 | 121 → 173 | 158 → 220 | 49,5 → 41,8 | 0,73 → 0,93 |
@@ -212,6 +217,12 @@ Misurato dal nucleo con le stesse prove delle riviste, fra il 24 e il 30/12/2026
 | Avanti 1963 | 234 → 445 | 1588 → 1488 | 9,0 → 6,1 | 16,06 → 13,34 | 146 → 186 | 202 → 235 | 52,6 → 47,7 | 0,68 → 0,79 |
 | Meyers Manx 1966 | 34 → 196 | 582 → 629 | 27,6 → 4,7 | 21,67 → 12,86 | 96 → 170 | 114 → 211 | 44,9 → 43,3 | 0,70 → 0,84 |
 | SC/Rambler 1969 | 265 → 517 | 1429 → 1311 | 7,3 → 4,3 | 14,75 → 11,74 | 159 → 203 | 181 → 279 | 45,3 → 39,6 | 0,76 → 0,95 |
+| Hudson Hornet 1951 | 118 → 439 | 1699 → 1513 | 15,9 → 5,5 | 19,60 → 13,11 | 113 → 180 | 149 → 239 | 52,5 → 44,8 | 0,65 → 0,89 |
+| Mercury Eight 1949 | 100 → 426 | 1586 → 1499 | 17,8 → 4,9 | 20,11 → 12,91 | 107 → 174 | 141 → 242 | 56,9 → 47,0 | 0,64 → 0,88 |
+| Nash Metropolitan 1956 | 42 → 197 | 851 → 817 | 25,6 → 5,7 | 22,39 → 13,76 | 95 → 160 | 122 → 201 | 56,8 → 47,8 | 0,63 → 0,86 |
+| Lincoln Continental 1961 | 182 → 588 | 2328 → 1994 | 13,2 → 5,4 | 18,59 → 12,76 | 122 → 188 | 185 → 265 | 62,3 → 56,7 | 0,68 → 0,87 |
+| Shelby Cobra 427 1966 | 333 → 648 | 1147 → 1080 | 5,9 → 3,8 | 13,33 → 10,82 | 175 → 224 | 236 → 303 | 43,4 → 40,7 | 0,79 → 0,92 |
+| Plymouth Road Runner 1969 | 272 → 684 | 1648 → 1494 | 8,0 → 4,8 | 15,25 → 11,88 | 153 → 206 | 195 → 288 | 52,5 → 49,6 | 0,77 → 0,96 |
 
 I pezzi sono scelti uno alla volta, finché il tempo scende: non è detto che non ci sia una combinazione più veloce. La Model A ce l'ha: con il V8 Chevrolet 327 e tutto il resto a punto arriva a 468 cavalli e a 12,20 s, ma ci si arriva solo cambiando più pezzi insieme. Conta il quarto di miglio e basta: la massima della Corvette resta quella di serie, perché per partire forte monta il ponte da 4,56.
 

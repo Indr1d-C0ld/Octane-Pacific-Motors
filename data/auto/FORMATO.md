@@ -125,7 +125,7 @@ Il primo comando compila e lancia le prove; il secondo rifà le prove su strada 
 
 ## Che cosa torna e che cosa no
 
-Aggiornato al 30/12/2026, sessantaquattro schede.
+Aggiornato al 31/12/2026, settanta schede.
 
 | Auto | 0–60 (s) | epoca | quarto di miglio (s) | epoca | uscita (mph) | epoca | massima (mph) | epoca |
 |---|---|---|---|---|---|---|---|---|
@@ -193,6 +193,12 @@ Aggiornato al 30/12/2026, sessantaquattro schede.
 | Studebaker Avanti R2 1963 | 8,0 | 6,3–7,9 | 16,0 | 16,0–16,2 | 90 | 88–93 | 126 | 118–135 |
 | Meyers Manx 1966 | 22,4 | – | 21,7 | – | 60 | – | 71 | – |
 | AMC Hurst SC/Rambler 1969 | 7,0 | 6,3 | 14,7 | 14,2–14,7 | 99 | 96–101 | 112 | 108 |
+| Hudson Hornet Club Coupe 1951 | 14,9 | – | 19,6 | – | 70 | – | 93 | 97 |
+| Mercury Eight Sport Coupe 1949 | 16,6 | – | 20,1 | – | 67 | – | 87 | – |
+| Nash Metropolitan 1500 1956 | 23,5 | – | 22,4 | – | 59 | – | 76 | – |
+| Lincoln Continental Sedan 1961 | 12,4 | 12,4 | 18,6 | – | 76 | 75,5 | 115 | – |
+| Shelby Cobra 427 stradale 1966 | 5,2 | 4,5–5,3 | 13,3 | 12,8–13,8 | 109 | 106–109 | 147 | – |
+| Plymouth Road Runner 1969 | 7,2 | 7,1 | 15,2 | 15,0 | 95 | 96 | 121 | 114 |
 
 Tempi parziali, in secondi da fermo:
 
@@ -222,6 +228,8 @@ Tempi parziali, in secondi da fermo:
 | SC/Rambler, simulazione | 2,9 | 3,9 | 5,4 | 7,0 | 8,5 | 10,8 | 12,9 | 15,6 |
 | Avanti R2, 0–60 e parziali pubblicati | – | – | – | 7,9 | 10,3 | 12,8 | 15,4 | 18,9 |
 | Avanti R2, simulazione | – | – | – | 8,0 | 10,4 | 12,7 | 16,3 | 19,6 |
+| Road Runner, *Car and Driver* 1/1968 | 2,2 | 3,3 | 5,1 | 7,1 | 8,8 | 10,8 | 13,6 | 16,0 |
+| Road Runner, simulazione | 3,1 | 4,2 | 5,8 | 7,2 | 9,3 | 11,2 | 14,3 | 17,2 |
 
 Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (Mustang da 210 e 271 CV, Charger R/T), perché non ho trovato una prova completa dell'auto esatta. Quelli della E-Type sono di riviste americane del 1961, lette in una raccolta; la massima non torna, perché le auto prestate alla stampa avevano gomme da corsa e condotti rifiniti. Della Corvair c'è *Motor Trend* 1/1965, da fonti secondarie, e la sua `resa`, 0,64, è tarata su quella velocità d'uscita. Per il pick-up, la giardiniera, la Willys e l'Eldorado non si è trovata una prova. Quelli della Shelby sono di due sorelle con lo stesso 428: la Mach 1 automatica, più leggera e con il ponte corto, e la GT500 KR 1968 a quattro marce. Quelli della Falcon vengono da due 170 diverse. Quelli della Firebird sono di due sorelle automatiche del 1968 che non vanno d'accordo. Per la Styleline non c'è nessuna prova d'epoca, solo stime in rete, scritte nella scheda; peso, motore, cambio e sterzo vengono invece dai fogli di fabbrica. Non hanno una prova d'epoca neanche la Pontiac del 1950, la Fairlane del 1955, la Mercury del 1960, la Mercury Custom del 1956, la Fury e la Fairlane del 1964: le schede citano le parenti più vicine. Della Master De Luxe del 1938, della Ford Victoria del 1951 e delle due Chevrolet del 1940 non si è trovata neanche una parente provata da una rivista; le due del 1940 hanno però il fascicolo di fabbrica, da cui vengono potenza netta, pesi, molle, freni e quote. Anche la Super 88 del 1952 è senza prova: i 12,2 e 19,9 s che si trovano in rete sono gli stessi attribuiti alla 1951 da 135 cavalli. Della V-100 con il 225 non c'è una prova completa: l'intervallo dello 0–60 va da un tempo di Tom McCahill sulla 1962, citato da altri, a quello ricavato da *Motor Trend* 3/1964 per differenza dalla V8.
 
@@ -251,6 +259,11 @@ Gli intervalli della Mustang e della Daytona comprendono prove di auto sorelle (
 - **Mustang con il 289 K.** Montato in officina, a 0,72 e con il ponte 3,89 torna entro il 9% sui tempi di *Car Life* (0–60 in 8,0 s contro 8,3, 0–100 in 20,6 contro 22,5), ma esce dal quarto a 91 miglia/h contro 85. L'auto della rivista aveva la frizione difettosa.
 - **Corvette 1968, tempi parziali.** Sono di una sorella scoperta con il ponte 3,55 invece di 3,70: a 50 miglia/h la nostra è mezzo secondo più svelta, a 30 è pari e a 90 due decimi più lenta.
 - **Charger 1966, velocità massima.** Esce più alta del 7% di quella pubblicata.
+- **Road Runner, i primi metri e lo 0–60.** È la più lenta di tutte a 30 miglia/h: nove decimi dopo la rivista, che la provò nella versione del 1968. Le gomme F70 la fermano, poi recupera. Il recupero dipende però dal fuorigiri, stimato a 5.700: cambiando a 5.400, come la rivista, le 60 arrivano in 7,7 s. La massima pubblicata, 114, è quella vista sullo strumento durante la prova. I 14,35 s a 101,58 attribuiti a *Motor Trend* non si ritrovano e chiederebbero al volano tutti i cavalli lordi.
+- **Cobra 427.** La scheda è di una delle ultime stradali, 410 cavalli e un quadricorpo. I 4,3 s e i 12,2 a 118 miglia/h che si leggono dappertutto sono di una versione da corsa. Le due prove della stradale vengono da una raccolta senza numero di pagina (grado C), come il peso.
+- **Continental.** `resa` 0,60, il minimo ammesso, è tarata sulla velocità d'uscita della berlina del 1962 (*Motor Trend* 5/1962). Il quarto in 19,7 s della stessa prova è escluso: con i suoi parziali l'auto avrebbe percorso 417 metri. La frenata, 204 piedi da 60 miglia/h, è tarata sui 205 della rivista.
+- **Hornet.** La massima è il 5% sotto le 97 miglia/h pubblicate senza cambio e ponte; con l'Hydra-Matic e il ponte 3,58 si arriva a 96. La `resa`, 0,80, viene dalla sorella del 1954 (*Motor Life* 3/1954), simulata a parte: quarto entro il 2,3%, massima entro lo 0,2%. Il baricentro a 535 mm è stimato.
+- **Mercury 1949 e Metropolitan 1500.** Nessuna prova d'epoca con la fonte. La Mercury usa la `resa` della Ford Victoria 1951, stesso blocco, e le sta davanti di tre decimi.
 - **I primi metri.** Quasi tutte le auto arrivano a 30 miglia/h da tre a sette decimi dopo le riviste; la più lontana è la Corvette 1956, che fino a 80 resta indietro fra tre e sei decimi. Le cause sono due, e diverse da un'auto all'altra. La Corvette ha il gas tutto aperto e non arriva al limite delle gomme: le manca coppia, perché `resa` toglie la stessa quota a ogni regime. Charger 1966, Camaro e Polara invece sono ferme al limite delle gomme. Provate tutte e due le correzioni su ventidue auto, e nessuna adottata: togliere meno coppia ai bassi regimi avvicina Corvette e Impala ma allontana Imperial e Falcon, e lo scarto medio su 0–60, quarto e uscita peggiora; l'8% di aderenza in più avvicina la Charger ma porta la Chevelle il 10% sotto il suo 0–60. Partono tardi anche la Lancer 1955 (quasi sei decimi a 30 miglia/h, ma a 60 è mezzo secondo avanti) e la Thunderbird 1961 (sei decimi a 50, contro una decappottabile più pesante). La Toronado, che con la trazione davanti in partenza scarica proprio le ruote che spingono, arriva a 30 miglia/h in 3,9 s contro i 3,2 di *Car Life* e i 3,4 di *Motor Trend*, e a 50 ha già recuperato. Nelle prove queste auto hanno una tolleranza dichiarata, `partenza_lenta()`.
 - **Camaro, oltre le 80 miglia/h.** Va più forte della prova di *Car and Driver*: 100 miglia/h in 20,0 s contro 23,0. Quell'auto pesava in prova 134 libbre più della nostra.
 - **Cougar, velocità massima.** Della quattro marce con il 390 non c'è una prova d'epoca. Simulata a parte com'era la GT automatica di *Car Life* 7/1967 (3.920 libbre in prova, ponte 3,25, cambiate a 4.900 e 4.700 giri), torna da ferma a 100 miglia/h entro quattro decimi, ma tocca le 122 contro le 115 della rivista, che corrispondono al regime di potenza.

@@ -1,0 +1,145 @@
+[auto]
+nome = "Continental Sedan"
+marca = "Lincoln"
+allestimento = "berlina quattro porte, V8 430 a doppio corpo, Turbo-Drive a due gamme, aria condizionata, sedile elettrico a sei vie"
+anno = 1961
+indice = 122
+
+[motore]
+sigla = "V8 430 CONTINENTAL"
+cilindrata_cc = 7046
+cilindri = 8
+compressione = 10.0
+potenza_hp = 300
+potenza_giri = 4100
+coppia_lbft = 465
+coppia_giri = 2000
+resa = 0.60
+inerzia_kgm2 = 0.33
+minimo_giri = 475
+massimo_giri = 4700
+
+[trasmissione]
+tipo = "automatico"
+rapporti = [2.37, 1.48, 1.00]
+retromarcia = 1.84
+ponte = 2.89
+rendimento = 0.90
+tempo_cambiata_s = 0.55
+stallo_giri = 1750
+moltiplicazione = 2.1
+cambiate_giri = [4100, 4200]
+
+[telaio]
+massa_kg = 2328
+ripartizione_ant = 0.548
+passo_mm = 3124
+carreggiata_ant_mm = 1577
+carreggiata_post_mm = 1549
+baricentro_mm = 560
+lunghezza_mm = 5395
+larghezza_mm = 1996
+altezza_mm = 1359
+sbalzo_ant_mm = 885
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 21.5
+barra_n_mm = 4.5
+compressione_ns_m = 1300
+estensione_ns_m = 2900
+corsa_mm = 95
+centro_rollio_mm = 38
+antiaffondamento = 0.12
+cedevolezza_gradi_kn = 0.24
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 22
+compressione_ns_m = 1150
+estensione_ns_m = 2550
+corsa_mm = 105
+centro_rollio_mm = 280
+antiaffondamento = 0.32
+sterzata_rollio = 0.05
+
+[gomme]
+misura = "9.00-14"
+tipo = "tele incrociate"
+raggio_mm = 344
+carico_nominale_n = 7000
+aderenza = 0.85
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 26
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.57
+ripartizione_ant = 0.57
+massa_ant_kg = 11
+massa_post_kg = 11
+
+[aerodinamica]
+cx = 0.50
+area_m2 = 2.20
+portanza_ant = 0.14
+portanza_post = 0.07
+
+[sterzo]
+rapporto = 18.5
+angolo_massimo_gradi = 36
+
+[liquidi]
+serbatoio_l = 79.5
+acqua_l = 23.6
+termostato_c = 80
+ebollizione_c = 118
+olio_minimo_bar = 1.2
+olio_valvola_bar = 3.9
+
+[prove]
+da_0_a_60_s = 12.4
+quarto_miglio_mph = 75.5
+frenata_60_piedi = 205
+tempi_mph = [30, 45, 60]
+tempi_s = [4.4, 7.6, 12.4]
+
+[fonti]
+motore = "A Motor Trend, aprile 1961, p. 83, tabella della 1961: 430 pollici cubi, 4,3 x 3,7, 10 a uno, un doppio corpo, 300 CV lordi a 4.100 giri, 465 libbre-piede a 2.000: https://www.web.imperialclub.info/Articles/61MotorTrend/index.htm . Il doppio corpo è un Carter ABD (B, conceptcarz.com, letto nel riassunto di una ricerca). Discordi: carnut.com scrive 315 CV, che erano della 1960, e 465 libbre-piede a 2.200 giri (https://carnut.com/specs/gen/linc60.html)"
+"motore.resa" = "C tarata sulla sola velocità d'uscita di Motor Trend, maggio 1962 (75,5 miglia/h; la simulazione 75,8). È la stessa della Mercury Monterey del 1960, che ha un motore della stessa serie. 0-60 e tempi parziali restano verifica"
+"motore.inerzia_kgm2" = "C stima, con la pompa del convertitore; un filo più del 383, che ha la corsa più corta"
+"motore.minimo_giri" = "C stima, a leva innestata"
+"motore.massimo_giri" = "C stima: punterie idrauliche e cambiate a 4.100-4.200 giri; per il quadricorpo del 1963 motor-car.net dà 4.800 (B)"
+trasmissione = "A Turbo-Drive a due gamme di serie, ponte 2,89 l'unico in listino nel 1961: Motor Trend, aprile 1961, pp. 78 e 83: https://www.web.imperialclub.info/Articles/61MotorTrend/index.htm"
+"trasmissione.rapporti" = "B 2,37 / 1,48 / 1, retromarcia 1,84 e convertitore da 2,10: scheda della Continental dei primi mesi del 1963, stesso cambio: https://motor-car.net/american-makes/lincoln/item/13465-continental-4th-gen-1961-69 . Sono anche quelli del Multi-Drive Mercury del 1958"
+"trasmissione.cambiate_giri" = "A Motor Trend, maggio 1962, p. 43: a tutto gas cambia a 45 miglia/h, 4.100 giri, e a 70 miglia/h, 4.200 giri: https://www.web.imperialclub.info/Articles/62MotorTrend/index.htm"
+"trasmissione.stallo_giri" = "C stima, un filo sopra il 383 della Monterey perché la coppia è più alta"
+"trasmissione.rendimento" = "C regola comune degli automatici, come il tempo di cambiata"
+telaio = "A lunghezza 212,4 pollici, larghezza 78,6, altezza 53,5, passo 123, carreggiate 62,1 e 61: Motor Trend, aprile 1961, p. 83: https://www.web.imperialclub.info/Articles/61MotorTrend/index.htm"
+"telaio.massa_kg" = "A 5.132 libbre in ordine di marcia, la berlina con l'aria condizionata, il sedile a sei vie e la pelle di Motor Trend, maggio 1962, p. 43. Senza l'aria condizionata la casa ne dava 4.927 (https://carnut.com/specs/gen/linc60.html, B); quello di spedizione era 4.771 (Motor Trend, aprile 1961). Car Life, marzo 1961, pesò 5.220 libbre in prova (B, citata da altri)"
+"telaio.ripartizione_ant" = "B 54,8 per cento davanti, berlina dei primi mesi del 1963: https://motor-car.net/american-makes/lincoln/item/13465-continental-4th-gen-1961-69"
+"telaio.baricentro_mm" = "C stima: due centimetri sotto l'Imperial, che è più alta di otto"
+"telaio.sbalzo_ant_mm" = "C misurato sulla fotografia di profilo di Motor Trend, aprile 1961, p. 79"
+sospensioni_ant = "C rigidezze stimate su una frequenza di circa un hertz; lo schema è di Motor Trend, maggio 1962 (A): bracci sovrapposti, molle elicoidali, barra, puntoni cedevoli verso il davanti della scocca"
+sospensioni_post = "C rigidezze stimate; balestre nuove da 60 x 2,5 pollici a sette foglie, con le boccole dei biscottini più grandi: Motor Trend, aprile 1961, p. 78 (A)"
+gomme = "C coefficienti comuni alle tele incrociate degli anni Sessanta (0,85 / 0,87)"
+"gomme.misura" = "B 9.00 x 14 la berlina, 9.50 x 14 la decappottabile: https://carnut.com/specs/gen/linc60.html . Motor Trend, nel 1962, trovò le 9.50 anche sulla berlina con l'aria condizionata"
+"gomme.raggio_mm" = "B dalle 27,9 miglia/h ogni 1.000 giri in presa diretta con il ponte 2,89: https://motor-car.net/american-makes/lincoln/item/13465-continental-4th-gen-1961-69"
+freni = "A tamburi duo-servo da 11,06 x 3 pollici, uguali davanti e dietro, autoregolanti, servofreno di serie, 227 pollici quadrati: Motor Trend, maggio 1962, p. 43"
+"freni.decelerazione_g" = "C tarata sui 205 piedi da 60 miglia/h di Motor Trend, maggio 1962: chi provava dovette pompare sul pedale perché le ruote volevano bloccarsi, quindi la frenata non è una verifica"
+"freni.ripartizione_ant" = "C stima: i tamburi sono uguali, i cilindretti davanti un poco più grandi"
+aerodinamica = "C area 0,81 per larghezza per altezza; portanza stimata"
+"aerodinamica.cx" = "C come la Thunderbird del 1961 e la Monterey del 1960. Con questo la massima viene 115 miglia/h; se ne leggono 115 (ateupwithmotor.com) e 117 stimate da Car Life"
+sterzo = "B 3,7 giri da un fermo all'altro (A, Motor Trend, aprile 1961, p. 83) divisi per l'angolo; l'angolo è stimato (C) dal diametro di volta di 46,7 piedi fra i marciapiedi"
+liquidi = "C termostato, tappo e pressione dell'olio al minimo stimati"
+"liquidi.serbatoio_l" = "B 21 galloni: https://motor-car.net/american-makes/lincoln/item/13465-continental-4th-gen-1961-69 e carfolio.com"
+"liquidi.acqua_l" = "B 25 quarti: https://motor-car.net/american-makes/lincoln/item/13465-continental-4th-gen-1961-69"
+"liquidi.olio_valvola_bar" = "B da 52 a 62 libbre: https://carnut.com/specs/gen/linc60.html"
+prove = "A Motor Trend, maggio 1962, p. 43: https://www.web.imperialclub.info/Articles/62MotorTrend/index.htm . È una berlina del 1962, meccanicamente uguale, con aria condizionata e gomme 9.50 x 14, due persone a bordo. La stessa pagina dà il quarto di miglio in 19,7 s, che qui non c'è perché non può essere: anche solo unendo con delle rette i suoi stessi tempi, in 19,7 s l'auto avrebbe fatto 417 metri invece di 402. Le altre prove: Motor Trend, aprile 1961, sulla 1961, 4,7 s a 30 miglia/h, 8,0 a 45, 12,9 a 60, senza quarto di miglio (A, p. 83: https://www.web.imperialclub.info/Articles/61MotorTrend/index.htm); Car Life, marzo 1961, 11,2 s a 60 e 117 miglia/h stimate (B, letta solo in riassunti)"

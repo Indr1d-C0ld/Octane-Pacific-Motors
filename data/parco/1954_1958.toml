@@ -1007,7 +1007,7 @@ cilindri = 4
 compressione = 7.2
 hp = 52
 hp_giri = 4500
-lbft = 74
+lbft = 77
 lbft_giri = 2100
 alimentazione = "un carburatore Zenith"
 
@@ -1073,7 +1073,7 @@ testo = "Batti un'auto a otto cilindri in una gimcana stretta con il quattro cil
 [auto.fonti]
 tecnica = "B"
 link = ["https://en.wikipedia.org/wiki/AMC_Metropolitan", "https://www.uniquecarsandparts.com.au/nash_metropolitan_technical_specifications"]
-note = "Coppia 74 lb-ft dalla versione inglese; regime della potenza, gomme e carburatore da memoria (C). Le prove 0-60 trovate (19,3 e 22,4 s) non sono sicuramente del 1500: omesse."
+note = "In gioco con 851 kg in ordine di marcia. Regime della potenza, gomme e carburatore da memoria (C). Le prove 0-60 trovate (19,3 e 22,4 s) non sono sicuramente del 1500: omesse."
 
 [[auto]]
 id = "ford_fairlane_500_1957"

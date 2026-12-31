@@ -99,7 +99,7 @@ std::vector<int> Garage::stile_visto() const {
 bool Garage::dentro() const {
     if (stanza_ != Stanza::officina || !guarda(Genere::stile)) return false;
     const auto& s = auto_().tipo->catalogo.stili[static_cast<std::size_t>(qui().indice)].scelte;
-    return std::any_of(s.begin(), s.end(), [](const Stile::Scelta& x) { return x.arredo.size() > x.arredo.count("capote"); });   // la capote si guarda da fuori
+    return std::any_of(s.begin(), s.end(), [](const Stile::Scelta& x) { return x.arredo.size() > x.arredo.count("capote") + x.arredo.count("tetto"); });   // capote e tetto si guardano da fuori
 }
 
 bool Garage::guarda_in_alto() const { return dentro() && qui().icona == "icona_dadi"; }

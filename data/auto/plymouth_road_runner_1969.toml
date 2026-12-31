@@ -1,0 +1,162 @@
+[auto]
+nome = "Road Runner Coupe"
+marca = "Plymouth"
+allestimento = "383 da 335 CV, quattro marce A833 con leva Hurst, ponte 3,55 Sure-Grip, servosterzo, tamburi da 11 pollici"
+anno = 1969
+indice = 124
+
+[motore]
+sigla = "V8 383 ROAD RUNNER"
+cilindrata_cc = 6276
+cilindri = 8
+compressione = 10.0
+potenza_hp = 335
+potenza_giri = 5200
+coppia_lbft = 425
+coppia_giri = 3400
+resa = 0.80
+inerzia_kgm2 = 0.28
+minimo_giri = 650
+massimo_giri = 5700
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.66, 1.91, 1.39, 1.00]
+retromarcia = 2.58
+ponte = 3.55
+rendimento = 0.93
+tempo_cambiata_s = 0.45
+frizione_nm = 780
+autobloccante = true
+
+[telaio]
+massa_kg = 1648
+carico_prova_kg = 95
+ripartizione_ant = 0.562
+passo_mm = 2946
+carreggiata_ant_mm = 1511
+carreggiata_post_mm = 1504
+baricentro_mm = 540
+lunghezza_mm = 5149
+larghezza_mm = 1941
+altezza_mm = 1349
+sbalzo_ant_mm = 865
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 19.4
+barra_n_mm = 8
+compressione_ns_m = 1250
+estensione_ns_m = 2900
+corsa_mm = 86
+centro_rollio_mm = 50
+cedevolezza_gradi_kn = 0.18
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 24.2
+compressione_ns_m = 1100
+estensione_ns_m = 2600
+corsa_mm = 98
+centro_rollio_mm = 280
+antiaffondamento = 0.42
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "F70-14"
+tipo = "tele incrociate cinturate di vetro, serie 70, Goodyear Polyglas con la riga rossa"
+raggio_mm = 322
+carico_nominale_n = 6200
+aderenza = 0.95
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 11.5
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.0125
+rigidezza_n_mm = 200
+massa_ruota_kg = 21
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.70
+ripartizione_ant = 0.60
+massa_ant_kg = 11
+massa_post_kg = 9.5
+
+[aerodinamica]
+cx = 0.47
+area_m2 = 2.09
+portanza_ant = 0.20
+portanza_post = 0.14
+
+[sterzo]
+rapporto = 18.8
+angolo_massimo_gradi = 35
+
+[liquidi]
+serbatoio_l = 71.9
+acqua_l = 16.1
+olio_minimo_bar = 1.4
+olio_valvola_bar = 4.5
+
+[prove]
+da_0_a_60_s = 7.1
+quarto_miglio_s = 15.0
+quarto_miglio_mph = 96
+massima_mph = 114
+tempi_mph = [30, 40, 50, 60, 70, 80, 90, 100]
+tempi_s = [2.2, 3.3, 5.1, 7.1, 8.8, 10.8, 13.6, 16.0]
+
+[fonti]
+motore = "B 335 hp a 5.200 giri e 425 libbre-piede a 3.400, lordi SAE, compressione 10,0:1, Carter AVS: https://over-drive-magazine.com/2024/06/04/1969-plymouth-mid-size-cars-fact-sheet/ . Gli stessi numeri (A) in Car and Driver 1/68 e Car Life 5/68 per la 1968, che ha lo stesso motore: 383 con testate, camma e collettori del 440 Magnum"
+"motore.cilindrata_cc" = "A 383 pollici cubi, 6.276 cm³: Car and Driver, gennaio 1968, https://over-drive-magazine.com/wp-content/uploads/2024/06/1968-01-CD-1968-Plymouth-Road-Runner-Test-1-4.pdf"
+"motore.resa" = "C non tarata: 0,80 comune agli anni Sessanta, la stessa del 383 della Charger e del 440 della Daytona. Le due riviste la prendono in mezzo: Car and Driver 1/68 (96 miglia/h all'uscita) ne vorrebbe 0,82, l'automatica di Car Life 5/68 (91,4, simulata a parte con 0,80 esce a 95,8) circa 0,71"
+"motore.inerzia_kgm2" = "C stima: albero forgiato, volano per il disco da 11 pollici"
+"motore.minimo_giri" = "A 650 giri con 5 gradi d'anticipo: Car Life, maggio 1968, https://over-drive-magazine.com/wp-content/uploads/2024/06/1968-05-CL-1968-Plymouth-Road-Runner-Test-1-4.pdf ; quell'auto era automatica"
+"motore.massimo_giri" = "C stima, punterie idrauliche. Car and Driver consiglia di non passare i 5.400 e cambiava lì; Car Life 1/69, con una camma più spinta, cambiava a 5.800. Conta: con 5.700 le 60 miglia/h cadono in fondo alla seconda e lo 0-60 simulato è 7,2 s, con 5.400 è 7,7. Quindi lo 0-60 qui non vale come verifica"
+trasmissione = "A quattro marce tutte sincronizzate, 2,66 / 1,91 / 1,39 / 1 e ponte 3,55: Car and Driver 1/68; gli stessi rapporti in Car Life, gennaio 1969, https://over-drive-magazine.com/wp-content/uploads/2024/06/1969-01-CL-Budget-Supercars-Road-Runner-1-4.pdf"
+"trasmissione.retromarcia" = "B scheda Plymouth 1969 di Over-Drive"
+"trasmissione.ponte" = "A 3,55 sull'auto di Car and Driver 1/68, con il gruppo ponte da 87,50 dollari. Di serie era 3,23; sul listino 1969 il 3,55 è a richiesta con il 383, come il 3,91 (B, schede Plymouth e Dodge 1969 di Over-Drive). L'auto di Car Life 1/69 aveva il 3,90"
+"trasmissione.autobloccante" = "A di slittamento limitato erano tutte e due le auto di Car Life; con il gruppo ponte della prova il Sure-Grip era compreso (B)"
+"trasmissione.rendimento" = "C stima comune ai cambi manuali con assale rigido"
+"trasmissione.tempo_cambiata_s" = "C stima: la leva Hurst è di serie, ma gli anelli dei sincronizzatori fanno resistenza alle cambiate secche (A, Car Life 1/69)"
+"trasmissione.frizione_nm" = "C stima dal disco da 11 pollici (A, Car Life 1/69)"
+telaio = "A passo 116,0, lunghezza 202,7, larghezza 76,4, altezza 53,1, carreggiate 59,5 e 59,2 pollici: Car Life 1/69, sulla 1969. La scheda di Over-Drive scrive 204,0 di lunghezza e 53,0 di altezza per la coupé"
+"telaio.massa_kg" = "A 3.634 libbre in ordine di marcia: Car and Driver 1/68, con servosterzo, dischi e molti accessori. Car Life pesò 3.650 libbre la 1968 e 3.645 la 1969: undici libbre di differenza"
+"telaio.carico_prova_kg" = "A 3.843 libbre in prova meno 3.634: Car and Driver 1/68"
+"telaio.ripartizione_ant" = "A 56,2% davanti: Car and Driver 1/68; Car Life 1/69 scrive 56,4 con chi guida a bordo"
+"telaio.baricentro_mm" = "C stima, il 40% dell'altezza come sulla Mustang 1965"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli"
+sospensioni_ant = "A 111 libbre/pollice alla ruota, barre di torsione: Car Life 1/69 (la 1968 di maggio ne segnava 130)"
+"sospensioni_ant.barra_n_mm" = "C stima dal diametro di 0,94 pollici (A, Car Life 1/69), la stessa della Charger 1966"
+"sospensioni_ant.compressione_ns_m" = "C stima, con l'estensione fa circa 0,36 dello smorzamento critico"
+"sospensioni_ant.estensione_ns_m" = "C stima"
+"sospensioni_ant.corsa_mm" = "C stima"
+"sospensioni_ant.centro_rollio_mm" = "C stima"
+"sospensioni_ant.cedevolezza_gradi_kn" = "C stima"
+sospensioni_post = "A 138 libbre/pollice alla ruota, balestre: Car Life 1/69, con la sospensione della Hemi (la 1968 di maggio ne segnava 151). Balestre a sei fogli contro i quattro e mezzo della Belvedere: Popular Hot Rodding, gennaio 1968"
+"sospensioni_post.compressione_ns_m" = "C stima, con l'estensione fa circa 0,34 dello smorzamento critico"
+"sospensioni_post.estensione_ns_m" = "C stima"
+"sospensioni_post.corsa_mm" = "C stima"
+"sospensioni_post.centro_rollio_mm" = "C stima"
+"sospensioni_post.antiaffondamento" = "C stima: il tratto davanti all'asse è corto e rigido, e in partenza non saltella (A, Popular Hot Rodding 1/68)"
+"sospensioni_post.sterzata_rollio" = "C stima"
+gomme = "C coefficienti comuni alle cinturate serie 70 degli anni Sessanta, come sulla Daytona. Che le F70-14 di serie della 1969 fossero Goodyear Polyglas, con la riga rossa, lo scrive Car Craft, gennaio 1969 (A, https://over-drive-magazine.com/wp-content/uploads/2024/06/1969-01-CC-1969-Hemi-Road-Runner-Test-1-3.pdf ); quelle della prova del 1968 erano di nylon a due tele"
+"gomme.misura" = "A F70-14 Goodyear su cerchi da 14: Car and Driver 1/68 e Car Life 1/69"
+"gomme.raggio_mm" = "A ricavato dalle miglia/h ogni 1.000 giri: 21,2 in quarta con il 3,55 (321 mm, Car and Driver 1/68) e 19,5 con il 3,90 (325 mm, Car Life 1/69)"
+"gomme.massa_ruota_kg" = "C stima"
+freni = "A tamburi di ghisa da 11 x 3 pollici davanti e 11 x 2,5 dietro: Car Life 1/69"
+"freni.decelerazione_g" = "A da 80 miglia/h Car Life misurò 22 piedi/s² (0,68 g) sulla 1969 e 20 sulla 1968: «poor» tutte e due le volte. Arrotondato a 0,70 perché quella è una media con il pedale già caldo (C)"
+"freni.ripartizione_ant" = "C regola comune"
+"freni.massa_ant_kg" = "C stima, come per i tamburi da 11 della Daytona"
+"freni.massa_post_kg" = "C stima, come per i tamburi da 11 della Daytona"
+aerodinamica = "C Cx e portanze stimati: calandra dritta, tetto a gradino, più resistenza della Charger 1966"
+"aerodinamica.area_m2" = "A 22,5 piedi quadrati: Car Life 1/69"
+sterzo = "A servosterzo, 18,8:1 in tutto e tre giri e mezzo di volante: Car Life 1/69; l'angolo è stimato dal diametro di volta di 40,9 piedi"
+liquidi = "C stime comuni agli anni Sessanta: termostato da 180 gradi Fahrenheit"
+"liquidi.serbatoio_l" = "A 19 galloni: Car Life 1/69"
+"liquidi.acqua_l" = "A 17 quarti: Car Life 1/69"
+"liquidi.olio_valvola_bar" = "A 45-65 libbre a 2.000 giri: Car Life 1/69"
+prove = "A Car and Driver, gennaio 1968: Road Runner 383 a quattro marce, ponte 3,55, F70-14. È il modello 1968, con lo stesso motore, lo stesso cambio e la stessa scocca della 1969; aveva i dischi davanti. La massima è quella vista a 5.400 giri. Restano fuori: Car Life 1/69 sulla 1969 (14,7 s a 100,6), perché aveva collettore Edelbrock, Holley, collettori Hooker e camma; Car Life 5/68 automatica con il 3,23 (15,37 s a 91,4); Cars 3/68 messa a punto al banco (14,65 a 100,5). I 14,35 s a 101,6 che si leggono dappertutto sono attribuiti a Motor Trend, forse con il ponte 4,10: la rivista non si trova, e simulati qui chiederebbero al volano tutti i 335 cavalli lordi. Non era un'auto di serie, o non era quel motore"

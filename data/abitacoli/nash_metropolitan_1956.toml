@@ -1,0 +1,68 @@
+# Posto di guida della Nash Metropolitan 1500 del 1956. Misure in pixel della tela, 960 × 540. Disposizione vista su fotografie di esemplari del 1956: grado C.
+# Plancia nera (sulle 1500; prima era in tinta), con un quadrante solo dietro al volante, sotto la sua gobba: il tachimetro grande, e dentro la benzina.
+# Il resto sono due spie rosse, per l'olio e per la dinamo (B, supercars.net): niente manometro né amperometro, niente termometro dell'acqua, niente contagiri, niente orologio. In mezzo la griglia della radio AM fra le due manopole.
+# A destra una mensola aperta: lo sportello del cassetto arriva solo nel dicembre 1957 (B, mocna.us), e qui infatti non c'è.
+# Il volante è alto e largo per un'auto così piccola, sottile, a due razze. La leva sta sul piantone, a destra: il pomello grigio esce accanto alla corona.
+# Porta senza deflettore: quello è del 1959. Parabrezza curvo in un pezzo solo.
+sguardo = [444, 202, 600]
+occhio = [0.06, 0.0, 0.03]
+esterno = [58, 292, 20]
+specchio = [650, 60, 146, 38]
+plancia = "nero"
+sopra = 354
+sotto = 468
+gruppo = [318, 356, 172, 100]
+gruppo_materia = "nero"
+radio = [642, 384, 142, 52]
+leva = [616, 432]
+pomello = "bianco"
+statuina_x = 850
+
+[volante]
+x = 404
+y = 500
+r = 204
+spessore = 7
+corona = "nero"
+razze = 2
+razze_giro_gradi = -24
+razze_materia = "nero"
+clacson = false
+stemma = "M"
+
+[[cupola]]   # la gobba sopra il quadrante
+punti = [[286, 358], [312, 336], [352, 326], [456, 326], [496, 336], [522, 358]]
+
+[[vetro]]   # parabrezza: curvo, stretto e alto
+punti = [[196, 54, 54], [1010, 42], [1010, 344], [186, 352, 34]]
+spessore = 7
+
+[[vetro]]   # il cristallo della porta, tutto d'un pezzo
+punti = [[-20, 62], [86, 78, 34], [142, 334, 22], [-20, 398]]
+spessore = 6
+
+[[strumento]]
+tipo = "velocita"
+x = 404
+y = 406
+r = 48
+massimo = 90
+fondo = "nero"
+
+[[strumento]]   # nella parte bassa del tachimetro
+tipo = "benzina"
+x = 404
+y = 437
+r = 14
+fondo = "nero"
+incassato = true
+
+[[spia]]
+che = "olio"
+x = 340
+y = 378
+
+[[spia]]
+che = "dinamo"
+x = 468
+y = 378

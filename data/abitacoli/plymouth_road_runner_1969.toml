@@ -1,0 +1,86 @@
+# Posto di guida della Plymouth Road Runner Coupe del 1969. Misure in pixel della tela, 960 × 540.
+# La plancia della Belvedere, senza aggiungere niente: imbottitura nera e una finestra sola, lunga e bassa. Da sinistra alternatore, benzina, tachimetro a scala orizzontale da 0 a 120, temperatura e un quinto riquadro.
+# Sotto, gli interruttori a bilanciere; la radio e il cassetto a destra. Ordine e forme: foto di un esemplare del 1969 su Wikimedia Commons (B).
+# Il quinto riquadro di serie è vuoto: ci va l'orologio oppure il contagiri a richiesta. Qui c'è il contagiri: 50 dollari sul listino (B, https://over-drive-magazine.com/2024/06/04/1969-plymouth-mid-size-cars-fact-sheet/),
+# fondo scala 8.000 (A, Popular Hot Rodding, gennaio 1968). Ce l'aveva anche l'auto di Car Life, gennaio 1969, che lo trovò minuscolo: perciò è piccolo anche qui (A).
+# La pressione dell'olio non si legge: c'è solo una spia. Nella foto il manometro manca (B), e chi ha una Road Runner del '69 racconta di avere tenuto la spia di serie con il suo bulbo di fabbrica
+# (forum, C: https://www.69roadrunner.net/mopar/threads/69%E2%80%99-road-runner-gauge-issues.14713/page-2). Dove stia di preciso non l'ho trovato: grado C. L'alternatore ha la lancetta, quindi niente spia sua.
+# Leva Hurst a pavimento con il soffietto di gomma, senza consolle, davanti a una panca intera. Volante sottile a tre razze: B; la misura è a memoria, grado C.
+sguardo = [438, 199, 612]
+occhio = [0.08, 0.0, 0.07]
+esterno = [58, 302, 20]
+specchio = [680, 50, 196, 50]
+plancia = "nero"
+sopra = 340
+sotto = 468
+gruppo = [184, 364, 454, 62]
+gruppo_materia = "alluminio"
+cassetto = [766, 372, 182, 82]
+scritta = "ROAD RUNNER"
+radio = [652, 372, 100, 36]
+leva = [724, 482]
+statuina_x = 700
+
+[volante]
+x = 402
+y = 508
+r = 196
+spessore = 8
+corona = "nero"
+razze = 3
+razze_giro_gradi = 90
+razze_materia = "cromo"
+fori = 0
+stemma = "P"
+clacson = false
+
+[[vetro]]   # parabrezza
+punti = [[172, 44, 52], [1012, 36], [1012, 334], [212, 341, 22]]
+spessore = 7
+[[vetro]]   # deflettore: la coupé con il montante ce l'ha ancora
+punti = [[88, 84, 10], [120, 98, 20], [152, 322, 24], [88, 368, 8]]
+spessore = 5
+[[vetro]]   # cristallo della porta
+punti = [[8, 44, 12], [76, 78, 8], [76, 378, 8], [8, 420, 8]]
+spessore = 5
+
+[[strumento]]
+tipo = "ampere"
+x = 212
+y = 395
+r = 23
+[[strumento]]
+tipo = "benzina"
+x = 266
+y = 395
+r = 23
+[[strumento]]   # la scala dritta da 0 a 120
+tipo = "velocita"
+x = 392
+y = 395
+r = 24
+massimo = 120
+largo = 98
+[[strumento]]
+tipo = "acqua"
+x = 522
+y = 395
+r = 23
+[[strumento]]   # a richiesta, nel riquadro dell'orologio
+tipo = "giri"
+x = 606
+y = 395
+r = 27
+massimo = 8000
+
+[[spia]]   # l'olio: rossa a motore spento, poi si spera di non vederla più
+che = "olio"
+x = 562
+y = 412
+
+[[tastiera]]   # interruttori a sinistra del piantone
+posto = [186, 434, 26, 32]
+tasti = ["LTS", "DIM"]
+[[tastiera]]   # e a destra
+posto = [612, 434, 26, 32]
+tasti = ["WIP", "FAN"]

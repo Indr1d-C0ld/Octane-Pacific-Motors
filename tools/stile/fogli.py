@@ -5,7 +5,7 @@
   python3 tools/stile/fogli.py --cofano id ...          solo il cofano visto dal posto di guida
   python3 tools/stile/fogli.py --apri id [foglio ...]   dai fogli stretti a .png e .fgl, per ritoccarli a mano: finché ci sono, il gioco usa quelli
   python3 tools/stile/fogli.py --chiudi id [foglio ...] il contrario: stringe i .png con il loro .fgl e li toglie
-  python3 tools/stile/fogli.py --prova id file.png [angoli gradini alta|bassa "tetto=r,g,b;livrea=r,g,b" ruota guida|vuota|su]      una tavola sola, per guardare la mano
+  python3 tools/stile/fogli.py --prova id file.png [angoli gradini alta|bassa "tetto=r,g,b;livrea=r,g,b" ruota guida|vuota|su|tagliata]      una tavola sola, per guardare la mano
 
 Serve engine/build/app/officina (engine/costruisci.sh). Ogni pixel dello sprite nasce da 4×4 campioni: vince il pezzo che ne copre di più, il tono si
 riduce a campiture di due toni con la scacchiera solo sul confine, i pixel orfani spariscono e la sagoma prende il contorno scuro.
@@ -189,15 +189,20 @@ def scoperta(sch):
     return "capote" in sch
 
 
+def in_piu(sch):
+    """Quante scocche si fotografano oltre alla prima: due per una scoperta, una per chi ha la seconda forma, con il tetto tagliato."""
+    return 2 if scoperta(sch) else int(bool(sch.get("tagliata")))
+
+
 def sprite(f, testo, extra=0):
     """Gli strati di una vista: la scocca, poi ruote e ombra, da ferme e di corsa. Di una scoperta in fondo ce ne sono altri due (extra = 2): chi guida
-    e la capote alzata, solo i pixel che cambiano rispetto alla scocca vuota."""
+    e la capote alzata, solo i pixel che cambiano rispetto alla scocca vuota. Con extra = 1 è la seconda forma, e si tiene intera."""
     g = f["grana"]
     s = f["strati"]
     grande = f["gradino"] <= 6
     scocca = cassa(f, s[:3], testo)
     fine = len(s) - 3 * extra
-    sopra = [np.where((c != scocca) & (c > 0), c, 0).astype(np.uint8) for c in (cassa(f, s[k : k + 3], testo) for k in range(fine, len(s), 3))]
+    sopra = [c if extra == 1 else np.where((c != scocca) & (c > 0), c, 0).astype(np.uint8) for c in (cassa(f, s[k : k + 3], testo) for k in range(fine, len(s), 3))]
     # l'ombra: tono 0..15 = quanto si è dentro; il bordo si sfrangia a scacchiera
     om = blocchi(np.where(s[3] == 3, s[5], 0), g).mean(2) / 16
     yy, xx = np.mgrid[0 : f["h"], 0 : f["w"]]
@@ -256,11 +261,13 @@ def prova(id_, uscita, angoli="0,20,-35,90", gradini="1,3,5", quote="alta", vest
     pal[1], pal[2] = (0x2c, 0x2a, 0x28), (0x6a, 0x64, 0x60)      # l'ombra e il fondo della tavola
     with tempfile.TemporaryDirectory() as d:
         chiama(id_, f"{d}/x", "--angoli", angoli, "--gradini", gradini, "--quote", quote)
-        n = 2 * scoperta(sch)
+        n = in_piu(sch)
         v = [(f, *sprite(f, sch.get("targa", "OCT 965"), n)) for f in leggi(f"{d}/x")]
     righe = {}
     for f, a, *sotto in v:
-        if n and stato != "vuota":      # di una scoperta: "guida", "vuota" oppure "su", con la capote alzata
+        if n == 1 and stato == "tagliata":
+            a = sotto[-1]
+        if n == 2 and stato != "vuota":      # di una scoperta: "guida", "vuota" oppure "su", con la capote alzata
             q = sotto[-1 if stato == "su" else -2]
             a = np.where(q > 0, q, a)
         b = sotto[2 * int(ruota)]
@@ -393,7 +400,7 @@ def strati(viste, extra=0):
     v += [("gomme", *q) for q in dividi(np.where(uguali & (prima > 1), prima, 0))]
     for nome, r in zip(STRATI, ruote):
         v += [(nome, *q) for q in dividi(np.where(uguali, 0, r))]
-    for nome, a in zip(("guida", "capote"), sopra):
+    for nome, a in zip(("tagliata",) if extra == 1 else ("guida", "capote"), sopra):
         if a.any():
             v.append((nome, *ritaglia(a)))
     return v
@@ -419,7 +426,7 @@ def fogli_auto(id_, processi=8):
         for g in range(primo, n):      # le viste grandi si dividono in più lotti, le piccole stanno insieme
             parti = max(1, 6 >> g)
             for k in range(parti):
-                lavori.append((id_, testo, quota, g, ",".join(map(str, angoli[k::parti])), 2 * scoperta(sch)))
+                lavori.append((id_, testo, quota, g, ",".join(map(str, angoli[k::parti])), in_piu(sch)))
     with ProcessPoolExecutor(int(__import__("os").environ.get("PROCESSI", processi))) as ex:
         viste = [v for l in ex.map(lotto, lavori) for v in l]
     viste.sort(key=lambda v: (v[0], v[1], v[2]))

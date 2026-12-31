@@ -1,0 +1,96 @@
+# Posto di guida della Lincoln Continental Sedan 1961. Misure in pixel della tela, 960 × 540.
+# Dalle tavole del dépliant della casa e dalle fotografie di Motor Trend, aprile 1961 (A per che cosa c'è, C per dove cade in questa inquadratura):
+# plancia in tinta, simmetrica, con due palpebre uguali, una per chi guida e una per chi viaggia accanto, e in mezzo una colonna verticale con la radio in alto e l'aria sotto;
+# a sinistra un riquadro in piedi con due indicatori, uno sopra l'altro; in mezzo il contamiglia a nastro e sotto due finestrelle rosse; a destra l'orologio. Fondo di alluminio lavorato:
+# la noce era a richiesta, e si compra in officina. Che gli indicatori siano benzina e acqua, e le finestrelle rosse olio e dinamo, è dedotto dalla tavola del volante nel dépliant (C):
+# manometro e amperometro non si vedono da nessuna parte.
+# Volante a tre razze di metallo, due alte e una in basso, con l'anello del clacson. Contagiri nessuno. I vetri li muovono i motorini: niente manovella.
+# L'orologio vero è un rettangolo in piedi: qui è tondo, perché il gioco disegna così. L'indice P-R-N-D2-D1-L sul piantone è una colonnina; le due D qui sono una.
+sguardo = [440, 194, 632]
+occhio = [0.05, 0.0, 0.05]
+esterno = [54, 304, 21]
+specchio = [648, 58, 204, 44]
+manovella = false
+plancia = "vernice"
+sopra = 348
+sotto = 478
+gruppo = [262, 368, 292, 78]
+gruppo_materia = "alluminio"
+cassetto = [742, 390, 200, 66]
+scritta = "CONTINENTAL"
+radio = [606, 382, 112, 46]
+leva = [574, 416]
+statuina_x = 664
+
+[volante]
+x = 408
+y = 522
+r = 194
+spessore = 9
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+clacson = true
+stemma = "L"
+
+[[vetro]]   # parabrezza stretto, col montante che pende
+punti = [[176, 40, 44], [1010, 30], [1010, 344], [212, 352, 28]]
+spessore = 9
+
+[[vetro]]   # deflettore
+punti = [[92, 58, 10], [146, 66, 14], [168, 326, 22], [96, 350, 8]]
+spessore = 6
+
+[[vetro]]   # cristallo della porta
+punti = [[-20, 46], [76, 54, 8], [80, 354, 8], [-20, 392]]
+spessore = 6
+
+[[cupola]]  # la palpebra di chi guida
+punti = [[236, 360], [252, 322, 12], [272, 314, 10], [544, 314, 10], [564, 322, 12], [582, 360]]
+
+[[cupola]]  # la sua gemella, a destra
+punti = [[728, 360], [742, 324, 12], [760, 316, 10], [936, 316, 10], [952, 324, 12], [964, 360]]
+
+[[strumento]]
+tipo = "velocita"
+x = 412
+y = 394
+r = 19
+largo = 82
+massimo = 120
+
+[[strumento]]   # il riquadro in piedi: benzina sopra, acqua sotto
+tipo = "benzina"
+x = 294
+y = 389
+r = 12
+largo = 26
+
+[[strumento]]
+tipo = "acqua"
+x = 294
+y = 426
+r = 12
+largo = 26
+
+[[spia]]
+che = "olio"
+x = 372
+y = 430
+
+[[spia]]
+che = "dinamo"
+x = 452
+y = 430
+
+[[strumento]]
+tipo = "orologio"
+x = 524
+y = 405
+r = 22
+
+[[tastiera]]   # l'indice del Turbo-Drive
+posto = [586, 384, 16, 70]
+tasti = ["P", "R", "N", "D", "L"]
+cambio = true

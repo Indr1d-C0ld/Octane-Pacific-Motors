@@ -1,0 +1,92 @@
+# Posto di guida della Mercury Eight 1949. Misure in pixel della tela, 960 × 540.
+# Disposizione letta sulla tavola della plancia nel catalogo del 1949 (A, oldcarbrochures.org). È la plancia di un anno solo: nel '50 cambia (B, collectorcarmarket.com).
+# Una scatola nel colore dell'auto davanti a chi guida: il tachimetro grande, fino a 110, che sporge in alto come una luna; ai lati, in fila,
+# benzina e olio a sinistra, batteria e temperatura a destra. In mezzo l'orologio tondo, posato proprio sopra la radio a tastini; a destra il cassetto con il nome in corsivo.
+# Parabrezza in due lastre; lo specchietto sta avvitato alla bacchetta di mezzo. Volante chiaro a due razze con il mezzo anello del clacson, leva al piantone. Niente contagiri: non c'era.
+sguardo = [440, 194, 610]
+occhio = [0.00, 0.0, 0.01]
+specchio = [600, 84, 170, 42]
+plancia = "vernice"
+sopra = 348
+sotto = 478
+gruppo = [246, 366, 304, 84]
+gruppo_materia = "vernice"
+cassetto = [800, 396, 152, 74]
+scritta = "MERCURY"
+radio = [592, 414, 136, 52]
+leva = [636, 470]
+statuina_x = 850
+
+[volante]
+x = 398
+y = 516
+r = 212
+spessore = 10
+corona = "avorio"
+razze = 2
+razze_giro_gradi = 0
+razze_materia = "avorio"
+clacson = true
+stemma = "MERCURY"
+
+[[vetro]]   # la lastra di chi guida: bassa, e larga come la strada
+punti = [[214, 66, 40], [674, 52, 6], [674, 342, 6], [176, 350, 24]]
+cornice = "cromo"
+spessore = 8
+
+[[vetro]]   # l'altra
+punti = [[698, 52, 6], [1000, 62], [1000, 352], [698, 342, 6]]
+cornice = "cromo"
+spessore = 8
+
+[[vetro]]   # deflettore
+punti = [[88, 124, 14], [146, 92, 20], [134, 344, 14], [76, 368, 8]]
+cornice = "cromo"
+spessore = 6
+
+[[vetro]]   # cristallo della porta, con la sua cornice
+punti = [[-20, 82], [74, 88, 12], [60, 374, 8], [-20, 404]]
+cornice = "cromo"
+spessore = 5
+
+[[cupola]]  # la gobba sopra il tachimetro
+punti = [[318, 372], [326, 348], [346, 328], [370, 318], [398, 315], [426, 318], [450, 328], [470, 348], [478, 372]]
+
+[[strumento]]
+tipo = "velocita"
+x = 398
+y = 378
+r = 50
+massimo = 110
+fondo = "cono"
+[[strumento]]
+tipo = "benzina"
+x = 275
+y = 404
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "olio"
+x = 323
+y = 404
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "ampere"
+x = 473
+y = 404
+r = 20
+fondo = "chiaro"
+[[strumento]]
+tipo = "acqua"
+x = 521
+y = 404
+r = 20
+fondo = "chiaro"
+[[strumento]]   # l'orologio, in mezzo alla plancia e sopra la radio
+tipo = "orologio"
+x = 660
+y = 382
+r = 24
+fondo = "cono"
+incassato = true

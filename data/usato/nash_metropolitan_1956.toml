@@ -1,0 +1,167 @@
+# Nash Metropolitan 1500 del 1956. Radiatore, longheroni e sincronizzatori dal progetto del parco (C); perni dello sterzo, molla davanti, tappo della scorta, avviamento: punti deboli noti del modello, C.
+# Mensola aperta, baule che si apre solo da dentro, filtro in derivazione e ruote che chiudono poco: B, mocna.us (date delle modifiche). Fascia dal progetto del parco: C.
+versione = 1
+fascia = [75, 350]
+rarita = 3
+km = [50000, 150000]
+
+[[difetto]]
+id = "bolle_in_salita"
+nome = "RADIATORE INCROSTATO"
+zona = "cofano"
+segno = "Sotto il cofano c'è una spruzzata color ruggine a ventaglio, e un manicotto è duro come legno."
+testo = "Dieci anni d'acqua del rubinetto. In piano regge, in salita fa il tè: si smonta, si bolle in un'altra pentola e si rimonta."
+costo = 25
+cambia = ["liquidi.radiatore * 0.72"]
+
+[[difetto]]
+id = "longheroni_marci"
+nome = "LONGHERONI CORROSI"
+zona = "sotto"
+segno = "Con il cric dietro alla ruota davanti si alza il cric, non l'auto. Si sente uno scricchiolio di biscotto."
+testo = "La scocca è portante, e lì porta poco. Il segno buono è una porta che non cambia fessura quando si sale."
+costo = 60
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.30", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "seconda_gratta"
+nome = "SINCRONIZZATORI ANDATI"
+zona = "prova"
+segno = "Dalla prima alla seconda un verso da macinacaffè, a meno di contare fino a due con la leva a metà."
+testo = "Il salto fra le due è lungo e l'ottone è tenero. Gli anelli si trovano: sono quelli della berlina inglese."
+costo = 45
+cambia = ["trasmissione.tempo_cambiata_s * 1.30"]
+
+[[difetto]]
+id = "perni_sterzo"
+nome = "PERNI DELLO STERZO"
+zona = "prova"
+segno = "A quaranta miglia il muso cerca i bordi della corsia, e il volante si muove di tre dita senza che cambi niente."
+testo = "Mai visto un ingrassatore pieno. Si cambiano con le boccole, poi l'auto torna solo vaga, com'era da nuova."
+costo = 38
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.25", "gomme.quota_laterale * 0.96"]
+
+[[difetto]]
+id = "molla_spezzata"
+nome = "MOLLA DAVANTI ROTTA"
+zona = "fuori"
+segno = "Ferma sul piano, l'arco della ruota davanti a sinistra copre la gomma più di quello a destra, di un dito buono."
+testo = "Una spira ha ceduto là in alto, dove nessuno guarda. Da ferma sembra una smorfia, in curva è una proposta."
+costo = 34
+cambia = ["sospensioni_ant.molla_n_mm * 0.84", "gomme.aderenza * 0.96"]
+
+[[difetto]]
+id = "valvole_stanche"
+nome = "VALVOLE BRUCIATE"
+zona = "cofano"
+segno = "Tirando via i cavi uno alla volta, per il terzo il motore non cambia voce."
+testo = "Lo scarico dei cilindri di mezzo esce da un condotto solo e scalda. Una smerigliata, due valvole e torna un quattro."
+costo = 42
+attrezzo = "compressimetro"
+cambia = ["motore.potenza_hp * 0.86", "motore.coppia_lbft * 0.89"]
+
+[[difetto]]
+id = "fondo_scorta"
+nome = "FONDO BAULE STUCCATO"
+zona = "fuori"
+segno = "La gomma appesa dietro ondeggia di un pollice quando si chiude la porta, e la vernice intorno al perno fa le onde."
+testo = "Quindici chili di ruota a sbalzo su una lamiera sola, più la pioggia. Sotto lo stucco c'è un ritaglio di latta da caffè."
+costo = 40
+attrezzo = "calamita"
+
+[[difetto]]
+id = "pompa_benzina"
+nome = "MEMBRANA DELLA POMPA"
+zona = "sotto"
+segno = "Dopo un quarto d'ora in moto c'è una macchia che sa di benzina davanti alla ruota sinistra, grande come un piatto."
+testo = "La gomma è cotta e la benzina va metà nel motore e metà nell'olio. Dodici viti e un dischetto, ma si cambia anche l'olio."
+costo = 14
+cambia = ["motore.potenza_hp * 0.94", "motore.coppia_lbft * 0.96", "liquidi.olio_minimo_bar * 0.8"]
+
+[[normale]]
+zona = "fuori"
+segno = "Girando il volante tutto da una parte, le ruote davanti si fermano molto prima di quello che ci si aspetta."
+testo = "Sono chiuse dentro ai parafanghi e non hanno posto. È la più corta del parcheggio e fa manovra come una familiare."
+
+[[normale]]
+zona = "fuori"
+segno = "Dietro non c'è né maniglia né cerniera: del baule si vede solo la forma."
+testo = "Lo sportello arriva nel 1959. Fino ad allora si ribalta lo schienale e si carica da dentro, come una stufa."
+
+[[normale]]
+zona = "cofano"
+segno = "Sul coperchio delle punterie c'è scritto Austin, e i bulloni non vogliono nessuna chiave americana."
+testo = "La disegnò la Nash, la costruì Birmingham. Il compratore di Kenosha lo scopriva alla prima candela."
+
+[[normale]]
+zona = "sotto"
+segno = "Il filtro dell'olio sta su un tubicino laterale, e scollegandolo il motore va avanti come se niente fosse."
+testo = "Ne passa di lì solo una parte: è fatto così fino al dicembre del '57. L'olio si cambia spesso, e pace."
+
+[[normale]]
+zona = "dentro"
+segno = "Al posto del cassetto c'è un buco lungo, senza sportello e senza i segni delle cerniere."
+testo = "Non manca niente: era una mensola. Lo sportello lo misero alla fine del '57, quando finirono le caramelle per terra."
+
+[[normale]]
+zona = "dentro"
+segno = "Gira la chiave e non succede nulla. Sul cruscotto, accanto, c'è un pomello da tirare."
+testo = "La chiave dà corrente, il pomello avvia. È un'abitudine inglese, come il latte nel tè."
+
+[[normale]]
+zona = "prova"
+segno = "Partendo in prima l'auto sembra già in seconda, e il cambio ha un punto cieco dove la leva non vuole andare."
+testo = "Il cambio ha quattro marce, e la più corta l'hanno chiusa in fabbrica. Il punto cieco è lei che bussa."
+
+[[normale]]
+zona = "prova"
+segno = "A sessanta il motore urla, e dietro i camion mettono la freccia."
+testo = "Con il ponte corto fa quattromila giri a sessanta miglia. Le riviste lo scrivevano già nel '54. I camion anche."
+
+[[annuncio]]
+chi = "maestra"
+testo = "Metropolitan verde e bianca, usata per portare quaderni. Mai oltre le quarantacinque. Cerca casa con garage basso."
+stato = [0.66, 0.92]
+storia = "Undici anni fra casa e scuola elementare di Lomita. Dietro, sul ripiano, una macchia di tempera blu."
+colore = "verde_caribbean"
+
+[[annuncio]]
+chi = "vedova"
+testo = "Nash piccola del 1956, gialla. Era la mia, lui non ci entrava. La vendo perché adesso prendo la sua."
+stato = [0.58, 0.86]
+storia = "Una proprietaria sola. Il marito la chiamava la borsetta, e ogni tanto gliela lavava di nascosto."
+colore = "giallo_sunburst"
+stile = { interni = "TRAPUNTA BIANCA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "FA QUARANTA MIGLIA CON UN GALLONE! Due colori al prezzo di uno! Si parcheggia dove le altre fanno retromarcia!"
+stato = [0.35, 0.70]
+storia = "Data dentro due volte in un anno per una station wagon. La seconda volta era la stessa famiglia."
+colore = "rosso_coral"
+stile = { cruscotto = "ALBERELLO", coppette = "ROSSE" }
+
+[[annuncio]]
+chi = "smanettone"
+prezzo = 640
+testo = "METRO '56 con V8 Buick tutto alluminio, ponte Ford, semislick. Sembra della nonna. La nonna non c'entra. $640."
+stato = [0.62, 0.86]
+storia = "Costruita in un garage di Torrance in due inverni. A Lions il commissario ha chiesto se il motore era dentro o dietro."
+colore = "rosa_confetto"
+pezzi = { monoblocco = "V8 215 BUICK", radiatore = "FASCIO A TRE FILE", frizione = "BORG & BECK E VOLANO", ponte = "FORD ACCORCIATO 3,55", gomme = "SEMISLICK DA TREDICI", ruote = "CINQUE FERITOIE FUSE", longheroni = "SCATOLATI DI NUOVO" }
+stile = { cofano = "NERO OPACO", fascia = "NERI" }
+
+[[annuncio]]
+chi = "meccanico"
+testo = "Metropolitan 1500 con carburatori, testata e cambio della Magnette. Tutto MG, tutto avvitato, niente saldato."
+stato = [0.60, 0.84]
+storia = "Il demolitore di San Pedro aveva una Magnette senza muso. L'officina aveva questa e un sabato libero."
+colore = "verde_spruce"
+pezzi = { aspirazione = "DUE SU H2 MAGNETTE", testate = "MAGNETTE A VALVOLE '57", cambio = "MAGNETTE A PAVIMENTO", scarico = "COLLETTORE MAGNETTE" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "Macchinetta Nash del '56. Ci portavo i polli al mercato: seduti dietro stavano bene. Un po' di ruggine, molte piume."
+stato = [0.18, 0.45]
+storia = "Otto anni a Oxnard, sotto una tettoia di canne. L'autoradio prende solo la messa e il bollettino delle fragole."
+colore = "bianco_snowberry"

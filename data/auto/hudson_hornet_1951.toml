@@ -1,0 +1,140 @@
+[auto]
+nome = "Hornet Club Coupe"
+marca = "Hudson"
+allestimento = "Serie 7A, sei H-145 a valvole laterali, un Carter a due bocche, tre marce al piantone, ponte 4,10"
+anno = 1951
+indice = 119
+
+[motore]
+sigla = "Sei H-145 da 308"
+cilindrata_cc = 5050
+cilindri = 6
+compressione = 7.2
+potenza_hp = 145
+potenza_giri = 3800
+coppia_lbft = 257
+coppia_giri = 1800
+resa = 0.80
+inerzia_kgm2 = 0.36
+minimo_giri = 550
+massimo_giri = 4600
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.88, 1.82, 1.00]
+retromarcia = 3.50
+ponte = 4.10
+rendimento = 0.92
+tempo_cambiata_s = 0.72
+frizione_nm = 560
+
+[telaio]
+massa_kg = 1699
+ripartizione_ant = 0.55
+passo_mm = 3146
+carreggiata_ant_mm = 1486
+carreggiata_post_mm = 1410
+baricentro_mm = 535
+lunghezza_mm = 5286
+larghezza_mm = 1972
+altezza_mm = 1534
+sbalzo_ant_mm = 952
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.7
+barra_n_mm = 4.0
+compressione_ns_m = 1050
+estensione_ns_m = 2300
+corsa_mm = 90
+centro_rollio_mm = 45
+antiaffondamento = 0.08
+cedevolezza_gradi_kn = 0.26
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 21.0
+barra_n_mm = 1.5
+compressione_ns_m = 950
+estensione_ns_m = 2100
+corsa_mm = 100
+centro_rollio_mm = 280
+antiaffondamento = 0.22
+sterzata_rollio = 0.03
+
+[gomme]
+misura = "7.60-15"
+tipo = "tele incrociate a bassa pressione"
+raggio_mm = 354
+carico_nominale_n = 6100
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 180
+massa_ruota_kg = 23
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.82
+ripartizione_ant = 0.59
+massa_ant_kg = 9.2
+massa_post_kg = 7.5
+
+[aerodinamica]
+cx = 0.45
+area_m2 = 2.34
+portanza_ant = 0.12
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 25.6
+angolo_massimo_gradi = 34
+
+[liquidi]
+serbatoio_l = 75.7
+acqua_l = 17.5
+termostato_c = 67
+ebollizione_c = 111
+olio_minimo_bar = 0.8
+olio_valvola_bar = 2.8
+
+[prove]
+massima_mph = 97
+
+[fonti]
+motore = "A 308 pollici cubi, 3 13/16 x 4 1/2, compressione 7,2 con la testa d'alluminio di serie, 145 hp lordi (SAE, non CV) a 3.800 giri, 257 libbre-piede a 1.800, un Carter WGD a due bocche: questionario AMA della casa, modello 1953, datato 19/12/1952 (https://over-drive-magazine.com/wp-content/uploads/Hudson/1953-Hudson-AMA-1-23.pdf). Per il 1951 gli stessi numeri in https://over-drive-magazine.com/2022/07/29/1951-hudson-cars (B). Il Twin H NON era di serie: kit del banco ricambi dal bollettino n. 13 dell'1/8/1951, opzione di fabbrica dal gennaio 1952 (B, https://openforum.hetclub.org/discussion/comment/140981/ e https://ateupwithmotor.com/model-histories/step-down-hudsons/)"
+"motore.resa" = "C 0,80, l'unico numero tarato. Non su questa auto ma sulla sorella del 1954 di Motor Life, 170 hp e Hydra-Matic, simulata a parte: con 0,80 fa 0-60 in 11,4 s contro 12,2, quarto in 18,1 contro 18,5, massima 106,7 contro 106,5. Con la resa più bassa, 0,76, tornerebbe meglio lo scatto e peggio la velocità. La 1951 a mano fa 14,9 s da 0 a 60, contro i «meno di 14» di una fonte secondaria"
+"motore.inerzia_kgm2" = "C stima: albero lungo a quattro supporti e volano da camion"
+"motore.minimo_giri" = "A 540-560 giri: stesso questionario"
+"motore.massimo_giri" = "C stima: valvole laterali con molle morbide, 800 giri oltre la potenza massima"
+trasmissione = "C rendimento con frizione a bagno d'olio, tempo di cambiata al piantone e tenuta del disco stimati. Frizione Hudson a 108 sugheri, disco da 9 13/16, molle da 2.142 libbre: questionario AMA 1953 (A)"
+"trasmissione.rapporti" = "B 2,88, 1,82 e 1: scheda 1951 di over-drive-magazine.com. Nel 1953 diventano 2,571 e 1,68 (A, questionario AMA): in officina ci sono"
+"trasmissione.retromarcia" = "B 3,50: stessa scheda 1951"
+"trasmissione.ponte" = "B 4,10 con il cambio a mano, 4,55 con la sovramarcia, 3,58 a richiesta: stessa scheda 1951. Nel 1953 il questionario AMA scrive 4,09 a mano, 4,55 con la sovramarcia, 3,07 con l'automatico (A)"
+telaio = "B passo e carreggiate dal questionario AMA 1953 (A), stessa scocca «step-down» del 1948-54 con il pavimento fra i longheroni"
+"telaio.massa_kg" = "B 3.585 libbre di spedizione per la club coupé (https://www.conceptcarz.com/s9330/hudson-hornet-series-7a.aspx) più 20 galloni di benzina e l'acqua, circa 160 libbre (C): 3.746 libbre"
+"telaio.ripartizione_ant" = "B 55 per cento davanti su una berlina del 1953 con Hydra-Matic pesata su quattro bilance da un socio del club: https://forum.hetclub.org/discussion/368001/53-hornet-sedan-weight-weight-distribution-results . Sulla coupé potrebbe essere un punto in più"
+"telaio.passo_mm" = "A 123,875 pollici: questionario AMA 1953. I 124,875 che si leggono per il 1951 sono un refuso"
+"telaio.carreggiata_ant_mm" = "A 58,50 pollici: stesso questionario"
+"telaio.carreggiata_post_mm" = "A 55,50 pollici: stesso questionario. Più stretta davvero, perché i longheroni passano fuori dalle ruote"
+"telaio.baricentro_mm" = "C 535 mm: la misura non l'ho trovata. Le concorrenti nello stesso gioco stanno intorno ai 605, e una fonte secondaria parla di circa 7 centimetri in meno; il pavimento sotto i longheroni e i 153 centimetri d'altezza vanno in quel verso. Lo scioglierebbe una prova d'epoca con il baricentro misurato"
+"telaio.lunghezza_mm" = "B 208,09 pollici: scheda 1951 di over-drive-magazine.com; 208,47 nel 1953 (A)"
+"telaio.larghezza_mm" = "B 77,656 pollici: stessa scheda; 77,25 nel 1953 (A)"
+"telaio.altezza_mm" = "A 60,375 pollici a carico, uguale nelle due schede; scarica 61,875"
+"telaio.sbalzo_ant_mm" = "A 37,5 pollici: questionario AMA 1953"
+sospensioni_ant = "A bracci e molle elicoidali con ammortizzatori Monroe diretti, 107 libbre per pollice alla ruota: questionario AMA 1953. Barra, smorzatori, corsa, centro di rollio e cedevolezza stimati (C)"
+sospensioni_post = "A balestre e barra trasversale, 120 libbre per pollice alla ruota, barra antirollio: stesso questionario. Il resto stimato (C)"
+gomme = "C coefficienti comuni delle tele incrociate dell'epoca"
+"gomme.misura" = "B 7.60-15 di serie sulla Hornet del 1951: over-drive-magazine.com. Nel 1953 la casa dà 7.10-15 di serie e 7.60 a richiesta (A)"
+"gomme.raggio_mm" = "C 354 mm, dalla regola comune delle 7.60-15. Per le 7.10 la casa dà 731 giri per miglio (A)"
+freni = "A Bendix a ceppi autoavvolgenti, 11 x 2 1/4 davanti e 11 x 1 3/4 dietro, 158,7 pollici quadrati, 41 per cento dietro, riserva meccanica sullo stesso pedale: questionario AMA 1953. Decelerazione e masse stimate (C); la riserva il programma non la simula"
+aerodinamica = "C Cx 0,45: una galleria del vento della Nash le dava circa il 20 per cento di resistenza in meno delle berline a tre volumi (B, ateupwithmotor.com), senza numeri assoluti. Area 0,77 per larghezza per altezza; portanza stimata"
+sterzo = "A 25,6 a 1 in tutto, scatola Gemmer 20,4: questionario AMA 1953"
+"sterzo.angolo_massimo_gradi" = "C ricavato dai diametri di volta, 40 piedi e 10 pollici e 42 e 4 (A, stesso questionario)"
+liquidi = "A serbatoio 20 galloni, acqua 18 quarti e mezzo, termostato 150-155 °F, tappo 6,25-7,75 libbre, olio 40 libbre a 30 miglia/h: questionario AMA 1953. Pressione minima stimata (C)"
+prove = "B 97 miglia/h, attribuite a Motor Trend e a Mechanix Illustrated dalla scheda 1951 di over-drive-magazine.com, che non dice quale cambio e quale ponte. La stessa auto simulata con Hydra-Matic e ponte 3,58 ne fa 96,0; quella a mano con il 4,10, che è questa, si ferma a 92,5. Nessun tempo originale per la 1951 a mano: Road & Track, luglio 1952, dava 15,0 s da 0 a 60 e 20,7 s sul quarto (letto in https://simanaitissays.com , allestimento non indicato). Prova originale vista: Motor Life, marzo 1954, berlina Hydra-Matic da 170 hp, 0-60 in 12,2 s, quarto in 18,5, massima 106,54 (A, https://over-drive-magazine.com/wp-content/uploads/Hudson/1954-03-ML-1954-Hudson-Hornet-Road-Test-1-3.pdf); lì il ponte 3,58 stampato non torna con la velocità, e il questionario AMA 1954 per l'automatica dà solo 3,07"

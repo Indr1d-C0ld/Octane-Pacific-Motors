@@ -28,6 +28,7 @@ public:
         bool ad_aria = false;           // `acqua` è la temperatura delle teste
         bool turbo = false;             // `soffio` 0..1: a metà del manometro c'è l'aria di fuori, a sinistra il vuoto, a destra la spinta
         double soffio = 0, miscela = -1;   // miscela 0..1, negativa se quel turbo non la vuole
+        bool spia_olio = false, spia_dinamo = false;   // accese: manca pressione, la dinamo non carica. Senza chiave sono spente
         int riduttore = -1;             // 0 due ruote motrici, 1 quattro, 2 ridotte; negativo se la leva non c'è
         float oscilla = 0;              // rad: i dadi appesi allo specchietto
         std::string sinistra, centro, destra;   // la riga in basso
@@ -36,6 +37,7 @@ public:
     const std::uint8_t* maschera() const { return maschera_.data(); }
     // buio: le tinte della notte, per tutto quello che non è acceso; restano come sono i quadranti, che hanno la loro lampadina, e la riga in basso
     void disegna(Tela& t, const Lettura& l, const Tela& specchio, const Tinte* buio = nullptr) const;
+    bool ha_spia(const std::string& che) const { return std::any_of(spie_.begin(), spie_.end(), [&](const Spia& s) { return s.che == che; }); }
     bool ha_porta() const { return porta_; }
     bool verniciato() const { return vernice_; }   // c'è lamiera a vista anche dentro, e vuole il colore della carrozzeria
     bool contagiri() const { return std::any_of(strumenti_.begin(), strumenti_.end(), [](const Strumento& s) { return s.tipo == Tipo::giri; }); }
@@ -48,7 +50,7 @@ private:
     enum class Tipo : std::uint8_t { velocita, giri, benzina, acqua, olio, ampere, orologio, soffio };
     // `largo` maggiore di zero: non è tondo, è un nastro largo due volte tanto. `fondo`: nero, chiaro, cono (nero con il centro d'argento)
     struct Strumento { Tipo tipo; int x, y, r; double massimo; int largo = 0; std::string fondo = "nero"; bool incassato = false, tamburo = false; };
-    struct Spia { int x, y; std::string che; };   // per ora: miscela
+    struct Spia { int x, y; std::string che; };   // miscela, olio, dinamo
     struct Tastiera { Rettangolo r; std::vector<std::string> tasti; bool cambio; };   // una colonna di pulsanti; quella del cambio accende la marcia
     struct Vetro { std::vector<Punto2> contorno; std::string cornice; float spessore; };
 

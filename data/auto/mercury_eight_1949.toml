@@ -1,0 +1,139 @@
+[auto]
+nome = "Eight Sport Coupe"
+marca = "Mercury"
+allestimento = "Coupé a sei posti serie 9CM, V8 255 da 110 hp, tre marce al piantone senza sovramarcia, ponte 3,90"
+anno = 1949
+indice = 120
+
+[motore]
+sigla = "V8 255 8CM"
+cilindrata_cc = 4185
+cilindri = 8
+compressione = 6.8
+potenza_hp = 110
+potenza_giri = 3600
+coppia_lbft = 200
+coppia_giri = 2000
+resa = 0.90
+inerzia_kgm2 = 0.30
+minimo_giri = 475
+massimo_giri = 4400
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.819, 1.604, 1.00]
+retromarcia = 3.625
+ponte = 3.90
+rendimento = 0.91
+tempo_cambiata_s = 0.74
+frizione_nm = 350
+
+[telaio]
+massa_kg = 1586
+ripartizione_ant = 0.55
+passo_mm = 2997
+carreggiata_ant_mm = 1486
+carreggiata_post_mm = 1524
+baricentro_mm = 595
+lunghezza_mm = 5252
+larghezza_mm = 1953
+altezza_mm = 1646
+sbalzo_ant_mm = 880
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 18.5
+barra_n_mm = 5.0
+compressione_ns_m = 950
+estensione_ns_m = 2100
+corsa_mm = 92
+centro_rollio_mm = 40
+antiaffondamento = 0.08
+cedevolezza_gradi_kn = 0.34
+
+[sospensioni_post]
+schema = "rigido"
+molla_n_mm = 20.5
+compressione_ns_m = 850
+estensione_ns_m = 1900
+corsa_mm = 104
+centro_rollio_mm = 335
+antiaffondamento = 0.20
+sterzata_rollio = 0.04
+
+[gomme]
+misura = "7.10-15"
+tipo = "tele incrociate a quattro tele, bassa pressione"
+raggio_mm = 347
+carico_nominale_n = 5900
+aderenza = 0.80
+quota_laterale = 0.87
+coda = 0.80
+deriva_picco_gradi = 13
+scorrimento_picco = 0.14
+sensibilita_carico = 0.13
+rotolamento = 0.013
+rigidezza_n_mm = 180
+massa_ruota_kg = 22
+
+[freni]
+ant = "tamburo_servo"
+post = "tamburo_servo"
+decelerazione_g = 0.80
+ripartizione_ant = 0.56
+massa_ant_kg = 8.5
+massa_post_kg = 7.0
+
+[aerodinamica]
+cx = 0.52
+area_m2 = 2.48
+portanza_ant = 0.11
+portanza_post = 0.10
+
+[sterzo]
+rapporto = 24.0
+angolo_massimo_gradi = 30
+
+[liquidi]
+serbatoio_l = 73.8
+acqua_l = 20.8
+termostato_c = 71
+ebollizione_c = 104
+calore_acqua = 0.33
+radiatore = 0.75
+olio_minimo_bar = 0.8
+olio_valvola_bar = 3.6
+
+[fonti]
+motore = "A 255,4 pollici cubi, 3 3/16 x 4, compressione 6,8, 110 hp lordi a 3.600 giri, 200 libbre-piede a 2.000: opuscolo di fabbrica 1949 Mercury Quick Facts, pagine 6 e 7, https://oldcarbrochures.org/United%20States/Mercury/1949_Mercury/1949-Mercury-Quick-Facts-Booklet/index.html ; gli stessi numeri nel pieghevole Road-Proven dello stesso anno. Potenza e coppia in hp e libbre-piede SAE lordi"
+"motore.sigla" = "A 8CM è fuso sulle teste nell'illustrazione del pieghevole Road-Proven; la serie dell'auto è 9CM (B, https://carnut.com/specs/gen/merc40.html, che per quell'anno scrive 112 hp: la casa ne dichiarava 110)"
+"motore.resa" = "C valore comune, 0,90 come la Ford Victoria del 1951, che ha lo stesso blocco: non tarato. I cavalli netti di fabbrica non li ho trovati"
+"motore.inerzia_kgm2" = "C stima, un po' più della 239 per l'albero da quattro pollici"
+"motore.minimo_giri" = "C a memoria"
+"motore.massimo_giri" = "C stima: 100 giri meno della 239, che ha la corsa più corta di un quarto di pollice"
+trasmissione = "C rendimento, tempo di cambiata e frizione stimati"
+"trasmissione.rapporti" = "C 2,819, 1,604 e 1 sono della Ford del 1949 (scheda di fabbrica trascritta da ophelia.sdsu.edu, vedi la Victoria 1951): che la Mercury avesse gli stessi è un'ipotesi. L'opuscolo dice soltanto tre marce sincronizzate a denti elicoidali. Il progetto del parco scriveva 3,11 e 1,77, della vecchia serie. Lo scioglierebbe il manuale d'officina Lincoln-Mercury 1949-51"
+"trasmissione.retromarcia" = "C 3,625, come sopra"
+"trasmissione.ponte" = "A 3,9 a 1 senza sovramarcia, 4,27 con la sovramarcia: Quick Facts 1949. Il progetto del parco metteva il 4,27 senza dirlo"
+telaio = "C ripartizione e baricentro stimati, vicini alla Ford del 1951 con la stessa disposizione"
+"telaio.massa_kg" = "B 3.321 libbre alla spedizione, la più leggera della serie 9CM (carnut.com, minimo e massimo 3.321 e 3.626), quindi la coupé; più circa 175 libbre di benzina, acqua e olio (C). Wikipedia dà da 3.500 a 4.000 libbre in ordine di marcia per tutta la serie. Le 3.385 del progetto non le ho ritrovate"
+"telaio.passo_mm" = "A 118 pollici: Quick Facts 1949"
+"telaio.carreggiata_ant_mm" = "A 58,5 pollici: Quick Facts 1949"
+"telaio.carreggiata_post_mm" = "A 60 pollici: Quick Facts 1949"
+"telaio.lunghezza_mm" = "A 206,76 pollici: Quick Facts 1949"
+"telaio.larghezza_mm" = "A 76,9 pollici, larghezza massima della carrozzeria: Quick Facts 1949"
+"telaio.altezza_mm" = "B 64,8 pollici: https://en.wikipedia.org/wiki/Mercury_Eight , per la serie 1949-51 senza dire quale carrozzeria"
+"telaio.sbalzo_ant_mm" = "C dalla carrozzeria disegnata in data/modelli, a sua volta misurata sulle tavole del catalogo 1949"
+sospensioni_ant = "C ruote indipendenti, molle elicoidali con il telescopico dentro e barra stabilizzatrice di serie (A, Quick Facts 1949); rigidezze, smorzatori e corse stimati"
+sospensioni_post = "C ponte rigido Hotchkiss su balestre lunghe con le fodere e telescopici inclinati (A, Quick Facts 1949); numeri stimati"
+gomme = "C coefficienti comuni di fine anni Quaranta"
+"gomme.misura" = "A 7.10 x 15 su cerchi a canale largo: Quick Facts 1949"
+"gomme.raggio_mm" = "C dalla tabella comune delle 7.10-15"
+freni = "C tamburi idraulici Duo-Servo sulle quattro ruote (A, Quick Facts 1949); undici pollici a memoria; forza, ripartizione e masse stimate"
+aerodinamica = "C area 0,77 per larghezza per altezza, dentro la tabella comune; Cx e portanza stimati come per la Ford del 1951"
+sterzo = "C rapporto stimato, un po' più lento dei 23,2 della Ford del 1949"
+"sterzo.angolo_massimo_gradi" = "C ricavato dal raggio di volta, meno di 22 piedi (A, catalogo 1949 Mercury Prestige, pagina 16)"
+liquidi = "C termostato, tappo, radiatore, calore e olio stimati come per la Ford del 1951, stesso impianto a due pompe"
+"liquidi.serbatoio_l" = "A 19 galloni e mezzo: Quick Facts 1949"
+"liquidi.acqua_l" = "A 22 quarti: Quick Facts 1949"
+prove = "C nessuna prova d'epoca trovata con rivista, data e condizioni, quindi nessuna sezione [prove]. In rete, senza dire chi misurò: circa 18 s da 0 a 60 per la Mercury del 1949 e del 1950 (classiccars.com, automuseumonline.com), da 12 a 15 s per altri. Una prova di Motor Trend del 1949-50 è probabile, ma non è stata trovata: lo scioglierebbe quella"

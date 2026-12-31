@@ -419,7 +419,7 @@ bool Abitacolo::arredo_noto(const std::string& voce, const std::string& valore) 
         {"corona", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}}, {"razze_materia", {"cromo", "nero", "legno", "teak", "vernice", "bianco", "avorio", "rosso", "azzurro", "verde", "pelle"}},
         {"razze", {"2", "3", "4", "5"}}, {"fori", {"0", "1", "2", "3"}}, {"schiaccia", {"0", "1"}}, {"clacson", {"si", "no"}}, {"plancia", {"nero", "vernice", "legno", "alluminio", "trapuntato", "trapuntato_bianco", "trapuntato_rosso", "pelle", "bianco"}},
         {"gruppo", {"nero", "vernice", "legno", "alluminio", "bianco", "pelle"}}, {"pomello", {"bianco", "otto", "teschio", "traversa", "pistola", "cromo", "legno", "teak", "rosso", "avorio"}},
-        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}, {"capote", {"su"}}};
+        {"dadi", {"niente", "rossi", "bianchi", "neri", "azzurri", "verdi", "alberello"}}, {"statuina", {"cane", "tiki", "palma", "bussola"}}, {"capote", {"su"}}, {"tetto", {"tagliato"}}};
     const auto q = NOTI.find(voce);
     return q != NOTI.end() && std::find(q->second.begin(), q->second.end(), valore) != q->second.end();
 }
@@ -492,8 +492,8 @@ void Abitacolo::disegna_tutto(Tela& t, const Lettura& l, const Tela* riflesso, T
             t.linea(s.x + o - static_cast<int>(std::lround(5 * ca)), s.y + static_cast<int>(std::lround(5 * sa)), s.x + o + static_cast<int>(std::lround((s.r - 8) * ca)), s.y - static_cast<int>(std::lround((s.r - 8) * sa)), s.fondo == "chiaro" ? tinta::ROSSO : grande ? tinta::ARANCIO : tinta::BIANCO);
         mano.sfera(static_cast<float>(s.x), static_cast<float>(s.y), s.r > 30 ? 4.0f : 2.0f, "cromo");
     }
-    for (const Spia& s : spie_) {                 // la gemma rossa: accesa quando la miscela sta per finire
-        const bool accesa = l.miscela >= 0 && l.miscela < 0.15;
+    for (const Spia& s : spie_) {                 // la gemma rossa: la miscela sta per finire, l'olio non ha pressione, la dinamo non carica
+        const bool accesa = s.che == "olio" ? l.spia_olio : s.che == "dinamo" ? l.spia_dinamo : l.miscela >= 0 && l.miscela < 0.15;
         mano.sfera(static_cast<float>(s.x), static_cast<float>(s.y), 6, "cromo");
         for (int y = -3; y <= 3; ++y) for (int x = -3; x <= 3; ++x) if (x * x + y * y < 12) t.pixel(s.x + x, s.y + y, accesa ? (x + y < -2 ? tinta::BIANCO : tinta::ROSSO) : tinta::VINO);
     }

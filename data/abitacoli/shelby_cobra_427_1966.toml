@@ -1,0 +1,86 @@
+# Posto di guida della Shelby Cobra 427 da strada, 1966, guida a sinistra. Misure in pixel della tela, 960 × 540.
+# Una tavola piatta coperta di vinile nero, da un fianco all'altro, con gli strumenti infilati dentro senza cornici: due quadranti grandi ai lati del piantone, poi cinque piccoli
+# in fila verso il passeggero. Volante di legno a tre razze forate, leva corta piegata in avanti perché il cambio sta indietro, porticina senza cristallo: la capote ha i laterali di plastica.
+# Il tachimetro inglese di molte Cobra gira al contrario (B, https://classiccars.com/listings/view/1626397/1965-shelby-cobra-for-sale-in-herriman-utah-84096 ): il programma conosce un verso solo,
+# quindi qui sale come tutti. Il termometro dell'olio, a sinistra del piantone, manca perché il programma non ne ha uno. Numero e ordine dei quadranti piccoli: a memoria, C.
+sguardo = [440, 200, 620]
+occhio = [0.06, 0.0, 0.03]
+scoperta = true
+manovella = false
+esterno = [62, 318, 20]
+specchio = [650, 284, 118, 28]
+specchio_in_piedi = true
+plancia = "nero"
+sopra = 356
+sotto = 474
+gruppo = [560, 376, 300, 62]
+gruppo_materia = "nero"
+scritta = "COBRA"
+leva = [706, 492]
+statuina_x = 880
+
+[volante]
+x = 404
+y = 512
+r = 184
+spessore = 9
+corona = "legno"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "cromo"
+fori = 3
+clacson = false
+stemma = "CS"
+
+[[vetro]]          # parabrezza quasi in piedi, piccolo, con la cornice
+punti = [[172, 74, 18], [1000, 70], [1000, 350], [150, 354, 12]]
+cornice = "cromo"
+spessore = 9
+
+[[strumento]]
+tipo = "giri"
+x = 336
+y = 408
+r = 46
+massimo = 8000
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "velocita"
+x = 472
+y = 408
+r = 46
+massimo = 180
+fondo = "nero"
+incassato = true
+
+[[strumento]]
+tipo = "olio"
+x = 590
+y = 406
+r = 22
+
+[[strumento]]
+tipo = "acqua"
+x = 646
+y = 406
+r = 22
+
+[[strumento]]
+tipo = "ampere"
+x = 702
+y = 406
+r = 22
+
+[[strumento]]
+tipo = "benzina"
+x = 758
+y = 406
+r = 22
+
+[[strumento]]
+tipo = "orologio"
+x = 814
+y = 406
+r = 22

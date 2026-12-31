@@ -42,7 +42,7 @@ const Campo CAMPI[] = {
     CAMPO("gomme.raggio_mm", gomme.raggio, MM), CAMPO("gomme.rigidezza_n_mm", gomme.rigidezza, 1000), CAMPO("gomme.scorrimento_picco", gomme.scorrimento_picco, 1),
     CAMPO("freni.decelerazione_g", freni.decelerazione, 1), CAMPO("freni.ripartizione_ant", freni.ripartizione, 1), CAMPO("freni.massa_ant_kg", freni.massa_ant, 1), CAMPO("freni.massa_post_kg", freni.massa_post, 1),
     CAMPO("aerodinamica.cx", aero.cx, 1), CAMPO("aerodinamica.area_m2", aero.area, 1), CAMPO("aerodinamica.portanza_ant", aero.cz_ant, 1), CAMPO("aerodinamica.portanza_post", aero.cz_post, 1),
-    CAMPO("sterzo.rapporto", sterzo.rapporto, 1),
+    CAMPO("sterzo.rapporto", sterzo.rapporto, 1), CAMPO("sterzo.angolo_massimo_gradi", sterzo.angolo_massimo, GRADI),
     CAMPO("liquidi.serbatoio_l", liquidi.serbatoio, 1), CAMPO("liquidi.acqua_l", liquidi.acqua, 1), CAMPO("liquidi.termostato_c", liquidi.termostato, 1), CAMPO("liquidi.radiatore", liquidi.radiatore, 1),
     CAMPO("liquidi.ebollizione_c", liquidi.ebollizione, 1), CAMPO("liquidi.calore_acqua", liquidi.calore_acqua, 1), CAMPO("liquidi.olio_minimo_bar", liquidi.olio_minimo, 1), CAMPO("liquidi.olio_valvola_bar", liquidi.olio_valvola, 1),
 };
@@ -168,7 +168,7 @@ const Limite LIMITI[] = {
     LIMITE(gomme.raggio, 0.15, 0.8), LIMITE(gomme.carico_nominale, 500, 40000), LIMITE(gomme.aderenza, 0.1, 4), LIMITE(gomme.laterale, 0.3, 2), LIMITE(gomme.coda, 0.2, 1.3), LIMITE(gomme.deriva_picco, 0.02, 1.5),
     LIMITE(gomme.scorrimento_picco, 0.02, 1), LIMITE(gomme.sensibilita_carico, 0, 0.8), LIMITE(gomme.rotolamento, 0.001, 0.2), LIMITE(gomme.rigidezza, 2e4, 3e6), LIMITE(gomme.massa_ruota, 1, 200),
     LIMITE(freni.decelerazione, 0.05, 5), LIMITE(freni.ripartizione, 0.05, 0.95), LIMITE(freni.massa_ant, 0.5, 100), LIMITE(freni.massa_post, 0.5, 100),
-    LIMITE(aero.cx, 0.05, 3), LIMITE(aero.area, 0.3, 12), LIMITE(aero.cz_ant, -4, 2), LIMITE(aero.cz_post, -4, 2), LIMITE(sterzo.rapporto, 3, 100),
+    LIMITE(aero.cx, 0.05, 3), LIMITE(aero.area, 0.3, 12), LIMITE(aero.cz_ant, -4, 2), LIMITE(aero.cz_post, -4, 2), LIMITE(sterzo.rapporto, 3, 100), LIMITE(sterzo.angolo_massimo, 0.3, 0.95),
     LIMITE(liquidi.serbatoio, 1, 600), LIMITE(liquidi.acqua, 0, 100), LIMITE(liquidi.termostato, 0, 150), LIMITE(liquidi.ebollizione, 50, 250), LIMITE(liquidi.calore_acqua, 0.01, 1), LIMITE(liquidi.radiatore, 0.02, 20),
     LIMITE(liquidi.miscela, 0, 200), LIMITE(liquidi.olio_minimo, 0, 15), LIMITE(liquidi.olio_valvola, 0.1, 30),
 };
@@ -551,6 +551,7 @@ bool capote_su(const Catalogo& c, const std::vector<int>& stile) {
     bool su = false;
     for (std::size_t i = 0; i < c.stili.size() && i < stile.size(); ++i)
         if (const auto& a = c.stili[i].scelte.at(static_cast<std::size_t>(stile[i])).arredo; a.contains("capote")) su = a.at("capote") == "su";
+        else if (a.contains("tetto")) su = a.at("tetto") == "tagliato";
     return su;
 }
 

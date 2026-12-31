@@ -300,6 +300,24 @@ TEST_CASE("sprite: una scoperta ha chi guida e la capote, le altre no") {
     CHECK(scoperte > 0);
 }
 
+TEST_CASE("sprite: chi si può far tagliare il tetto ha due carrozzerie intere, e la seconda è più bassa") {
+    for (const auto& id : modelli()) {
+        CAPTURE(id);
+        const bool tagliata = ModelloAuto::carica(DATI + "/modelli/" + id + ".toml").tagliata;
+        const FoglioAuto f = FoglioAuto::apri(DATI + "/sprite/auto/" + id);
+        for (const float a : scala_sprite::angoli()) {
+            CAPTURE(a);
+            const auto s = f.scegli(false, a, scala_sprite::misura(2));
+            REQUIRE(s.vista->tagliata.has_value() == tagliata);
+            if (!tagliata) continue;
+            const auto intera = s.vista->cassa(true, false), bassa = s.vista->cassa(true, true);
+            REQUIRE((intera.size() == 1 && bassa.size() == 1));
+            CHECK(bassa[0].ay < intera[0].ay);              // la cima sta più vicina a terra
+            CHECK(bassa[0].w > intera[0].w * 9 / 10);       // ma non manca niente: è una scocca intera, non i soli pixel che cambiano
+        }
+    }
+}
+
 TEST_CASE("sprite: chi guarda da fermo legge solo le pagine che gli servono") {
     const std::string cartella = DATI + "/sprite/auto/ford_mustang_fastback_1965";
     const FoglioAuto intero = FoglioAuto::carica(cartella), uno = FoglioAuto::apri(cartella);
@@ -456,7 +474,8 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
         l.mph = 0, l.giri = 3000;
         if (a.contagiri()) CHECK(diversi() > 20);
         else CHECK(diversi() == 0);
-        static const std::set<std::string> A_ORECCHIO{"ford_model_a_roadster_1929", "lincoln_zephyr_1940", "volkswagen_bus_1963", "meyers_manx_1966", "plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
+        static const std::set<std::string> A_ORECCHIO{"hudson_hornet_1951", "mercury_eight_1949", "nash_metropolitan_1956", "lincoln_continental_1961",
+                                                       "ford_model_a_roadster_1929", "lincoln_zephyr_1940", "volkswagen_bus_1963", "meyers_manx_1966", "plymouth_valiant_v200_1961", "chrysler_imperial_1961", "chevrolet_bel_air_1955", "chevrolet_impala_1958", "plymouth_belvedere_1958",
                                                        "chevrolet_styleline_1949", "oldsmobile_88_1949", "ford_falcon_1963", "mercury_monterey_1954", "ford_fairlane_500_1957",
                                                        "dodge_polara_1962", "ford_deluxe_1940", "plymouth_savoy_1962", "ford_thunderbird_1961", "dodge_custom_royal_lancer_1955",
                                                        "pontiac_silver_streak_1950", "ford_fairlane_victoria_1955", "mercury_monterey_1960",
@@ -465,7 +484,15 @@ TEST_CASE("abitacolo: ogni auto ha il suo, e lascia vedere la strada") {
                                                        "mini_cooper_s_1965", "volkswagen_beetle_1963", "ford_bronco_1966", "oldsmobile_toronado_1966", "oldsmobile_jetfire_1962",
                                                        "chevrolet_3100_1953", "ford_super_deluxe_woodie_1948", "willys_americar_1941", "cadillac_eldorado_biarritz_1959"};
         CHECK(a.contagiri() != A_ORECCHIO.contains(id));    // su queste, nel loro anno, non c'era
-        l.giri = 0, l.volante = 0.8;
+        l.giri = 0;
+        for (const auto& [che, spia] : {std::pair{"olio", &Abitacolo::Lettura::spia_olio}, std::pair{"dinamo", &Abitacolo::Lettura::spia_dinamo}}) {   // la gemma si accende solo dove c'è
+            CAPTURE(che);
+            l.*spia = true;
+            if (a.ha_spia(che)) CHECK(diversi() > 10);
+            else CHECK(diversi() == 0);
+            l.*spia = false;
+        }
+        l.volante = 0.8;
         CHECK(diversi() > 2000);
         for (const auto& v : visti) CHECK(v != fermo);
         visti.push_back(std::move(fermo));

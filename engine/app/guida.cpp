@@ -182,7 +182,7 @@ Scheda in_quota(Scheda s, double densa) {
 }
 
 Mezzo::Mezzo(const Allestimento& a, const Percorso& p, const Luogo& bordi, float c)
-    : id(a.id), voce(a.voce), cerchi(a.cerchi), capote(a.arredo.contains("capote") && a.arredo.at("capote") == "su"), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(in_quota(a.scheda, static_cast<double>(bordi.aria().densa)))), corsia(c), p_(p), bordi_(bordi) {
+    : id(a.id), voce(a.voce), cerchi(a.cerchi), capote((a.arredo.contains("capote") && a.arredo.at("capote") == "su") || (a.arredo.contains("tetto") && a.arredo.at("tetto") == "tagliato")), modello(ModelloAuto::carica(DATI + "/modelli/" + a.id + ".toml")), ribasso(a.ribasso), veicolo(std::make_unique<Veicolo>(in_quota(a.scheda, static_cast<double>(bordi.aria().densa)))), corsia(c), p_(p), bordi_(bordi) {
     if (a.benzina >= 0) {
         StatoLiquidi l = veicolo->stato().liquidi;
         l.benzina = std::min(a.benzina, a.scheda.liquidi.serbatoio);
@@ -851,6 +851,8 @@ Abitacolo::Lettura Guida::lettura() const {
     }
     if (v.scheda().trasmissione.trazione == Trazione::integrale) l.riduttore = st.ridotte ? 2 : st.integrale ? 1 : 0;
     l.olio = std::clamp(st.liquidi.pressione_olio / 5.5, 0.0, 1.0);          // da 0 a 80 libbre
+    l.spia_olio = st.liquidi.pressione_olio < 0.5;                           // il bulbo sul basamento scatta a sette libbre
+    l.spia_dinamo = l.giri < 1.12 * v.scheda().motore.omega_minimo * 30 / PI;   // al minimo gira troppo piano per caricare
     l.ampere = std::clamp(0.36 + l.giri / 9000.0, 0.0, 0.68);                // dal regime: l'impianto elettrico non c'è
     l.volante = st.sterzo * v.scheda().sterzo.rapporto, l.marcia = st.marcia, l.automatico = v.scheda().trasmissione.tipo == TipoCambio::automatico;
     l.oscilla = dado_;

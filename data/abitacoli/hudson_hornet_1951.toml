@@ -1,0 +1,88 @@
+# Posto di guida della Hudson Hornet Club Coupe 1951. Misure in pixel della tela, 960 × 540.
+# Si scende per entrare: il pavimento sta fra i longheroni, il sedile è basso, la plancia arriva alta e i vetri sono una feritoia larga. È quella la prima cosa che si vede.
+# La plancia è un cuscino bombato di lamiera (B, fotografie di esemplari del 1951). Davanti a chi guida una cornice cromata ovale con due tondi uguali: a sinistra il
+# tachimetro, a destra l'orologio; fra i due, benzina e acqua. Olio e dinamo non hanno lancetta ma due spie rosse (A, questionario AMA della casa, 1953).
+# In mezzo la radio coi tasti, a destra il cassetto con la targhetta HUDSON HORNET, qui accorciata. Volante da 18 pollici (A), tre razze e mezzo anello del clacson.
+# Parabrezza in due lastre curve con la bacchetta (A, disegni dello stesso questionario). Niente contagiri: non c'era. Proporzioni a occhio, grado C.
+sguardo = [440, 194, 610]
+occhio = [0.00, 0.0, -0.02]
+esterno = [46, 322, 22]
+specchio = [592, 78, 164, 38]
+plancia = "vernice"
+sopra = 360
+sotto = 488
+gruppo = [236, 362, 324, 94]
+gruppo_materia = "nero"
+cassetto = [792, 392, 158, 72]
+scritta = "HORNET"
+radio = [604, 390, 142, 66]
+leva = [628, 440]
+statuina_x = 850
+
+[volante]          # tre razze: due quasi in piano e una in giù
+x = 398
+y = 518
+r = 208
+spessore = 9
+corona = "nero"
+razze = 3
+razze_giro_gradi = 30
+razze_materia = "nero"
+clacson = true
+stemma = "HUDSON"
+
+[[vetro]]   # la lastra di chi guida, bassa e larga
+punti = [[206, 74, 44], [676, 62, 8], [676, 354, 6], [170, 358, 24]]
+cornice = "cromo"
+spessore = 8
+[[vetro]]   # l'altra
+punti = [[698, 62, 8], [1000, 70], [1000, 360], [698, 354, 6]]
+cornice = "cromo"
+spessore = 8
+[[vetro]]   # deflettore
+punti = [[86, 132, 12], [142, 98, 18], [130, 350, 14], [74, 374, 8]]
+cornice = "cromo"
+spessore = 6
+[[vetro]]   # cristallo della porta
+punti = [[-20, 80], [74, 86, 12], [58, 380, 8], [-20, 410]]
+cornice = "cromo"
+spessore = 6
+
+[[cupola]]  # il cuscino sopra gli strumenti
+punti = [[204, 376], [222, 354], [270, 338], [340, 330], [398, 328], [456, 330], [526, 338], [574, 354], [592, 376]]
+
+[[strumento]]
+tipo = "velocita"
+x = 290
+y = 409
+r = 41
+massimo = 110
+fondo = "nero"
+[[strumento]]
+tipo = "orologio"
+x = 506
+y = 409
+r = 41
+fondo = "nero"
+[[strumento]]   # in mezzo, una sopra l'altra
+tipo = "benzina"
+x = 398
+y = 386
+r = 18
+largo = 44
+fondo = "nero"
+[[strumento]]
+tipo = "acqua"
+x = 398
+y = 430
+r = 18
+largo = 44
+fondo = "nero"
+[[spia]]        # GEN, la dinamo
+che = "dinamo"
+x = 344
+y = 445
+[[spia]]        # OIL, la pressione dell'olio
+che = "olio"
+x = 452
+y = 445

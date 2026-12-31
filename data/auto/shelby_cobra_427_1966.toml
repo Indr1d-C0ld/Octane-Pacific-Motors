@@ -1,0 +1,142 @@
+[auto]
+nome = "Cobra 427"
+marca = "Shelby"
+allestimento = "da strada, serie CSX3300: 427 side oiler con un quadricorpo Holley, scarichi sotto, 4 marce ravvicinate, ponte 3,54"
+anno = 1966
+indice = 123
+
+[motore]
+sigla = "V8 427 FE SIDE OILER"
+cilindrata_cc = 6997
+cilindri = 8
+compressione = 10.9
+potenza_hp = 410
+potenza_giri = 5600
+coppia_lbft = 476
+coppia_giri = 3400
+resa = 0.80
+inerzia_kgm2 = 0.29
+minimo_giri = 800
+massimo_giri = 6600
+
+[trasmissione]
+tipo = "manuale"
+rapporti = [2.32, 1.69, 1.29, 1.00]
+retromarcia = 2.32
+ponte = 3.54
+rendimento = 0.93
+tempo_cambiata_s = 0.40
+frizione_nm = 840
+autobloccante = true
+
+[telaio]
+massa_kg = 1147
+ripartizione_ant = 0.48
+passo_mm = 2286
+carreggiata_ant_mm = 1422
+carreggiata_post_mm = 1422
+baricentro_mm = 455
+lunghezza_mm = 3962
+larghezza_mm = 1727
+altezza_mm = 1245
+sbalzo_ant_mm = 745
+
+[sospensioni_ant]
+schema = "indipendente"
+molla_n_mm = 23.5
+barra_n_mm = 0
+compressione_ns_m = 1100
+estensione_ns_m = 2150
+corsa_mm = 75
+centro_rollio_mm = 70
+antiaffondamento = 0.05
+cedevolezza_gradi_kn = 0.14
+
+[sospensioni_post]
+schema = "indipendente"
+molla_n_mm = 24.5
+barra_n_mm = 0
+compressione_ns_m = 1100
+estensione_ns_m = 2250
+corsa_mm = 80
+centro_rollio_mm = 110
+antiaffondamento = 0.20
+cedevolezza_gradi_kn = 0.05
+
+[gomme]
+misura = "8.15-15"
+tipo = "tele incrociate sportive, Goodyear Blue Dot"
+raggio_mm = 347
+carico_nominale_n = 6000
+aderenza = 0.92
+quota_laterale = 0.88
+coda = 0.80
+deriva_picco_gradi = 10.5
+scorrimento_picco = 0.13
+sensibilita_carico = 0.12
+rotolamento = 0.0125
+rigidezza_n_mm = 205
+massa_ruota_kg = 19
+
+[freni]
+ant = "disco"
+post = "disco"
+decelerazione_g = 0.91
+ripartizione_ant = 0.60
+massa_ant_kg = 8
+massa_post_kg = 6
+
+[aerodinamica]
+cx = 0.52
+area_m2 = 1.74
+portanza_ant = 0.20
+portanza_post = 0.16
+
+[sterzo]
+rapporto = 15.0
+angolo_massimo_gradi = 30
+
+[liquidi]
+serbatoio_l = 68.2
+acqua_l = 19
+olio_minimo_bar = 1.4
+olio_valvola_bar = 4.8
+
+[prove]
+da_0_a_60_s = [4.5, 5.3]
+quarto_miglio_s = [12.8, 13.8]
+quarto_miglio_mph = [106, 109]
+
+[fonti]
+motore = "B 427 a un quadricorpo: 4,23 x 3,78 pollici, 10,9:1, 410 hp SAE lordi a 5.600 e 476 libbre-piede a 3.400, punterie meccaniche: scheda dei modelli Ford del 1966, https://over-drive-magazine.com/2024/11/13/1966-ford-full-size-cars-fact-sheet/"
+"motore.sigla" = "B su 260 stradali le prime cento ebbero il 427 a due quadricorpi, un centinaio (la serie CSX3200 e le prime 3300) il 428 Police Interceptor senza dirlo a chi comprava, le ultime 55 circa, da CSX3306, di nuovo il 427 con un quadricorpo solo: https://en.wikipedia.org/wiki/AC_Cobra e https://www.sportscarmarket.com/?p=5460 . Qui c'è una delle ultime; la CSX3301, ancora con il 428, fu spedita il 1/9/1966"
+"motore.potenza_hp" = "B i 425 cavalli a 6.000 giri e le 480 libbre-piede che si leggono dappertutto sono del 427 a due quadricorpi (stessa scheda Ford). 410 a 5.600 è anche il numero attribuito a Car and Driver 11/1965 su https://www.supercars.net/blog/1965-shelby-cobra-427-roadster-history-specifications-performance/"
+"motore.resa" = "C valore comune degli anni Sessanta, non tarato: è lo stesso del 427 e del 428 di Galaxie e Fairlane, e basta a entrare nelle prove della stradale"
+"motore.inerzia_kgm2" = "C stima: gli 0,31 dei 428 delle altre schede, meno il 6% per la corsa più corta"
+"motore.minimo_giri" = "C stima: punterie meccaniche, camma tranquilla"
+"motore.massimo_giri" = "C stima, i 6.600 che il 427 ha già negli altri cataloghi: punterie meccaniche e banco imbullonato di traverso. Decide se le 60 miglia/h si raggiungono in prima: con 6.500 lo 0-60 passa da 5,2 a 5,7 s"
+trasmissione = "B Ford Top Loader a rapporti ravvicinati, 2,32 / 1,69 / 1,29 / 1, e ponte 3,54 (https://www.ultimatespecs.com/car-specs/AC/19289/AC-Cobra-427.html). https://www.supercars.net/blog/1965-shelby-cobra-427-roadster-history-specifications-performance/ scrive 2,20 / 1,66 / 1,31, che sono di un altro cambio: qui valgono quelli della Ford"
+"trasmissione.rendimento" = "C regola comune ai cambi manuali con ponte ipoide"
+"trasmissione.tempo_cambiata_s" = "C stima: leva corta rovesciata in avanti, corsa secca"
+"trasmissione.frizione_nm" = "C stima, disco da undici pollici e mezzo come sugli altri FE"
+"trasmissione.autobloccante" = "C a memoria: ponte Salisbury 4HU con i dischetti Power-Lok"
+telaio = "B passo 90 pollici, lunghezza 156, larghezza 68, altezza 49, carreggiate 56 e 56: https://www.ultimatespecs.com/car-specs/AC/19289/AC-Cobra-427.html. https://www.supercars.net/blog/1965-shelby-cobra-427-roadster-history-specifications-performance/ scrive carreggiate 55 e 54"
+"telaio.massa_kg" = "B 2.529 libbre in ordine di marcia, https://www.ultimatespecs.com/car-specs/AC/19289/AC-Cobra-427.html. Le fonti vanno da 2.280 (conceptcarz) a 2.355 (Wikipedia) e 2.450 (https://www.0-60specs.com/shelby/ac-cobra-0-60-times): le più basse sembrano pesi a secco o di auto da corsa. Lo scioglierebbe una pesata di un'auto di serie, con il 427 di ghisa e il pieno"
+"telaio.ripartizione_ant" = "C stima: motore di ghisa da quasi tre quintali, ma tutto dietro l'asse anteriore, e guida e serbatoio sopra il ponte"
+"telaio.baricentro_mm" = "C stima: carrozzeria bassa, motore alto"
+"telaio.sbalzo_ant_mm" = "C dalle fotografie di fianco"
+sospensioni_ant = "C rigidezze, ammortizzatori e corsa stimati: circa un hertz e mezzo, un terzo dello smorzamento critico. Quadrilateri e molle elicoidali disegnati con la Ford, tubi da quattro pollici: B, https://en.wikipedia.org/wiki/AC_Cobra"
+"sospensioni_ant.barra_n_mm" = "B zero: le barre antirollio, davanti e dietro, erano a richiesta, https://www.shelbyamericancollection.org/cobras-coupes/1967-427-cobra-csx3269"
+sospensioni_post = "C come davanti: quadrilateri e molle elicoidali anche dietro (B, https://en.wikipedia.org/wiki/AC_Cobra ), numeri stimati"
+gomme = "C coefficienti comuni alle tele incrociate sportive del periodo"
+"gomme.misura" = "B Goodyear Blue Dot 8.15 x 15 da strada: https://www.supercars.net/blog/1965-shelby-cobra-427-roadster-history-specifications-performance/"
+"gomme.raggio_mm" = "C la 8.15-15 è la 7.10-15 con il nome del 1965: raggio della tabella comune"
+"gomme.carico_nominale_n" = "C stima dalla misura"
+freni = "B quattro dischi Girling, 297 mm davanti e 273 dietro: https://www.ultimatespecs.com/car-specs/AC/19289/AC-Cobra-427.html. Masse e ripartizione: C, stima"
+"freni.decelerazione_g" = "B ricavata: Ken Miles, nella prova di Car and Driver 11/1965, da fermo a 100 miglia/h e di nuovo fermo in 13,8 s, di cui 8,8 per salire (https://www.evo.co.uk/ac/cobra/208915/ac-cobra-289-review-british-sports-car-with-an-american-v8-heart-built-to-fight ): cinque secondi giusti da 100 a zero, 0,91 g"
+aerodinamica = "C area dalle misure esterne (0,81 per larghezza per altezza); Cx di una scoperta con i parafanghi larghi e portanze stimati"
+sterzo = "B cremagliera, due giri e mezzo da un fermo all'altro, https://www.ultimatespecs.com/car-specs/AC/19289/AC-Cobra-427.html; il rapporto è ricavato, l'angolo stimato (C)"
+liquidi = "C acqua e pressioni dell'olio stimate, come sugli altri 427"
+"liquidi.serbatoio_l" = "B 18 galloni: https://www.ultimatespecs.com/car-specs/AC/19289/AC-Cobra-427.html"
+prove = "B due prove della stradale del 1966 da una raccolta che cita le riviste, https://www.0-60specs.com/shelby/ac-cobra-0-60-times: Car and Driver 4,5 s, 12,8 a 109 miglia/h; Motor Trend 5,3 s, 13,8 a 106. Numeri di pagina e allestimento esatto non detti"
+"prove.quarto_miglio_s" = "B i famosi 4,3 s, 12,2 a 118 miglia/h sono di Car and Driver 11/1965 (https://www.0-60specs.com/shelby/ac-cobra-0-60-times) e qui NON sono usati: un forum lega quella prova alla CSX3021, una S/C (C, https://ultimatehotwheels.boards.net/thread/107/shelby-cobra-427 ), e i conti gli danno ragione. Simulata a parte una S/C da 485 cavalli e 1.068 kg esce a 114-116 miglia/h; questa, con 330 cavalli netti, a 109"

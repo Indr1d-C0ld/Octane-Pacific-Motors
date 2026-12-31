@@ -133,7 +133,7 @@ std::array<double, 2> ribasso(const Catalogo& c, const Montaggio& m);
 Voce voce(const Catalogo& c, const Montaggio& m, const Scheda& s);   // come suona
 struct Figure { std::string motore; int presa = 0, scarico = 0; };
 Figure figure(const Catalogo& c, const Montaggio& m);                // come si disegna al banco
-bool capote_su(const Catalogo& c, const std::vector<int>& stile);      // una scoperta gira a capote giù, se lo stile non dice altro
+bool capote_su(const Catalogo& c, const std::vector<int>& stile);      // una scoperta gira a capote giù, se lo stile non dice altro; per le altre: ha il tetto tagliato
 int cerchi(const Catalogo& c, const Montaggio& m, const std::vector<int>& stile);   // il disegno delle ruote: decide lo stile, poi il pezzo montato
 double logorio(const Catalogo& c, const Montaggio& m, const Ricambio& r);   // quanto più in fretta si consuma con i pezzi montati
 

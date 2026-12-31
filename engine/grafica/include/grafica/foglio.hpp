@@ -3,6 +3,7 @@
 // Quelli delle auto sono tanti e grandi: stanno in fogli stretti (.fgs, grafica/strizza.hpp). Se accanto c'è il PNG, vale il PNG: così si ritoccano a mano.
 // Ogni oggetto è disegnato a molte misure, e le auto anche da molte angolazioni: in gioco si sceglie la più vicina e si incolla.
 
+#include <optional>
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -49,8 +50,9 @@ public:
     struct Vista {
         Vignetta scocca;
         std::vector<Vignetta> guida, capote;                         // solo le scoperte: chi sta al volante, e la capote alzata che lo copre
+        std::optional<Vignetta> tagliata;                            // la seconda forma di chi si può far tagliare il tetto: una scocca intera al posto dell'altra
         std::vector<Vignetta> cassa(bool qualcuno, bool su) const {   // quello che va sopra le ruote, uno sull'altro
-            std::vector<Vignetta> v{scocca};
+            std::vector<Vignetta> v{su && tagliata ? *tagliata : scocca};
             const auto& p = su && !capote.empty() ? capote : guida;
             if (su ? !capote.empty() : qualcuno) v.insert(v.end(), p.begin(), p.end());
             return v;

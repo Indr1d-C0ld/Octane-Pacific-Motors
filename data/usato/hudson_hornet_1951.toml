@@ -1,0 +1,168 @@
+# Hudson Hornet Club Coupe 1951. Prezzo da nuova 2.545 dollari (B, conceptcarz.com). Fascia dal progetto del parco (C).
+# Hanno una fonte (B): longheroni che passano fuori dalle ruote dietro e lì marciscono, freno di riserva meccanico, Drive-Master (ateupwithmotor.com, forum del club H-E-T, dal riassunto di ricerca).
+# Spie al posto delle lancette, frizione a bagno d'olio con 108 sugheri, segni d'anticipo sul volano, fregio del cofano illuminato: questionario AMA della casa (A, 1953). Il resto: grado C.
+versione = 1
+fascia = [250, 1400]
+rarita = 4
+km = [70000, 230000]
+
+[[difetto]]
+id = "longheroni"
+nome = "LONGHERONI MARCI"
+zona = "sotto"
+attrezzo = "calamita"
+segno = "Davanti alla ruota dietro, in basso, la fiancata è lucida e liscia e la calamita scivola via."
+testo = "Lì il telaio passa fuori dalla ruota e raccoglie tutto. Sotto lo stucco c'è pizzo: la scocca flette e la coda va per conto suo."
+costo = 200
+cambia = ["sospensioni_post.sterzata_rollio + 0.03", "gomme.quota_laterale * 0.94", "gomme.aderenza * 0.97"]
+
+[[difetto]]
+id = "sughero_secco"
+nome = "FRIZIONE ALL'ASCIUTTO"
+zona = "prova"
+segno = "Allo stacco trema tutta, poi in terza il motore sale di giri e l'auto ci pensa un momento."
+testo = "Qualcuno ha dimenticato la Hudsonite, o non ne ha mai sentito parlare. I sugheri si sono cotti: disco nuovo e olio giusto."
+costo = 50
+cambia = ["trasmissione.frizione_nm * 0.60", "trasmissione.tempo_cambiata_s * 1.15"]
+
+[[difetto]]
+id = "blocco_crepato"
+nome = "CREPA FRA LE VALVOLE"
+zona = "cofano"
+attrezzo = "compressimetro"
+segno = "Due cilindri vicini segnano ottanta libbre, gli altri quattro centoventicinque."
+testo = "La ghisa si è aperta fra una sede e l'altra, dopo una bollitura. Si cuce a freddo, vite dopo vite, e poi si spera."
+costo = 160
+cambia = ["motore.potenza_hp * 0.89", "motore.coppia_lbft * 0.92", "liquidi.radiatore * 0.84"]
+
+[[difetto]]
+id = "adattati"
+nome = "RICAMBI DI FANTASIA"
+zona = "cofano"
+segno = "Le due viti della pompa dell'acqua sono diverse fra loro, e una è di un trattore."
+testo = "Dal '57 la Hudson non c'è più e ognuno si è arrangiato. Girante, supporti e puleggia vengono da tre auto più piccole."
+costo = 120
+cambia = ["liquidi.radiatore * 0.80", "motore.potenza_hp * 0.96"]
+
+[[difetto]]
+id = "fuselli"
+nome = "MOZZI LASCHI"
+zona = "sotto"
+segno = "Prendendo in mano la ruota davanti, in alto e in basso, fa un piccolo cenno di sì."
+testo = "Boccole finite e cuscinetti segnati: l'auto pesa davanti e gira forte. È il punto che la fabbrica rifece per le corse."
+costo = 66
+cambia = ["sospensioni_ant.cedevolezza_gradi_kn * 1.7", "gomme.quota_laterale * 0.96"]
+
+[[difetto]]
+id = "drive_master"
+nome = "DEPRESSORE FORATO"
+zona = "dentro"
+segno = "Sotto la plancia c'è un interruttore con tre posizioni. In tutte e tre si sente lo stesso soffio."
+testo = "È il cambio assistito a depressione. La membrana è rotta: non cambia più niente, e in compenso ruba aria al motore."
+costo = 58
+cambia = ["motore.resa * 0.95", "trasmissione.tempo_cambiata_s * 1.18"]
+
+[[difetto]]
+id = "pavimento"
+nome = "ACQUA NEL PAVIMENTO"
+zona = "dentro"
+segno = "Il tappeto dietro è asciutto sopra e scuro sotto, e l'auto sa di cantina."
+testo = "Il pavimento è una vasca fra i longheroni, e una vasca tiene l'acqua. Gli scarichi sono tappati e la lamiera è diventata sottile."
+costo = 74
+
+[[difetto]]
+id = "attacco_paraurti"
+nome = "ATTACCHI DI CODA CEDUTI"
+zona = "fuori"
+segno = "Il paraurti dietro, premuto col ginocchio, scende di tre dita e torna su quando gli pare."
+testo = "Le staffe sono fissate in fondo ai longheroni, dove ristagna il fango. Il paraurti pesa come una persona, e si vede."
+costo = 46
+
+[[normale]]
+zona = "fuori"
+segno = "Le ruote dietro si vedono solo per un terzo: il resto sta dietro la lamiera, che è tutta d'un pezzo."
+testo = "Non è una gonna aggiunta: il telaio passa lì, all'esterno. Per cambiare la gomma si cala la ruota da sotto."
+
+[[normale]]
+zona = "fuori"
+segno = "Di sera, a fari accesi, il triangolo in cima alla calandra si illumina da solo."
+testo = "Dentro c'è una lampadina, messa dalla casa. Molte sono bruciate da anni, e chi ce l'ha accesa lo racconta."
+
+[[normale]]
+zona = "cofano"
+segno = "Sopra il motore c'è un coperchio piatto con dentro soltanto sei candele. Di valvole nemmeno l'ombra."
+testo = "Stanno di fianco ai cilindri, a testa in su, nel blocco. Nel '51 era già roba vecchia, e vinceva lo stesso."
+
+[[normale]]
+zona = "cofano"
+segno = "Sulla puleggia davanti non c'è nessun segno per regolare l'accensione, neanche grattando."
+testo = "I segni sono sul volano, dietro una finestrella. Chi li cerca davanti finisce per farli lui, col gesso, e sbagliati."
+
+[[normale]]
+zona = "sotto"
+segno = "Dal pedale del freno partono due cose: il tubo dell'olio e un tirante che va alle ruote dietro."
+testo = "È la riserva: se l'olio se ne va, il pedale scende un po' di più e tira i cavi. Non togliere il tirante, serve a quello."
+
+[[normale]]
+zona = "dentro"
+segno = "Accanto al tachimetro ci sono due lampadine rosse, e nessuna lancetta per l'olio o per la dinamo."
+testo = "La Hudson usava le spie già prima della guerra. Accese da ferma, spente in moto: se è il contrario, scendi."
+
+[[normale]]
+zona = "dentro"
+segno = "Entrando si inciampa: dopo la soglia il pavimento è più in basso di una spanna."
+testo = "Si scende fra i longheroni invece di salirci sopra. È il motivo per cui è alta un metro e mezzo e non si corica."
+
+[[normale]]
+zona = "prova"
+segno = "Alzando la frizione piano, attacca con un sospiro umido, senza il minimo strappo."
+testo = "Sono centotto tappi di sughero che lavorano nell'olio. Se è così morbida, il bagno è fatto bene."
+
+[[annuncio]]
+chi = "smanettone"
+testo = "HORNET '51 gialla e nera, Twin H, motore 7-X, scarico doppio. Punge. Chi chiede se è un V8 paga il doppio."
+stato = [0.80, 0.97]
+colore = "giallo_calabrone"
+storia = "Due stagioni sull'ovale di terra di Ascot, categoria anziane. Ha girato a destra solo per rientrare ai box."
+pezzi = { monoblocco = "BLOCCO 7-X", aspirazione = "TWIN H-POWER", testate = "7-X ALLUMINIO, 9,2", camme = "040 DA OVALE", scarico = "DOPPIO, USO GRAVOSO", mozzi = "USO GRAVOSO", gomme = "STOCK CAR DA TERRA", assetto = "DA OVALE", ammortizzatori = "DUE PER RUOTA" }
+stile = { strisce = "NERO SEPPIA", ruote = "OTTO FORI, NERE", fascia = "NERI" }
+prezzo = 1980
+
+[[annuncio]]
+chi = "dottore"
+testo = "Hudson Hornet del 1951, granata. Comoda per le visite a domicilio. I pazienti sentono arrivare il medico."
+stato = [0.66, 0.92]
+colore = "granata_dark_maroon"
+storia = "Diciotto anni di chiamate notturne. Nel cassetto ci sono ancora un martelletto per i riflessi e tre multe perdonate."
+pezzi = { cambio = "HYDRA-MATIC", ponte = "3,07 AUTOMATICO" }
+stile = { tetto = "CREMA" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "HUDSON HORNET 1951, due filtri rossi montati dalla casa. Il marchio non esiste più, la garanzia nemmeno."
+stato = [0.55, 0.84]
+colore = "verde_jefferson"
+storia = "Ritirata in permuta da un ex concessionario Hudson, che ha voluto salutarla per ultimo e da solo."
+pezzi = { aspirazione = "TWIN H-POWER" }
+
+[[annuncio]]
+chi = "contadino"
+testo = "HUDSON '51 grande. Il pavimento è basso, le pecore salgono da sole. Freni buoni, ne ha due tipi."
+stato = [0.16, 0.48]
+colore = "marrone_texas_tan"
+storia = "Dal 1958 in una fattoria di Santa Paula. Il divano dietro è nel fienile, e ci dorme un cane."
+pezzi = { peso = "DIVANO DIETRO VIA", freni = "CEPPI DA CORRIERA" }
+
+[[annuncio]]
+chi = "padre"
+testo = "Vendo HORNET coupé, sei posti, nessun rollio: mio figlio non vomita più. Adesso guida lui, e vomito io."
+stato = [0.45, 0.74]
+colore = "grigio_northern"
+storia = "Una famiglia sola e undici vacanze, tutte a Yosemite. Sul montante sono segnate le altezze dei bambini."
+
+[[annuncio]]
+chi = "demolitore"
+testo = "HUDSON 1951. Pezzi non ce ne sono più, quindi o la prende intera o le racconto com'era."
+stato = [0.05, 0.30]
+colore = "nero_hudson"
+storia = "Dietro una pompa di benzina chiusa a Barstow. Il deserto l'ha tenuta asciutta, i ragazzi l'hanno tenuta aperta."

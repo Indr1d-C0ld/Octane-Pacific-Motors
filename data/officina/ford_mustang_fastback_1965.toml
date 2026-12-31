@@ -389,7 +389,7 @@ scelte = [
   { nome = "BLU", prezzo = 28, testo = "La riga con la scritta G.T. 350: se non lo è, prima o poi bisognerà farla diventare.", veste = { fianchi = [30, 54, 118] } },
   { nome = "NERE", prezzo = 28, testo = "La riga nera del pacchetto GT.", veste = { fianchi = [22, 22, 26] } },
   { nome = "BIANCHE", prezzo = 28, testo = "La riga bianca, per le auto scure.", veste = { fianchi = [236, 236, 230] } },
-  { nome = "ROSSE", prezzo = 28, testo = "La riga rossa, per chi ha gli interni rossi.", veste = { fianchi = [176, 24, 28] } },
+  { nome = "ROSSE", prezzo = 28, testo = "La riga rosso scuro, per chi ha gli interni rossi. Si vede anche su una Rangoon.", veste = { fianchi = [104, 12, 24] } },
   { nome = "ORO", prezzo = 32, testo = "Con le strisce oro sopra, e il pieno pagato da qualcun altro.", veste = { fianchi = [196, 150, 62] } },
 ]
 

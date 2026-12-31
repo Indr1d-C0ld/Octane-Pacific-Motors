@@ -64,7 +64,7 @@ struct AspettoAuto {                        // quello che cambia da un quadro al
 
 class ModelloAuto {
 public:
-    // Di una scoperta la maquette si legge in più modi: a capote giù o su, con qualcuno al volante o vuota
+    // Di una scoperta la maquette si legge in più modi: a capote giù o su, con qualcuno al volante o vuota. Di chi ha una seconda forma, `capote` chiede quella
     struct Come { bool capote = false, guida = true; };
     static ModelloAuto carica(const std::string& percorso) { return carica(percorso, Come{}); }   // lancia std::runtime_error con file e campo
     static ModelloAuto carica(const std::string& percorso, Come come);
@@ -82,6 +82,7 @@ public:
     Rgb seconda{26, 26, 30};                // fasce, tetto o parafanghi
     bool scoperta = false;                  // ha una capote: i fogli hanno due strati in più, chi guida e la capote alzata
     Rgb capote{200, 184, 150};              // la tela di fabbrica
+    bool tagliata = false;                  // ha una seconda forma, con il tetto abbassato: i fogli hanno una scocca intera in più
     std::optional<Rgb> sedili;              // la selleria di fabbrica, se non è scura
     std::optional<Rgb> livrea, fianchi;     // le decorazioni che l'auto porta di fabbrica; senza, le due zone hanno il colore della carrozzeria
     std::optional<Rgb> cerchi;              // la vernice delle ruote di serie, se non è quella della carrozzeria: vale con `verniciata`

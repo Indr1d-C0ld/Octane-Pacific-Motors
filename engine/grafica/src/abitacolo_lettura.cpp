@@ -115,6 +115,8 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
             const auto* p = g["punti"].as_array();
             if (!p) errore(percorso, "vetro senza punti");
             a.vetri_.push_back({contorno(*p, percorso), g["cornice"].value_or(std::string("cromo")), g["spessore"].value_or(7.0f)});
+            if (arredo.contains("tetto"))                       // il tetto tagliato: il bordo alto del parabrezza scende, e si guarda da una feritoia
+                for (Punto2& q : a.vetri_.back().contorno) if (q.y < static_cast<float>(a.sopra_) * 0.5f) q.y += 30;
         }
     if (a.vetri_.empty()) errore(percorso, "manca il parabrezza ([[vetro]])");
     static const std::map<std::string, Tipo> TIPI{{"velocita", Tipo::velocita}, {"giri", Tipo::giri}, {"benzina", Tipo::benzina}, {"acqua", Tipo::acqua}, {"olio", Tipo::olio}, {"ampere", Tipo::ampere}, {"orologio", Tipo::orologio}, {"soffio", Tipo::soffio}};
@@ -132,7 +134,7 @@ Abitacolo Abitacolo::carica(const std::string& percorso, const Carattere& piccol
         for (const auto& n : *e) {
             const auto& g = *n.as_table();
             a.spie_.push_back({g["x"].value_or(0), g["y"].value_or(0), g["che"].value_or(std::string{})});
-            if (a.spie_.back().che != "miscela") errore(percorso, "spia sconosciuta «" + a.spie_.back().che + "»");
+            if (const std::string& che = a.spie_.back().che; che != "miscela" && che != "olio" && che != "dinamo") errore(percorso, "spia sconosciuta «" + a.spie_.back().che + "»");
         }
     a.dipingi(piccolo, medio);
     return a;

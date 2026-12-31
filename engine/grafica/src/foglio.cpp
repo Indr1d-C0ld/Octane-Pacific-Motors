@@ -148,19 +148,20 @@ struct FoglioAuto::Pagina {
         viste.assign(angoli.size(), {});
         struct Strati { std::vector<Vignetta> comuni; std::map<std::string, std::vector<Vignetta>> propri; };   // ombra e gomme valgono per ogni cerchio
         std::vector<Strati> strati(angoli.size());
-        std::size_t disegni = 0, scocche = 0;
+        std::size_t disegni = 0, scocche = 0, tagliate = 0;
         for (const Disegno& d : disteso.disegni) {
             const auto k = std::find_if(angoli.begin(), angoli.end(), [&](float x) { return std::abs(x - d.angolo) < 0.01f; });
             if (k == angoli.end()) throw std::runtime_error("angolo fuori scala (" + std::to_string(d.angolo) + ")");
             const auto i = static_cast<std::size_t>(k - angoli.begin());
             if (d.strato == "scocca") { viste[i].scocca = d.v, ++scocche; continue; }
+            if (d.strato == "tagliata") { viste[i].tagliata = d.v, ++tagliate; continue; }
             if (d.strato == "guida") { viste[i].guida.push_back(d.v); continue; }
             if (d.strato == "capote") { viste[i].capote.push_back(d.v); continue; }
             if (d.strato == "ombra" || d.strato == "gomme") { strati[i].comuni.push_back(d.v); continue; }
             strati[i].propri[d.strato].push_back(d.v);   // ruote, ruote_mosse, ruote1, ruote1_mosse, ruote2 …
             disegni = std::max(disegni, static_cast<std::size_t>(d.strato.size() > 5 && d.strato[5] >= '1' && d.strato[5] <= '9' ? d.strato[5] - '0' : 0) + 1);
         }
-        if (scocche != angoli.size()) throw std::runtime_error("mancano delle viste, rifare il foglio con tools/stile/fogli.py");
+        if (scocche != angoli.size() || (tagliate && tagliate != angoli.size())) throw std::runtime_error("mancano delle viste, rifare il foglio con tools/stile/fogli.py");
         for (std::size_t i = 0; i < angoli.size(); ++i) {
             Vista& v = viste[i];
             v.cerchi.resize(disegni);

@@ -1,0 +1,151 @@
+# Plymouth Road Runner Coupe 1969, 383 da 335 CV. Fascia: dal progetto del parco (2.200-2.900 dollari), con il listino di 2.945 come tetto: grado B. Difetti e stranezze: grado C, tranne dove si dice altro.
+# Contagiri minuscolo, panca che scivola e freni scarsi vengono dalle prove di Car Life, maggio 1968 e gennaio 1969 (A). L'Air Grabber a richiesta a 55 dollari: scheda Plymouth 1969 di Over-Drive (B).
+versione = 1
+fascia = [2200, 2900]
+rarita = 1
+km = [6000, 52000]
+
+[[difetto]]
+id = "aste_cambio"
+nome = "ASTE DELL'HURST STORTE"
+zona = "prova"
+segno = "Tirando svelti dalla seconda, la leva si pianta a metà strada e bisogna ripassare dal folle."
+testo = "Qualcuno ha cambiato a pugni. I rinvii si sono piegati e due marce si contendono lo stesso posto."
+costo = 45
+cambia = ["trasmissione.tempo_cambiata_s * 1.18"]
+
+[[difetto]]
+id = "foglio_destro"
+nome = "BALESTRA DESTRA ROTTA"
+zona = "sotto"
+segno = "Dietro, da un lato, le lamine non stanno in fila: la terza sporge di un dito."
+testo = "Il foglio più corto si è spezzato vicino all'asse. Regge ancora la spesa, non più le partenze."
+costo = 62
+cambia = ["sospensioni_post.antiaffondamento * 0.70", "sospensioni_post.molla_n_mm * 0.90", "gomme.coda * 0.95"]
+
+[[difetto]]
+id = "passaruota"
+nome = "STUCCO SUI PASSARUOTA"
+zona = "fuori"
+attrezzo = "calamita"
+segno = "L'arco sopra la gomma posteriore è più grosso da una parte, e battendoci con la nocca fa un suono diverso."
+testo = "La sabbia si ferma nel risvolto e la lamiera marcisce da dentro. Sotto c'è un buco grande come un piattino."
+costo = 95
+
+[[difetto]]
+id = "camma_consumata"
+nome = "CAMMA MANGIATA"
+zona = "cofano"
+segno = "A orecchio, un cilindro su otto soffia più piano degli altri, e un bilanciere si muove la metà."
+testo = "Una punteria ha smesso di girare e ha spianato il suo lobo. Si cambiano tutti e sedici, più l'albero."
+costo = 135
+cambia = ["motore.potenza_hp * 0.90", "motore.coppia_lbft * 0.94"]
+
+[[difetto]]
+id = "disco_vetrificato"
+nome = "FRIZIONE COTTA"
+zona = "prova"
+segno = "In terza, a fondo, i giri salgono di colpo e la macchina ci arriva un momento dopo."
+testo = "Troppi semafori di fila. Il disco è liscio come una maiolica e slitta appena arriva la coppia."
+costo = 78
+cambia = ["trasmissione.frizione_nm * 0.62", "trasmissione.tempo_cambiata_s * 1.10"]
+
+[[difetto]]
+id = "cilindretto"
+nome = "CILINDRETTO CHE PERDE"
+zona = "sotto"
+segno = "All'interno di una ruota davanti c'è una colata scura, ancora appiccicosa, che arriva alla spalla."
+testo = "È liquido dei freni e bagna le ganasce: da quella parte non frenano più, e il volante tira dall'altra."
+costo = 38
+cambia = ["freni.decelerazione_g * 0.88"]
+
+[[difetto]]
+id = "trasversa_barre"
+nome = "ATTACCO BARRE CREPATO"
+zona = "sotto"
+attrezzo = "torcia"
+segno = "Sotto il sedile del guidatore, dove la traversa incontra il fondo, corre un filo di polvere color mattone."
+testo = "Le barre di torsione si ancorano lì, e la saldatura ha ceduto. Si vede solo con la luce giusta."
+costo = 120
+cambia = ["sospensioni_ant.molla_n_mm * 0.90", "sospensioni_ant.cedevolezza_gradi_kn * 1.12"]
+
+[[normale]]
+zona = "fuori"
+segno = "Le griglie rosse sul cofano sono sporche di polvere, e dietro si tocca subito lamiera."
+testo = "Senza Air Grabber le prese sono chiuse dalla fabbrica. Quelle aperte costavano 55 dollari."
+
+[[normale]]
+zona = "cofano"
+segno = "Appena avviato, il motore ondeggia sui supporti e il filtro trema per un minuto buono."
+testo = "È la camma del 440 su un 383: al minimo zoppica per natura. Se girasse liscio, l'avrebbero cambiata."
+
+[[normale]]
+zona = "cofano"
+segno = "Lo spinterogeno è davanti, piantato di sbieco, e il cavo della bobina gli passa sopra tutto lento."
+testo = "Tutti i V8 grossi della Chrysler lo hanno lì, inclinato. È la ragione per cui si registrano in cinque minuti."
+
+[[normale]]
+zona = "sotto"
+segno = "Guardando le balestre, l'asse non sta al centro: davanti ce n'è poca, dietro molta di più."
+testo = "Sono asimmetriche apposta: il tratto corto davanti tiene fermo il ponte quando si parte."
+
+[[normale]]
+zona = "dentro"
+segno = "Per terra c'è gomma nera, senza moquette, e alla prima curva si finisce contro la portiera."
+testo = "Così era nel listino: tappetino e panca di vinile. La scivolata la segnalò anche la rivista che la provò."
+
+[[normale]]
+zona = "dentro"
+segno = "Premendo il centro del volante esce un verso a due note, che non pare di un'automobile."
+testo = "È il clacson suo, montato apposta e verniciato di un altro colore. Chi lo sostituisce lo rimpiange."
+
+[[normale]]
+zona = "prova"
+segno = "Si gira il volante con un dito e non torna indietro nessuna sensazione, nemmeno sui tombini."
+testo = "Il servosterzo Chrysler di quegli anni è fatto così: leggero e muto. Non c'è niente di lento da stringere."
+
+[[annuncio]]
+chi = "studente"
+testo = "ROAD RUNNER '69, 383, quattro marce. Pagata con tre estati di turni. L'assicurazione ne chiede una quarta."
+stato = [0.55, 0.82]
+storia = "Il primo libretto delle rate è pieno di timbri. Il secondo ne ha due, poi basta."
+colore = "limelight"
+stile = { cofano_nero = "NERO OPACO" }
+
+[[annuncio]]
+chi = "smanettone"
+testo = "Plymouth coupé, 383 aperto e richiuso bene. Edelbrock, Hooker, 3,91. Si vende con le candele giuste e senza garanzie."
+stato = [0.58, 0.84]
+storia = "Ha copiato la ricetta da una rivista di gennaio, pagina per pagina. La pagina è ancora nel cassetto, unta."
+colore = "arancio_barracuda"
+pezzi = { aspirazione = "HOLLEY 780", scarico = "HOOKER TUBOLARI", ponte = "3,91", balestre = "TAMPONE SUL PIGNONE", ruote = "CRAGAR S/S" }
+stile = { cofano_nero = "NERO OPACO", pomello = "IMPUGNATURA A T" }
+
+[[annuncio]]
+chi = "concessionaria"
+testo = "Road Runner 1969, rientro da permuta, pochi chilometri. La cliente cercava una due porte economica. Rate da 74 dollari."
+stato = [0.74, 0.95]
+storia = "Undici settimane col primo proprietario. Nel vano c'è il modulo d'ordine: tutte le caselle vuote, tranne una."
+colore = "blu_jamaica"
+
+[[annuncio]]
+chi = "padre"
+testo = "Vendo Plymouth di mio figlio. Doveva servire per andare a scuola, che dista mezzo miglio. Ci metteva sedici secondi."
+stato = [0.45, 0.76]
+storia = "Quattro multe nello stesso isolato, tutte di venerdì. Le gomme dietro sono la terza coppia."
+colore = "rosso_scorch"
+
+[[annuncio]]
+chi = "aviere"
+testo = "Road Runner, sei mesi, parto martedì. Cerco qualcuno che la metta in moto ogni tanto. E che la compri."
+stato = [0.68, 0.92]
+storia = "Lavata ogni sabato alla base di Alameda. Sotto la panca, un tagliando per una partenza rimandata due volte."
+colore = "giallo_sunfire"
+stile = { tetto = "VINILE NERO" }
+
+[[annuncio]]
+chi = "demolitore"
+testo = "Plymouth '69 con il motore grosso, muso raddrizzato alla buona. Cammina, frena il giusto. Contanti."
+stato = [0.18, 0.44]
+storia = "Ha incontrato un idrante in Embarcadero. L'idrante è stato sostituito."
+colore = "grigio_officina"

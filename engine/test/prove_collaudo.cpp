@@ -73,7 +73,7 @@ double partenza_lenta(const std::string& id) {
                                                     {"chevrolet_camaro_1967", 0.60}, {"dodge_polara_1962", 0.60}, {SAVOY, 0.60},
                                                     {"dodge_custom_royal_lancer_1955", 0.60}, {"ford_thunderbird_1961", 0.65},
                                                     {"chevrolet_corvette_1968", 0.60}, {OLDS_442, 0.60},
-                                                    {"oldsmobile_toronado_1966", 0.75}};
+                                                    {"oldsmobile_toronado_1966", 0.75}, {"plymouth_road_runner_1969", 0.95}};
     const auto n = note.find(id);
     return n == note.end() ? 0.35 : n->second;
 }
